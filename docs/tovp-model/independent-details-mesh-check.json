@@ -1,0 +1,313 @@
+{
+  "cameraSet": "rcp",
+  "groundEL": -1.45,
+  "annotationPoints": {
+    "main_chakra": [
+      0,
+      0,
+      111.55
+    ],
+    "lightning": [
+      0,
+      0,
+      116.55
+    ],
+    "main_chakra_alt107": [
+      0,
+      0,
+      105.55
+    ],
+    "west_chakra": [
+      -58.4,
+      0,
+      67.1
+    ],
+    "east_chakra": [
+      58.4,
+      0,
+      67.7
+    ]
+  },
+  "study": true,
+  "notReadyForPrint": true,
+  "notReadyForWeb": true,
+  "structuralIDs": {
+    "main": 216,
+    "west": 32,
+    "east": 32
+  },
+  "structuralBandEL": null,
+  "sideRibs": 12,
+  "mainRibs": 12,
+  "mainRibReliefM": null,
+  "sideKalashGeometry": false,
+  "sideChakraReferenceOnly": true,
+  "candidateCollarHeightM": 5.0,
+  "chakra": {
+    "outerEnvelopeM": 7,
+    "visibleRingOuterDiameterM": 6.135802469135802,
+    "hubOuterM": 1.8580246913580245,
+    "eyeCount": 8,
+    "flameCountOnly": 9
+  },
+  "meshChecks": {
+    "Body_Plinth_Levels_TowerEnvelope": {
+      "manifoldIndividual": true,
+      "vertices": 700,
+      "faces": 698,
+      "finite": true
+    },
+    "Chhatri_outer-west-rear": {
+      "manifoldIndividual": true,
+      "vertices": 3074,
+      "faces": 3168,
+      "finite": true
+    },
+    "Chhatri_outer-west-front": {
+      "manifoldIndividual": true,
+      "vertices": 3074,
+      "faces": 3168,
+      "finite": true
+    },
+    "Chhatri_inner-west-rear": {
+      "manifoldIndividual": true,
+      "vertices": 3074,
+      "faces": 3168,
+      "finite": true
+    },
+    "Chhatri_inner-west-front": {
+      "manifoldIndividual": true,
+      "vertices": 3074,
+      "faces": 3168,
+      "finite": true
+    },
+    "Chhatri_inner-east-rear": {
+      "manifoldIndividual": true,
+      "vertices": 3074,
+      "faces": 3168,
+      "finite": true
+    },
+    "Chhatri_inner-east-front": {
+      "manifoldIndividual": true,
+      "vertices": 3074,
+      "faces": 3168,
+      "finite": true
+    },
+    "Chhatri_outer-east-rear": {
+      "manifoldIndividual": true,
+      "vertices": 3074,
+      "faces": 3168,
+      "finite": true
+    },
+    "Chhatri_outer-east-front": {
+      "manifoldIndividual": true,
+      "vertices": 3074,
+      "faces": 3168,
+      "finite": true
+    },
+    "Drum_main": {
+      "manifoldIndividual": true,
+      "vertices": 192,
+      "faces": 98,
+      "finite": true
+    },
+    "Drum_west": {
+      "manifoldIndividual": true,
+      "vertices": 192,
+      "faces": 98,
+      "finite": true
+    },
+    "Shell_west": {
+      "manifoldIndividual": true,
+      "vertices": 3170,
+      "faces": 3264,
+      "finite": true
+    },
+    "Drum_east": {
+      "manifoldIndividual": true,
+      "vertices": 192,
+      "faces": 98,
+      "finite": true
+    },
+    "Shell_east": {
+      "manifoldIndividual": true,
+      "vertices": 3170,
+      "faces": 3264,
+      "finite": true
+    },
+    "Shell_main": {
+      "manifoldIndividual": true,
+      "vertices": 23282,
+      "faces": 23520,
+      "finite": true
+    },
+    "Kalash_Collar_ConditionalVolume": {
+      "manifoldIndividual": true,
+      "vertices": 578,
+      "faces": 768,
+      "finite": true
+    },
+    "Kalash_Main_ConditionalStudy": {
+      "manifoldIndividual": true,
+      "vertices": 2882,
+      "faces": 3072,
+      "finite": true
+    },
+    "Chakra_Main_ReferenceRing": {
+      "manifoldIndividual": false,
+      "vertices": 384,
+      "faces": 192,
+      "finite": true
+    },
+    "Chakra_Main_ReferenceHub": {
+      "manifoldIndividual": false,
+      "vertices": 256,
+      "faces": 128,
+      "finite": true
+    },
+    "Chakra_Main_Eye_01": {
+      "manifoldIndividual": false,
+      "vertices": 96,
+      "faces": 48,
+      "finite": true
+    },
+    "Chakra_Main_SpokeIn_01": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_SpokeOut_01": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_Eye_02": {
+      "manifoldIndividual": false,
+      "vertices": 96,
+      "faces": 48,
+      "finite": true
+    },
+    "Chakra_Main_SpokeIn_02": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_SpokeOut_02": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_Eye_03": {
+      "manifoldIndividual": false,
+      "vertices": 96,
+      "faces": 48,
+      "finite": true
+    },
+    "Chakra_Main_SpokeIn_03": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_SpokeOut_03": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_Eye_04": {
+      "manifoldIndividual": false,
+      "vertices": 96,
+      "faces": 48,
+      "finite": true
+    },
+    "Chakra_Main_SpokeIn_04": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_SpokeOut_04": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_Eye_05": {
+      "manifoldIndividual": false,
+      "vertices": 96,
+      "faces": 48,
+      "finite": true
+    },
+    "Chakra_Main_SpokeIn_05": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_SpokeOut_05": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_Eye_06": {
+      "manifoldIndividual": false,
+      "vertices": 96,
+      "faces": 48,
+      "finite": true
+    },
+    "Chakra_Main_SpokeIn_06": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_SpokeOut_06": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_Eye_07": {
+      "manifoldIndividual": false,
+      "vertices": 96,
+      "faces": 48,
+      "finite": true
+    },
+    "Chakra_Main_SpokeIn_07": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_SpokeOut_07": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_Eye_08": {
+      "manifoldIndividual": false,
+      "vertices": 96,
+      "faces": 48,
+      "finite": true
+    },
+    "Chakra_Main_SpokeIn_08": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    },
+    "Chakra_Main_SpokeOut_08": {
+      "manifoldIndividual": false,
+      "vertices": 4,
+      "faces": 1,
+      "finite": true
+    }
+  }
+}

@@ -1,0 +1,513 @@
+{
+  "schema": 1,
+  "approval": "https://github.com/billionsx/iskcon/issues/26#issuecomment-8305302640",
+  "intent": "Conditional evidence-based geometric study, not accepted detailing or printable model",
+  "sourceRefs": {
+    "mainProfile": [
+      "https://online.fliphtml5.com/gsfeu/dhep/",
+      "Gammon CE&CR March 2020 pp.46,49"
+    ],
+    "ringCounts": [
+      "https://tovp.org/construction/main-dome-progress/",
+      "https://tovp.org/construction/tovp-main-dome-work-on-the-9th-and-last-ring-has-commenced/",
+      "https://tovp.org/construction/lord-nrsimhadevas-dome-rising/",
+      "https://tovp.org/tag/fourth-ring/"
+    ],
+    "ribCounts": [
+      "https://cdn.tovp.org/wp-content/uploads/2021/06/2021-05-24-Architectural-Language-at-TOVP.pdf",
+      "https://tovp.org/construction/cladding-the-dome-ribs/",
+      "https://tovp.org/art-architecture-design/tovp-domes-and-chatris-external-progress/"
+    ],
+    "kalash": [
+      "https://tovp.org/art-architecture-design/real-size-scale-of-the-kalash-mock-up/",
+      "https://tovp.org/art-architecture-design/tovp-kalashes-one-kind/",
+      "https://tovp.org/faq/"
+    ],
+    "chakra": [
+      "https://tovp.org/construction/small-chakras-completed/",
+      "https://tovp.org/art-architecture-design/chakra-size-comparison/",
+      "https://tovp.org/art-architecture-design/main-chakra-prepared-installation/"
+    ],
+    "referencePhotos": {
+      "PFront": {
+        "sha256": "f4cdb2a4447ea6522205d1d4d70d382ca808164f337c85cad2be2445a642d250",
+        "wh": [
+          1800,
+          921
+        ]
+      },
+      "PSE": {
+        "sha256": "db2d036ddc96788e272ccf74187cf169be9f0eb6b16168f68a1068e1373d5733",
+        "wh": [
+          1000,
+          563
+        ]
+      },
+      "close": {
+        "url": "https://www.pexels.com/photo/majestic-temple-dome-at-iskcon-mayapur-38504811/",
+        "date": "2026-07-05",
+        "author": "Ritesh Jha",
+        "sha256": "9413657d4e6a25b87397a69a63263bf3fa208b5b19788c0913eb893b9e39cde2",
+        "wh": [
+          2302,
+          2879
+        ],
+        "note": "Edited low-angle image, camera not recovered."
+      }
+    }
+  },
+  "mainRibs": {
+    "count": 12,
+    "phaseDeg": -90,
+    "phaseBasis": "Fixed camera ascends gold strip: Front around -90 degrees, East -26 to -27 degrees near -30; phase conditional.",
+    "goldSurfaceWidthM": 1.92,
+    "selection": "Median of 11 approximate ray/shell widths from two exact reference images; third close qualitative scale ratio only. No physical width or protrusion accepted.",
+    "pixelOnlyWidthRangesM": [
+      0.4675,
+      2.8801
+    ],
+    "reliefThicknessM": null,
+    "front": [
+      {
+        "y": 280,
+        "x": [
+          896,
+          912
+        ],
+        "width": 2.179
+      },
+      {
+        "y": 310,
+        "x": [
+          897,
+          914
+        ],
+        "width": 2.279
+      },
+      {
+        "y": 340,
+        "x": [
+          900,
+          915
+        ],
+        "width": 1.984
+      },
+      {
+        "y": 370,
+        "x": [
+          901,
+          915
+        ],
+        "width": 1.829
+      },
+      {
+        "y": 400,
+        "x": [
+          901,
+          916
+        ],
+        "width": 1.939
+      },
+      {
+        "y": 430,
+        "x": [
+          901,
+          916
+        ],
+        "width": 1.919
+      }
+    ],
+    "east": [
+      {
+        "y": 220,
+        "x": [
+          665,
+          669
+        ],
+        "width": 1.918
+      },
+      {
+        "y": 230,
+        "x": [
+          664,
+          668
+        ],
+        "width": 1.902
+      },
+      {
+        "y": 240,
+        "x": [
+          663,
+          667
+        ],
+        "width": 1.89
+      },
+      {
+        "y": 250,
+        "x": [
+          662,
+          666
+        ],
+        "width": 1.88
+      },
+      {
+        "y": 260,
+        "x": [
+          662,
+          665
+        ],
+        "width": 1.403
+      }
+    ],
+    "closeCheck": [
+      {
+        "y": 1450,
+        "central": [
+          1136,
+          1251
+        ],
+        "neighbors": [
+          [
+            719,
+            808
+          ],
+          [
+            1580,
+            1669
+          ]
+        ]
+      },
+      {
+        "y": 1600,
+        "central": [
+          1133,
+          1249
+        ],
+        "neighbors": [
+          [
+            673,
+            766
+          ],
+          [
+            1622,
+            1715
+          ]
+        ]
+      },
+      {
+        "y": 1680,
+        "central": [
+          1131,
+          1249
+        ],
+        "neighbors": [
+          [
+            655,
+            750
+          ],
+          [
+            1639,
+            1733
+          ]
+        ],
+        "leafOnly": [
+          1149,
+          1232
+        ]
+      }
+    ],
+    "notes": "Color-threshold estimate only; leaf-only or gold edge trim boundaries differ in close. No third calibrated metric image. Smooth material bands, not solid structural ribs."
+  },
+  "sideRibs": {
+    "countEach": 12,
+    "phaseDeg": null,
+    "widthM": null,
+    "reliefThicknessM": null,
+    "status": "count only, no geometric rib width transfer from main"
+  },
+  "structureRings": {
+    "main": {
+      "count": 9,
+      "segmentsEach": 24,
+      "sourceConfirmedSegments": [
+        4,
+        9
+      ],
+      "otherRingCountsStatus": "9×24 approved as planning count by Claude; not each ring independently measured",
+      "bandBoundariesEL": null,
+      "sectionThicknessM": null
+    },
+    "side": {
+      "count": 4,
+      "segmentsEach": 8,
+      "bandBoundariesEL": null
+    },
+    "note": "Liner construction rings, not decorative horizontal bands. Assign stable semantic IDs, no artificial equal-height divisions on geometry."
+  },
+  "mainKalash": {
+    "wholePublishedHeightM": 23,
+    "wholePublishedWidthM": 19,
+    "upperNominalHeightM": 15,
+    "upperNominalWidthM": 15,
+    "upperWidthEstimate": "Conditional rounding to 15m from PFront 65/34×7=13.38m and close 357/162×7=15.43m, no calibrated camera for close and no third metric image. No physical width adopted; actual gold profile may differ.",
+    "upperWidthUncertaintyM": null,
+    "sourceHeightDatumUnknown": true,
+    "profilePhoto": "close",
+    "profileYTop": 610,
+    "profileYBottom": 930,
+    "profileMaxWidthPx": 357,
+    "profile": [
+      {
+        "y": 930,
+        "x": [
+          1049,
+          1346
+        ]
+      },
+      {
+        "y": 910,
+        "x": [
+          1033,
+          1360
+        ]
+      },
+      {
+        "y": 885,
+        "x": [
+          1024,
+          1372
+        ]
+      },
+      {
+        "y": 870,
+        "x": [
+          1018,
+          1375
+        ]
+      },
+      {
+        "y": 840,
+        "x": [
+          1050,
+          1342
+        ]
+      },
+      {
+        "y": 820,
+        "x": [
+          1090,
+          1304
+        ]
+      },
+      {
+        "y": 804,
+        "x": [
+          1100,
+          1295
+        ]
+      },
+      {
+        "y": 780,
+        "x": [
+          1090,
+          1308
+        ]
+      },
+      {
+        "y": 755,
+        "x": [
+          1081,
+          1312
+        ]
+      },
+      {
+        "y": 730,
+        "x": [
+          1115,
+          1280
+        ]
+      },
+      {
+        "y": 700,
+        "x": [
+          1149,
+          1243
+        ]
+      },
+      {
+        "y": 670,
+        "x": [
+          1143,
+          1248
+        ]
+      },
+      {
+        "y": 650,
+        "x": [
+          1140,
+          1253
+        ]
+      },
+      {
+        "y": 628,
+        "x": [
+          1157,
+          1237
+        ]
+      },
+      {
+        "y": 610,
+        "x": [
+          1190,
+          1205
+        ]
+      }
+    ],
+    "petalCountMockup": 24,
+    "ornamentDimensions": null,
+    "collarStatus": "conditional envelope only; no bracket or openings; 19m whole kalash width literature conflicts interior gold silhouette",
+    "upperWidthStatus": "conditional visual study only, authoritative width remains unresolved",
+    "upperHeightStatus": "official approximate 15m with unresolved datum, compared separately from whole 23m"
+  },
+  "mainChakra": {
+    "outerEnvelopeM": 7,
+    "earlyPlanM": 6.3,
+    "assemblyReportedM": 6,
+    "bodyHeightEngineerM": 5.5,
+    "flameCount": 9,
+    "spokeCountPhoto": 8,
+    "orientationDeg": 0,
+    "orientationStatus": "conditional vertical east-west plane facing south; no exact surveyed azimuth",
+    "thicknessM": null,
+    "closeMeasurementsPx": {
+      "centre": [
+        1197,
+        534
+      ],
+      "outerEnvelope": [
+        1117,
+        1279,
+        442,
+        606
+      ],
+      "outerRingOuterDiameter": 142,
+      "outerRingInnerDiameter": 119,
+      "centreRingOuterDiameter": 43,
+      "centreRingInnerDiameter": 25,
+      "smallRingOuterDiameter": 12,
+      "smallRingInnerDiameter": 6,
+      "smallRingCentreRadius": 40,
+      "spokeWidth": 3
+    },
+    "note": "8 rings/spokes photo-derived ratios. 9 outer flames count official, actual flame geometry not reconstructed. Planar visual mesh, no invented thickness."
+  },
+  "sideChakras": {
+    "diameterM": 3.5,
+    "earlierM": 3.25,
+    "thicknessM": null,
+    "ornamentRatios": null,
+    "status": "reference diameter circles only, not rendered or printable"
+  },
+  "sideKalash": {
+    "heightM": null,
+    "widthM": null,
+    "sectionsCount": 3,
+    "status": "do not scale main pattern; no precise sizes"
+  },
+  "conditionalAssembly": {
+    "variant": "official 113m top",
+    "note": "The assembly cap, mast and disc boundaries are unresolved. This is a study of the 113 solution only, not a choice of 113 vs 107. Plane centre set such that outer diameter reference reaches 113m above conditional ground. Gold body from published approximate 15m; derived collar height only remaining clearance. Alternative 107m would require smaller upper assembly; retain as unresolved.",
+    "default": "isolated-or-main-study",
+    "groundEL": -1.45,
+    "structuralShellTopEL": 84.55,
+    "top113EL": 111.55,
+    "alt107EL": 105.55,
+    "collarHeight113M": 5,
+    "collarHeight107M": -1
+  },
+  "wallAudit": {
+    "points": [
+      {
+        "label": "East SW upper",
+        "px": [
+          554,
+          282
+        ],
+        "modelPx": [
+          574,
+          281
+        ],
+        "meshPoint": [
+          -41.4,
+          -41.4,
+          39.76
+        ],
+        "family": "inner",
+        "uncertaintyXY": [
+          1.656,
+          1.656
+        ],
+        "projectedDxRange": [
+          -3.342,
+          3.366
+        ]
+      },
+      {
+        "label": "East SW lower",
+        "px": [
+          555,
+          336
+        ],
+        "modelPx": [
+          575,
+          336
+        ],
+        "meshPoint": [
+          -40.06,
+          -41.4,
+          6.98
+        ],
+        "family": "inner",
+        "uncertaintyXY": [
+          1.656,
+          1.656
+        ],
+        "projectedDxRange": [
+          -3.273,
+          3.296
+        ]
+      },
+      {
+        "label": "East outer-east-rear near adjoining building",
+        "px": [
+          786,
+          381
+        ],
+        "modelPx": [
+          803,
+          381
+        ],
+        "meshPoint": [
+          82.9,
+          23.77,
+          10.59
+        ],
+        "family": "wing",
+        "uncertaintyXY": [
+          3.316,
+          0.98
+        ],
+        "projectedDxRange": [
+          -7.749,
+          8.009
+        ]
+      }
+    ],
+    "note": "First two are inner SW: wing offset/width do not move inner tower. Wing uncertainty sums 58.4*4%+19.3*4%+10.4*2%=3.316m in x; y=19.3*4%+10.4*2%=.98. Fixed-camera conditional intervals, no corrected model."
+  },
+  "notes": {
+    "sourcesAreNotAssets": "All source images kept outside Git, no runtime external dependencies.",
+    "sideNotAccepted": "No change to either body plan or camera parameters.",
+    "mainP1": "Only main p was accepted, side profile unchanged."
+  }
+}

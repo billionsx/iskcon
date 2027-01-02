@@ -1,0 +1,321 @@
+{
+  "ribMetricApprox": [
+    {
+      "source": "ilove",
+      "px": {
+        "y": 280,
+        "x": [
+          896,
+          912
+        ],
+        "width": 2.179
+      },
+      "edgeErrorPx": 2,
+      "nominal": {
+        "approxEL": 74.26112772136031,
+        "arcWidthM": 2.1787645865590215,
+        "spanDeg": 7.70225182408131,
+        "phaseDeg": -90.84238695223159
+      },
+      "pixelOnlyWidthM": [
+        1.6333334039769256,
+        2.7250461720661767
+      ]
+    },
+    {
+      "source": "ilove",
+      "px": {
+        "y": 310,
+        "x": [
+          897,
+          914
+        ],
+        "width": 2.279
+      },
+      "edgeErrorPx": 2,
+      "nominal": {
+        "approxEL": 69.97968439948899,
+        "arcWidthM": 2.278768015494917,
+        "spanDeg": 6.965924129523269,
+        "phaseDeg": -90.4435310995423
+      },
+      "pixelOnlyWidthM": [
+        1.741949947737468,
+        2.8162557644803523
+      ]
+    },
+    {
+      "source": "ilove",
+      "px": {
+        "y": 340,
+        "x": [
+          900,
+          915
+        ],
+        "width": 1.984
+      },
+      "edgeErrorPx": 2,
+      "nominal": {
+        "approxEL": 65.8513861854588,
+        "arcWidthM": 1.9841934211144763,
+        "spanDeg": 5.439804984119425,
+        "phaseDeg": -89.92351586901917
+      },
+      "pixelOnlyWidthM": [
+        1.4547012151144572,
+        2.514157647628253
+      ]
+    },
+    {
+      "source": "ilove",
+      "px": {
+        "y": 370,
+        "x": [
+          901,
+          915
+        ],
+        "width": 1.829
+      },
+      "edgeErrorPx": 2,
+      "nominal": {
+        "approxEL": 61.83888856511616,
+        "arcWidthM": 1.8294313540371512,
+        "spanDeg": 4.597388623149612,
+        "phaseDeg": -89.96905572535374
+      },
+      "pixelOnlyWidthM": [
+        1.3064756410422573,
+        2.3527532594251697
+      ]
+    },
+    {
+      "source": "ilove",
+      "px": {
+        "y": 400,
+        "x": [
+          901,
+          916
+        ],
+        "width": 1.939
+      },
+      "edgeErrorPx": 2,
+      "nominal": {
+        "approxEL": 57.92238106179096,
+        "arcWidthM": 1.9389748052181197,
+        "spanDeg": 4.532061466403617,
+        "phaseDeg": -89.98583170498745
+      },
+      "pixelOnlyWidthM": [
+        1.4216480009895978,
+        2.456638154571557
+      ]
+    },
+    {
+      "source": "ilove",
+      "px": {
+        "y": 430,
+        "x": [
+          901,
+          916
+        ],
+        "width": 1.919
+      },
+      "edgeErrorPx": 2,
+      "nominal": {
+        "approxEL": 54.086555382215195,
+        "arcWidthM": 1.919416035169059,
+        "spanDeg": 4.216410214548179,
+        "phaseDeg": -90.12698631605791
+      },
+      "pixelOnlyWidthM": [
+        1.4073382598768749,
+        2.4317882119334984
+      ]
+    },
+    {
+      "source": "PSE",
+      "px": {
+        "y": 220,
+        "x": [
+          665,
+          669
+        ],
+        "width": 1.918
+      },
+      "edgeErrorPx": 1,
+      "nominal": {
+        "approxEL": 73.28440494190771,
+        "arcWidthM": 1.9183964153854804,
+        "spanDeg": 6.534983771223911,
+        "phaseDeg": -26.17714530677138
+      },
+      "pixelOnlyWidthM": [
+        0.9587027757207591,
+        2.8800812616611697
+      ]
+    },
+    {
+      "source": "PSE",
+      "px": {
+        "y": 230,
+        "x": [
+          664,
+          668
+        ],
+        "width": 1.902
+      },
+      "edgeErrorPx": 1,
+      "nominal": {
+        "approxEL": 68.47240862422422,
+        "arcWidthM": 1.9024564448539678,
+        "spanDeg": 5.573357021678789,
+        "phaseDeg": -26.63128696007765
+      },
+      "pixelOnlyWidthM": [
+        0.9508582551394257,
+        2.855539625604691
+      ]
+    },
+    {
+      "source": "PSE",
+      "px": {
+        "y": 240,
+        "x": [
+          663,
+          667
+        ],
+        "width": 1.89
+      },
+      "edgeErrorPx": 1,
+      "nominal": {
+        "approxEL": 63.75587945720516,
+        "arcWidthM": 1.890153073183274,
+        "spanDeg": 4.9423715941725845,
+        "phaseDeg": -27.0354196554345
+      },
+      "pixelOnlyWidthM": [
+        0.9447787053660957,
+        2.8367220168689937
+      ]
+    },
+    {
+      "source": "PSE",
+      "px": {
+        "y": 250,
+        "x": [
+          662,
+          666
+        ],
+        "width": 1.88
+      },
+      "edgeErrorPx": 1,
+      "nominal": {
+        "approxEL": 59.107334475220384,
+        "arcWidthM": 1.8802769483595347,
+        "spanDeg": 4.487407050712344,
+        "phaseDeg": -27.40270970148091
+      },
+      "pixelOnlyWidthM": [
+        0.9398876366086119,
+        2.8216718820124647
+      ]
+    },
+    {
+      "source": "PSE",
+      "px": {
+        "y": 260,
+        "x": [
+          662,
+          665
+        ],
+        "width": 1.403
+      },
+      "edgeErrorPx": 1,
+      "nominal": {
+        "approxEL": 54.518193862561645,
+        "arcWidthM": 1.4027652821694714,
+        "spanDeg": 3.1019132882539684,
+        "phaseDeg": -27.222862718774618
+      },
+      "pixelOnlyWidthM": [
+        0.4675163568539094,
+        2.338663672276113
+      ]
+    }
+  ],
+  "ribMedianM": 1.9183964153854804,
+  "closeAngularCheck": [
+    {
+      "y": 1450,
+      "ratioToNeighborDistance": 0.26713124274099886,
+      "approxAngularSpanDeg": 7.658446309395604,
+      "notMetric": true
+    },
+    {
+      "y": 1600,
+      "ratioToNeighborDistance": 0.24446786090621708,
+      "approxAngularSpanDeg": 7.007855675552034,
+      "notMetric": true
+    },
+    {
+      "y": 1680,
+      "ratioToNeighborDistance": 0.23995932892730046,
+      "approxAngularSpanDeg": 6.878458292048373,
+      "notMetric": true
+    }
+  ],
+  "wallSensitivity": [
+    {
+      "label": "East SW upper",
+      "family": "inner",
+      "projectedPx": [
+        574.4987958253637,
+        281.49894007137766
+      ],
+      "dxRangePx": [
+        -3.3420491507167753,
+        3.366033910124429
+      ],
+      "oldObservation": [
+        554,
+        282
+      ],
+      "stillUnresolved": true
+    },
+    {
+      "label": "East SW lower",
+      "family": "inner",
+      "projectedPx": [
+        575.4990830588091,
+        336.50143269578024
+      ],
+      "dxRangePx": [
+        -3.2725636312825372,
+        3.295533313699707
+      ],
+      "oldObservation": [
+        555,
+        336
+      ],
+      "stillUnresolved": true
+    },
+    {
+      "label": "East outer-east-rear near adjoining building",
+      "family": "wing",
+      "projectedPx": [
+        802.9929249010763,
+        381.00862305928547
+      ],
+      "dxRangePx": [
+        -7.749436440460045,
+        8.00912232541532
+      ],
+      "oldObservation": [
+        786,
+        381
+      ],
+      "stillUnresolved": true
+    }
+  ],
+  "reproduction": "No camera or parameter adjustment; does not meet as-built accuracy."
+}

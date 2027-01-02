@@ -1,0 +1,965 @@
+{
+  "method": "Frozen camera, plane from observation midpoint and world vertical; not fit. Pixel intervals do not include projection uncertainty. No inferred tower geometry adopted.",
+  "cameraAudits": {
+    "rcp": {
+      "rows": [
+        {
+          "tower": "3",
+          "source": "ilove",
+          "corner": [
+            1,
+            -1
+          ],
+          "nominal": [
+            -28.6,
+            -41.4
+          ],
+          "observations": [
+            [
+              681,
+              670
+            ],
+            [
+              680,
+              780
+            ]
+          ],
+          "pixelUncertainty": 3,
+          "note": "front face right corner beside wall return",
+          "predictedX": [
+            663.4079232844524,
+            664.0599711009759
+          ],
+          "observedMinusPredicted": [
+            17.59207671554759,
+            15.940028899024128
+          ],
+          "normal": [
+            0.9880641276677019,
+            0.154043109603329
+          ],
+          "b": -32.76878260272204,
+          "crossTrackM": 1.8672361861520557,
+          "planeOffsetPixelOnly": [
+            -33.20448082084365,
+            -32.33233428237226
+          ]
+        },
+        {
+          "tower": "3",
+          "source": "PSE",
+          "corner": [
+            1,
+            -1
+          ],
+          "nominal": [
+            -28.6,
+            -41.4
+          ],
+          "observations": [
+            [
+              558,
+              304
+            ],
+            [
+              558,
+              332
+            ]
+          ],
+          "pixelUncertainty": 4,
+          "note": "conditional pink vertical at the wall turn; scaffolding/blur",
+          "predictedX": [
+            578.9083046812248,
+            579.1508200761596
+          ],
+          "observedMinusPredicted": [
+            -20.908304681224763,
+            -21.15082007615956
+          ],
+          "normal": [
+            0.1409577488689714,
+            0.9900156125202229
+          ],
+          "b": -56.617372211717196,
+          "crossTrackM": -11.59933423572739,
+          "planeOffsetPixelOnly": [
+            -58.579495424201156,
+            -54.64085139437441
+          ]
+        },
+        {
+          "tower": "2",
+          "source": "PWest",
+          "corner": [
+            -1,
+            1
+          ],
+          "nominal": [
+            -41.4,
+            41.4
+          ],
+          "observations": [
+            [
+              210,
+              323
+            ],
+            [
+              211,
+              373
+            ]
+          ],
+          "pixelUncertainty": 3,
+          "note": "between the two decorated faces",
+          "predictedX": [
+            206.52235360845063,
+            204.05912733698054
+          ],
+          "observedMinusPredicted": [
+            3.4776463915493707,
+            6.940872663019462
+          ],
+          "normal": [
+            -0.4409400672745634,
+            -0.897536549156581
+          ],
+          "b": -17.716645411650006,
+          "crossTrackM": 1.1864489382655172,
+          "planeOffsetPixelOnly": [
+            -18.451249723989235,
+            -16.981988413437932
+          ]
+        },
+        {
+          "tower": "2",
+          "source": "wiki",
+          "corner": [
+            -1,
+            1
+          ],
+          "nominal": [
+            -41.4,
+            41.4
+          ],
+          "observations": [
+            [
+              1601,
+              620
+            ],
+            [
+              1593,
+              720
+            ]
+          ],
+          "pixelUncertainty": 4,
+          "note": "right edge of rear straight face adjoining shadow; partly occluded",
+          "predictedX": [
+            1596.2028232910136,
+            1590.4634210050726
+          ],
+          "observedMinusPredicted": [
+            4.797176708986399,
+            2.5365789949273676
+          ],
+          "normal": [
+            -0.6823995835607155,
+            0.7309793487891173
+          ],
+          "b": 59.06512322847284,
+          "crossTrackM": 0.5512354291897665,
+          "planeOffsetPixelOnly": [
+            58.46761652895708,
+            59.661942642008455
+          ]
+        },
+        {
+          "tower": "0",
+          "source": "PWest",
+          "corner": [
+            -1,
+            1
+          ],
+          "nominal": [
+            -82.9,
+            24.5
+          ],
+          "observations": [
+            [
+              378,
+              334
+            ],
+            [
+              378,
+              383
+            ]
+          ],
+          "pixelUncertainty": 3,
+          "note": "outer tower turn between two decorated faces",
+          "predictedX": [
+            358.62331233423487,
+            356.4681111617105
+          ],
+          "observedMinusPredicted": [
+            19.376687665765132,
+            21.53188883828949
+          ],
+          "normal": [
+            -0.48689438212101027,
+            -0.8734608523906494
+          ],
+          "b": 23.438768287764447,
+          "crossTrackM": 4.475014893503602,
+          "planeOffsetPixelOnly": [
+            22.704393631028495,
+            24.17308971868931
+          ]
+        },
+        {
+          "tower": "0",
+          "source": "wiki",
+          "corner": [
+            -1,
+            1
+          ],
+          "nominal": [
+            -82.9,
+            24.5
+          ],
+          "observations": [
+            [
+              1679,
+              615
+            ],
+            [
+              1673,
+              680
+            ]
+          ],
+          "pixelUncertainty": 4,
+          "note": "far outer edge beside scaffolding; conditional",
+          "predictedX": [
+            1691.7858459777838,
+            1687.38786785133
+          ],
+          "observedMinusPredicted": [
+            -12.785845977783765,
+            -14.38786785132993
+          ],
+          "normal": [
+            -0.6544190057448189,
+            0.7561321081133657
+          ],
+          "b": 70.50091949156123,
+          "crossTrackM": -2.275652733461726,
+          "planeOffsetPixelOnly": [
+            69.91914088655733,
+            71.08190946958757
+          ]
+        },
+        {
+          "tower": "5",
+          "source": "ilove",
+          "corner": [
+            1,
+            -1
+          ],
+          "nominal": [
+            41.4,
+            -41.4
+          ],
+          "observations": [
+            [
+              1275,
+              665
+            ],
+            [
+              1273,
+              775
+            ]
+          ],
+          "pixelUncertainty": 3,
+          "note": "right edge of front panel wall; adjoining wing",
+          "predictedX": [
+            1269.1797351905427,
+            1266.114976664066
+          ],
+          "observedMinusPredicted": [
+            5.820264809457285,
+            6.885023335933965
+          ],
+          "normal": [
+            0.9218847684664991,
+            -0.3874641579158894
+          ],
+          "b": 54.90600568224793,
+          "crossTrackM": 0.6989601300170492,
+          "planeOffsetPixelOnly": [
+            54.5196912854112,
+            55.29125083150605
+          ]
+        }
+      ],
+      "pairs": {
+        "3": {
+          "angleDeg": 73.0354251994062,
+          "conditionalCorner": [
+            -24.799219862944458,
+            -53.65746694731519
+          ],
+          "deltaFromRCP": [
+            3.8007801370555434,
+            -12.257466947315194
+          ],
+          "pixelOnlyMin": [
+            -25.46120245833234,
+            -55.88386296170729
+          ],
+          "pixelOnlyMax": [
+            -24.154668724463495,
+            -51.40013845441173
+          ],
+          "conditionalCentreIfWidthFixed": [
+            -31.19921986294446,
+            -47.257466947315194
+          ]
+        },
+        "2": {
+          "angleDeg": 69.19531725216719,
+          "conditionalCorner": [
+            -42.857026633834444,
+            40.793910457648856
+          ],
+          "deltaFromRCP": [
+            -1.4570266338344453,
+            -0.6060895423511425
+          ],
+          "pixelOnlyMin": [
+            -43.97144751466705,
+            40.01005492119456
+          ],
+          "pixelOnlyMax": [
+            -41.744479541161226,
+            41.57607343002369
+          ],
+          "conditionalCentreIfWidthFixed": [
+            -36.457026633834445,
+            34.39391045764886
+          ]
+        },
+        "0": {
+          "angleDeg": 70.01227245718778,
+          "conditionalCorner": [
+            -84.3854858333351,
+            20.204741458917194
+          ],
+          "deltaFromRCP": [
+            -1.4854858333350904,
+            -4.295258541082806
+          ],
+          "pixelOnlyMin": [
+            -85.54543293906305,
+            19.394776561978446
+          ],
+          "pixelOnlyMax": [
+            -83.22688681825613,
+            21.012884131494733
+          ],
+          "conditionalCentreIfWidthFixed": [
+            -79.1854858333351,
+            15.004741458917195
+          ]
+        }
+      }
+    },
+    "beforeRCPRefit": {
+      "rows": [
+        {
+          "tower": "3",
+          "source": "ilove",
+          "corner": [
+            1,
+            -1
+          ],
+          "nominal": [
+            -28.6,
+            -41.4
+          ],
+          "observations": [
+            [
+              681,
+              670
+            ],
+            [
+              680,
+              780
+            ]
+          ],
+          "pixelUncertainty": 3,
+          "note": "front face right corner beside wall return",
+          "predictedX": [
+            699.4765114745779,
+            699.0812735830274
+          ],
+          "observedMinusPredicted": [
+            -18.476511474577933,
+            -19.081273583027382
+          ],
+          "normal": [
+            0.998852084256816,
+            0.0479010832426036
+          ],
+          "b": -32.97550538451661,
+          "crossTrackM": -2.4252309285278777,
+          "planeOffsetPixelOnly": [
+            -33.433984954049116,
+            -32.51670749417141
+          ]
+        },
+        {
+          "tower": "3",
+          "source": "PSE",
+          "corner": [
+            1,
+            -1
+          ],
+          "nominal": [
+            -28.6,
+            -41.4
+          ],
+          "observations": [
+            [
+              558,
+              304
+            ],
+            [
+              558,
+              332
+            ]
+          ],
+          "pixelUncertainty": 4,
+          "note": "conditional pink vertical at the wall turn; scaffolding/blur",
+          "predictedX": [
+            578.7952673121883,
+            579.9141479923126
+          ],
+          "observedMinusPredicted": [
+            -20.795267312188344,
+            -21.914147992312564
+          ],
+          "normal": [
+            0.13398218864002504,
+            0.9909837400922522
+          ],
+          "b": -56.72594535032615,
+          "crossTrackM": -11.867327915402193,
+          "planeOffsetPixelOnly": [
+            -58.687907874516725,
+            -54.74806037144094
+          ]
+        },
+        {
+          "tower": "2",
+          "source": "PWest",
+          "corner": [
+            -1,
+            1
+          ],
+          "nominal": [
+            -41.4,
+            41.4
+          ],
+          "observations": [
+            [
+              210,
+              323
+            ],
+            [
+              211,
+              373
+            ]
+          ],
+          "pixelUncertainty": 3,
+          "note": "between the two decorated faces",
+          "predictedX": [
+            225.22258772474555,
+            223.9104622052979
+          ],
+          "observedMinusPredicted": [
+            -15.222587724745551,
+            -12.910462205297904
+          ],
+          "normal": [
+            -0.48464581569335,
+            -0.8747104854355683
+          ],
+          "b": -19.888050789070803,
+          "crossTrackM": -3.739373461742968,
+          "planeOffsetPixelOnly": [
+            -20.739131064103447,
+            -19.036912009176717
+          ]
+        },
+        {
+          "tower": "2",
+          "source": "wiki",
+          "corner": [
+            -1,
+            1
+          ],
+          "nominal": [
+            -41.4,
+            41.4
+          ],
+          "observations": [
+            [
+              1601,
+              620
+            ],
+            [
+              1593,
+              720
+            ]
+          ],
+          "pixelUncertainty": 4,
+          "note": "right edge of rear straight face adjoining shadow; partly occluded",
+          "predictedX": [
+            1578.997936057122,
+            1576.0716010820431
+          ],
+          "observedMinusPredicted": [
+            22.002063942878067,
+            16.928398917956883
+          ],
+          "normal": [
+            -0.6761485576815159,
+            0.7367653140215042
+          ],
+          "b": 61.55647997803433,
+          "crossTrackM": 3.0618456895292994,
+          "planeOffsetPixelOnly": [
+            60.93230517673396,
+            62.18009318681288
+          ]
+        },
+        {
+          "tower": "0",
+          "source": "PWest",
+          "corner": [
+            -1,
+            1
+          ],
+          "nominal": [
+            -82.9,
+            24.5
+          ],
+          "observations": [
+            [
+              378,
+              334
+            ],
+            [
+              378,
+              383
+            ]
+          ],
+          "pixelUncertainty": 3,
+          "note": "outer tower turn between two decorated faces",
+          "predictedX": [
+            361.0329420094865,
+            359.97214639002965
+          ],
+          "observedMinusPredicted": [
+            16.967057990513524,
+            18.02785360997035
+          ],
+          "normal": [
+            -0.5306090803821852,
+            -0.8476166608886189
+          ],
+          "b": 27.718697243473628,
+          "crossTrackM": 4.497812671561633,
+          "planeOffsetPixelOnly": [
+            26.868216964805526,
+            28.569106096987696
+          ]
+        },
+        {
+          "tower": "0",
+          "source": "wiki",
+          "corner": [
+            -1,
+            1
+          ],
+          "nominal": [
+            -82.9,
+            24.5
+          ],
+          "observations": [
+            [
+              1679,
+              615
+            ],
+            [
+              1673,
+              680
+            ]
+          ],
+          "pixelUncertainty": 4,
+          "note": "far outer edge beside scaffolding; conditional",
+          "predictedX": [
+            1670.964912932581,
+            1668.5491373581765
+          ],
+          "observedMinusPredicted": [
+            8.035087067419,
+            4.450862641823505
+          ],
+          "normal": [
+            -0.650797012723588,
+            0.7592517686710083
+          ],
+          "b": 73.63279730372776,
+          "crossTrackM": 1.0800566165026027,
+          "planeOffsetPixelOnly": [
+            73.02166584466983,
+            74.24327637805717
+          ]
+        },
+        {
+          "tower": "5",
+          "source": "ilove",
+          "corner": [
+            1,
+            -1
+          ],
+          "nominal": [
+            41.4,
+            -41.4
+          ],
+          "observations": [
+            [
+              1275,
+              665
+            ],
+            [
+              1273,
+              775
+            ]
+          ],
+          "pixelUncertainty": 3,
+          "note": "right edge of front panel wall; adjoining wing",
+          "predictedX": [
+            1227.1585731053715,
+            1225.7251489433852
+          ],
+          "observedMinusPredicted": [
+            47.84142689462851,
+            47.27485105661481
+          ],
+          "normal": [
+            0.9528635173034775,
+            -0.30339927058588234
+          ],
+          "b": 58.19914450557576,
+          "crossTrackM": 6.18986508695626,
+          "planeOffsetPixelOnly": [
+            57.76436196031305,
+            58.63340346500449
+          ]
+        }
+      ],
+      "pairs": {
+        "3": {
+          "angleDeg": 79.55465053271398,
+          "conditionalCorner": [
+            -30.465826503925815,
+            -53.123038357523576
+          ],
+          "deltaFromRCP": [
+            -1.8658265039258133,
+            -11.723038357523578
+          ],
+          "pixelOnlyMin": [
+            -30.946268053893355,
+            -55.38691868579294
+          ],
+          "pixelOnlyMax": [
+            -29.9948355389422,
+            -50.83078104437828
+          ],
+          "conditionalCentreIfWidthFixed": [
+            -36.86582650392582,
+            -46.72303835752358
+          ]
+        },
+        "2": {
+          "angleDeg": 71.53267576137239,
+          "conditionalCorner": [
+            -41.319017636046034,
+            45.630114717403
+          ],
+          "deltaFromRCP": [
+            0.08098236395396441,
+            4.230114717403005
+          ],
+          "pixelOnlyMin": [
+            -42.512492390379464,
+            44.743660351187586
+          ],
+          "pixelOnlyMax": [
+            -40.12722988807233,
+            46.51469418579249
+          ],
+          "conditionalCentreIfWidthFixed": [
+            -34.919017636046036,
+            39.230114717403005
+          ]
+        },
+        "0": {
+          "angleDeg": 72.6483373790942,
+          "conditionalCorner": [
+            -87.43691069973612,
+            22.03368857189882
+          ],
+          "deltaFromRCP": [
+            -4.5369106997361115,
+            -2.4663114281011786
+          ],
+          "pixelOnlyMin": [
+            -88.67079793412934,
+            21.119304512282948
+          ],
+          "pixelOnlyMax": [
+            -86.20419827941538,
+            22.946061002822013
+          ],
+          "conditionalCentreIfWidthFixed": [
+            -82.23691069973611,
+            16.833688571898822
+          ]
+        }
+      }
+    }
+  },
+  "engineeringFigure": {
+    "source": "https://online.fliphtml5.com/gsfeu/dhep/files/large/47.webp?1586010498",
+    "mainDiameterPx": 180,
+    "mainDiameterM": 54.9,
+    "horizontalScalePxM": 3.278688524590164,
+    "rows": [
+      {
+        "tower": "left-inner",
+        "feature": "eave",
+        "leftPx": 858,
+        "rightPx": 910,
+        "widthM": 15.86,
+        "pixelOnlyWidthM": [
+          14.321739130434784,
+          17.468181818181815
+        ]
+      },
+      {
+        "tower": "right-inner",
+        "feature": "eave",
+        "leftPx": 1088,
+        "rightPx": 1141,
+        "widthM": 16.165,
+        "pixelOnlyWidthM": [
+          14.620108695652174,
+          17.780113636363634
+        ]
+      },
+      {
+        "tower": "left-inner",
+        "feature": "hall",
+        "leftPx": 862,
+        "rightPx": 903,
+        "widthM": 12.504999999999999,
+        "pixelOnlyWidthM": [
+          11.03967391304348,
+          14.036931818181817
+        ]
+      },
+      {
+        "tower": "right-inner",
+        "feature": "hall",
+        "leftPx": 1096,
+        "rightPx": 1137,
+        "widthM": 12.504999999999999,
+        "pixelOnlyWidthM": [
+          11.03967391304348,
+          14.036931818181817
+        ]
+      },
+      {
+        "tower": "left-outer",
+        "feature": "eave",
+        "leftPx": 725,
+        "rightPx": 756,
+        "widthM": 9.455,
+        "pixelOnlyWidthM": [
+          8.055978260869566,
+          10.917613636363635
+        ]
+      },
+      {
+        "tower": "right-outer",
+        "feature": "eave",
+        "leftPx": 1238,
+        "rightPx": 1273,
+        "widthM": 10.674999999999999,
+        "pixelOnlyWidthM": [
+          9.24945652173913,
+          12.165340909090908
+        ]
+      },
+      {
+        "tower": "left-outer",
+        "feature": "hall",
+        "leftPx": 730,
+        "rightPx": 753,
+        "widthM": 7.015,
+        "pixelOnlyWidthM": [
+          5.669021739130435,
+          8.42215909090909
+        ]
+      },
+      {
+        "tower": "right-outer",
+        "feature": "hall",
+        "leftPx": 1242,
+        "rightPx": 1268,
+        "widthM": 7.93,
+        "pixelOnlyWidthM": [
+          6.564130434782609,
+          9.357954545454545
+        ]
+      }
+    ]
+  },
+  "panelConditional": [
+    {
+      "tower": "3",
+      "source": "ilove",
+      "y": 700,
+      "wallX": [
+        548,
+        681
+      ],
+      "openingX": [
+        576,
+        661
+      ],
+      "edgeUncertaintyPx": [
+        4,
+        3
+      ],
+      "widthIfOpening7M": 10.952941176470588,
+      "pixelOnlyWidthIfOpening7M": [
+        9.615384615384615,
+        12.49367088607595
+      ]
+    },
+    {
+      "tower": "5",
+      "source": "ilove",
+      "y": 700,
+      "wallX": [
+        1154,
+        1275
+      ],
+      "openingX": [
+        1175,
+        1255
+      ],
+      "edgeUncertaintyPx": [
+        3,
+        2
+      ],
+      "widthIfOpening7M": 10.5875,
+      "pixelOnlyWidthIfOpening7M": [
+        9.583333333333334,
+        11.697368421052632
+      ]
+    },
+    {
+      "tower": "7",
+      "source": "ilove",
+      "y": 700,
+      "wallX": [
+        1431,
+        1510
+      ],
+      "openingX": [
+        1447,
+        1495
+      ],
+      "edgeUncertaintyPx": [
+        4,
+        2
+      ],
+      "widthIfOpening7M": 11.520833333333334,
+      "pixelOnlyWidthIfOpening7M": [
+        9.557692307692308,
+        13.840909090909092
+      ]
+    }
+  ],
+  "satelliteRoofCentresRelativeToMain": {
+    "S2025": {
+      "3": [
+        -35.64001402789581,
+        -44.01159627031578
+      ],
+      "2": [
+        -34.85843477289809,
+        33.91061485096436
+      ],
+      "0": [
+        -75.71393957541358,
+        15.420682761304125
+      ]
+    },
+    "S2023": {
+      "3": [
+        -36.147689108609256,
+        -45.46660848034386
+      ],
+      "2": [
+        -37.18890915014386,
+        35.66178642255979
+      ],
+      "0": [
+        -76.72056339374055,
+        15.96537397019708
+      ]
+    },
+    "S2020": {
+      "3": [
+        -37.26195740694876,
+        -40.80504404812087
+      ],
+      "2": [
+        -34.25976214377071,
+        36.42828996196708
+      ],
+      "0": [
+        -78.13151143593132,
+        17.19935335896716
+      ]
+    },
+    "S2023alt": {
+      "3": [
+        -36.846204145151155,
+        -39.26621915508499
+      ],
+      "2": [
+        -36.69864225430153,
+        35.744408693473964
+      ],
+      "0": [
+        -75.22705195513839,
+        20.35370347785816
+      ]
+    }
+  }
+}
