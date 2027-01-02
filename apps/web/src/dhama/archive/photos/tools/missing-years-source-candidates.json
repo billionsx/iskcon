@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "law": [
+    "11.1",
+    "3.7"
+  ],
+  "source": "apps/web/src/dhama/persons/content/prabhupada/photos.json",
+  "scope": "Candidates outside the current 11138 CT archive; no media access or permission change",
+  "years": [
+    {
+      "year": 1966,
+      "existingPublishedCt": 0,
+      "candidates": [
+        {
+          "source": "https://images.bbtmedia.com/node/28955",
+          "sourceLabel": "Scan 14627 1 1",
+          "description": "Śrīla Prabhupāda under the tree at Tompkins Square Park, October 1966",
+          "precision": "month",
+          "status": "previously observed BBT text title; no CT code association or owned inventory verified"
+        }
+      ]
+    },
+    {
+      "year": 1967,
+      "existingPublishedCt": 0,
+      "candidates": [
+        {
+          "id": "W027",
+          "source": "https://commons.wikimedia.org/wiki/File:Prabhupada%27s_arrival_in_San_Francisco,_January_17,_1967.jpg",
+          "sourceDate": "1967-01-17",
+          "precision": "day",
+          "status": "filename and project own metadata only; previous source audit and own original inventory unresolved"
+        },
+        {
+          "id": "W028",
+          "source": "https://commons.wikimedia.org/wiki/File:Prabhupada%27s_arrival_in_San_Francisco_1967.jpg",
+          "sourceDate": "1967",
+          "precision": "year",
+          "status": "filename and project own metadata only; no exact day inferred"
+        },
+        {
+          "id": "W007",
+          "source": "https://commons.wikimedia.org/wiki/File:Bhaktivedanta_Swami_with_Jagannath_in_Golden_Gate_Park,_February_1967.jpg",
+          "sourceDate": "1967-02",
+          "precision": "month",
+          "status": "filename and project own metadata only; no exact day inferred"
+        }
+      ]
+    },
+    {
+      "year": 1970,
+      "existingPublishedCt": 0,
+      "candidates": [],
+      "status": "existing photos.json dates table includes 1970, but no frame mapping established from this file alone"
+    }
+  ],
+  "notImported": true
+}
