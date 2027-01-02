@@ -1,0 +1,16 @@
+  окно place-puri: 131…769 из 900
+
+══ /ru/gaurakishora-das-babaji 1440 · экранов 24.7 · находок 1 · 43 с
+  слово разорвано посередине: 1
+    b-pl-ties > LI ×1 | Бхактисиддхант / а Сарасвати
+  окно place-puri: 131…769 из 900
+  просмотр снимка: снимок 1337×900, сведения 1080·64·1420·383
+
+══ /tovp 1440 · экранов 23.9 · находок 2 · 44 с
+  снимок мягкий: 2
+    /media/persona/tovp/look-1440.webp ×1 | b-pl-tv-look > IMG 0.83
+    /media/persona/tovp/film-23-1440.webp ×1 | b-pl-tv-film > IMG 0.92
+  помеха: картинок без снимка 2 (/media/persona/tovp/film-24-1152.webp грузится, /media/persona/tovp/river-1440.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 131…769 из 900
+
+══ /ru/praudha-maya 1440 · экранов 28.1 · находок 0 · 50 с
