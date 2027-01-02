@@ -1,0 +1,16 @@
+
+══ /ru/disciples 390 · экранов 6.5 · находок 1 · 13 с
+  предлог в конце строки: 1
+     > total ×1 | 4 794 имени в / порядке посвящений
+
+══ /ru/acharya-books 390 · экранов 10.3 · находок 0 · 14 с
+
+══ /ru/srila-prabhupada/photos 390 · экранов 2.7 · находок 3 · 8 с
+  нет поля у края: 2
+    ph-library > B ×6 | 1965
+    ph-library > SMALL ×6 | Батлер, Пенсильвания
+  пустота: 1
+    после «ph-library > ph-toolbar» ×1 | 663 точек, дальше «ph-library > BUTTON» [снизу ph-library:64; сверху ; внутри ]
+  помеха: картинок без снимка 13 (/media/sp-archive/small/ct18-196.webp грузится, /media/sp-archive/small/ct18-197.webp грузится, /media/sp-archive/small/ct18-198.webp грузится, /media/sp-archive/small/ct18-199.webp грузится, /media/sp-archive/small/ct51-002.webp грузится); с сайта не пришло 0 ()
+
+══ /ru/prabhupada-books 390 · экранов 8.0 · находок 0 · 13 с
