@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent metadata-only CC ordinary-index check. Not the textual comparator."""
+"""Independent CC ordinary-index check. Optional local prior-revision equality; no text output."""
 import argparse, collections, gzip, hashlib, json, re, sys
 from pathlib import Path
 PARTS=("adi","madhya","antya")
@@ -105,12 +105,150 @@ def compare(refs,counts,base_ids,compiled_names,toc,through,chapter_refs):
             elif chapter_refs[key]!=expected_refs:add("chapter_ref_order",key)
     return {"through":through,"chapters":len(refs),"records":len(expected),"numbered":sum(counts.values()),"groups":sum("-" in x for x in expected),"index_errors":errors,
             "scope":"index metadata only; require actual #107 text/layer/intro/commentary/search verification separately"}
+ADI_ACCEPTED_REV="ea7bfab716"  # main 057a4c89, immutable RU Adi revision
+
+def revision_hash(root):
+    """Same sorted JSON hash as compile.py; stream per file, never output values."""
+    paths=sorted((p.relative_to(root).as_posix()[:-5],p) for p in root.rglob("*.json") if p.is_file())
+    if not paths:raise ValueError("empty revision")
+    h=hashlib.sha256();h.update(b"{")
+    for i,(k,p) in enumerate(paths):
+        if i:h.update(b", ")
+        h.update(json.dumps(k,ensure_ascii=False).encode("utf-8"));h.update(b": ")
+        for chunk in json.JSONEncoder(ensure_ascii=False,sort_keys=True).iterencode(json.loads(p.read_text(encoding="utf-8"))):
+            h.update(chunk.encode("utf-8"))
+    h.update(b"}");return h.hexdigest()[:10]
+
+def compare_previous_adi(previous,compiled,refs):
+    """Compare accepted numbered Adi plus named supplements, no text in results."""
+    errors={}
+    def add(kind,key):errors.setdefault(kind,[]).append(key)
+    def same_json(a,b):return json.dumps(a,ensure_ascii=False,sort_keys=True)==json.dumps(b,ensure_ascii=False,sort_keys=True)
+    def obj(root,key):
+        path=root/(key+".json")
+        if not path.is_file():
+            add("missing_"+("previous" if root==previous else "compiled"),key)
+            return None
+        item=json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(item,dict):add("invalid_object",key);return None
+        return item
+    adi={k:v for k,v in refs.items() if k.startswith("adi.")}
+    madhya=refs.get("madhya.1")
+    if not adi or not madhya:raise ValueError("previous Adi verification requires cumulative Madhya")
+    verse_ids=[r for rs in adi.values() for r in rs];last,first=verse_ids[-1],madhya[0]
+    for ref in verse_ids:
+        key="v/"+ref;old,new=obj(previous,key),obj(compiled,key)
+        if old is None or new is None:continue
+        if ref==last:
+            if "next" not in old or old["next"] is not None or new.get("next")!=first:
+                add("boundary_next",ref)
+            old={k:v for k,v in old.items() if k!="next"}
+            new={k:v for k,v in new.items() if k!="next"}
+        if not same_json(old,new):add("verse_changed",ref)
+    def sections(root,kind):
+        result=set()
+        for p in (root/kind).glob("adi.*.json"):
+            if not p.is_file():continue
+            if not re.fullmatch(r"adi\.[a-z0-9_-]+",p.stem):raise ValueError("invalid Adi section path")
+            result.add(p.stem)
+        return result
+    for kind in ("l","c"):
+        old_keys,new_keys=sections(previous,kind),sections(compiled,kind)
+        for ch in sorted(old_keys-new_keys):add("section_removed",f"{kind}/{ch}")
+        for ch in sorted(new_keys-old_keys):add("section_added",f"{kind}/{ch}")
+        for ch in sorted(set(adi)-old_keys):add("numbered_previous_missing",f"{kind}/{ch}")
+        for ch in sorted(set(adi)-new_keys):add("numbered_compiled_missing",f"{kind}/{ch}")
+        for ch in sorted(old_keys&new_keys):
+            key=f"{kind}/{ch}";old,new=obj(previous,key),obj(compiled,key)
+            if old is not None and new is not None and not same_json(old,new):add("section_changed",key)
+    old_toc,new_toc=obj(previous,"toc"),obj(compiled,"toc")
+    if old_toc is not None and new_toc is not None:
+        if not same_json({k:v for k,v in old_toc.items() if k!="divisions"},{k:v for k,v in new_toc.items() if k!="divisions"}):add("toc_book_changed","toc")
+        def adi_group(toc,side):
+            div=toc.get("divisions",[])
+            slugs=[g.get("slug") for g in div]
+            if (side=="previous" and slugs!=["adi"]) or (side=="compiled" and slugs[:2]!=["adi","madhya"]):
+                add("toc_prefix",side)
+            matches=[g for g in div if g.get("slug")=="adi"]
+            if len(matches)!=1:add("toc_adi_missing_or_duplicate",side);return None
+            return matches[0]
+        ga,gb=adi_group(old_toc,"previous"),adi_group(new_toc,"compiled")
+        if ga is not None and gb is not None:
+            if not same_json({k:v for k,v in ga.items() if k!="chapters"},{k:v for k,v in gb.items() if k!="chapters"}):add("toc_adi_changed","adi")
+            def chapter_rows(g,side):
+                order=[];rows={}
+                for row in g.get("chapters",[]):
+                    k=row.get("id","")
+                    if not isinstance(k,str) or not re.fullmatch(r"cc\.adi\.[a-z0-9_-]+",k):raise ValueError("invalid Adi chapter ID")
+                    if k in rows:add("toc_duplicate",k)
+                    order.append(k);rows[k]=row
+                return order,rows
+            oa,ra=chapter_rows(ga,"previous");ob,rb=chapter_rows(gb,"compiled")
+            if oa!=ob:add("toc_order_changed","adi")
+            numbered=lambda k:bool(re.fullmatch(r"cc\.adi\.\d+",k))
+            for k in sorted(set(ra)-set(rb)):
+                if numbered(k):add("toc_section_removed",k)
+            for k in sorted(set(rb)-set(ra)):
+                if numbered(k):add("toc_section_added",k)
+            for k in sorted(set(ra)&set(rb)):
+                if numbered(k) and not same_json(ra[k],rb[k]):add("toc_section_changed",k)
+            # A named supplement remains a review item when relocated, even if
+            # row and local payload survive byte-for-byte semantically unchanged.
+            by_id=collections.defaultdict(list)
+            for g in new_toc.get("divisions",[]):
+                slug=g.get("slug")
+                if slug not in PARTS:continue
+                for row in g.get("chapters",[]):
+                    k=row.get("id","")
+                    m=re.fullmatch(r"cc\.(adi|madhya|antya)\.([a-z0-9_-]+)",k) if isinstance(k,str) else None
+                    if m and not m[2].isdigit():by_id[k].append((slug,row))
+            def equal_except_id(a,b,old_id,new_id):
+                if old_id==new_id:return same_json(a,b)
+                return isinstance(a,dict) and isinstance(b,dict) and a.get("id")==old_id and b.get("id")==new_id and same_json({k:v for k,v in a.items() if k!="id"},{k:v for k,v in b.items() if k!="id"})
+            def supplement_equal(k,target,row):
+                same=equal_except_id(ra[k],row,k,target)
+                # l is required, c only if it was present in the accepted revision.
+                for kind in ("l","c"):
+                    before=previous/(kind+"/"+k[3:]+".json")
+                    after=compiled/(kind+"/"+target[3:]+".json")
+                    if kind=="c" and not before.is_file() and not after.is_file():continue
+                    if not before.is_file() or not after.is_file():same=False;continue
+                    if not equal_except_id(json.loads(before.read_text(encoding="utf-8")),json.loads(after.read_text(encoding="utf-8")),k,target):same=False
+                return same
+            for k in sorted(v for v in ra if not numbered(v)):
+                matches=by_id.get(k,[])
+                if not matches:
+                    # Compiler groups root-level front/back matter with the nearest
+                    # included part. Same suffix is only a candidate until exact
+                    # TOC and every expected payload match except their scoped ID.
+                    suffix=k.split(".")[-1]
+                    candidates=[(target,g,row) for p in PARTS[1:] for target in (f"cc.{p}.{suffix}",) for g,row in by_id.get(target,[])]
+                    if len(candidates)>1:add("supplement_rekey_ambiguous",k)
+                    elif candidates:
+                        target,slug,row=candidates[0]
+                        if slug==target.split(".")[1] and supplement_equal(k,target,row):add("supplement_rekeyed_unchanged",k+" -> "+target)
+                        else:add("supplement_rekey_candidate_changed",k+" -> "+target)
+                    else:add("supplement_lost",k)
+                    continue
+                if len(matches)>1:add("supplement_duplicate",k);continue
+                slug,row=matches[0];same=supplement_equal(k,k,row)
+                if not same:add("supplement_changed",k)
+                if slug!="adi" and same:add("supplement_moved_unchanged",k)
+                elif slug!="adi":add("supplement_moved_changed",k)
+            for k in sorted(v for v in rb if not numbered(v) and v not in ra):
+                add("supplement_added",k)
+    return {"compared_numbered_chapters":len(adi),"compared_verse_refs":len(verse_ids),
+            "allowed_next":{"ref":last,"from":None,"to":first},
+            "errors":{k:{"count":len(v),"ids":v} for k,v in sorted(errors.items())},
+            "scope":"prior revision preservation only; named supplements/moves require review, index shards rebuilt separately"}
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("base",type=Path,help="existing private CC export .json.gz or .json")
     p.add_argument("compiled",type=Path,help="existing compiled revision directory")
     p.add_argument("maps",type=Path,help="directory containing all 3 pinned ordinary-index maps")
     p.add_argument("--through",choices=PARTS,required=True)
+    p.add_argument("--previous-adi",type=Path,help="optional local copy of accepted RU Adi revision ea7bfab716")
     a=p.parse_args()
     try:
         refs,counts=load_maps(a.maps,a.through)
@@ -121,8 +259,14 @@ def main():
         if not (a.compiled/"v").is_dir():raise ValueError("compiled v directory missing")
         files=[v.stem for v in (a.compiled/"v").glob("*.json") if v.is_file()]
         result=compare(refs,counts,ids,files,toc,a.through,read_chapter_refs(a.compiled,refs))
+        if a.previous_adi is not None:
+            if a.through=="adi":raise ValueError("previous Adi verification requires cumulative Madhya")
+            if revision_hash(a.previous_adi)!=ADI_ACCEPTED_REV:raise ValueError("previous Adi revision not verified")
+            result["previous_adi"]=compare_previous_adi(a.previous_adi,a.compiled,refs)
+            result["previous_adi"]["verified_revision"]=ADI_ACCEPTED_REV
+            result["scope"]="index metadata and local prior-Adi payload equality; require actual #107 text/layer/intro/commentary/search verification separately"
         print(json.dumps(result,ensure_ascii=False,indent=2))
-        return 1 if result["index_errors"] else 0
+        return int(bool(result["index_errors"] or result.get("previous_adi",{}).get("errors")))
     except (OSError,ValueError,KeyError,TypeError,AttributeError) as e:
         # Avoid emitting source payloads from parser errors.
         print("unverified metadata input: "+type(e).__name__,file=sys.stderr)

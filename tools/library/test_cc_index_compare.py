@@ -50,6 +50,88 @@ with tempfile.TemporaryDirectory() as tmp:
  assert m.read_chapter_refs(root,{"adi.1":[],"adi.2":[]})=={"l/adi.1":["adi.1.1","adi.1.2-3"],"c/adi.1":["adi.1.1",None],"l/adi.2":None}
 print("3 exact prefixes, 7 negative groups, 3 unknown revision refusals, 1 malformed map, 8 chapter-order/shape regressions, 1 local scanner")
 
+# Optional prior-release preservation: tiny neutral revision, exact compiler hash.
+import contextlib,copy,io
+from unittest.mock import patch
+def preservation_fixture(root):
+ old=root/"old";new=root/"new";old.mkdir();new.mkdir()
+ refs={"adi.1":["adi.1.1","adi.1.2-3"],"madhya.1":["madhya.1.1"]};counts={"adi.1":3,"madhya.1":1}
+ rr=refs["adi.1"]
+ def verse(k,prev,nxt):return {"ref":k,"translation":"Neutral payload","prev":prev,"next":nxt,"blocks":[["p","Fixture"]]}
+ rows=[verse(rr[0],None,rr[1]),verse(rr[1],rr[0],None)]
+ chapter_l={"id":"cc.adi.1","verses":[{"ref":r,"translation":"Neutral payload"} for r in rr]}
+ chapter_c={"id":"cc.adi.1","verses":[{"ref":r,"blocks":[["p","Fixture"]]} for r in rr]}
+ supplement={"id":"cc.adi.about","blocks":[["p","Neutral appendix"]]}
+ adigroup={"id":"cc.adi","slug":"adi","title_ru":"Neutral Adi","chapters":[{"id":"cc.adi.1","verses":3},{"id":"cc.adi.about","verses":1,"prose":1}]}
+ old_files={"toc":{"name":"Neutral","divisions":[adigroup]},"l/adi.1":chapter_l,"c/adi.1":chapter_c,
+            "l/adi.about":supplement,"v/"+rr[0]:rows[0],"v/"+rr[1]:rows[1],"x":{"units":rr,"starts":["neutral"]},"x/0":{"neutral":[0,1]}}
+ new_files=copy.deepcopy(old_files)
+ new_files["v/"+rr[1]]["next"]=refs["madhya.1"][0]
+ new_files["v/madhya.1.1"]=verse("madhya.1.1",rr[1],None)
+ new_files["toc"]["divisions"].append({"id":"cc.madhya","slug":"madhya","chapters":[{"id":"cc.madhya.1","verses":1}]})
+ for prefix in ("l","c"):new_files[prefix+"/madhya.1"]={"id":"cc.madhya.1","verses":[{"ref":"madhya.1.1"}]}
+ new_files["x"]={"units":[*rr,"madhya.1.1"],"starts":["fixture"]}
+ new_files["x/0"]={"neutral":[0,1,1]}
+ def write(folder,files):
+  for k,v in files.items():
+   p=folder/(k+".json");p.parent.mkdir(exist_ok=True,parents=True);p.write_text(json.dumps(v,ensure_ascii=False))
+ write(old,old_files);write(new,new_files)
+ assert m.revision_hash(old)==hashlib.sha256(json.dumps(old_files,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:10]
+ assert m.revision_hash(new)==hashlib.sha256(json.dumps(new_files,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:10]
+ return old,new,refs,counts,old_files,new_files,write
+def preserve(case):
+ with tempfile.TemporaryDirectory() as tmp:
+  old,new,refs,counts,old_files,new_files,write=preservation_fixture(Path(tmp))
+  if case=="next":new_files["v/adi.1.2-3"]["next"]=None
+  if case=="old_next":old_files["v/adi.1.2-3"]["next"]="adi.1.2-3";write(old,old_files)
+  if case=="body":new_files["v/adi.1.1"]["translation"]="Private sentinel changed"
+  if case=="prev":new_files["v/adi.1.1"]["prev"]="adi.1.2-3"
+  if case=="l":new_files["l/adi.1"]["verses"].reverse()
+  if case=="c":new_files["c/adi.1"]["verses"][0]["blocks"]=[]
+  if case=="missing":(new/"c/adi.1.json").unlink();del new_files["c/adi.1"]
+  if case=="toc":new_files["toc"]["divisions"][0]["chapters"][0]["verses"]=4
+  if case=="named_change":new_files["l/adi.about"]["blocks"]=[]
+  if case in ("named_move","named_move_change","named_duplicate","named_lost"):
+   row=new_files["toc"]["divisions"][0]["chapters"][-1]
+   if case!="named_duplicate":new_files["toc"]["divisions"][0]["chapters"].pop()
+   if case!="named_lost":new_files["toc"]["divisions"][1]["chapters"].append(row)
+   if case=="named_move_change":new_files["l/adi.about"]["blocks"]=[]
+   if case=="named_lost":(new/"l/adi.about.json").unlink();del new_files["l/adi.about"]
+  if case in ("named_rekey","named_rekey_change","named_rekey_ambiguous"):
+   row=new_files["toc"]["divisions"][0]["chapters"].pop()
+   for slug in (("madhya","antya") if case=="named_rekey_ambiguous" else ("madhya",)):
+    target="cc."+slug+".about";candidate={**row,"id":target}
+    group=next((g for g in new_files["toc"]["divisions"] if g["slug"]==slug),None)
+    if group is None:group={"id":"cc."+slug,"slug":slug,"chapters":[]};new_files["toc"]["divisions"].append(group)
+    group["chapters"].append(candidate)
+    new_files["l/"+target[3:]]={**new_files["l/adi.about"],"id":target}
+    if case=="named_rekey_change":new_files["l/"+target[3:]]["blocks"]=[]
+   del new_files["l/adi.about"];(new/"l/adi.about.json").unlink()
+  if case=="named_added":
+   new_files["toc"]["divisions"][0]["chapters"].append({"id":"cc.adi.extra","verses":1,"prose":1})
+   new_files["l/adi.extra"]={"id":"cc.adi.extra","blocks":[["p","New appendix"]]}
+  write(new,new_files)
+  result=m.compare_previous_adi(old,new,refs)
+  assert "Private sentinel" not in json.dumps(result)
+  return result["errors"]
+assert preserve("normal")=={}
+for case,kind in {"next":"boundary_next","old_next":"boundary_next","body":"verse_changed","prev":"verse_changed",
+                  "l":"section_changed","c":"section_changed","missing":"numbered_compiled_missing","toc":"toc_section_changed",
+                  "named_change":"supplement_changed","named_move":"supplement_moved_unchanged","named_move_change":"supplement_moved_changed",
+                  "named_duplicate":"supplement_duplicate","named_lost":"supplement_lost","named_added":"supplement_added",
+                  "named_rekey":"supplement_rekeyed_unchanged","named_rekey_change":"supplement_rekey_candidate_changed","named_rekey_ambiguous":"supplement_rekey_ambiguous"}.items():
+ assert kind in preserve(case),(case,preserve(case))
+with tempfile.TemporaryDirectory() as tmp:
+ root=Path(tmp);old,new,rr,nn,_,_,_=preservation_fixture(root)
+ base=root/"base.json";base.write_text(json.dumps({"verses":[{"id":"cc."+r} for rs in rr.values() for r in rs]}))
+ argv=["cc_index_compare.py",str(base),str(new),str(root),"--through","madhya","--previous-adi",str(old)]
+ with patch.object(m,"load_maps",return_value=(rr,nn)),patch.object(sys,"argv",argv),contextlib.redirect_stdout(io.StringIO()) as out,contextlib.redirect_stderr(io.StringIO()):
+  assert m.main()==2 # unknown synthetic revision refused by real pin
+  with patch.object(m,"ADI_ACCEPTED_REV",m.revision_hash(old)):
+   assert m.main()==0
+   assert json.loads(out.getvalue())["previous_adi"]["errors"]=={}
+print("preserved revision: 1 positive, 17 negative/move cases, exact compiler hash, 2 CLI pin checks")
+
 if len(sys.argv)>1:
  legacy_raw=Path(sys.argv[1]).read_bytes()
  assert hashlib.sha256(legacy_raw).hexdigest()=="6c7f39690d57f60ef75cbbe37a0f297061eba4b2430f2e951c03cf3193e1a415"
