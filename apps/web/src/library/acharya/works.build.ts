@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { footBar, globalBar, localBar, nextBar, type Menu } from "../../dhama/menu/menu";
+import { footBar, globalBar, localBar, type Menu } from "../../dhama/menu/menu";
 import texts from "./texts.json";
 import { missing, unsaid } from "./native";
 import { ACHARYAS, KINDS, MARK, WORKS, goTo, twin, type Text } from "./works";
@@ -50,7 +50,7 @@ export function build(root: string, out: string | null): void {
 <body class="dhs">
 ${globalBar(menu)}${localBar(menu)}
 <main id="top">${MARK.main}</main>
-${nextBar(menu)}${footBar(menu)}
+${footBar(menu)}
 <script src="${js}" defer></script>
 </body>
 </html>

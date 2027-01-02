@@ -1541,7 +1541,15 @@
    "wish"
   ],
   "own": {
-   "line": {"me": "prabhupada", "names": {"disciples": {"en": "The disciples of Śrīla Prabhupāda", "ru": "Ученики Шрилы Прабхупады"}}},
+   "line": {
+    "me": "prabhupada",
+    "names": {
+     "disciples": {
+      "en": "The disciples of Śrīla Prabhupāda",
+      "ru": "Ученики Шрилы Прабхупады"
+     }
+    }
+   },
    "tab": {
     "en": "Ties",
     "ru": "Связи"
@@ -1561,8 +1569,8 @@
     },
     {
      "kind": {
-      "en": "The paramparā continues through the disciples of Śrīla Prabhupāda and the disciples of the disciples",
-      "ru": "Парампара продолжается через учеников Шрилы Прабхупады и учеников учеников"
+      "en": "Disciples and grand-disciples of Śrīla Prabhupāda",
+      "ru": "Ученики и ученики учеников Шрилы Прабхупады"
      },
      "name": {
       "en": "The disciples of Śrīla Prabhupāda",
@@ -1784,7 +1792,8 @@
      "ref": {
       "en": "New Delhi · December 2, 1975",
       "ru": "Нью-Дели · 2 декабря 1975 года"
-     }
+     },
+     "edition": "sp-letters"
     },
     {
      "book": {

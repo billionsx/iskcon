@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "selection": "LCG seed 20270102, 20 distinct codes from sorted 11140 have entries",
+  "source": "https://yoga.krishna.com/sp/_index.pdf#page=1",
+  "count": 20,
+  "matches": 20,
+  "scope": "journal and source URL metadata only, not frame image inspection",
+  "records": [
+    {
+      "code": "ct05-037",
+      "source": "https://vanimedia.org/w/images/f/fb/CT05-037.JPG",
+      "journalRow": 9,
+      "year": "1972",
+      "place": "Paris",
+      "creditedPhotographer": "Bhargava dasa",
+      "scope": "series-range",
+      "result": "range and explicit credit match"
+    },
+    {
+      "code": "ct07-156",
+      "source": "https://vanimedia.org/w/images/9/99/CT07-156.JPG",
+      "journalRow": 17,
+      "year": "1976",
+      "place": "Paris",
+      "creditedPhotographer": "Murali Vadana",
+      "scope": "series-range",
+      "result": "range and explicit credit match"
+    },
+    {
+      "code": "ct09-189",
+      "source": "https://vanimedia.org/w/images/a/a6/CT09-189.JPG",
+      "journalRow": 24,
+      "year": "1972",
+      "place": "New York",
+      "creditedPhotographer": "Bhargava",
+      "scope": "series-range",
+      "result": "range and explicit credit match"
+    },
+    {
+      "code": "ct10-162",
+      "source": "https://vanimedia.org/w/images/b/b2/CT10-162.JPG",
+      "journalRow": 28,
+      "year": "1976",
+      "place": "New York",
+      "creditedPhotographer": "Murali Vadana",
+      "scope": "series-range",
+      "result": "range and explicit credit match"
+    },
+    {
+      "code": "ct18-070",
+      "source": "https://vanimedia.org/w/images/a/a5/CT18-070.JPG",
+      "journalRow": 69,
+      "year": "1972",
+      "place": "Amsterdam",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct24-036",
+      "source": "https://vanimedia.org/w/images/9/91/CT24-036.JPG",
+      "journalRow": 95,
+      "year": "1975",
+      "place": "Philadelphia",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct27-074",
+      "source": "https://vanimedia.org/w/images/b/b8/CT27-074.JPG",
+      "journalRow": 115,
+      "year": "1975",
+      "place": "Hawaii",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct29-206",
+      "source": "https://vanimedia.org/w/images/7/7c/CT29-206.JPG",
+      "journalRow": 131,
+      "year": null,
+      "place": "Tehran",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct32-109",
+      "source": "https://vanimedia.org/w/images/3/32/CT32-109.JPG",
+      "journalRow": 149,
+      "year": "1976",
+      "place": "New Vrindaban",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct33-119",
+      "source": "https://vanimedia.org/w/images/f/ff/CT33-119.JPG",
+      "journalRow": 154,
+      "year": "1976",
+      "place": "New Vrindaban",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct36-017",
+      "source": "https://vanimedia.org/w/images/1/14/CT36-017.JPG",
+      "journalRow": 163,
+      "year": "1975",
+      "place": "Mauritius",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct38-185",
+      "source": "https://vanimedia.org/w/images/2/2c/CT38-185.JPG",
+      "journalRow": 179,
+      "year": "1976",
+      "place": "Washington, D.C.",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct39-003",
+      "source": "https://vanimedia.org/w/images/c/c2/CT39-003.JPG",
+      "journalRow": 180,
+      "year": "1974",
+      "place": "Germany",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct39-013",
+      "source": "https://vanimedia.org/w/images/a/a8/CT39-013.JPG",
+      "journalRow": 180,
+      "year": "1974",
+      "place": "Germany",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct41-024",
+      "source": "https://vanimedia.org/w/images/6/69/CT41-024.JPG",
+      "journalRow": 187,
+      "year": "1975",
+      "place": "Bombay",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct41-201",
+      "source": "https://vanimedia.org/w/images/9/93/CT41-201.JPG",
+      "journalRow": 187,
+      "year": "1975",
+      "place": "Bombay",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct46-077",
+      "source": "https://vanimedia.org/w/images/b/b9/CT46-077.JPG",
+      "journalRow": 220,
+      "year": "1973",
+      "place": "Bombay",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct51-125",
+      "source": "https://vanimedia.org/w/images/8/86/CT51-125.JPG",
+      "journalRow": 248,
+      "year": null,
+      "place": null,
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "raw misc group, date/place left unestablished"
+    },
+    {
+      "code": "ct53-014",
+      "source": "https://vanimedia.org/w/images/a/af/CT53-014.JPG",
+      "journalRow": 254,
+      "year": "1976",
+      "place": "Hyderabad",
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "range matches; initials/donor/no credit not expanded"
+    },
+    {
+      "code": "ct54-103",
+      "source": "https://vanimedia.org/w/images/9/9d/CT54-103.JPG",
+      "journalRow": 266,
+      "year": null,
+      "place": null,
+      "creditedPhotographer": null,
+      "scope": "series-range",
+      "result": "raw misc group, date/place left unestablished"
+    }
+  ]
+}

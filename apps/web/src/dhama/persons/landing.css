@@ -151,8 +151,9 @@
 .pl-river { fill: none; stroke: rgb(86, 124, 168); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .pl-route { fill: none; stroke: var(--gold); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; }
 :is(.pl-map, .pl-chart) circle { fill: var(--ink); }
-.pl-pin { position: absolute; transform: translate(14px, -50%); width: 9em; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-shadow: 0 1px 10px #000; }
-.pl-pin.left { transform: translate(calc(-100% - 14px), -50%); text-align: right; }
+.pl-pin { position: absolute; transform: translate(var(--pin-x, 14px), var(--pin-y, -50%)); width: max-content; max-width: 9em; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-shadow: 0 1px 10px #000; }
+.pl-pin.left { --pin-x: calc(-100% - 14px); text-align: right; }
+.pl-pin.up { --pin-y: -100%; } .pl-pin.down { --pin-y: 0%; }   /* две точки рядом (Навадвипа и Калькутта на карте страны): подпись северной стоит выше точки, южной ниже */
 @media (min-width: 735px) { .pl-map { aspect-ratio: var(--ar); max-width: 1260px; margin: var(--sp-content) auto 0; } .pl-pin { width: auto; white-space: nowrap; } .pl-map svg { -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .pl-map { view-timeline: --pl-map; }
@@ -326,7 +327,8 @@
 
 /* путь: карта стоит на месте, линия идёт от остановки к остановке, карточка меняется */
 .pl-map { aspect-ratio: var(--ar); }
-.pl-trip.live { height: calc(var(--n) * 64svh + 60svh); }
+.pl-trip.live { height: calc(var(--n) * var(--trip-step, 64svh) + 60svh); }
+.pl-trip.pl-many { --trip-step: 48svh; }   /* больше шести остановок: шаг прокрутки короче, сцена не длиннее прежней */
 .pl-trip.live .pl-trip-in { position: sticky; top: 112px; }
 .pl-trip.live .pl-route { animation: none; stroke-dashoffset: calc(1 - var(--p, 0)); }
 .pl-trip.live .pl-map circle { fill: var(--ink-3); transition: fill .5s var(--soft), r .5s var(--soft); }
@@ -338,6 +340,7 @@
 .pl-trip.live .pl-stops li.at { opacity: 1; transform: none; pointer-events: auto; }
 .pl-trip.live .pl-stops li.rise { animation: none; }
 @media (min-width: 735px) { .pl-trip.live .pl-map { max-width: min(1260px, calc((100svh - 330px) * var(--ar))); } }
+@media (max-width: 734px) { .pl-trip.live .pl-map { max-width: calc((100svh - 400px) * var(--ar)); margin-inline: auto; } }   /* высокая карта (вся Индия) на iPhone оставляет место карточке остановки */
 
 /* жизнь: линия времени наполняется, пока читаешь */
 .pl-act > ol::before { background: linear-gradient(to bottom, var(--gold) calc(var(--p, 0) * 140% - 20%), var(--line) calc(var(--p, 0) * 140% - 20%)); }
@@ -445,6 +448,7 @@
 .pl-lilas .pl-lila-pic > div { border-radius: 20px; aspect-ratio: 3 / 2; }
 .pl-lilas .pl-lila-pic figcaption { padding-inline: 0; }
 .pl-stops .pl-links { margin-top: var(--sp-2); }
+.pl-stops .pl-when + h3 { margin-top: 0; }   /* остановка с датой: дата, под ней место */
 @media (min-width: 735px) { .pl-lila-pic > div { aspect-ratio: 21 / 9; max-height: 620px; width: 100%; } .pl-lila-pic figcaption { text-align: center; } .pl-lilas .pl-lila-pic > div { aspect-ratio: 16 / 9; } .pl-lilas > li { padding-bottom: var(--sp-14); } }
 .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 @media (max-width: 734px) { .pl-lilas h3 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
@@ -647,3 +651,10 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-src summary { align-items: baseline; }
 .pl-src summary::after { font-family: var(--text); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 @media (min-width: 1069px) { .end { max-width: 980px; margin-inline: auto; padding-inline: 0; } }
+/* Пранама-мантра (pl-pranama): строки санскрита по центру, под ними строка источника. Несколько стихов стоят один под другим с отступом. */
+.pl-bow { text-align: center; }
+.pl-bow > p { font-family: var(--scripture); font-weight: 400; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--ink); margin-bottom: var(--sp-8); }
+.pl-bow > p span { display: block; }
+@media (max-width: 734px) { .pl-bow > p { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); overflow-wrap: anywhere; } }
+@keyframes pl-bow-in { from { opacity: .16; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .pl-bow > p span { animation: pl-bow-in linear both; animation-timeline: view(); animation-range: entry 40% cover 40%; } } }

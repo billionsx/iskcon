@@ -69,12 +69,12 @@ export const flat = (s: string): string => s.replace(/[\u00a0\u2060]/g, " ").rep
 /** То же для строки источника без своей записи в sources.json (сведения, полка книг). Стих находится по самой строке. Издание берётся у источника этой же страницы,
     чьё название (первая строка целиком или до запятой, где за названием идёт автор) стоит в этой строке; если такого нет, то у издания этой страницы, в словах которого
     стоит название книги целиком (title, либо вся строка). Подходит несколько изданий, ни одно, или в строке два источника через «;»: строка остаётся текстом.
-    en: английская строка, книга первой строкой, если она названа отдельно. */
-export const sourcedFree = (c: Ctx, en: string, inner: string, title = en): string => {
+    en: английская строка, книга первой строкой, если она названа отдельно. named: издание, названное у самой строки (edition в сведениях и на полке книг); оно берётся первым. */
+export const sourcedFree = (c: Ctx, en: string, inner: string, title = en, named?: string): string => {
   const hay = ` ${flat(en)} `, used = Object.values(c.p.sources), key = flat(title), has = (x: string) => { const t = flat(x); return t.length >= 10 && hay.includes(` ${t} `); };
   let eds = new Set(used.filter((s) => { const line = s.ref.en.split("\n")[0]; return has(line) || has(line.split(",")[0]); }).map((s) => s.edition));
   if (!eds.size && key.length >= 16) eds = new Set(used.map((s) => s.edition).filter((k) => c.p.editions[k] && ` ${flat(c.p.editions[k].en)} `.includes(` ${key} `)));
-  return go(c, en, eds.size === 1 && !en.includes(";") ? [...eds][0] : undefined, inner);
+  return go(c, en, named && c.p.editions[named] ? named : eds.size === 1 && !en.includes(";") ? [...eds][0] : undefined, inner);
 };
 /** Источник пишется целиком: чьё слово, писание, под ним своей строкой часть, глава и стих, последней кто говорит в самом стихе. Строки источника ведут к стиху или открывают окно об издании. */
 export const by = (c: Ctx, k: string) => { const s = c.p.sources[k], head = (s.by ?? s.who)[c.lang], rows = s.ref[c.lang].split("\n").filter((x) => x !== head), body = rows.map((x) => `<i>${x.split(" · ").map((q) => `<span>${set(q, c.lang)}</span>`).join("")}</i>`).join(""); return `<footer class="by"><cite>${rows.length ? set(head, c.lang) : sourced(c, k, set(head, c.lang))}</cite>${rows.length ? sourced(c, k, body) : ""}${s.by ? `<small>${w(c, s.who)}</small>` : ""}</footer>`; };

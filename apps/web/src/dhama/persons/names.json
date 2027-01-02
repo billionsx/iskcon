@@ -142,5 +142,145 @@
   "id": "place-alalanatha",
   "ru": "Алаланатх[а-я]+",
   "en": "Ālālanātha"
+ },
+ {
+  "id": "place-simantadvipa",
+  "ru": "Симантадвип(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Sīmantadvīpa"
+ },
+ {
+  "id": "place-navadvipa",
+  "ru": "Навадвип(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Navadvīpa(?![a-zāī])"
+ },
+ {
+  "id": "place-mayapur",
+  "ru": "(?<!Новый[  ])(?<!Новом[  ])(?<!Нового[  ])Маяпур(?:а|е|у|ом)?(?![а-яё])",
+  "en": "(?<!New[  ])Māyāpura?(?![a-zāī])"
+ },
+ {
+  "id": "place-godruma",
+  "ru": "Годрум(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Godruma(?![a-zāī])"
+ },
+ {
+  "id": "place-kuliya",
+  "ru": "Кули(?:я|и|ю|ей)(?![а-яё])",
+  "en": "Kuliyā"
+ },
+ {
+  "id": "place-calcutta",
+  "ru": "Калькутт(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Calcutta"
+ },
+ {
+  "id": "place-kurukshetra",
+  "ru": "Курукшетр(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Kurukṣetra"
+ },
+ {
+  "id": "place-vraja",
+  "ru": "Врадж(?:а|е|у|ем)?(?![а-яё])",
+  "en": "Vraja(?![a-zāīū])"
+ },
+ {
+  "id": "place-madras",
+  "ru": "Мадрас(?:а|е|у|ом)?(?![а-яё])(?![  ]Гаудия)",
+  "en": "Madras(?![a-z])(?![  ]Gauḍīya)"
+ },
+ {
+  "id": "place-london",
+  "ru": "Лондон(?:а|е|у|ом)?(?![а-яё])(?![  ]Гаудия)",
+  "en": "London(?![a-z])(?![  ]Gauḍīya)"
+ },
+ {
+  "id": "place-new-york",
+  "ru": "Нью[-‐‑]Йорк(?:а|е|у|ом)?(?![а-яё])",
+  "en": "New[  ]York"
+ },
+ {
+  "id": "place-moscow",
+  "ru": "Москв(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Moscow"
+ },
+ {
+  "id": "place-hamburg",
+  "ru": "Гамбург(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Hamburg"
+ },
+ {
+  "id": "place-paris",
+  "ru": "Париж(?:а|е|у|ем)?(?![а-яё])",
+  "en": "Paris(?![a-z])"
+ },
+ {
+  "id": "place-dinajpur",
+  "ru": "Динаджпур(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Dinajpur"
+ },
+ {
+  "id": "place-narail",
+  "ru": "Нараил(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Narail"
+ },
+ {
+  "id": "place-serampore",
+  "ru": "(?:Серампур|Шрирампур)(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Serampore"
+ },
+ {
+  "id": "place-tarakeshwar",
+  "ru": "Таракешвар(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Tarakeshwar"
+ },
+ {
+  "id": "place-ula",
+  "ru": "(?<![А-Яа-яЁё])Ул(?:а|ы|е|у|ой)(?![а-яё])|Бирнагар(?:а|е|у|ом)?(?![а-яё])",
+  "en": "(?<![A-Za-z])Ulā(?![a-zāī])|Birnagar(?![a-z])"
+ },
+ {
+  "id": "place-krishnanagar",
+  "ru": "Кришнанагар(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Krishnanagar"
+ },
+ {
+  "id": "place-chapra",
+  "ru": "Чхапр(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Chh?apra(?![a-z])"
+ },
+ {
+  "id": "place-bhadrak",
+  "ru": "Бхадрак(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Bhadraka?(?![a-zā])"
+ },
+ {
+  "id": "place-midnapore",
+  "ru": "Миднапур(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Midnapore"
+ },
+ {
+  "id": "place-dacca",
+  "ru": "Дакк(?:а|и|е|у|ой)(?![а-яё])",
+  "en": "Dacca"
+ },
+ {
+  "id": "place-kasimbazar",
+  "ru": "Касимбазар(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Kasimbazar"
+ },
+ {
+  "id": "place-new-delhi",
+  "ru": "Нью[-‐‑]Дели(?![а-яё])",
+  "en": "New[  ]Delhi"
+ },
+ {
+  "id": "place-berkeley",
+  "ru": "Беркли(?![а-яё])",
+  "en": "Berkeley"
+ },
+ {
+  "id": "place-vrajapattana",
+  "ru": "Враджапаттан(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Vrajapattana"
  }
 ]

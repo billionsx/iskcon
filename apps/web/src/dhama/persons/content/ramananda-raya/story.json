@@ -7,7 +7,10 @@
    "ru": "Шрила\nРамананда Рай"
   },
   "media": "hero",
-  "cite": "an7",
+  "text": {
+   "en": "Governor of King Pratāparudra and a most intimate friend of Gaurāṅga Mahāprabhu. For ten nights Gaurāṅga Mahāprabhu listened to Śrīla Rāmānanda Rāya on the bank of the Godāvarī.",
+   "ru": "Наместник царя Пратапарудры и очень близкий друг Гауранги Махапрабху. Десять ночей Гауранга Махапрабху слушал Шрилу Рамананду Рая на берегу Годавари."
+  },
   "note": {
    "en": "Śrīla Rāmānanda Rāya in Mahābhāva Dhāma",
    "ru": "Шрила Рамананда Рай в Махабхава Дхаме"
@@ -29,8 +32,8 @@
    "ru": "Явление и уход"
   },
   "title": {
-   "en": "Śrīla Rāmānanda Rāya, a king’s governor and intimate friend of Gaurāṅga Mahāprabhu",
-   "ru": "Шрила Рамананда Рай, наместник царя и близкий друг Гауранги Махапрабху"
+   "en": "The main facts about Śrīla Rāmānanda Rāya",
+   "ru": "Основные сведения о Шриле Рамананде Рае"
   },
   "text": {
    "en": "At the request of Śrīla Sārvabhauma Bhaṭṭācārya, Gaurāṅga Mahāprabhu came to the Godāvarī and heard about Kṛṣṇa from Śrīla Rāmānanda Rāya. Then Śrīla Rāmānanda Rāya left the governor’s office and stayed beside Gaurāṅga Mahāprabhu in Jagannātha Purī.",
@@ -134,7 +137,8 @@
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
-     }
+     },
+     "edition": "rai-ramananda"
     },
     {
      "label": {
@@ -184,7 +188,8 @@
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
-     }
+     },
+     "edition": "rai-ramananda"
     },
     {
      "label": {
@@ -199,7 +204,8 @@
      "src": {
       "en": "The Vaiṣṇava calendar of the GBC · computed for Māyāpur",
       "ru": "Вайшнавский календарь Руководящего совета ИСККОН · расчёт для Маяпура"
-     }
+     },
+     "edition": "gcal"
     },
     {
      "label": {
@@ -213,7 +219,8 @@
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
-     }
+     },
+     "edition": "rai-ramananda"
     },
     {
      "label": {
@@ -238,7 +245,8 @@
      "src": {
       "en": "Bhakti Vikāśa Swami · article on the South India tour of 1930 · Back to Godhead, Volume 43, Number 2, 2009",
       "ru": "Бхакти Викаша Свами · статья о поездке по Южной Индии в 1930 году · журнал «Бэк ту Годхед», том 43, номер 2, 2009 год"
-     }
+     },
+     "edition": "btg2009"
     }
    ],
    "event": "Sri Ramananda Raya -- Disappearance",
@@ -1303,7 +1311,7 @@
  },
  {
   "id": "path",
-  "block": "rr-path",
+  "block": "pl-path",
   "chapter": {
    "en": "Places on the map",
    "ru": "Места на карте"
@@ -1346,7 +1354,8 @@
       "en": "Today: the bank of the Godāvarī at Kovvur and Rajahmundry, Andhra Pradesh, India",
       "ru": "Сегодня: берег Годавари у городов Коввур и Раджамандри, штат Андхра-Прадеш, Индия"
      },
-     "map": "https://www.google.com/maps/search/?api=1&query=17.0177,81.7314"
+     "map": "https://www.google.com/maps/search/?api=1&query=17.0177,81.7314",
+     "place": "place-vidyanagara"
     },
     {
      "name": {
@@ -1366,7 +1375,8 @@
       "en": "Today: the city of Puri, Orissa, India",
       "ru": "Сегодня: город Пури, штат Орисса, Индия"
      },
-     "map": "https://www.google.com/maps/search/?api=1&query=19.8049,85.8182"
+     "map": "https://www.google.com/maps/search/?api=1&query=19.8049,85.8182",
+     "place": "place-puri"
     },
     {
      "name": {
@@ -1386,7 +1396,8 @@
       "en": "Today: the city of Cuttack, Orissa, India",
       "ru": "Сегодня: город Каттак, штат Орисса, Индия"
      },
-     "map": "https://www.google.com/maps/search/?api=1&query=20.4625,85.883"
+     "map": "https://www.google.com/maps/search/?api=1&query=20.4625,85.883",
+     "place": "place-kataka"
     },
     {
      "name": {
@@ -1406,7 +1417,8 @@
       "en": "Today: Remuna near Balasore, Orissa, India",
       "ru": "Сегодня: Ремуна близ города Баласор, штат Орисса, Индия"
      },
-     "map": "https://www.google.com/maps/search/?api=1&query=21.53,86.87"
+     "map": "https://www.google.com/maps/search/?api=1&query=21.53,86.87",
+     "place": "place-remuna"
     }
    ],
    "labels": [
@@ -1872,7 +1884,8 @@
      "text": {
       "en": "Gaurāṅga Mahāprabhu tells King Pratāparudra that the coming to Jagannātha Purī was because of three persons: the King, Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya.",
       "ru": "Гауранга Махапрабху говорит царю Пратапарудре, что пришёл в Джаганнатха Пури ради троих: ради царя, Шрилы Сарвабхаумы Бхаттачарьи и Шрилы Рамананды Рая."
-     }
+     },
+     "edition": "cb"
     },
     {
      "book": {
@@ -1890,7 +1903,8 @@
      "text": {
       "en": "The verse lists the deliverance of Śrīla Rāmānanda Rāya among the pastimes of the Antya-khaṇḍa. The commentary calls Śrīla Rāmānanda Rāya the governor of Kaliṅga, the eldest of five brothers and the author of Jagannātha-vallabha-nāṭaka, and says that in all of South India there was no comparable unalloyed devotee of Kṛṣṇa on the path of rāga.",
       "ru": "Стих называет освобождение Шрилы Рамананды Рая среди лил Антья-кханды. Комментарий называет Шрилу Рамананду Рая наместником Калинги, старшим из пяти братьев и автором «Джаганнатха-валлабха-натаки» и говорит, что во всей Южной Индии не было равного беспримесного преданного Кришны на пути раги."
-     }
+     },
+     "edition": "cb"
     },
     {
      "book": {
@@ -1908,7 +1922,8 @@
      "text": {
       "en": "Śrīla Rāmānanda Rāya is named among the devotees of Jagannātha Purī who go out with Gaurāṅga Mahāprabhu to greet the devotees arriving from Bengal.",
       "ru": "Шрила Рамананда Рай назван среди преданных Джаганнатха Пури, которые вместе с Гаурангой Махапрабху выходят встречать преданных, пришедших из Бенгалии."
-     }
+     },
+     "edition": "cb"
     },
     {
      "book": {
@@ -1926,7 +1941,8 @@
      "text": {
       "en": "In the opening prayers the author bows to Śrīla Rāmānanda Rāya as the abode of love, and later names Śrīla Rāmānanda Rāya among the associates who took birth on earth.",
       "ru": "В начальных молитвах автор кланяется Шриле Рамананде Раю как обители любви, а дальше называет среди спутников, родившихся на земле."
-     }
+     },
+     "edition": "cm"
     },
     {
      "book": {
@@ -1944,7 +1960,8 @@
      "text": {
       "en": "Here Śrīla Rāmānanda Rāya is the two Arjunas together, the friend of Kṛṣṇa in Vraja and the Pāṇḍava, and also the gopī Arjunīyā; the verses add that some call Śrīla Rāmānanda Rāya Lalitā.",
       "ru": "Здесь Шрила Рамананда Рай назван двумя Арджунами вместе, другом Кришны во Врадже и Пандавом, а также гопи Арджунией; стихи добавляют, что некоторые называют Шрилу Рамананду Рая Лалитой."
-     }
+     },
+     "edition": "ggd"
     },
     {
      "book": {

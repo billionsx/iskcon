@@ -105,7 +105,8 @@
      "src": {
       "en": "Śrīla Prabhupāda · letter to David J. Exley · February 21, 1968",
       "ru": "Шрила Прабхупада · письмо Дэвиду Дж. Эксли · 21 февраля 1968 года"
-     }
+     },
+     "edition": "sp-letters"
     },
     {
      "label": {
@@ -1942,6 +1943,274 @@
   }
  },
  {
+  "id": "path",
+  "block": "pl-path",
+  "two": true,
+  "chapter": {
+   "en": "Places on the map",
+   "ru": "Места на карте"
+  },
+  "title": {
+   "en": "The places of the service of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda year by year: from Jagannātha Purī to Vraja",
+   "ru": "Места служения Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады по годам: от Джаганнатха Пури до Враджа"
+  },
+  "text": {
+   "en": "Eight places, 1874–1932.",
+   "ru": "Восемь мест, 1874–1932 годы."
+  },
+  "own": {
+   "tab": {
+    "en": "Places on the map",
+    "ru": "Места на карте"
+   },
+   "stops": [
+    {
+     "name": {
+      "en": "Jagannātha Purī",
+      "ru": "Джаганнатха Пури"
+     },
+     "year": {
+      "en": "February 6, 1874",
+      "ru": "6 февраля 1874 года"
+     },
+     "at": [
+      85.8182,
+      19.8049
+     ],
+     "place": "place-puri",
+     "text": {
+      "en": "The appearance in the home of Śrīla Bhaktivinoda Ṭhākura, near the temple of Lord Jagannātha.",
+      "ru": "Явление в доме Шрилы Бхактивиноды Тхакура, рядом с храмом Господа Джаганнатхи."
+     },
+     "now": {
+      "en": "Today: the city of Puri, Orissa, India",
+      "ru": "Сегодня: город Пури, штат Орисса, Индия"
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=19.8049,85.8182",
+     "ref": {
+      "en": "Śrī Bhaktisiddhānta Vaibhava, volume 1",
+      "ru": "«Шри Бхактисиддханта Вайбхава», том 1"
+     },
+     "read": "sources"
+    },
+    {
+     "name": {
+      "en": "Godruma",
+      "ru": "Годрума"
+     },
+     "year": {
+      "en": "About 1900",
+      "ru": "Около 1900 года"
+     },
+     "at": [
+      88.37,
+      23.405
+     ],
+     "place": "place-godruma",
+     "text": {
+      "en": "Initiation from Śrīla Gaurakiśora dāsa Bābājī Mahārāja.",
+      "ru": "Посвящение у Шрилы Гаура Кишоры даса Бабаджи Махараджа."
+     },
+     "now": {
+      "en": "Today: West Bengal, India",
+      "ru": "Сегодня: штат Западная Бенгалия, Индия"
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=23.405,88.37",
+     "ref": {
+      "en": "the chronologies of the Gauḍīya Maṭhas",
+      "ru": "хронологии Гаудия Матхов"
+     },
+     "read": "sources"
+    },
+    {
+     "name": {
+      "en": "Māyāpur",
+      "ru": "Маяпур"
+     },
+     "year": {
+      "en": "March 1918",
+      "ru": "Март 1918 года"
+     },
+     "at": [
+      88.388,
+      23.4242
+     ],
+     "place": "place-mayapur",
+     "text": {
+      "en": "Sannyāsa on the appearance day of Gaurāṅga Mahāprabhu. On the same day Śrī Caitanya Maṭha is founded.",
+      "ru": "Санньяса в день явления Гауранги Махапрабху. В тот же день основан Шри Чайтанья Матх."
+     },
+     "now": {
+      "en": "Today: West Bengal, India",
+      "ru": "Сегодня: штат Западная Бенгалия, Индия"
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=23.4242,88.388",
+     "ref": {
+      "en": "the chronologies of the Gauḍīya Maṭhas",
+      "ru": "хронологии Гаудия Матхов"
+     },
+     "read": "sources"
+    },
+    {
+     "name": {
+      "en": "Calcutta",
+      "ru": "Калькутта"
+     },
+     "year": {
+      "en": "September 6, 1920",
+      "ru": "6 сентября 1920 года"
+     },
+     "at": [
+      88.36,
+      22.57
+     ],
+     "place": "place-calcutta",
+     "text": {
+      "en": "Deities are installed, and Bhaktivinoda Āsana becomes Śrī Gauḍīya Maṭha.",
+      "ru": "Установлены Божества, и Бхактивинода Асана становится Шри Гаудия Матхом."
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=22.57,88.36",
+     "ref": {
+      "en": "the chronologies of the Gauḍīya Maṭhas",
+      "ru": "хронологии Гаудия Матхов"
+     },
+     "read": "sources"
+    },
+    {
+     "name": {
+      "en": "Dacca",
+      "ru": "Дакка"
+     },
+     "at": [
+      90.3889,
+      23.7644
+     ],
+     "place": "place-dacca",
+     "year": {
+      "en": "October 1921",
+      "ru": "Октябрь 1921 года"
+     },
+     "text": {
+      "en": "Śrī Mādhva Gauḍīya Maṭha.",
+      "ru": "Шри Мадхва Гаудия Матх."
+     },
+     "ref": {
+      "en": "the chronologies of the Gauḍīya Maṭhas",
+      "ru": "хронологии Гаудия Матхов"
+     },
+     "read": "sources",
+     "side": "right"
+    },
+    {
+     "name": {
+      "en": "Kurukṣetra",
+      "ru": "Курукшетра"
+     },
+     "year": {
+      "en": "November 4, 1928",
+      "ru": "4 ноября 1928 года"
+     },
+     "at": [
+      76.85,
+      29.97
+     ],
+     "place": "place-kurukshetra",
+     "text": {
+      "en": "At the time of the solar eclipse an exhibition of the pastimes of Kṛṣṇa opens.",
+      "ru": "Во время солнечного затмения открывается выставка о лилах Кришны."
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=29.97,76.85",
+     "ref": {
+      "en": "the chronologies of the Gauḍīya Maṭhas",
+      "ru": "хронологии Гаудия Матхов"
+     },
+     "read": "sources"
+    },
+    {
+     "name": {
+      "en": "Madras",
+      "ru": "Мадрас"
+     },
+     "year": {
+      "en": "January 23, 1932",
+      "ru": "23 января 1932 года"
+     },
+     "at": [
+      80.27,
+      13.08
+     ],
+     "place": "place-madras",
+     "text": {
+      "en": "Deities are installed.",
+      "ru": "Установлены Божества."
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=13.08,80.27",
+     "ref": {
+      "en": "the chronologies of the Gauḍīya Maṭhas",
+      "ru": "хронологии Гаудия Матхов"
+     },
+     "read": "sources"
+    },
+    {
+     "name": {
+      "en": "Vraja",
+      "ru": "Врадж"
+     },
+     "year": {
+      "en": "October 9, 1932",
+      "ru": "9 октября 1932 года"
+     },
+     "at": [
+      77.58,
+      27.55
+     ],
+     "place": "place-vraja",
+     "text": {
+      "en": "The parikramā of Vraja-maṇḍala begins: eighty-four krośas on foot.",
+      "ru": "Начинается парикрама Враджа-мандалы: восемьдесят четыре кроши пешком."
+     },
+     "now": {
+      "en": "Today: Uttar Pradesh, India",
+      "ru": "Сегодня: штат Уттар-Прадеш, Индия"
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=27.55,77.58",
+     "ref": {
+      "en": "the chronologies of the Gauḍīya Maṭhas",
+      "ru": "хронологии Гаудия Матхов"
+     },
+     "read": "sources"
+    }
+   ],
+   "labels": [
+    {
+     "name": {
+      "en": "India",
+      "ru": "Индия"
+     },
+     "x": 34,
+     "y": 56
+    },
+    {
+     "name": {
+      "en": "Bay of Bengal",
+      "ru": "Бенгальский залив"
+     },
+     "x": 72,
+     "y": 70
+    }
+   ],
+   "mapLabel": {
+    "en": "Open in Google Maps",
+    "ru": "Открыть на Google Картах"
+   },
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
+   },
+   "route": false
+  }
+ },
+ {
   "id": "wave",
   "block": "pl-wave",
   "two": true,
@@ -2015,7 +2284,15 @@
    "sb-4-28-31"
   ],
   "own": {
-   "line": {"me": "bhaktisiddhanta", "names": {"disciples": {"en": "The disciples of Śrīla Prabhupāda", "ru": "Ученики Шрилы Прабхупады"}}},
+   "line": {
+    "me": "bhaktisiddhanta",
+    "names": {
+     "disciples": {
+      "en": "The disciples of Śrīla Prabhupāda",
+      "ru": "Ученики Шрилы Прабхупады"
+     }
+    }
+   },
    "tab": {
     "en": "Connections",
     "ru": "Связи"
@@ -2052,8 +2329,8 @@
    "items": [
     {
      "kind": {
-      "en": "Spiritual master: gave initiation to Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-      "ru": "Духовный учитель: дал посвящение Шриле Бхактисиддханте Сарасвати Тхакуру Прабхупаде"
+      "en": "The spiritual master of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Духовный учитель Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
      },
      "name": {
       "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
@@ -2076,6 +2353,45 @@
      "to": "prabhupada"
     }
    ]
+  }
+ },
+ {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "cite": "pranama",
+  "own": {
+   "mantras": [
+    {
+     "sa": [
+      "nama oṁ viṣṇu-pādāya",
+      "kṛṣṇa-preṣṭhāya bhū-tale",
+      "śrīmate bhaktisiddhānta-",
+      "sarasvatīti nāmine"
+     ],
+     "script": {
+      "hi": "नम ॐ विष्णुपादाय\nकृष्णप्रेष्ठाय भूतले\nश्रीमते भक्तिसिद्धान्त-\nसरस्वतीति नामिने",
+      "bn": "নম ওঁ বিষ্ণুপাদায়\nকৃষ্ণপ্রেষ্ঠায় ভূতলে\nশ্রীমতে ভক্তিসিদ্ধান্ত-\nসরস্বতীতি নামিনে"
+     }
+    },
+    {
+     "sa": [
+      "śrī-vārṣabhānavī-devī-",
+      "dayitāya kṛpābdhaye",
+      "kṛṣṇa-sambandha-vijñāna-",
+      "dāyine prabhave namaḥ"
+     ],
+     "script": {
+      "hi": "श्रीवार्षभानवीदेवी-\nदयिताय कृपाब्धये\nकृष्णसम्बन्धविज्ञान-\nदायिने प्रभवे नमः",
+      "bn": "শ্রীবার্ষভানবীদেবী-\nদয়িতায় কৃপাব্ধয়ে\nকৃষ্ণসম্বন্ধবিজ্ঞান-\nদায়িনে প্রভবে নমঃ"
+     }
+    }
+   ],
+   "tab": {
+    "en": "Praṇāma-mantra",
+    "ru": "Пранама-мантра",
+    "hi": "प्रणाम-मन्त्र",
+    "bn": "প্রণাম-মন্ত্র"
+   }
   }
  },
  {
@@ -2136,7 +2452,8 @@
      "ref": {
       "en": "the chronologies",
       "ru": "хронологии"
-     }
+     },
+     "edition": "gm-chrono"
     },
     {
      "book": {
@@ -2298,7 +2615,8 @@
      "ref": {
       "en": "March 31, 1935",
       "ru": "31 марта 1935 года"
-     }
+     },
+     "edition": "harmonist"
     }
    ]
   }

@@ -18,6 +18,7 @@ import { loadProseEntry, restoreProseEntry, useProseEntryPosition, loadVerseChap
 import { journalCollection } from "./library/journal-links";
 import { loadChapterAnchor, restoreChapterAnchor, useChapterReadingAnchor, chapterLayoutReady, chapterProgressAllowed, type ChapterAnchor, type ChapterLayout } from "./library/chapterAnchor";
 import { libraryReadingNamespace, readingEdition } from "./library/readingScope";
+import { takeChapterLanguage } from "./library/chapterLanguage";
 import { splitInsets } from "./ui/verseInset";
 
 /** Комментарий: проза абзацами, санскритский стих-вставка — отдельным блоком, строка под строкой (27.12.2026:
@@ -1648,16 +1649,19 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
   // возобновление точно по месту: фиксируем сохранённое смещение при монтировании (до noteOpen)
   const resumeAnchor = useRef<{ ref: string; frac: number } | null>(null);
   const resumeSemantic = useRef<ChapterAnchor | null>(null);
+  const resumeLanguage = useRef<{ ref: string | null; checked: boolean }>({ref:null,checked:false});
   const resumeEntry = useRef<ReturnType<typeof loadVerseChapterEntry>>(null);
   const captureEntry = useRef<() => void>(() => {});
   const chapterLayout = useRef<ChapterLayout | null>(null);
   const restoredRef = useRef(false);
   const resumeIdentity = useRef<string | null>(null), loadedIdentity = useRef<string | null>(null);
   if (resumeAnchor.current === null || (LIB && resumeIdentity.current !== chRef)) {
-    const pos = getReadingPosition(work,chRef);
+    const previous = LIB ? getReading(work) : null;
+    const pos = getReadingPosition(work,chRef) ?? (previous?.ref === chRef && previous.kind === "chapter" && previous.posFrac === 0 ? 0 : null);
     resumeIdentity.current = chRef;
     restoredRef.current = false;
     resumeSemantic.current = loadChapterAnchor(work, chRef);
+    resumeLanguage.current = {ref:null,checked:false};
     resumeEntry.current = LIB ? loadVerseChapterEntry(work, chRef, favHref) : null;
     resumeAnchor.current = pos != null ? { ref: chRef, frac: pos } : { ref: "", frac: 0 };
   }
@@ -1721,11 +1725,21 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
   // Восстановить позицию после загрузки стихов (один раз, только для главы возобновления).
   useEffect(() => {
     if (verses === null || restoredRef.current || (LIB && (!activeLayer || loadedIdentity.current !== chRef || !Array.isArray(verses) || !verses.length))) return;
+    if (LIB && !resumeLanguage.current.checked) {
+      resumeLanguage.current.checked = true;
+      const from = takeChapterLanguage(work, favHref);
+      if (from && resumeAnchor.current?.ref !== chRef && !resumeSemantic.current && !resumeEntry.current) {
+        const ref = verseIn(verses, verseSegOf(from));
+        // Group → split is ambiguous; a single number may match its confirmed target group.
+        resumeLanguage.current.ref = ref;
+      }
+    }
     if (scrollToVerse) { restoredRef.current = true; return; } // явный таргет «К главе» — не восстанавливаем сохранённую позицию
     const a = resumeAnchor.current;
     const semantic = LIB && resumeSemantic.current?.chapter === chRef ? resumeSemantic.current : null;
     const entry = resumeEntry.current;
-    if (!entry && !semantic && (!a || a.ref !== chRef || a.frac <= (LIB ? 0 : 0.02))) { restoredRef.current = true; return; }
+    const handoff = LIB ? resumeLanguage.current.ref : null;
+    if (!entry && !semantic && !handoff && (!a || a.ref !== chRef || a.frac <= (LIB ? 0 : 0.02))) { restoredRef.current = true; return; }
     let r1 = 0;
     let r2 = 0;
     r1 = requestAnimationFrame(() => {
@@ -1733,7 +1747,9 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
         const el = scrollElRef.current;
         if (el) {
           const denom = el.scrollHeight - el.clientHeight;
-          if (!(entry && restoreVerseChapterEntry(el, entry)) && !(semantic && restoreChapterAnchor(el, semantic)) && denom > 4 && a?.ref === chRef) el.scrollTop = Math.min(denom, a.frac * denom);
+          const rev = handoff ? readingEdition(work) : null;
+          if (!(entry && restoreVerseChapterEntry(el, entry)) && !(semantic && restoreChapterAnchor(el, semantic)) &&
+              !(handoff && rev && restoreChapterAnchor(el, {chapter:chRef,rev,ref:handoff,within:0})) && denom > 4 && a?.ref === chRef) el.scrollTop = Math.min(denom, a.frac * denom);
         }
         restoredRef.current = true;
       });
@@ -3374,6 +3390,8 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   // Прыжок стих↔стих → replace (чтобы «назад» от стиха вёл к ГЛАВЕ, не к соседнему стиху).
   useEffect(() => {
     if (navLock.current || typeof window === "undefined") return;
+    // A late chapter/contents response cannot write the old book into a shelf entry after Back.
+    if (LIB && parseBookPath(window.location.pathname)?.work !== book.work) return;
     if (book.hierarchical) {
       // На прямом входе дождаться оглавления: иначе push книги и replace главы
       // создают две одинаковые записи главы и «Назад» не выходит из неё.

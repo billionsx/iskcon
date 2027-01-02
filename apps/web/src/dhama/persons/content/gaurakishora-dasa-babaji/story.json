@@ -1267,6 +1267,201 @@
   }
  },
  {
+  "id": "path",
+  "block": "pl-path",
+  "two": true,
+  "chapter": {
+   "en": "Places on the map",
+   "ru": "Места на карте"
+  },
+  "title": {
+   "en": "The path of Śrīla Gaurakiśora dāsa Bābājī Mahārāja: from the bank of the Padmā to Vraja and Navadvīpa",
+   "ru": "Путь Шрилы Гаура Кишоры даса Бабаджи Махараджа: от берега Падмы до Враджа и Навадвипы"
+  },
+  "text": {
+   "en": "Six places in the order of the years.",
+   "ru": "Шесть мест по порядку лет."
+  },
+  "cites": [
+   "song-first",
+   "heads"
+  ],
+  "own": {
+   "tab": {
+    "en": "Places on the map",
+    "ru": "Места на карте"
+   },
+   "stops": [
+    {
+     "name": {
+      "en": "Vāgyāna on the bank of the Padmā",
+      "ru": "Вагьяна на берегу Падмы"
+     },
+     "text": {
+      "en": "The appearance in a merchant family.",
+      "ru": "Явление в купеческой семье."
+     },
+     "ref": {
+      "en": "Paramaguru Śrī Gaurakiśora",
+      "ru": "«Парамагуру Шри Гаура Кишора»"
+     },
+     "read": "sources"
+    },
+    {
+     "name": {
+      "en": "Vraja",
+      "ru": "Врадж"
+     },
+     "year": {
+      "en": "Thirty years",
+      "ru": "Тридцать лет"
+     },
+     "at": [
+      77.58,
+      27.55
+     ],
+     "place": "place-vraja",
+     "text": {
+      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja walks from village to village, alone with the holy name.",
+      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж ходит из деревни в деревню, один, со святым именем."
+     },
+     "now": {
+      "en": "Today: Uttar Pradesh, India",
+      "ru": "Сегодня: штат Уттар-Прадеш, Индия"
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=27.55,77.58",
+     "ref": {
+      "en": "Paramaguru Śrī Gaurakiśora",
+      "ru": "«Парамагуру Шри Гаура Кишора»"
+     },
+     "read": "sources"
+    },
+    {
+     "name": {
+      "en": "Navadvīpa",
+      "ru": "Навадвипа"
+     },
+     "year": {
+      "en": "1894",
+      "ru": "1894 год"
+     },
+     "at": [
+      88.37,
+      23.41
+     ],
+     "place": "place-navadvipa",
+     "text": {
+      "en": "The coming by the will of Śrīla Jagannātha dāsa Bābājī Mahārāja.",
+      "ru": "Приход по воле Шрилы Джаганнатхи даса Бабаджи Махараджа."
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=23.41,88.37",
+     "ref": {
+      "en": "Paramaguru Śrī Gaurakiśora",
+      "ru": "«Парамагуру Шри Гаура Кишора»"
+     },
+     "read": "sources"
+    },
+    {
+     "name": {
+      "en": "Godruma",
+      "ru": "Годрума"
+     },
+     "year": {
+      "en": "1898",
+      "ru": "1898 год"
+     },
+     "at": [
+      88.37,
+      23.405
+     ],
+     "place": "place-godruma",
+     "text": {
+      "en": "The future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda hears Śrīla Gaurakiśora dāsa Bābājī Mahārāja for the first time and writes the song down.",
+      "ru": "Будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада впервые слышит Шрилу Гаура Кишору даса Бабаджи Махараджа и записывает песню."
+     },
+     "now": {
+      "en": "Today: West Bengal, India",
+      "ru": "Сегодня: штат Западная Бенгалия, Индия"
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=23.405,88.37",
+     "cite": "song-first"
+    },
+    {
+     "name": {
+      "en": "Kuliyā",
+      "ru": "Кулия"
+     },
+     "year": {
+      "en": "November 17, 1915",
+      "ru": "17 ноября 1915 года"
+     },
+     "at": [
+      88.368,
+      23.409
+     ],
+     "place": "place-kuliya",
+     "text": {
+      "en": "The disappearance before dawn, on Utthāna Ekādaśī.",
+      "ru": "Уход перед рассветом, в Уттхана Экадаши."
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=23.409,88.368",
+     "cite": "heads"
+    },
+    {
+     "name": {
+      "en": "Māyāpur",
+      "ru": "Маяпур"
+     },
+     "year": {
+      "en": "1932",
+      "ru": "1932 год"
+     },
+     "at": [
+      88.388,
+      23.4242
+     ],
+     "place": "place-mayapur",
+     "text": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda moves the samādhi to Śrī Caitanya Maṭha.",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада переносит самадхи в Шри Чайтанья Матх."
+     },
+     "now": {
+      "en": "Today: West Bengal, India",
+      "ru": "Сегодня: штат Западная Бенгалия, Индия"
+     },
+     "map": "https://www.google.com/maps/search/?api=1&query=23.4242,88.388",
+     "cite": "heads"
+    }
+   ],
+   "labels": [
+    {
+     "name": {
+      "en": "India",
+      "ru": "Индия"
+     },
+     "x": 36,
+     "y": 62
+    },
+    {
+     "name": {
+      "en": "Bay of Bengal",
+      "ru": "Бенгальский залив"
+     },
+     "x": 80,
+     "y": 95
+    }
+   ],
+   "mapLabel": {
+    "en": "Open in Google Maps",
+    "ru": "Открыть на Google Картах"
+   },
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
+   }
+  }
+ },
+ {
   "id": "wave",
   "block": "pl-wave",
   "two": true,
@@ -1354,7 +1549,9 @@
    "gora"
   ],
   "own": {
-   "line": {"me": "gaurakishora"},
+   "line": {
+    "me": "gaurakishora"
+   },
    "tab": {
     "en": "Connections",
     "ru": "Связи"
@@ -1409,6 +1606,33 @@
      "to": "narottama"
     }
    ]
+  }
+ },
+ {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "cite": "pranama",
+  "own": {
+   "mantras": [
+    {
+     "sa": [
+      "namo gaura-kiśorāya",
+      "sākṣād-vairāgya-mūrtaye",
+      "vipralambha-rasāmbhodhe",
+      "pādāmbujāya te namaḥ"
+     ],
+     "script": {
+      "hi": "नमो गौरकिशोराय\nसाक्षाद्वैराग्यमूर्तये\nविप्रलम्भरसाम्भोधे\nपादाम्बुजाय ते नमः",
+      "bn": "নমো গৌরকিশোরায়\nসাক্ষাদ্বৈরাগ্যমূর্তয়ে\nবিপ্রলম্ভরসাম্ভোধে\nপাদাম্বুজায় তে নমঃ"
+     }
+    }
+   ],
+   "tab": {
+    "en": "Praṇāma-mantra",
+    "ru": "Пранама-мантра",
+    "hi": "प्रणाम-मन्त्र",
+    "bn": "প্রণাম-মন্ত্র"
+   }
   }
  },
  {
@@ -1553,7 +1777,8 @@
      "ref": {
       "en": "Vṛndāvana · March 13, 1974",
       "ru": "Вриндаван · 13 марта 1974 года"
-     }
+     },
+     "edition": "sp-gk"
     }
    ]
   }

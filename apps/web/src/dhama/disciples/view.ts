@@ -51,7 +51,7 @@ export function makeView(D, selected = 0) {
     return {bars, at, ry, rp};
   };
   const dhamaMark = p => { const id=p[4].dhama; if(!id)return ""; const href=D.dhamaPages?.[id], text=esc(p[1]>1?W.manifestedF:W.manifested); return href?`<a class="dhama-mark" href="${esc(href)}">${text}</a>`:`<span class="dhama-mark">${text}</span>`; };
-  const name = (i) => { const p = D.p[i]; return `<li><button type="button" data-i="${i}">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</button>${dhamaMark(p)}</li>`; };
+  const name = (i) => { const p = D.p[i]; return `<li><button type="button" data-i="${i}" data-sp="${esc(D.p[i][4].id || "")}">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</button>${dhamaMark(p)}</li>`; };
   const cmp = new Intl.Collator(L, { sensitivity: "base" }).compare;
   const block = (head, side, ids, h) => `<div class="g"><div class="w">${head ? `<${h}>${esc(head)}</${h}>` : ""}${side ? `<span>${esc(side)}</span>` : ""}</div><ul>${ids.map(name).join("")}</ul></div>`;
   /** Месяцы внутри выбранных имён; внутри месяца сначала обряды по дням, за ними места по алфавиту. */
@@ -88,9 +88,9 @@ export function makeView(D, selected = 0) {
     return head(placeName(k),chosen.length)+ys.map(y=>`<section class="m" style="--h:300px"><h3>${esc(yearCaption(y))}</h3>${months(chosen.filter(i=>data[i].order.slice(0,4)===y),true,"place")}</section>`).join("");
   };
   const line = (p, i) => { const a=data[i] || initiation(p,selected||1); return a ? [summary(a),where(a)+(a.q?", "+W.unsure:""),selected>1 && a.kind==="l"?W.byLetter:""].filter(x=>x&&!x.startsWith(",")).join(" · ") : ""; };
-  const hit = i => `<li><button type="button" data-i="${i}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i],i))}</span></button>${dhamaMark(D.p[i])}</li>`;
+  const hit = i => `<li><button type="button" data-i="${i}" data-sp="${esc(D.p[i][4].id || "")}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i],i))}</span></button>${dhamaMark(D.p[i])}</li>`;
   const contextPerson = (s) => { const pattern = L==="ru"? /Шрил(?:а|ы|е|у|ой) Прабхупад(?:а|ы|е|у|ой)(?![-‑])/u : L==="hi"? /श्रील प्रभुपाद(?![-‑])/u : L==="bn"? /শ্রীল প্রভুপাদ(?![-‑])/u : /Śrīla Prabhupāda(?![-‑])/u; const title = {en:"Śrīla Prabhupāda",ru:"Шрила Прабхупада",hi:"श्रील प्रभुपाद",bn:"শ্রীল প্রভুপাদ"}[L];return pattern.test(s)? '<a class="context-person" href="'+(L==="en"?"":"/"+L)+'/srila-prabhupada">'+title+'</a>':"";};
-  const card = i => {
+  const card = (i, outside = false) => {
     const p=D.p[i], rows=[], sources=new Map();
     const steps=[1,2,3].map(n=>{ const a=initiation(p,n); if(!a)return "";
       const title=[W.first,W.second,W.sannyasa][n-1], date=a.kind==="l"?W.byLetterOn+" "+say(a.date):summary(a), quality=a.kind==="b"||a.kind==="l"?"":label(a);
@@ -102,7 +102,7 @@ export function makeView(D, selected = 0) {
     }).join("");
     for(const fact of D.profiles?.[i]||[]){rows.push([fact.label, fact.date?say(fact.date)+" · "+fact.value:fact.value]);sources.set(fact.url,fact.source);}
     const refs=[...sources].map(([url,title])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`).join("");
-    return `<h2 id="who-name">${esc(p[0])}${p[1]?` <i>${END[p[1]].replace(" ",nb)}</i>`:""}</h2>${dhamaMark(p)}<section aria-labelledby="init-title"><h3 id="init-title">${esc(W.initiations)}</h3><dl class="steps">${steps}</dl></section>${rows.length?`<dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}${contextPerson(b)}</dd></div>`).join("")}</dl>`:""}${refs}`;
+    return `<h2 id="who-name">${esc(p[0])}${p[1]?` <i>${END[p[1]].replace(" ",nb)}</i>`:""}</h2>${dhamaMark(p)}${outside ? `<p class="card-context-note">${esc(W.cardOutside)}</p>` : ""}<section aria-labelledby="init-title"><h3 id="init-title">${esc(W.initiations)}</h3><dl class="steps">${steps}</dl></section>${rows.length?`<dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}${contextPerson(b)}</dd></div>`).join("")}</dl>`:""}${refs}`;
   };
   return {year,place,hit,card,num,many,full,line,YEARS,DEFAULT,ids,data,byYear,byPlace,controls,placeName};
 }

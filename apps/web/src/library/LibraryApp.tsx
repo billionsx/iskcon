@@ -53,23 +53,22 @@ function Library() {
   }, []);
   const [path, setPath] = useState(() => window.location.pathname.replace(/\/+$/, "") || "/");
   const [view, setView] = useState<View>(() => read(path));
-  const [group, setGroup] = useState("all");
   const [toast, setToast] = useState<string | null>(null);
   const [qr, setQr] = useState<string | null>(null);
   const [report, setReport] = useState<string | null>(null);
   const [pdf, setPdf] = useState({ pct: 0, title: "" });
   const main = useRef<HTMLElement>(null);
+  const captureShelf = useRef<(() => void) | null>(null);
   const [verseBar] = useState(() => {
     const slot = document.createElement("div");
     slot.className = "lib-verse-bar";
     return slot;
   });
   const cur = useRef(view); cur.current = view;
-  const kept = useRef(0);
   const cancel = useRef(false), abort = useRef<AbortController | null>(null), timer = useRef(0);
 
   const flash = (m: string) => { setToast(m); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setToast(null), 2400); };
-  const go = (href: string) => { const to = onBase(href); if (window.location.pathname !== to) pushUrl(to); else applyRoute(to); };
+  const go = (href: string) => { const to = onBase(href); if (window.location.pathname !== to) { if (window.location.pathname === BASE) captureShelf.current?.(); pushUrl(to); } else applyRoute(to); };
   const back = () => { if (canGoBack()) window.history.back(); else { replaceUrl(BASE); applyRoute(BASE); } };
   const goRef = useRef(go); goRef.current = go;
 
@@ -79,7 +78,6 @@ function Library() {
       const next = read(p), was = cur.current;
       if (next.book !== was.book) clearReadingCache();
       setPath(p);
-      if (was.tab === "books" && !was.book && main.current) kept.current = main.current.scrollTop;
       /* внутри открытой книги главу и стих ведёт сама книга: она подписана на адрес (nav.ts) */
       if (next.book && next.book === was.book) return;
       setView(next);
@@ -109,7 +107,7 @@ function Library() {
       document.title = [current.note ? tx("Заметка") : current.tab === "books" ? SHELF_NAME : name ?? SHELF_NAME, SITE].join(". ");
     }
   }), []);
-  useEffect(() => { if (main.current) main.current.scrollTop = view.tab === "books" && !view.book ? kept.current : 0; }, [view.tab, view.book, view.note]);
+  useEffect(() => { if (main.current && (view.tab !== "books" || view.book)) main.current.scrollTop = 0; }, [view.tab, view.book, view.note]);
 
   /** Место внутри главы без стихов: открыть и подвести к нужному абзацу. */
   const openHit = (p: string, block: number | null) => {
@@ -140,7 +138,7 @@ function Library() {
     : view.tab === "favorites" ? <FavoritesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "search" ? <><LibSearch onOpen={openHit} /><SiteFoot place={place} /></>
-    : <LibShelf group={group} onGroup={setGroup} onNavigate={go} onBookMenu={menu} flash={flash} tools={null} foot={<SiteFoot place={place} next />} />;
+    : <LibShelf capture={captureShelf} onNavigate={go} onBookMenu={menu} flash={flash} tools={null} foot={<SiteFoot place={place} next />} />;
 
   return (
     <PlayerProvider>

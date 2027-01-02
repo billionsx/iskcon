@@ -1,0 +1,1634 @@
+[
+  {
+    "key": "Vrindavan [India]",
+    "lat": 27.565,
+    "lng": 77.6593,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Mayapur [India]",
+    "lat": 23.4248,
+    "lng": 88.3882,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Puri [India]",
+    "lat": 19.7982,
+    "lng": 85.8249,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Vladivostok [Russia]",
+    "lat": 43.1056,
+    "lng": 131.8735,
+    "tz": "Asia/Vladivostok"
+  },
+  {
+    "key": "Moskva [Russia]",
+    "lat": 55.7522,
+    "lng": 37.6156,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Novosibirsk [Russia]",
+    "lat": 55.0344,
+    "lng": 82.9434,
+    "tz": "Asia/Novosibirsk"
+  },
+  {
+    "key": "Perm [Russia]",
+    "lat": 58.0105,
+    "lng": 56.2502,
+    "tz": "Asia/Yekaterinburg"
+  },
+  {
+    "key": "Saint Petersburg [Russia]",
+    "lat": 59.9386,
+    "lng": 30.3141,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Smolensk [Russia]",
+    "lat": 54.7794,
+    "lng": 32.0437,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Simferopol [Russia]",
+    "lat": 44.95,
+    "lng": 34.1,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Sevastopol [Russia]",
+    "lat": 44.62,
+    "lng": 33.53,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Yalta [Russia]",
+    "lat": 44.49,
+    "lng": 34.16,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Yevpatoria [Russia]",
+    "lat": 45.19,
+    "lng": 33.37,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Kerch [Russia]",
+    "lat": 45.36,
+    "lng": 36.47,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Feodosia [Russia]",
+    "lat": 45.03,
+    "lng": 35.38,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Dzhankoy [Russia]",
+    "lat": 45.71,
+    "lng": 34.39,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Bakhchisarai [Russia]",
+    "lat": 44.75,
+    "lng": 33.86,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Alushta [Russia]",
+    "lat": 44.68,
+    "lng": 34.41,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Saki [Russia]",
+    "lat": 45.13,
+    "lng": 33.6,
+    "tz": "Europe/Simferopol"
+  },
+  {
+    "key": "Krasnodar [Russia]",
+    "lat": 45.04,
+    "lng": 38.98,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Rostov-on-Don [Russia]",
+    "lat": 47.22,
+    "lng": 39.72,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Sochi [Russia]",
+    "lat": 43.6,
+    "lng": 39.73,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Anapa [Russia]",
+    "lat": 44.89,
+    "lng": 37.32,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Novorossiysk [Russia]",
+    "lat": 44.72,
+    "lng": 37.77,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Stavropol [Russia]",
+    "lat": 45.04,
+    "lng": 41.97,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Voronezh [Russia]",
+    "lat": 51.66,
+    "lng": 39.2,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Volgograd [Russia]",
+    "lat": 48.71,
+    "lng": 44.51,
+    "tz": "Europe/Volgograd"
+  },
+  {
+    "key": "Yekaterinburg [Russia]",
+    "lat": 56.84,
+    "lng": 60.65,
+    "tz": "Asia/Yekaterinburg"
+  },
+  {
+    "key": "Chelyabinsk [Russia]",
+    "lat": 55.16,
+    "lng": 61.4,
+    "tz": "Asia/Yekaterinburg"
+  },
+  {
+    "key": "Kazan [Russia]",
+    "lat": 55.79,
+    "lng": 49.12,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Nizhny Novgorod [Russia]",
+    "lat": 56.3,
+    "lng": 43.94,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Samara [Russia]",
+    "lat": 53.2,
+    "lng": 50.15,
+    "tz": "Europe/Samara"
+  },
+  {
+    "key": "Ufa [Russia]",
+    "lat": 54.74,
+    "lng": 55.97,
+    "tz": "Asia/Yekaterinburg"
+  },
+  {
+    "key": "Omsk [Russia]",
+    "lat": 54.99,
+    "lng": 73.37,
+    "tz": "Asia/Omsk"
+  },
+  {
+    "key": "Krasnoyarsk [Russia]",
+    "lat": 56.01,
+    "lng": 92.85,
+    "tz": "Asia/Krasnoyarsk"
+  },
+  {
+    "key": "Irkutsk [Russia]",
+    "lat": 52.29,
+    "lng": 104.3,
+    "tz": "Asia/Irkutsk"
+  },
+  {
+    "key": "Kaliningrad [Russia]",
+    "lat": 54.71,
+    "lng": 20.51,
+    "tz": "Europe/Kaliningrad"
+  },
+  {
+    "key": "Tyumen [Russia]",
+    "lat": 57.15,
+    "lng": 65.53,
+    "tz": "Asia/Yekaterinburg"
+  },
+  {
+    "key": "Khabarovsk [Russia]",
+    "lat": 48.48,
+    "lng": 135.08,
+    "tz": "Asia/Vladivostok"
+  },
+  {
+    "key": "Makhachkala [Russia]",
+    "lat": 42.98,
+    "lng": 47.5,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Yaroslavl [Russia]",
+    "lat": 57.63,
+    "lng": 39.87,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Vladikavkaz [Russia]",
+    "lat": 43.02,
+    "lng": 44.68,
+    "tz": "Europe/Moscow"
+  },
+  {
+    "key": "Saratov [Russia]",
+    "lat": 51.53,
+    "lng": 46.03,
+    "tz": "Europe/Saratov"
+  },
+  {
+    "key": "Barnaul [Russia]",
+    "lat": 53.35,
+    "lng": 83.78,
+    "tz": "Asia/Barnaul"
+  },
+  {
+    "key": "Dnipropetrovsk [Ukraine]",
+    "lat": 48.4666,
+    "lng": 35.0407,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Kiev [Ukraine]",
+    "lat": 50.4547,
+    "lng": 30.5238,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Odessa [Ukraine]",
+    "lat": 46.48,
+    "lng": 30.72,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Kharkiv [Ukraine]",
+    "lat": 49.99,
+    "lng": 36.23,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Zaporizhzhia [Ukraine]",
+    "lat": 47.84,
+    "lng": 35.14,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Mykolaiv [Ukraine]",
+    "lat": 46.97,
+    "lng": 32.0,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Kherson [Ukraine]",
+    "lat": 46.64,
+    "lng": 32.61,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Lviv [Ukraine]",
+    "lat": 49.84,
+    "lng": 24.03,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Vinnytsia [Ukraine]",
+    "lat": 49.23,
+    "lng": 28.48,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Poltava [Ukraine]",
+    "lat": 49.59,
+    "lng": 34.55,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Kryvyi Rih [Ukraine]",
+    "lat": 47.91,
+    "lng": 33.39,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Mariupol [Ukraine]",
+    "lat": 47.1,
+    "lng": 37.55,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Cherkasy [Ukraine]",
+    "lat": 49.44,
+    "lng": 32.06,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Chernihiv [Ukraine]",
+    "lat": 51.49,
+    "lng": 31.29,
+    "tz": "Europe/Kyiv"
+  },
+  {
+    "key": "Minsk [Belarus]",
+    "lat": 53.9002,
+    "lng": 27.5665,
+    "tz": "Europe/Minsk"
+  },
+  {
+    "key": "Gomel [Belarus]",
+    "lat": 52.43,
+    "lng": 30.99,
+    "tz": "Europe/Minsk"
+  },
+  {
+    "key": "Mogilev [Belarus]",
+    "lat": 53.9,
+    "lng": 30.33,
+    "tz": "Europe/Minsk"
+  },
+  {
+    "key": "Brest [Belarus]",
+    "lat": 52.1,
+    "lng": 23.73,
+    "tz": "Europe/Minsk"
+  },
+  {
+    "key": "Almaty [Kazakhstan]",
+    "lat": 43.2525,
+    "lng": 76.9115,
+    "tz": "Asia/Almaty"
+  },
+  {
+    "key": "Astana [Kazakhstan]",
+    "lat": 51.13,
+    "lng": 71.43,
+    "tz": "Asia/Almaty"
+  },
+  {
+    "key": "Shymkent [Kazakhstan]",
+    "lat": 42.32,
+    "lng": 69.59,
+    "tz": "Asia/Almaty"
+  },
+  {
+    "key": "Tashkent [Uzbekistan]",
+    "lat": 41.2647,
+    "lng": 69.2163,
+    "tz": "Asia/Tashkent"
+  },
+  {
+    "key": "Tbilisi [Georgia]",
+    "lat": 41.6914,
+    "lng": 44.8341,
+    "tz": "Asia/Tbilisi"
+  },
+  {
+    "key": "Yerevan [Armenia]",
+    "lat": 40.1776,
+    "lng": 44.5126,
+    "tz": "Asia/Yerevan"
+  },
+  {
+    "key": "Chisinau [Moldova]",
+    "lat": 47.009,
+    "lng": 28.8594,
+    "tz": "Europe/Chisinau"
+  },
+  {
+    "key": "Vilnius [Lithuania]",
+    "lat": 54.6892,
+    "lng": 25.2798,
+    "tz": "Europe/Vilnius"
+  },
+  {
+    "key": "Adelaide [Australia]",
+    "lat": -34.9287,
+    "lng": 138.5986,
+    "tz": "Australia/Adelaide"
+  },
+  {
+    "key": "Bambra [Australia]",
+    "lat": -38.36,
+    "lng": 143.88,
+    "tz": "Australia/Melbourne"
+  },
+  {
+    "key": "Brisbane [Australia]",
+    "lat": -27.4679,
+    "lng": 153.0281,
+    "tz": "Australia/Brisbane"
+  },
+  {
+    "key": "Cairns [Australia]",
+    "lat": -16.9237,
+    "lng": 145.7661,
+    "tz": "Australia/Brisbane"
+  },
+  {
+    "key": "Melbourne [Australia]",
+    "lat": -37.814,
+    "lng": 144.9633,
+    "tz": "Australia/Melbourne"
+  },
+  {
+    "key": "Murwilumbah [Australia]",
+    "lat": -28.328,
+    "lng": 153.392,
+    "tz": "Australia/Sydney"
+  },
+  {
+    "key": "Perth [Australia]",
+    "lat": -31.9522,
+    "lng": 115.8614,
+    "tz": "Australia/Perth"
+  },
+  {
+    "key": "Sydney [Australia]",
+    "lat": -33.8678,
+    "lng": 151.2073,
+    "tz": "Australia/Sydney"
+  },
+  {
+    "key": "Vienna [Austria]",
+    "lat": 48.2085,
+    "lng": 16.3721,
+    "tz": "Europe/Vienna"
+  },
+  {
+    "key": "Buenos Aires [Argentina]",
+    "lat": -34.6131,
+    "lng": -58.3772,
+    "tz": "America/Argentina/Buenos_Aires"
+  },
+  {
+    "key": "Dhaka [Bangladesh]",
+    "lat": 23.7104,
+    "lng": 90.4074,
+    "tz": "Asia/Dhaka"
+  },
+  {
+    "key": "Manama [Bahrain]",
+    "lat": 26.2279,
+    "lng": 50.5857,
+    "tz": "Asia/Bahrain"
+  },
+  {
+    "key": "Corozal [Belize]",
+    "lat": 18.396,
+    "lng": -88.388,
+    "tz": "America/Belize"
+  },
+  {
+    "key": "Antwerp [Belgium]",
+    "lat": 51.2205,
+    "lng": 4.4003,
+    "tz": "Europe/Brussels"
+  },
+  {
+    "key": "Brussels [Belgium]",
+    "lat": 50.8505,
+    "lng": 4.3488,
+    "tz": "Europe/Brussels"
+  },
+  {
+    "key": "Sofia [Bulgaria]",
+    "lat": 42.6975,
+    "lng": 23.3241,
+    "tz": "Europe/Sofia"
+  },
+  {
+    "key": "Cochabamba [Bolivia]",
+    "lat": -17.3819,
+    "lng": -66.1599,
+    "tz": "America/La_Paz"
+  },
+  {
+    "key": "La Paz [Bolivia]",
+    "lat": -16.5,
+    "lng": -68.15,
+    "tz": "America/La_Paz"
+  },
+  {
+    "key": "Sarajevo [Bosnia and Herzegovina]",
+    "lat": 43.8486,
+    "lng": 18.3564,
+    "tz": "Europe/Sarajevo"
+  },
+  {
+    "key": "Gaborone [Botswana]",
+    "lat": -24.6545,
+    "lng": 25.9086,
+    "tz": "Africa/Gaborone"
+  },
+  {
+    "key": "Belem [Brazil]",
+    "lat": -1.4558,
+    "lng": -48.5044,
+    "tz": "America/Belem"
+  },
+  {
+    "key": "Porto Alegre [Brazil]",
+    "lat": -30.0328,
+    "lng": -51.2302,
+    "tz": "America/Sao_Paulo"
+  },
+  {
+    "key": "Rio de Janeiro [Brazil]",
+    "lat": -22.9064,
+    "lng": -43.1822,
+    "tz": "America/Sao_Paulo"
+  },
+  {
+    "key": "Salvador [Brazil]",
+    "lat": -12.9756,
+    "lng": -38.491,
+    "tz": "America/Bahia"
+  },
+  {
+    "key": "Sao Paulo [Brazil]",
+    "lat": -23.5475,
+    "lng": -46.6361,
+    "tz": "America/Sao_Paulo"
+  },
+  {
+    "key": "Florianopolis [Brazil]",
+    "lat": -27.5967,
+    "lng": -48.5492,
+    "tz": "America/Sao_Paulo"
+  },
+  {
+    "key": "Aberdeen [United Kingdom]",
+    "lat": 57.1437,
+    "lng": -2.0981,
+    "tz": "Europe/London"
+  },
+  {
+    "key": "Belfast [United Kingdom]",
+    "lat": 54.5968,
+    "lng": -5.9254,
+    "tz": "Europe/London"
+  },
+  {
+    "key": "Cardiff [United Kingdom]",
+    "lat": 51.48,
+    "lng": -3.18,
+    "tz": "Europe/London"
+  },
+  {
+    "key": "Leicester [United Kingdom]",
+    "lat": 52.6386,
+    "lng": -1.1317,
+    "tz": "Europe/London"
+  },
+  {
+    "key": "London [United Kingdom]",
+    "lat": 51.5085,
+    "lng": -0.1257,
+    "tz": "Europe/London"
+  },
+  {
+    "key": "Manchester [United Kingdom]",
+    "lat": 53.4809,
+    "lng": -2.2374,
+    "tz": "Europe/London"
+  },
+  {
+    "key": "Budapest [Hungary]",
+    "lat": 47.4984,
+    "lng": 19.0404,
+    "tz": "Europe/Budapest"
+  },
+  {
+    "key": "Caracas [Venezuela]",
+    "lat": 10.488,
+    "lng": -66.8792,
+    "tz": "America/Caracas"
+  },
+  {
+    "key": "Accra [Ghana]",
+    "lat": 5.556,
+    "lng": -0.1969,
+    "tz": "Africa/Accra"
+  },
+  {
+    "key": "Berlin [Germany]",
+    "lat": 52.5244,
+    "lng": 13.4105,
+    "tz": "Europe/Berlin"
+  },
+  {
+    "key": "Heidelbberg [Germany]",
+    "lat": 49.4077,
+    "lng": 8.6908,
+    "tz": "Europe/Berlin"
+  },
+  {
+    "key": "Munich [Germany]",
+    "lat": 48.1374,
+    "lng": 11.5755,
+    "tz": "Europe/Berlin"
+  },
+  {
+    "key": "Passau [Germany]",
+    "lat": 48.5665,
+    "lng": 13.4312,
+    "tz": "Europe/Berlin"
+  },
+  {
+    "key": "Saarbrucken [Germany]",
+    "lat": 49.2326,
+    "lng": 7.0098,
+    "tz": "Europe/Berlin"
+  },
+  {
+    "key": "Frankfurt am Main [Germany]",
+    "lat": 50.1155,
+    "lng": 8.6842,
+    "tz": "Europe/Berlin"
+  },
+  {
+    "key": "Hong Kong [Hong Kong]",
+    "lat": 22.2783,
+    "lng": 114.1747,
+    "tz": "Asia/Hong_Kong"
+  },
+  {
+    "key": "Athens [Greece]",
+    "lat": 37.9838,
+    "lng": 23.7278,
+    "tz": "Europe/Athens"
+  },
+  {
+    "key": "Copenhagen [Denmark]",
+    "lat": 55.6759,
+    "lng": 12.5655,
+    "tz": "Europe/Copenhagen"
+  },
+  {
+    "key": "Santo Domingo [Dominican Republic]",
+    "lat": 18.4719,
+    "lng": -69.8923,
+    "tz": "America/Santo_Domingo"
+  },
+  {
+    "key": "Tel Aviv-Yafo [Israel]",
+    "lat": 32.0809,
+    "lng": 34.7806,
+    "tz": "Asia/Jerusalem"
+  },
+  {
+    "key": "Ahmadabad [India]",
+    "lat": 23.0258,
+    "lng": 72.5873,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Bangalore [India]",
+    "lat": 12.9719,
+    "lng": 77.5937,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Guwahati [India]",
+    "lat": 26.1844,
+    "lng": 91.7458,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Delhi [India]",
+    "lat": 28.6519,
+    "lng": 77.2315,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Calcutta [India]",
+    "lat": 22.5626,
+    "lng": 88.363,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Coimbatore [India]",
+    "lat": 11.0055,
+    "lng": 76.9661,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Lucknow [India]",
+    "lat": 26.8393,
+    "lng": 80.9231,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Ludhiana [India]",
+    "lat": 30.912,
+    "lng": 75.8538,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Madurai [India]",
+    "lat": 9.919,
+    "lng": 78.1195,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Mysore [India]",
+    "lat": 12.2979,
+    "lng": 76.6393,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Bombay [India]",
+    "lat": 19.0728,
+    "lng": 72.8826,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Nagpur [India]",
+    "lat": 21.1463,
+    "lng": 79.0849,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Pune [India]",
+    "lat": 18.5196,
+    "lng": 73.8554,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Secunderabad [India]",
+    "lat": 17.4284,
+    "lng": 78.4936,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Thiruvananthapuram [India]",
+    "lat": 8.4855,
+    "lng": 76.9492,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Udhampur [India]",
+    "lat": 32.9243,
+    "lng": 75.1357,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Hyderabad [India]",
+    "lat": 17.384,
+    "lng": 78.4564,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Madras [India]",
+    "lat": 13.0878,
+    "lng": 80.2785,
+    "tz": "Asia/Kolkata"
+  },
+  {
+    "key": "Jakarta [Indonesia]",
+    "lat": -6.2146,
+    "lng": 106.8451,
+    "tz": "Asia/Jakarta"
+  },
+  {
+    "key": "Tehran [Iran]",
+    "lat": 35.6944,
+    "lng": 51.4215,
+    "tz": "Asia/Tehran"
+  },
+  {
+    "key": "Dublin [Ireland]",
+    "lat": 53.3331,
+    "lng": -6.2489,
+    "tz": "Europe/Dublin"
+  },
+  {
+    "key": "Barcelona [Spain]",
+    "lat": 41.3888,
+    "lng": 2.159,
+    "tz": "Europe/Madrid"
+  },
+  {
+    "key": "Brihuega [Spain]",
+    "lat": 40.762,
+    "lng": -2.871,
+    "tz": "Europe/Madrid"
+  },
+  {
+    "key": "Guadalajara [Spain]",
+    "lat": 40.6286,
+    "lng": -3.1618,
+    "tz": "Europe/Madrid"
+  },
+  {
+    "key": "Madrid [Spain]",
+    "lat": 40.4165,
+    "lng": -3.7026,
+    "tz": "Europe/Madrid"
+  },
+  {
+    "key": "Malaga [Spain]",
+    "lat": 36.7202,
+    "lng": -4.4203,
+    "tz": "Europe/Madrid"
+  },
+  {
+    "key": "Tenerife [Spain]",
+    "lat": 28.4636,
+    "lng": -16.2518,
+    "tz": "Atlantic/Canary"
+  },
+  {
+    "key": "Bergamo [Italy]",
+    "lat": 45.696,
+    "lng": 9.6672,
+    "tz": "Europe/Rome"
+  },
+  {
+    "key": "Milano [Italy]",
+    "lat": 45.4643,
+    "lng": 9.1895,
+    "tz": "Europe/Rome"
+  },
+  {
+    "key": "Padova [Italy]",
+    "lat": 45.408,
+    "lng": 11.8859,
+    "tz": "Europe/Rome"
+  },
+  {
+    "key": "Rome [Italy]",
+    "lat": 41.8919,
+    "lng": 12.5113,
+    "tz": "Europe/Rome"
+  },
+  {
+    "key": "Florence [Italy]",
+    "lat": 43.7792,
+    "lng": 11.2463,
+    "tz": "Europe/Rome"
+  },
+  {
+    "key": "Vancouver [Canada]",
+    "lat": 49.2497,
+    "lng": -123.1193,
+    "tz": "America/Vancouver"
+  },
+  {
+    "key": "Winnipeg [Canada]",
+    "lat": 49.8844,
+    "lng": -97.147,
+    "tz": "America/Winnipeg"
+  },
+  {
+    "key": "Calgary [Canada]",
+    "lat": 51.0501,
+    "lng": -114.0853,
+    "tz": "America/Edmonton"
+  },
+  {
+    "key": "Montreal [Canada]",
+    "lat": 45.5088,
+    "lng": -73.5878,
+    "tz": "America/Toronto"
+  },
+  {
+    "key": "Toronto [Canada]",
+    "lat": 43.7064,
+    "lng": -79.3986,
+    "tz": "America/Toronto"
+  },
+  {
+    "key": "Doha [Qatar]",
+    "lat": 25.2855,
+    "lng": 51.531,
+    "tz": "Asia/Qatar"
+  },
+  {
+    "key": "Nairobi [Kenya]",
+    "lat": -1.2833,
+    "lng": 36.8167,
+    "tz": "Africa/Nairobi"
+  },
+  {
+    "key": "Nicosia [Cyprus]",
+    "lat": 35.1728,
+    "lng": 33.354,
+    "tz": "Asia/Nicosia"
+  },
+  {
+    "key": "Beijing [China]",
+    "lat": 39.9075,
+    "lng": 116.3972,
+    "tz": "Asia/Shanghai"
+  },
+  {
+    "key": "Hangzhou [China]",
+    "lat": 30.2936,
+    "lng": 120.1614,
+    "tz": "Asia/Shanghai"
+  },
+  {
+    "key": "Qingdao [China]",
+    "lat": 36.0649,
+    "lng": 120.3804,
+    "tz": "Asia/Shanghai"
+  },
+  {
+    "key": "Bogota [Colombia]",
+    "lat": 4.6097,
+    "lng": -74.0817,
+    "tz": "America/Bogota"
+  },
+  {
+    "key": "Medellin [Colombia]",
+    "lat": 6.245,
+    "lng": -75.5715,
+    "tz": "America/Bogota"
+  },
+  {
+    "key": "San Jose [Costa Rica]",
+    "lat": 9.9339,
+    "lng": -84.0849,
+    "tz": "America/Costa_Rica"
+  },
+  {
+    "key": "Kuwait City [Kuwait]",
+    "lat": 29.367,
+    "lng": 47.9743,
+    "tz": "Asia/Kuwait"
+  },
+  {
+    "key": "Mauritius [Mauritius]",
+    "lat": -20.1609,
+    "lng": 57.5012,
+    "tz": "Indian/Mauritius"
+  },
+  {
+    "key": "Kuala Lumpur [Malaysia]",
+    "lat": 3.1412,
+    "lng": 101.6865,
+    "tz": "Asia/Kuala_Lumpur"
+  },
+  {
+    "key": "Mexico City [Mexico]",
+    "lat": 19.4285,
+    "lng": -99.1277,
+    "tz": "America/Mexico_City"
+  },
+  {
+    "key": "Monterrey [Mexico]",
+    "lat": 25.6843,
+    "lng": -100.3172,
+    "tz": "America/Monterrey"
+  },
+  {
+    "key": "Lagos [Nigeria]",
+    "lat": 6.4541,
+    "lng": 3.3947,
+    "tz": "Africa/Lagos"
+  },
+  {
+    "key": "Amsterdam [Netherlands]",
+    "lat": 52.374,
+    "lng": 4.8897,
+    "tz": "Europe/Amsterdam"
+  },
+  {
+    "key": "Utrecht [Netherlands]",
+    "lat": 52.0908,
+    "lng": 5.1222,
+    "tz": "Europe/Amsterdam"
+  },
+  {
+    "key": "Wellington [New Zealand]",
+    "lat": -41.2866,
+    "lng": 174.7756,
+    "tz": "Pacific/Auckland"
+  },
+  {
+    "key": "Christchurch [New Zealand]",
+    "lat": -43.5333,
+    "lng": 172.6333,
+    "tz": "Pacific/Auckland"
+  },
+  {
+    "key": "Auckland [New Zealand]",
+    "lat": -36.8485,
+    "lng": 174.7635,
+    "tz": "Pacific/Auckland"
+  },
+  {
+    "key": "Bergen [Norway]",
+    "lat": 60.393,
+    "lng": 5.3242,
+    "tz": "Europe/Oslo"
+  },
+  {
+    "key": "Oslo [Norway]",
+    "lat": 59.9127,
+    "lng": 10.7461,
+    "tz": "Europe/Oslo"
+  },
+  {
+    "key": "Abu Dhabi [United Arab Emirates]",
+    "lat": 24.4512,
+    "lng": 54.397,
+    "tz": "Asia/Dubai"
+  },
+  {
+    "key": "Dubai [United Arab Emirates]",
+    "lat": 25.0772,
+    "lng": 55.3093,
+    "tz": "Asia/Dubai"
+  },
+  {
+    "key": "Muscat [Oman]",
+    "lat": 23.5841,
+    "lng": 58.4078,
+    "tz": "Asia/Muscat"
+  },
+  {
+    "key": "Karachi [Pakistan]",
+    "lat": 24.8608,
+    "lng": 67.0104,
+    "tz": "Asia/Karachi"
+  },
+  {
+    "key": "Panama [Panama]",
+    "lat": 8.9936,
+    "lng": -79.5197,
+    "tz": "America/Panama"
+  },
+  {
+    "key": "Asuncion [Paraguay]",
+    "lat": -25.2865,
+    "lng": -57.647,
+    "tz": "America/Asuncion"
+  },
+  {
+    "key": "Lima [Peru]",
+    "lat": -12.0432,
+    "lng": -77.0282,
+    "tz": "America/Lima"
+  },
+  {
+    "key": "Warsaw [Poland]",
+    "lat": 52.2298,
+    "lng": 21.0118,
+    "tz": "Europe/Warsaw"
+  },
+  {
+    "key": "Gdansk [Poland]",
+    "lat": 54.3523,
+    "lng": 18.6491,
+    "tz": "Europe/Warsaw"
+  },
+  {
+    "key": "Azores, Horta [Portugal]",
+    "lat": 38.5366,
+    "lng": -28.6291,
+    "tz": "Atlantic/Azores"
+  },
+  {
+    "key": "Lisbon [Portugal]",
+    "lat": 38.7251,
+    "lng": -9.1498,
+    "tz": "Europe/Lisbon"
+  },
+  {
+    "key": "Bucharest [Romania]",
+    "lat": 44.4323,
+    "lng": 26.1063,
+    "tz": "Europe/Bucharest"
+  },
+  {
+    "key": "Timisoara [Romania]",
+    "lat": 45.7537,
+    "lng": 21.2257,
+    "tz": "Europe/Bucharest"
+  },
+  {
+    "key": "Anchorage [United States of America]",
+    "lat": 61.2181,
+    "lng": -149.9003,
+    "tz": "America/Anchorage"
+  },
+  {
+    "key": "Atlanta [United States of America]",
+    "lat": 33.749,
+    "lng": -84.388,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Baltimore [United States of America]",
+    "lat": 39.2904,
+    "lng": -76.6122,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Berkeley [United States of America]",
+    "lat": 37.8716,
+    "lng": -122.2728,
+    "tz": "America/Los_Angeles"
+  },
+  {
+    "key": "Boston [United States of America]",
+    "lat": 42.3584,
+    "lng": -71.0598,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Washington [United States of America]",
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Gainesville [United States of America]",
+    "lat": 29.6516,
+    "lng": -82.3248,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Honolulu [United States of America]",
+    "lat": 21.3069,
+    "lng": -157.8583,
+    "tz": "Pacific/Honolulu"
+  },
+  {
+    "key": "Dallas [United States of America]",
+    "lat": 32.7831,
+    "lng": -96.8067,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Durham [United States of America]",
+    "lat": 35.994,
+    "lng": -78.8986,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Denver [United States of America]",
+    "lat": 39.7392,
+    "lng": -104.9847,
+    "tz": "America/Denver"
+  },
+  {
+    "key": "Detroit [United States of America]",
+    "lat": 42.3314,
+    "lng": -83.0457,
+    "tz": "America/Detroit"
+  },
+  {
+    "key": "Kansas City [United States of America]",
+    "lat": 39.0997,
+    "lng": -94.5786,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Columbus [United States of America]",
+    "lat": 39.9612,
+    "lng": -82.9988,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Los Angeles [United States of America]",
+    "lat": 34.0522,
+    "lng": -118.2437,
+    "tz": "America/Los_Angeles"
+  },
+  {
+    "key": "Miami [United States of America]",
+    "lat": 25.7743,
+    "lng": -80.1937,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Memphis [United States of America]",
+    "lat": 35.1495,
+    "lng": -90.049,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "New Orleans [United States of America]",
+    "lat": 29.9547,
+    "lng": -90.0751,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Knoxville [United States of America]",
+    "lat": 35.9606,
+    "lng": -83.9207,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "New York City [United States of America]",
+    "lat": 40.7143,
+    "lng": -74.006,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Oklahoma City [United States of America]",
+    "lat": 35.4676,
+    "lng": -97.5164,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Orlando [United States of America]",
+    "lat": 28.5383,
+    "lng": -81.3792,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Austin [United States of America]",
+    "lat": 30.2672,
+    "lng": -97.7431,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Picayune [United States of America]",
+    "lat": 30.5255,
+    "lng": -89.6787,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Pittsburgh [United States of America]",
+    "lat": 40.4406,
+    "lng": -79.9959,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Portland [United States of America]",
+    "lat": 45.5234,
+    "lng": -122.6762,
+    "tz": "America/Los_Angeles"
+  },
+  {
+    "key": "Provo [United States of America]",
+    "lat": 40.2338,
+    "lng": -111.6585,
+    "tz": "America/Denver"
+  },
+  {
+    "key": "Puerto Rico [United States of America]",
+    "lat": 18.4655,
+    "lng": -66.1057,
+    "tz": "America/Puerto_Rico"
+  },
+  {
+    "key": "San Diego [United States of America]",
+    "lat": 32.7157,
+    "lng": -117.1647,
+    "tz": "America/Los_Angeles"
+  },
+  {
+    "key": "San Francisco [United States of America]",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "tz": "America/Los_Angeles"
+  },
+  {
+    "key": "San Jose [United States of America]",
+    "lat": 37.3394,
+    "lng": -121.895,
+    "tz": "America/Los_Angeles"
+  },
+  {
+    "key": "Saint Louis [United States of America]",
+    "lat": 38.6273,
+    "lng": -90.1979,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Saint Paul [United States of America]",
+    "lat": 44.9444,
+    "lng": -93.0933,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Seattle [United States of America]",
+    "lat": 47.6062,
+    "lng": -122.3321,
+    "tz": "America/Los_Angeles"
+  },
+  {
+    "key": "Tallassee [United States of America]",
+    "lat": 32.5366,
+    "lng": -85.8939,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Towaco [United States of America]",
+    "lat": 40.9237,
+    "lng": -74.3454,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Tucson [United States of America]",
+    "lat": 32.2217,
+    "lng": -110.9265,
+    "tz": "America/Phoenix"
+  },
+  {
+    "key": "Wilmington [United States of America]",
+    "lat": 34.2356,
+    "lng": -77.946,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Walla Walla [United States of America]",
+    "lat": 46.0646,
+    "lng": -118.343,
+    "tz": "America/Los_Angeles"
+  },
+  {
+    "key": "Philadelphia [United States of America]",
+    "lat": 39.9524,
+    "lng": -75.1636,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Phoenix [United States of America]",
+    "lat": 33.4484,
+    "lng": -112.074,
+    "tz": "America/Phoenix"
+  },
+  {
+    "key": "Hartford [United States of America]",
+    "lat": 41.7637,
+    "lng": -72.6851,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Hillsborough [United States of America]",
+    "lat": 36.0754,
+    "lng": -79.0998,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Houston [United States of America]",
+    "lat": 29.7633,
+    "lng": -95.3633,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Charleston  [United States of America]",
+    "lat": 32.7763,
+    "lng": -79.9327,
+    "tz": "America/New_York"
+  },
+  {
+    "key": "Chicago [United States of America]",
+    "lat": 41.85,
+    "lng": -87.65,
+    "tz": "America/Chicago"
+  },
+  {
+    "key": "Skopje [Macedonia]",
+    "lat": 41.9965,
+    "lng": 21.4314,
+    "tz": "Europe/Skopje"
+  },
+  {
+    "key": "Belgrade [Serbia]",
+    "lat": 44.804,
+    "lng": 20.4651,
+    "tz": "Europe/Belgrade"
+  },
+  {
+    "key": "Singapore [Singapore]",
+    "lat": 1.2897,
+    "lng": 103.8501,
+    "tz": "Asia/Singapore"
+  },
+  {
+    "key": "Presov [Slovakia]",
+    "lat": 48.9984,
+    "lng": 21.2339,
+    "tz": "Europe/Bratislava"
+  },
+  {
+    "key": "Ljubljana [Slovenia]",
+    "lat": 46.0511,
+    "lng": 14.5051,
+    "tz": "Europe/Ljubljana"
+  },
+  {
+    "key": "Nieuw Nickerie [Suriname]",
+    "lat": 5.951,
+    "lng": -56.973,
+    "tz": "America/Paramaribo"
+  },
+  {
+    "key": "Bangkok [Thailand]",
+    "lat": 13.754,
+    "lng": 100.5014,
+    "tz": "Asia/Bangkok"
+  },
+  {
+    "key": "Taipei [Taiwan]",
+    "lat": 25.0531,
+    "lng": 121.5264,
+    "tz": "Asia/Taipei"
+  },
+  {
+    "key": "T ai-chung-shih [Taiwan]",
+    "lat": 24.1469,
+    "lng": 120.6839,
+    "tz": "Asia/Taipei"
+  },
+  {
+    "key": "Trinidad [Trinidad and Tobago]",
+    "lat": 10.6549,
+    "lng": -61.5019,
+    "tz": "America/Port_of_Spain"
+  },
+  {
+    "key": "Istanbul [Turkey]",
+    "lat": 41.0138,
+    "lng": 28.9497,
+    "tz": "Europe/Istanbul"
+  },
+  {
+    "key": "Kampala [Uganda]",
+    "lat": 0.3163,
+    "lng": 32.5822,
+    "tz": "Africa/Kampala"
+  },
+  {
+    "key": "Suva [Fiji]",
+    "lat": -18.1368,
+    "lng": 178.4253,
+    "tz": "Pacific/Fiji"
+  },
+  {
+    "key": "Manila [Philippines]",
+    "lat": 14.6042,
+    "lng": 120.9822,
+    "tz": "Asia/Manila"
+  },
+  {
+    "key": "Helsinki [Finland]",
+    "lat": 60.1695,
+    "lng": 24.9354,
+    "tz": "Europe/Helsinki"
+  },
+  {
+    "key": "Paris [France]",
+    "lat": 48.8534,
+    "lng": 2.3488,
+    "tz": "Europe/Paris"
+  },
+  {
+    "key": "Zagreb [Croatia]",
+    "lat": 45.8144,
+    "lng": 15.978,
+    "tz": "Europe/Zagreb"
+  },
+  {
+    "key": "Praha [Czech]",
+    "lat": 50.088,
+    "lng": 14.4208,
+    "tz": "Europe/Prague"
+  },
+  {
+    "key": "Santiago [Chile]",
+    "lat": -33.4569,
+    "lng": -70.6483,
+    "tz": "America/Santiago"
+  },
+  {
+    "key": "Basel  [Switzerland]",
+    "lat": 47.5584,
+    "lng": 7.5733,
+    "tz": "Europe/Zurich"
+  },
+  {
+    "key": "Bern [Switzerland]",
+    "lat": 46.9481,
+    "lng": 7.4474,
+    "tz": "Europe/Zurich"
+  },
+  {
+    "key": "Zurich [Switzerland]",
+    "lat": 47.3667,
+    "lng": 8.55,
+    "tz": "Europe/Zurich"
+  },
+  {
+    "key": "Goteborg [Sweden]",
+    "lat": 57.7072,
+    "lng": 11.9668,
+    "tz": "Europe/Stockholm"
+  },
+  {
+    "key": "Stockholm [Sweden]",
+    "lat": 59.3294,
+    "lng": 18.0687,
+    "tz": "Europe/Stockholm"
+  },
+  {
+    "key": "Sundsvall [Sweden]",
+    "lat": 62.3913,
+    "lng": 17.3063,
+    "tz": "Europe/Stockholm"
+  },
+  {
+    "key": "Colombo [Sri Lanka]",
+    "lat": 6.9355,
+    "lng": 79.8487,
+    "tz": "Asia/Colombo"
+  },
+  {
+    "key": "Cuenca [Ecuador]",
+    "lat": -2.8953,
+    "lng": -78.9963,
+    "tz": "America/Guayaquil"
+  },
+  {
+    "key": "Durban [South Africa]",
+    "lat": -29.8579,
+    "lng": 31.0292,
+    "tz": "Africa/Johannesburg"
+  },
+  {
+    "key": "Johannesburg [South Africa]",
+    "lat": -26.2023,
+    "lng": 28.0436,
+    "tz": "Africa/Johannesburg"
+  },
+  {
+    "key": "Cape Town [South Africa]",
+    "lat": -33.9258,
+    "lng": 18.4232,
+    "tz": "Africa/Johannesburg"
+  },
+  {
+    "key": "Tongaat [South Africa]",
+    "lat": -29.5817,
+    "lng": 31.1188,
+    "tz": "Africa/Johannesburg"
+  },
+  {
+    "key": "Okinawa [Japan]",
+    "lat": 26.2125,
+    "lng": 127.6809,
+    "tz": "Asia/Tokyo"
+  },
+  {
+    "key": "Tokyo [Japan]",
+    "lat": 35.6895,
+    "lng": 139.6917,
+    "tz": "Asia/Tokyo"
+  },
+  {
+    "key": "Baku [Azerbaijan]",
+    "lat": 40.41,
+    "lng": 49.87,
+    "tz": "Asia/Baku"
+  },
+  {
+    "key": "Bishkek [Kyrgyzstan]",
+    "lat": 42.87,
+    "lng": 74.59,
+    "tz": "Asia/Bishkek"
+  },
+  {
+    "key": "Dushanbe [Tajikistan]",
+    "lat": 38.56,
+    "lng": 68.79,
+    "tz": "Asia/Dushanbe"
+  },
+  {
+    "key": "Riga [Latvia]",
+    "lat": 56.95,
+    "lng": 24.11,
+    "tz": "Europe/Riga"
+  },
+  {
+    "key": "Tallinn [Estonia]",
+    "lat": 59.44,
+    "lng": 24.75,
+    "tz": "Europe/Tallinn"
+  }
+]

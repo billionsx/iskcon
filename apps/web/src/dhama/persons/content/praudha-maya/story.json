@@ -149,7 +149,8 @@
      "src": {
       "en": "the account of Kartik Chandra Prabhu and Ramanuja Prabhu · Mahābhāva Dhāma, December 20, 2026",
       "ru": "рассказ Картик Чандры Прабху и Рамануджи Прабху · Махабхава Дхама, 20 декабря 2026 года"
-     }
+     },
+     "edition": "md-account"
     }
    ]
   }
@@ -1874,7 +1875,8 @@
      "ref": {
       "en": "Parikramā-khaṇḍa · chapters 5, 6, 8, 13, 16 and 18",
       "ru": "Парикрама-кханда · главы 5, 6, 8, 13, 16 и 18"
-     }
+     },
+     "edition": "ndm"
     },
     {
      "book": {
@@ -1892,7 +1894,8 @@
      "ref": {
       "en": "Mahābhāva Dhāma · December 20, 2026",
       "ru": "Махабхава Дхама · 20 декабря 2026 года"
-     }
+     },
+     "edition": "md-account"
     },
     {
      "book": {
@@ -1910,7 +1913,8 @@
      "ref": {
       "en": "chapter 33",
       "ru": "глава 33"
-     }
+     },
+     "edition": "bvv33"
     },
     {
      "book": {
@@ -1928,7 +1932,8 @@
      "ref": {
       "en": "citing Viṣṇupriyā Pallī",
       "ru": "со ссылкой на «Вишнуприя-палли»"
-     }
+     },
+     "edition": "vsg"
     },
     {
      "book": {

@@ -533,8 +533,8 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   // localStorage в loadStoredLoc, поэтому событие нужно лишь смонтированному).
   useEffect(() => {
     const h = (e: Event) => {
-      const d = (e as CustomEvent).detail as LocCity | undefined;
-      if (d && d.key && d.ru) setLoc(d);
+      const d = (e as CustomEvent).detail as (LocCity & { fromCalendar?: boolean }) | undefined;
+      if (d && !d.fromCalendar && d.key && d.ru) setLoc(d);
     };
     window.addEventListener("cal:set-loc", h as EventListener);
     return () => window.removeEventListener("cal:set-loc", h as EventListener);
@@ -553,6 +553,13 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
       .then((d) => { if (gen.current === g) { setPast(d.events); setPastCoverage({ key: loc.key, range: d.coverage }); setPastState("idle"); } })
       .catch(() => { if (gen.current === g) setPastState("err"); });
   }, [needPast, past, pastState, loc]);
+
+  const pickLocation = (city: LocCity) => {
+    setLoc(city);
+    // Same signal as the existing search; do not forward coordinates or a raw coordinate key.
+    const detail = city.key.startsWith("@") ? { fromCalendar: true } : { fromCalendar: true, key: city.key, ru: city.ru };
+    window.dispatchEvent(new CustomEvent("cal:set-loc", { detail }));
+  };
 
   const retryArchive = () => setPastState(s => s === "err" ? "idle" : s);
 
@@ -897,7 +904,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
       </div>
 
       {exactError && <p role="status" className="t-body">{exactError}</p>}
-      <LocationSheet open={pickOpen} current={loc} onPick={setLoc} onClose={() => setPickOpen(false)} />
+      <LocationSheet open={pickOpen} current={loc} onPick={pickLocation} onClose={() => setPickOpen(false)} />
       <DateSheet
         open={dateOpen} ym={route.ym} day={route.day} maxYm={maxYm} dots={dots}
         archiveState={past ? "ready" : pastState}
@@ -909,4 +916,5 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
     </div>
   );
 }
+
 
