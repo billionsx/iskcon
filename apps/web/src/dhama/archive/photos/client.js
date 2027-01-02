@@ -1,5 +1,5 @@
 async function wirePhotos() {
- const {first,films,total,indexUrl,u,l}=JSON.parse(document.getElementById("ph-data").textContent);
+ const {first,films,total,indexUrl,u,l,covers={}}=JSON.parse(document.getElementById("ph-data").textContent);
  const $=s=>document.querySelector(s),grid=$(".ph-grid"),form=$(".ph-filter"),dialog=$(".ph-dialog"),stage=$(".ph-image-stage"),count=$("#ph-count"),reset=form.querySelector('[type=reset]');
  const toolbar=$(".ph-toolbar"),period=$("#ph-period"),tools=$(".ph-grid-tools"),crop=$(".ph-crop");
  const status=$("#ph-address-status"),indexError=$("#ph-index-error"),retry=$("#ph-retry");
@@ -33,7 +33,7 @@ async function wirePhotos() {
  function renderOverview(){
   const groups=new Map();
   for(const p of filtered){const g=facts(p),year=g.year||"unknown",place=g.place||"unknown",month=monthFor(p)||"unknown",key=viewMode==="years"?year:JSON.stringify([year,place,month]);let entry=groups.get(key);
-   if(!entry)groups.set(key,entry={p,year,place,month,n:0,key});entry.n++;
+   if(!entry)groups.set(key,entry={p,year,place,month,n:0,key});else if((covers[p.id]||0)>(covers[entry.p.id]||0))entry.p=p;entry.n++;
   }
   // Years are ordered by the chronology; trips retain the recorded place and only
   // split into a month when the picture itself has reliable month evidence.
