@@ -13,6 +13,7 @@ import { tx, LIB } from "./i18n";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createNote, deleteNote, noteTitle, notePreview, togglePin, useNotes, type Note, type NoteAttach } from "./notes";
 import { SearchField } from "./ui/ios";
+import { listEntry, useLibraryListReturn, type ListCapture } from "./library/listReturn";
 
 const INK = "var(--rd-ink, #1f2024)";
 const INK2 = "var(--rd-ink2, #70727b)";
@@ -159,11 +160,14 @@ function Section({ title, items, onOpen, onDelete, reduce }: { title: string; it
 
 interface Initial { attach?: NoteAttach; openId?: string; nonce: number }
 
-export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: () => void; onNavigate: (href: string) => void; initial?: Initial | null }) {
+export default function NotesScreen({ onBack, onNavigate, initial, capture }: { onBack: () => void; onNavigate: (href: string) => void; initial?: Initial | null; capture?: ListCapture }) {
   const notes = useNotes();
-  const [q, setQ] = useState("");
+  const [entry] = useState(() => listEntry("notes"));
+  const [q, setQ] = useState(entry?.query ?? "");
   const lastNonce = useRef<number>(-1);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const screenRef = useRef<HTMLDivElement>(null), newRef = useRef<HTMLButtonElement>(null), searchRef = useRef<HTMLInputElement>(null);
+  const listReturn = useLibraryListReturn("notes", entry, { query: q }, screenRef, scrollRef, capture);
   const pendingFocus = useRef<{ deleted: string; next: string | null } | null>(null);
   const remove = (n: Note) => {
     const rows = Array.from(screenRef.current?.querySelectorAll<HTMLElement>("[data-note-row]") ?? []);
@@ -206,7 +210,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
   }
 
   return (
-    <div ref={screenRef} className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
+    <div ref={screenRef} tabIndex={LIB ? -1 : undefined} className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
       {LIB ? <h1 className="lib-hidden-heading">{tx("Заметки")}</h1> : <header style={navStyle}>
         <button type="button" className="rd-tab-back" aria-label={tx("Назад")} onClick={onBack}
           style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: INK, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
@@ -219,7 +223,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
       {notes.length === 0 ? (
         <Empty onNew={openNew} />
       ) : (
-        <div style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
+        <div ref={scrollRef} style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
           <div style={{ padding: "12px 16px 8px" }}>
             {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
             <SearchField inputRef={(el) => { searchRef.current = el; }} value={q} onChange={setQ} placeholder={tx("Поиск в заметках")} onClear={() => setQ("")} />
@@ -229,7 +233,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
             {filtered.length === 0 ? (
               <div style={{ textAlign: "center", padding: "48px 20px", color: INK3, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>{tx("Ничего не найдено")}</div>
             ) : (
-              groups.map((g) => <Section key={g.title} title={g.title} items={g.items} onOpen={(n) => onNavigate("/note/" + n.id)} onDelete={remove} reduce={!!reduce} />)
+              groups.map((g) => <Section key={g.title} title={g.title} items={g.items} onOpen={(n) => { listReturn.remember(n.id); onNavigate("/note/" + n.id); }} onDelete={remove} reduce={!!reduce} />)
             )}
           </div>
         </div>

@@ -27,6 +27,7 @@ import { api } from "./api";
 import { scriptureRef, type ScriptureRef } from "./bookRef";
 import { SearchField } from "./ui/ios";
 import { FilterChips } from "./ui/nav4";
+import { listEntry, useLibraryListReturn, type ListCapture } from "./library/listReturn";
 
 /* ── палитра (зеркало книжного эталона) ── */
 const INK = "var(--rd-ink, #1f2024)";
@@ -263,7 +264,7 @@ function Tile({ it, sref }: { it: FavItem; sref: ScriptureRef | null }) {
 }
 
 /* ── строка со свайпом «Убрать» ── */
-function Row({ it, first, last, onTap, onRemove, reduce, notes }: { it: FavItem; first: boolean; last: boolean; onTap: () => void; onRemove: () => void; reduce: boolean; notes: Note[] }) {
+function Row({ it, first, last, onTap, onRemove, reduce, notes, onRemember }: { it: FavItem; first: boolean; last: boolean; onTap: () => void; onRemove: () => void; reduce: boolean; notes: Note[]; onRemember: () => void }) {
   const [dx, setDx] = useState(0);
   const [removing, setRemoving] = useState(false);
   const removingOnce = useRef(false);
@@ -282,6 +283,7 @@ function Row({ it, first, last, onTap, onRemove, reduce, notes }: { it: FavItem;
   const onNote = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (dx !== 0) { setDx(0); return; }
+    onRemember();
     if (notes.length > 0) requestOpenNote(notes[0].id);
     else requestNote({ kind: it.type, ref: it.key, title: titleFor(it), subtitle: it.subtitle, href: hrefFor(it) ?? undefined });
   };
@@ -334,7 +336,7 @@ function Row({ it, first, last, onTap, onRemove, reduce, notes }: { it: FavItem;
             <span style={{ fontFamily: "var(--font-text)", display: "block", marginTop: 2, fontSize: "var(--text-footnote)", color: INK3, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{it.subtitle}</span>
           ) : null}
         </span>
-        <button type="button" onClick={onNote}
+        <button type="button" onClick={onNote} data-fav-note={LIB ? "" : undefined}
           aria-label={notes.length > 0 ? tx("Заметки ({0})", notes.length) : tx("Добавить заметку")}
           style={{ flexShrink: 0, position: "relative", display: "grid", placeItems: "center", height: 30, width: 30, borderRadius: "50%", cursor: "pointer",
             border: notes.length ? "none" : `0.5px solid ${LINE}`, background: notes.length ? `${GOLD}1f` : "transparent",
@@ -376,7 +378,7 @@ function Pill({ label, count, active, accent, onClick }: { label: string; count:
 }
 
 /* ── секция категории (inset-карточка) ── */
-function Section({ title, accent, items, onNavigate, onRemove, reduce, notesByRef, bookNotes }: { title?: string; accent?: string; items: FavItem[]; onNavigate: (h: string) => void; onRemove: (it: FavItem) => void; reduce: boolean; notesByRef: Map<string, Note[]>; bookNotes: Map<string, Note[]> }) {
+function Section({ title, accent, items, onNavigate, onRemove, reduce, notesByRef, bookNotes, onRemember }: { title?: string; accent?: string; items: FavItem[]; onNavigate: (h: string) => void; onRemove: (it: FavItem) => void; reduce: boolean; notesByRef: Map<string, Note[]>; bookNotes: Map<string, Note[]>; onRemember: (key: string, focus?: "note") => void }) {
   return (
     <div style={{ margin: "0 0 22px" }}>
       {title && (
@@ -389,7 +391,7 @@ function Section({ title, accent, items, onNavigate, onRemove, reduce, notesByRe
       <div style={{ borderRadius: 16, overflow: "hidden", border: `0.5px solid ${LINE}`, background: "var(--color-bg-2)", boxShadow: "0 1px 3px rgba(0,0,0,0.03)" }}>
         {items.map((it, i) => (
           <Row key={it.key} it={it} first={i === 0} last={i === items.length - 1} reduce={reduce} notes={(it.type === "book" ? bookNotes.get(bookNoteRef(it.key)) : notesByRef.get(it.key)) ?? EMPTY_NOTES}
-            onTap={() => { void openFav(it, onNavigate); }} onRemove={() => onRemove(it)} />
+            onRemember={() => onRemember(it.key, "note")} onTap={() => { void openFav(it, h => { onRemember(it.key); onNavigate(h); }); }} onRemove={() => onRemove(it)} />
         ))}
       </div>
     </div>
@@ -398,9 +400,10 @@ function Section({ title, accent, items, onNavigate, onRemove, reduce, notesByRe
 const EMPTY_NOTES: Note[] = [];
 
 /* ═════════ экран ═════════ */
-export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => void; onNavigate: (href: string) => void }) {
+export default function FavoritesScreen({ onBack, onNavigate, capture }: { onBack: () => void; onNavigate: (href: string) => void; capture?: ListCapture }) {
   const favs = useFavorites();
   const notes = useNotes();
+  const scrollRef = useRef<HTMLDivElement>(null);
   const screenRef = useRef<HTMLDivElement>(null), searchRef = useRef<HTMLInputElement>(null), backRef = useRef<HTMLButtonElement>(null);
   const pendingFocus = useRef<{ deleted: string; next: string | null } | null>(null);
   const remove = (it: FavItem) => {
@@ -430,9 +433,11 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
     return m;
   }, [notes]);
   const bookNotes = useMemo(() => bookNotesByRef(notes), [notes]);
-  const [sel, setSel] = useState<CatKey | "all">("all");
-  const [sort, setSort] = useState<"recent" | "az">("recent");
-  const [q, setQ] = useState("");
+  const [entry] = useState(() => listEntry("favorites"));
+  const [sel, setSel] = useState<CatKey | "all">(CAT_ORDER.includes(entry?.category as CatKey) ? entry!.category as CatKey : "all");
+  const [sort, setSort] = useState<"recent" | "az">(entry?.sort === "az" ? "az" : "recent");
+  const [q, setQ] = useState(entry?.query ?? "");
+  const listReturn = useLibraryListReturn("favorites", entry, { query: q, category: sel, sort }, screenRef, scrollRef, capture);
   const reduce = useMemo(() => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches, []);
 
   // отсортированный + отфильтрованный поиском список
@@ -484,7 +489,7 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
       {favs.length === 0 ? (
         <Empty icon={<HeartOutline size={34} />} title={tx("Здесь пока пусто")} sub={tx("Отмечайте сердечком книги, стихи, киртаны, центры и документы — они соберутся здесь.")} />
       ) : (
-        <div style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
+        <div ref={scrollRef} style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
           {/* поиск */}
           <div style={{ padding: "12px 16px 8px" }}>
             {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
@@ -512,10 +517,10 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
               visibleCats.map((k) => {
                 const items = shown.filter((f) => catOf(f.type) === k);
                 if (!items.length) return null;
-                return <Section key={k} title={CAT_META[k].label} accent={CAT_META[k].accent} items={items} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} bookNotes={bookNotes} />;
+                return <Section key={k} title={CAT_META[k].label} accent={CAT_META[k].accent} items={items} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} bookNotes={bookNotes} onRemember={listReturn.remember} />;
               })
             ) : (
-              <Section items={shown} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} bookNotes={bookNotes} />
+              <Section items={shown} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} bookNotes={bookNotes} onRemember={listReturn.remember} />
             )}
           </div>
         </div>
