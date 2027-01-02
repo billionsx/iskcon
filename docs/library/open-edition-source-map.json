@@ -1,7 +1,7 @@
 {
   "schema": "open-edition-source-map-v1",
   "main": "45b314be90903be7cb4da83e9050c8b65c941b0e",
-  "scope": "Read-only source attribution candidate. Exact open TOC rows only. No ready/storage/body/UI changes. Do not write aggregate-index/generated-root candidates as direct chapter source_url until separate review. URL is observed in official index only (target body not fetched); not textual parity or reproduction permission.",
+  "scope": "Read-only source attribution candidate. Exact open TOC rows only. No ready/storage/body/UI changes. Do not write aggregate-index/generated-root candidates as direct chapter source_url until separate review. URL is observed in official index only (target body not fetched); not textual parity or reproduction permission. Subsequent Harmonist boundary review adds six secondary article candidates, explicitly distinct from the 720 confirmed primary index anchors; neither the secondary corpus nor full facsimile has been verified.",
   "method": "Fetch exact public open /toc.json metadata and official Vedabase root/part index HTML only. Parse anchor hrefs; match exact relative path segments against TOC id after work prefix (nod maps to brs). No inferred slug. No scans, book bodies, verse pages, audio or music. CC open EN Adi+Madhya / RU Adi only.",
   "totals": {
     "editions": 41,
@@ -9,8 +9,9 @@
     "statuses": {
       "confirmed-anchor": 720,
       "generated-root": 15,
-      "unresolved-edition-index": 16,
-      "aggregate-index": 4
+      "unresolved-edition-index": 10,
+      "aggregate-index": 4,
+      "verified-secondary-boundary": 6
     }
   },
   "editions": [
@@ -554,31 +555,109 @@
           "id": "bstharmonist.1",
           "number": "1",
           "source_url": null,
-          "status": "unresolved-edition-index",
+          "status": "verified-secondary-boundary",
           "existing": false,
-          "reason": "Catalogue identifies historical edition; verified primary chapter/page index or facsimile alignment not available in this audit. No guessed URL."
+          "reason": "Exact article URL from indexed month contents; chapter start and end align with this article. Secondary archive, not direct primary facsimile. Keep source_url null until editor accepts secondary link category and original-page attribution.",
+          "candidate_source": "https://bhaktinotes.org/harmonist/march-1930/sri-vyas-puja-response-part-1/",
+          "publication": {
+            "month": "March 1930",
+            "volume": "XXVII",
+            "issue": 10,
+            "printed_start": 315,
+            "reported_printed_end": 318,
+            "event": "1930-02-18",
+            "index_evidence": "https://shyamdasbaba.com/wp-content/uploads/2020/02/The_Harmonist_As_It_Is_No_3.pdf#page=21",
+            "index_scope": "Indexed cumulative or issue TOC of facsimile reproduction, not source article page body"
+          },
+          "boundary": {
+            "local_blocks": 16,
+            "local_words": 2100,
+            "en_first_16_match": true,
+            "en_last_16_match": true,
+            "indexed_end_line": 80,
+            "following": "continuation note in indexed article; May is separately listed and excluded from current chapter",
+            "ru_semantic_endpoints_match": true,
+            "full_text_parity": false,
+            "primary_facsimile_leaf_verified": false,
+            "separate_continuation": {
+              "month": "May 1930",
+              "issue": 12,
+              "printed_start": 368,
+              "source": "https://bhaktinotes.org/harmonist/may-1930/sri-vyas-pujah-response-part-2/",
+              "status": "not-in-current-chapter",
+              "reason": "Printed vol. XXVII cumulative index lists continuation separately. Both local chapter boundaries match March part 1; May part 2 matches neither boundary. RU local translated endpoints correspond to the same EN chapter. March page end 318 is supplied as reported, not independently facsimile-verified."
+            }
+          }
         },
         {
           "id": "bstharmonist.2",
           "number": "2",
           "source_url": null,
-          "status": "unresolved-edition-index",
+          "status": "verified-secondary-boundary",
           "existing": false,
-          "reason": "Catalogue identifies historical edition; verified primary chapter/page index or facsimile alignment not available in this audit. No guessed URL."
+          "reason": "Exact article URL from indexed month contents; chapter start and end align with this article. Secondary archive, not direct primary facsimile. Keep source_url null until editor accepts secondary link category and original-page attribution.",
+          "candidate_source": "https://bhaktinotes.org/harmonist/july-1930/presidential-address/",
+          "publication": {
+            "month": "July 1930",
+            "volume": "XXVIII",
+            "issue": 2,
+            "printed_start": 39,
+            "event": "36th annual session of Sridham Pracharini Sabha",
+            "index_evidence": "https://prabhupada.webredirect.org/Prabhupada%20E-Books/Other%20Books/The%20Harmonist%20As%20It%20Is/The_Harmonist_As_It_Is_No_4.pdf#page=59",
+            "index_scope": "Indexed cumulative or issue TOC of facsimile reproduction, not source article page body"
+          },
+          "boundary": {
+            "local_blocks": 15,
+            "local_words": 1628,
+            "en_first_16_match": true,
+            "en_last_16_match": true,
+            "indexed_end_line": 69,
+            "following": "article footer",
+            "ru_semantic_endpoints_match": true,
+            "full_text_parity": false,
+            "primary_facsimile_leaf_verified": false
+          }
         },
         {
           "id": "bstharmonist.3",
           "number": "3",
           "source_url": null,
-          "status": "unresolved-edition-index",
+          "status": "verified-secondary-boundary",
           "existing": false,
-          "reason": "Catalogue identifies historical edition; verified primary chapter/page index or facsimile alignment not available in this audit. No guessed URL."
+          "reason": "Exact article URL from indexed month contents; chapter start and end align with this article. Secondary archive, not direct primary facsimile. Keep source_url null until editor accepts secondary link category and original-page attribution.",
+          "candidate_source": "https://bhaktinotes.org/harmonist/november-1930/presidential-address-2/",
+          "publication": {
+            "month": "November 1930",
+            "volume": "XXVIII",
+            "printed_start": 169,
+            "event": "1930-10-24",
+            "index_evidence": "https://www.scribd.com/document/686905771/The-Harmonist-as-It-is-No-4",
+            "index_scope": "Indexed TOC of reproduced volume, not direct facsimile leaf"
+          },
+          "boundary": {
+            "local_blocks": 18,
+            "local_words": 2639,
+            "en_first_16_match": true,
+            "en_last_16_match": true,
+            "indexed_end_line": 89,
+            "following": "article footer",
+            "ru_semantic_endpoints_match": true,
+            "full_text_parity": false,
+            "primary_facsimile_leaf_verified": false
+          }
         }
       ],
       "edition_bibliography": {
         "edition": "March, July, November 1930 issues",
         "evidence": "https://bhaktinotes.org/harmonist-contents/",
         "scope": "secondary archive index, not original issue/page alignment"
+      },
+      "boundary_review": {
+        "source_blob": "aa8471f32bb4084eab9563c8a1039a5971da3e7f",
+        "source_path": "data/acharya/bstharmonist.en.txt",
+        "source_commit": "991bf43c53d46f4c800686c59c2ef2d1315f8748",
+        "toc_sha256_matches_prior": true,
+        "method": "Read existing authorized repository source in memory, compare chapter metadata with exact deployed TOC. EN boundary checks compare first and last 16 normalized tokens against bounded indexed excerpts of the corresponding historical archive article (no quoted text saved); RU checked semantic correspondence of local first and last phrases plus equal block count. This is endpoint alignment, not full textual review, not facsimile leaf comparison."
       }
     },
     {
@@ -592,31 +671,109 @@
           "id": "bstharmonist.1",
           "number": "1",
           "source_url": null,
-          "status": "unresolved-edition-index",
+          "status": "verified-secondary-boundary",
           "existing": false,
-          "reason": "Catalogue identifies historical edition; verified primary chapter/page index or facsimile alignment not available in this audit. No guessed URL."
+          "reason": "Exact article URL from indexed month contents; chapter start and end align with this article. Secondary archive, not direct primary facsimile. Keep source_url null until editor accepts secondary link category and original-page attribution.",
+          "candidate_source": "https://bhaktinotes.org/harmonist/march-1930/sri-vyas-puja-response-part-1/",
+          "publication": {
+            "month": "March 1930",
+            "volume": "XXVII",
+            "issue": 10,
+            "printed_start": 315,
+            "reported_printed_end": 318,
+            "event": "1930-02-18",
+            "index_evidence": "https://shyamdasbaba.com/wp-content/uploads/2020/02/The_Harmonist_As_It_Is_No_3.pdf#page=21",
+            "index_scope": "Indexed cumulative or issue TOC of facsimile reproduction, not source article page body"
+          },
+          "boundary": {
+            "local_blocks": 16,
+            "local_words": 1539,
+            "en_first_16_match": true,
+            "en_last_16_match": true,
+            "indexed_end_line": 80,
+            "following": "continuation note in indexed article; May is separately listed and excluded from current chapter",
+            "ru_semantic_endpoints_match": true,
+            "full_text_parity": false,
+            "primary_facsimile_leaf_verified": false,
+            "separate_continuation": {
+              "month": "May 1930",
+              "issue": 12,
+              "printed_start": 368,
+              "source": "https://bhaktinotes.org/harmonist/may-1930/sri-vyas-pujah-response-part-2/",
+              "status": "not-in-current-chapter",
+              "reason": "Printed vol. XXVII cumulative index lists continuation separately. Both local chapter boundaries match March part 1; May part 2 matches neither boundary. RU local translated endpoints correspond to the same EN chapter. March page end 318 is supplied as reported, not independently facsimile-verified."
+            }
+          }
         },
         {
           "id": "bstharmonist.2",
           "number": "2",
           "source_url": null,
-          "status": "unresolved-edition-index",
+          "status": "verified-secondary-boundary",
           "existing": false,
-          "reason": "Catalogue identifies historical edition; verified primary chapter/page index or facsimile alignment not available in this audit. No guessed URL."
+          "reason": "Exact article URL from indexed month contents; chapter start and end align with this article. Secondary archive, not direct primary facsimile. Keep source_url null until editor accepts secondary link category and original-page attribution.",
+          "candidate_source": "https://bhaktinotes.org/harmonist/july-1930/presidential-address/",
+          "publication": {
+            "month": "July 1930",
+            "volume": "XXVIII",
+            "issue": 2,
+            "printed_start": 39,
+            "event": "36th annual session of Sridham Pracharini Sabha",
+            "index_evidence": "https://prabhupada.webredirect.org/Prabhupada%20E-Books/Other%20Books/The%20Harmonist%20As%20It%20Is/The_Harmonist_As_It_Is_No_4.pdf#page=59",
+            "index_scope": "Indexed cumulative or issue TOC of facsimile reproduction, not source article page body"
+          },
+          "boundary": {
+            "local_blocks": 15,
+            "local_words": 1243,
+            "en_first_16_match": true,
+            "en_last_16_match": true,
+            "indexed_end_line": 69,
+            "following": "article footer",
+            "ru_semantic_endpoints_match": true,
+            "full_text_parity": false,
+            "primary_facsimile_leaf_verified": false
+          }
         },
         {
           "id": "bstharmonist.3",
           "number": "3",
           "source_url": null,
-          "status": "unresolved-edition-index",
+          "status": "verified-secondary-boundary",
           "existing": false,
-          "reason": "Catalogue identifies historical edition; verified primary chapter/page index or facsimile alignment not available in this audit. No guessed URL."
+          "reason": "Exact article URL from indexed month contents; chapter start and end align with this article. Secondary archive, not direct primary facsimile. Keep source_url null until editor accepts secondary link category and original-page attribution.",
+          "candidate_source": "https://bhaktinotes.org/harmonist/november-1930/presidential-address-2/",
+          "publication": {
+            "month": "November 1930",
+            "volume": "XXVIII",
+            "printed_start": 169,
+            "event": "1930-10-24",
+            "index_evidence": "https://www.scribd.com/document/686905771/The-Harmonist-as-It-is-No-4",
+            "index_scope": "Indexed TOC of reproduced volume, not direct facsimile leaf"
+          },
+          "boundary": {
+            "local_blocks": 18,
+            "local_words": 1920,
+            "en_first_16_match": true,
+            "en_last_16_match": true,
+            "indexed_end_line": 89,
+            "following": "article footer",
+            "ru_semantic_endpoints_match": true,
+            "full_text_parity": false,
+            "primary_facsimile_leaf_verified": false
+          }
         }
       ],
       "edition_bibliography": {
         "edition": "March, July, November 1930 issues",
         "evidence": "https://bhaktinotes.org/harmonist-contents/",
         "scope": "secondary archive index, not original issue/page alignment"
+      },
+      "boundary_review": {
+        "source_blob": "9f2e18ccc9a01bc27d56fa7b5d7d81db09625866",
+        "source_path": "data/acharya/bstharmonist.ru.txt",
+        "source_commit": "991bf43c53d46f4c800686c59c2ef2d1315f8748",
+        "toc_sha256_matches_prior": true,
+        "method": "Read existing authorized repository source in memory, compare chapter metadata with exact deployed TOC. EN boundary checks compare first and last 16 normalized tokens against bounded indexed excerpts of the corresponding historical archive article (no quoted text saved); RU checked semantic correspondence of local first and last phrases plus equal block count. This is endpoint alignment, not full textual review, not facsimile leaf comparison."
       }
     },
     {
