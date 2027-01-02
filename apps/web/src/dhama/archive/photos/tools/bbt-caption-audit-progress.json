@@ -13,8 +13,12 @@
     120,
     140,
     160,
+    180,
     200,
-    220
+    220,
+    240,
+    260,
+    280
   ],
   "records": [
     {
@@ -824,39 +828,40 @@
     },
     {
       "id": "CT15-049",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-069",
-      "state": "pending"
+      "state": "hold",
+      "reason": "temporary HTTP 503; defer retry"
     },
     {
       "id": "CT15-083",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-091",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-096",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-097",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-099",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-110",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-120",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-144",
@@ -864,39 +869,39 @@
     },
     {
       "id": "CT15-146",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-200",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-207",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT15-214",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT16-001",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT16-012",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT16-022",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT16-028",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT16-066",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT16-078",
@@ -904,16 +909,335 @@
     },
     {
       "id": "CT16-081",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT16-096",
+      "state": "checked"
+    },
+    {
+      "id": "CT11-054",
+      "state": "checked"
+    },
+    {
+      "id": "CT11-110",
+      "state": "checked"
+    },
+    {
+      "id": "CT11-202",
+      "state": "previous"
+    },
+    {
+      "id": "CT12-002",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-023",
+      "state": "previous"
+    },
+    {
+      "id": "CT12-041",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-087",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-144",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-192",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-195",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-227",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-003",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-006",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-010",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-011",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-016",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-041",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-058",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-063",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-069",
+      "state": "hold",
+      "reason": "temporary HTTP 503; defer retry"
+    },
+    {
+      "id": "CT16-170",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-187",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-006",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-012",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-017",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-063",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-120",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-126",
+      "state": "pending"
+    },
+    {
+      "id": "CT17-128",
+      "state": "pending"
+    },
+    {
+      "id": "CT17-141",
+      "state": "pending"
+    },
+    {
+      "id": "CT17-150",
+      "state": "pending"
+    },
+    {
+      "id": "CT17-155",
+      "state": "pending"
+    },
+    {
+      "id": "CT18-033",
+      "state": "pending"
+    },
+    {
+      "id": "CT18-046",
+      "state": "pending"
+    },
+    {
+      "id": "CT18-112",
+      "state": "pending"
+    },
+    {
+      "id": "CT18-195",
+      "state": "pending"
+    },
+    {
+      "id": "CT18-197",
+      "state": "pending"
+    },
+    {
+      "id": "CT19-204",
+      "state": "pending"
+    },
+    {
+      "id": "CT19-214",
+      "state": "pending"
+    },
+    {
+      "id": "CT20-107",
+      "state": "pending"
+    },
+    {
+      "id": "CT20-110",
+      "state": "pending"
+    },
+    {
+      "id": "CT20-114",
+      "state": "pending"
+    },
+    {
+      "id": "CT20-117",
+      "state": "pending"
+    },
+    {
+      "id": "CT20-124",
+      "state": "pending"
+    },
+    {
+      "id": "CT21-014",
+      "state": "pending"
+    },
+    {
+      "id": "CT21-020",
+      "state": "pending"
+    },
+    {
+      "id": "CT21-044",
+      "state": "previous"
+    },
+    {
+      "id": "CT21-045",
+      "state": "previous"
+    },
+    {
+      "id": "CT21-063",
+      "state": "previous"
+    },
+    {
+      "id": "CT21-097",
+      "state": "pending"
+    },
+    {
+      "id": "CT21-128",
+      "state": "pending"
+    },
+    {
+      "id": "CT21-132",
+      "state": "pending"
+    },
+    {
+      "id": "CT21-156",
+      "state": "pending"
+    },
+    {
+      "id": "CT21-170",
+      "state": "pending"
+    },
+    {
+      "id": "CT21-174",
+      "state": "pending"
+    },
+    {
+      "id": "CT21-182",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-103",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-121",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-135",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-161",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-172",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-175",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-182",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-183",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-184",
+      "state": "pending"
+    },
+    {
+      "id": "CT22-195",
+      "state": "pending"
+    },
+    {
+      "id": "CT23-022",
+      "state": "pending"
+    },
+    {
+      "id": "CT23-032",
+      "state": "pending"
+    },
+    {
+      "id": "CT23-036",
+      "state": "pending"
+    },
+    {
+      "id": "CT23-040",
+      "state": "pending"
+    },
+    {
+      "id": "CT23-083",
+      "state": "pending"
+    },
+    {
+      "id": "CT23-195",
+      "state": "pending"
+    },
+    {
+      "id": "CT23-201",
+      "state": "pending"
+    },
+    {
+      "id": "CT23-216",
+      "state": "pending"
+    },
+    {
+      "id": "CT24-004",
+      "state": "pending"
+    },
+    {
+      "id": "CT24-014",
+      "state": "pending"
+    },
+    {
+      "id": "CT24-016",
+      "state": "pending"
+    },
+    {
+      "id": "CT24-033",
+      "state": "pending"
+    },
+    {
+      "id": "CT24-035",
+      "state": "pending"
+    },
+    {
+      "id": "CT24-070",
       "state": "pending"
     }
   ],
-  "pagesDeferred": [
-    180
-  ],
+  "pagesDeferred": [],
   "creditSpellingOnly": [
     {
       "id": "CT09-013",
@@ -1127,6 +1451,78 @@
     },
     {
       "id": "CT15-047",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-049",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-083",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-091",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-096",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-097",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-099",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-110",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-120",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-146",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-200",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-207",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-214",
       "journal": "Bhargava",
       "individual": "Bhargava dasa",
       "action": "keep journal credit; no asserted identity merge"
