@@ -18,6 +18,10 @@ import visits_media as vm
 
 DRY = os.environ.get("DRY") == "1"
 fx = json.loads((vm.ROOT / "docs/entity-registry/audit/place-address-fixes.json").read_text(encoding="utf-8"))
+# Что стоит в базе до правки: по этим строкам правку можно вернуть.
+print(json.dumps(vm.d1("SELECT continent, count(*) AS n FROM places GROUP BY 1"), ensure_ascii=False))
+for pid, f in fx.items():
+    if f.get("country"): print(pid, json.dumps(vm.d1("SELECT name_ru, address_ru, address, city, country, continent FROM places WHERE id = ?1", (pid,)), ensure_ascii=False))
 a = b = 0
 for pid, f in fx.items():
     p = vm.d1("SELECT id FROM places WHERE id = ?1", (pid,)); c = vm.d1("SELECT id FROM centers WHERE id = ?1", ("plc_" + pid,))
