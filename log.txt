@@ -1,0 +1,11 @@
+  окно place-puri: 118…844 из 844
+
+══ /ru/srila-prabhupada 390 · экранов 26.4 · находок 0 · 41 с
+  помеха: картинок без снимка 4 (/media/persona/prabhupada/walk-640.webp грузится, /media/sp-archive/small/ct60-106.webp грузится, /media/sp-archive/small/ct05-182.webp грузится, /media/sp-archive/small/ct14-003.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 165…844 из 844
+  просмотр снимка: снимок 390×263, сведения 0·574·390·844
+
+══ /tovp 390 · экранов 28.1 · находок 1 · 41 с
+  мала для пальца: 1
+    b-pl-tv-look > BUTTON ×7 | 127x25 The main cakra
+  помеха: картинок без снимка 2 (/media/persona/tovp/film-24-960.webp грузится, /media/persona/tovp/river-960.webp грузится); с сайта не пришло 0 ()
