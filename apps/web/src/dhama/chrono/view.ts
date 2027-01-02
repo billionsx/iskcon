@@ -42,7 +42,7 @@ const spot = (id: string) => { const [h, r] = SPOT.get(id)!; return `--h:${h};--
 
 const bar = (s: Soul) => {
   const [a, b, c, d] = s.span, n = d - a, p = (x: number) => (((x - a) / n) * 100).toFixed(1) + "%";
-  return `<i class="chr-bar${s.dot ? " dot" : ""}" data-id="${s.id}" style="${spot(s.id)};left:${pc(a)};width:${wide(n)};--b:${p(b)};--c:${p(c)}"></i>`;
+  return `<i class="chr-bar${s.dot ? " dot" : ""}${s.id === "gauranga" ? " lord" : ""}" data-id="${s.id}" style="${spot(s.id)};left:${pc(a)};width:${wide(n)};--b:${p(b)};--c:${p(c)}"></i>`;
 };
 /** Линия от полосы учителя к полосе ученика у года, когда они встретились; у преемства через время она пунктирная. */
 const ties = (s: Soul) => s.ties.filter((t) => t.at && SOUL.has(t.to)).map((t) => { const [h0, r0] = SPOT.get(t.to)!, [h1, r1] = SPOT.get(s.id)!; return `<i class="chr-tie${t.kind === "n" ? " far" : ""}" data-a="${t.to}" data-b="${s.id}" style="--h:${h0};--r:${r0};--dh:${h1 - h0};--dr:${r1 - r0};left:${pc(t.at!)}"></i>`; }).join("");
@@ -61,7 +61,7 @@ function card(v: Voice, s: Soul): string {
 export function chart(v: Voice, o: { tag: "h1" | "h2"; full?: string }): string {
   const u = v.w.ui, ticks: number[] = []; for (let y = 1250; y <= 2025; y += 25) ticks.push(y);
   const eternal = ETERNAL.map((id) => `<li>${set(v, nameOf(v, id))}</li>`).join("");
-  const rows = WAVES.map((w) => `<li class="chr-wave"><h3>${set(v, u[w.id])}</h3><ol>${w.souls.map((id) => { const s = SOUL.get(id)!; return `<li class="chr-row" data-id="${id}" data-at="${((s.span[0] + s.span[3]) / 2).toFixed(0)}" data-with="${beside(s).join(" ")}"><button type="button" data-open="${id}" aria-haspopup="dialog"><b><span>${set(v, nameOf(v, id))}</span></b><small><span>${set(v, when(v, s))}</span></small></button></li>`; }).join("")}</ol></li>`).join("");
+  const rows = WAVES.map((w) => `<li class="chr-wave"><h3>${set(v, u[w.id])}</h3><ol>${w.souls.map((id) => { const s = SOUL.get(id)!; return `<li class="chr-row${id === "gauranga" ? " lord" : ""}" data-id="${id}" data-at="${((s.span[0] + s.span[3]) / 2).toFixed(0)}" data-with="${beside(s).join(" ")}"><button type="button" data-open="${id}" aria-haspopup="dialog"><b><span>${set(v, nameOf(v, id))}</span></b><small><span>${set(v, when(v, s))}</span></small>${id === "gauranga" ? `<small class="chr-crown"><span>${set(v, u.crown)}</span></small>` : ""}</button></li>`; }).join("")}</ol></li>`).join("");
   return `<header class="chr-head"><${o.tag}>${set(v, u.title)}</${o.tag}><p>${set(v, u.lead)}</p></header>`
     + `<div class="chr-ever"><h3>${set(v, u.eternal)}</h3><ol>${eternal}</ol></div>`
     + `<div class="chr-body" data-from="${FROM}" data-to="${TO}" style="--heads:${WAVES.length};--rows:${SOULS.length}"><div class="chr-axis" aria-hidden="true"><div class="chr-view"><div class="chr-track">${ticks.map((y) => `<i class="${y % 100 ? (y % 50 ? "q" : "h") : "c"}" style="left:${pc(y)}">${y}</i>`).join("")}</div></div></div>`

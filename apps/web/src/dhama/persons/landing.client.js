@@ -31,7 +31,7 @@
     phone.addEventListener("change", () => { at = "-"; if (phone.matches) near(); else show(""); });
   });
   /* появление: блок проявляется, когда входит в экран */
-  const count = (li) => { const b = li.querySelector("b"), t = b && b.textContent.trim(), m = t && /^(\d+)(\D*)$/.exec(t); if (!m || calm) return; const n = +m[1]; let i = 0; b.textContent = "0"; const id = setInterval(() => { i++; b.textContent = i >= n ? t : String(i); if (i >= n) clearInterval(id); }, Math.max(60, 700 / n)); };
+  const count = (li) => { const b = li.querySelector("b"), t = b && b.textContent.trim(), m = t && /^(\d+)(\D*)$/.exec(t); if (!m || calm) return; const n = +m[1], from = performance.now(); const go = (now) => { const p = Math.min(1, (now - from) / 900); b.textContent = p < 1 ? String(Math.round(n * (1 - (1 - p) ** 3))) : t; if (p < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
   const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); if (e.target.classList.contains("num")) count(e.target); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".pl-io").forEach((x) => seen.observe(x));
   /* в лестнице открыта одна ступень */

@@ -19,7 +19,7 @@ export interface Wave { id: string; souls: string[] }
 export type Ref = { cc: ["adi" | "madhya" | "antya", string]; purport?: true } | { bg: "intro" } | { title: string };
 export const REFS: Record<string, Ref> = {
   "m9.245": { cc: ["madhya", "9.245"], purport: true }, "a1": { cc: ["adi", "1"], purport: true }, "a1.37": { cc: ["adi", "1.36–37"] }, "a10.84": { cc: ["adi", "10.84"], purport: true }, "a10.85": { cc: ["adi", "10.85"], purport: true },
-  "a10.91": { cc: ["adi", "10.91"], purport: true }, "a10.93": { cc: ["adi", "10.93"] }, "a10.105": { cc: ["adi", "10.105"], purport: true }, "a10.158": { cc: ["adi", "10.158"], purport: true }, "a13.8": { cc: ["adi", "13.8–9"] }, "a17.9": { cc: ["adi", "17.9"] },
+  "a10.91": { cc: ["adi", "10.91"], purport: true }, "a10.93": { cc: ["adi", "10.93"] }, "a10.105": { cc: ["adi", "10.105"], purport: true }, "a10.158": { cc: ["adi", "10.158"], purport: true }, "a13.8": { cc: ["adi", "13.8–9"] }, "a17.9": { cc: ["adi", "17.9"] }, "a17.10": { cc: ["adi", "17.10"] }, "a17.12": { cc: ["adi", "17.12"] }, "a6.40": { cc: ["adi", "6.40"] }, "a1.5": { cc: ["adi", "1.5"] },
   "m10.102": { cc: ["madhya", "10.102"] }, "m25.3": { cc: ["madhya", "25.3"] }, "n6.202": { cc: ["antya", "6.202"] }, "n8.30": { cc: ["antya", "8.30"] }, bg: { bg: "intro" },
   sharma: { title: "B. N. K. Sharma, History of the Dvaita School of Vedānta and Its Literature, 2000" }, stoker: { title: "V. Stoker, Polemics and Patronage in the City of Victory, 2016" },
   burton: { title: "A. P. Burton, Temples, Texts, and Taxes, Australian National University, 2000" }, bhaktiratna: { title: "Narahari Cakravartī Ṭhākura, Bhakti-ratnākara" }, history: { title: "Gauḍīya History, gaudiyahistory.iskcondesiretree.com" },
@@ -49,7 +49,9 @@ export const SOULS: readonly Soul[] = [
   { id: "madhavendra", ru: "Шрила Мадхавендра Пури", when: { c: "15" }, span: [1405, 1425, 1485, 1500], ties: [{ to: "lakshmipati", kind: "n", at: 1455, src: ["bg", "encyclopedia"] }], note: "link", src: ["encyclopedia"] },
   { id: "ishvara", ru: "Шрила Ишвара Пури", when: { c: "15-16" }, span: [1440, 1455, 1500, 1512], dot: true, ties: [{ to: "madhavendra", kind: "d", at: 1478, src: ["n8.30"] }], src: ["n8.30", "a17.9"] },
 
-  { id: "gauranga", ru: "Гауранга Махапрабху", when: { lila: [1486, 1534] }, span: [1486, 1486, 1534, 1534], ties: [{ to: "ishvara", kind: "d", at: 1505, src: ["a17.9"] }], src: ["a13.8"] },
+  { id: "gauranga", ru: "Гауранга Махапрабху", when: { lila: [1486, 1534] }, span: [1486, 1486, 1534, 1534], ties: [{ to: "ishvara", kind: "d", at: 1505, src: ["a17.9"] }], src: ["a13.8", "a1.5"] },
+  { id: "nityananda", ru: "Нитьянанда Прабху", when: { c: "15-16" }, span: [1470, 1490, 1534, 1545], dot: true, ties: [{ to: "gauranga", kind: "m", at: 1508, src: ["a17.12"] }, { to: "ishvara", kind: "n", src: ["bg"] }], src: ["bg", "a17.12"] },
+  { id: "advaita", ru: "Шри Адвайта Ачарья", when: { c: "15-16" }, span: [1450, 1470, 1534, 1555], dot: true, ties: [{ to: "madhavendra", kind: "d", at: 1482, src: ["a6.40"] }, { to: "gauranga", kind: "m", src: ["a17.10"] }, { to: "ishvara", kind: "n", src: ["bg"] }], src: ["bg", "a6.40"] },
   { id: "svarupa", ru: "Шрила Сварупа Дамодара Госвами", when: { c: "15-16" }, span: [1488, 1510, 1534, 1540], dot: true, ties: [{ to: "gauranga", kind: "m", at: 1511, src: ["m10.102"] }], src: ["m10.102", "a10.93"] },
   { id: "rupa", ru: "Шрила Рупа Госвами", when: { b: 1489, d: 1564, ca: "bd" }, span: [1489, 1489, 1564, 1564], ties: [{ to: "gauranga", kind: "s", at: 1515, src: ["a10.84"] }], src: ["succession"] },
   { id: "sanatana", ru: "Шрила Санатана Госвами", when: { b: 1488, d: 1558, ca: "bd" }, span: [1488, 1488, 1558, 1558], ties: [{ to: "gauranga", kind: "s", at: 1516, src: ["m25.3", "a10.84"] }], src: ["succession"] },
@@ -77,10 +79,10 @@ export const SOULS: readonly Soul[] = [
 /** Волны названы так же, как в сцене океана. */
 export const WAVES: readonly Wave[] = [
   { id: "before", souls: ["madhva", "padmanabha", "nrihari", "madhava", "akshobhya", "jaya", "jnanasindhu", "dayanidhi", "vidyanidhi", "rajendra", "jayadharma", "purushottama", "brahmanya", "vyasatirtha", "lakshmipati", "madhavendra", "ishvara"] },
-  { id: "first", souls: ["gauranga", "svarupa", "rupa", "sanatana", "rbhatta", "rdasa", "gopala", "jiva", "kaviraja"] },
+  { id: "first", souls: ["gauranga", "nityananda", "advaita", "svarupa", "rupa", "sanatana", "rbhatta", "rdasa", "gopala", "jiva", "kaviraja"] },
   { id: "second", souls: ["shrinivasa", "narottama", "shyamananda"] },
-  { id: "third", souls: ["vishvanatha", "baladeva", "jagannatha"] },
-  { id: "eve", souls: ["bhaktivinoda", "gaurakishora", "bhaktisiddhanta"] },
+  { id: "third", souls: ["vishvanatha", "baladeva"] },
+  { id: "eve", souls: ["jagannatha", "bhaktivinoda", "gaurakishora", "bhaktisiddhanta"] },
   { id: "great", souls: ["prabhupada", "disciples"] },
 ];
 export const SOUL = new Map(SOULS.map((x) => [x.id, x]));

@@ -50,3 +50,5 @@
 @media (forced-colors: active) { .chr-bar { forced-color-adjust: none; } }
 
 .chr .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Гауранга Махапрабху не звено ряда: Его полоса и имя светятся всегда, строка о том, Кто Он, стоит над годами. */
+.chr-body .chr-bar.lord, .chr-body.live .chr-bar.lord { color: var(--gold); z-index: 1; } .chr-body.live .chr-row.lord b { color: var(--ink); } .chr-row.lord .chr-crown { order: 1; color: var(--gold); } .chr-row.lord small:not(.chr-crown) { order: 2; }
