@@ -1,0 +1,33 @@
+{
+ "id": "gauranga",
+ "status": "hidden",
+ "slug": "gauranga",
+ "aliases": [
+  "gauranga-mahaprabhu",
+  "sri-gauranga-mahaprabhu"
+ ],
+ "aliasesRu": [
+  "Гауранга",
+  "Гауранга-Махапрабху"
+ ],
+ "library": [
+  "chaitanya"
+ ],
+ "name": {
+  "en": "Gaurāṅga",
+  "ru": "Гауранга"
+ },
+ "short": {
+  "en": "Gaurāṅga",
+  "ru": "Гауранга"
+ },
+ "title": {
+  "en": "Gaurāṅga. Mahābhāva Dhāma",
+  "ru": "Гауранга. Махабхава Дхама"
+ },
+ "description": {
+  "en": "Why Kṛṣṇa appeared as Gaurāṅga Mahāprabhu. From Navadvīpa to Jagannātha Purī, the journey through South India and the teachings given to Śrīla Rūpa Gosvāmī and Śrīla Sanātana Gosvāmī.",
+  "ru": "Почему Кришна явился как Гауранга Махапрабху. От Навадвипы до Джаганнатха Пури, путешествие по Южной Индии и наставления Шриле Рупе Госвами и Шриле Санатане Госвами."
+ },
+ "share": "hero"
+}

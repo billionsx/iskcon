@@ -1,0 +1,5883 @@
+{
+ "journeys": {
+  "east": {
+   "ru": "Навадвипа и Гая",
+   "en": "Navadvīpa and Gayā"
+  },
+  "first-puri": {
+   "ru": "Дорога в Пури",
+   "en": "The road to Purī"
+  },
+  "south": {
+   "ru": "Южная Индия",
+   "en": "South India"
+  },
+  "bengal": {
+   "ru": "Бенгалия",
+   "en": "Bengal"
+  },
+  "vraja": {
+   "ru": "Вриндаван",
+   "en": "Vṛndāvana"
+  },
+  "return": {
+   "ru": "Возвращение через Праяг",
+   "en": "The return through Prayāga"
+  }
+ },
+ "notes": [
+  {
+   "journey": "south",
+   "ru": "Шрила Кришнадас Кавирадж Госвами перечисляет лишь некоторые святые места. Порядок рассказа не всегда совпадает с порядком путешествия.",
+   "en": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī names only some of the holy places. The narrative does not always follow the order of the journey.",
+   "source": [
+    "m9.5-6"
+   ]
+  },
+  {
+   "journey": "south",
+   "ru": "После Гаутами-Ганги Шрила Кришнадас Кавирадж Госвами называет Малликарджуну. В записях Говинды даса, которые приводит Шрила Прабхупада, следуют Триманда и Дхундхирама-тиртха.",
+   "en": "After the Gautamī-gaṅgā, Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī names Mallikārjuna. In the notebook of Govinda dāsa cited by Śrīla Prabhupāda, Trimanda and Ḍhuṇḍirāma-tīrtha follow instead.",
+   "source": [
+    "m9.14p",
+    "m9.15"
+   ]
+  }
+ ],
+ "stops": [
+  {
+   "id": "east-navadvipa",
+   "order": 1,
+   "journey": "east",
+   "sequence": "text",
+   "place": "place-navadvipa",
+   "site": "navadvipa",
+   "name": {
+    "ru": "Навадвипа",
+    "en": "Navadvīpa"
+   },
+   "modern": "Nabadwip",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "Nadia",
+   "coords": {
+    "lat": 23.41,
+    "lng": 88.37,
+    "source": "apps/web/src/dhama/persons/places.json#place-navadvipa",
+    "precision": "catalogue"
+   },
+   "ru": "Место явления Гауранги Махапрабху.",
+   "en": "The birthplace of Gaurāṅga Mahāprabhu.",
+   "met": [],
+   "alsoHere": [
+    "bhaktivinoda",
+    "jagannatha-dasa-babaji",
+    "gaurakishora-dasa-babaji",
+    "bhaktisiddhanta",
+    "praudha-maya"
+   ],
+   "source": [
+    "a13.8"
+   ]
+  },
+  {
+   "id": "east-ganganagara",
+   "order": 2,
+   "journey": "east",
+   "sequence": "text",
+   "place": null,
+   "site": "ganganagara",
+   "name": {
+    "ru": "Ганганагар",
+    "en": "Gaṅgānagara"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Школа Гангадаса Пандита близ Маяпура.",
+   "en": "Gaṅgādāsa Paṇḍita’s school near Māyāpur.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "tlc.23"
+   ]
+  },
+  {
+   "id": "east-east-bengal",
+   "order": 3,
+   "journey": "east",
+   "sequence": "text",
+   "place": null,
+   "site": "east-bengal",
+   "name": {
+    "ru": "Восточная Бенгалия",
+    "en": "East Bengal"
+   },
+   "modern": null,
+   "country": null,
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Встреча с Тапаной Мишрой.",
+   "en": "A meeting with Tapana Miśra.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "a16.8-17",
+    "a16.19"
+   ]
+  },
+  {
+   "id": "east-padma",
+   "order": 4,
+   "journey": "east",
+   "sequence": "text",
+   "place": null,
+   "site": "padma",
+   "name": {
+    "ru": "Падма",
+    "en": "Padmā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Поездка на берега Падмы в Восточную Бенгалию.",
+   "en": "A journey to the banks of the Padmā in East Bengal.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "tlc.26",
+    "a16.8"
+   ]
+  },
+  {
+   "id": "east-navadvipa-2",
+   "order": 5,
+   "journey": "east",
+   "sequence": "text",
+   "place": "place-navadvipa",
+   "site": "navadvipa",
+   "name": {
+    "ru": "Навадвипа",
+    "en": "Navadvīpa"
+   },
+   "modern": "Nabadwip",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "Nadia",
+   "coords": {
+    "lat": 23.41,
+    "lng": 88.37,
+    "source": "apps/web/src/dhama/persons/places.json#place-navadvipa",
+    "precision": "catalogue"
+   },
+   "ru": "Возвращение к преподаванию.",
+   "en": "Teaching resumed.",
+   "met": [],
+   "alsoHere": [
+    "bhaktivinoda",
+    "jagannatha-dasa-babaji",
+    "gaurakishora-dasa-babaji",
+    "bhaktisiddhanta",
+    "praudha-maya"
+   ],
+   "source": [
+    "a16.24"
+   ]
+  },
+  {
+   "id": "east-ganga",
+   "order": 6,
+   "journey": "east",
+   "sequence": "text",
+   "place": null,
+   "site": "ganga",
+   "name": {
+    "ru": "Ганга",
+    "en": "Ganges"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "На берегу в полнолуние Гауранга Махапрабху беседовал с учениками.",
+   "en": "Gaurāṅga Mahāprabhu spoke with the students on the riverbank under a full moon.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "a16.28"
+   ]
+  },
+  {
+   "id": "east-gaya",
+   "order": 7,
+   "journey": "east",
+   "sequence": "text",
+   "place": null,
+   "site": "gaya",
+   "name": {
+    "ru": "Гая",
+    "en": "Gayā"
+   },
+   "modern": "Gaya",
+   "country": "IN",
+   "state": "Bihar",
+   "district": "Gaya",
+   "coords": {
+    "lat": 24.783333,
+    "lng": 85,
+    "source": "apps/web/public/data/gcal-index.json#gaya-india",
+    "precision": "city"
+   },
+   "ru": "Посвящение у Шрилы Ишвары Пури.",
+   "en": "Initiation from Śrīla Īśvara Purī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "a17.8-9"
+   ]
+  },
+  {
+   "id": "east-navadvipa-3",
+   "order": 8,
+   "journey": "east",
+   "sequence": "text",
+   "place": "place-navadvipa",
+   "site": "navadvipa",
+   "name": {
+    "ru": "Навадвипа",
+    "en": "Navadvīpa"
+   },
+   "modern": "Nabadwip",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "Nadia",
+   "coords": {
+    "lat": 23.41,
+    "lng": 88.37,
+    "source": "apps/web/src/dhama/persons/places.json#place-navadvipa",
+    "precision": "catalogue"
+   },
+   "ru": "Санкиртана на улицах города.",
+   "en": "Saṅkīrtana in the streets.",
+   "met": [],
+   "alsoHere": [
+    "bhaktivinoda",
+    "jagannatha-dasa-babaji",
+    "gaurakishora-dasa-babaji",
+    "bhaktisiddhanta",
+    "praudha-maya"
+   ],
+   "source": [
+    "a17.121-123"
+   ]
+  },
+  {
+   "id": "east-kazi",
+   "order": 9,
+   "journey": "east",
+   "sequence": "text",
+   "place": null,
+   "site": "kazi",
+   "name": {
+    "ru": "Дом Кази",
+    "en": "The Kazi’s house"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Сюда пришло шествие с киртаном.",
+   "en": "The procession arrived here singing in kīrtana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "a17.139"
+   ]
+  },
+  {
+   "id": "first-puri-katwa",
+   "order": 10,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "katwa",
+   "name": {
+    "ru": "Катва",
+    "en": "Katwa"
+   },
+   "modern": "Katwa",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "Purba Bardhaman",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Принятие санньясы от Кешавы Бхарати.",
+   "en": "Acceptance of sannyāsa from Keśava Bhāratī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "a17.272-273"
+   ]
+  },
+  {
+   "id": "first-puri-radha-desa",
+   "order": 11,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "radha-desa",
+   "name": {
+    "ru": "Радха-Деша",
+    "en": "Rāḍha-deśa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Начало пути во Вриндаван.",
+   "en": "Setting out for Vṛndāvana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m3.4-5"
+   ]
+  },
+  {
+   "id": "first-puri-ganga",
+   "order": 12,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "ganga",
+   "name": {
+    "ru": "Ганга",
+    "en": "Ganges"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "На берегу Ганги Гауранга Махапрабху увидел Ямуну.",
+   "en": "On the bank of the Ganges, Gaurāṅga Mahāprabhu saw the Yamunā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m3.26-29"
+   ]
+  },
+  {
+   "id": "first-puri-santipura",
+   "order": 13,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "santipura",
+   "name": {
+    "ru": "Шантипур",
+    "en": "Śāntipura"
+   },
+   "modern": "Shantipur",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "Nadia",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Шачи-деви предложила Гауранге Махапрабху поселиться в Пури.",
+   "en": "Śacīdevī proposed that Gaurāṅga Mahāprabhu live in Purī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m3.181-183",
+    "m3.1"
+   ]
+  },
+  {
+   "id": "first-puri-atisara",
+   "order": 14,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "atisara",
+   "name": {
+    "ru": "Атисара",
+    "en": "Āṭisārā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гостеприимство Ананты Пандита.",
+   "en": "The hospitality of Ananta Paṇḍita.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "b.51",
+    "b.52"
+   ]
+  },
+  {
+   "id": "first-puri-chatrabhoga",
+   "order": 15,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "chatrabhoga",
+   "name": {
+    "ru": "Чхатрабхога",
+    "en": "Chatrabhoga"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Дорога вдоль Ганги с четырьмя спутниками.",
+   "en": "Travelling along the Ganges with four companions.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m3.216",
+    "b.60"
+   ]
+  },
+  {
+   "id": "first-puri-ambuli",
+   "order": 16,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "ambuli",
+   "name": {
+    "ru": "Амбулинга-гхат",
+    "en": "Ambuliṅga-ghāṭa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место на Ганге у Чхатрабхоги.",
+   "en": "A ghāṭa on the Ganges at Chatrabhoga.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "b.61"
+   ]
+  },
+  {
+   "id": "first-puri-ganga-ghat",
+   "order": 17,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "ganga-ghat",
+   "name": {
+    "ru": "Ганга-гхат",
+    "en": "Gaṅgā-ghāṭa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение по прибытии в Ориссу.",
+   "en": "Bathing on arrival in Orissa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "b.151",
+    "b.152"
+   ]
+  },
+  {
+   "id": "first-puri-suvarna",
+   "order": 18,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "suvarna",
+   "name": {
+    "ru": "Суварнарекха",
+    "en": "Suvarṇarekhā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гауранга Махапрабху совершил омовение вместе с вайшнавами.",
+   "en": "Gaurāṅga Mahāprabhu bathed with the Vaiṣṇavas.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "b.190",
+    "b.191"
+   ]
+  },
+  {
+   "id": "first-puri-jalesvara",
+   "order": 19,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "jalesvara",
+   "name": {
+    "ru": "Джалешвара",
+    "en": "Jaleśvara"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение храма Джалешвары Махадевы.",
+   "en": "A visit to the temple of Jaleśvara Mahādeva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "b.237"
+   ]
+  },
+  {
+   "id": "first-puri-remuna",
+   "order": 20,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": "place-remuna",
+   "site": "remuna",
+   "name": {
+    "ru": "Ремуна",
+    "en": "Remuṇā"
+   },
+   "modern": "Remuna",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Balasore",
+   "coords": {
+    "lat": 21.53,
+    "lng": 86.87,
+    "source": "apps/web/src/dhama/persons/places.json#place-remuna",
+    "precision": "catalogue"
+   },
+   "ru": "Даршан Гопинатхи.",
+   "en": "Darśana of Gopīnātha.",
+   "met": [],
+   "alsoHere": [
+    "ramananda-raya"
+   ],
+   "source": [
+    "m4.12-17",
+    "b.277"
+   ]
+  },
+  {
+   "id": "first-puri-yajapura",
+   "order": 21,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "yajapura",
+   "name": {
+    "ru": "Яджапур",
+    "en": "Yājapura"
+   },
+   "modern": "Jajpur",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Jajpur",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Ночлег в храме Варахадевы.",
+   "en": "A night at the temple of Varāhadeva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m5.3-4"
+   ]
+  },
+  {
+   "id": "first-puri-vaitarani",
+   "order": 22,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "vaitarani",
+   "name": {
+    "ru": "Вайтарани",
+    "en": "Vaitaraṇī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "У Яджапура на реке стоит храм Варахадевы.",
+   "en": "The temple of Varāhadeva stands by the river at Yājapura.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m5.3"
+   ]
+  },
+  {
+   "id": "first-puri-kataka",
+   "order": 23,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": "place-kataka",
+   "site": "kataka",
+   "name": {
+    "ru": "Катака",
+    "en": "Kaṭaka"
+   },
+   "modern": "Cuttack",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Cuttack",
+   "coords": {
+    "lat": 20.4625,
+    "lng": 85.883,
+    "source": "apps/web/src/dhama/persons/places.json#place-kataka",
+    "precision": "catalogue"
+   },
+   "ru": "Гауранга Махапрабху пришёл увидеть Сакши-Гопалу.",
+   "en": "Gaurāṅga Mahāprabhu came to see Sākṣi-gopāla.",
+   "met": [],
+   "alsoHere": [
+    "prataparudra",
+    "ramananda-raya"
+   ],
+   "source": [
+    "m5.5"
+   ]
+  },
+  {
+   "id": "first-puri-bhuvanesvara",
+   "order": 24,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "bhuvanesvara",
+   "name": {
+    "ru": "Бхуванешвар",
+    "en": "Bhuvaneśvara"
+   },
+   "modern": "Bhubaneswar",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Khordha",
+   "coords": {
+    "lat": 20.233334,
+    "lng": 85.833336,
+    "source": "apps/web/public/data/gcal-index.json#bhubaneshwar-india",
+    "precision": "city"
+   },
+   "ru": "Путь к Бхуванешвару описал Шрила Вриндаван дас Тхакур.",
+   "en": "Śrīla Vṛndāvana dāsa Ṭhākura described the journey to Bhuvaneśvara.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m5.140"
+   ]
+  },
+  {
+   "id": "first-puri-kamalapura",
+   "order": 25,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "kamalapura",
+   "name": {
+    "ru": "Камалапур",
+    "en": "Kamalapura"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гауранга Махапрабху передал посох Нитьянанде Прабху.",
+   "en": "Gaurāṅga Mahāprabhu entrusted the staff to Nityānanda Prabhu.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m5.141"
+   ]
+  },
+  {
+   "id": "first-puri-bhargi",
+   "order": 26,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "bhargi",
+   "name": {
+    "ru": "Бхаргинади",
+    "en": "Bhārgīnadī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение у Камалапура.",
+   "en": "Bathing at Kamalapura.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m5.141"
+   ]
+  },
+  {
+   "id": "first-puri-kapotesvara",
+   "order": 27,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "kapotesvara",
+   "name": {
+    "ru": "Капотешвара",
+    "en": "Kapoteśvara"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Пока Гауранга Махапрабху был в храме Шивы, Нитьянанда Прабху сломал посох.",
+   "en": "While Gaurāṅga Mahāprabhu was at the temple of Śiva, Nityānanda Prabhu broke the staff.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m5.142-143"
+   ]
+  },
+  {
+   "id": "first-puri-atharanala",
+   "order": 28,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": null,
+   "site": "atharanala",
+   "name": {
+    "ru": "Атхаранала",
+    "en": "Āṭhāranālā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Разговор с Нитьянандой Прабху при входе в Пури.",
+   "en": "A conversation with Nityānanda Prabhu on the approach to Purī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m5.147"
+   ]
+  },
+  {
+   "id": "first-puri-puri",
+   "order": 29,
+   "journey": "first-puri",
+   "sequence": "text",
+   "place": "place-puri",
+   "site": "puri",
+   "name": {
+    "ru": "Джаганнатха Пури",
+    "en": "Jagannātha Purī"
+   },
+   "modern": "Puri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": {
+    "lat": 19.7982,
+    "lng": 85.8249,
+    "source": "apps/web/public/data/gcal-index.json#puri-india",
+    "precision": "city"
+   },
+   "ru": "В храме Джаганнатхи Гаурангу Махапрабху увидел Сарвабхаума Бхаттачарья.",
+   "en": "Sārvabhauma Bhaṭṭācārya saw Gaurāṅga Mahāprabhu in the temple of Jagannātha.",
+   "met": [
+    "sarvabhauma"
+   ],
+   "alsoHere": [
+    "svarupa-damodara",
+    "rupa",
+    "prataparudra",
+    "bhaktivinoda",
+    "bhaktisiddhanta",
+    "ramananda-raya"
+   ],
+   "source": [
+    "m6.3-5"
+   ]
+  },
+  {
+   "id": "south-puri",
+   "order": 30,
+   "journey": "south",
+   "sequence": "text",
+   "place": "place-puri",
+   "site": "puri",
+   "name": {
+    "ru": "Джаганнатха Пури",
+    "en": "Jagannātha Purī"
+   },
+   "modern": "Puri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": {
+    "lat": 19.7982,
+    "lng": 85.8249,
+    "source": "apps/web/public/data/gcal-index.json#puri-india",
+    "precision": "city"
+   },
+   "ru": "В начале месяца вайшакха Гауранга Махапрабху решил отправиться на юг.",
+   "en": "At the beginning of Vaiśākha, Gaurāṅga Mahāprabhu decided to travel south.",
+   "met": [],
+   "alsoHere": [
+    "svarupa-damodara",
+    "sarvabhauma",
+    "rupa",
+    "prataparudra",
+    "bhaktivinoda",
+    "bhaktisiddhanta",
+    "ramananda-raya"
+   ],
+   "source": [
+    "m7.6"
+   ]
+  },
+  {
+   "id": "south-jagannatha",
+   "order": 31,
+   "journey": "south",
+   "sequence": "text",
+   "place": null,
+   "site": "jagannatha",
+   "name": {
+    "ru": "Храм Джаганнатхи",
+    "en": "Temple of Jagannātha"
+   },
+   "modern": "Jagannath Temple, Puri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": {
+    "lat": 19.8049,
+    "lng": 85.8182,
+    "source": "apps/web/src/dhama/persons/places.json#place-puri",
+    "precision": "catalogue"
+   },
+   "ru": "В храм Гауранга Махапрабху пришёл с Сарвабхаумой Бхаттачарьей.",
+   "en": "Sārvabhauma Bhaṭṭācārya accompanied Gaurāṅga Mahāprabhu to the temple.",
+   "met": [
+    "sarvabhauma"
+   ],
+   "alsoHere": [],
+   "source": [
+    "m7.55"
+   ]
+  },
+  {
+   "id": "south-alalanatha",
+   "order": 32,
+   "journey": "south",
+   "sequence": "text",
+   "place": "place-alalanatha",
+   "site": "alalanatha",
+   "name": {
+    "ru": "Алаланатха",
+    "en": "Ālālanātha"
+   },
+   "modern": "Brahmagiri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Пока Гауранга Махапрабху танцевал, вокруг звучало имя Хари.",
+   "en": "As Gaurāṅga Mahāprabhu danced, the people gathered round and called out the name of Hari.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m7.76-78"
+   ],
+   "geography": "m1.122p"
+  },
+  {
+   "id": "south-kurma",
+   "order": 33,
+   "journey": "south",
+   "sequence": "text",
+   "place": null,
+   "site": "kurma",
+   "name": {
+    "ru": "Курма-кшетра",
+    "en": "Kūrma-kṣetra"
+   },
+   "modern": "Srikurmam",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": "Srikakulam",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Перед Божеством Курмы Гауранга Махапрабху склонился в молитве.",
+   "en": "Gaurāṅga Mahāprabhu bowed before Kūrma and offered prayers.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m7.113"
+   ],
+   "geography": "m7.113p"
+  },
+  {
+   "id": "south-kurma-house",
+   "order": 34,
+   "journey": "south",
+   "sequence": "text",
+   "place": null,
+   "site": "kurma-house",
+   "name": {
+    "ru": "Дом Курмы",
+    "en": "Kūrma’s house"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Васудева опоздал к встрече. Гауранга Махапрабху вернулся и обнял Васудеву.",
+   "en": "Vāsudeva arrived too late to meet Gaurāṅga Mahāprabhu, who returned to embrace Vāsudeva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m7.138-141"
+   ]
+  },
+  {
+   "id": "south-jiyada",
+   "order": 35,
+   "journey": "south",
+   "sequence": "text",
+   "place": null,
+   "site": "jiyada",
+   "name": {
+    "ru": "Джияда-Нрисимха",
+    "en": "Jiyaḍa-nṛsiṁha"
+   },
+   "modern": "Simhachalam",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": "Visakhapatnam",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Молитвы Нрисимхадеву и ночлег в храме.",
+   "en": "Prayers to Nṛsiṁhadeva and a night in the temple.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m8.3-8"
+   ],
+   "geography": "m8.3p"
+  },
+  {
+   "id": "south-godavari",
+   "order": 36,
+   "journey": "south",
+   "sequence": "text",
+   "place": "place-godavari",
+   "site": "godavari",
+   "name": {
+    "ru": "Годавари",
+    "en": "Godāvarī"
+   },
+   "modern": "Kovvur",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": null,
+   "coords": {
+    "lat": 17.0177,
+    "lng": 81.7314,
+    "source": "apps/web/src/dhama/persons/places.json#place-godavari",
+    "precision": "catalogue"
+   },
+   "ru": "Река напомнила Гауранге Махапрабху Ямуну, а лес на берегу напомнил Вриндаван.",
+   "en": "The river reminded Gaurāṅga Mahāprabhu of the Yamunā, the woods along its banks of Vṛndāvana.",
+   "met": [
+    "ramananda-raya"
+   ],
+   "alsoHere": [],
+   "source": [
+    "m8.10-16"
+   ]
+  },
+  {
+   "id": "south-vidyanagara",
+   "order": 37,
+   "journey": "south",
+   "sequence": "text",
+   "place": "place-vidyanagara",
+   "site": "vidyanagara",
+   "name": {
+    "ru": "Видьянагар",
+    "en": "Vidyānagara"
+   },
+   "modern": "Kovvur",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": null,
+   "coords": {
+    "lat": 17.0177,
+    "lng": 81.7314,
+    "source": "apps/web/src/dhama/persons/places.json#place-vidyanagara",
+    "precision": "catalogue"
+   },
+   "ru": "Ещё в Пури Сарвабхаума Бхаттачарья рассказал о служении Шрилы Рамананды Рая на Годавари.",
+   "en": "Back in Purī, Sārvabhauma Bhaṭṭācārya had described Śrīla Rāmānanda Rāya’s duties on the Godāvarī.",
+   "met": [],
+   "alsoHere": [
+    "ramananda-raya"
+   ],
+   "source": [
+    "m7.62",
+    "m8.10-19"
+   ]
+  },
+  {
+   "id": "south-hanuman",
+   "order": 38,
+   "journey": "south",
+   "sequence": "text",
+   "place": null,
+   "site": "hanuman",
+   "name": {
+    "ru": "Храм Ханумана",
+    "en": "Temple of Hanumān"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Перед продолжением пути Гауранга Махапрабху поклонился Хануману.",
+   "en": "Gaurāṅga Mahāprabhu paid respects to Hanumān before setting out again.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m8.300"
+   ]
+  },
+  {
+   "id": "south-gautami",
+   "order": 39,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "gautami",
+   "name": {
+    "ru": "Гаутами-Ганга",
+    "en": "Gautamī-gaṅgā"
+   },
+   "modern": "Gautami Godavari",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Омовение в рукаве Годавари.",
+   "en": "Bathing in a branch of the Godāvarī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.14",
+    "m9.14p"
+   ],
+   "geography": "m9.14p"
+  },
+  {
+   "id": "south-mallikarjuna",
+   "order": 40,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "mallikarjuna",
+   "name": {
+    "ru": "Малликарджуна-тиртха",
+    "en": "Mallikārjuna-tīrtha"
+   },
+   "modern": "Srisailam",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "У Божества Шивы люди стали повторять святое имя.",
+   "en": "At the shrine of Śiva, people took up the chanting of the holy name.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.15"
+   ],
+   "geography": "m9.15p"
+  },
+  {
+   "id": "south-ahovala",
+   "order": 41,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "ahovala",
+   "name": {
+    "ru": "Аховала-Нрисимха",
+    "en": "Ahovala-nṛsiṁha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гауранга Махапрабху вознёс молитвы Нрисимхадеву.",
+   "en": "Gaurāṅga Mahāprabhu offered prayers to Nṛsiṁhadeva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.16-17"
+   ]
+  },
+  {
+   "id": "south-siddhavata",
+   "order": 42,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "siddhavata",
+   "name": {
+    "ru": "Сиддхавата",
+    "en": "Siddhavaṭa"
+   },
+   "modern": "Sidhout",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Даршан Рамачандры, супруга Ситадеви.",
+   "en": "Darśana of Rāmacandra, the husband of Sītādevī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.17"
+   ],
+   "geography": "m9.17p"
+  },
+  {
+   "id": "south-skanda",
+   "order": 43,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "skanda",
+   "name": {
+    "ru": "Скандакшетра",
+    "en": "Skanda-kṣetra"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение храма Сканды.",
+   "en": "A visit to the temple of Skanda.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.21"
+   ]
+  },
+  {
+   "id": "south-trimatha",
+   "order": 44,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "trimatha",
+   "name": {
+    "ru": "Триматха",
+    "en": "Trimaṭha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "В храме Вишну Гауранга Махапрабху увидел Тривикраму.",
+   "en": "In the temple of Viṣṇu, Gaurāṅga Mahāprabhu saw Trivikrama.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.21"
+   ]
+  },
+  {
+   "id": "south-siddhavata-2",
+   "order": 45,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "siddhavata",
+   "name": {
+    "ru": "Сиддхавата",
+    "en": "Siddhavaṭa"
+   },
+   "modern": "Sidhout",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "При новой встрече брахман уже непрерывно повторял имя Кришны.",
+   "en": "On the return visit, the brāhmaṇa was chanting Kṛṣṇa’s name without pause.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.22"
+   ],
+   "geography": "m9.17p"
+  },
+  {
+   "id": "south-vrddhakasi",
+   "order": 46,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "vrddhakasi",
+   "name": {
+    "ru": "Вриддхакаши",
+    "en": "Vṛddhakāśī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "На следующий день после беседы с брахманом Гауранга Махапрабху посетил храм Шивы.",
+   "en": "The day after speaking with the brāhmaṇa, Gaurāṅga Mahāprabhu visited a temple of Śiva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.38"
+   ]
+  },
+  {
+   "id": "south-tirupati",
+   "order": 47,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "tirupati",
+   "name": {
+    "ru": "Тирупати",
+    "en": "Tirupati"
+   },
+   "modern": "Tirupati",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": "Tirupati",
+   "coords": {
+    "lat": 13.65,
+    "lng": 79.416664,
+    "source": "apps/web/public/data/gcal-index.json#tirupati-india",
+    "precision": "city"
+   },
+   "ru": "Поклоны и молитвы Рамачандре в храме.",
+   "en": "Prayers and obeisances to Rāmacandra in the temple.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.64-65"
+   ],
+   "geography": "m9.64p"
+  },
+  {
+   "id": "south-tirumala",
+   "order": 48,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "tirumala",
+   "name": {
+    "ru": "Тирумала",
+    "en": "Tirumala"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "В рассказе о Тирупати и Тирумале названо четырёхрукое Божество.",
+   "en": "The account of Tirupati and Tirumala describes a four-armed Deity.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.64"
+   ]
+  },
+  {
+   "id": "south-venkata",
+   "order": 49,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "venkata",
+   "name": {
+    "ru": "Холм Венката",
+    "en": "Veṅkaṭa Hill"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "От Тирумалы путь лежал к холму.",
+   "en": "From Tirumala the journey led towards the hill.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.64"
+   ]
+  },
+  {
+   "id": "south-pana",
+   "order": 50,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "pana",
+   "name": {
+    "ru": "Пана-Нрисимха",
+    "en": "Pānā-nṛsiṁha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "В храме Гауранга Махапрабху молился Нрисимхадеву.",
+   "en": "Gaurāṅga Mahāprabhu prayed to Nṛsiṁhadeva in the temple.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.66-67"
+   ]
+  },
+  {
+   "id": "south-siva-kanci",
+   "order": 51,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "siva-kanci",
+   "name": {
+    "ru": "Шива-Канчи",
+    "en": "Śiva-kāñcī"
+   },
+   "modern": "Kanchipuram",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Kanchipuram",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Встреча с почитателями Шивы.",
+   "en": "An encounter with worshipers of Śiva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.68"
+   ],
+   "geography": "m9.68p"
+  },
+  {
+   "id": "south-visnu-kanci",
+   "order": 52,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "visnu-kanci",
+   "name": {
+    "ru": "Вишну-Канчи",
+    "en": "Viṣṇu-kāñcī"
+   },
+   "modern": "Vishnu Kanchi",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Kanchipuram",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Молитвы Лакшми-Нараяне и два дня киртана.",
+   "en": "Prayers to Lakṣmī-Nārāyaṇa and two days of kīrtana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.69-70"
+   ],
+   "geography": "m9.69p"
+  },
+  {
+   "id": "south-trimalaya",
+   "order": 53,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "trimalaya",
+   "name": {
+    "ru": "Трималая",
+    "en": "Trimalaya"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Остановка перед Трикалахасти.",
+   "en": "A stop before Trikāla-hasti.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.71"
+   ]
+  },
+  {
+   "id": "south-trikala",
+   "order": 54,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "trikala",
+   "name": {
+    "ru": "Трикалахасти",
+    "en": "Trikāla-hasti"
+   },
+   "modern": "Srikalahasti",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": "Tirupati",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Гауранга Махапрабху почтил Шиву.",
+   "en": "Gaurāṅga Mahāprabhu paid respects to Śiva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.71"
+   ],
+   "geography": "m9.71p"
+  },
+  {
+   "id": "south-paksi",
+   "order": 55,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "paksi",
+   "name": {
+    "ru": "Пакши-тиртха",
+    "en": "Pakṣi-tīrtha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение храма Шивы.",
+   "en": "A visit to the temple of Śiva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.72"
+   ]
+  },
+  {
+   "id": "south-vrddhakola",
+   "order": 56,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "vrddhakola",
+   "name": {
+    "ru": "Вриддхакола",
+    "en": "Vṛddhakola"
+   },
+   "modern": "Srimushnam",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "В храме Гауранга Махапрабху увидел Швета-Вараху.",
+   "en": "Gaurāṅga Mahāprabhu saw Śveta-varāha in the temple.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.72-73"
+   ],
+   "geography": "m9.73p"
+  },
+  {
+   "id": "south-sveta",
+   "order": 57,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "sveta",
+   "name": {
+    "ru": "Храм Швета-Варахи",
+    "en": "Temple of Śveta-varāha"
+   },
+   "modern": "Srimushnam",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Поклоны белому Варахе во Вриддхаколе.",
+   "en": "Obeisances to the white Varāha at Vṛddhakola.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.73"
+   ],
+   "geography": "m9.73p"
+  },
+  {
+   "id": "south-pitambara",
+   "order": 58,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "pitambara",
+   "name": {
+    "ru": "Храм Шивы в Питамбаре",
+    "en": "Temple of Śiva in Pītāmbara"
+   },
+   "modern": "Chidambaram",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Гауранга Махапрабху увидел Шиву в жёлтых одеждах.",
+   "en": "Gaurāṅga Mahāprabhu saw Śiva dressed in yellow.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.73",
+    "m9.73p"
+   ],
+   "geography": "m9.73p"
+  },
+  {
+   "id": "south-siyali",
+   "order": 59,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "siyali",
+   "name": {
+    "ru": "Храм Шияли-Бхайрави",
+    "en": "Temple of Śiyālī-bhairavī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение храма Дурги перед выходом к реке.",
+   "en": "A visit to the shrine of Durgā before reaching the river.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.74"
+   ]
+  },
+  {
+   "id": "south-kaveri",
+   "order": 60,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "kaveri",
+   "name": {
+    "ru": "Кавери",
+    "en": "Kāverī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "От храма Шияли-Бхайрави Гауранга Махапрабху вышел на берег.",
+   "en": "From the temple of Śiyālī-bhairavī, Gaurāṅga Mahāprabhu came to the riverbank.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.74"
+   ]
+  },
+  {
+   "id": "south-gosamaja",
+   "order": 61,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "gosamaja",
+   "name": {
+    "ru": "Го-Самаджа",
+    "en": "Go-samāja"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Здесь стоял храм Шивы.",
+   "en": "A temple of Śiva stood here.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.75"
+   ]
+  },
+  {
+   "id": "south-vedavana",
+   "order": 62,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "vedavana",
+   "name": {
+    "ru": "Ведавана",
+    "en": "Vedāvana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гауранга Махапрабху вознёс молитвы Шиве.",
+   "en": "Gaurāṅga Mahāprabhu offered prayers to Śiva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.75"
+   ]
+  },
+  {
+   "id": "south-amrta",
+   "order": 63,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "amrta",
+   "name": {
+    "ru": "Амрита-Линга",
+    "en": "Amṛta-liṅga"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Поклоны Шиве в этом облике.",
+   "en": "Obeisances to Śiva in this form.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.76"
+   ]
+  },
+  {
+   "id": "south-devasthana",
+   "order": 64,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "devasthana",
+   "name": {
+    "ru": "Девастхана",
+    "en": "Devasthāna"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "В храме Вишну состоялась беседа со шри-вайшнавами.",
+   "en": "A conversation with Śrī Vaiṣṇavas in a temple of Viṣṇu.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.77"
+   ]
+  },
+  {
+   "id": "south-kumbhakarna",
+   "order": 65,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "kumbhakarna",
+   "name": {
+    "ru": "Кумбхакарна-Капала",
+    "en": "Kumbhakarṇa-kapāla"
+   },
+   "modern": "Kumbakonam",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Thanjavur",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Здесь Гауранга Махапрабху увидел большое озеро.",
+   "en": "Gaurāṅga Mahāprabhu saw a great lake here.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.78"
+   ],
+   "geography": "m9.78p"
+  },
+  {
+   "id": "south-siva-ksetra",
+   "order": 66,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "siva-ksetra",
+   "name": {
+    "ru": "Шивакшетра",
+    "en": "Śiva-kṣetra"
+   },
+   "modern": "Thanjavur",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Thanjavur",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Посещение места, где стоит храм Шивы.",
+   "en": "A visit to a holy place with a shrine to Śiva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.78"
+   ],
+   "geography": "m9.78p"
+  },
+  {
+   "id": "south-papanasana",
+   "order": 67,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "papanasana",
+   "name": {
+    "ru": "Папанашана",
+    "en": "Pāpanāśana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "conflicting-identifications",
+   "ru": "Даршан в храме Вишну.",
+   "en": "Darśana at a temple of Viṣṇu.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.79"
+   ],
+   "alternatives": {
+    "ru": "Одно место к юго-западу от Кумбаконама, другое на Тамрапарни близ Тирунелвели.",
+    "en": "One site lies southwest of Kumbakonam, another on the Tāmraparṇī near Tirunelveli.",
+    "source": "m9.79p"
+   }
+  },
+  {
+   "id": "south-rangaksetra",
+   "order": 68,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "rangaksetra",
+   "name": {
+    "ru": "Шри Рангакшетра",
+    "en": "Śrī Raṅga-kṣetra"
+   },
+   "modern": "Srirangam",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Tiruchirappalli",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "После омовения в Кавери Гауранга Махапрабху пришёл к Ранганатхе.",
+   "en": "After bathing in the Kāverī, Gaurāṅga Mahāprabhu came to see Raṅganātha.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.79-81"
+   ],
+   "geography": "m9.79p"
+  },
+  {
+   "id": "south-ranganatha",
+   "order": 69,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "ranganatha",
+   "name": {
+    "ru": "Храм Ранганатхи",
+    "en": "Temple of Raṅganātha"
+   },
+   "modern": "Srirangam",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Tiruchirappalli",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Преданные увидели, как Гауранга Махапрабху поёт и танцует перед Ранганатхой.",
+   "en": "The devotees saw Gaurāṅga Mahāprabhu sing and dance before Raṅganātha.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.80-81"
+   ],
+   "geography": "m9.79p"
+  },
+  {
+   "id": "south-venkata-house",
+   "order": 70,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "venkata-house",
+   "name": {
+    "ru": "Дом Венкаты Бхатты",
+    "en": "Veṅkaṭa Bhaṭṭa’s house"
+   },
+   "modern": "Srirangam",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Tiruchirappalli",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Здесь в беседах о Кришне прошли четыре месяца Чатурмасьи.",
+   "en": "Four months of Cāturmāsya passed in conversation about Kṛṣṇa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.84-87"
+   ],
+   "geography": "m9.79p"
+  },
+  {
+   "id": "south-kaveri-2",
+   "order": 71,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "kaveri",
+   "name": {
+    "ru": "Кавери",
+    "en": "Kāverī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Во время Чатурмасьи Гауранга Махапрабху каждый день совершал омовение в реке.",
+   "en": "Throughout Cāturmāsya, Gaurāṅga Mahāprabhu bathed in the river each day.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.87"
+   ]
+  },
+  {
+   "id": "south-rsabha",
+   "order": 72,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "rsabha",
+   "name": {
+    "ru": "Холм Ришабха",
+    "en": "Ṛṣabha Hill"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "После посещения храма Нараяны Гауранга Махапрабху три дня беседовал о Кришне с Параманандой Пури.",
+   "en": "After visiting the temple of Nārāyaṇa, Gaurāṅga Mahāprabhu spent three days discussing Kṛṣṇa with Paramānanda Purī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.166-169"
+   ]
+  },
+  {
+   "id": "south-sri-saila",
+   "order": 73,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "sri-saila",
+   "name": {
+    "ru": "Шри Шайла",
+    "en": "Śrī Śaila"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "conflicting-identifications",
+   "ru": "Здесь Шива и Дурга встретили Гаурангу Махапрабху в облике брахманов.",
+   "en": "Śiva and Durgā welcomed Gaurāṅga Mahāprabhu in the guise of brāhmaṇas.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.174-176"
+   ],
+   "alternatives": {
+    "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада ставит под вопрос отождествление с местом паломничества Малликарджуной.",
+    "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda questions the identification with Mallikārjuna.",
+    "source": "m9.174p"
+   }
+  },
+  {
+   "id": "south-kamakosthi",
+   "order": 74,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "kamakosthi",
+   "name": {
+    "ru": "Камакоштхи-Пури",
+    "en": "Kāmakoṣṭhī-purī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Отсюда путь лежал в Южную Матхуру.",
+   "en": "From here the road led to southern Mathurā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.177-178"
+   ]
+  },
+  {
+   "id": "south-madurai",
+   "order": 75,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "madurai",
+   "name": {
+    "ru": "Южная Матхура",
+    "en": "Southern Mathurā"
+   },
+   "modern": "Madurai",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Madurai",
+   "coords": {
+    "lat": 9.919,
+    "lng": 78.1195,
+    "source": "apps/web/public/data/gcal-index.json#madurai-india",
+    "precision": "city"
+   },
+   "ru": "Брахман, преданный Рамачандры, пригласил Гаурангу Махапрабху к себе на обед.",
+   "en": "A brāhmaṇa devoted to Rāmacandra invited Gaurāṅga Mahāprabhu home for lunch.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.178-180",
+    "m9.210"
+   ]
+  },
+  {
+   "id": "south-krtamala",
+   "order": 76,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "krtamala",
+   "name": {
+    "ru": "Критамала",
+    "en": "Kṛtamālā"
+   },
+   "modern": "Vaigai",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "По пути в дом брахмана Гауранга Махапрабху совершил омовение в реке.",
+   "en": "On the way to the brāhmaṇa’s house, Gaurāṅga Mahāprabhu bathed in the river.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.180"
+   ],
+   "geography": "m9.197p"
+  },
+  {
+   "id": "south-durvasana",
+   "order": 77,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "durvasana",
+   "name": {
+    "ru": "Дурвашана",
+    "en": "Durvaśana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение в Критамале и посещение храма Рамачандры.",
+   "en": "A bath in the Kṛtamālā and a visit to the temple of Rāmacandra.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.197-198"
+   ]
+  },
+  {
+   "id": "south-mahendra",
+   "order": 78,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "mahendra",
+   "name": {
+    "ru": "Махендра-Шайла",
+    "en": "Mahendra-śaila"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "На этом холме Гауранга Махапрабху увидел Парашураму.",
+   "en": "On this hill Gaurāṅga Mahāprabhu saw Paraśurāma.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.198"
+   ]
+  },
+  {
+   "id": "south-setubandha",
+   "order": 79,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "setubandha",
+   "name": {
+    "ru": "Сетубандха",
+    "en": "Setubandha"
+   },
+   "modern": "Rameswaram",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Ramanathapuram",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "В Рамешваре Гауранга Махапрабху посетил Дханус-тиртху и храм.",
+   "en": "At Rāmeśvara, Gaurāṅga Mahāprabhu visited Dhanus-tīrtha and the temple.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.199"
+   ],
+   "geography": "m9.199p"
+  },
+  {
+   "id": "south-dhanus-setubandha",
+   "order": 80,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "dhanus-setubandha",
+   "name": {
+    "ru": "Дханус-тиртха у Сетубандхи",
+    "en": "Dhanus-tīrtha at Setubandha"
+   },
+   "modern": "Rameswaram",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Ramanathapuram",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Место омовения перед посещением храма Рамешвары.",
+   "en": "The bathing place visited before entering the Rāmeśvara temple.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.199"
+   ],
+   "geography": "m9.199p"
+  },
+  {
+   "id": "south-ramesvara",
+   "order": 81,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "ramesvara",
+   "name": {
+    "ru": "Храм Рамешвары",
+    "en": "Temple of Rāmeśvara"
+   },
+   "modern": "Rameswaram",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Ramanathapuram",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "В Рамешваре Гауранга Махапрабху услышал рассказ из «Курма-пураны» о Ситадеви.",
+   "en": "At Rāmeśvara, Gaurāṅga Mahāprabhu heard the account of Sītādevī in the Kūrma Purāṇa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.199-210"
+   ],
+   "geography": "m9.199p"
+  },
+  {
+   "id": "south-madurai-2",
+   "order": 82,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "madurai",
+   "name": {
+    "ru": "Южная Матхура",
+    "en": "Southern Mathurā"
+   },
+   "modern": "Madurai",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Madurai",
+   "coords": {
+    "lat": 9.919,
+    "lng": 78.1195,
+    "source": "apps/web/public/data/gcal-index.json#madurai-india",
+    "precision": "city"
+   },
+   "ru": "Гауранга Махапрабху вернулся к Рамадасу Випре с листами рукописи «Курма-пураны».",
+   "en": "Gaurāṅga Mahāprabhu returned to Rāmadāsa Vipra with leaves from the manuscript of the Kūrma Purāṇa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.210"
+   ]
+  },
+  {
+   "id": "south-pandya",
+   "order": 83,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "pandya",
+   "name": {
+    "ru": "Пандья-Деша",
+    "en": "Pāṇḍya-deśa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Путь к реке Тамрапарни.",
+   "en": "The journey towards the Tāmraparṇī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.218"
+   ]
+  },
+  {
+   "id": "south-tamraparni",
+   "order": 84,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "tamraparni",
+   "name": {
+    "ru": "Тамрапарни",
+    "en": "Tāmraparṇī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение в реке на пути к девяти храмам.",
+   "en": "Bathing in the river on the way to nine temples.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.218-219"
+   ]
+  },
+  {
+   "id": "south-naya",
+   "order": 85,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "naya",
+   "name": {
+    "ru": "Ная-Трипати",
+    "en": "Naya-tripati"
+   },
+   "modern": "Nava Tirupati",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "На берегу Тамрапарни Гауранга Махапрабху увидел Божества девяти храмов Вишну.",
+   "en": "On the Tāmraparṇī, Gaurāṅga Mahāprabhu saw the Deities of nine temples of Viṣṇu.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.219"
+   ],
+   "geography": "m9.219p"
+  },
+  {
+   "id": "south-ciyadatala",
+   "order": 86,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "ciyadatala",
+   "name": {
+    "ru": "Чиядатала",
+    "en": "Ciyaḍatalā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Даршан Рамачандры и Лакшманы.",
+   "en": "Darśana of Rāmacandra and Lakṣmaṇa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.220"
+   ]
+  },
+  {
+   "id": "south-tila",
+   "order": 87,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "tila",
+   "name": {
+    "ru": "Тила-Канчи",
+    "en": "Tila-kāñcī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение храма Шивы.",
+   "en": "A visit to a temple of Śiva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.220"
+   ]
+  },
+  {
+   "id": "south-gajendra",
+   "order": 88,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "gajendra",
+   "name": {
+    "ru": "Гаджендра-Мокшана",
+    "en": "Gajendra-mokṣaṇa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение храма Вишну.",
+   "en": "A visit to a temple of Viṣṇu.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.221"
+   ]
+  },
+  {
+   "id": "south-panagadi",
+   "order": 89,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "panagadi",
+   "name": {
+    "ru": "Панагади",
+    "en": "Pānāgaḍi"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Даршан Рамачандры и Ситы.",
+   "en": "Darśana of Rāmacandra and Sītā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.221"
+   ]
+  },
+  {
+   "id": "south-camtapura",
+   "order": 90,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "camtapura",
+   "name": {
+    "ru": "Чамтапур",
+    "en": "Cāmtāpura"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гауранга Махапрабху увидел Божества Рамачандры и Лакшманы.",
+   "en": "Gaurāṅga Mahāprabhu saw the Deities of Rāmacandra and Lakṣmaṇa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.222"
+   ]
+  },
+  {
+   "id": "south-vaikuntha",
+   "order": 91,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "vaikuntha",
+   "name": {
+    "ru": "Шри Вайкунтха",
+    "en": "Śrī Vaikuṇṭha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Даршан в храме Вишну.",
+   "en": "Darśana at a temple of Viṣṇu.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.222"
+   ]
+  },
+  {
+   "id": "south-malaya",
+   "order": 92,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "malaya",
+   "name": {
+    "ru": "Малая-Парвата",
+    "en": "Malaya-parvata"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Молитвы мудрецу Агастье.",
+   "en": "Prayers to the sage Agastya.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.223"
+   ]
+  },
+  {
+   "id": "south-kanya",
+   "order": 93,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "kanya",
+   "name": {
+    "ru": "Канья-Кумари",
+    "en": "Kanyā-kumārī"
+   },
+   "modern": "Cape Comorin",
+   "country": "IN",
+   "state": "Tamil Nadu",
+   "district": "Kanniyakumari",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "От Малая-Парваты Гауранга Махапрабху пришёл на мыс Коморин.",
+   "en": "From Malaya-parvata, Gaurāṅga Mahāprabhu reached Cape Comorin.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.223"
+   ],
+   "geography": "m9.223p"
+  },
+  {
+   "id": "south-amlitala",
+   "order": 94,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "amlitala",
+   "name": {
+    "ru": "Амлитала",
+    "en": "Āmlitalā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Даршан Рамачандры.",
+   "en": "Darśana of Rāmacandra.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.224"
+   ]
+  },
+  {
+   "id": "south-mallara",
+   "order": 95,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "mallara",
+   "name": {
+    "ru": "Маллара-Деша",
+    "en": "Mallāra-deśa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Здесь жила община бхаттатхари.",
+   "en": "A community of Bhaṭṭathāris lived here.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.224"
+   ]
+  },
+  {
+   "id": "south-tamala",
+   "order": 96,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "tamala",
+   "name": {
+    "ru": "Тамала-Картика",
+    "en": "Tamāla-kārtika"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Остановка перед Ветапани.",
+   "en": "A stop before Vetāpani.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.225"
+   ]
+  },
+  {
+   "id": "south-vetapani",
+   "order": 97,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "vetapani",
+   "name": {
+    "ru": "Ветапани",
+    "en": "Vetāpani"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "После ночлега у Рагхунатхи Гауранга Махапрабху вернул Кришнадаса, ушедшего к бхаттатхари.",
+   "en": "After a night at the temple of Raghunātha, Gaurāṅga Mahāprabhu brought Kṛṣṇadāsa back from the Bhaṭṭathāris.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.225-233"
+   ]
+  },
+  {
+   "id": "south-payasvini",
+   "order": 98,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "payasvini",
+   "name": {
+    "ru": "Паясвини",
+    "en": "Payasvinī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Вечером Гауранга Махапрабху и Кришнадас совершили омовение в реке.",
+   "en": "That evening Gaurāṅga Mahāprabhu and Kṛṣṇadāsa bathed in the river.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.234"
+   ]
+  },
+  {
+   "id": "south-adi-kesava",
+   "order": 99,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "adi-kesava",
+   "name": {
+    "ru": "Храм Ади-Кешавы",
+    "en": "Temple of Ādi-keśava"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Во время бесед с преданными Гауранга Махапрабху нашёл главу «Брахма-самхиты».",
+   "en": "While speaking with the devotees, Gaurāṅga Mahāprabhu found a chapter of the Brahma-saṁhitā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.234-237"
+   ]
+  },
+  {
+   "id": "south-ananta",
+   "order": 100,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "ananta",
+   "name": {
+    "ru": "Ананта-Падманабха",
+    "en": "Ananta Padmanābha"
+   },
+   "modern": "Thiruvananthapuram",
+   "country": "IN",
+   "state": "Kerala",
+   "district": "Thiruvananthapuram",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Здесь Гауранга Махапрабху провёл два или три дня.",
+   "en": "Gaurāṅga Mahāprabhu stayed here for two or three days.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.241-242"
+   ],
+   "geography": "m1.115p"
+  },
+  {
+   "id": "south-janardana",
+   "order": 101,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "janardana",
+   "name": {
+    "ru": "Храм Шри Джанарданы",
+    "en": "Temple of Śrī Janārdana"
+   },
+   "modern": "Varkala",
+   "country": "IN",
+   "state": "Kerala",
+   "district": "Thiruvananthapuram",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Два дня киртана перед Джанарданой.",
+   "en": "Two days of kīrtana before Janārdana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.242-243"
+   ],
+   "geography": "m1.115p"
+  },
+  {
+   "id": "south-payasvini-2",
+   "order": 102,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "payasvini",
+   "name": {
+    "ru": "Паясвини",
+    "en": "Payasvinī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Выход к реке у храма Шанкары-Нараяны.",
+   "en": "The riverbank by the temple of Śaṅkara-nārāyaṇa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.243"
+   ]
+  },
+  {
+   "id": "south-sankara",
+   "order": 103,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "sankara",
+   "name": {
+    "ru": "Храм Шанкары-Нараяны",
+    "en": "Temple of Śaṅkara-nārāyaṇa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение храма на берегу Паясвини.",
+   "en": "A visit to the temple on the Payasvinī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.243"
+   ]
+  },
+  {
+   "id": "south-srngeri",
+   "order": 104,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "srngeri",
+   "name": {
+    "ru": "Шрингери-матх",
+    "en": "Śṛṅgeri-maṭha"
+   },
+   "modern": "Sringeri",
+   "country": "IN",
+   "state": "Karnataka",
+   "district": "Chikmagalur",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Гауранга Махапрабху посетил обитель Шанкарачарьи.",
+   "en": "Gaurāṅga Mahāprabhu visited the monastery of Śaṅkarācārya.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.244"
+   ],
+   "geography": "m9.244p"
+  },
+  {
+   "id": "south-matsya",
+   "order": 105,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "matsya",
+   "name": {
+    "ru": "Матсья-тиртха",
+    "en": "Matsya-tīrtha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место паломничества после Шрингери-матха.",
+   "en": "The pilgrimage site visited after Śṛṅgeri-maṭha.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.244"
+   ]
+  },
+  {
+   "id": "south-tungabhadra",
+   "order": 106,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "tungabhadra",
+   "name": {
+    "ru": "Тунгабхадра",
+    "en": "Tuṅgabhadrā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение в реке.",
+   "en": "Bathing in the river.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.244"
+   ]
+  },
+  {
+   "id": "south-udupi",
+   "order": 107,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "udupi",
+   "name": {
+    "ru": "Удупи",
+    "en": "Uḍupī"
+   },
+   "modern": "Udupi",
+   "country": "IN",
+   "state": "Karnataka",
+   "district": "Udupi",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Даршан танцующего Гопалы в обители Мадхвачарьи.",
+   "en": "Darśana of dancing Gopāla at the monastery of Madhvācārya.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.245-250"
+   ],
+   "geography": "m9.245p"
+  },
+  {
+   "id": "south-phalgu",
+   "order": 108,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "phalgu",
+   "name": {
+    "ru": "Пхалгу-тиртха",
+    "en": "Phalgu-tīrtha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Остановка после беседы с таттвавади.",
+   "en": "A stop after the discussion with the Tattvavādīs.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.278"
+   ]
+  },
+  {
+   "id": "south-tritakupa",
+   "order": 109,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "tritakupa",
+   "name": {
+    "ru": "Тритакупа",
+    "en": "Tritakūpa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гауранга Махапрабху увидел Божество Вишалы.",
+   "en": "Gaurāṅga Mahāprabhu saw the Deity Viśālā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.279"
+   ]
+  },
+  {
+   "id": "south-pancapsara",
+   "order": 110,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "pancapsara",
+   "name": {
+    "ru": "Панчапсара-тиртха",
+    "en": "Pañcāpsarā-tīrtha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место паломничества между Тритакупой и Гокарной в рассказе.",
+   "en": "A place of pilgrimage between Tritakūpa and Gokarṇa in the narrative.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.279"
+   ]
+  },
+  {
+   "id": "south-gokarna",
+   "order": 111,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "gokarna",
+   "name": {
+    "ru": "Гокарна",
+    "en": "Gokarṇa"
+   },
+   "modern": "Gokarna",
+   "country": "IN",
+   "state": "Karnataka",
+   "district": "North Kanara",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Даршан в храме Шивы.",
+   "en": "Darśana at the temple of Śiva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.280"
+   ],
+   "geography": "m9.280p"
+  },
+  {
+   "id": "south-dvaipayani",
+   "order": 112,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "dvaipayani",
+   "name": {
+    "ru": "Двайпаяни",
+    "en": "Dvaipāyani"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Остановка после Гокарны.",
+   "en": "A stop after Gokarṇa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.280"
+   ]
+  },
+  {
+   "id": "south-surparaka",
+   "order": 113,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "surparaka",
+   "name": {
+    "ru": "Сурпарака-тиртха",
+    "en": "Sūrpāraka-tīrtha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место паломничества после Двайпаяни.",
+   "en": "A place of pilgrimage visited after Dvaipāyani.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.280"
+   ]
+  },
+  {
+   "id": "south-kolapura",
+   "order": 114,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "kolapura",
+   "name": {
+    "ru": "Колапур",
+    "en": "Kolāpura"
+   },
+   "modern": "Kolhapur",
+   "country": "IN",
+   "state": "Maharashtra",
+   "district": "Kolhapur",
+   "coords": {
+    "lat": 16.700001,
+    "lng": 74.216667,
+    "source": "apps/web/public/data/gcal-index.json#kolhapur-india",
+    "precision": "city"
+   },
+   "ru": "Посещение двух храмов.",
+   "en": "Visits to two temples.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.281"
+   ],
+   "geography": "m9.281p"
+  },
+  {
+   "id": "south-ksira",
+   "order": 115,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "ksira",
+   "name": {
+    "ru": "Храм Кшира-Бхагавати",
+    "en": "Temple of Kṣīra-bhagavatī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Даршан богини процветания.",
+   "en": "Darśana of the goddess of fortune.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.281"
+   ]
+  },
+  {
+   "id": "south-cora",
+   "order": 116,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "cora",
+   "name": {
+    "ru": "Храм Чора-Парвати",
+    "en": "Temple of Cora-pārvatī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гауранга Махапрабху увидел Ланга-Ганешу.",
+   "en": "Gaurāṅga Mahāprabhu saw Lāṅga-gaṇeśa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.281"
+   ]
+  },
+  {
+   "id": "south-pandarapura",
+   "order": 117,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "pandarapura",
+   "name": {
+    "ru": "Пандарапур",
+    "en": "Pāṇḍarapura"
+   },
+   "modern": "Pandharpur",
+   "country": "IN",
+   "state": "Maharashtra",
+   "district": "Solapur",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Здесь Гауранга Махапрабху встретил Шри Рангу Пури, ученика Шрилы Мадхавендры Пури.",
+   "en": "Here Gaurāṅga Mahāprabhu met Śrī Raṅga Purī, a disciple of Śrīla Mādhavendra Purī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.282-286"
+   ],
+   "geography": "m9.282p"
+  },
+  {
+   "id": "south-vitthala",
+   "order": 118,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "vitthala",
+   "name": {
+    "ru": "Храм Витхалы Тхакура",
+    "en": "Temple of Viṭhṭhala Ṭhākura"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Даршан Витхалы в Пандарапуре.",
+   "en": "Darśana of Viṭhṭhala in Pāṇḍarapura.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.282"
+   ]
+  },
+  {
+   "id": "south-bhima",
+   "order": 119,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "bhima",
+   "name": {
+    "ru": "Бхима",
+    "en": "Bhīmā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение в реке и посещение храма Витхалы.",
+   "en": "A bath in the river and a visit to the temple of Viṭhṭhala.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.303"
+   ]
+  },
+  {
+   "id": "south-krsna-venva",
+   "order": 120,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "krsna-venva",
+   "name": {
+    "ru": "Кришна-венва",
+    "en": "Kṛṣṇa-veṇvā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "На берегу реки Гауранга Махапрабху услышал «Кришна-карнамриту» и взял с собой копию.",
+   "en": "On the riverbank Gaurāṅga Mahāprabhu heard the Kṛṣṇa-karṇāmṛta and took a copy along.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.304-306"
+   ]
+  },
+  {
+   "id": "south-tapi",
+   "order": 121,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "tapi",
+   "name": {
+    "ru": "Тапи",
+    "en": "Tāpī"
+   },
+   "modern": "Tapti",
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Омовение перед Махишматипуром.",
+   "en": "A bath before reaching Māhiṣmatī-pura.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.310"
+   ],
+   "geography": "m9.310p"
+  },
+  {
+   "id": "south-mahismati",
+   "order": 122,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "mahismati",
+   "name": {
+    "ru": "Махишматипур",
+    "en": "Māhiṣmatī-pura"
+   },
+   "modern": "Maheshwar",
+   "country": "IN",
+   "state": "Madhya Pradesh",
+   "district": null,
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Отсюда Гауранга Махапрабху посетил святые места на Нармаде.",
+   "en": "From here Gaurāṅga Mahāprabhu visited holy places along the Narmadā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.310"
+   ],
+   "geography": "m9.310p"
+  },
+  {
+   "id": "south-narmada",
+   "order": 123,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "narmada",
+   "name": {
+    "ru": "Нармада",
+    "en": "Narmadā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "На берегах реки лежало много святых мест.",
+   "en": "Many holy places lay along the banks.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.310"
+   ]
+  },
+  {
+   "id": "south-dhanus-nirvindhya",
+   "order": 124,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "dhanus-nirvindhya",
+   "name": {
+    "ru": "Дханус-тиртха на Нирвиндхье",
+    "en": "Dhanus-tīrtha on the Nirvindhyā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место омовения на Нирвиндхье.",
+   "en": "The bathing place on the Nirvindhyā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.311"
+   ]
+  },
+  {
+   "id": "south-nirvindhya",
+   "order": 125,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "nirvindhya",
+   "name": {
+    "ru": "Нирвиндхья",
+    "en": "Nirvindhyā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение у Дханус-тиртхи.",
+   "en": "A bath at Dhanus-tīrtha.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.311"
+   ]
+  },
+  {
+   "id": "south-rsyamuka",
+   "order": 126,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "rsyamuka",
+   "name": {
+    "ru": "Гора Ришьямука",
+    "en": "Ṛṣyamūka Mountain"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "conflicting-identifications",
+   "ru": "В рассказе гора названа перед лесом Дандакаранья.",
+   "en": "The mountain appears just before the forest of Daṇḍakāraṇya in the account.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.311"
+   ],
+   "alternatives": {
+    "ru": "Цепь холмов у Хампи на Тунгабхадре или Рампа в Мадхья-Прадеше.",
+    "en": "A range near Hampi on the Tuṅgabhadrā or Rāmpa in Madhya Pradesh.",
+    "source": "m9.311p"
+   }
+  },
+  {
+   "id": "south-dandakaranya",
+   "order": 127,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "dandakaranya",
+   "name": {
+    "ru": "Дандакаранья",
+    "en": "Daṇḍakāraṇya"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Лес, в котором стояли семь пальм.",
+   "en": "The forest where seven palms stood.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.311-312"
+   ]
+  },
+  {
+   "id": "south-saptatala",
+   "order": 128,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "saptatala",
+   "name": {
+    "ru": "Саптатала",
+    "en": "Saptatāla"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гауранга Махапрабху обнял семь старых пальм.",
+   "en": "Gaurāṅga Mahāprabhu embraced seven ancient palms.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.312-313"
+   ]
+  },
+  {
+   "id": "south-pampa",
+   "order": 129,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "pampa",
+   "name": {
+    "ru": "Озеро Пампа",
+    "en": "Lake Pampā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение в озере.",
+   "en": "Bathing in the lake.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.316"
+   ]
+  },
+  {
+   "id": "south-pancavati",
+   "order": 130,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "pancavati",
+   "name": {
+    "ru": "Панчавати",
+    "en": "Pañcavaṭī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Здесь Гауранга Махапрабху остановился отдохнуть.",
+   "en": "Gaurāṅga Mahāprabhu stopped here to rest.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.316"
+   ]
+  },
+  {
+   "id": "south-nasika",
+   "order": 131,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "nasika",
+   "name": {
+    "ru": "Насика",
+    "en": "Nāsika"
+   },
+   "modern": "Nashik",
+   "country": "IN",
+   "state": "Maharashtra",
+   "district": "Nashik",
+   "coords": {
+    "lat": 19.983334,
+    "lng": 73.800003,
+    "source": "apps/web/public/data/gcal-index.json#nasik-india",
+    "precision": "city"
+   },
+   "ru": "Даршан Трьямбаки, Шивы.",
+   "en": "Darśana of Tryambaka, a form of Śiva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.317"
+   ],
+   "geography": "m9.317p"
+  },
+  {
+   "id": "south-brahmagiri-godavari",
+   "order": 132,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "brahmagiri-godavari",
+   "name": {
+    "ru": "Брахмагири у истока Годавари",
+    "en": "Brahmagiri near the source of the Godāvarī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Отсюда путь лежал к Кушаварте.",
+   "en": "From here the journey led to Kuśāvarta.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.317"
+   ]
+  },
+  {
+   "id": "south-kusavarta",
+   "order": 133,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "kusavarta",
+   "name": {
+    "ru": "Кушаварта",
+    "en": "Kuśāvarta"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "conflicting-identifications",
+   "ru": "Исток реки Годавари.",
+   "en": "The source of the Godāvarī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.317"
+   ],
+   "alternatives": {
+    "ru": "Сахьядри у Насики или долина Виндхья.",
+    "en": "Sahyādri near Nāsika or the Vindhya valley.",
+    "source": "m9.317p"
+   }
+  },
+  {
+   "id": "south-sapta",
+   "order": 134,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "sapta",
+   "name": {
+    "ru": "Сапта-Годавари",
+    "en": "Sapta-godāvarī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Последнее из названных мест перед возвращением в Видьянагар.",
+   "en": "The last place named before the return to Vidyānagara.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.318"
+   ]
+  },
+  {
+   "id": "south-vidyanagara-2",
+   "order": 135,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": "place-vidyanagara",
+   "site": "vidyanagara",
+   "name": {
+    "ru": "Видьянагар",
+    "en": "Vidyānagara"
+   },
+   "modern": "Kovvur",
+   "country": "IN",
+   "state": "Andhra Pradesh",
+   "district": null,
+   "coords": {
+    "lat": 17.0177,
+    "lng": 81.7314,
+    "source": "apps/web/src/dhama/persons/places.json#place-vidyanagara",
+    "precision": "catalogue"
+   },
+   "ru": "Гауранга Махапрабху рассказал Шриле Рамананде Раю о двух книгах, найденных в пути.",
+   "en": "Gaurāṅga Mahāprabhu told Śrīla Rāmānanda Rāya about the two books found on the journey.",
+   "met": [
+    "ramananda-raya"
+   ],
+   "alsoHere": [],
+   "source": [
+    "m9.318-323"
+   ]
+  },
+  {
+   "id": "south-alalanatha-2",
+   "order": 136,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": "place-alalanatha",
+   "site": "alalanatha",
+   "name": {
+    "ru": "Алаланатха",
+    "en": "Ālālanātha"
+   },
+   "modern": "Brahmagiri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Отсюда Гауранга Махапрабху послал Кришнадаса за Нитьянандой Прабху и другими спутниками.",
+   "en": "Gaurāṅga Mahāprabhu sent Kṛṣṇadāsa ahead to call Nityānanda Prabhu and the other companions.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.338"
+   ],
+   "geography": "m1.122p"
+  },
+  {
+   "id": "south-jagannatha-2",
+   "order": 137,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": null,
+   "site": "jagannatha",
+   "name": {
+    "ru": "Храм Джаганнатхи",
+    "en": "Temple of Jagannātha"
+   },
+   "modern": "Jagannath Temple, Puri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": {
+    "lat": 19.8049,
+    "lng": 85.8182,
+    "source": "apps/web/src/dhama/persons/places.json#place-puri",
+    "precision": "catalogue"
+   },
+   "ru": "Вместе со спутниками Гауранга Махапрабху вошёл в храм.",
+   "en": "Gaurāṅga Mahāprabhu entered the temple with the companions.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m9.345"
+   ]
+  },
+  {
+   "id": "south-puri-2",
+   "order": 138,
+   "journey": "south",
+   "sequence": "narrative",
+   "place": "place-puri",
+   "site": "puri",
+   "name": {
+    "ru": "Джаганнатха Пури",
+    "en": "Jagannātha Purī"
+   },
+   "modern": "Puri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": {
+    "lat": 19.7982,
+    "lng": 85.8249,
+    "source": "apps/web/public/data/gcal-index.json#puri-india",
+    "precision": "city"
+   },
+   "ru": "За обедом у Сарвабхаумы Бхаттачарьи завершился путь из Пури в Пури.",
+   "en": "The journey from Purī came full circle with a meal at Sārvabhauma Bhaṭṭācārya’s house.",
+   "met": [
+    "sarvabhauma"
+   ],
+   "alsoHere": [
+    "svarupa-damodara",
+    "rupa",
+    "prataparudra",
+    "bhaktivinoda",
+    "bhaktisiddhanta",
+    "ramananda-raya"
+   ],
+   "source": [
+    "m9.345",
+    "m9.352"
+   ]
+  },
+  {
+   "id": "bengal-puri",
+   "order": 139,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": "place-puri",
+   "site": "puri",
+   "name": {
+    "ru": "Джаганнатха Пури",
+    "en": "Jagannātha Purī"
+   },
+   "modern": "Puri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": {
+    "lat": 19.7982,
+    "lng": 85.8249,
+    "source": "apps/web/public/data/gcal-index.json#puri-india",
+    "precision": "city"
+   },
+   "ru": "Утром Гауранга Махапрабху попросил разрешения у Джаганнатхи и отправился в путь.",
+   "en": "That morning Gaurāṅga Mahāprabhu took leave of Jagannātha and set out.",
+   "met": [],
+   "alsoHere": [
+    "svarupa-damodara",
+    "sarvabhauma",
+    "rupa",
+    "prataparudra",
+    "bhaktivinoda",
+    "bhaktisiddhanta",
+    "ramananda-raya"
+   ],
+   "source": [
+    "m16.96"
+   ]
+  },
+  {
+   "id": "bengal-bhavanipura",
+   "order": 140,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "bhavanipura",
+   "name": {
+    "ru": "Бхаванипур",
+    "en": "Bhavānīpura"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Шрила Рамананда Рай прибыл на паланкине.",
+   "en": "Śrīla Rāmānanda Rāya arrived in a palanquin.",
+   "met": [
+    "ramananda-raya"
+   ],
+   "alsoHere": [],
+   "source": [
+    "m16.97-98"
+   ]
+  },
+  {
+   "id": "bengal-bhuvanesvara",
+   "order": 141,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "bhuvanesvara",
+   "name": {
+    "ru": "Бхуванешвар",
+    "en": "Bhuvaneśvara"
+   },
+   "modern": "Bhubaneswar",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Khordha",
+   "coords": {
+    "lat": 20.233334,
+    "lng": 85.833336,
+    "source": "apps/web/public/data/gcal-index.json#bhubaneshwar-india",
+    "precision": "city"
+   },
+   "ru": "Путь из Бхаванипура.",
+   "en": "The journey from Bhavānīpura.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.99"
+   ]
+  },
+  {
+   "id": "bengal-kataka",
+   "order": 142,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": "place-kataka",
+   "site": "kataka",
+   "name": {
+    "ru": "Катака",
+    "en": "Kaṭaka"
+   },
+   "modern": "Cuttack",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Cuttack",
+   "coords": {
+    "lat": 20.4625,
+    "lng": 85.883,
+    "source": "apps/web/src/dhama/persons/places.json#place-kataka",
+    "precision": "catalogue"
+   },
+   "ru": "Даршан Гопалы.",
+   "en": "Darśana of Gopāla.",
+   "met": [],
+   "alsoHere": [
+    "prataparudra",
+    "ramananda-raya"
+   ],
+   "source": [
+    "m16.100"
+   ]
+  },
+  {
+   "id": "bengal-caturdvara",
+   "order": 143,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "caturdvara",
+   "name": {
+    "ru": "Чатурдвара",
+    "en": "Caturdvāra"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Переход при свете полной луны и ночлег.",
+   "en": "A walk by the light of the full moon and an overnight stay.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.122-123"
+   ]
+  },
+  {
+   "id": "bengal-yajapura",
+   "order": 144,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "yajapura",
+   "name": {
+    "ru": "Яджапур",
+    "en": "Yājapura"
+   },
+   "modern": "Jajpur",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Jajpur",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Двое служащих царя повернули назад, а Шрила Рамананда Рай продолжил путь.",
+   "en": "Two royal officers turned back; Śrīla Rāmānanda Rāya continued the journey.",
+   "met": [
+    "ramananda-raya"
+   ],
+   "alsoHere": [],
+   "source": [
+    "m16.150-151"
+   ]
+  },
+  {
+   "id": "bengal-remuna",
+   "order": 145,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": "place-remuna",
+   "site": "remuna",
+   "name": {
+    "ru": "Ремуна",
+    "en": "Remuṇā"
+   },
+   "modern": "Remuna",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Balasore",
+   "coords": {
+    "lat": 21.53,
+    "lng": 86.87,
+    "source": "apps/web/src/dhama/persons/places.json#place-remuna",
+    "precision": "catalogue"
+   },
+   "ru": "Прощание со Шрилой Раманандой Раем.",
+   "en": "Taking leave of Śrīla Rāmānanda Rāya.",
+   "met": [
+    "ramananda-raya"
+   ],
+   "alsoHere": [],
+   "source": [
+    "m16.153-155"
+   ]
+  },
+  {
+   "id": "bengal-orissa",
+   "order": 146,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "orissa",
+   "name": {
+    "ru": "Граница Ориссы",
+    "en": "Border of Orissa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Встреча с чиновником.",
+   "en": "A meeting with a government officer.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.156"
+   ]
+  },
+  {
+   "id": "bengal-mantresvara",
+   "order": 147,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "mantresvara",
+   "name": {
+    "ru": "Мантрешвара",
+    "en": "Mantreśvara"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Правитель сопровождал лодку на опасном участке.",
+   "en": "The governor escorted the boat through a dangerous stretch.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.199"
+   ]
+  },
+  {
+   "id": "bengal-pichalda",
+   "order": 148,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "pichalda",
+   "name": {
+    "ru": "Пичхалда",
+    "en": "Pichaldā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Прощание с правителем.",
+   "en": "Taking leave of the governor.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.199-200"
+   ]
+  },
+  {
+   "id": "bengal-panihati",
+   "order": 149,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "panihati",
+   "name": {
+    "ru": "Панихати",
+    "en": "Pānihāṭi"
+   },
+   "modern": "Panihati",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "North 24 Parganas",
+   "coords": {
+    "lat": 22.694166,
+    "lng": 88.374443,
+    "source": "apps/web/public/data/gcal-index.json#panihati-india",
+    "precision": "city"
+   },
+   "ru": "Приём в доме Рагхавы Пандита.",
+   "en": "A welcome at the house of Rāghava Paṇḍita.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.202-205"
+   ]
+  },
+  {
+   "id": "bengal-kumarahatta",
+   "order": 150,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "kumarahatta",
+   "name": {
+    "ru": "Кумарахатта",
+    "en": "Kumārahaṭṭa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение дома Шривасы Тхакура.",
+   "en": "A visit to the home of Śrīvāsa Ṭhākura.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.205"
+   ]
+  },
+  {
+   "id": "bengal-sivananda-house",
+   "order": 151,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "sivananda-house",
+   "name": {
+    "ru": "Дом Шивананды Сены",
+    "en": "Śivānanda Sena’s house"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Сюда Гауранга Махапрабху пришёл от Шривасы Тхакура.",
+   "en": "Gaurāṅga Mahāprabhu came here from the house of Śrīvāsa Ṭhākura.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.206"
+   ]
+  },
+  {
+   "id": "bengal-vasudeva-house",
+   "order": 152,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "vasudeva-house",
+   "name": {
+    "ru": "Дом Васудевы Датты",
+    "en": "Vāsudeva Datta’s house"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение после встречи с Шиванандой Сеной.",
+   "en": "A visit after the stop at Śivānanda Sena’s house.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.206"
+   ]
+  },
+  {
+   "id": "bengal-vidyanagara-kuliya",
+   "order": 153,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "vidyanagara-kuliya",
+   "name": {
+    "ru": "Видьянагар у Кулии",
+    "en": "Vidyānagara near Kuliyā"
+   },
+   "modern": "Vidyānagara near Kuliyā",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "Nadia",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Остановка в доме Видья-Вачаспати.",
+   "en": "A stay at the house of Vidyā-vācaspati.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.207",
+    "m16.207p"
+   ],
+   "geography": "m16.207p"
+  },
+  {
+   "id": "bengal-kuliya",
+   "order": 154,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": "place-kuliya",
+   "site": "kuliya",
+   "name": {
+    "ru": "Кулия",
+    "en": "Kuliyā"
+   },
+   "modern": "Kuliyā",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "Nadia",
+   "coords": {
+    "lat": 23.409,
+    "lng": 88.368,
+    "source": "apps/web/src/dhama/persons/places.json#place-kuliya",
+    "precision": "catalogue"
+   },
+   "ru": "Семь дней в доме Мадхавы даса.",
+   "en": "Seven days at the house of Mādhava dāsa.",
+   "met": [],
+   "alsoHere": [
+    "jagannatha-dasa-babaji",
+    "gaurakishora-dasa-babaji",
+    "bhaktisiddhanta",
+    "praudha-maya"
+   ],
+   "source": [
+    "m16.207-209"
+   ],
+   "geography": "m16.207p"
+  },
+  {
+   "id": "bengal-santipura",
+   "order": 155,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "santipura",
+   "name": {
+    "ru": "Шантипур",
+    "en": "Śāntipura"
+   },
+   "modern": "Shantipur",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "Nadia",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Встреча с Шачи-деви у Адвайты Ачарьи.",
+   "en": "A meeting with Śacīdevī at Advaita Ācārya’s house.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.210"
+   ]
+  },
+  {
+   "id": "bengal-ramakeli",
+   "order": 156,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "ramakeli",
+   "name": {
+    "ru": "Рамакели",
+    "en": "Rāmakeli"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Встреча со Шрилой Рупой Госвами и Шрилой Санатаной Госвами.",
+   "en": "Meeting Śrīla Rūpa Gosvāmī and Śrīla Sanātana Gosvāmī.",
+   "met": [
+    "rupa"
+   ],
+   "alsoHere": [],
+   "source": [
+    "m16.211-215"
+   ]
+  },
+  {
+   "id": "bengal-kanai",
+   "order": 157,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "kanai",
+   "name": {
+    "ru": "Канаи-Наташала",
+    "en": "Kānāi Nāṭaśālā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Здесь Гауранга Махапрабху повернул назад.",
+   "en": "Gaurāṅga Mahāprabhu turned back here.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.211"
+   ]
+  },
+  {
+   "id": "bengal-santipura-2",
+   "order": 158,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": null,
+   "site": "santipura",
+   "name": {
+    "ru": "Шантипур",
+    "en": "Śāntipura"
+   },
+   "modern": "Shantipur",
+   "country": "IN",
+   "state": "West Bengal",
+   "district": "Nadia",
+   "coords": null,
+   "unmapped": "no-exact-point-in-catalogue",
+   "ru": "Десять дней после возвращения.",
+   "en": "A ten-day stay on the return journey.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m16.211-212"
+   ]
+  },
+  {
+   "id": "bengal-puri-2",
+   "order": 159,
+   "journey": "bengal",
+   "sequence": "text",
+   "place": "place-puri",
+   "site": "puri",
+   "name": {
+    "ru": "Джаганнатха Пури",
+    "en": "Jagannātha Purī"
+   },
+   "modern": "Puri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": {
+    "lat": 19.7982,
+    "lng": 85.8249,
+    "source": "apps/web/public/data/gcal-index.json#puri-india",
+    "precision": "city"
+   },
+   "ru": "Возвращение со спутниками.",
+   "en": "Returning with the companions.",
+   "met": [],
+   "alsoHere": [
+    "svarupa-damodara",
+    "sarvabhauma",
+    "rupa",
+    "prataparudra",
+    "bhaktivinoda",
+    "bhaktisiddhanta",
+    "ramananda-raya"
+   ],
+   "source": [
+    "m16.250-251"
+   ]
+  },
+  {
+   "id": "vraja-puri",
+   "order": 160,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": "place-puri",
+   "site": "puri",
+   "name": {
+    "ru": "Джаганнатха Пури",
+    "en": "Jagannātha Purī"
+   },
+   "modern": "Puri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": {
+    "lat": 19.7982,
+    "lng": 85.8249,
+    "source": "apps/web/public/data/gcal-index.json#puri-india",
+    "precision": "city"
+   },
+   "ru": "До рассвета Гауранга Махапрабху вышел из Пури.",
+   "en": "Gaurāṅga Mahāprabhu left Purī before dawn.",
+   "met": [],
+   "alsoHere": [
+    "svarupa-damodara",
+    "sarvabhauma",
+    "rupa",
+    "prataparudra",
+    "bhaktivinoda",
+    "bhaktisiddhanta",
+    "ramananda-raya"
+   ],
+   "source": [
+    "m17.21"
+   ]
+  },
+  {
+   "id": "vraja-jharikhanda",
+   "order": 161,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "jharikhanda",
+   "name": {
+    "ru": "Джхарикханда",
+    "en": "Jhārikhaṇḍa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Лес напоминал Гауранге Махапрабху Вриндаван.",
+   "en": "The forest reminded Gaurāṅga Mahāprabhu of Vṛndāvana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.53-55"
+   ]
+  },
+  {
+   "id": "vraja-varanasi",
+   "order": 162,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "varanasi",
+   "name": {
+    "ru": "Каши",
+    "en": "Kāśī"
+   },
+   "modern": "Varanasi",
+   "country": "IN",
+   "state": "Uttar Pradesh",
+   "district": "Varanasi",
+   "coords": {
+    "lat": 25.333334,
+    "lng": 83,
+    "source": "apps/web/public/data/gcal-index.json#benares-india",
+    "precision": "city"
+   },
+   "ru": "В Каши Гауранга Махапрабху пришёл к Маникарнике.",
+   "en": "Gaurāṅga Mahāprabhu came to Maṇikarṇikā in Kāśī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.82"
+   ]
+  },
+  {
+   "id": "vraja-manikarnika",
+   "order": 163,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "manikarnika",
+   "name": {
+    "ru": "Маникарника",
+    "en": "Maṇikarṇikā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Встреча с Тапаной Мишрой на Ганге.",
+   "en": "Meeting Tapana Miśra on the Ganges.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.82-85"
+   ]
+  },
+  {
+   "id": "vraja-visvesvara",
+   "order": 164,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "visvesvara",
+   "name": {
+    "ru": "Храм Вишвешвары",
+    "en": "Temple of Viśveśvara"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Тапана Мишра привёл Гаурангу Махапрабху в храм.",
+   "en": "Tapana Miśra took Gaurāṅga Mahāprabhu to the temple.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.86"
+   ]
+  },
+  {
+   "id": "vraja-bindu",
+   "order": 165,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "bindu",
+   "name": {
+    "ru": "Бинду-Мадхава",
+    "en": "Bindu Mādhava"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Даршан после посещения Вишвешвары.",
+   "en": "Darśana after visiting Viśveśvara.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.86"
+   ]
+  },
+  {
+   "id": "vraja-prayaga",
+   "order": 166,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "prayaga",
+   "name": {
+    "ru": "Праяг",
+    "en": "Prayāga"
+   },
+   "modern": "Prayagraj",
+   "country": "IN",
+   "state": "Uttar Pradesh",
+   "district": "Prayagraj",
+   "coords": {
+    "lat": 25.450001,
+    "lng": 81.849998,
+    "source": "apps/web/public/data/gcal-index.json#allahabad-india",
+    "precision": "city"
+   },
+   "ru": "Три дня у слияния Ганги и Ямуны.",
+   "en": "Three days at the confluence of the Ganges and Yamunā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.149-151"
+   ]
+  },
+  {
+   "id": "vraja-veni",
+   "order": 167,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "veni",
+   "name": {
+    "ru": "Храм Вени-Мадхавы",
+    "en": "Temple of Veṇī Mādhava"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Киртан в храме.",
+   "en": "Kīrtana in the temple.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.149"
+   ]
+  },
+  {
+   "id": "vraja-yamuna",
+   "order": 168,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "yamuna",
+   "name": {
+    "ru": "Ямуна",
+    "en": "Yamunā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "На пути в Матхуру дорога несколько раз выводила к Ямуне.",
+   "en": "The road to Mathurā led to the Yamunā several times.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.154"
+   ]
+  },
+  {
+   "id": "vraja-mathura",
+   "order": 169,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "mathura",
+   "name": {
+    "ru": "Матхура",
+    "en": "Mathurā"
+   },
+   "modern": "Mathura",
+   "country": "IN",
+   "state": "Uttar Pradesh",
+   "district": "Mathura",
+   "coords": {
+    "lat": 27.5,
+    "lng": 77.683334,
+    "source": "apps/web/public/data/gcal-index.json#mathura-india",
+    "precision": "city"
+   },
+   "ru": "Даршан Кешавы на месте явления Кришны.",
+   "en": "Darśana of Keśava at Kṛṣṇa’s birthplace.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.155-156"
+   ]
+  },
+  {
+   "id": "vraja-visrama",
+   "order": 170,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "visrama",
+   "name": {
+    "ru": "Вишрама-гхат",
+    "en": "Viśrāma-ghāṭa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение при входе в город.",
+   "en": "Bathing upon entering the city.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.156"
+   ]
+  },
+  {
+   "id": "vraja-svayambhu",
+   "order": 171,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "svayambhu",
+   "name": {
+    "ru": "Сваямбху",
+    "en": "Svayambhu"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место паломничества на берегу Ямуны.",
+   "en": "A place of pilgrimage on the Yamunā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.191"
+   ]
+  },
+  {
+   "id": "vraja-dirgha",
+   "order": 172,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "dirgha",
+   "name": {
+    "ru": "Диргха-Вишну",
+    "en": "Dīrgha Viṣṇu"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место паломничества на берегу Ямуны.",
+   "en": "A place of pilgrimage on the Yamunā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.191"
+   ]
+  },
+  {
+   "id": "vraja-bhutesvara",
+   "order": 173,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "bhutesvara",
+   "name": {
+    "ru": "Бхутешвара",
+    "en": "Bhūteśvara"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место паломничества на берегу Ямуны.",
+   "en": "A place of pilgrimage on the Yamunā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.191"
+   ]
+  },
+  {
+   "id": "vraja-mahavidya",
+   "order": 174,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "mahavidya",
+   "name": {
+    "ru": "Махавидья",
+    "en": "Mahāvidyā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место паломничества на берегу Ямуны.",
+   "en": "A place of pilgrimage on the Yamunā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.191"
+   ]
+  },
+  {
+   "id": "vraja-gokarna-mathura",
+   "order": 175,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "gokarna-mathura",
+   "name": {
+    "ru": "Гокарна в Матхуре",
+    "en": "Gokarṇa in Mathurā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место паломничества на берегу Ямуны.",
+   "en": "A place of pilgrimage on the Yamunā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.191"
+   ]
+  },
+  {
+   "id": "vraja-vrindavan",
+   "order": 176,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": "place-vrindavan",
+   "site": "vrindavan",
+   "name": {
+    "ru": "Вриндаван",
+    "en": "Vṛndāvana"
+   },
+   "modern": "Vrindavan",
+   "country": "IN",
+   "state": "Uttar Pradesh",
+   "district": "Mathura",
+   "coords": {
+    "lat": 27.565,
+    "lng": 77.6593,
+    "source": "apps/web/public/data/gcal-index.json#vrindavan-india",
+    "precision": "city"
+   },
+   "ru": "Путь по лесам Вриндавана вместе с брахманом из Матхуры.",
+   "en": "Through the forests of Vṛndāvana with the brāhmaṇa from Mathurā.",
+   "met": [],
+   "alsoHere": [
+    "rupa",
+    "jagannatha-dasa-babaji"
+   ],
+   "source": [
+    "m17.192-194"
+   ]
+  },
+  {
+   "id": "vraja-madhuvana",
+   "order": 177,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "madhuvana",
+   "name": {
+    "ru": "Мадхувана",
+    "en": "Madhuvana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение во время пути по лесам Вриндавана.",
+   "en": "Bathing on the journey through the forests of Vṛndāvana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.193"
+   ]
+  },
+  {
+   "id": "vraja-talavana",
+   "order": 178,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "talavana",
+   "name": {
+    "ru": "Талавана",
+    "en": "Tālavana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение во время пути по лесам Вриндавана.",
+   "en": "Bathing on the journey through the forests of Vṛndāvana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.193"
+   ]
+  },
+  {
+   "id": "vraja-kumudavana",
+   "order": 179,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "kumudavana",
+   "name": {
+    "ru": "Кумудавана",
+    "en": "Kumudavana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение во время пути по лесам Вриндавана.",
+   "en": "Bathing on the journey through the forests of Vṛndāvana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.193"
+   ]
+  },
+  {
+   "id": "vraja-bahulavana",
+   "order": 180,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "bahulavana",
+   "name": {
+    "ru": "Бахулавана",
+    "en": "Bahulāvana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение во время пути по лесам Вриндавана.",
+   "en": "Bathing on the journey through the forests of Vṛndāvana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m17.193"
+   ]
+  },
+  {
+   "id": "vraja-arit",
+   "order": 181,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "arit",
+   "name": {
+    "ru": "Арит-грам",
+    "en": "Āriṭ-grāma"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Среди рисовых полей Гауранга Махапрабху нашёл два священных водоёма.",
+   "en": "Gaurāṅga Mahāprabhu discovered two sacred ponds amid the rice fields.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.3-6"
+   ]
+  },
+  {
+   "id": "vraja-radha-kunda",
+   "order": 182,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "radha-kunda",
+   "name": {
+    "ru": "Радха-кунда",
+    "en": "Rādhā-kuṇḍa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение и молитвы.",
+   "en": "Bathing and prayers.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.5-6"
+   ]
+  },
+  {
+   "id": "vraja-syama-kunda",
+   "order": 183,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "syama-kunda",
+   "name": {
+    "ru": "Шьяма-кунда",
+    "en": "Śyāma-kuṇḍa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение в пруду среди полей.",
+   "en": "Bathing in a pond in the fields.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.5-6"
+   ]
+  },
+  {
+   "id": "vraja-sumanas",
+   "order": 184,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "sumanas",
+   "name": {
+    "ru": "Озеро Суманас",
+    "en": "Lake Sumanas"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Отсюда открылся вид на Говардхан.",
+   "en": "From here Govardhana came into view.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.15"
+   ]
+  },
+  {
+   "id": "vraja-govardhana",
+   "order": 185,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "govardhana",
+   "name": {
+    "ru": "Холм Говардхан",
+    "en": "Govardhana Hill"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гауранга Махапрабху обнял камень с холма.",
+   "en": "Gaurāṅga Mahāprabhu embraced a stone from the hill.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.16"
+   ]
+  },
+  {
+   "id": "vraja-harideva",
+   "order": 186,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "harideva",
+   "name": {
+    "ru": "Деревня Говардхан",
+    "en": "Govardhana village"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Даршан Харидевы.",
+   "en": "Darśana of Harideva.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.17"
+   ]
+  },
+  {
+   "id": "vraja-brahma-kunda",
+   "order": 187,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "brahma-kunda",
+   "name": {
+    "ru": "Брахма-кунда",
+    "en": "Brahma-kuṇḍa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение и трапеза.",
+   "en": "A bath and a meal.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.21"
+   ]
+  },
+  {
+   "id": "vraja-manasa",
+   "order": 188,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "manasa",
+   "name": {
+    "ru": "Манаса-Ганга",
+    "en": "Mānasa-gaṅgā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Утреннее омовение перед обходом Говардхана.",
+   "en": "A morning bath before walking around Govardhana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.32"
+   ]
+  },
+  {
+   "id": "vraja-govinda",
+   "order": 189,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "govinda",
+   "name": {
+    "ru": "Говинда-кунда",
+    "en": "Govinda-kuṇḍa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Здесь Гауранга Махапрабху узнал, куда перенесли Гопалу.",
+   "en": "Here Gaurāṅga Mahāprabhu learned where Gopāla had been taken.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.35"
+   ]
+  },
+  {
+   "id": "vraja-ganthuli",
+   "order": 190,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "ganthuli",
+   "name": {
+    "ru": "Гантхули",
+    "en": "Gāṅṭhuli"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Три дня даршана Гопалы.",
+   "en": "Three days of darśana of Gopāla.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.36-41"
+   ]
+  },
+  {
+   "id": "vraja-kamyavana",
+   "order": 191,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "kamyavana",
+   "name": {
+    "ru": "Камьявана",
+    "en": "Kāmyavana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение мест игр Кришны.",
+   "en": "A visit to the sites of Kṛṣṇa’s pastimes.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.55-57"
+   ]
+  },
+  {
+   "id": "vraja-nandisvara",
+   "order": 192,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "nandisvara",
+   "name": {
+    "ru": "Нандишвара",
+    "en": "Nandīśvara"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "В пещере Гауранга Махапрабху увидел Божества Нанды Махараджи, Яшоды и Кришны.",
+   "en": "In a cave Gaurāṅga Mahāprabhu saw the Deities of Nanda Mahārāja, Yaśodā and Kṛṣṇa.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.57-62"
+   ]
+  },
+  {
+   "id": "vraja-pavana",
+   "order": 193,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "pavana",
+   "name": {
+    "ru": "Озеро Павана",
+    "en": "Lake Pāvana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение перед подъёмом на холм.",
+   "en": "A bath before ascending the hill.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.58"
+   ]
+  },
+  {
+   "id": "vraja-khadiravana",
+   "order": 194,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "khadiravana",
+   "name": {
+    "ru": "Кхадира-вана",
+    "en": "Khadiravana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Путь из Нандишвары.",
+   "en": "The road from Nandīśvara.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.63"
+   ]
+  },
+  {
+   "id": "vraja-sesasayi",
+   "order": 195,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "sesasayi",
+   "name": {
+    "ru": "Шешашайи",
+    "en": "Śeṣaśāyī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Даршан Лакшми.",
+   "en": "Darśana of Lakṣmī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.64"
+   ]
+  },
+  {
+   "id": "vraja-khela",
+   "order": 196,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "khela",
+   "name": {
+    "ru": "Кхела-тиртха",
+    "en": "Khelā-tīrtha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Остановка перед Бхандированой.",
+   "en": "A stop before Bhāṇḍīravana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.66"
+   ]
+  },
+  {
+   "id": "vraja-bhandira",
+   "order": 197,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "bhandira",
+   "name": {
+    "ru": "Бхандиравана",
+    "en": "Bhāṇḍīravana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Отсюда Гауранга Махапрабху переправился через Ямуну.",
+   "en": "From here Gaurāṅga Mahāprabhu crossed the Yamunā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.66"
+   ]
+  },
+  {
+   "id": "vraja-bhadra",
+   "order": 198,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "bhadra",
+   "name": {
+    "ru": "Бхадравана",
+    "en": "Bhadravana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Лес на другом берегу Ямуны.",
+   "en": "The forest across the Yamunā.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.66"
+   ]
+  },
+  {
+   "id": "vraja-srivana",
+   "order": 199,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "srivana",
+   "name": {
+    "ru": "Шривана",
+    "en": "Śrīvana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Путь через лес к Махаване.",
+   "en": "Through the forest towards Mahāvana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.67"
+   ]
+  },
+  {
+   "id": "vraja-lohavana",
+   "order": 200,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "lohavana",
+   "name": {
+    "ru": "Лохавана",
+    "en": "Lohavana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Путь через лес к Махаване.",
+   "en": "Through the forest towards Mahāvana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.67"
+   ]
+  },
+  {
+   "id": "vraja-mahavana",
+   "order": 201,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "mahavana",
+   "name": {
+    "ru": "Махавана",
+    "en": "Mahāvana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Посещение Гокулы.",
+   "en": "A visit to Gokula.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.67"
+   ]
+  },
+  {
+   "id": "vraja-gokula",
+   "order": 202,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "gokula",
+   "name": {
+    "ru": "Гокула",
+    "en": "Gokula"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Место, где Кришна повалил два дерева арджуна.",
+   "en": "The site where Kṛṣṇa brought down the twin arjuna trees.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.67-68"
+   ]
+  },
+  {
+   "id": "vraja-mathura-2",
+   "order": 203,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "mathura",
+   "name": {
+    "ru": "Матхура",
+    "en": "Mathurā"
+   },
+   "modern": "Mathura",
+   "country": "IN",
+   "state": "Uttar Pradesh",
+   "district": "Mathura",
+   "coords": {
+    "lat": 27.5,
+    "lng": 77.683334,
+    "source": "apps/web/public/data/gcal-index.json#mathura-india",
+    "precision": "city"
+   },
+   "ru": "Возвращение из Гокулы.",
+   "en": "The return from Gokula.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.69"
+   ]
+  },
+  {
+   "id": "vraja-akrura",
+   "order": 204,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "akrura",
+   "name": {
+    "ru": "Акрура-тиртха",
+    "en": "Akrūra-tīrtha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Уединение вдали от толпы.",
+   "en": "Solitude away from the crowds.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.70"
+   ]
+  },
+  {
+   "id": "vraja-kaliya",
+   "order": 205,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "kaliya",
+   "name": {
+    "ru": "Озеро Калия",
+    "en": "Kālīya Lake"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение во Вриндаване.",
+   "en": "Bathing in Vṛndāvana.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.71"
+   ]
+  },
+  {
+   "id": "vraja-praskandana",
+   "order": 206,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "praskandana",
+   "name": {
+    "ru": "Праскандана",
+    "en": "Praskandana"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение после озера Калия.",
+   "en": "Bathing after visiting Kālīya Lake.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.71"
+   ]
+  },
+  {
+   "id": "vraja-dvadasa",
+   "order": 207,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "dvadasa",
+   "name": {
+    "ru": "Двадашадитья",
+    "en": "Dvādaśāditya"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Путь к Кеши-тиртхе.",
+   "en": "On the way to Keśī-tīrtha.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.72"
+   ]
+  },
+  {
+   "id": "vraja-kesi",
+   "order": 208,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "kesi",
+   "name": {
+    "ru": "Кеши-тиртха",
+    "en": "Keśī-tīrtha"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Здесь прошёл день, а вечером Гауранга Махапрабху вернулся к Акрура-тиртхе.",
+   "en": "Gaurāṅga Mahāprabhu spent the day here and returned to Akrūra-tīrtha that evening.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.72-74"
+   ]
+  },
+  {
+   "id": "vraja-cira",
+   "order": 209,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "cira",
+   "name": {
+    "ru": "Чира-гхат",
+    "en": "Cīra-ghāṭa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение на следующее утро.",
+   "en": "Bathing the following morning.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.75"
+   ]
+  },
+  {
+   "id": "vraja-tentuli",
+   "order": 210,
+   "journey": "vraja",
+   "sequence": "text",
+   "place": null,
+   "site": "tentuli",
+   "name": {
+    "ru": "Тентули-тала",
+    "en": "Teṅtulī-talā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Под старым тамариндом на берегу Ямуны Гауранга Махапрабху повторял святое имя.",
+   "en": "Beneath an old tamarind by the Yamunā, Gaurāṅga Mahāprabhu chanted the holy name.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.75-78"
+   ]
+  },
+  {
+   "id": "return-soro",
+   "order": 211,
+   "journey": "return",
+   "sequence": "text",
+   "place": null,
+   "site": "soro",
+   "name": {
+    "ru": "Соро-кшетра",
+    "en": "Soro-kṣetra"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Омовение в Ганге на пути в Праяг.",
+   "en": "A bath in the Ganges on the way to Prayāga.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.214"
+   ]
+  },
+  {
+   "id": "return-prayaga",
+   "order": 212,
+   "journey": "return",
+   "sequence": "text",
+   "place": null,
+   "site": "prayaga",
+   "name": {
+    "ru": "Праяг",
+    "en": "Prayāga"
+   },
+   "modern": "Prayagraj",
+   "country": "IN",
+   "state": "Uttar Pradesh",
+   "district": "Prayagraj",
+   "coords": {
+    "lat": 25.450001,
+    "lng": 81.849998,
+    "source": "apps/web/public/data/gcal-index.json#allahabad-india",
+    "precision": "city"
+   },
+   "ru": "Праздник Магха-мела у слияния рек.",
+   "en": "The Māgha-melā festival at the confluence.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m18.222"
+   ]
+  },
+  {
+   "id": "return-adaila",
+   "order": 213,
+   "journey": "return",
+   "sequence": "text",
+   "place": null,
+   "site": "adaila",
+   "name": {
+    "ru": "Адаила",
+    "en": "Āḍāila"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Переправа через Ямуну к дому Валлабхи Бхаттачарьи.",
+   "en": "Across the Yamunā to the home of Vallabha Bhaṭṭācārya.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m19.83-85"
+   ]
+  },
+  {
+   "id": "return-dasasvamedha",
+   "order": 214,
+   "journey": "return",
+   "sequence": "text",
+   "place": null,
+   "site": "dasasvamedha",
+   "name": {
+    "ru": "Дашашвамедха-гхат",
+    "en": "Daśāśvamedha-ghāṭa"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Наставления Шриле Рупе Госвами.",
+   "en": "Instructions to Śrīla Rūpa Gosvāmī.",
+   "met": [
+    "rupa"
+   ],
+   "alsoHere": [],
+   "source": [
+    "m19.114-115"
+   ]
+  },
+  {
+   "id": "return-varanasi",
+   "order": 215,
+   "journey": "return",
+   "sequence": "text",
+   "place": null,
+   "site": "varanasi",
+   "name": {
+    "ru": "Варанаси",
+    "en": "Vārāṇasī"
+   },
+   "modern": "Varanasi",
+   "country": "IN",
+   "state": "Uttar Pradesh",
+   "district": "Varanasi",
+   "coords": {
+    "lat": 25.333334,
+    "lng": 83,
+    "source": "apps/web/public/data/gcal-index.json#benares-india",
+    "precision": "city"
+   },
+   "ru": "Встреча с Чандрашекхарой.",
+   "en": "A meeting with Candraśekhara.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m19.244"
+   ]
+  },
+  {
+   "id": "return-bindu",
+   "order": 216,
+   "journey": "return",
+   "sequence": "text",
+   "place": null,
+   "site": "bindu",
+   "name": {
+    "ru": "Храм Бинду-Мадхавы",
+    "en": "Temple of Bindu Mādhava"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Танец во дворе храма.",
+   "en": "Dancing in the temple courtyard.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m25.62"
+   ]
+  },
+  {
+   "id": "return-forest",
+   "order": 217,
+   "journey": "return",
+   "sequence": "text",
+   "place": null,
+   "site": "forest",
+   "name": {
+    "ru": "Лес на пути в Пури",
+    "en": "Forest on the way to Purī"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Гаурангу Махапрабху сопровождал Балабхадра Бхаттачарья.",
+   "en": "Balabhadra Bhaṭṭācārya accompanied Gaurāṅga Mahāprabhu.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m25.222-223"
+   ]
+  },
+  {
+   "id": "return-atharanala",
+   "order": 218,
+   "journey": "return",
+   "sequence": "text",
+   "place": null,
+   "site": "atharanala",
+   "name": {
+    "ru": "Атхаранала",
+    "en": "Āṭhāranālā"
+   },
+   "modern": null,
+   "country": "IN",
+   "state": null,
+   "district": null,
+   "coords": null,
+   "unmapped": "identification-needed",
+   "ru": "Подход к Джаганнатха Пури.",
+   "en": "The approach to Jagannātha Purī.",
+   "met": [],
+   "alsoHere": [],
+   "source": [
+    "m25.224"
+   ]
+  },
+  {
+   "id": "return-puri",
+   "order": 219,
+   "journey": "return",
+   "sequence": "text",
+   "place": "place-puri",
+   "site": "puri",
+   "name": {
+    "ru": "Джаганнатха Пури",
+    "en": "Jagannātha Purī"
+   },
+   "modern": "Puri",
+   "country": "IN",
+   "state": "Orissa",
+   "district": "Puri",
+   "coords": {
+    "lat": 19.7982,
+    "lng": 85.8249,
+    "source": "apps/web/public/data/gcal-index.json#puri-india",
+    "precision": "city"
+   },
+   "ru": "Встреча со спутниками.",
+   "en": "Reunion with the companions.",
+   "met": [],
+   "alsoHere": [
+    "svarupa-damodara",
+    "sarvabhauma",
+    "rupa",
+    "prataparudra",
+    "bhaktivinoda",
+    "bhaktisiddhanta",
+    "ramananda-raya"
+   ],
+   "source": [
+    "m25.224-228"
+   ]
+  }
+ ],
+ "forCatalogueReview": [
+  {
+   "site": "ananta",
+   "book": "m1.115p",
+   "authority": "Department of Tourism, Government of Kerala",
+   "url": "https://www.keralatourism.org/temples/thiruvananthapuram/sree-padmanabhaswamy",
+   "reported": "8.482793, 76.943610",
+   "feature": "temple",
+   "status": "review",
+   "variant": {
+    "url": "https://www.keralatourism.org/french/destination/padmanabha-swamy-temple-thiruvananthapuram/13",
+    "reported": "8.483026, 76.943563"
+   }
+  },
+  {
+   "site": "mahismati",
+   "book": "m9.310p",
+   "authority": "Census of India, 1961, Madhya Pradesh, Handicraft Survey Monograph 2, Maheshwar",
+   "url": "https://censusindia.gov.in/nada/index.php/catalog/30618/download/33799/48828_1961_MAH.pdf#page=17",
+   "reported": "22°11′ N, 75°35′ E",
+   "feature": "town",
+   "status": "review"
+  },
+  {
+   "site": "udupi",
+   "book": "m9.245p",
+   "authority": "Ministry of Housing and Urban Affairs, Profile of the City, Udupi",
+   "url": "https://www.mohua.gov.in/upload/uploadfiles/files/udupi.pdf#page=2",
+   "reported": "13°23′ N, 74°45′ E",
+   "feature": "city",
+   "status": "review"
+  }
+ ]
+}

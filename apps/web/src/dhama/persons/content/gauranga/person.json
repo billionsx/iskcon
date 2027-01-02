@@ -1,0 +1,677 @@
+{
+ "checked": "2027-01-02",
+ "_": "Внутренняя опись. src → sources.json, event → life.json, site → route.json. Неустановленные сведения на страницу не выводятся.",
+ "Т1": {
+  "v": {
+   "ru": "Гауранга Махапрабху открыл санкиртану как путь этого века и даровал любовь к Кришне в настроении Враджа.",
+   "en": "Gaurāṅga Mahāprabhu established saṅkīrtana as the practice for this age and gave love of Kṛṣṇa in the mood of Vraja."
+  },
+  "src": [
+   "a1.4",
+   "a3.19",
+   "a4.102"
+  ]
+ },
+ "Б8": {
+  "items": [
+   {
+    "see": "Б1",
+    "src": [
+     "a1.5"
+    ]
+   },
+   {
+    "see": "Т1",
+    "src": [
+     "a1.4",
+     "a3.19"
+    ]
+   },
+   {
+    "see": "В3",
+    "src": [
+     "a1.6"
+    ]
+   },
+   {
+    "event": "gauranga-ramananda",
+    "src": [
+     "m8.282"
+    ]
+   },
+   {
+    "event": "gauranga-ratha",
+    "src": [
+     "m13.51-53"
+    ]
+   }
+  ]
+ },
+ "Ж5": {
+  "see": "Т1"
+ },
+ "Т2": {
+  "v": {
+   "ru": "Мурари Гупта записал ранние деяния, Шрила Сварупа Дамодара Госвами — последующие. По записям Шрилы Сварупы Дамодары Госвами Шрила Кришнадас Кавирадж Госвами передал беседу на Годавари. Шрила Прабхупада изложил беседу в книге «Учение Шри Чайтаньи».",
+   "en": "Murāri Gupta recorded the early pastimes and Śrīla Svarūpa Dāmodara Gosvāmī the later ones. Drawing on Śrīla Svarūpa Dāmodara Gosvāmī’s notes, Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī recounted the conversation on the Godāvarī. Śrīla Prabhupāda presented it in Teachings of Lord Caitanya."
+  },
+  "src": [
+   "a13.15-17",
+   "m8.312",
+   "tlc.69",
+   "dhama"
+  ]
+ },
+ "Д5": {
+  "see": "Т2"
+ },
+ "Т3": {
+  "v": {
+   "ru": "Имена Расарадж и Махабхава из беседы на Годавари вошли в имена Божеств Махабхава Дхамы. Здесь Гауранга Махапрабху проявлен как Нитай Махабхава Расарадж Гауранга Махапрабху.",
+   "en": "The names Rasarāja and Mahābhāva from the conversation on the Godāvarī entered the names of the Deities of Mahābhāva Dhāma. Here Gaurāṅga Mahāprabhu is manifest as Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu."
+  },
+  "src": [
+   "m8.282",
+   "dhama"
+  ]
+ },
+ "З9": {
+  "see": "Т3"
+ },
+ "О1": {
+  "see": "Т3"
+ },
+ "Т4": {
+  "v": {
+   "ru": "Перевод и комментарии Шрилы Прабхупады к «Шри Чайтанья-чаритамрите».",
+   "en": "Śrīla Prabhupāda’s translation and purports to Śrī Caitanya-caritāmṛta."
+  },
+  "src": [
+   "a1.5",
+   "m8.282"
+  ]
+ },
+ "И3": {
+  "see": "Т4"
+ },
+ "А1": {
+  "v": {
+   "ru": "Гауранга Махапрабху",
+   "en": "Gaurāṅga Mahāprabhu"
+  },
+  "src": [
+   "dhama"
+  ]
+ },
+ "А2": {
+  "see": "А1"
+ },
+ "А3": {
+  "see": "А1"
+ },
+ "А4": {
+  "v": {
+   "ru": "Вишвамбхара означает того, кто поддерживает весь мир. Шачи-деви называла ребёнка Нимаем, в память о дереве ним у места явления.",
+   "en": "Viśvambhara means one who sustains the world. Śacīdevī called the child Nimāi after the neem tree by the birthplace."
+  },
+  "src": [
+   "a14.18-20",
+   "tlc.14"
+  ]
+ },
+ "А5": {
+  "see": "А4"
+ },
+ "Б1": {
+  "v": {
+   "ru": "Гауранга Махапрабху — Сам Кришна. В этом облике Кришна принял чувства и цвет тела Шримати Радхарани.",
+   "en": "Gaurāṅga Mahāprabhu is Kṛṣṇa Himself. In this form Kṛṣṇa took on the feelings and complexion of Śrīmatī Rādhārāṇī."
+  },
+  "src": [
+   "a1.3-5"
+  ]
+ },
+ "Б2": {
+  "see": "Б1"
+ },
+ "Б3": {
+  "see": "Б1"
+ },
+ "В1": {
+  "see": "Б1"
+ },
+ "В2": {
+  "see": "Б1"
+ },
+ "В10": {
+  "see": "Б1"
+ },
+ "П6": {
+  "see": "Б1"
+ },
+ "Б4": {
+  "v": {
+   "ru": "Гауранга Лила",
+   "en": "Gaurāṅga Līlā"
+  },
+  "src": [
+   "a3.19",
+   "dhama"
+  ]
+ },
+ "Б6": {
+  "v": {
+   "ru": "Тот, кто явился сыном Яшоды, пришёл как сын Шачи-деви.",
+   "en": "The son of Yaśodā appeared as the son of Śacīdevī."
+  },
+  "src": [
+   "a17.275"
+  ]
+ },
+ "В3": {
+  "v": {
+   "ru": "Кришна пожелал узнать величие любви Шримати Радхарани, сладость Кришны, доступную только Шримати Радхарани, и счастье, которое эта сладость приносит Шримати Радхарани.",
+   "en": "Kṛṣṇa longed to know how great Śrīmatī Rādhārāṇī’s love is, what sweetness in Kṛṣṇa only Śrīmatī Rādhārāṇī can taste, and the joy that sweetness brings."
+  },
+  "src": [
+   "a1.6",
+   "a4.266-268"
+  ]
+ },
+ "Ж3": {
+  "see": "В3"
+ },
+ "Г3": {
+  "v": {
+   "ru": "Родители — Джаганнатха Мишра и Шачи-деви. Старший брат — Вишварупа. Супруги — Лакшмидеви и Вишнуприя.",
+   "en": "The parents were Jagannātha Miśra and Śacīdevī, the elder brother Viśvarūpa. Gaurāṅga Mahāprabhu married Lakṣmīdevī and later Viṣṇupriyā."
+  },
+  "src": [
+   "a13.59-60",
+   "a13.72-74",
+   "a15.30",
+   "a16.25"
+  ]
+ },
+ "Д8": {
+  "see": "Г3"
+ },
+ "Г5": {
+  "v": {
+   "ru": "В Навадвипе Гауранга Махапрабху преподавал грамматику.",
+   "en": "Gaurāṅga Mahāprabhu taught grammar in Navadvīpa."
+  },
+  "src": [
+   "a15.5",
+   "a16.5",
+   "a16.31"
+  ]
+ },
+ "Д2": {
+  "v": {
+   "ru": "Панча-таттва: Гауранга Махапрабху, Нитьянанда Прабху, Адвайта Ачарья, Гададхара Пандит и Шриваса Тхакур.",
+   "en": "The Pañca-tattva: Gaurāṅga Mahāprabhu, Nityānanda Prabhu, Advaita Ācārya, Gadādhara Paṇḍita and Śrīvāsa Ṭhākura."
+  },
+  "src": [
+   "a7.6",
+   "a7.22-24",
+   "a7.169"
+  ]
+ },
+ "Д3": {
+  "v": {
+   "ru": "В Гае Шрила Ишвара Пури дал посвящение Гауранге Махапрабху.",
+   "en": "Śrīla Īśvara Purī initiated Gaurāṅga Mahāprabhu in Gayā."
+  },
+  "src": [
+   "a17.8-9",
+   "b.112",
+   "tlc.32"
+  ]
+ },
+ "Д7": {
+  "v": {
+   "ru": "Шрила Сварупа Дамодара Госвами и Шрила Рамананда Рай были рядом с Гаурангой Махапрабху в последние годы в Пури.",
+   "en": "Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya were with Gaurāṅga Mahāprabhu in the final years at Purī."
+  },
+  "src": [
+   "e20.4",
+   "e20.69"
+  ]
+ },
+ "Ж1": {
+  "v": {
+   "ru": "Природа души — служить Кришне. Семя бхакти прорастает благодаря слушанию и воспеванию. Смирение, терпение и уважение к другим позволяют повторять святое имя постоянно.",
+   "en": "The soul’s nature is to serve Kṛṣṇa. Hearing and chanting nourish the seed of bhakti. Humility, patience and respect for others make constant chanting possible."
+  },
+  "src": [
+   "m20.108-109",
+   "m19.151-153",
+   "e20.21"
+  ]
+ },
+ "Ж2": {
+  "v": {
+   "ru": "Восемь стихов «Шикшаштаки».",
+   "en": "The eight verses of the Śikṣāṣṭaka."
+  },
+  "src": [
+   "e20.12",
+   "e20.16",
+   "e20.21",
+   "e20.29",
+   "e20.32",
+   "e20.36",
+   "e20.39",
+   "e20.47",
+   "e20.64"
+  ]
+ },
+ "З2": {
+  "see": "Ж2"
+ },
+ "Ж6": {
+  "v": {
+   "ru": "Наставления Шриле Рупе Госвами в Праяге и Шриле Санатане Госвами в Варанаси.",
+   "en": "Instructions to Śrīla Rūpa Gosvāmī at Prayāga and Śrīla Sanātana Gosvāmī at Vārāṇasī."
+  },
+  "src": [
+   "m19.114-115",
+   "m20.108-109",
+   "tlc.69",
+   "tlc.70"
+  ]
+ },
+ "З5": {
+  "v": {
+   "ru": "«Шри Чайтанья-чаритамрита», «Шри Чайтанья-бхагавата», «Учение Шри Чайтаньи».",
+   "en": "Śrī Caitanya-caritāmṛta, Śrī Caitanya-bhāgavata and Teachings of Lord Caitanya."
+  },
+  "src": [
+   "m8.312",
+   "b.112",
+   "tlc.12"
+  ]
+ },
+ "Л1": {
+  "v": {
+   "ru": "Навадвипа, Южная Индия, Бенгалия, Вриндаван и Джаганнатха Пури.",
+   "en": "Navadvīpa, South India, Bengal, Vṛndāvana and Jagannātha Purī."
+  },
+  "src": [
+   "a13.8-13"
+  ]
+ },
+ "Л2": {
+  "v": {
+   "ru": "Маяпур в Навадвипе. Полнолуние месяца пхалгуна, вечер, 1407 год эры Шака.",
+   "en": "Māyāpur in Navadvīpa. The full-moon evening of Phālguna, Śaka 1407."
+  },
+  "src": [
+   "a13.8",
+   "a13.89",
+   "tlc.12"
+  ]
+ },
+ "М1": {
+  "see": "Л2"
+ },
+ "М2": {
+  "v": {
+   "ru": "1455 год эры Шака.",
+   "en": "Śaka 1455."
+  },
+  "src": [
+   "a13.9",
+   "tlc.76"
+  ],
+  "status": "не найдено",
+  "detail": "В источнике год, не титхи."
+ },
+ "П1": {
+  "v": {
+   "ru": "В Кали-югу поклонение Кришне совершается совместным воспеванием святого имени.",
+   "en": "In Kali-yuga, devotees worship Kṛṣṇa by chanting the holy name together."
+  },
+  "src": [
+   "s5.32",
+   "a3.52"
+  ]
+ },
+ "П3": {
+  "v": {
+   "ru": "«Шри Чайтанья-чаритамрита», Ади-лила, глава 1, текст 5.",
+   "en": "Śrī Caitanya-caritāmṛta, Ādi-līlā, Chapter 1, Text 5."
+  },
+  "src": [
+   "a1.5"
+  ]
+ },
+ "П5": {
+  "v": {
+   "ru": "Шрила Рамананда Рай, Шрила Бхактивинода Тхакур, Шрила Прабхупада.",
+   "en": "Śrīla Rāmānanda Rāya, Śrīla Bhaktivinoda Ṭhākura, Śrīla Prabhupāda."
+  },
+  "src": [
+   "m8.282",
+   "dhama",
+   "tlc.12"
+  ]
+ },
+ "А7": {
+  "v": [
+   "gauranga-mahaprabhu",
+   "sri-gauranga-mahaprabhu",
+   "Гауранга",
+   "Гауранга-Махапрабху",
+   "Gaurāṅga",
+   "Nimāi",
+   "Вишвамбхара",
+   "Нимай"
+  ]
+ },
+ "Т5": {
+  "v": "Изложения привязаны к ключам книги. Дхама — только открытая страница Шрилы Рамананды Рая."
+ },
+ "Д1": {
+  "status": "не относится",
+  "v": "Сама личность страницы"
+ },
+ "К1": {
+  "file": "sources.json"
+ },
+ "Л3": {
+  "file": "route.json"
+ },
+ "Л8": {
+  "file": "route.json"
+ },
+ "Г11": {
+  "file": "life.json"
+ },
+ "Р1": {
+  "file": "sources.json"
+ },
+ "Р2": {
+  "event": [
+   "gauranga-staff"
+  ],
+  "site": [
+   "kusavarta",
+   "rsyamuka",
+   "papanasana",
+   "sri-saila"
+  ],
+  "file": "route.json"
+ },
+ "Р5": {
+  "v": "2027-01-02",
+  "stage": "research"
+ },
+ "С1": {
+  "v": [
+   "/gauranga",
+   "/ru/gauranga"
+  ]
+ },
+ "С2": {
+  "file": "record.json"
+ },
+ "С3": {
+  "status": "не найдено",
+  "needs": "Подтверждение файла и прав владельца Дхамы"
+ },
+ "Н1": {
+  "status": "не найдено",
+  "needs": "Подтверждение файла и прав владельца Дхамы"
+ },
+ "Н2": {
+  "status": "не относится"
+ },
+ "Н3": {
+  "candidates": [
+   "plate-mad3-p23",
+   "plate-mad3-p31",
+   "plate-ant5-p31"
+  ],
+  "registry": "ramananda-raya/media.json",
+  "verification": "pending"
+ },
+ "Р4": {
+  "v": [
+   "Титхи ухода",
+   "Координаты без подтверждения в данных сайта",
+   "Порядок паломничества после Гаутами-Ганги"
+  ]
+ },
+ "Г1": {
+  "event": [
+   "gauranga-appearance"
+  ]
+ },
+ "Г2": {
+  "event": [
+   "gauranga-disappearance"
+  ]
+ },
+ "Г4": {
+  "event": [
+   "gauranga-child",
+   "gauranga-clay",
+   "gauranga-school"
+  ]
+ },
+ "Г6": {
+  "event": [
+   "gauranga-initiation"
+  ]
+ },
+ "Г7": {
+  "event": [
+   "gauranga-initiation",
+   "gauranga-sannyasa"
+  ]
+ },
+ "Г8": {
+  "event": [
+   "gauranga-south",
+   "gauranga-ramananda",
+   "gauranga-books",
+   "gauranga-forest",
+   "gauranga-ponds"
+  ]
+ },
+ "Г9": {
+  "event": [
+   "gauranga-kirtana"
+  ]
+ },
+ "Г10": {
+  "event": [
+   "gauranga-puri",
+   "gauranga-instructions",
+   "gauranga-disappearance"
+  ]
+ },
+ "Д11": {
+  "event": [
+   "gauranga-tapan",
+   "gauranga-nityananda",
+   "gauranga-ramananda",
+   "gauranga-ramakeli",
+   "gauranga-rupa",
+   "gauranga-sanatana"
+  ]
+ },
+ "Д12": {
+  "event": [
+   "gauranga-kirtana"
+  ]
+ },
+ "Е3": {
+  "event": [
+   "gauranga-kurma",
+   "gauranga-caturmasya"
+  ]
+ },
+ "Е4": {
+  "event": [
+   "gauranga-first-puri"
+  ]
+ },
+ "Л6": {
+  "event": [
+   "gauranga-first-puri",
+   "gauranga-gopala"
+  ]
+ },
+ "Р3": {
+  "event": [
+   "gauranga-staff"
+  ]
+ },
+ "А6": {
+  "status": "не найдено"
+ },
+ "Б5": {
+  "status": "не найдено"
+ },
+ "Б7": {
+  "status": "не найдено"
+ },
+ "В4": {
+  "status": "не найдено"
+ },
+ "В5": {
+  "status": "не найдено"
+ },
+ "В6": {
+  "status": "не найдено"
+ },
+ "В7": {
+  "status": "не найдено"
+ },
+ "В8": {
+  "status": "не найдено"
+ },
+ "В9": {
+  "status": "не найдено"
+ },
+ "Д4": {
+  "status": "не найдено"
+ },
+ "Д6": {
+  "status": "не найдено"
+ },
+ "Д9": {
+  "status": "не найдено"
+ },
+ "Д10": {
+  "status": "не найдено"
+ },
+ "Е1": {
+  "status": "не найдено"
+ },
+ "Е2": {
+  "status": "не найдено"
+ },
+ "Е5": {
+  "status": "не найдено"
+ },
+ "Ж4": {
+  "status": "не найдено"
+ },
+ "З1": {
+  "status": "не найдено"
+ },
+ "З3": {
+  "status": "не найдено"
+ },
+ "З4": {
+  "status": "не найдено"
+ },
+ "З6": {
+  "status": "не найдено"
+ },
+ "З7": {
+  "status": "не найдено"
+ },
+ "З8": {
+  "status": "не найдено"
+ },
+ "И1": {
+  "status": "не найдено"
+ },
+ "И2": {
+  "status": "не найдено"
+ },
+ "И4": {
+  "status": "не найдено"
+ },
+ "И5": {
+  "status": "не найдено"
+ },
+ "И6": {
+  "status": "не найдено"
+ },
+ "К2": {
+  "status": "не найдено"
+ },
+ "К3": {
+  "status": "не найдено"
+ },
+ "Л4": {
+  "status": "не найдено"
+ },
+ "Л5": {
+  "status": "не найдено"
+ },
+ "Л7": {
+  "status": "не найдено"
+ },
+ "Л9": {
+  "status": "не найдено"
+ },
+ "М3": {
+  "status": "не найдено"
+ },
+ "Н4": {
+  "status": "не найдено"
+ },
+ "Н5": {
+  "status": "не найдено"
+ },
+ "Н6": {
+  "status": "не найдено"
+ },
+ "Н7": {
+  "status": "не найдено"
+ },
+ "О2": {
+  "status": "не найдено"
+ },
+ "О3": {
+  "status": "не найдено"
+ },
+ "О4": {
+  "status": "не найдено"
+ },
+ "О5": {
+  "status": "не найдено"
+ },
+ "О6": {
+  "status": "не найдено"
+ },
+ "П2": {
+  "status": "не найдено"
+ },
+ "П4": {
+  "status": "не найдено"
+ },
+ "С4": {
+  "status": "не найдено"
+ },
+ "С5": {
+  "status": "не найдено"
+ }
+}
