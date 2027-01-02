@@ -24,10 +24,10 @@ for(const l of ["ru","en","hi","bn"]){
   const groups=[...html.matchAll(/<summary>(.*?)<span>(\d+)<\/span><\/summary><ol class="list">(.*?)<\/ol><\/details>/g)];
   let open=0,closed=0;
   for(const g of groups){const rows=[...g[3].matchAll(/data-id="([^"]+)"/g)].map(x=>WORKS.find(w=>w.id===x[1]));assert.equal(rows.length,+g[2]);if(l==="ru"||l==="en"){
-    const isClosed=/^(Только сведения о трудах|Catalogue records without text)$/.test(g[1]);
+    const isClosed=/^(Остальные труды|Other works)$/.test(g[1]);
     assert(rows.every(w=>indexReadable(w,l)!==isClosed));if(isClosed)closed+=rows.length;else open+=rows.length;
   }}
   if(l==="ru"||l==="en"){assert.equal(open+closed,baseline.length);assert(open>0&&closed>0);console.log(l,open,closed);}
-  else assert(!html.includes("Catalogue records without text")&&!html.includes("Только сведения о трудах"));
+  else assert(!html.includes("Other works")&&!html.includes("Остальные труды"));
 }
 console.log("4/4 index partitions: all "+baseline.length+" IDs and hrefs preserved per language");

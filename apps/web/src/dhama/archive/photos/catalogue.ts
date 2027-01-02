@@ -5,7 +5,7 @@ import anchors from "../../../../../../docs/dhama/disciples-history/anchors.json
 export type Fact = {year:string;place:string;placeRu:string;author:string;authorRu:string;journalRow:number|null};
 type Row = [number,number,number,number,number,string,number];
 export type Roll = {film:string;groups:Fact[];rows:Row[]};
-export type Caption = {id:string;source:string;year:string;place:string;placeRu:string;author:string;authorRu:string;activity:string;activityRu:string;event:string;eventRu:string;date?:string;dateSource?:string;eventSource?:string};
+export type Caption = {id:string;source:string;year:string;place:string;placeRu:string;author:string;authorRu:string;activity:string;activityRu:string;event:string;eventRu:string;date?:string;dateSource?:string;sourceKind?:"portfolio-title";sourceFilename?:string;eventSource?:string};
 export type JournalEvent = {film:string;first:number;last:number;journalRow:number;year:string;place:string;placeRu:string;event:string;eventRu:string;scope:"journal-range";source:string;corroboration:string};
 export type PhotoPerson = {frame:string;person:string;relation:"pictured";status:"accepted";source:string;sourceKind:string;sourceAuthor:string;sourceAuthorRu:string;sourceTitle:string;sourceImageCode:string;year:string;month:string;place:string;placeRu:string;description:string;descriptionRu:string;name:string;nameRu:string;identitySource:string};
 export type Photo = {id:string;film:string;width:number;height:number;sourceWidth:number;sourceHeight:number;source:string;fact:Fact};
@@ -54,12 +54,15 @@ export function readCaptions(root:string,rolls:Roll[]):Record<string,Caption>{
  const out:Record<string,Caption>={};
  for(const c of rows){
   if(!c||typeof c.id!=="string"||!facts.has(c.id)||Object.prototype.hasOwnProperty.call(out,c.id)||![c.source,c.year,c.place,c.placeRu,c.author,c.authorRu,c.activity,c.activityRu,c.event,c.eventRu].every(v=>typeof v==="string")||c.year&&!/^\d{4}$/.test(c.year)||!!c.place!==!!c.placeRu||!!c.author!==!!c.authorRu||!!c.activity!==!!c.activityRu||!!c.event!==!!c.eventRu||!c.year&&!c.place&&!c.author&&!c.activity&&!c.event)throw Error("Invalid caption "+c?.id);
-  const url=new URL(c.source);if(url.origin!=="https://yoga.krishna.com"||url.pathname!=="/cgi-bin/ImageFolio42/imageFolio.cgi"||url.searchParams.get("action")!=="view"||url.searchParams.get("image")!==c.id.toUpperCase()+".jpg"||url.searchParams.get("link")!=="Prabhupada_Photos"||[...url.searchParams.keys()].join(",")!=="action,image,img,link,tt"||!/^\d+$/.test(url.searchParams.get("img")||"")||url.searchParams.get("tt")!==""||url.hash||url.username||url.password)throw Error("Caption source mismatch "+c.id);
+  const url=new URL(c.source);
+  // Карточка фотоархива BBT: имя файла на ней обязано назвать тот же кадр. На страницу имя файла не уходит.
+  if(c.sourceKind!==undefined||c.sourceFilename!==undefined){const m=/^(?:[a-z]?\d+\/)?SP-CT(\d{3})\/(\d{2,3})$/.exec(c.sourceFilename??"");if(c.sourceKind!=="portfolio-title"||!m||code("ct"+m[1].replace(/^0/,""),+m[2])!==c.id||!/^https:\/\/images\.bbtmedia\.com\/node\/\d+$/.test(c.source))throw Error("Caption source mismatch "+c.id);}
+  else if(url.origin!=="https://yoga.krishna.com"||url.pathname!=="/cgi-bin/ImageFolio42/imageFolio.cgi"||url.searchParams.get("action")!=="view"||url.searchParams.get("image")!==c.id.toUpperCase()+".jpg"||url.searchParams.get("link")!=="Prabhupada_Photos"||[...url.searchParams.keys()].join(",")!=="action,image,img,link,tt"||!/^\d+$/.test(url.searchParams.get("img")||"")||url.searchParams.get("tt")!==""||url.hash||url.username||url.password)throw Error("Caption source mismatch "+c.id);
   if(c.eventSource!==undefined&&(!c.event||typeof c.eventSource!=="string"||!/^https:\/\/vedabase\.io\/en\/library\/(?:letters|transcripts|spl)\/[a-z0-9/-]+\/$/.test(c.eventSource)))throw Error("Invalid caption event source "+c.id);
-  if(c.date!==undefined||c.dateSource!==undefined){if(typeof c.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||c.date.slice(0,4)!==c.year||!c.event||typeof c.dateSource!=="string"||!/^https:\/\/vedabase\.io\/en\/library\/(?:letters|transcripts|spl)\/[a-z0-9/-]+\/$/.test(c.dateSource))throw Error("Invalid caption day "+c.id);const day=new Date(c.date+"T00:00:00Z");if(!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==c.date)throw Error("Invalid caption day "+c.id);}
+  if(c.date!==undefined||c.dateSource!==undefined){if(typeof c.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||c.date.slice(0,4)!==c.year||!c.event||typeof c.dateSource!=="string"||!/^https:\/\/(?:vedabase\.io\/en\/library\/(?:letters|transcripts|spl)\/[a-z0-9/-]+|prabhupadavani\.org\/bio\/transcendental-diary\/volume-\d+\/chapter-\d+)\/$/.test(c.dateSource))throw Error("Invalid caption day "+c.id);const day=new Date(c.date+"T00:00:00Z");if(!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==c.date)throw Error("Invalid caption day "+c.id);}
   const g=facts.get(c.id)!;
   for(const field of ["year","place","placeRu","author","authorRu"] as const)if(c[field]&&g[field]&&c[field]!==g[field])throw Error("Caption conflicts with journal "+c.id+" "+field);
-  out[c.id]=c;
+  const {sourceFilename:_file,sourceKind:_kind,...shown}=c;out[c.id]=shown;
  }
  return out;
 }
