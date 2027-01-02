@@ -112,6 +112,7 @@ export const SITE_PAGES: readonly SitePage[] = [
   // Личности
   { slug: "praudha-maya", under: "here", kind: "person", name: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"], near: ["now", "unprecedented"] },
   { slug: "ramananda-ray", under: "here", kind: "person", name: ["Śrīla Rāmānanda Rāya", "Шрила Рамананда Рай"] },
+  { slug: "jayapataka-swami-maharaja", under: "here", kind: "person", name: ["H.H. Jayapatākā Svāmī Mahārāja", "Е.С. Джаяпатака Свами Махарадж"] },
   // Книги
   { slug: "acharya-books", under: "books", kind: "catalogue", name: ["Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Книги Шрилы Бхактивиноды Тхакура и Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"], short: ["Books by the ācāryas", "Книги ачарьев"], near: ["lineage"] },
   { slug: "acharya-books/works", under: "books", kind: "catalogue", name: ["All works of the acharyas", "Все труды ачарьев"], near: ["lineage"], minor: true },

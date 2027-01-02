@@ -105,7 +105,7 @@ const READY = ["acharya-books/works"] as const;
 /** Полки открыты, а книги на них ещё по-английски: их адреса внутри полки закрыты (library/shelf.build.ts). */
 const SHELVES = ["prabhupada-books", "acharya-books"];
 /** Лендинги личностей идут на английском и русском (слово владельца 1.01.2027): на хинди и бенгали их адрес ведёт на английскую страницу. */
-const PERSONS_2 = ["ramananda-ray", "gauranga", "tovp"] as const;
+const PERSONS_2 = ["ramananda-ray", "gauranga", "jayapataka-swami-maharaja", "tovp"] as const;
 /** Фотоархив Шрилы Прабхупады: английский и русский. */
 const PHOTOS_2 = ["srila-prabhupada/photos"] as const;
 /** Поиск по сайту: английский и русский. */

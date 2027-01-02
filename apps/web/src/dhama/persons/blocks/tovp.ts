@@ -59,7 +59,7 @@ export const blocks: Record<string, Block> = {
   /** Осмотр: часть храма выбрана в списке, кадр подходит к ней. */
   "pl-tv-look": (c, s) => {
     const parts = own<Part[]>(s, "parts");
-    return `<div class="wrap">${head(c, s)}<div class="tv-look" data-at=""><div class="tv-stage"><div class="tv-model" hidden></div>${picture(c, s.media!, "(max-width: 734px) 180vw, 1240px", { cls: "tv-shot on" })}${parts.map((p) => `<div class="tv-shot" data-part="${p.id}">${picture(c, p.media, "(max-width: 734px) 120vw, 980px")}</div>`).join("")}</div><div class="tv-parts">${parts.map((p) => `<details name="tv-part" data-part="${p.id}"><summary><i class="pl-plus" aria-hidden="true"></i><b>${w(c, p.name)}</b></summary><div><p>${w(c, p.text)}</p>${from(c, p.ref, p.url)}</div></details>`).join("")}</div></div></div>`;
+    return `<div class="wrap">${head(c, s)}<div class="tv-look" data-at=""><div class="tv-stage"><div class="tv-model" hidden></div>${picture(c, s.media!, "(max-width: 734px) 230vw, (max-width: 1068px) 140vw, 1480px", { cls: "tv-shot on" })}${parts.map((p) => `<div class="tv-shot" data-part="${p.id}">${picture(c, p.media, "(max-width: 734px) 120vw, 980px")}</div>`).join("")}</div><div class="tv-parts">${parts.map((p) => `<details name="tv-part" data-part="${p.id}"><summary><i class="pl-plus" aria-hidden="true"></i><b>${w(c, p.name)}</b></summary><div><p>${w(c, p.text)}</p>${from(c, p.ref, p.url)}</div></details>`).join("")}</div></div></div>`;
   },
 
   /** Предсказание: стих за стихом загорается под пальцем, последний стоит один. */
@@ -105,7 +105,7 @@ export const blocks: Record<string, Block> = {
   /** Годы стройки: кадр стоит, год меняется прокруткой. */
   "pl-tv-film": (c, s) => {
     const o = s.own as { focus: number[]; steps: { year: string; text: Words; date: Words }[] }, n = s.pics!.length;
-    return `<div class="wrap tv-film-head">${head(c, s)}</div><div class="tv-film" data-steps="${n}" style="--n:${n}"><div class="tv-film-in"><div class="tv-film-pic">${s.pics!.map((m, i) => picture(c, m, "(max-width: 734px) 190vw, 1060px", { cls: i ? "" : "on" }).replace("<img ", `<img style="object-position:${o.focus[i]}% 50%" `)).join("")}</div><ol>${o.steps.map((x, i) => `<li${i ? "" : ' class="on"'}><p class="tv-film-year">${x.year}</p><p class="tv-tell">${w(c, x.text)}</p><p class="tv-film-date">${w(c, x.date)}</p></li>`).join("")}</ol></div></div>`;
+    return `<div class="wrap tv-film-head">${head(c, s)}</div><div class="tv-film" data-steps="${n}" style="--n:${n}"><div class="tv-film-in"><div class="tv-film-pic">${s.pics!.map((m, i) => picture(c, m, "(max-width: 1068px) 220vw, 1160px", { cls: i ? "" : "on" }).replace("<img ", `<img style="object-position:${o.focus[i]}% 50%" `)).join("")}</div><ol>${o.steps.map((x, i) => `<li${i ? "" : ' class="on"'}><p class="tv-film-year">${x.year}</p><p class="tv-tell">${w(c, x.text)}</p><p class="tv-film-date">${w(c, x.date)}</p></li>`).join("")}</ol></div></div>`;
   },
 
   /** Хронология: вехи по эпохам; вся летопись с годами и поиском приходит по нажатию. */
