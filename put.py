@@ -1,7 +1,8 @@
 """Снимки страницы TOVP в хранилище сайта: persona/tovp/. Чужих файлов не трогает. Снимки только уменьшаются и обрезаются по рамке."""
 import hashlib, io, json, os, time, urllib.request
 from pathlib import Path
-import boto3
+import boto3, cv2, numpy as np
+import sys; sys.path.insert(0, "."); from real_width import real
 from PIL import Image, ImageOps
 Image.MAX_IMAGE_PIXELS = None
 UA = {"User-Agent": "MahabhavaSiteBuild/1.0 (https://mahabhava.com; site media build)"}
@@ -17,16 +18,14 @@ for c in json.load(open("config.json")):
     if c.get("crop"): a, b, d, e = c["crop"]; im = im.crop((round(W * a), round(H * b), round(W * d), round(H * e)))
     if im.size[0] > 1920: im = im.resize((1920, round(im.size[1] * 1920 / im.size[0])), Image.LANCZOS)
     w0, h0 = im.size; tiny = im.resize((1, 1), Image.BOX).getpixel((0, 0))
-    meta[c["name"]] = {"w": w0, "h": h0, "tone": "#%02x%02x%02x" % tiny}
+    meta[c["name"]] = {"w": w0, "h": h0, "tone": "#%02x%02x%02x" % tiny, "real": real(cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR))}
+    if not c.get("new"): continue
     ws = [x for x in (640, 960, 1440, 1920) if x < w0] + [w0]
     if not c.get("scene"):
         ws = sorted(set([x for x in (640, 1440) if x < w0] + [w0]))
         s = min(w0, h0); q = im.crop(((w0 - s) // 2, max(0, round((h0 - s) * .3)), (w0 - s) // 2 + s, max(0, round((h0 - s) * .3)) + s)).resize((320, 320), Image.LANCZOS); q.save(out / f"{c['name']}-sq.webp", "WEBP", quality=80, method=6)
     for w in ws: (im if w == w0 else im.resize((w, round(h0 * w / w0)), Image.LANCZOS)).save(out / f"{c['name']}-{w}.webp", "WEBP", quality=84, method=6)
     print("::notice::", c["name"], w0, h0)
-h = cache[[c for c in json.load(open("config.json")) if c["name"] == "look"][0]["url"]]; W, H = h.size
-w = round(W * .86); hh = round(w * 630 / 1200); x = round(W * .12); y = H - hh - round(H * .02); share = h.crop((x, y, x + w, y + hh)).resize((1200, 630), Image.LANCZOS)
-for l in ("en", "ru"): share.save(out / f"share-{l}.jpg", "JPEG", quality=90, optimize=True)
 json.dump(meta, open("meta.json", "w"), indent=0)
 TOK, ACC, B, P = os.environ["CLOUDFLARE_API_TOKEN"], os.environ["CLOUDFLARE_ACCOUNT_ID"], "mahabhava-media", "persona/tovp/"
 me = json.load(urllib.request.urlopen(urllib.request.Request("https://api.cloudflare.com/client/v4/user/tokens/verify", headers={"Authorization": f"Bearer {TOK}"})))

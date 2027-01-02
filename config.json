@@ -1,310 +1,5 @@
 [
 {
-"name": "g-bbt-model-1",
-"url": "https://cdn.tovp.org/wp-content/uploads/first-tovp-model/first_tovp_model_BWneg_238_12_web.jpg",
-"crop": null
-},
-{
-"name": "g-bbt-model-2",
-"url": "https://cdn.tovp.org/wp-content/uploads/first-tovp-model/first_tovp_model_BWneg_259_43_web.jpg",
-"crop": null
-},
-{
-"name": "g-bbt-model-3",
-"url": "https://cdn.tovp.org/wp-content/uploads/first-tovp-model/first_tovp_model_BWneg_342_x32_web.jpg",
-"crop": null
-},
-{
-"name": "g-bbt-stone-1",
-"url": "https://cdn.tovp.org/wp-content/uploads/2022/01/1972-MAY-UD-cornerstone-CT083014-sized-web-1643180350-1025966709.jpg",
-"crop": [
-0.035,
-0.022,
-0.965,
-0.978
-]
-},
-{
-"name": "g-bbt-stone-2",
-"url": "https://cdn.tovp.org/wp-content/uploads/2022/01/1972-MAY-UD-cornerstone-CT083010-sized-web-1643180359-701932068.jpg",
-"crop": [
-0.035,
-0.022,
-0.965,
-0.978
-]
-},
-{
-"name": "g-bbt-stone-3",
-"url": "https://cdn.tovp.org/wp-content/uploads/2022/01/1972-MAY-UD-cornerstone-CT083015-sized-web-1643180346-20779226.jpg",
-"crop": [
-0.035,
-0.022,
-0.965,
-0.978
-]
-},
-{
-"name": "g-bbt-stone-4",
-"url": "https://cdn.tovp.org/wp-content/uploads/2022/01/1972-MAY-UD-cornerstone-CT083017-sized-web-1643180343-1662538373.jpg",
-"crop": [
-0.035,
-0.022,
-0.965,
-0.978
-]
-},
-{
-"name": "g-bbt-stone-5",
-"url": "https://cdn.tovp.org/wp-content/uploads/2022/01/1972-MAY-UD-cornerstone-CT083007-sized-web-1643180364-907433792.jpg",
-"crop": [
-0.035,
-0.022,
-0.965,
-0.978
-]
-},
-{
-"name": "g-bbt-stone-6",
-"url": "https://cdn.tovp.org/wp-content/uploads/2022/01/1972-MAY-UD-cornerstone-CT083009-sized-web-1643180361-95190883.jpg",
-"crop": [
-0.035,
-0.022,
-0.965,
-0.978
-]
-},
-{
-"name": "g-bbt-stone-7",
-"url": "https://cdn.tovp.org/wp-content/uploads/2022/01/1972-MAY-UD-cornerstone-CT083011-sized-web-1643180356-1312932276.jpg",
-"crop": [
-0.035,
-0.022,
-0.965,
-0.978
-]
-},
-{
-"name": "g-bbt-stone-8",
-"url": "https://cdn.tovp.org/wp-content/uploads/2022/01/1972-MAY-UD-cornerstone-CT083006-sized-web-1643180367-817510338.jpg",
-"crop": [
-0.035,
-0.022,
-0.965,
-0.978
-]
-},
-{
-"name": "g-patna",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Durga_Puja_Pandal_at_Patna_Bihar.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-018",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1904.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-010",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1840.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-008",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Central_Dome_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2092.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-065",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Scaffold_Stairs_-_Chandrodaya_Mandir_Central_Dome_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2091.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-007",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Central_Dome_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2089.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-006",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Central_Dome_Spire_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2090.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-028",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Western_Chatri_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2095.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-009",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Eastern_Chatri_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2093.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-012",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1856.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-011",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1855.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-026",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2312.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-025",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2263-2269.tif?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-056",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pushpa_Samadhi_Mandir_Dome_With_Spires_And_Chandrodaya_Mandir_Dome_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2230.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-015",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1901.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-016",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1902.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-021",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1989.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-020",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1934.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-022",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1993.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-024",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1995.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-019",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1907.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-013",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_Under_Construction_-_Temple_Of_Vedic_Planetarium_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1884.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-107",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/TOVP_Constructional_Tower_Crane_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_2130.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-108",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/TOVP_Seva_Office_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1853.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-109",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/TOVP_Workshop_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1978.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y17-110",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/TOVP_Workshop_-_ISKCON_Campus_-_Mayapur_-_Nadia_2017-08-15_1980.JPG?width=1920",
-"crop": null
-},
-{
-"name": "g-y19",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Sri_Radha_Madhav_Temple_%28also_Sri_Maya_Chandrodaya_Mandir%2C_Mayapur%29_in_West_Bengal%2C_India.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y21-1",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_in_ISKCON_Campus_03.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y21-2",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_in_ISKCON_Campus_01.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y21-3",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_in_ISKCON_Campus_06.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y21-4",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_in_ISKCON_Campus_04.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y21-5",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chandrodaya_Mandir_in_ISKCON_Campus_05.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-nrs-1",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Narasimha_deity_at_ISKCON_Mayapur_09.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-nrs-2",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Narasimha_deity_at_ISKCON_Mayapur_11.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y23",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/TOVP_BY_SANDIP_PAUL.jpg",
-"crop": null
-},
-{
-"name": "g-bird",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/A_sparrow_infront_of_the_world%27s_largest_temple_in_Mayapur_ISKCON.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-sunset",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_in_Mayapur_Dham.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y24-1",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Srila_Prabhupada_Pushpa_Samadhi_Mandir_with_Chandrodaya_temple_in_the_background_at_ISKCON%2C_Mayapur_01.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y24-2",
-"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Srila_Prabhupada_Pushpa_Samadhi_Mandir_with_Chandrodaya_temple_in_the_background_at_ISKCON%2C_Mayapur_02.jpg?width=1920",
-"crop": null
-},
-{
-"name": "g-y26-river",
-"url": "https://images.pexels.com/photos/36987347/pexels-photo-36987347.jpeg",
-"crop": null
-},
-{
-"name": "g-y26-dome",
-"url": "https://images.pexels.com/photos/38504811/pexels-photo-38504811.jpeg",
-"crop": null
-},
-{
-"name": "g-garden",
-"url": "https://images.pexels.com/photos/34827379/pexels-photo-34827379.jpeg",
-"crop": null
-},
-{
 "name": "hero",
 "url": "https://images.pexels.com/photos/38504811/pexels-photo-38504811.jpeg",
 "crop": null,
@@ -454,5 +149,94 @@
 "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Srila_Prabhupada_Pushpa_Samadhi_Mandir_with_Chandrodaya_temple_in_the_background_at_ISKCON%2C_Mayapur_01.jpg?width=1920",
 "crop": null,
 "scene": 1
+},
+{
+"name": "g-nrs-1",
+"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Narasimha_deity_at_ISKCON_Mayapur_09.jpg?width=1920",
+"crop": null
+},
+{
+"name": "near-chakra",
+"url": "https://images.pexels.com/photos/38504811/pexels-photo-38504811.jpeg",
+"crop": [
+0.27,
+0.02,
+0.76,
+0.41
+],
+"scene": 1,
+"new": 1
+},
+{
+"name": "near-kalash",
+"url": "https://images.pexels.com/photos/38504811/pexels-photo-38504811.jpeg",
+"crop": [
+0.2,
+0.12,
+0.84,
+0.63
+],
+"scene": 1,
+"new": 1
+},
+{
+"name": "near-dome",
+"url": "https://images.pexels.com/photos/38504811/pexels-photo-38504811.jpeg",
+"crop": [
+0,
+0.18,
+1,
+0.98
+],
+"scene": 1,
+"new": 1
+},
+{
+"name": "near-chatri",
+"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Sri_Radha_Madhav_Temple_%28also_Sri_Maya_Chandrodaya_Mandir%2C_Mayapur%29_in_West_Bengal%2C_India.jpg",
+"crop": [
+0.2,
+0.27,
+0.62,
+0.853
+],
+"scene": 1,
+"new": 1
+},
+{
+"name": "near-west",
+"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Sri_Radha_Madhav_Temple_%28also_Sri_Maya_Chandrodaya_Mandir%2C_Mayapur%29_in_West_Bengal%2C_India.jpg",
+"crop": [
+0,
+0.2,
+0.42,
+0.783
+],
+"scene": 1,
+"new": 1
+},
+{
+"name": "near-east",
+"url": "https://commons.wikimedia.org/wiki/Special:FilePath/TOVP_BY_SANDIP_PAUL.jpg",
+"crop": [
+0.58,
+0.55,
+0.92,
+1.0
+],
+"scene": 1,
+"new": 1
+},
+{
+"name": "near-door",
+"url": "https://commons.wikimedia.org/wiki/Special:FilePath/TOVP_BY_SANDIP_PAUL.jpg",
+"crop": [
+0.335,
+0.6,
+0.635,
+1.0
+],
+"scene": 1,
+"new": 1
 }
 ]
