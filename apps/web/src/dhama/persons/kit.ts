@@ -11,7 +11,7 @@ import { aboutOf, latin, titleOf } from "../../library/acharya/native";
 import shelf from "../../library/acharya/works.json";
 import ready from "../../library/ready.json";
 
-export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
+export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; /** номер версии файла */ v?: number; /** настоящая ширина: до неё в снимке есть подробности (tools/dhama/real_width.py, В86) */ real?: number; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
 /** by: чьё это слово (ачарья или книга); who: кто говорит в самом стихе; key: слова, ради которых стих стоит здесь. */
 export interface Cite { ref: Words; by?: Words; who: Words; text: Words; key?: Words; edition: string; /** Текст уже несёт свои кавычки: печатается как в издании, без вторых кавычек вокруг. */ bare?: boolean }
 export interface Step { cite?: string; text?: Words; source?: string }
@@ -86,7 +86,11 @@ export const sung = (c: Ctx, latin: string, tag = "p", cls = "", from: "bn" | "s
   return `<${tag}${cls ? ` class="${cls}"` : ""} lang="${own ? from : `${from}-Latn`}">${latin.split("\n").map((x) => `<span>${esc(own && !exact ? native(x, c.lang) : x)}</span>`).join(" ")}</${tag}>`;
 };
 export const date = (c: Ctx, s: Scene) => (s.date ? `<p class="date">${w(c, s.date)}</p>` : "");
-const src = (c: Ctx, id: string, size: number | string, ext: string) => `${c.base}/${id}-${size}.${ext}`;
+/** Имя файла снимка или ролика. Файл в хранилище не переписывается: новая, более чёткая версия ложится под новым именем (v в media.json). */
+export const fileOf = (p: { media: Record<string, Media> }, id: string): string => id + (p.media[id]?.v ? `-v${p.media[id].v}` : "");
+/** Наибольшая ширина рамки, при которой снимок ещё чёткий (В86): на точку экрана не меньше одной настоящей точки снимка. */
+export const sharp = (m?: Media, zoom = 1): string => (m?.real ? `--sharp:${Math.floor(m.real / 1.04 / zoom)}px` : "");
+const src = (c: Ctx, id: string, size: number | string, ext: string) => `${c.base}/${fileOf(c.p, id)}-${size}.${ext}`;
 
 const WIDTHS = [640, 960, 1440, 1920];
 export const widthsOf = (m: Media): number[] => { const all = WIDTHS.filter((x) => x < (m.w ?? 0)); return [...all, m.w ?? 0]; };
@@ -100,9 +104,9 @@ const plain = (sizes: string): string => sizes.replace(/(^|, )(\([^()]*\) )?max\
 export function picture(c: Ctx, id: string, sizes: string, o: { eager?: boolean; cls?: string; tall?: string } = {}): string {
   const m = c.p.media[id], ws = widthsOf(m), set_ = ws.map((x) => `${src(c, id, x, "webp")} ${x}w`).join(", ");
   const t = o.tall ? c.p.media[o.tall] : null, tall = t && o.tall ? `<source media="(max-aspect-ratio: 4/5)" srcset="${widthsOf(t).map((x) => `${src(c, o.tall!, x, "webp")} ${x}w`).join(", ")}" sizes="${plain("max(120vw, 92vh)")}" width="${t.w}" height="${t.h}">` : "";
-  return `<picture${o.cls ? ` class="${o.cls}"` : ""}>${tall}<img src="${src(c, id, ws[Math.min(1, ws.length - 1)], "webp")}" srcset="${set_}" sizes="${plain(sizes)}" width="${m.w}" height="${m.h}" alt="${m.alt ? esc(m.alt[c.lang]) : ""}"${m.focus ? ` style="object-position:${m.focus}"` : ""} ${o.eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
+  return `<picture${o.cls ? ` class="${o.cls}"` : ""}>${tall}<img src="${src(c, id, ws[Math.min(1, ws.length - 1)], "webp")}" srcset="${set_}" sizes="${plain(sizes)}" width="${m.w}" height="${m.h}"${m.real ? ` data-real="${m.real}"` : ""} alt="${m.alt ? esc(m.alt[c.lang]) : ""}"${m.focus ? ` style="object-position:${m.focus}"` : ""} ${o.eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
 }
-const film = (c: Ctx, id: string, o: { sound?: boolean; once?: boolean } = {}) => { const m = c.p.media[id]; return `<video data-src="${c.base}/${id}.mp4" poster="${c.base}/${id}.webp" width="${m.w}" height="${m.h}" muted${o.once ? "" : " loop"} playsinline preload="none"${o.sound ? " data-sound" : ""}></video>`; };
+const film = (c: Ctx, id: string, o: { sound?: boolean; once?: boolean } = {}) => { const m = c.p.media[id]; return `<video data-src="${c.base}/${fileOf(c.p, id)}.mp4" poster="${c.base}/${fileOf(c.p, id)}.webp" width="${m.w}" height="${m.h}" muted${o.once ? "" : " loop"} playsinline preload="none"${o.sound ? " data-sound" : ""}></video>`; };
 
 /** dāsa как источник: одно слово, ссылкой на его страницу (В85). */
 export const dasa = (l: Lang) => `<a class="dasa" href="${near(l, "/dasa")}" lang="sa-Latn">dāsa</a>`;
@@ -154,7 +158,7 @@ export const BLOCKS: Record<string, Block> = {
   vision: (c, s) => `<div class="vision-art${c.p.media[s.media!].small ? " soft" : ""}">${picture(c, s.media!, `(max-width: 734px) max(${filled(c.p.media[s.media!], 100, 0.82)}, 138vh), max(100vw, 130vh)`)}</div><div class="wrap narrow vision-words rise">${date(c, s)}${s.title ? `<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p>` : `<p class="tale">${w(c, s.text)}</p>`}${s.quote ? `<p class="cry">${set(cited(s.quote[c.lang], c.lang), c.lang)}</p>` : ""}</div>`,
   clip: (c, s) => `<div class="wrap clip${s.tall ? " tall" : ""}${s.sound ? " heard" : ""}"><div class="words rise"><h2>${w(c, s.title)}</h2><p>${w(c, s.text)}</p></div><figure class="card reel">${film(c, s.clip!, { sound: !!s.sound })}${s.sound ? `<button type="button" class="hear" aria-pressed="false">${SPEAKER}<span>${c.ui("sound")}</span></button>` : ""}<figcaption>${w(c, s.note)}</figcaption></figure></div>`,
   /** Тогда и сегодня: край ведут пальцем в сторону, вниз страница листается как обычно. */
-  pair: (c, s) => `<div class="wrap"><div class="words center rise"><h2>${w(c, s.title)}</h2><p>${w(c, s.text)}</p></div><div class="then"><div class="then-frame" style="--x:50%">${picture(c, s.after!, "(max-width: 734px) 92vw, 980px", { cls: "after" })}${picture(c, s.before!, "(max-width: 734px) 92vw, 980px", { cls: "before" })}<i class="edge" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${w(c, s.labels?.[0])} / ${w(c, s.labels?.[1])}"></div><div class="then-names"><span>${w(c, s.labels?.[0])}</span><span>${w(c, s.labels?.[1])}</span></div></div></div>`,
+  pair: (c, s) => `<div class="wrap"><div class="words center rise"><h2>${w(c, s.title)}</h2><p>${w(c, s.text)}</p></div><div class="then" style="${sharp([c.p.media[s.after!], c.p.media[s.before!]].sort((a, b) => (a.real ?? 9999) - (b.real ?? 9999))[0])}"><div class="then-frame" style="--x:50%">${picture(c, s.after!, "(max-width: 734px) 92vw, 980px", { cls: "after" })}${picture(c, s.before!, "(max-width: 734px) 92vw, 980px", { cls: "before" })}<i class="edge" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${w(c, s.labels?.[0])} / ${w(c, s.labels?.[1])}"></div><div class="then-names"><span>${w(c, s.labels?.[0])}</span><span>${w(c, s.labels?.[1])}</span></div></div></div>`,
   word: (c, s) => `<div class="wrap narrow rise"><p class="${s.quiet ? "tale" : "big"}">${s.block === "word" && s.who && !s.quiet ? set(cited(s.text![c.lang], c.lang), c.lang) : w(c, s.text)}</p>${s.who ? `<p class="who">${w(c, s.who)}</p>` : ""}${s.dasa ? `<p class="who">${dasa(c.lang)}</p>` : ""}</div>`,
   close: (c, s) => `<div class="vision-art close-art">${picture(c, s.media!, "100vw")}</div><div class="wrap narrow rise">${verse(c, s.cite!)}</div>`,
   episodes: (c, s) => `<div class="wrap"><h2 class="rise">${w(c, s.title)}</h2></div><div class="row" tabindex="0" role="region" aria-label="${w(c, s.title)}"><ol>${c.p.series.map((e) => `<li><a href="https://www.instagram.com/reel/${e.code}/" target="_blank" rel="noopener noreferrer" data-film="/media/chronicle/ig-${e.code}.mp4">${picture(c, e.media, `(max-width: 1068px) ${filled(c.p.media[e.media], 214, 0.75, "px")}, ${filled(c.p.media[e.media], 260, 0.75, "px")}`)}<span class="n">${e.n}</span><span class="t">${w(c, e.title)}</span></a></li>`).join("")}</ol></div>`,

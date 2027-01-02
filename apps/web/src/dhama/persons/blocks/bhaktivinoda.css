@@ -68,7 +68,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 .bv-near .bv-frame { height: min(calc(100svh - 170px), 124vw); }
 .bv-near .bv-frame picture { height: 100%; width: max-content; }
 .b-bv-family .bv-near .bv-frame img { height: 100%; width: auto; max-width: none; transform-origin: 0 0; }
-@media (min-width: 1069px) { .bv-near .bv-frame { height: auto; aspect-ratio: 1022 / 741; width: min(100%, calc(74svh * 1022 / 741)); margin-inline: auto; } .bv-near .bv-frame picture { width: 100%; } .b-bv-family .bv-near .bv-frame img { width: 100%; transform-origin: 3% 0; } .bv-near figcaption { text-align: center; } }
+@media (min-width: 735px) { .bv-near .bv-frame { height: auto; aspect-ratio: 1022 / 741; width: min(100%, calc(74svh * 1022 / 741)); margin-inline: auto; } .bv-near .bv-frame picture { width: 100%; } .b-bv-family .bv-near .bv-frame img { width: 100%; transform-origin: 3% 0; } .bv-near figcaption { text-align: center; } }
 
 /* ── встречи ── */
 .bv-rows span { display: block; white-space: nowrap; }
@@ -239,8 +239,8 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 
   .bv-walk { view-timeline: --bv-walk block; height: 210vh; height: 210lvh; }
   .bv-near { position: sticky; top: 72px; }
-  .bv-near img { --from: translate3d(calc(-100% + 100vw - 2 * var(--side)), 0, 0); --to: translate3d(-10%, 0, 0) scale(1.4); animation: bv-look linear both; animation-timeline: --bv-walk; animation-range: contain 4% contain 78%; }
-  @media (min-width: 1069px) { .bv-near img { --from: none; --to: scale(2.2); } }
+  .bv-near img { --from: translate3d(calc(-100% + 100vw - 2 * var(--side)), 0, 0); --to: translate3d(-10%, 0, 0); animation: bv-look linear both; animation-timeline: --bv-walk; animation-range: contain 4% contain 78%; }
+  @media (min-width: 735px) { .bv-walk { height: auto; } .bv-near { position: static; } .bv-near img { animation: none; } }   /* В86: семейный снимок 1022 точки, ближе он размывается */
 
   .b-bv-light { view-timeline: --bv-night block; height: 340vh; height: 340lvh; }
   .b-bv-light .bv-hold { position: sticky; top: 0; height: 100svh; overflow: hidden; }
@@ -315,5 +315,5 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
   .b-bv-wife > .wrap, .b-bv-years > .wrap { max-width: 980px; margin-inline: auto; padding-inline: 0; }
   .b-bv-wife .twin { gap: var(--sp-16); }
   .bv-years dd { max-width: 720px; }
-  .bv-rite picture { width: 980px; }
+  .bv-rite picture { width: 890px; }
 }
