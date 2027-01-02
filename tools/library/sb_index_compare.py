@@ -6,7 +6,7 @@ from pathlib import Path
 ROW=re.compile(r"^\| \[(\d+)\]\(https://vedabase\.io/ru/library/sb/(\d+)/(\d+)/\) \| (\d+) \| (\d+) \| (.*?) \|$")
 REF=re.compile(r"sb\.(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$")
 MAP_SHA256="2d3d849c65d5c1cba48217b451969c212c14ee672df4302c62f88c2978ad6f0f"
-EARLY_MAP_SHA256="4563db5a2fe9fb83df45e6ff32a46ff81b9fab5f20d45dcb65da94969eb71ef4"
+EARLY_MAP_SHA256="62335b1bbde19b962d9440cef3eb91ee41c6f9efa8d25cec8e1c01e8d1a29ec2"
 AUDIT_SHA256="d55ba1ce4ba9096dc0f3568ffc87a1b785f1df0f5061338a0871123ab3f1fbb2"
 AUDIT_SHA256_WITH_ORIGINAL_DIAGNOSTICS="a186d68badc052773df51d00e0b5b96e8565623d183a3b01352b33025db6adfa"
 # Pin the reviewed map. A new source map requires explicit review of the pin.
