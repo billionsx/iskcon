@@ -133,6 +133,7 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 
 /* ── ученики ── */
 .jp-rise { display: grid; gap: var(--sp-item); margin-block: var(--sp-content); }
+.jp-rise:has(+ .pl-ref) { margin-bottom: 0; } .jp-rise + .pl-ref { margin-bottom: var(--sp-content); }
 .jp-rise span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 .jp-rise b { display: block; margin-top: var(--sp-1); font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
 .jp-rise li:nth-last-child(-n + 2) b { font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); color: var(--gold); }
