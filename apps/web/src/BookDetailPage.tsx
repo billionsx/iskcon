@@ -1678,7 +1678,7 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
     const reload = LIB && retry !== usedRetry.current; usedRetry.current = retry;
     readingFetch(readUrl, reload ? { cache: "reload" } : undefined)
       .then((r) => { if (LIB && !r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then((d) => { if (live) { if (LIB && (!validRows(d?.verses) || d.intro != null && !validBlocks(d.intro))) throw new Error("Invalid chapter"); const rows = d.verses ?? []; loadedIdentity.current = rows.length ? chRef : null; setVerses(rows); setIntro(d.intro ?? null); } })
+      .then((d) => { if (live) { if (LIB && d?.intro != null && !validBlocks(d.intro)) throw new Error("Invalid intro"); const rows = LIB ? confirmedChapterContents(d, work, chapter, hierarchical || (chapters?.length ?? 0) > 1).rows : (d.verses ?? []); loadedIdentity.current = rows.length ? chRef : null; setVerses(rows); setIntro(d.intro ?? null); } })
       .catch(() => { if (live) { if (LIB) setLoadError(true); else setVerses([]); } });
     return () => { live = false; };
   }, [chapter.id, chapter.number, work, hierarchical, retry, directReload]);
@@ -2350,7 +2350,7 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
       .then((r) => { if (LIB && !r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d) => {
         if (!live) return;
-        if (LIB && !(d?.blocks != null ? validBlocks(d.blocks) : validRows(d?.verses))) throw new Error("Invalid prose");
+        if (LIB && (d?.id !== chapter.id || String(d?.number) !== String(chapter.number) || !(d.blocks != null ? validBlocks(d.blocks) : validRows(d.verses)))) throw new Error("Invalid prose");
         proseLoadedIdentity.current = (Array.isArray(d.blocks) && d.blocks.length > 0) || (Array.isArray(d.verses) && d.verses.length > 0) ? chapter.id : null;
         if (d.blocks) { setBlocks(d.blocks); setParas(LIB && !d.blocks.length ? [] : [{ ref: chapter.id, translation: null }]); return; }
         setParas((d.verses ?? []).map((v: ProsePara) => ({ ref: v.ref, translation: v.translation })));
@@ -2560,7 +2560,14 @@ function VerseReader({ navigationPending = false, verseBar, semanticHeading = fa
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d) => {
         if (!live) return;
-        if (LIB && (d?.ref !== refStr || typeof d.label !== "string" || typeof d.division !== "string" || !d.division.startsWith(work + ".") || !Array.isArray(d.tokens))) throw new Error("Invalid verse");
+        if (LIB) {
+          // Форматы compile.py/plain.py: ref содержит id главы для многочастной
+          // книги; единственный раздел берётся из проверенного оглавления.
+          // Не используем openChapter: он может быть ещё старым на границе глав.
+          const dot = refStr.lastIndexOf("."), flat = chaptersRef.current;
+          const expected = dot > 0 ? `${work}.${refStr.slice(0, dot)}` : flat?.length === 1 ? flat[0].id : null;
+          if (!expected || d?.ref !== refStr || typeof d.label !== "string" || d.division !== expected || String(d.division_number) !== expected.split(".").pop() || !Array.isArray(d.tokens)) throw new Error("Invalid verse");
+        }
         setData(d as VerseDetail);
         const ck = { divisionId: d.division ?? null, number: d.division_number ?? chaptersRef.current?.find((c) => c.id === (d.division ?? ""))?.number ?? null };
         const href = versePath(work, ck, d.ref || refStr) ?? chapterPath(work, ck, d.ref || refStr);
