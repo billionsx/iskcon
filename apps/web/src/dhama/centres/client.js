@@ -2,7 +2,7 @@
 (() => {
   wireMenu(document.body); wireFoot(document.body);
   const $ = s => document.querySelector(s), config = JSON.parse($("#ce-config").textContent);
-  const V = makeCentresView(config.l,config.w,config.countries), u = V.label;
+  const V = makeCentresView(config.l,config.w,config.countries,config.relations), u = V.label;
   const status = $("#ce-status"), retry = $("#ce-retry");
   const deadlineJSON = async url => {
     const controller = new AbortController();
@@ -19,7 +19,7 @@
     const load = async (event) => {
       const keyboard=event?.detail===0;
       if(loading)return; loading=true; retry.hidden=true; status.textContent=u("loading");
-      if(!V.validSlug(slug)){status.textContent=u("unavailable");loading=false;return;}
+      if(!V.publicSlug(slug)){status.textContent=u("unavailable");loading=false;return;}
       try{
         const data=await deadlineJSON("/api/centers/"+encodeURIComponent(slug));
         const row=V.normalise(data?.center);
@@ -37,7 +37,8 @@
   const string=v=>typeof v==="string"?v:"";
   const f={q:validState?string(restored.q).slice(0,160):"",country:validState?string(restored.country):"",city:validState?string(restored.city):"",type:validState?string(restored.type):""};
   let shown=validState&&Number.isSafeInteger(restored.shown)&&restored.shown>=30?restored.shown:30;
-  let rows=[], offset=0, complete=false, loading=false, failed=false, renderSig="", mapSig="", intent=0;
+  let rows=[], offset=0, complete=false, loading=false, failed=false, restarting=false, renderSig="", mapSig="", intent=0;
+  const cardData=new WeakMap();
   let pending=validState&&V.validSlug(restored.slug)?restored:null;
   const noteIntent=()=>{intent++;pending=null;};
   document.addEventListener("pointerdown",noteIntent,{capture:true,passive:true});
@@ -67,7 +68,7 @@
       if(before!==intent||!row.isConnected)return;
       const top=Number.isFinite(wanted.top)?wanted.top:0;
       window.scrollTo({top:Math.max(0,window.scrollY+row.getBoundingClientRect().top-top),behavior:"instant"});
-      if(wanted.keyboard)row.focus({preventScroll:true});
+      if(wanted.keyboard&&row.tagName==="A")row.focus({preventScroll:true});
     }));
   };
   const render=()=>{
@@ -76,17 +77,17 @@
     applyOptions(city,"city",f.country?rows.filter(r=>r.country===f.country):rows);
     applyOptions(type,"type",rows);
     const filtered=rows.filter(r=>V.matches(r,f));
-    const visible=filtered.slice(0,shown),sig=JSON.stringify(visible.map(r=>r.slug));
+    const visible=filtered.slice(0,shown),sig=JSON.stringify(visible);
     if(sig!==renderSig){
       // Keep mounted cards when later pages append; do not steal focus from a person browsing.
       const prior=new Map([...list.children].map(el=>[el.querySelector("[data-centre]")?.dataset.centre,el]));
-      for(const row of visible){let card=prior.get(row.slug);if(!card){const t=document.createElement("template");t.innerHTML=V.card(row);card=t.content.firstElementChild;}const index=visible.indexOf(row);if(list.children[index]!==card)list.insertBefore(card,list.children[index]||null);prior.delete(row.slug);}
+      visible.forEach((row,index)=>{let card=prior.get(row.slug);const data=JSON.stringify(row);if(!card||cardData.get(card)!==data){const t=document.createElement("template");t.innerHTML=V.card(row);const next=t.content.firstElementChild;if(card){const old=card.querySelector("[data-centre]"),fresh=next.querySelector("[data-centre]");old.replaceChildren(...fresh.childNodes);}else card=next;cardData.set(card,data);}if(list.children[index]!==card)list.insertBefore(card,list.children[index]||null);prior.delete(row.slug);});
       for(const card of prior.values())card.remove();renderSig=sig;}
     const pts=filtered.map(V.project),pointSig=JSON.stringify(pts);
     if(pointSig!==mapSig){const g=$("#ce-pins");g.replaceChildren(...pts.filter(Boolean).map(([x,y])=>{const el=document.createElementNS("http://www.w3.org/2000/svg","circle");el.setAttribute("cx",String(x));el.setAttribute("cy",String(y));el.setAttribute("r","4");return el;}));mapSig=pointSig;}
     const n=pts.filter(Boolean).length;$("#ce-map-count").textContent=u("mapped")+": "+n.toLocaleString(config.l)+" · "+u("unmapped")+": "+(filtered.length-n).toLocaleString(config.l);
     counter.textContent=(complete?u("matches"):u("loaded"))+": "+(complete?filtered.length:rows.length).toLocaleString(config.l);
-    status.textContent=failed?(rows.length?u("partialError"):u("error")):loading?(rows.length?u("loadingPartial"):u("loading")):!filtered.length?(complete?u("none"):u("partialNone")):"";
+    status.textContent=failed?(restarting?u("changed"):rows.length?u("partialError"):u("error")):loading?(rows.length?u("loadingPartial"):u("loading")):!filtered.length?(complete?u("none"):u("partialNone")):"";
     retry.hidden=!failed;
     more.hidden=visible.length>=filtered.length;
     restore();
@@ -94,19 +95,23 @@
   const PAGE=100;
   const load=async()=>{
     if(loading||complete)return;loading=true;failed=false;render();
+    // For a changed/overlapping page, rebuild a fresh candidate snapshot; preserve previously loaded rows and active filters until a complete coherent pass.
+    const scan=restarting?[]:rows;let at=restarting?0:offset,done=false;
     try{
       // Exact source values and all facets; server q is name-only and its country parameter
       // is ISO2. Do not infer missing codes or omit same-city identities.
-      while(!complete){
-        const data=await deadlineJSON("/api/centers?"+new URLSearchParams({limit:String(PAGE),offset:String(offset)}));
+      while(!done){
+        const data=await deadlineJSON("/api/centers?"+new URLSearchParams({limit:String(PAGE),offset:String(at)}));
         if(!data||!Array.isArray(data.items)||data.items.length>PAGE||(data.count!=null&&data.count!==data.items.length))throw new Error("format");
         const page=data.items.map(V.normalise);
         if(page.some(x=>!x))throw new Error("row");
-        const ids=new Set(rows.map(r=>r.id)),slugs=new Set(rows.map(r=>r.slug));
-        for(const r of page){if(ids.has(r.id)||slugs.has(r.slug))throw new Error("repeat");ids.add(r.id);slugs.add(r.slug);}
-        rows.push(...page);offset+=page.length;complete=page.length<PAGE;render();
+        const ids=new Set(scan.map(r=>r.id)),slugs=new Set(scan.map(r=>r.slug));
+        for(const r of page){if(ids.has(r.id)||slugs.has(r.slug))throw Object.assign(new Error("repeat"),{repeat:true});ids.add(r.id);slugs.add(r.slug);}
+        scan.push(...page);at+=page.length;done=page.length<PAGE;
+        if(!restarting){offset=at;complete=done;render();}
       }
-    }catch{failed=true;}finally{loading=false;render();}
+      rows=scan;offset=at;complete=done;restarting=false;
+    }catch(e){failed=true;if(e?.repeat)restarting=true;}finally{loading=false;render();}
   };
   const changed=()=>{shown=30;pending=null;render();save();};
   $("#ce-search").addEventListener("submit",e=>{e.preventDefault();});
@@ -117,13 +122,13 @@
   type.addEventListener("change",()=>{f.type=type.value;changed();});
   more.addEventListener("click",e=>{
     const prev=shown;shown+=30;render();
-    if(e.detail===0&&more.hidden){const node=list.querySelectorAll("[data-centre]")[prev];if(node){node.focus({preventScroll:true});node.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});}}
+    if(e.detail===0&&more.hidden){const all=[...list.querySelectorAll("[data-centre]")],node=all.slice(prev).find(x=>x.tagName==="A")||all.slice(0,prev).reverse().find(x=>x.tagName==="A");if(node){node.focus({preventScroll:true});node.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});}}
     save();
   });
   retry.addEventListener("click",e=>{if(e.detail===0)q.focus();load();});
   list.addEventListener("click",e=>{
     const row=e.target.closest?.("[data-centre]");
-    if(row&&list.contains(row)&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){save(row,e.detail===0);}
+    if(row?.tagName==="A"&&list.contains(row)&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){save(row,e.detail===0);}
   },true);
   // A native link click saves before the browser leaves; pagehide may be too late on Safari.
   window.addEventListener("pagehide",()=>{

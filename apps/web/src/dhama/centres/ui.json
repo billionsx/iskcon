@@ -230,6 +230,29 @@
   "mapSource": [
     "Land outlines: Natural Earth 1:110m (public domain).",
     "Контуры суши: Natural Earth 1:110 млн (общественное достояние)."
+  ],
+  "changed": [
+    "The catalogue changed while loading. Previously loaded centers remain available. Retry reloads the catalogue.",
+    "Каталог изменился во время загрузки. Прежние центры доступны. Повтор заново загрузит каталог."
+  ],
+  "languages": [
+    "Languages",
+    "Языки"
+  ],
+  "darshan": [
+    "Darshan",
+    "Даршан"
+  ],
+  "stream": [
+    "Livestream (external site)",
+    "Трансляция (внешний сайт)"
+  ],
+  "recordUnavailable": [
+    "Public page unavailable",
+    "Публичная страница недоступна"
+  ],
+  "WhatsApp": [
+    "WhatsApp",
+    "WhatsApp"
   ]
 }
-

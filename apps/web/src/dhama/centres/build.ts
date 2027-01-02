@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { globalBar, localBar, footBar, type Menu } from "../menu/menu";
-import { LANGS } from "../langs";
+import { LANGS, at, isOpen } from "../langs";
+import { HEADS } from "../persons/heads";
 import { COUNTRY_RU } from "../../placesShared";
 import { centrePath, CENTRE_LANGS, type CentreLang } from "./address";
 import { makeCentresView } from "./view";
@@ -14,14 +15,15 @@ type UI = Record<string, [string,string]>;
 const jsonForHTML = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 const SLUG = "iskcon/centers";
 export function renderCentres(l: CentreLang, mode: "list" | "detail", ui: UI, css: string, js: string, land: string): string {
-  const V = makeCentresView(l, ui, COUNTRY_RU), a = key => V.esc(V.label(key)), esc = V.esc;
+  const relations=Object.fromEntries(HEADS.filter(h=>h.status==="live"&&isOpen(l,h.slug)).map(h=>[h.id,at(l,h.slug)]));
+  const V = makeCentresView(l, ui, COUNTRY_RU,relations), a = key => V.esc(V.label(key)), esc = V.esc;
   // The detail is an internal address of the catalogue, not another SITE_PAGES row.
   // The worker must supply its exact SEO/language addresses when this route is opened.
   const menu: Menu = {l,here:SLUG,name:V.label("title"),title:V.label("title"),
     tongues:{en:centrePath("en"),ru:centrePath("ru")},
     places:mode==="list"?[{label:V.label("map"),href:"#centres-map"},{label:V.label("list"),href:"#centres-list"}]:[]};
   const name = mode==="list"?a("title"):a("detail");
-  const config = jsonForHTML({l,mode,w:ui,countries:COUNTRY_RU});
+  const config = jsonForHTML({l,mode,w:ui,countries:COUNTRY_RU,relations});
   const select = (id,key,all) => `<label class="ce-filter"><span class="t-card">${a(key)}</span><select id="ce-${id}" aria-label="${a(key)}"><option value="">${a(all)}</option></select></label>`;
   const catalogue = `<section class="ce-hero"><h1 class="t-hero">${name}</h1><p class="ce-lead t-body">${a("description")}</p>
 <form class="ce-controls" id="ce-search" role="search"><div class="ce-searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input type="search" id="ce-q" maxlength="160" aria-label="${a("search")}" placeholder="${a("search")}" autocomplete="off" spellcheck="false"><button type="button" id="ce-clear" aria-label="${a("clear")}" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>

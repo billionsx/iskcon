@@ -1,9 +1,10 @@
 /* One view model for the directory and detail. Plain-JS syntax also permits concatenation into the local client asset. */
-export function makeCentresView(l, W, countries) {
+export function makeCentresView(l, W, countries, relations={}) {
   const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const txt = v => typeof v === "string" ? v.trim() : "", ru = l === "ru";
   const label = key => W[key]?.[ru ? 1 : 0] || "";
   const validSlug = slug => typeof slug === "string" && /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/.test(slug);
+  const publicSlug = slug => validSlug(slug) && slug !== "review";
   const path = slug => (ru ? "/ru" : "") + "/iskcon/centers" + (validSlug(slug) ? "/" + slug : "");
   const countryName = value => {
     const c = txt(value);
@@ -33,11 +34,13 @@ export function makeCentresView(l, W, countries) {
   };
   const project = row => typeof row.lat==="number" && Number.isFinite(row.lat) && Math.abs(row.lat)<=90 && typeof row.lng==="number" && Number.isFinite(row.lng) && Math.abs(row.lng)<=180 ? [4*(row.lng+180),4*(90-row.lat)] : null;
   const img = (src,alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
-  const card = row => `<article class="ce-card"><a class="ce-card-link" href="${esc(path(row.slug))}" data-centre="${esc(row.slug)}">${row.photos.length?img(row.photos[0],row.name):""}<div class="ce-card-copy">${row.type?'<span class="ce-kind t-note">'+esc(label(row.type)||row.type)+'</span>':""}<h3 class="t-title2">${esc(row.name)}</h3>${place(row)?'<p class="t-body ce-muted">'+esc(place(row))+'</p>':""}${row.address?'<p class="t-card ce-muted">'+esc(row.address)+'</p>':""}</div></a></article>`;
+  const card = row => `<article class="ce-card">${publicSlug(row.slug)?`<a class="ce-card-link" href="${esc(path(row.slug))}" data-centre="${esc(row.slug)}">`:`<div class="ce-card-link" data-centre="${esc(row.slug)}">`}${row.photos.length?img(row.photos[0],row.name):""}<div class="ce-card-copy">${row.type?'<span class="ce-kind t-note">'+esc(label(row.type)||row.type)+'</span>':""}<h3 class="t-title2">${esc(row.name)}</h3>${place(row)?'<p class="t-body ce-muted">'+esc(place(row))+'</p>':""}${row.address?'<p class="t-card ce-muted">'+esc(row.address)+'</p>':""}${publicSlug(row.slug)?"":'<p class="t-card ce-muted">'+esc(label("recordUnavailable"))+'</p>'}</div>${publicSlug(row.slug)?"</a>":"</div>"}</article>`;
   const langText = value => {
     if (!value || typeof value!=="object") return "";
     return txt(value[l]) || txt(value.en) || txt(value.ru);
   };
+  const languageName = tag => { const v=txt(tag);if(!v)return "";try{return new Intl["DisplayNames"]([l],{type:"language",fallback:"none"}).of(v)||v}catch{return v;} };
+  const relatedName=(name,id)=>{const href=typeof id==="string"&&Object.prototype.hasOwnProperty.call(relations,id)?relations[id]:"";return href?`<a href="${esc(href)}">${esc(name)}</a>`:esc(name);};
   const info = (key,value) => txt(value)?`<div><dt>${esc(label(key))}</dt><dd>${esc(value)}</dd></div>`:"";
   const section = (id,key,body) => body?`<section class="ce-detail-section" id="${id}"><h2 class="t-title">${esc(label(key))}</h2>${body}</section>`:"";
   const safeSite = value => {
@@ -47,21 +50,22 @@ export function makeCentresView(l, W, countries) {
   const detail = data => {
     const c = data?.center, row = normalise(c);
     if (!row || c.status!=="live") return "";
-    const about = info("address",row.address)+info("city",row.city)+info("country",countryName(row.country))+info("timezone",c.timezone);
+    const about = info("address",row.address)+info("city",row.city)+info("country",countryName(row.country))+info("timezone",c.timezone)+info("languages",Array.isArray(c.languages)?[...new Set(c.languages.map(languageName).filter(Boolean))].join(", "):"");
     const phone = txt(c.phone), number = phone.replace(/[^\d+]/g,""), email = txt(c.email), site = safeSite(c.website);
-    const contacts = contact("telephone",phone,/^\+?\d+$/.test(number)?"tel:"+number:"")+contact("email",email,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?"mailto:"+email:"")+contact("website",site,site);
+    const whatsapp=txt(c.whatsapp),wa=whatsapp.replace(/[^0-9]/g,"");
+    const contacts = contact("telephone",phone,/^\+?\d+$/.test(number)?"tel:"+number:"")+contact("email",email,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?"mailto:"+email:"")+contact("WhatsApp",whatsapp,/^\d{7,15}$/.test(wa)?"https://wa.me/"+wa:"")+contact("website",site,site);
     const days = value => Array.isArray(value)?(new Set(value.filter(v=>Number.isInteger(v)&&v>=0&&v<=6)).size===7?label("everyday"):[1,2,3,4,5,6,0].filter(v=>value.includes(v)).map(v=>label("days").split("|")[v]).join(", ")):"";
     const programs = Array.isArray(data.programs)?data.programs.filter(x=>x&&typeof x==="object").map(x=>{
       const t = [txt(x.start_time).slice(0,5),txt(x.end_time).slice(0,5)].filter(Boolean).join("–"), day = days(x.days_of_week), name = label(txt(x.type))||txt(x.type).replace(/_/g," "), note=langText(x.notes_i18n);
       return name?`<li><h3 class="t-sub">${esc(name)}</h3><p class="t-card ce-muted">${esc([day,t].filter(Boolean).join(" · "))}</p>${note?'<p>'+esc(note)+'</p>':""}</li>`:"";
     }).join(""):"";
     const deities = Array.isArray(data.deities)?data.deities.filter(x=>x&&typeof x==="object").map(x=>{
-      const name=langText(x.local_name_i18n)||txt(x.canonical_name), photos=localImages(x.photos);
-      return name?`<li><h3 class="t-sub">${esc(name)}</h3>${photos.length?img(photos[0],name):""}</li>`:"";
+      const name=langText(x.local_name_i18n)||txt(x.canonical_name), photos=localImages(x.photos), times=langText(x.darshan_times)||Object.values(x.darshan_times||{}).map(txt).filter(Boolean).join(" · ");
+      return name?`<li><h3 class="t-sub">${relatedName(name,x.deity_entity_id)}</h3>${times?'<p class="t-card ce-muted">'+esc(label("darshan"))+": "+esc(times)+'</p>':""}${photos.length?img(photos[0],name):""}</li>`:"";
     }).join(""):"";
     const events = Array.isArray(data.events)?data.events.filter(x=>x&&typeof x==="object").map(x=>{
-      const name=langText(x.title_i18n), desc=langText(x.description_i18n), when=txt(x.starts_at);
-      return name?`<li><h3 class="t-sub">${esc(name)}</h3>${when?'<p class="t-card ce-muted">'+esc(when)+'</p>':""}${desc?'<p>'+esc(desc)+'</p>':""}</li>`:"";
+      const name=langText(x.title_i18n), desc=langText(x.description_i18n), when=txt(x.starts_at), stream=safeSite(x.livestream_url), photos=localImages(x.images);
+      return name?`<li><h3 class="t-sub">${relatedName(name,x.festival_entity_id)}</h3>${when?'<p class="t-card ce-muted">'+esc(when)+'</p>':""}${desc?'<p>'+esc(desc)+'</p>':""}${stream?'<a href="'+esc(stream)+'" rel="noopener noreferrer">'+esc(label("stream"))+'</a>':""}${photos.map(src=>img(src,name)).join("")}</li>`:"";
     }).join(""):"";
     const images = row.photos.map(src=>img(src,row.name)).join("");
     return section("about","about",about?`<dl class="ce-facts">${about}</dl>`:"")+
@@ -71,6 +75,6 @@ export function makeCentresView(l, W, countries) {
       section("events","events",events?`<ul class="ce-records">${events}</ul>`:"")+
       section("photos","photos",images?`<div class="ce-photos">${images}</div>`:"");
   };
-  return {esc,label,validSlug,path,countryName,normalise,place,matches,options,project,card,detail};
+  return {esc,label,validSlug,publicSlug,path,countryName,normalise,place,matches,options,project,card,detail};
 }
 
