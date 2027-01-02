@@ -5,6 +5,7 @@ export type Fact = {year:string;place:string;placeRu:string;author:string;author
 type Row = [number,number,number,number,number,string,number];
 export type Roll = {film:string;groups:Fact[];rows:Row[]};
 export type Caption = {id:string;source:string;year:string;place:string;placeRu:string;author:string;authorRu:string;activity:string;activityRu:string;event:string;eventRu:string};
+export type JournalEvent = {film:string;first:number;last:number;journalRow:number;year:string;place:string;placeRu:string;event:string;eventRu:string;scope:"journal-range";source:string;corroboration:string};
 export type Photo = {id:string;film:string;width:number;height:number;sourceWidth:number;sourceHeight:number;source:string;fact:Fact};
 const counts:Record<string,number> = {"ct01":100,"ct02":102,"ct03":99,"ct04":189,"ct05":197,"ct06":217,"ct07":170,"ct08":222,"ct09":216,"ct10":210,"ct11":216,"ct12":225,"ct13":211,"ct14":216,"ct15":215,"ct16":202,"ct17":201,"ct18":200,"ct19":216,"ct20":219,"ct21":213,"ct22":212,"ct23":216,"ct24":218,"ct25":219,"ct26":203,"ct27":201,"ct28":218,"ct29":216,"ct30":216,"ct31":193,"ct32":213,"ct33":219,"ct34":216,"ct35":222,"ct36":200,"ct37":220,"ct38":213,"ct39":213,"ct40":63,"ct41":216,"ct42":214,"ct43":205,"ct44":191,"ct45":195,"ct46":209,"ct47":205,"ct48":216,"ct49":216,"ct50":207,"ct51":157,"ct52":191,"ct53":202,"ct54":147,"ct55":213,"ct60":209};
 const exclude = new Set(["ct03-044","ct04-036","ct04-037","ct04-038","ct04-039","ct04-147"]);
@@ -57,7 +58,22 @@ export function readCaptions(root:string,rolls:Roll[]):Record<string,Caption>{
  }
  return out;
 }
+export function readJournalEvents(root:string,rolls:Roll[]):JournalEvent[]{
+ const ranges=JSON.parse(readFileSync(join(root,"journal-events.json"),"utf8")) as JournalEvent[];
+ if(!Array.isArray(ranges))throw Error("Invalid journal events");
+ const seen=new Set<string>(),byFilm=new Map(rolls.map(r=>[r.film,r]));
+ for(const e of ranges){
+  if(!e||!byFilm.has(e.film)||!Number.isInteger(e.first)||!Number.isInteger(e.last)||e.first<1||e.last<e.first||e.last>999||!Number.isInteger(e.journalRow)||e.journalRow<1||!/^\d{4}$/.test(e.year)||![e.place,e.placeRu,e.event,e.eventRu].every(v=>typeof v==="string"&&v.trim())||e.scope!=="journal-range"||e.source!=="https://yoga.krishna.com/sp/_index.pdf#page=1"||!/^https:\/\/vedabase\.io\/en\/library\/(?:letters|transcripts|spl)\/[a-z0-9/-]+\/$/.test(e.corroboration))throw Error("Invalid journal event");
+  const roll=byFilm.get(e.film)!,byNumber=new Map(roll.rows.map(row=>[row[0],roll.groups[row[6]]]));
+  for(let n=e.first;n<=e.last;n++){
+   const id=code(e.film,n),g=byNumber.get(n);
+   if(!g||seen.has(id)||g.journalRow!==e.journalRow||g.year!==e.year||g.place!==e.place||g.placeRu!==e.placeRu)throw Error("Journal event conflicts "+id);
+   seen.add(id);
+  }
+ }
+ return ranges;
+}
 export function compileCatalogue(root:string){
  const rolls=readRolls(root),captions=readCaptions(root,rolls);
- return {rolls,captions,total:rolls.reduce((n,r)=>n+r.rows.length,0),first:rolls[0].rows.slice(0,12).map(row=>photoOf(rolls[0],row))};
+ return {rolls,captions,journalEvents:readJournalEvents(root,rolls),total:rolls.reduce((n,r)=>n+r.rows.length,0),first:rolls[0].rows.slice(0,12).map(row=>photoOf(rolls[0],row))};
 }

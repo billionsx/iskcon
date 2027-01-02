@@ -34,6 +34,15 @@ async function wirePhotos() {
    for(const k of ["year","place","placeRu","author","authorRu"])if(c[k]&&p.fact[k]&&c[k]!==p.fact[k])throw Error("caption conflict");
    p.caption=c;
   }
+  if(!Array.isArray(data.journalEvents))throw Error("journal events index");
+  for(const e of data.journalEvents){
+   if(!e||!filmBy.has(e.film)||!Number.isInteger(e.first)||!Number.isInteger(e.last)||e.first<1||e.last<e.first||e.last>999||!Number.isInteger(e.journalRow)||e.journalRow<1||!/^\d{4}$/.test(e.year)||![e.place,e.placeRu,e.event,e.eventRu].every(v=>typeof v==="string"&&v.trim())||e.scope!=="journal-range"||e.source!=="https://yoga.krishna.com/sp/_index.pdf#page=1"||!/^https:\/\/vedabase\.io\/en\/library\/(?:letters|transcripts|spl)\/[a-z0-9/-]+\/$/.test(e.corroboration))throw Error("journal events identity");
+   for(let n=e.first;n<=e.last;n++){
+    const p=by.get(e.film+"-"+String(n).padStart(3,"0")),g=p?.fact;
+    if(!g||p.journalEvent||g.journalRow!==e.journalRow||g.year!==e.year||g.place!==e.place||g.placeRu!==e.placeRu)throw Error("journal event conflict");
+    p.journalEvent=e;
+   }
+  }
   return [all,by];
  }
  function validateRoll(data,id){
@@ -131,7 +140,7 @@ async function wirePhotos() {
  function query(){return Object.fromEntries(fields.map(k=>[k,form.elements[k].value]));}
  function matches(p,q){
   const g=facts(p);if(q.film&&p.film!==q.film||q.year&&(q.year==="unknown"?!!g.year:g.year!==q.year)||q.place&&(q.place==="unknown"?!!g.place:g.place!==q.place))return false;
-  const terms=norm(q.q).split(" ").filter(Boolean),words=[p.id,g.year,g.place,g.placeRu,g.author,g.authorRu,p.caption?.activity,p.caption?.activityRu,p.caption?.event,p.caption?.eventRu].map(norm),frame=p.id.split("-")[1];
+  const terms=norm(q.q).split(" ").filter(Boolean),words=[p.id,g.year,g.place,g.placeRu,g.author,g.authorRu,p.caption?.activity,p.caption?.activityRu,p.caption?.event,p.caption?.eventRu,p.journalEvent?.event,p.journalEvent?.eventRu].map(norm),frame=p.id.split("-")[1];
   for(let i=0;i<terms.length;i++){let t=terms[i];if(/^ct\d{2}$/.test(t)&&/^\d{1,6}$/.test(terms[i+1]||"")){let n=terms[++i];if(p.film!==t||!(n.length<3?frame.startsWith(n):Number(n)===Number(frame)))return false;}else if(/^\d{1,6}$/.test(t)){if(t!==g.year&&Number(t)!==Number(frame))return false;}else if(!words.some(w=>w.includes(t)))return false;}return true;
  }
  function save(){const p=new URLSearchParams(location.search);for(const k of fields){const v=form.elements[k].value;if(v)p.set(k,v);else p.delete(k);}history.replaceState(history.state,"",location.pathname+(p.size?"?"+p:"")+location.hash);}
@@ -168,6 +177,8 @@ async function wirePhotos() {
   if(push){if(firstOpen){history.pushState({...history.state,photo:true,openerPhoto:openerCode,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
   const g=facts(p);$("#ph-caption").textContent=[p.id.toUpperCase(),loc(g),g.year&&(l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");
   const activity=$(".ph-activity"),evidence=$(".ph-caption-source"),captionSeparator=$(".ph-caption-separator");activity.textContent=description(p);activity.hidden=!activity.textContent;evidence.hidden=!p.caption;captionSeparator.hidden=!p.caption;if(p.caption)evidence.href=p.caption.source;else evidence.removeAttribute("href");
+  const group=p.journalEvent,context=$(".ph-journal-context");context.hidden=!group;context.textContent=group?u.journalContext+": "+(l==="ru"?group.eventRu:group.event):"";
+  for(const [cls,url] of [["journal",group?.source],["event",group?.corroboration]]){const a=$(".ph-"+cls+"-source");a.hidden=!url;$(".ph-"+cls+"-separator").hidden=!url;if(url)a.href=url;else a.removeAttribute("href");}
   $(".ph-source").hidden=true;$(".ph-credit-separator").hidden=true;
   const original=$(".ph-original");original.href=photoURL(p,"o");original.textContent=p.id.toUpperCase();original.setAttribute("aria-label",u.original+": "+original.textContent);
   const set=setFor(p),index=set.indexOf(p);$(".ph-counter span").textContent=(index+1)+" / "+num(set.length);$(".ph-prev").disabled=index<=0;$(".ph-next").disabled=index>=set.length-1;
