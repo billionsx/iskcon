@@ -1,0 +1,22 @@
+
+══ /hi/srila-prabhupada 390 · экранов 21.4 · находок 5 · 32 с
+  слово разорвано по дефису: 2
+    b-sp-ages > H2 ×1 | अमरिका- / यात्रा
+    b-sp-life > LI ×4 | राधा- / दामोदर
+  снимок растянут: 1
+    /media/persona/prabhupada/studio-640.webp ×1 | pl-io.on > IMG 341x1474 из 390x256
+  снимок мягкий: 1
+    /media/persona/prabhupada/studio-640.webp ×1 | pl-io.on > IMG 0.17
+  снимок крупнее своей чёткости: 1
+    /media/persona/prabhupada/studio-640.webp ×1 | pl-io.on > IMG 2244 на экране, чёткий до 641
+  помеха: картинок без снимка 4 (/media/persona/prabhupada/walk-640.webp грузится, /media/sp-archive/small/ct60-106.webp грузится, /media/sp-archive/small/ct05-182.webp грузится, /media/sp-archive/small/ct14-003.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 165…844 из 844
+
+══ /srila-prabhupada 390 · экранов 28.1 · находок 3 · 37 с
+  снимок растянут: 1
+    /media/persona/prabhupada/studio-640.webp ×1 | pl-io.on > IMG 341x1474 из 390x256
+  снимок мягкий: 1
+    /media/persona/prabhupada/studio-640.webp ×1 | pl-io.on > IMG 0.17
+  снимок крупнее своей чёткости: 1
+    /media/persona/prabhupada/studio-640.webp ×1 | pl-io.on > IMG 2244 на экране, чёткий до 641
+  помеха: картинок без снимка 4 (/media/persona/prabhupada/walk-640.webp грузится, /media/sp-archive/small/ct60-106.webp грузится, /media/sp-archive/small/ct05-182.webp грузится, /media/sp-archive/small/ct14-003.webp грузится); с сайта не пришло 0 ()
