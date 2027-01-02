@@ -55,5 +55,7 @@
   "stepDhama": {"en":"In Mahābhāva Dhāma","ru":"В Махабхава Дхаме","hi":"महाभाव धाम में","bn":"মহাভাব ধামে"},
   "orderDhama": {"en":"in Mahābhāva Dhāma","ru":"в Махабхава Дхаме","hi":"महाभाव धाम में","bn":"মহাভাব ধামে"},
   "manifested": {"en":"Manifested in Mahābhāva Dhāma","ru":"Проявлен в Махабхава Дхаме","hi":"महाभाव धाम में प्रकट","bn":"মহাভাব ধামে প্রকাশিত"},
-  "manifestedF": {"en":"Manifested in Mahābhāva Dhāma","ru":"Проявлена в Махабхава Дхаме","hi":"महाभाव धाम में प्रकट","bn":"মহাভাব ধামে প্রকাশিত"}
+  "manifestedF": {"en":"Manifested in Mahābhāva Dhāma","ru":"Проявлена в Махабхава Дхаме","hi":"महाभाव धाम में प्रकट","bn":"মহাভাব ধামে প্রকাশিত"},
+  "cardMissing": {"en":"This card address is not recognised. The list is still available.","ru":"Адрес карточки не распознан. Список по-прежнему доступен.","hi":"इस कार्ड का पता नहीं मिला। सूची अब भी उपलब्ध है।","bn":"এই কার্ডের ঠিকানা পাওয়া যায়নি। তালিকাটি এখনও দেখা যাবে।"},
+  "cardOutside": {"en":"This card is outside the current selection.","ru":"Эта карточка не входит в текущий отбор.","hi":"यह कार्ड वर्तमान चयन में नहीं है।","bn":"এই কার্ডটি বর্তমান নির্বাচনে নেই।"}
 }
