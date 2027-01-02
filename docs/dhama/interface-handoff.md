@@ -4,7 +4,7 @@
 
 **Задача:** каждая страница mahabhava.com устроена так, как сделала бы команда apple.com в конце 2026 года: меню, блоки, галереи, шрифты, расстояния, движение, порядок мысли. Три экрана (iPhone, iPad, MacBook), четыре языка (en, ru, hi, bn).
 
-**Прочитать до первой правки:** `CLAUDE.md`, `docs/dhama/apple-com.md`, `docs/dhama/names.md`.
+**Прочитать до первой правки:** `docs/dhama/zakon-lendingov.md` (главный документ), `CLAUDE.md`, `docs/dhama/apple-com.md`, `docs/dhama/names.md`.
 
 ## Слова владельца, которые действуют
 - «Должен всегда в Mahabhava.com строго соблюдаться стандарт Apple.com во всех деталях».
@@ -19,7 +19,7 @@
 | Что | Где в коде |
 |---|---|
 | Размеры, высота строк, разрядка | `apps/web/src/dhama/standard.css`, единственный источник чисел |
-| Меню, строка страницы, «Содержание», «Дальше», подвал | `apps/web/src/dhama/menu/`, список страниц в `apps/web/src/dhama/pages.ts` |
+| Меню, строка страницы, «Содержание», подвал | `apps/web/src/dhama/menu/`, список страниц в `apps/web/src/dhama/pages.ts` |
 | Просвет между пунктами: 2,7 от просвета внутри пункта | переменная `--apart` в `menu.css` |
 | Главная и части из блоков | `apps/web/src/dhama/blocks/` |
 | Переносы, неразрывные связки, слова с дефисом | `type.ts`, `canon.ts`, `i18n.ts` в `apps/web/src/dhama` |
