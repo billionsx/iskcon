@@ -118,6 +118,21 @@ const sboy = async (l, size) => {
   });
   if (p.errs.length) res["ошибки"] = p.errs; say(`сбой ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
 };
+const adi = async (size) => {
+  const tag = size[0], B = "/ru/prabhupada-books/caitanya-caritamrta", res = {}, [c, p] = await open(size);
+  const look = async (u, n, wait = 4000) => { await p.goto(base + u, { waitUntil: "load" }); await p.waitForTimeout(wait); await shot(p, `adi-${n}-${tag}`); return [path(p), (await p.locator("h1").allInnerTexts()).slice(0, 2).join(" | ").slice(0, 90), await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)]; };
+  await step("ади", res, async () => {
+    res["книга"] = await look(B, "kniga"); res["строк содержания"] = await p.locator("[data-read-scroll] button, .rd-book button").count();
+    res["глава 1"] = await look(B + "/adi/1", "glava"); res["стихов в главе"] = await p.locator(".rd-chapter [data-vref]").count();
+    res["1.1"] = await look(B + "/adi/1/1", "stih"); res["текст 1.1"] = (await p.locator("[data-read-scroll]").last().innerText()).replace(/\s+/g, " ").slice(0, 220);
+    await p.evaluate(() => { const e = [...document.querySelectorAll("[data-read-scroll]")].pop(); e.scrollTop = e.scrollHeight / 2; }); await p.waitForTimeout(500); await shot(p, `adi-stih2-${tag}`);
+    res["17.336"] = await look(B + "/adi/17/336", "konec"); res["7.1 группа"] = await look(B + "/adi/17/57-58", "gruppa");
+    res["мадхья закрыта"] = await look(B + "/madhya/1", "madhya"); res["en цела"] = await look("/prabhupada-books/caitanya-caritamrta/adi/1/1", "en");
+    res["полка"] = await look("/ru/prabhupada-books", "polka", 3000); res["на полке"] = await p.getByText(/Чайтанья-чаритамрита/).count();
+  });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`ади ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
+if (process.env.ONLYADI) { for (const s of [[390, 844], [820, 1180], [1440, 900]]) await adi(s); fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close(); process.exit(0); }
 if (!process.env.NOARCH) { const ids = Array.from({ length: 216 }, (_, i) => "ct14-" + String(i + 1).padStart(3, "0")), bad = []; let sum = 0;
   for (const [k, e] of [["small", "webp"], ["full", "webp"], ["o", "jpg"]]) for (let i = 0; i < ids.length; i += 12) await Promise.all(ids.slice(i, i + 12).map(async (id) => { try { const r = await fetch(`${LIVE}/media/sp-archive/${k}/${id}.${e}`), a = await r.arrayBuffer(); if (!r.ok || !/^image/.test(r.headers.get("content-type") || "") || a.byteLength < 2000) bad.push(k + "/" + id + ":" + r.status); sum += a.byteLength; } catch (x) { bad.push(k + "/" + id + ":" + x); } }));
   say(`архив: проверено 648, плохих ${bad.length} ${bad.slice(0, 20).join(" ")}, всего ${Math.round(sum / 1e6)} МБ`); }
