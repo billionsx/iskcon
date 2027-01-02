@@ -1,35 +1,45 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import ct14 from "./ct14.json";
-import ct08 from "./ct08-catalogue.json";
-
-export type ArchivePhoto = { id:string; width:number; height:number; year:string; place:string; author:string; source:string; indexLine:number; };
-// The archive is open in EN/RU; keep the other approved local translations ready without opening those routes.
-export type Localized = Readonly<Record<"en"|"ru"|"hi"|"bn",string>>;
-export type ArchiveGroup = { id:string; first:number; last:number; place:Localized; author:Localized; year:string; datePrecision:"year"; sourceScope:"series-range"; indexLine:number; showExistingRightsCredit:boolean; photos:readonly ArchivePhoto[] };
-export type Photo = ArchivePhoto & { group:string };
-export const CT14:ArchiveGroup = { id:"ct14",first:1,last:216,place:{en:"New York",ru:"Нью‑Йорк",hi:"न्यूयॉर्क",bn:"নিউ ইয়র্ক"},author:{en:"Visakha",ru:"Вишакха",hi:"विशाखा",bn:"বিশাখা"},year:"1976",datePrecision:"year",sourceScope:"series-range",indexLine:48,showExistingRightsCredit:true,photos:ct14 };
-// CT08 contains catalogue claims and two derivative metadata generations, NOT a confirmed inventory.
-// This PR proposes cut2 geometry. Claude checks all 606 objects and generation before integration/release.
-export const CT08_CATALOGUE = ct08;
-export function validatePendingCT08(){
- if(ct08.availability!=="unverified"||ct08.rights!=="unverified"||ct08.journal.row!==21||ct08.series!=="CT08"||ct08.date.precision!=="year"||ct08.date.scope!=="series-range"||ct08.place.scope!=="series-range"||ct08.photographer.scope!=="series-range"||ct08.date.value!=="1976"||ct08.place.value!=="Paris"||ct08.photographer.value!=="Murali Vadana"||ct08.records.length!==202||ct08.count!==202) throw Error("Invalid CT08 pending catalogue");
- ct08.records.forEach((p,i)=>{
-  if(p.id!=="ct08-"+String(i+7).padStart(3,"0")||!p.source.endsWith("/"+p.id.toUpperCase()+".JPG")||!/^https:\/\/vanimedia\.org\/w\/images\//.test(p.source)||!(/^[a-f0-9]{40}$/.test(p.sourceSha1))||![p.sourceWidth,p.sourceHeight,p.sourceBytes,...Object.values(p.have),...Object.values(p.cut2)].every(n=>Number.isInteger(n)&&n>0))throw Error("Invalid CT08 pending record");
- });
+export type Fact = {year:string;place:string;placeRu:string;author:string;authorRu:string;journalRow:number|null};
+type Row = [number,number,number,number,number,string,number];
+export type Roll = {film:string;groups:Fact[];rows:Row[]};
+export type Photo = {id:string;film:string;width:number;height:number;sourceWidth:number;sourceHeight:number;source:string;fact:Fact};
+const counts:Record<string,number> = {"ct01":100,"ct02":102,"ct03":99,"ct04":189,"ct05":197,"ct06":217,"ct07":170,"ct08":222,"ct09":216,"ct10":210,"ct11":216,"ct12":225,"ct13":211,"ct14":216,"ct15":215,"ct16":202,"ct17":201,"ct18":200,"ct19":216,"ct20":219,"ct21":213,"ct22":212,"ct23":216,"ct24":218,"ct25":219,"ct26":203,"ct27":201,"ct28":218,"ct29":216,"ct30":216,"ct31":193,"ct32":213,"ct33":219,"ct34":216,"ct35":222,"ct36":200,"ct37":220,"ct38":213,"ct39":213,"ct40":63,"ct41":216,"ct42":214,"ct43":205,"ct44":191,"ct45":195,"ct46":209,"ct47":205,"ct48":216,"ct49":216,"ct50":207,"ct51":157,"ct52":191,"ct53":202,"ct54":147,"ct55":213,"ct60":209};
+const exclude = new Set(["ct03-044","ct04-036","ct04-037","ct04-038","ct04-039","ct04-147"]);
+export const code=(film:string,n:number)=>film+"-"+String(n).padStart(3,"0");
+export function photoOf(roll:Roll,row:Row):Photo{
+ const [n,width,height,sourceWidth,sourceHeight,source,gid]=row;
+ return {id:code(roll.film,n),film:roll.film,width,height,sourceWidth,sourceHeight,source,fact:roll.groups[gid]};
 }
-export function compileCatalogue(groups:readonly ArchiveGroup[]){
- const photos:Photo[]=[],ids=new Set<string>(),groupIds=new Set<string>();
- if(!groups.length)throw Error("Empty photo archive");
- for(const group of groups){
-  const {id,first,last,place,author,year,indexLine}=group;
-  if(!/^ct\d{2,3}$/.test(id)||groupIds.has(id)||!Number.isInteger(first)||!Number.isInteger(last)||first<1||last>999||first>last||group.photos.length!==last-first+1||group.datePrecision!=="year"||group.sourceScope!=="series-range"||!/^\d{4}$/.test(year)||!["en","ru","hi","bn"].every(l=>place[l as keyof Localized]&&author[l as keyof Localized])||!Number.isInteger(indexLine)||indexLine<1)throw Error("Invalid archive group");
-  groupIds.add(id);
-  group.photos.forEach((p,i)=>{
-   if(p.id!==id+"-"+String(first+i).padStart(3,"0")||ids.has(p.id)||!Number.isInteger(p.width)||p.width<=0||!Number.isInteger(p.height)||p.height<=0||p.year!==year||p.place!==place.en||p.indexLine!==indexLine||p.author!==author.en||!p.source.startsWith("https://vanimedia.org/w/images/")||!p.source.endsWith("/"+p.id.toUpperCase()+".JPG"))throw Error("Invalid archive photograph");
-   ids.add(p.id);photos.push({...p,group:id});
-  });
+export function readRolls(root:string):Roll[]{
+ const dir=join(root,"rolls"), names=readdirSync(dir).filter(n=>/^ct\d{2}\.json$/.test(n)).sort();
+ if(names.length!==56)throw Error("Incomplete archive rolls");
+ const rolls:Roll[]=[],ids=new Set<string>();
+ for(const name of names){
+  const roll=JSON.parse(readFileSync(join(dir,name),"utf8")) as Roll;
+  if(name!==roll.film+".json"||!counts[roll.film]||roll.rows.length!==counts[roll.film]||!roll.groups.length)throw Error("Invalid roll "+name);
+  for(const g of roll.groups){
+   if(![g.year,g.place,g.placeRu,g.author,g.authorRu].every(x=>typeof x==="string")||g.year&&!/^\d{4}$/.test(g.year)||!!g.place!==!!g.placeRu||!!g.author!==!!g.authorRu||g.journalRow!==null&&(!Number.isInteger(g.journalRow)||g.journalRow<1)||g.journalRow===null&&(g.year||g.place||g.author))throw Error("Invalid journal group "+name);
+  }
+  let last=0;
+  for(const row of roll.rows){
+   if(row.length!==7)throw Error("Invalid roll row");
+   const p=photoOf(roll,row),[n,w,h,sw,sh,source,gid]=row;
+   if(![n,w,h,sw,sh,gid].every(Number.isInteger)||n<=last||n>999||w<=0||h<=0||sw<w||sh<h||gid<0||gid>=roll.groups.length||exclude.has(p.id)||ids.has(p.id)||!/^https:\/\/vanimedia\.org\/w\/images\//.test(source)||!source.endsWith("/"+p.id.toUpperCase()+".JPG"))throw Error("Invalid photo "+p.id);
+   ids.add(p.id);last=n;
+  }
+  rolls.push(roll);
  }
- return {groups,photos};
+ if(ids.size!==11140||!ids.has("ct33-015"))throw Error("Wrong archive total");
+ const first=rolls.find(r=>r.film==="ct14")!;
+ for(let i=0;i<ct14.length;i++){
+  const p=photoOf(first,first.rows[i]),old=ct14[i];
+  if(p.id!==old.id||p.width!==old.width||p.height!==old.height||p.source!==old.source||p.fact.year!==old.year||p.fact.place!==old.place||p.fact.author!==old.author||p.fact.journalRow!==old.indexLine)throw Error("CT14 regression "+old.id);
+ }
+ return [first,...rolls.filter(r=>r!==first)];
 }
-export const CT08:ArchiveGroup = {id:"ct08",first:7,last:208,place:{en:"Paris",ru:"Париж",hi:"पेरिस",bn:"প্যারিস"},author:{en:"Murali Vadana",ru:"Мурали Вадана",hi:"मुरली वदन",bn:"মুরলী বদন"},year:"1976",datePrecision:"year",sourceScope:"series-range",indexLine:21,showExistingRightsCredit:false,photos:ct08.records.map(p=>({id:p.id,width:p.cut2.width,height:p.cut2.height,year:"1976",place:"Paris",author:"Murali Vadana",source:p.source,indexLine:21}))};
-// Both groups are candidates on this branch. No runtime admission or external loading.
-export const publishedCatalogue=()=>compileCatalogue([CT14,CT08]);
+export function compileCatalogue(root:string){
+ const rolls=readRolls(root);
+ return {rolls,total:rolls.reduce((n,r)=>n+r.rows.length,0),first:rolls[0].rows.slice(0,12).map(row=>photoOf(rolls[0],row))};
+}
