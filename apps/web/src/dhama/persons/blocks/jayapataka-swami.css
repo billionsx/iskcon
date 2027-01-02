@@ -203,5 +203,4 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 @media (min-width: 735px) { .jp-bro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12) var(--sp-16); } .jp-bro > :first-child { grid-column: 1 / -1; } }
 
 /* ── летопись ── вид: ../landing.css, pl-life ── */
-.pl-life .jp-pl::after { content: ""; position: absolute; inset: -14px -8px; }
 #jp-place ul { list-style: none; margin: var(--sp-2) 0 0; padding: 0; } #jp-place li { padding-block: var(--sp-1); text-wrap: pretty; } #jp-place li small { color: var(--ink-2); display: block; }
