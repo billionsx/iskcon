@@ -24,7 +24,7 @@ const book = (c: Ctx, k: string, href?: string) => {
   return `<footer class="tv-by">${href ? `<a class="pl-src-go" href="${esc(near(c.lang, href))}">${inner}</a>` : sourced(c, k, inner)}</footer>`;
 };
 
-interface Part { id: string; name: Words; text: Words; ref: Words; url: string; media: string; at: [number, number, number] }
+interface Part { id: string; name: Words; text: Words; ref: Words; url: string; media: string }
 interface Shot { id: string; w: number; h: number; tone: string; date: string; ru: string; en: string; author: string; license: string; licenseUrl: string; page: string }
 const SHOTS = photosData as Shot[];
 
@@ -49,7 +49,7 @@ export const blocks: Record<string, Block> = {
   /** Осмотр: часть храма выбрана в списке, кадр подходит к ней. */
   "pl-tv-look": (c, s) => {
     const parts = own<Part[]>(s, "parts");
-    return `<div class="wrap">${head(c, s)}<div class="tv-look" data-at=""><div class="tv-stage"><div class="tv-model" hidden></div>${picture(c, s.media!, "(max-width: 734px) 180vw, 1240px", { cls: "tv-shot on" })}${parts.map((p) => `<div class="tv-shot" data-part="${p.id}" style="--x:${p.at[0]}%;--y:${p.at[1]}%;--z:${p.at[2]}">${picture(c, p.media, "(max-width: 734px) 220vw, 1600px")}</div>`).join("")}</div><div class="tv-parts">${parts.map((p) => `<details name="tv-part" data-part="${p.id}"><summary><i class="pl-plus" aria-hidden="true"></i><b>${w(c, p.name)}</b></summary><div><p>${w(c, p.text)}</p>${from(c, p.ref, p.url)}</div></details>`).join("")}</div></div></div>`;
+    return `<div class="wrap">${head(c, s)}<div class="tv-look" data-at=""><div class="tv-stage"><div class="tv-model" hidden></div>${picture(c, s.media!, "(max-width: 734px) 180vw, 1240px", { cls: "tv-shot on" })}${parts.map((p) => `<div class="tv-shot" data-part="${p.id}">${picture(c, p.media, "(max-width: 734px) 120vw, 980px")}</div>`).join("")}</div><div class="tv-parts">${parts.map((p) => `<details name="tv-part" data-part="${p.id}"><summary><i class="pl-plus" aria-hidden="true"></i><b>${w(c, p.name)}</b></summary><div><p>${w(c, p.text)}</p>${from(c, p.ref, p.url)}</div></details>`).join("")}</div></div></div>`;
   },
 
   /** Предсказание: стих за стихом загорается под пальцем, последний стоит один. */

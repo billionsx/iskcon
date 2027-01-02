@@ -40,9 +40,13 @@
   },
   "media": "look",
   "pics": [
-   "hero",
-   "film-19",
-   "film-26"
+   "near-chakra",
+   "near-kalash",
+   "near-dome",
+   "near-chatri",
+   "near-east",
+   "near-west",
+   "near-door"
   ],
   "own": {
    "tab": {
@@ -65,12 +69,7 @@
       "ru": "ISKCON News · 11 февраля 2018 года"
      },
      "url": "https://iskcondesiretree.com/profiles/blogs/final-two-chakras-installed-atop-tovp-in-grand-ceremony",
-     "media": "hero",
-     "at": [
-      51.5,
-      18,
-      2.6
-     ]
+     "media": "near-chakra"
     },
     {
      "id": "kalash",
@@ -87,12 +86,7 @@
       "ru": "TOVP · 2 августа 2016 года"
      },
      "url": "https://tovp.org/construction/tovp-kalashes/",
-     "media": "hero",
-     "at": [
-      52,
-      31,
-      2.1
-     ]
+     "media": "near-kalash"
     },
     {
      "id": "dome",
@@ -109,12 +103,7 @@
       "ru": "TOVP · 11 октября 2012 года и 27 апреля 2015 года"
      },
      "url": "https://tovp.org/construction/main-dome-update/",
-     "media": "hero",
-     "at": [
-      52,
-      62,
-      1.25
-     ]
+     "media": "near-dome"
     },
     {
      "id": "chatri",
@@ -131,12 +120,7 @@
       "ru": "TOVP · 2016 год"
      },
      "url": "https://tovp.org/?p=37217",
-     "media": "film-19",
-     "at": [
-      39,
-      62,
-      2.3
-     ]
+     "media": "near-chatri"
     },
     {
      "id": "east",
@@ -153,12 +137,7 @@
       "ru": "TOVP · 12 ноября 2024 года"
      },
      "url": "https://tovp.org/construction/presenting-the-nrsimhadeva-wing-a-wonder-to-behold",
-     "media": "look",
-     "at": [
-      74,
-      62,
-      2.4
-     ]
+     "media": "near-east"
     },
     {
      "id": "west",
@@ -175,12 +154,7 @@
       "ru": "TOVP · сведения для печати · январь 2027 года"
      },
      "url": "https://cdn.tovp.org/wp-content/uploads/2027/01/tovp-media-press-kit-features.pdf",
-     "media": "film-19",
-     "at": [
-      17,
-      58,
-      2
-     ]
+     "media": "near-west"
     },
     {
      "id": "door",
@@ -197,12 +171,7 @@
       "ru": "Material Religions · 30 сентября 2014 года"
      },
      "url": "https://materialreligions.blogspot.com/2014/09/the-temple-of-vedic-planetarium-as.html",
-     "media": "look",
-     "at": [
-      45,
-      92,
-      2.2
-     ]
+     "media": "near-door"
     }
    ]
   }

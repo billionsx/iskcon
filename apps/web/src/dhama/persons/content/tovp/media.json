@@ -1,8 +1,79 @@
 {
+ "near-chakra": {
+  "kind": "image",
+  "w": 1128,
+  "h": 1122,
+  "real": 1128,
+  "alt": {
+   "en": "The cakra and the flag above the main dome",
+   "ru": "Чакра и флаг над главным куполом"
+  }
+ },
+ "near-kalash": {
+  "kind": "image",
+  "w": 1474,
+  "h": 1469,
+  "real": 1474,
+  "alt": {
+   "en": "The kalaśa of the main dome",
+   "ru": "Калаш главного купола"
+  }
+ },
+ "near-dome": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1921,
+  "real": 1920,
+  "alt": {
+   "en": "The main dome: blue tile, golden ribs and stars",
+   "ru": "Главный купол: голубая плитка, золотые рёбра и звёзды"
+  }
+ },
+ "near-chatri": {
+  "kind": "image",
+  "w": 1265,
+  "h": 1264,
+  "real": 1265,
+  "alt": {
+   "en": "A chatri tower at the corner of the main building, 2019",
+   "ru": "Башня чатри на углу главного здания, 2019 год"
+  }
+ },
+ "near-east": {
+  "kind": "image",
+  "w": 1360,
+  "h": 1350,
+  "real": 1360,
+  "alt": {
+   "en": "The dome of the east wing",
+   "ru": "Купол восточного крыла"
+  }
+ },
+ "near-west": {
+  "kind": "image",
+  "w": 1265,
+  "h": 1264,
+  "real": 1265,
+  "alt": {
+   "en": "The dome of the west wing, 2019",
+   "ru": "Купол западного крыла, 2019 год"
+  }
+ },
+ "near-door": {
+  "kind": "image",
+  "w": 1200,
+  "h": 1200,
+  "real": 1200,
+  "alt": {
+   "en": "The portico of the south entrance, 2023",
+   "ru": "Портик южного входа, 2023 год"
+  }
+ },
  "hero": {
   "kind": "image",
   "w": 1920,
   "h": 2401,
+  "real": 1920,
   "alt": {
    "en": "The main dome of the Temple of the Vedic Planetarium: blue tile, golden ribs, the kalaśa, the cakra and the flag",
    "ru": "Главный купол Храма Ведического Планетария: голубая плитка, золотые рёбра, калаш, чакра и флаг"
@@ -12,6 +83,7 @@
   "kind": "image",
   "w": 1920,
   "h": 840,
+  "real": 1920,
   "alt": {
    "en": "The south façade of the temple: three domes and the chatri towers",
    "ru": "Южный фасад храма: три купола и башни чатри"
@@ -21,6 +93,7 @@
   "kind": "image",
   "w": 1920,
   "h": 1073,
+  "real": 1920,
   "alt": {
    "en": "The temple in scaffolding, 2017",
    "ru": "Храм в строительных лесах, 2017 год"
@@ -30,6 +103,7 @@
   "kind": "image",
   "w": 1920,
   "h": 1189,
+  "real": 1920,
   "alt": {
    "en": "The temple in January 2019: tile climbs the main dome",
    "ru": "Храм в январе 2019 года: плитка поднимается по главному куполу"
@@ -39,6 +113,7 @@
   "kind": "image",
   "w": 1536,
   "h": 1024,
+  "real": 1536,
   "alt": {
    "en": "The domes of the temple in the haze above the Gaṅgā",
    "ru": "Купола храма в дымке над Гангой"
@@ -48,6 +123,7 @@
   "kind": "image",
   "w": 1920,
   "h": 980,
+  "real": 1920,
   "alt": {
    "en": "The south façade, March 2023",
    "ru": "Южный фасад храма, март 2023 года"
@@ -57,6 +133,7 @@
   "kind": "image",
   "w": 1152,
   "h": 975,
+  "real": 1152,
   "alt": {
    "en": "The temple beyond the Puṣpa-samādhi of Śrīla Prabhupāda",
    "ru": "Храм за Пушпа-самадхи Шрилы Прабхупады"
@@ -66,6 +143,7 @@
   "kind": "image",
   "w": 1920,
   "h": 1152,
+  "real": 1920,
   "alt": {
    "en": "The temple beyond the garden trees",
    "ru": "Храм за деревьями сада"
@@ -75,6 +153,7 @@
   "kind": "image",
   "w": 1800,
   "h": 1212,
+  "real": 1800,
   "alt": {
    "en": "The first model of the temple, Calcutta, 1971",
    "ru": "Первый макет храма в калькуттском храме ИСККОН, 1971 год"
@@ -84,6 +163,7 @@
   "kind": "image",
   "w": 930,
   "h": 1406,
+  "real": 930,
   "alt": {
    "en": "Śrīla Prabhupāda and devotees at the foundation of the temple, 29 February 1972",
    "ru": "Шрила Прабхупада и преданные у основания храма, 29 февраля 1972 года"
@@ -93,6 +173,7 @@
   "kind": "image",
   "w": 920,
   "h": 1406,
+  "real": 920,
   "alt": {
    "en": "Śrīla Prabhupāda on the ladder leading down to the foundation",
    "ru": "Шрила Прабхупада на лестнице, которая ведёт к основанию храма"
@@ -102,6 +183,7 @@
   "kind": "image",
   "w": 1920,
   "h": 1792,
+  "real": 1920,
   "alt": {
    "en": "The temple above the river",
    "ru": "Храм над рекой"
@@ -111,6 +193,7 @@
   "kind": "image",
   "w": 1920,
   "h": 3154,
+  "real": 1920,
   "alt": {
    "en": "Sunset over the Gaṅgā from the colonnade of the temple",
    "ru": "Закат над Гангой с колоннады храма"
@@ -120,6 +203,7 @@
   "kind": "image",
   "w": 1920,
   "h": 3413,
+  "real": 1920,
   "alt": {
    "en": "Śrī Nṛsiṁhadeva in Māyāpur during ārati",
    "ru": "Шри Нрисимхадева в Маяпуре во время арати"

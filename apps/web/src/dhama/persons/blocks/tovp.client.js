@@ -26,7 +26,7 @@
   const full = document.querySelector(".tv-full");
   if (full) {
     const open = full.querySelector(".tv-open"), body = full.querySelector(".tv-full-in"), chips = full.querySelector(".tv-chips"), list = full.querySelector(".tv-list"), ask = full.querySelector("input"); let all = [], year = "";
-    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ё/g, "е");
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ё/g, "е").replace(/chakra/g, "cakra").replace(/kalash/g, "kalas");
     const say = (d, long) => { const [y, m, n] = d.split("-").map(Number), o = n ? { day: "numeric", month: "long" } : m ? { month: "long" } : null, t = o ? new Intl.DateTimeFormat(loc, { timeZone: "UTC", ...o }).format(Date.UTC(y, m - 1, n || 1)) : ""; return (t ? t[0].toUpperCase() + t.slice(1) + (long ? " " + y : "") : String(y)); };
     const draw = () => { const q = plain(ask.value.trim()), rows = q ? all.filter((x) => x.q.includes(q)) : all.filter((x) => x.d.startsWith(year)); list.innerHTML = rows.length ? rows.map((x) => `<li><p class="tv-day"><a class="pl-src-go" href="${esc(x.u)}" target="_blank" rel="noopener">${say(x.d, !!q)}</a></p><p>${esc(x.t)}</p></li>`).join("") : `<li><p></p><p>${esc(full.dataset.none)}</p></li>`; chips.hidden = !!q; };
     open.addEventListener("click", async () => { open.disabled = true; try { all = (await (await fetch(full.dataset.src)).json()).map(([d, , t, s, u]) => ({ d, t, u, q: plain(d + " " + t + " " + s) })); } catch { open.disabled = false; return; }

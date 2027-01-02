@@ -42,14 +42,15 @@
 .tv-shot img { object-fit: cover; }
 .tv-shot { opacity: 0; transition: opacity .5s var(--curve); }
 .tv-shot.on { opacity: 1; }
-.tv-shot[data-part] img { object-position: var(--x) var(--y); transform-origin: var(--x) var(--y); transform: scale(calc(1 + (var(--z) - 1) * .45)); transition: transform 1.2s var(--soft); }
-.tv-shot[data-part].on img { transform: scale(var(--z)); }
+.tv-shot[data-part] img { transform: scale(1.06); transition: transform 1.2s var(--soft); }
+.tv-shot[data-part].on img { transform: none; }
 .tv-model { position: absolute; inset: 0; z-index: 2; }
 .tv-parts { display: grid; gap: var(--sp-2); align-content: start; }
 .tv-parts details { border-radius: var(--radius-s); background: var(--ground-2); }
 .tv-parts summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-3); }
 .tv-parts b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .tv-parts details > div { padding: 0 var(--sp-5) var(--sp-5); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+@media (max-width: 734px) { .tv-parts details[open] { order: -1; } }
 @media (min-width: 735px) { .tv-stage { aspect-ratio: 16 / 10; } .tv-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1069px) { .tv-look { grid-template-columns: 320px minmax(0, 1fr); align-items: start; } .tv-stage { order: 2; aspect-ratio: auto; height: 600px; position: sticky; top: 120px; } .tv-parts { grid-template-columns: minmax(0, 1fr); } }
 
@@ -181,6 +182,7 @@
 .tv-film-year { font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; }
 .tv-film .tv-tell { margin-top: var(--sp-2); } .tv-film-date { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: var(--sp-2); }
 @media (min-width: 735px) { .tv-film-pic { aspect-ratio: 16 / 9; max-height: 62svh; } .tv-film ol { min-height: 140px; } .tv-film li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-8); } .tv-film-year { grid-row: 1 / span 2; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); } }
+@media (min-width: 735px) and (max-width: 1068px) and (orientation: portrait) { .tv-film-pic { aspect-ratio: 1 / 1; } }
 @media (min-width: 1069px) { .tv-film-in { padding-inline: var(--col-side); } }
 
 /* ── хронология ── */
@@ -207,7 +209,7 @@
 .tv-left span { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: var(--sp-2); }
 .tv-was { margin: var(--sp-content) auto 0; max-width: 620px; border-block: 1px solid var(--line); }
 .tv-was summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } .tv-was summary b { font-weight: 600; }
-.tv-was ol { padding-bottom: var(--sp-5); } .tv-was li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); padding: var(--sp-2) 0; } .tv-was li b { font-weight: 400; font-size: var(--t-body); letter-spacing: var(--k-body); line-height: var(--l-body); } .tv-was li a { font-size: var(--t-note); letter-spacing: var(--k-note); line-height: var(--l-note); color: var(--ink-2); text-align: right; }
+.tv-was ol { padding-bottom: var(--sp-5); } .tv-was li .pl-src-go { position: relative; } .tv-was li .pl-src-go::after { content: ""; position: absolute; inset: -14px 0; } .tv-was li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); padding: var(--sp-2) 0; } .tv-was li b { font-weight: 400; font-size: var(--t-body); letter-spacing: var(--k-body); line-height: var(--l-body); } .tv-was li a { font-size: var(--t-note); letter-spacing: var(--k-note); line-height: var(--l-note); color: var(--ink-2); text-align: right; }
 
 /* ── место ── */
 .tv-place { display: grid; gap: var(--sp-item); } .tv-place figure > div { aspect-ratio: 4 / 5; } .tv-place figure img { object-position: 50% 62%; }
