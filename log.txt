@@ -1,0 +1,13 @@
+
+══ /lineage 390 · экранов 49.0 · находок 1 · 64 с
+  пустота: 1
+    после «mds-pin.mds-earth > mds-pin.mds-earth» ×1 | 301 точек, дальше «dāsa» [снизу ; сверху mds-scene:60; внутри mds-words=197 mds-head=96 SPAN=34 SPAN=34]
+
+══ /everyone 390 · экранов 16.2 · находок 0 · 20 с
+
+══ /parampara-chronology 390 · экранов 13.7 · находок 1 · 16 с
+  нет поля у края: 1
+    chr > H1 ×1 | The chronology of the paramparā
+  окно place-puri: 93…664 из 664
+
+══ /bhaktivinoda 390 · экранов 59.2 · находок 0 · 61 с
