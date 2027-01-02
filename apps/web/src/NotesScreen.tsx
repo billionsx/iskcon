@@ -247,7 +247,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
 
 function Empty({ onNew }: { onNew: () => void }) {
   return (
-    <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 40px 64px" }}>
+    <div data-lib-empty={LIB ? "" : undefined} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 40px 64px" }}>
       <span style={{ display: "grid", placeItems: "center", width: 72, height: 72, borderRadius: "50%", background: "rgba(120,120,128,0.12)", color: INK3 }}><NotesGlyph size={34} /></span>
       <h2 style={{ margin: "20px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Заметок пока нет")}</h2>
       <p style={{ margin: "8px 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", lineHeight: 1.5, color: INK2, maxWidth: 320 }}>{tx("Услышали мысль в лекции, увидели даршан, прочли стих, что коснулся сердца — запишите. Из любой карточки, плеера и книги можно сохранить «В заметки».")}</p>

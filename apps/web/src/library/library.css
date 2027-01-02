@@ -129,6 +129,8 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 
   /* избранное и заметки: колонка по центру поля, стрелка «Назад» не нужна, разделы стоят слева */
   .rd-tab > div:not([class]) { width: 100%; max-width: 760px; margin-inline: auto; }
+  /* Пустое состояние не растягиваем на высокий планшет: высота поля как на 390×844 (844 − 100 px двух строк сайта). */
+  .lib .rd-tab > [data-lib-empty] { max-block-size: 744px; }
 
   /* страница книги: карточка слева, вкладки и текст справа */
   .bk { min-height: 100%; }
