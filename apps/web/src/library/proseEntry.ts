@@ -1,6 +1,5 @@
 import { useEffect, useRef, type MutableRefObject, type RefObject } from "react";
-import { LIB, LANG, baseOf, offBase } from "../i18n";
-import { parseBookPath, verseSeg } from "../bookPath";
+import { LIB, LANG } from "../i18n";
 import { libraryReadingNamespace, readingEdition } from "./readingScope";
 import { rememberNavState } from "../nav";
 
@@ -22,99 +21,11 @@ function valid(value: unknown, work: string, chapter: string, href: string, rev:
     finite(a.width) && a.width > 0 && finite(a.height) && a.height > 0 && finite(a.scrollHeight) && a.scrollHeight >= a.height && finite(a.top) && a.top >= 0 && finite(a.frac) && a.frac >= 0 && a.frac <= 1 &&
     (a.block === null || typeof a.block === "string" && (kind !== "chapter" ? /^\d+$/.test(a.block) : !!a.block && a.block.length <= 128)) && finite(a.within) && a.within >= 0 && a.within <= 1;
 }
-/* Explicit native language departure: WebKit can reload on Back with no history.state.
- * Reserve only the already confirmed source entry's Navigation API key, never a path-only lookup.
- * Bounded tab-local geometry only; no text, account lookup, or cross-language position transfer. */
-const NATIVE_KEY = "mdb:iol:verse-native-history:v1";
-const NATIVE_TTL = 30 * 60_000;
-const NATIVE_LIMIT = 8;
-type NativeEntry = { key: string; at: number; snapshot: ProseEntry };
-const armedNative = new Map<string, number>();
-function nativeKey(): string | null {
-  try {
-    const nav = (window as Window & { navigation?: { currentEntry?: { key?: unknown } } }).navigation;
-    const k = nav?.currentEntry?.key;
-    return typeof k === "string" && k.length > 0 && k.length <= 256 ? k : null;
-  } catch { return null; }
-}
-function coldBack(): boolean {
-  try { return (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward"; }
-  catch { return false; }
-}
-function readNative(): NativeEntry[] {
-  try {
-    const raw = sessionStorage.getItem(NATIVE_KEY); if (!raw) return [];
-    const records: unknown = JSON.parse(raw), now = Date.now();
-    if (!Array.isArray(records)) return [];
-    return records.filter((r): r is NativeEntry => !!r && typeof r.key === "string" && !!r.key && r.key.length <= 256 &&
-      finite(r.at) && now >= r.at && now - r.at < NATIVE_TTL && !!r.snapshot && typeof r.snapshot === "object").slice(0, NATIVE_LIMIT);
-  } catch { return []; }
-}
-function writeNative(records: NativeEntry[]): boolean {
-  try { if (records.length) sessionStorage.setItem(NATIVE_KEY, JSON.stringify(records.slice(0, NATIVE_LIMIT))); else sessionStorage.removeItem(NATIVE_KEY); return true; }
-  catch { return false; }
-}
-function discardNative(key: string) {
-  armedNative.delete(key);
-  const records = readNative(); if (records.some(r => r.key === key)) writeNative(records.filter(r => r.key !== key));
-}
-function loadNativeVerse(work: string, ref: string, href: string, rev: string): ProseEntry | null {
-  const key = nativeKey(); if (!key) return null;
-  const record = readNative().find(r => r.key === key);
-  if (!record) return null;
-  if (location.search || !valid(record.snapshot, work, ref, href, rev, "verse")) { discardNative(key); return null; }
-  if (!coldBack()) { if (!armedNative.has(key)) discardNative(key); return null; }
-  armedNative.set(key, record.at);
-  return record.snapshot;
-}
-function refreshNativeVerse(snapshot: ProseEntry, key: string | null) {
-  if (!key) return;
-  const at = armedNative.get(key); if (at === undefined) return;
-  const records = readNative(), i = records.findIndex(r => r.key === key);
-  // Never delete another document's record during its predecessor's pagehide.
-  if (i < 0 || records[i].at !== at || !valid(records[i].snapshot, snapshot.work, snapshot.chapter, snapshot.href, snapshot.rev, "verse")) { armedNative.delete(key); return; }
-  records[i] = { ...records[i], snapshot }; // original expiry is not extended by scroll.
-  writeNative(records);
-}
-
-/** Existing note-origin return is authoritative, including when a native reservation exists. */
-export function discardNativeVerseForNoteReturn() { const key = nativeKey(); if (LIB && key) discardNative(key); }
-
-/** The existing library language link remains native; only an explicit, confirmed same-verse departure may arm the source entry. */
-export function rememberVerseLanguage(e: MouseEvent, capture?: () => void): false {
-  if (!LIB || !capture || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || location.hash || location.search) return false;
-  const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[hreflang]") : null;
-  const to = LANG === "en" ? "ru" : "en", key = nativeKey();
-  if (!key || !a || a.hreflang !== to || (a.target && a.target !== "_self") || a.hasAttribute("download")) return false;
-  try {
-    const path = location.pathname, parsed = parseBookPath(path), url = new URL(a.href);
-    if (!parsed?.target.chapter || !parsed.target.verse || url.origin !== location.origin || url.pathname !== baseOf(to) + offBase(path) || url.hash || url.search) return false;
-    const box = document.querySelector<HTMLElement>("main.lib-main [data-reader-layer=verse] .rd-verse > [data-read-scroll][data-verse-ref]");
-    const ref = box?.dataset.verseRef, rev = readingEdition(parsed.work);
-    if (!box || !ref || verseSeg(ref) !== parsed.target.verse || !rev || !box.clientHeight || !box.clientWidth) return false;
-    capture();
-    const snapshot = window.history.state?.[stateKey("verse")];
-    if (!valid(snapshot, parsed.work, ref, path, rev, "verse") || snapshot.top !== Math.max(0, Math.min(box.scrollHeight - box.clientHeight, box.scrollTop)) ||
-        snapshot.width !== box.clientWidth || snapshot.height !== box.clientHeight || snapshot.scrollHeight !== box.scrollHeight) return false;
-    const at = Date.now(), records = [{ key, at, snapshot }, ...readNative().filter(r => r.key !== key)];
-    if (writeNative(records)) armedNative.set(key, at);
-  } catch { /* unavailable storage or navigation API: no alternate lookup */ }
-  return false;
-}
-
 /** Browser Back/Forward is a particular entry, distinct from the book's overall last-read location. No text is retained. */
 function loadEntry(kind: EntryKind, work: string, chapter: string, href: string): ProseEntry | null {
   if (!LIB || !current(href) || (kind === "verse" && window.location.hash)) return null;
   const rev = readingEdition(work), stored = window.history.state?.[stateKey(kind)];
-  if (!rev) return null;
-  const confirmed = valid(stored, work, chapter, href, rev, kind);
-  if (kind === "verse") {
-    // A present invalid state is a veto; a missing state may use only the exact cold Back entry key.
-    if (stored != null && !confirmed) { const key = nativeKey(); if (key) discardNative(key); return null; }
-    const native = loadNativeVerse(work, chapter, href, rev);
-    if (!confirmed) return native;
-  }
-  if (!valid(stored, work, chapter, href, rev, kind)) return null;
+  if (!rev || !valid(stored, work, chapter, href, rev, kind)) return null;
   const newer = entries.get(stored.token);
   return valid(newer, work, chapter, href, rev, kind) ? newer : stored;
 }
@@ -146,17 +57,10 @@ function useEntryPosition(kind: EntryKind, o: EntryPositionOptions): void {
     const box = node.current, rev = readingEdition(work), scope = libraryReadingNamespace();
     if (!LIB || !ready || !box || !rev || !scope) return;
     let latest: ProseEntry | null = null, lastWrite = 0, timer = 0, lastSerialized = "", token: string | null = null, appIndex: number | null = null;
-    // WebKit may already expose the destination key during outgoing pagehide, with the old document/path still active.
-    let observedKey = kind === "verse" ? nativeKey() : null, observedIndex = window.history.state?.appIdx;
-    const sample = (observeKey = true) => {
+    const sample = () => {
       if (scope !== libraryReadingNamespace() || !restored.current || !current(href) || (kind === "prose" ? box.dataset.proseChapter : kind === "chapter" ? box.dataset.verseChapter : box.dataset.verseRef) !== chapter || (kind === "verse" && window.location.hash) || (layoutReady.current && !layoutReady.current()) || !box.clientHeight || !box.clientWidth) return;
       const stored = window.history.state?.[stateKey(kind)];
       appIndex = Number.isSafeInteger(window.history.state?.appIdx) ? window.history.state.appIdx : null;
-      if (kind === "verse" && observeKey && document.visibilityState !== "hidden") {
-        const activeKey = nativeKey();
-        if (!observedKey || activeKey === observedKey || appIndex !== observedIndex) observedKey = activeKey;
-        observedIndex = appIndex;
-      }
       if (valid(stored, work, chapter, href, rev, kind)) token = stored.token;
       if (!token) token = `${Date.now().toString(36)}-${(++serial).toString(36)}-${Math.random().toString(36).slice(2,10)}`;
       const max = Math.max(0, box.scrollHeight - box.clientHeight), top = Math.max(0, Math.min(max, box.scrollTop));
@@ -169,7 +73,6 @@ function useEntryPosition(kind: EntryKind, o: EntryPositionOptions): void {
       if (scope !== libraryReadingNamespace() || !latest || !current(href) || (kind === "verse" && window.location.hash) || (appIndex !== null && window.history.state?.appIdx !== appIndex)) return;
       const stored = window.history.state?.[stateKey(kind)];
       if (valid(stored, work, chapter, href, rev, kind) && stored.token !== latest.token) return;
-      if (kind === "verse") refreshNativeVerse(latest, observedKey);
       const raw = JSON.stringify(latest);
       if (raw === lastSerialized) return;
       rememberNavState({ [stateKey(kind)]: latest });
@@ -178,11 +81,10 @@ function useEntryPosition(kind: EntryKind, o: EntryPositionOptions): void {
     };
     const scroll = () => { sample(); if (!latest) return; if (Date.now() - lastWrite >= 450) flush(); else if (!timer) timer = window.setTimeout(flush, 450 - (Date.now() - lastWrite)); };
     const captureNow = () => { sample(); flush(); };
-    const captureHidden = () => { sample(false); flush(); };
-    const visibility = () => { if (document.visibilityState === "hidden") captureHidden(); };
+    const visibility = () => { if (document.visibilityState === "hidden") captureNow(); };
     capture.current = captureNow;
-    box.addEventListener("scroll", scroll, { passive: true }); window.addEventListener("pagehide", captureHidden); document.addEventListener("visibilitychange", visibility);
-    return () => { box.removeEventListener("scroll", scroll); window.removeEventListener("pagehide", captureHidden); document.removeEventListener("visibilitychange", visibility); flush(); if (capture.current === captureNow) capture.current = () => {}; };
+    box.addEventListener("scroll", scroll, { passive: true }); window.addEventListener("pagehide", captureNow); document.addEventListener("visibilitychange", visibility);
+    return () => { box.removeEventListener("scroll", scroll); window.removeEventListener("pagehide", captureNow); document.removeEventListener("visibilitychange", visibility); flush(); if (capture.current === captureNow) capture.current = () => {}; };
   }, [kind, work, chapter, href, node, ready, restored, capture]);
 }
 
