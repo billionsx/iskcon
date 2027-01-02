@@ -148,7 +148,7 @@ export const HOME_CARD: { name: Pair; say: Pair } = {
 /** Строка о странице внутри презентации, которая не из семи частей. */
 export const MOVEMENT_SAY: Pair = ["His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness, ISKCON, manifested the unprecedented wave of Gaurāṅga-līlā. Today ISKCON temples stand in nearly a hundred countries.", "Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного общества сознания Кришны, ИСККОН, проявил беспрецедентную волну Гауранга Лилы. Сегодня храмы ИСККОН стоят почти в ста странах."];
 /** Строка о странице ступеней: она стоит под заголовком и в карточке ссылки. */
-export const LEVELS_SAY: Pair = ["Mahābhāva is the highest expression of ecstatic love. Every stage of bhakti from śraddhā to mahābhāva, with the words of Śrī Caitanya-caritāmṛta.", "Махабхава — высшее проявление экстатической любви. Все ступени бхакти от шраддхи до махабхавы словами «Шри Чайтанья Чаритамриты»."];
+export const LEVELS_SAY: Pair = ["Mahābhāva is the highest expression of ecstatic love. Śrīmatī Rādhārāṇī manifests it, and for the sake of this love Kṛṣṇa came as Gaurāṅga Mahāprabhu.", "Махабхава — высшее проявление экстатической любви. Её являет Шримати Радхарани, и ради этой любви Кришна пришёл как Гауранга Махапрабху."];
 /** Строка о странице презентации по её адресу. */
 export const sayOf = (slug: string): Pair => DHAMA_PARTS.find((x) => x.slug === slug)?.say ?? (slug === LEVELS ? LEVELS_SAY : MOVEMENT_SAY);
 /** Заголовок вкладки и ссылки в поиске: имя страницы из меню, её заголовок и имя сайта. Один на воркер и на переходы внутри презентации. */
