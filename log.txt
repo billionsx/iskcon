@@ -1,0 +1,14 @@
+
+── /ru 820: движок закрылся (page.evaluate: Target page, context or browser has been closed), меряю ещё раз
+
+══ /ru 820 НЕ ОТКРЫЛАСЬ: page.evaluate: Target page, context or browser has been closed
+
+══ /ru/companions 820 · экранов 33.3 · находок 1 · 58 с
+  пустота: 1
+    после «ab.ab-tiles > BUTTON» ×1 | 465 точек, дальше ««Просто вспоминая имена всех этих вайшнавов, м» [снизу FIGURE:40; сверху mds-scene:92; внутри mds-scene.mds-tight=284 mds-river=284 DIV=57 SPAN=44]
+  окно place-puri: 296…884 из 1180
+
+══ /ru/jagannatha-das-babaji 820 · экранов 17.8 · находок 0 · 28 с
+  окно place-puri: 296…884 из 1180
+
+══ /ru/gaurakishora-das-babaji 820 · экранов 19.4 · находок 0 · 29 с
