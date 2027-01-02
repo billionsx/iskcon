@@ -116,17 +116,20 @@
   let back = null, closingRequested = false; const keepClose = () => { if (who.open && who.scrollHeight > who.clientHeight + 1) who.classList.add("long-card"); };
   if (typeof ResizeObserver === "function") { const cardSize = new ResizeObserver(keepClose); cardSize.observe(who); cardSize.observe($("#who-in")); }
   addEventListener("resize", keepClose);
-  const returnContext=()=>{const saved=history.state?.contextReturn,link=who.querySelector(".context-person");if(!saved||!link||!who.open)return;requestAnimationFrame(()=>{if(!who.open)return;link.focus({preventScroll:true});who.scrollTop=saved.scroll;});};const open = async (id) => {
+  const contextSelector=".context-person, .context-photo";
+  const returnContext=()=>{const saved=history.state?.contextReturn;if(!saved||!who.open||history.state?.cardId!==who.dataset.sp)return;
+    const link=typeof saved.href==="string"?[...who.querySelectorAll(contextSelector)].find(a=>a.getAttribute("href")===saved.href):who.querySelector(".context-person");
+    if(!link)return;requestAnimationFrame(()=>{if(!who.open||history.state?.cardId!==who.dataset.sp||!link.isConnected)return;link.focus({preventScroll:true});who.scrollTop=saved.scroll;});};const open = async (id) => {
     if (!await ready || parts().id!==id || !rowById.has(id)) return;
     const i=rowById.get(id),saved=history.state?.contextReturn;
     if(saved&&q.value!==saved.q){q.value=saved.q;await ask();if(parts().id!==id)return;}
     const row=[...document.querySelectorAll('[data-sp="'+id+'"]')].find(el=>el.getClientRects().length), box=row?.getBoundingClientRect();
     back=box&&box.bottom>0&&box.top<innerHeight?row:document.activeElement;who.dataset.sp=id;who.classList.remove("long-card");
-    const outside=!V.ids.includes(i)||(q.value.trim()?!find(q.value).includes(i):!row);
+    const outside=!V.ids.includes(i)||(q.value.trim()!==""&&!find(q.value).includes(i));
     $("#who-in").innerHTML=V.card(i,outside);
     if(!who.open)who.showModal();who.scrollTop=0;keepClose();returnContext();
   };
-  who.addEventListener("click",e=>{if(e.target.closest(".context-person")&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){try{history.replaceState({...history.state,contextReturn:{q:q.value,scroll:who.scrollTop}},"");}catch{}}});
+  who.addEventListener("click",e=>{const link=e.target.closest(contextSelector);if(link&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){try{history.replaceState({...history.state,contextReturn:{q:q.value,scroll:who.scrollTop,href:link.getAttribute("href")}},"");}catch{}}});
   addEventListener("pageshow",e=>{if(e.persisted)returnContext();});
   const hide = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); }, shut = () => {
     if (!who.open || who.classList.contains("bye") || closingRequested) return;

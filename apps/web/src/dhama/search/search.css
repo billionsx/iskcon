@@ -1,0 +1,22 @@
+/* Public search uses the site's typography, spacing and black ground. */
+.site-search{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-text);font-size:var(--t-body);line-height:var(--l-body);letter-spacing:var(--k-body);padding-top:calc(var(--bar) + env(safe-area-inset-top, 0px))}
+.site-search *{box-sizing:border-box}
+.site-search .search-hero{max-width:var(--max,980px);margin:0 auto;padding:var(--l-title) var(--gutter) var(--l-hero)}
+.site-search .search-hero h1{font-family:var(--font-display);font-size:var(--t-hero);line-height:var(--l-hero);letter-spacing:var(--k-hero);font-weight:600;margin:0 0 var(--l-body)}
+.site-search .search-entry{display:flex;gap:var(--l-note);align-items:center;flex-wrap:wrap}
+.site-search .search-entry input{flex:1 1 auto;min-width:0;min-height:44px;border:0;border-radius:999px;background:var(--ground-2);color:var(--ink);padding:0 var(--l-note);font:inherit}
+.site-search .search-entry button{min-height:44px;min-width:44px;border:0;border-radius:999px;padding:0 var(--l-note);font:inherit;color:var(--ink);background:var(--ground-2)}
+.site-search :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.site-search-results{margin:0;padding:0;list-style:none}
+.site-search-results li{border-top:.5px solid var(--ground-2)}
+.site-search-results a{display:flex;flex-direction:column;min-height:44px;padding:var(--l-note) 0;text-decoration:none;color:inherit;overflow-wrap:anywhere}
+.site-search-results a[data-active=true]{background:var(--ground-2)}
+.site-result-label,.site-result-sub{font-size:var(--t-card);line-height:var(--l-card);letter-spacing:var(--k-card);color:var(--secondary,var(--ink))}
+.site-result-title{font-size:var(--t-sub2);line-height:var(--l-sub2);letter-spacing:var(--k-sub2);font-weight:600}
+
+/* Existing SearchScreen uses app token names. Map only this mount to site tokens. */
+#site-search-content{--color-bg:var(--ground);--color-bg-2:var(--ground-2);--color-bg-3:var(--ground-2);--color-card:var(--ground-2);--color-label:var(--ink);--color-label-2:var(--ink-2);--color-label-3:var(--ink-2);--color-glass-regular:var(--ground-2);--color-hairline:var(--ink-3);--search-inset:var(--sp-4);--space-4:var(--sp-4);--text-body:var(--t-body);--lh-body:var(--l-body);--ls-body:var(--k-body);--text-callout:var(--t-body);--text-caption:var(--t-note);--ls-caption:var(--k-note);--text-footnote:var(--t-card);--text-subhead:var(--t-body);--text-title3:var(--t-sub2);--radius-pill:999px;--player-extra:0px}
+#site-search-content input+button{position:relative}
+#site-search-content input+button::before{content:"";position:absolute;inset:-13px}
+#site-search-content input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}

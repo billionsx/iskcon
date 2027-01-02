@@ -32,6 +32,7 @@ async function wirePhotos() {
   for(const [id,c] of Object.entries(data.captions)){
    const p=by.get(id);if(!p||!c||c.id!==id||![c.source,c.year,c.place,c.placeRu,c.author,c.authorRu,c.activity,c.activityRu,c.event,c.eventRu].every(v=>typeof v==="string")||c.year&&!/^\d{4}$/.test(c.year)||!!c.place!==!!c.placeRu||!!c.author!==!!c.authorRu||!!c.activity!==!!c.activityRu||!!c.event!==!!c.eventRu||!c.year&&!c.place&&!c.author&&!c.activity&&!c.event)throw Error("caption identity");
    const u=new URL(c.source);if(u.origin!=="https://yoga.krishna.com"||u.pathname!=="/cgi-bin/ImageFolio42/imageFolio.cgi"||u.searchParams.get("action")!=="view"||u.searchParams.get("image")!==id.toUpperCase()+".jpg"||u.searchParams.get("link")!=="Prabhupada_Photos"||[...u.searchParams.keys()].join(",")!=="action,image,img,link,tt"||!/^\d+$/.test(u.searchParams.get("img")||"")||u.searchParams.get("tt")!==""||u.hash||u.username||u.password)throw Error("caption source");
+   if(c.eventSource!==undefined&&(!c.event||typeof c.eventSource!=="string"||!/^https:\/\/vedabase\.io\/en\/library\/(?:letters|transcripts|spl)\/[a-z0-9/-]+\/$/.test(c.eventSource)))throw Error("caption event source");
    if(c.date!==undefined||c.dateSource!==undefined){if(typeof c.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||c.date.slice(0,4)!==c.year||!c.event||typeof c.dateSource!=="string"||!/^https:\/\/vedabase\.io\/en\/library\/(?:letters|transcripts|spl)\/[a-z0-9/-]+\/$/.test(c.dateSource))throw Error("caption day");const d=new Date(c.date+"T00:00:00Z");if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==c.date)throw Error("caption day");}
    for(const k of ["year","place","placeRu","author","authorRu"])if(c[k]&&p.fact[k]&&c[k]!==p.fact[k])throw Error("caption conflict");
    p.caption=c;
@@ -45,6 +46,8 @@ async function wirePhotos() {
     p.journalEvent=e;
    }
   }
+  if(!Array.isArray(data.people))throw Error("photo people index");
+  for(const r of data.people){const p=by.get(r.frame);if(!p||p.personLink||r.relation!=="pictured"||r.status!=="accepted"||r.frame!=="ct14-094"||r.person!=="sp-f77f6b2cdd2e0c51cf598819"||r.source!=="https://devoteesvaishnava.blogspot.com/2010_03_08_archive.html?m=0"||r.sourceAuthor!=="Hari Sauri dāsa"||r.sourceAuthorRu!=="Хари Шаури дас"||r.sourceImageCode!==r.frame.toUpperCase()||r.name!=="Buddhimanta"||r.nameRu!=="Буддхиманта"||r.month!=="07"||p.fact.year!==r.year||p.fact.place!==r.place||p.fact.placeRu!==r.placeRu||![r.description,r.descriptionRu].every(v=>typeof v==="string"&&v.trim()))throw Error("photo person identity");p.personLink=r;}
   return [all,by];
  }
  function validateRoll(data,id){
@@ -141,7 +144,7 @@ async function wirePhotos() {
   const g=facts(p);if(q.film&&p.film!==q.film||q.year&&(q.year==="unknown"?!!g.year:g.year!==q.year)||q.place&&(q.place==="unknown"?!!g.place:g.place!==q.place))return false;
   let text=q.q,dayTokens=[...text.matchAll(/(?:^|\s)(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})(?=\s|$)/g)];
   for(const match of dayTokens){const raw=match[1],day=raw.includes(".")?raw.split(".").reverse().join("-"):raw;if(p.caption?.date!==day)return false;text=text.replace(raw," ");}
-  const terms=norm(text).split(" ").filter(Boolean),words=[p.id,g.year,g.place,g.placeRu,g.author,g.authorRu,p.caption?.activity,p.caption?.activityRu,p.caption?.event,p.caption?.eventRu,p.journalEvent?.event,p.journalEvent?.eventRu].map(norm),frame=p.id.split("-")[1];
+  const terms=norm(text).split(" ").filter(Boolean),words=[p.id,g.year,g.place,g.placeRu,g.author,g.authorRu,p.caption?.activity,p.caption?.activityRu,p.caption?.event,p.caption?.eventRu,p.journalEvent?.event,p.journalEvent?.eventRu,p.personLink?.name,p.personLink?.nameRu,p.personLink?.description,p.personLink?.descriptionRu].map(norm),frame=p.id.split("-")[1];
   for(let i=0;i<terms.length;i++){let t=terms[i];if(/^ct\d{2}$/.test(t)&&/^\d{1,6}$/.test(terms[i+1]||"")){let n=terms[++i];if(p.film!==t||!(n.length<3?frame.startsWith(n):Number(n)===Number(frame)))return false;}else if(/^\d{1,6}$/.test(t)){if(t!==g.year&&Number(t)!==Number(frame))return false;}else if(!words.some(w=>w.includes(t)))return false;}return true;
  }
  function save(){const p=new URLSearchParams(location.search);for(const k of fields){const v=form.elements[k].value;if(v)p.set(k,v);else p.delete(k);}history.replaceState(history.state,"",location.pathname+(p.size?"?"+p:"")+location.hash);}
@@ -173,12 +176,17 @@ async function wirePhotos() {
    dialog.showModal();document.documentElement.style.overflow="hidden";$(".ph-close").focus();
   }
   if(push){if(firstOpen){history.pushState({...history.state,photo:true,openerPhoto:openerCode,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
-  const g=facts(p);$("#ph-caption").textContent=[loc(g),p.caption?.date?dateLabel(p):g.year&&(l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");$("#ph-caption").hidden=!$("#ph-caption").textContent;if($("#ph-caption").hidden)$("#ph-caption").textContent=u.title;dialog.dataset.current=p.id;
+  const g=facts(p);$("#ph-caption").textContent=[loc(g),p.caption?.date?dateLabel(p):g.year&&(p.personLink?.year===g.year?u.personMonth+" "+(l==="ru"?g.year+" года":g.year):l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");$("#ph-caption").hidden=!$("#ph-caption").textContent;if($("#ph-caption").hidden)$("#ph-caption").textContent=u.title;dialog.dataset.current=p.id;
   const activity=$(".ph-activity"),evidence=$(".ph-caption-source");activity.textContent=description(p);activity.hidden=!activity.textContent;evidence.hidden=!p.caption;if(p.caption)evidence.href=p.caption.source;else evidence.removeAttribute("href");
   const group=p.journalEvent,context=$(".ph-journal-context");context.hidden=!group||!!p.caption?.event&&p.caption.event===group.event;context.textContent=group?u.journalContext+": "+(l==="ru"?group.eventRu:group.event):"";
-  for(const [cls,url] of [["journal",group?.source],["event",group?.corroboration],["date",p.caption?.dateSource===group?.corroboration?null:p.caption?.dateSource]]){const a=$(".ph-"+cls+"-source");a.hidden=!url;if(url)a.href=url;else a.removeAttribute("href");}
+  for(const [cls,url] of [["journal",group?.source],["event",p.caption?.eventSource||group?.corroboration],["date",p.caption?.dateSource===(p.caption?.eventSource||group?.corroboration)?null:p.caption?.dateSource]]){const a=$(".ph-"+cls+"-source");a.hidden=!url;if(url)a.href=url;else a.removeAttribute("href");}
+  const person=p.personLink,personRow=$(".ph-people");personRow.replaceChildren();personRow.hidden=!person;
+  $(".ph-person-source")?.remove();
+  if(person){const link=document.createElement("a");link.className="ph-person";link.href=(l==="ru"?"/ru":"")+"/disciples#"+person.person;link.textContent=l==="ru"?person.nameRu+" дас":person.name+" dāsa";const description=document.createElement("span");description.textContent=" · "+(l==="ru"?person.descriptionRu:person.description);personRow.append(link,description);const source=document.createElement("a");source.className="ph-person-source";source.href=person.source;source.target="_blank";source.rel="noopener";source.textContent=(l==="ru"?person.sourceAuthorRu:person.sourceAuthor)+" ↗︎";$(".ph-links").append(source);}
   $(".ph-source").hidden=true;$(".ph-credit-separator").hidden=true;
   const original=$(".ph-original");original.href=photoURL(p,"o");
+  const marker=history.state?.personReturn;
+  if(marker&&marker.frame===p.id&&person&&marker.person===person.person&&performance.getEntriesByType("navigation")[0]?.type==="back_forward")requestAnimationFrame(()=>restorePersonFocus());
   const set=setFor(p),index=set.indexOf(p);$(".ph-counter span").textContent=(index+1)+" / "+num(set.length);$(".ph-prev").disabled=index<=0;$(".ph-next").disabled=index>=set.length-1;
   if(document.activeElement?.matches(".ph-prev:disabled"))($(".ph-next").disabled?$(".ph-close"):$(".ph-next")).focus();
   if(document.activeElement?.matches(".ph-next:disabled"))($(".ph-prev").disabled?$(".ph-close"):$(".ph-prev")).focus();
@@ -213,6 +221,9 @@ async function wirePhotos() {
   const raw=location.hash.slice(1),isPhoto=/^ct\d{2}-\d{3}$/i.test(raw),id=isPhoto?raw.toLowerCase():raw;
   if(byId.has(id)){if(!dialog.open){const i=position.get(id);if(i!==undefined)scrollToIndex(i);}show(id,false);}else{if(dialog.open){dialog.close();ownHistory=false;}status.textContent=isPhoto?u.unknownAddress:"";}
  }
+ function restorePersonFocus(){const marker=history.state?.personReturn,link=$(".ph-person");if(!marker||!dialog.open||current?.id!==marker.frame||current.personLink?.person!==marker.person||!link?.hasAttribute("href"))return;const state={...history.state};delete state.personReturn;history.replaceState(state,"",location.href);if(document.activeElement===$(".ph-close")||document.activeElement===document.body||document.activeElement===link)link.focus({preventScroll:true});}
+ dialog.addEventListener("click",e=>{const link=e.target.closest(".ph-person");if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||!current?.personLink)return;history.replaceState({...history.state,personReturn:{frame:current.id,person:current.personLink.person}},"",location.href);});
+ window.addEventListener("pageshow",e=>{if(e.persisted)requestAnimationFrame(()=>restorePersonFocus());});
  window.addEventListener("popstate",hash);window.addEventListener("hashchange",hash);
  function restoreModalFocus(){if(dialog.open&&document.hasFocus()&&!dialog.contains(document.activeElement))$(".ph-close").focus({preventScroll:true});}
  dialog.addEventListener("focusout",()=>{setTimeout(restoreModalFocus,0);requestAnimationFrame(restoreModalFocus);});window.addEventListener("pageshow",()=>requestAnimationFrame(()=>requestAnimationFrame(restoreModalFocus)));

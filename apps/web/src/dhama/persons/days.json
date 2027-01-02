@@ -83,5 +83,311 @@
    "tithi": null,
    "source": null
   }
+ },
+ "srinivasa-acharya": {
+  "appearance": {
+   "event": "Sri Srinivasa Acarya -- Appearance",
+   "tithi": {
+    "en": "Pūrṇimā, full moon, month of Madhusūdana (Vaiśākha)",
+    "ru": "Пурнима, полнолуние, месяц Мадхусудана (Вайшакха)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Śrīnivāsa Ācārya",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Шринивас Ачарья»"
+   }
+  },
+  "disappearance": {
+   "event": "Sri Srinivasa Acarya -- Disappearance",
+   "tithi": {
+    "en": "Gaura Aṣṭamī, the eighth day of the bright fortnight, month of Dāmodara (Kārtika)",
+    "ru": "Гаура Аштами, восьмой день светлой половины, месяц Дамодара (Картика)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Kurukshetra",
+    "ru": "Правило календаря GCAL · ИСККОН Курукшетра"
+   }
+  }
+ },
+ "narottama-dasa-thakura": {
+  "appearance": {
+   "event": "Srila Narottama Dasa Thakura -- Appearance",
+   "tithi": {
+    "en": "Pūrṇimā, full moon, month of Mādhava (Māgha)",
+    "ru": "Пурнима, полнолуние, месяц Мадхава (Магха)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Bangalore",
+    "ru": "Правило календаря GCAL · ИСККОН Бангалор"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Narottama Dasa Thakura -- Disappearance",
+   "tithi": {
+    "en": "Kṛṣṇa Pañcamī, the fifth day of the dark fortnight, month of Dāmodara (Kārtika)",
+    "ru": "Кришна Панчами, пятый день тёмной половины, месяц Дамодара (Картика)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Bangalore",
+    "ru": "Правило календаря GCAL · ИСККОН Бангалор"
+   }
+  }
+ },
+ "shyamananda-pandita": {
+  "appearance": {
+   "event": "Sri Syamananda Prabhu -- Appearance",
+   "tithi": {
+    "en": "Pūrṇimā, full moon, month of Viṣṇu (Caitra)",
+    "ru": "Пурнима, полнолуние, месяц Вишну (Чайтра)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Śyāmānanda",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Шрила Шьямананда Пандит»"
+   }
+  },
+  "disappearance": {
+   "event": "Sri Syamananda Prabhu -- Disappearance",
+   "tithi": {
+    "en": "Kṛṣṇa Pratipat, the first day of the dark fortnight, month of Vāmana (Āṣāḍha)",
+    "ru": "Кришна Пратипат, первый день тёмной половины, месяц Вамана (Ашадха)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Śyāmānanda",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Шрила Шьямананда Пандит»"
+   }
+  }
+ },
+ "rasikananda": {
+  "appearance": {
+   "event": "Sri Rasikananda -- Appearance",
+   "tithi": {
+    "en": "Gaura Pratipat, the first day of the bright fortnight, month of Dāmodara (Kārtika)",
+    "ru": "Гаура Пратипат, первый день светлой половины, месяц Дамодара (Картика)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Kurukshetra",
+    "ru": "Правило календаря GCAL · ИСККОН Курукшетра"
+   }
+  },
+  "disappearance": {
+   "event": "Sri Rasikananda -- Disappearance",
+   "tithi": {
+    "en": "Gaura Pratipat, the first day of the bright fortnight, month of Govinda (Phālguna)",
+    "ru": "Гаура Пратипат, первый день светлой половины, месяц Говинда (Пхалгуна)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Rasikānanda",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Расикананда»"
+   }
+  }
+ },
+ "ramachandra-kaviraja": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Sri Ramacandra Kaviraja -- Disappearance",
+   "tithi": null,
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami: Māgha Kṛṣṇa Tṛtīyā; GCAL: Mādhava Kṛṣṇa Pañcamī; unresolved",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами: Магха, Кришна Тритья; GCAL: Мадхава, Кришна Панчами; расхождение открыто"
+   }
+  }
+ },
+ "sanatana-goswami": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Srila Sanatana Gosvami -- Disappearance",
+   "tithi": {
+    "en": "Pūrṇimā, full moon, month of Vāmana (Āṣāḍha)",
+    "ru": "Пурнима, полнолуние, месяц Вамана (Ашадха)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Sanātana Gosvāmī",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Санатана Госвами»"
+   }
+  }
+ },
+ "gopala-bhatta-goswami": {
+  "appearance": {
+   "event": "Srila Gopala Bhatta Gosvami -- Appearance",
+   "tithi": {
+    "en": "Kṛṣṇa Pañcamī, the fifth day of the dark fortnight, month of Mādhava (Māgha)",
+    "ru": "Кришна Панчами, пятый день тёмной половины, месяц Мадхава (Магха)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Bangalore, Vaiṣṇava Calendar 2016–17, p. 6",
+    "ru": "Правило календаря GCAL · ИСККОН Бангалор, вайшнавский календарь 2016–17, с. 6"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Gopala Bhatta Gosvami -- Disappearance",
+   "tithi": null,
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami: Āṣāḍha Kṛṣṇa Pañcamī; GCAL: Śrāvaṇa Kṛṣṇa Pañcamī; calendar convention unconfirmed",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами: Ашадха, Кришна Панчами; GCAL: Шравана, Кришна Панчами; система счёта не установлена"
+   }
+  }
+ },
+ "rupa-goswami": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Srila Rupa Gosvami -- Disappearance",
+   "tithi": null,
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami: Bhādra Gaura Dvādaśī; GCAL and Vrindavan Chandrodaya Mandir: Śrāvaṇa Gaura Dvādaśī; unresolved",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами: Бхадра, Гаура Двадаши; GCAL и Вриндаван Чандродая Мандир: Шравана, Гаура Двадаши; расхождение открыто"
+   }
+  }
+ },
+ "jiva-goswami": {
+  "appearance": {
+   "event": "Srila Jiva Gosvami -- Appearance",
+   "tithi": {
+    "en": "Gaura Dvādaśī, the twelfth day of the bright fortnight, month of Hṛṣīkeśa (Bhādra)",
+    "ru": "Гаура Двадаши, двенадцатый день светлой половины, месяц Хришикеша (Бхадра)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Jīva Gosvāmī",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Джива Госвами»"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Jiva Gosvami -- Disappearance",
+   "tithi": {
+    "en": "Gaura Tṛtīyā, the third day of the bright fortnight, month of Nārāyaṇa (Pauṣa)",
+    "ru": "Гаура Тритья, третий день светлой половины, месяц Нараяна (Пауша)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Jīva Gosvāmī",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Джива Госвами»"
+   }
+  }
+ },
+ "raghunatha-das-goswami": {
+  "appearance": {
+   "event": "Srila Raghunatha Dasa Gosvami -- Appearance",
+   "tithi": {
+    "en": "Gaura Pañcamī, the fifth day of the bright fortnight, month of Mādhava (Māgha)",
+    "ru": "Гаура Панчами, пятый день светлой половины, месяц Мадхава (Магха)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Bangalore, Vaiṣṇava Calendar 2016–17, p. 6",
+    "ru": "Правило календаря GCAL · ИСККОН Бангалор, вайшнавский календарь 2016–17, с. 6"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Raghunatha Dasa Gosvami -- Disappearance",
+   "tithi": {
+    "en": "Gaura Dvādaśī, the twelfth day of the bright fortnight, month of Padmanābha (Āśvina)",
+    "ru": "Гаура Двадаши, двенадцатый день светлой половины, месяц Падманабха (Ашвина)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Raghunātha Dāsa Gosvāmī",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Рагхунатх дас Госвами»"
+   }
+  }
+ },
+ "raghunatha-bhatta-goswami": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Srila Raghunatha Bhatta Gosvami -- Disappearance",
+   "tithi": {
+    "en": "Gaura Dvādaśī, the twelfth day of the bright fortnight, month of Padmanābha (Āśvina)",
+    "ru": "Гаура Двадаши, двенадцатый день светлой половины, месяц Падманабха (Ашвина)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Bangalore, Vaiṣṇava Calendar 2016–17, p. 5",
+    "ru": "Правило календаря GCAL · ИСККОН Бангалор, вайшнавский календарь 2016–17, с. 5"
+   }
+  }
+ },
+ "madhavendra-puri": {
+  "appearance": {
+   "event": "Sri Madhavendra Puri -- Appearance",
+   "tithi": {
+    "en": "Pūrṇimā, full moon, month of Madhusūdana (Vaiśākha)",
+    "ru": "Пурнима, полнолуние, месяц Мадхусудана (Вайшакха)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Bangalore, Vaiṣṇava Calendar 2016–17, p. 4",
+    "ru": "Правило календаря GCAL · ИСККОН Бангалор, вайшнавский календарь 2016–17, с. 4"
+   }
+  },
+  "disappearance": {
+   "event": "Sri Madhavendra Puri -- Disappearance",
+   "tithi": {
+    "en": "Gaura Dvādaśī, the twelfth day of the bright fortnight, month of Govinda (Phālguna)",
+    "ru": "Гаура Двадаши, двенадцатый день светлой половины, месяц Говинда (Пхалгуна)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Mādhavendra Purī",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Мадхавендра Пури»"
+   }
+  }
+ },
+ "svarupa-damodara-goswami": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Sri Svarupa Damodara Gosvami -- Disappearance",
+   "tithi": {
+    "en": "Gaura Dvitīyā, the second day of the bright fortnight, month of Vāmana (Āṣāḍha)",
+    "ru": "Гаура Двития, второй день светлой половины, месяц Вамана (Ашадха)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Bangalore, Vaiṣṇava Calendar 2016–17, p. 4",
+    "ru": "Правило календаря GCAL · ИСККОН Бангалор, вайшнавский календарь 2016–17, с. 4"
+   }
+  }
+ },
+ "lokanatha-goswami": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Srila Lokanatha Gosvami -- Disappearance",
+   "tithi": null,
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami: Āṣāḍha Kṛṣṇa Aṣṭamī; GCAL: Śrāvaṇa Kṛṣṇa Aṣṭamī; calendar convention unconfirmed",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами: Ашадха, Кришна Аштами; GCAL: Шравана, Кришна Аштами; система счёта не установлена"
+   }
+  }
+ },
+ "krishnadasa-kaviraja": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Srila Krsnadasa Kaviraja Gosvami -- Disappearance",
+   "tithi": {
+    "en": "Gaura Dvādaśī, the twelfth day of the bright fortnight, month of Padmanābha (Āśvina)",
+    "ru": "Гаура Двадаши, двенадцатый день светлой половины, месяц Падманабха (Ашвина)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · Bhakti Ballabh Tirtha Goswami, Kṛṣṇadāsa Kavirāja Gosvāmī",
+    "ru": "Правило календаря GCAL · Бхакти Баллабха Тиртха Госвами, «Кришнадас Кавирадж Госвами»"
+   }
+  }
+ },
+ "bhugarbha-goswami": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Sri Bhugarbha Gosvami -- Disappearance",
+   "tithi": {
+    "en": "Gaura Trayodaśī, the thirteenth day of the bright fortnight, month of Dāmodara (Kārtika)",
+    "ru": "Гаура Трайодаши, тринадцатый день светлой половины, месяц Дамодара (Картика)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Bangalore, Vaiṣṇava Calendar 2016–17, p. 5; Bhakti Ballabh Tirtha Goswami, discourse on the day of disappearance",
+    "ru": "Правило календаря GCAL · ИСККОН Бангалор, вайшнавский календарь 2016–17, с. 5; Бхакти Баллабха Тиртха Госвами, речь в день ухода"
+   }
+  }
+ },
+ "ishvara-puri": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Sri Isvara Puri -- Disappearance",
+   "tithi": {
+    "en": "Kṛṣṇa Dvādaśī, the twelfth day of the dark fortnight, month of Govinda (Phālguna)",
+    "ru": "Кришна Двадаши, двенадцатый день тёмной половины, месяц Говинда (Пхалгуна)"
+   },
+   "source": {
+    "en": "GCAL calendar rule · ISKCON Bangalore, Vaiṣṇava Calendar 2016–17, p. 6",
+    "ru": "Правило календаря GCAL · ИСККОН Бангалор, вайшнавский календарь 2016–17, с. 6"
+   }
+  }
  }
 }
