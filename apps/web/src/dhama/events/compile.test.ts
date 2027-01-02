@@ -99,7 +99,7 @@ test("a reviewed pair merges one chronology entry into its ceremony and nothing 
   const row:Rite={factId:"lf-"+fact.id.slice(8),eventId:target.id,iso:target.iso,sourceUrls:["https://example.org/a"],basis:{ru:"Тот же обряд",en:"The same ceremony"}};
   const merged=run([row]),e=merged.events.find(x=>x.id===target.id)!;
   assert.equal(merged.events.length,bare.events.length-1);assert.ok(!merged.events.some(x=>x.id===fact.id));
-  assert.deepEqual(e.absorbed,[fact.id]);assert.equal(e.count,target.count);assert.equal(e.context?.at(-1)?.en,fact.en);
+  assert.deepEqual(e.absorbed,[fact.id]);assert.equal(e.count,target.count);assert.equal(e.context?.slice(-1)[0]?.en,fact.en);
   assert.throws(()=>run([row,row]));assert.throws(()=>run([{...row,iso:"1970-01-01"}]));assert.throws(()=>run([{...row,sourceUrls:[]}]));
   assert.throws(()=>run([{...row,factId:"lf-"+"0".repeat(24)}]));
 });
