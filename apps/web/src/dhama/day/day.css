@@ -1,0 +1,35 @@
+/* Uses the same standard and global menu as the disciples archive. */
+.dd-page { margin: 0; background: var(--ground); color: var(--ink); color-scheme: dark; font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
+.dd-page * { box-sizing: border-box; }
+.dd-page [hidden] { display: none !important; }
+.dd-page a { color: inherit; }
+.dd-page :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#calendar-day { margin: 0 auto; padding: var(--sp-16) var(--gutter) var(--section); max-width: 100%; }
+#calendar-day h1, #calendar-day h2, #calendar-day p, #day-dialog h2, #day-dialog p { margin: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.dd-head { display: grid; gap: var(--sp-lead); }
+.dd-head p { color: var(--ink-2); }
+#day-form { display:flex; flex-wrap:wrap; align-items:end; gap: var(--sp-3); margin:var(--sp-content) 0 0; }
+#day-form label { display:grid; gap:var(--sp-2); min-width:0; }
+#day-input { color:var(--ink); background:var(--ground-2); border:1px solid var(--ink-3); border-radius:var(--radius-s); font:inherit; min-height:44px; max-width:100%; padding:var(--sp-2) var(--sp-3); }
+.dd-button { border:0; color:var(--on-accent); background:var(--accent); min-height:44px; min-width:44px; border-radius:var(--radius-s); font:inherit; cursor:pointer; padding:var(--sp-2) var(--sp-4); }
+#day-status { margin-top:var(--sp-3); color:var(--ink-2); }
+#day-retry { margin-top:var(--sp-3); }
+#day-results { margin-top:var(--sp-content); display:grid; gap:var(--sp-12); }
+.dd-section, .dd-subsection { display:grid; gap:var(--sp-lead); }
+.dd-subsection + .dd-subsection { margin-top:var(--sp-content); }
+.dd-panel { background:var(--ground-2); border-radius:var(--radius); padding:var(--sp-card); display:grid; gap:var(--sp-para); }
+.dd-note { color:var(--ink-2); font-size:var(--t-card); line-height:var(--l-card); letter-spacing:var(--k-card); }
+.dd-list, .dd-members, .dd-sources ul, #day-disputes { margin:0; padding:0; list-style:none; min-width:0; }
+.dd-row { padding:var(--sp-row) 0; border-bottom:1px solid var(--ground-2); display:grid; gap:var(--sp-2); min-width:0; }
+.dd-event { min-height:44px; width:100%; text-align:left; background:none; color:var(--ink); border:0; font:inherit; font-weight:600; padding:0; cursor:pointer; overflow-wrap:anywhere; }
+.dd-action, .dd-members a, .dd-sources a, #day-disputes a { display:flex; min-height:44px; align-items:center; width:fit-content; max-width:100%; overflow-wrap:anywhere; text-decoration:underline; }
+.dd-action { color:var(--accent) !important; }
+.day-link { text-decoration:underline dotted; text-underline-offset:var(--sp-1); }
+#day-dialog { box-sizing:border-box; margin:auto; background:var(--ground-2); color:var(--ink); border:0; border-radius:var(--radius); padding:var(--sp-card); width:min(calc(100% - var(--sp-6)), 44rem); max-width:100%; max-height:calc(100dvh - var(--sp-8)); overflow:auto; overscroll-behavior:contain; }
+#day-dialog::backdrop { background:rgb(0 0 0 / .7); }
+#day-dialog-content { display:grid; gap:var(--sp-para); }
+#day-close { position:sticky; top:0; display:block; margin:0 0 var(--sp-3) auto; min-width:44px; min-height:44px; border:0; font:inherit; border-radius:var(--radius-s); color:var(--on-accent); background:var(--accent); cursor:pointer; padding:0 var(--sp-3); }
+.dd-sources summary { min-height:44px; cursor:pointer; padding:var(--sp-2) 0; }
+.dd-members li, .dd-sources li { border-bottom:1px solid var(--ink-3); }
+@media (prefers-reduced-motion:reduce) { .dd-page { scroll-behavior:auto; } }
+
