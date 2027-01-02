@@ -12,6 +12,7 @@ import { build as buildSearch } from "./src/dhama/find/build";
 import { pack as packGraph } from "./src/dhama/graph/pack";
 import { collect as collectGraph, siteMedia, siteTexts, type Graph } from "./src/dhama/graph/sources";
 import { build as buildPhotos } from "./src/dhama/archive/photos/build";
+import { build as buildAudio } from "./src/dhama/audio/build";
 import { build as buildChrono } from "./src/dhama/chrono/build";
 
 /**
@@ -89,6 +90,12 @@ function photos(): Plugin {
   return { name: "photos", apply: "build", buildStart() { buildPhotos(root, null); }, closeBundle() { buildPhotos(root, resolve(process.cwd(), "dist")); } };
 }
 
+/** Аудиозаписи Шрилы Прабхупады (src/dhama/audio): обвязка языка и начинка каждой страницы, складывает их воркер. */
+function sound(): Plugin {
+  const root = resolve(process.cwd(), "src/dhama/audio");
+  return { name: "audio", apply: "build", buildStart() { buildAudio(root, null); }, closeBundle() { buildAudio(root, resolve(process.cwd(), "dist")); } };
+}
+
 /** Связи и поиск (src/dhama/graph, src/dhama/find): сводка всего сайта, её указатель для воркера и страница поиска. */
 function search(): Plugin {
   const web = process.cwd(); let g: Graph;
@@ -129,7 +136,7 @@ function guard(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), photos(), chrono(), works(), shelves(), words(), search() /* последним: слова частей презентации берутся из готовой разметки */],
+  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), photos(), sound(), chrono(), works(), shelves(), words(), search() /* последним: слова частей презентации берутся из готовой разметки */],
   build: {
     outDir: "dist",
     emptyOutDir: true,

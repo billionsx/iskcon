@@ -13,6 +13,7 @@ import { personaAt } from "../dhama/persons/address";
 import { sClassAt, bookAt } from "../dhama/book/address";
 import { disciplesAt } from "../dhama/disciples/address";
 import { photosAt } from "../dhama/archive/photos/address";
+import { audioAt } from "../dhama/audio/address";
 import { chronoAt } from "../dhama/chrono/address";
 import { libraryAt, placeAt, shelfAt } from "../library/server";
 import { pendingPart } from "./library-availability";
@@ -33,6 +34,7 @@ export function isOpen(path: string): boolean {
   const { l, slug } = split(path); if (!openIn(l, slug)) return false;   // страницы на этом языке ещё нет: src/dhama/langs.ts
   if (!slug || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
   if (dhamaPage(path) || personaAt(path)?.kind === "page" || sClassAt(path)?.page || bookAt(path)?.page || disciplesAt(path)?.page || photosAt(path)?.page || chronoAt(path)?.page) return true;
+  const sound = audioAt(path); if (sound) return !!sound.page && !sound.own;   // избранное у каждого своё
   const work = worksAt(path); if (work) return !!work.page?.open;
   if (shelfAt(path)?.page) return true;
   const lib = libraryAt(path)?.page;

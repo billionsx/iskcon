@@ -107,6 +107,7 @@ export const SITE_PAGES: readonly SitePage[] = [
   // Шрила Прабхупада. Первая строка — lead-страница раздела: по ней Парампара и другие разделы напоминают о ней через near.
   { slug: "srila-prabhupada", under: "prabhupada", kind: "acharya", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], near: ["lineage", "now", "everyone", "here"] },
   { slug: "srila-prabhupada/photos", under: "prabhupada", kind: "archive", name: ["Śrīla Prabhupāda Photo Archive", "Фотоархив Шрилы Прабхупады"], minor: true },
+  { slug: "srila-prabhupada/audio", under: "prabhupada", kind: "archive", name: ["Śrīla Prabhupāda Audio", "Аудиозаписи Шрилы Прабхупады"] },
   { slug: "movement", under: "prabhupada", kind: "story", name: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], near: ["dhama"], spa: true },
   { slug: "disciples", under: "prabhupada", kind: "catalogue", name: ["Disciples of Śrīla Prabhupāda", "Ученики Шрилы Прабхупады"] },
   // Личности

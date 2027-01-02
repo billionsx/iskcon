@@ -42,6 +42,8 @@ import { searchAt } from "./src/dhama/find/address";
 import { findApi, Index } from "./src/dhama/graph/find";
 import { findBooks } from "./src/dhama/graph/books";
 import { photosAt } from "./src/dhama/archive/photos/address";
+import { audioAt, oldAudioAt } from "./src/dhama/audio/address";
+import { compose } from "./src/dhama/audio/shell";
 import { librarySlash } from "./src/seo/library-slash";
 import { chronoAt } from "./src/dhama/chrono/address";
 import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server";
@@ -4034,6 +4036,14 @@ export default {
     /* ХРОНОЛОГИЯ ПАРАМПАРЫ (src/dhama/chrono): /parampara-chronology на 14 вариантах языков, так же готовой страницей. */
     /* ФОТОАРХИВ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/archive/photos): /srila-prabhupada/photos, так же готовой страницей. */
     /* ПОИСК ПО ВСЕМУ САЙТУ (src/dhama/find): /search и /ru/search, так же готовой страницей. Данные: /api/find…, указатель вышел вместе с сайтом. */
+    /* АУДИОЗАПИСИ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/audio): /srila-prabhupada/audio, собрания, годы, места и каждая запись. Обвязка и начинка складываются здесь (shell.ts). */
+    const sound = audioAt(url.pathname), was = sound ? null : oldAudioAt(url.pathname, url.searchParams.get("track"));
+    if (was) return Response.redirect(url.origin + was, 301);
+    if (sound?.move) return Response.redirect(url.origin + sound.move + url.search, sound.temp ? 302 : 301);
+    if (sound?.page) {
+      const [shell, part] = await Promise.all([sound.shell!, sound.page].map((f) => env.ASSETS.fetch(new Request(url.origin + f))));
+      if (shell.ok && part.ok) return new Response(compose(await shell.text(), await part.text(), sound.leaf!), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": sound.lang!, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "CDN-Cache-Control": "no-store", "Cloudflare-CDN-Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
+    }
     const dl = disciplesAt(url.pathname) ?? searchAt(url.pathname) ?? chronoAt(url.pathname) ?? photosAt(url.pathname);
     if (dl?.move) return Response.redirect(url.origin + dl.move + url.search, dl.temp ? 302 : 301);
     if (dl?.page) {

@@ -31,6 +31,8 @@ export interface AudioEngine {
   pause(): void;
   seek(sec: number): void;
   setRate(rate: number): void;
+  /** Громкость 0…1. На iPhone и iPad её ведут кнопки устройства, там вызов ничего не меняет. */
+  setVolume(v: number): void;
   readonly currentTime: number;
   readonly duration: number;
   readonly paused: boolean;
@@ -56,7 +58,7 @@ export function createWebEngine(ev: EngineEvents): AudioEngine {
   if (typeof Audio === "undefined") {
     const noop: AudioEngine = {
       load() {}, prime() {}, play() { return Promise.resolve(); }, pause() {},
-      seek() {}, setRate() {}, currentTime: 0, duration: 0, paused: true, destroy() {},
+      seek() {}, setRate() {}, setVolume() {}, currentTime: 0, duration: 0, paused: true, destroy() {},
     };
     return noop;
   }
@@ -115,6 +117,7 @@ export function createWebEngine(ev: EngineEvents): AudioEngine {
     pause() { cur.pause(); },
     seek(sec) { if (isFinite(sec)) cur.currentTime = Math.max(0, sec); },
     setRate(r) { rate = r; cur.playbackRate = r; },
+    setVolume(v) { cur.volume = spare.volume = Math.min(1, Math.max(0, v)); },
     get currentTime() { return cur.currentTime; },
     get duration() { return isFinite(cur.duration) ? cur.duration : 0; },
     get paused() { return cur.paused; },

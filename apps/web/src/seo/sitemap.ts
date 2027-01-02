@@ -4,6 +4,7 @@
  */
 import { ROUTES, SITE_HOST, url as canonicalUrl } from "../routes";
 import { noteSlugs } from "../dhama/langs";
+import { AUDIO_SLUGS } from "../dhama/audio/address";
 import { CHRONO, DHAMA_SLUGS } from "../dhama/pages";
 import { HEADS } from "../dhama/persons/heads";
 import { at as addressOf, tongueOf, tonguesOf } from "../dhama/langs";
@@ -25,6 +26,7 @@ export const MAPS: Record<string, () => Twins[]> = {
     each(""), ...DHAMA_SLUGS.map(each), ...HEADS.filter((h) => h.status === "live").map((h) => each(h.slug)),
     each("dasa"), ...noteSlugs.map(x => each("dasa/" + x)), each("disciples"), each("srila-prabhupada/photos"), each(CHRONO), each("s-class"), each("gauranga-book"), each("gauranga-book/read"),
   ],
+  audio: () => AUDIO_SLUGS.map(each),
   books: () => libraryBooks(),
   works: () => [each("acharya-books/works"), ...WORKS.map((w) => each(`acharya-books/works/${w.id}`)).filter((x) => worksAt(x.en)?.page?.open)],
 };
