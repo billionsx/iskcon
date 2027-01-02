@@ -1,6 +1,7 @@
 async function wirePhotos() {
  const {first,films,total,indexUrl,u,l}=JSON.parse(document.getElementById("ph-data").textContent);
  const $=s=>document.querySelector(s),grid=$(".ph-grid"),form=$(".ph-filter"),dialog=$(".ph-dialog"),stage=$(".ph-image-stage"),count=$("#ph-count"),reset=form.querySelector('[type=reset]');
+ const toolbar=$(".ph-toolbar"),period=$("#ph-period"),tools=$(".ph-grid-tools"),crop=$(".ph-crop");
  const status=$("#ph-address-status"),indexError=$("#ph-index-error"),retry=$("#ph-retry");
  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
  const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
@@ -13,7 +14,9 @@ async function wirePhotos() {
  const alt=p=>[u.title,loc(facts(p)),dateLabel(p),description(p)].filter(Boolean).join(", ");
  const norm=s=>String(s||"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[-‐‑‒–—−_]/g," ").trim().replace(/\s+/g," ");
  const filmBy=new Map(films.map(f=>[f.id,f])),firstBy=new Map(first.map(p=>[p.id,p]));
- let photos=[],byId=new Map(),filtered=[],position=new Map(),ready=false,initBusy=false,cols=2,tileWidth=0,rowGap=20,offsets=[],rowHeights=[],extent=0,raf=0,layoutW=0,focusCode=null;
+ let photos=[],byId=new Map(),filtered=[],position=new Map(),ready=false,initBusy=false,cols=3,tileWidth=0,rowGap=1,offsets=[],rows=[],rowByIndex=[],extent=0,raf=0,layoutW=0,focusCode=null;
+ let periodFx=null,density=null,leading=0,unknownLeading=0,whole=false,pinch=null,suppressClickUntil=0,wheelTime=-Infinity;
+ const gridClamp=(n,a,b)=>Math.min(b,Math.max(a,n));
  let image=$(".ph-large"),epoch=0,pending=null,timer=null,current=null,openerCode=null,openerY=0,openerW=0,openerH=0,ownHistory=false;
  const rollCache=new Map(),rollWait=new Map(),queue=[];let activeLoads=0;
  function validPath(path,film){return typeof path==="string"&&new RegExp("^/assets/photos-"+film+"-[a-f0-9]{10}\\.json$").test(path);}
@@ -25,7 +28,7 @@ async function wirePhotos() {
    const f=data.films[i],m=films[i];if(f.id!==m.id||f.rows.length!==m.count||!validPath(m.path,m.id)||!Array.isArray(f.groups))throw Error("film index");
    for(const g of f.groups)if(!g||![g.year,g.place,g.placeRu,g.author,g.authorRu].every(s=>typeof s==="string"))throw Error("group index");
    let last=0;
-   for(const [n,width,height,gid] of f.rows){let id=f.id+"-"+String(n).padStart(3,"0");if(![n,width,height,gid].every(Number.isInteger)||n<=last||n>999||width<=0||height<=0||!f.groups[gid]||by.has(id))throw Error("photo index");let p={id,film:f.id,width,height,gid,fact:f.groups[gid]};all.push(p);by.set(id,p);last=n;}
+   for(const [n,width,height,gid,attention] of f.rows){let id=f.id+"-"+String(n).padStart(3,"0");if(![n,width,height,gid].every(Number.isInteger)||n<=last||n>999||width<=0||height<=0||!f.groups[gid]||by.has(id))throw Error("photo index");let p={id,film:f.id,width,height,gid,fact:f.groups[gid]};if(attention!==undefined){if(!Array.isArray(attention)||attention.length!==2||!attention.every(v=>Number.isFinite(v)&&v>=0&&v<=1))throw Error("photo attention");p.attention=attention;}all.push(p);by.set(id,p);last=n;}
   }
   if(all.length!==total||first.some(p=>!by.has(p.id)||by.get(p.id).width!==p.width||by.get(p.id).height!==p.height||JSON.stringify(by.get(p.id).fact)!==JSON.stringify(p.fact)))throw Error("archive bootstrap");
   if(!data.captions||typeof data.captions!=="object"||Array.isArray(data.captions))throw Error("caption index");
@@ -48,7 +51,12 @@ async function wirePhotos() {
   }
   if(!Array.isArray(data.people))throw Error("photo people index");
   for(const r of data.people){const p=by.get(r.frame);if(!p||p.personLink||r.relation!=="pictured"||r.status!=="accepted"||r.frame!=="ct14-094"||r.person!=="sp-f77f6b2cdd2e0c51cf598819"||r.source!=="https://devoteesvaishnava.blogspot.com/2010_03_08_archive.html?m=0"||r.sourceAuthor!=="Hari Sauri dāsa"||r.sourceAuthorRu!=="Хари Шаури дас"||r.sourceImageCode!==r.frame.toUpperCase()||r.name!=="Buddhimanta"||r.nameRu!=="Буддхиманта"||r.month!=="07"||p.fact.year!==r.year||p.fact.place!==r.place||p.fact.placeRu!==r.placeRu||![r.description,r.descriptionRu].every(v=>typeof v==="string"&&v.trim()))throw Error("photo person identity");p.personLink=r;}
-  return [all,by];
+  // Exactly the same grouping/order as the bootstrap, independent of interface language.
+  const ranked=all.map(p=>({p,g:facts(p)})).sort((a,b)=>a.p.id.localeCompare(b.p.id,"en")),firstPlace=new Map();
+  for(const {p,g} of ranked){const key=JSON.stringify([g.year,g.place]);if(!firstPlace.has(key))firstPlace.set(key,p.id);}
+  const chronological=ranked.sort((a,b)=>(a.g.year||"9999").localeCompare(b.g.year||"9999","en")||Number(!a.g.place)-Number(!b.g.place)||firstPlace.get(JSON.stringify([a.g.year,a.g.place])).localeCompare(firstPlace.get(JSON.stringify([b.g.year,b.g.place])),"en")||a.p.id.localeCompare(b.p.id,"en")).map(x=>x.p);
+  if(first.some((p,i)=>chronological[i]?.id!==p.id))throw Error("archive order");
+  return [chronological,by];
  }
  function validateRoll(data,id){
   const m=filmBy.get(id);if(data.film!==id||data.rows.length!==m.count||!Array.isArray(data.groups))throw Error("roll mismatch");
@@ -86,59 +94,150 @@ async function wirePhotos() {
  }
  grid.addEventListener("error",e=>{if(e.target instanceof HTMLImageElement)markPreviewFailure(e.target);},true);
  function checkPreviews(){grid.querySelectorAll("img:not([hidden])").forEach(img=>{if(img.complete&&!img.naturalWidth)markPreviewFailure(img);});}
+ // Crop around an optional normalized attention point, otherwise upper third.
+ // This is a geometric fallback, not facial recognition. Do not manufacture points.
+ function attention(p){
+  const focus=p.attention;
+  const [x,y]=Array.isArray(focus)&&focus.length===2&&focus.every(v=>Number.isFinite(v)&&v>=0&&v<=1)?focus:[.5,1/3];
+  const pos=(n,v)=>n<=1?50:gridClamp((n*v-.5)/(n-1)*100,0,100);
+  return pos(p.width/p.height,x)+"% "+pos(p.height/p.width,y)+"%";
+ }
  function tile(p,eager=false){
   const article=document.createElement("article");article.id=p.id;article.dataset.filmId=p.film;
-  const a=document.createElement("a");a.className="ph-tile";a.href="#"+p.id;a.dataset.photo=p.id;a.style.setProperty("--ph-ratio",p.width+" / "+p.height);a.setAttribute("aria-label",[u.open,loc(facts(p)),dateLabel(p)].filter(Boolean).join(", "));article.append(a);
+  const a=document.createElement("a");a.className="ph-tile";a.href="#"+p.id;a.dataset.photo=p.id;a.style.setProperty("--ph-focus",attention(p));a.setAttribute("aria-label",[u.open,loc(facts(p)),dateLabel(p)].filter(Boolean).join(", "));article.append(a);
   article.dataset.state="pending";
   return article;
  }
  function hydrateTile(article,p,eager){
-  if(article.querySelector("img")||article.dataset.loading)return;
-  article.dataset.loading="true";
-  getPhoto(p).then(d=>{
-   if(!article.isConnected||article.id!==p.id)return;
-   const img=new Image();img.width=d.width;img.height=d.height;img.loading=eager?"eager":"lazy";img.decoding="async";img.alt=alt(d);img.src=photoURL(d,"small");
-   article.querySelector("a").replaceChildren(img);article.dataset.state="ready";delete article.dataset.loading;
-   if(img.complete&&!img.naturalWidth)markPreviewFailure(img);
-  },()=>{
-   if(!article.isConnected)return;
-   const a=article.querySelector("a");a.classList.add("ph-unavailable");const span=document.createElement("span");span.className="ph-preview-status t-card";span.textContent=u.previewError;a.replaceChildren(span);article.dataset.state="error";delete article.dataset.loading;
-  });
+  const a=article.querySelector("a");if(!a.style.getPropertyValue("--ph-focus")||p.attention)a.style.setProperty("--ph-focus",attention(p));
+  const existing=article.querySelector("img");if(existing){if(eager&&existing.loading!=="eager")existing.loading="eager";return;}if(article.dataset.state==="error")return;
+  // Preview address, geometry and caption are already available from the compact index.
+  // Full roll details remain lazy until opening a photograph.
+  const img=new Image();img.width=p.width;img.height=p.height;img.loading=eager?"eager":"lazy";img.decoding="async";img.alt=alt(p);img.src=photoURL(p,"small");
+  a.replaceChildren(img);article.dataset.state="ready";
+  if(img.complete&&!img.naturalWidth)markPreviewFailure(img);
+ }
+ function columnRange(){
+  const css=getComputedStyle(grid),gap=parseFloat(css.columnGap)||1,w=grid.clientWidth;
+  return {min:Math.min(2,Math.max(1,Math.floor((w+gap)/(44+gap)))),max:Math.max(1,Math.min(12,Math.floor((w+gap)/(80+gap))))};
  }
  function layout(){
-  const css=getComputedStyle(grid);cols=matchMedia("(min-width:1069px)").matches?4:matchMedia("(min-width:735px)").matches?3:2;
-  rowGap=parseFloat(css.rowGap)||20;const colGap=parseFloat(css.columnGap)||12;layoutW=grid.clientWidth;tileWidth=(layoutW-colGap*(cols-1))/cols;
-  offsets=[0];rowHeights=[];
-  for(let i=0;i<filtered.length;i+=cols){let h=0;for(let j=i;j<Math.min(filtered.length,i+cols);j++){const p=filtered[j];h=Math.max(h,Math.max(44,tileWidth*p.height/p.width));}rowHeights.push(h);offsets.push(offsets[offsets.length-1]+h+rowGap);}
+  const css=getComputedStyle(grid),range=columnRange();cols=gridClamp(density??(matchMedia("(min-width:1069px)").matches?6:matchMedia("(min-width:735px)").matches?5:3),range.min,range.max);
+  leading=gridClamp(leading,0,cols-1);grid.style.setProperty("--ph-cols",cols);
+  rowGap=parseFloat(css.rowGap)||1;const colGap=parseFloat(css.columnGap)||1;layoutW=grid.clientWidth;tileWidth=(layoutW-colGap*(cols-1))/cols;
+  offsets=[0];rows=[];rowByIndex=[];
+  const unknown=filtered.findIndex(p=>!facts(p).year);
+  function add(start,end,lead,h,heading=false){
+   const i=rows.length;rows.push({start,end,lead,heading});offsets.push(offsets[i]+h+rowGap);
+   for(let j=start;j<end;j++)rowByIndex[j]=i;
+  }
+  function part(start,end,lead){
+   for(let i=start;i<end;){const next=Math.min(end,i+cols-lead);add(i,next,lead,tileWidth);lead=0;i=next;}
+  }
+  if(unknown<0)part(0,filtered.length,leading);
+  else{
+   part(0,unknown,leading);
+   add(unknown,unknown,0,44,true);
+   part(unknown,filtered.length,unknown===0?leading:gridClamp(unknownLeading,0,cols-1));
+  }
   extent=Math.max(0,offsets[offsets.length-1]-rowGap);
+  tools.querySelector('[data-step="1"]').disabled=cols>=range.max;
+  tools.querySelector('[data-step="-1"]').disabled=cols<=range.min;
  }
  function gridTop(){return grid.getBoundingClientRect().top+scrollY;}
- function rowAt(y){if(!rowHeights.length)return 0;let a=0,b=rowHeights.length-1;while(a<b){let m=Math.ceil((a+b)/2);if(offsets[m]<=y)a=m;else b=m-1;}return a;}
+ function rowAt(y){if(!rows.length)return 0;let a=0,b=rows.length-1;while(a<b){let m=Math.ceil((a+b)/2);if(offsets[m]<=y)a=m;else b=m-1;}return a;}
+ function readingTop(){return toolbar.getBoundingClientRect().bottom;}
+ function stickyBottom(){return (parseFloat(getComputedStyle(toolbar).top)||52)+toolbar.offsetHeight;}
+ function periodAt(row){
+  const p=filtered[rows[row]?.start];
+  return p?[dateLabel(p)||u.unknownYear,loc(facts(p))].filter(Boolean).join(" · "):"";
+ }
  function renderWindow(forceIndex=null){
   if(!ready||dialog.open&&forceIndex===null)return;
-  if(!rowHeights.length){grid.style.paddingTop=grid.style.paddingBottom="0px";grid.replaceChildren();return;}
-  let top=Math.max(0,scrollY-gridTop()),end=top+innerHeight;
-  if(forceIndex!==null){top=offsets[Math.floor(forceIndex/cols)];end=top+innerHeight;}
-  const startRow=Math.max(0,rowAt(top-innerHeight)),endRow=Math.min(rowHeights.length,rowAt(end+innerHeight)+1);
-  const lo=startRow*cols,hi=Math.min(filtered.length,endRow*cols),selected=filtered.slice(lo,hi),ids=new Set(selected.map(p=>p.id));
+  if(!rows.length){grid.style.paddingTop=grid.style.paddingBottom="0px";grid.replaceChildren();period.textContent="";return;}
+  const visibleTop=Math.max(0,readingTop()+scrollY-gridTop());
+  let top=visibleTop,end=Math.max(top,scrollY+innerHeight-gridTop());
+  if(forceIndex!==null){top=offsets[rowByIndex[forceIndex]];end=top+innerHeight;}
+  const startRow=Math.max(0,rowAt(top-innerHeight)),endRow=Math.min(rows.length,rowAt(end+innerHeight)+1);
+  const wanted=[];
+  for(let r=startRow;r<endRow;r++){
+   const row=rows[r];
+   if(row.heading){wanted.push({id:"ph-undated",heading:true});continue;}
+   for(let j=row.start;j<row.end;j++)wanted.push({id:filtered[j].id,p:filtered[j],col:j===row.start?row.lead+1:null,eager:offsets[r+1]>=top&&offsets[r]<=end});
+  }
+  const ids=new Set(wanted.map(x=>x.id));
   grid.style.paddingTop=offsets[startRow]+"px";grid.style.paddingBottom=Math.max(0,extent-(offsets[endRow]-rowGap))+"px";
   const active=document.activeElement?.closest?.("[data-photo]"),activeCode=active?.dataset.photo;
   if(activeCode&&!ids.has(activeCode)){focusCode=activeCode;grid.focus({preventScroll:true});}
   const existing=new Map([...grid.children].map(el=>[el.id,el]));
   for(const el of [...grid.children])if(!ids.has(el.id)){el.remove();existing.delete(el.id);}
   let cursor=grid.firstElementChild;
-  for(let i=0;i<selected.length;i++){
-   const p=selected[i];let el=existing.get(p.id);if(!el)el=tile(p);else if(!el.dataset.filmId)el.dataset.filmId=p.film;
+  for(const item of wanted){
+   let el=existing.get(item.id);
+   if(item.heading){if(!el){el=document.createElement("h2");el.id=item.id;el.className="ph-undated t-card";el.textContent=u.unknownYear;}}
+   else{
+    if(!el)el=tile(item.p);else if(!el.dataset.filmId)el.dataset.filmId=item.p.film;
+    el.style.gridColumnStart=item.col?String(item.col):"";
+   }
    if(el!==cursor)grid.insertBefore(el,cursor);cursor=el.nextElementSibling;
   }
-  for(let i=0;i<selected.length;i++){const p=selected[i],el=document.getElementById(p.id);if(el)hydrateTile(el,p,lo+i<cols);}
+  for(const {id,p,eager} of wanted)if(p){const el=document.getElementById(id);if(el)hydrateTile(el,p,eager);}
   checkPreviews();
+  const label=periodAt(rowAt(forceIndex===null?visibleTop:top));if(period.textContent!==label){period.textContent=label;periodFx?.cancel();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)periodFx=period.animate([{opacity:.5},{opacity:1}],{duration:160,easing:"ease-out"});}
  }
- function scrollToIndex(i){if(!Number.isInteger(i)||i<0||i>=filtered.length)return;renderWindow(i);window.scrollTo({top:Math.max(0,gridTop()+offsets[Math.floor(i/cols)]-96),behavior:"instant"});}
+ function scrollToIndex(i){if(!Number.isInteger(i)||i<0||i>=filtered.length)return;renderWindow(i);window.scrollTo({top:Math.max(0,gridTop()+offsets[rowByIndex[i]]-stickyBottom()),behavior:"instant"});}
  function focusIndex(i){scrollToIndex(i);let a=grid.querySelector('[data-photo="'+filtered[i]?.id+'"]');if(a){a.focus({preventScroll:true});focusCode=filtered[i].id;}}
  function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(ready&&!dialog.open){if(layoutW!==grid.clientWidth)layout();renderWindow();}});}
  window.addEventListener("scroll",schedule,{passive:true});
- window.addEventListener("resize",()=>{if(!ready)return;const oldIndex=Math.max(0,rowAt(Math.max(0,scrollY-gridTop())))*cols,anchor=filtered[oldIndex]?.id;layout();if(!dialog.open&&anchor&&scrollY>gridTop())scrollToIndex(position.get(anchor));else schedule();},{passive:true});
+ window.addEventListener("resize",()=>{if(!ready)return;const oldIndex=rows[rowAt(Math.max(0,scrollY+readingTop()-gridTop()))]?.start,anchor=filtered[oldIndex]?.id;leading=unknownLeading=0;layout();if(!dialog.open&&anchor&&scrollY+readingTop()>gridTop())scrollToIndex(position.get(anchor));else schedule();},{passive:true});
+ function pointAt(x,y){
+  const el=document.elementFromPoint(x,y)?.closest("[data-photo]"),idx=position.get(el?.dataset.photo);
+  if(idx===undefined||!grid.contains(el))return null;
+  const box=el.getBoundingClientRect();
+  return {idx,x,y,fy:gridClamp((y-box.top)/box.height,0,1)};
+ }
+ function centerAnchor(){
+  const x=grid.getBoundingClientRect().left+grid.clientWidth/2,y=(Math.max(readingTop(),grid.getBoundingClientRect().top)+Math.min(innerHeight,grid.getBoundingClientRect().bottom))/2;
+  const point=pointAt(x,y);if(point)return point;
+  const row=rows[rowAt(Math.max(0,scrollY+readingTop()-gridTop()))];
+  return row&&{idx:row.start,x,y:Math.max(y,readingTop()+tileWidth/2),fy:.5};
+ }
+ function reflow(n,anchor){
+  if(!ready||!anchor||!filtered[anchor.idx])return;
+  const range=columnRange();n=gridClamp(n,range.min,range.max);if(n===cols)return;
+  density=n;leading=0;layout();
+  const gap=parseFloat(getComputedStyle(grid).columnGap)||1;
+  const target=gridClamp(Math.floor((anchor.x-grid.getBoundingClientRect().left)/(tileWidth+gap)),0,cols-1);
+  const unknown=filtered.findIndex(p=>!facts(p).year);
+  // One partial initial row preserves the focal column. For the undated section,
+  // maintain its own row alignment independently of preceding dated photographs.
+  const sectionStart=unknown>0&&anchor.idx>=unknown?unknown:0;
+  leading=(target-(anchor.idx-sectionStart)%cols+cols)%cols;
+  if(sectionStart){leading=0;unknownLeading=(target-(anchor.idx-sectionStart)%cols+cols)%cols;}else unknownLeading=0;
+  layout();renderWindow(anchor.idx);
+  window.scrollTo({top:Math.max(0,gridTop()+offsets[rowByIndex[anchor.idx]]+anchor.fy*tileWidth-anchor.y),behavior:"instant"});
+  renderWindow();
+ }
+ tools.addEventListener("click",e=>{
+  const button=e.target.closest("[data-step]");if(button)reflow(cols+Number(button.dataset.step),centerAnchor());
+ });
+ crop.addEventListener("click",()=>{whole=!whole;grid.classList.toggle("ph-whole",whole);crop.setAttribute("aria-pressed",String(whole));crop.textContent=whole?u.whole:u.square;});
+ const distance=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+ grid.addEventListener("touchstart",e=>{
+  if(!ready||e.touches.length!==2)return;const [a,b]=e.touches,x=(a.clientX+b.clientX)/2,y=(a.clientY+b.clientY)/2,anchor=pointAt(x,y);
+  if(!anchor)return;e.preventDefault();pinch={anchor,start:distance(a,b),cols};suppressClickUntil=performance.now()+400;
+ },{passive:false});
+ grid.addEventListener("touchmove",e=>{
+  if(!pinch||e.touches.length!==2)return;e.preventDefault();const [a,b]=e.touches;
+  if(pinch.start>8){pinch.anchor.x=(a.clientX+b.clientX)/2;pinch.anchor.y=(a.clientY+b.clientY)/2;reflow(Math.round(pinch.cols/(distance(a,b)/pinch.start)),pinch.anchor);}
+ },{passive:false});
+ const endPinch=()=>{if(pinch)suppressClickUntil=performance.now()+400;pinch=null;};
+ grid.addEventListener("touchend",endPinch);grid.addEventListener("touchcancel",endPinch);
+ // Trackpad pinching is exposed either as a control-wheel or Safari gesture event.
+ grid.addEventListener("wheel",e=>{if(!ready||!e.ctrlKey)return;const anchor=pointAt(e.clientX,e.clientY);if(!anchor)return;e.preventDefault();if(performance.now()-wheelTime>140){wheelTime=performance.now();reflow(cols+(e.deltaY<0?-1:1),anchor);}}, {passive:false});
+ grid.addEventListener("gesturestart",e=>{const anchor=pointAt(e.clientX,e.clientY);if(pinch){e.preventDefault();return;}if(!anchor)return;e.preventDefault();pinch={anchor,cols,trackpad:true};},{passive:false});
+ grid.addEventListener("gesturechange",e=>{if(!pinch)return;e.preventDefault();if(!pinch.trackpad)return;if(Number.isFinite(e.scale)&&e.scale>0)reflow(Math.round(pinch.cols/e.scale),pinch.anchor);},{passive:false});
+ grid.addEventListener("gestureend",endPinch);
  function query(){return Object.fromEntries(fields.map(k=>[k,form.elements[k].value]));}
  function matches(p,q){
   const g=facts(p);if(q.film&&p.film!==q.film||q.year&&(q.year==="unknown"?!!g.year:g.year!==q.year)||q.place&&(q.place==="unknown"?!!g.place:g.place!==q.place))return false;
@@ -151,19 +250,20 @@ async function wirePhotos() {
  function apply(moveTop=false){
   const q=query();filtered=photos.filter(p=>matches(p,q));position=new Map(filtered.map((p,i)=>[p.id,i]));
   count.textContent=filtered.length?num(filtered.length)+" "+(filtered.length===1?u.one:u.result):u.empty;reset.hidden=!fields.some(k=>q[k]);
-  if(moveTop&&scrollY>gridTop())window.scrollTo({top:Math.max(0,gridTop()-96),behavior:"instant"});layout();renderWindow();
+  leading=unknownLeading=0;if(moveTop&&scrollY>gridTop())window.scrollTo({top:Math.max(0,gridTop()-readingTop()),behavior:"instant"});layout();renderWindow();
  }
  form.addEventListener("submit",e=>e.preventDefault());
  form.addEventListener("input",()=>{if(ready){save();apply(true);}});
  form.addEventListener("change",e=>{if(ready&&e.target.matches("select")){save();apply(true);}});
- form.addEventListener("reset",()=>requestAnimationFrame(()=>{if(ready){save();apply(true);form.elements.q.focus();}}));
+ form.addEventListener("reset",()=>requestAnimationFrame(()=>{if(ready){form.elements.film.value="";save();apply(true);form.elements.q.focus();}}));
  grid.addEventListener("keydown",e=>{if(e.key!=="Tab"||!ready||dialog.open)return;const p=document.activeElement?.dataset?.photo||focusCode,idx=position.get(p),next=idx+(e.shiftKey?-1:1);if(idx!==undefined&&next>=0&&next<filtered.length&&(document.activeElement===grid||!grid.querySelector('[data-photo="'+filtered[next].id+'"]'))){e.preventDefault();focusIndex(next);}});
  grid.addEventListener("focusin",e=>{if(e.target.dataset.photo)focusCode=e.target.dataset.photo;});
  // The tile, not the scroll offset of the first photo, anchors the return.
+ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
  const frame=$(".ph-frame"),track=$(".ph-track"),scrim=$(".ph-scrim"),panel=$(".ph-cap");
  const zoomButton=$(".ph-zoom"),infoButton=$(".ph-info"),preview=$(".ph-preview");
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
- const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+
  const pointers=new Map();
  let scale=1,x=0,y=0,drag=null,dx=0,dy=0,closing=false,tapTimer,lastTap,notice;
  function animate(el,frames,ms=300){
@@ -347,6 +447,7 @@ async function wirePhotos() {
   if(a)a.finished.then(done,done);else done();
  }
  grid.addEventListener("click",e=>{
+  if(performance.now()<suppressClickUntil){e.preventDefault();return;}
   const a=e.target.closest("[data-photo]");
   if(!a||!ready||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   e.preventDefault();show(a.dataset.photo,true,a);
@@ -502,7 +603,7 @@ async function wirePhotos() {
  dialog.addEventListener("focusout",()=>{setTimeout(restoreModalFocus,0);requestAnimationFrame(restoreModalFocus);});window.addEventListener("pageshow",()=>requestAnimationFrame(()=>requestAnimationFrame(restoreModalFocus)));
  async function init(){
   if(initBusy||ready)return;initBusy=true;indexError.hidden=true;
-  try{if(!validPath(indexUrl,"index"))throw Error("bad index path");[photos,byId]=parseIndex(await localFetch(indexUrl));ready=true;fromURL(true);apply();hash();}
+  try{if(!validPath(indexUrl,"index"))throw Error("bad index path");[photos,byId]=parseIndex(await localFetch(indexUrl));ready=true;tools.hidden=false;fromURL(true);apply();hash();}
   catch{indexError.hidden=false;ready=false;}finally{initBusy=false;}
  }
  retry.addEventListener("click",init);await init();

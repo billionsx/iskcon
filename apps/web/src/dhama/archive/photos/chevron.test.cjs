@@ -22,17 +22,17 @@ try{for(let w of [390,820,1440])for(let lang of ['ru','en']){
   const leaks=await p.evaluate(()=>[document.body.innerText,...Array.from(document.querySelectorAll('[title],[aria-label],[alt]'),el=>['title','aria-label','alt'].map(k=>el.getAttribute(k)).join(' '))].filter(t=>/\bct\d{2}\b/i.test(t)));
   assert.deepEqual(leaks,[]);
  };
- const tile=p.locator('[data-photo="ct14-001"]'),next=p.locator('.ph-next');
- await tile.focus();await p.keyboard.press('Space');await check('ct14-001');
+ const [first,second,third]=boot.first.slice(0,3).map(x=>x.id);const tile=p.locator('[data-photo="'+first+'"]'),next=p.locator('.ph-next');
+ await tile.focus();await p.keyboard.press('Space');await check(first);
  assert(await p.locator('.ph-prev').isDisabled());assert(await p.locator('.ph-cap').isHidden());
  assert.equal(await next.locator('svg').getAttribute('aria-hidden'),'true');
  for(const button of await p.locator('dialog button:visible').all()){
   const rect=await button.boundingBox();assert(rect.width>=44&&rect.height>=44);
  }
- if(w<1069)await next.tap();else await next.click();await check('ct14-002');
- await p.locator('.ph-info').click();assert(await p.locator('.ph-cap').isVisible());await check('ct14-002');
- await p.keyboard.press('ArrowRight');await check('ct14-003');
- await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement?.dataset.photo==='ct14-003');
+ if(w<1069)await next.tap();else await next.click();await check(second);
+ await p.locator('.ph-info').click();assert(await p.locator('.ph-cap').isVisible());await check(second);
+ await p.keyboard.press('ArrowRight');await check(third);
+ await p.keyboard.press('Escape');await p.waitForFunction(id=>document.activeElement?.dataset.photo===id,third);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.deepEqual(errs,[]);assert.deepEqual(external,[]);
  out.push({w,lang,keyboard:true,previous:true,next:true,noCodes:true});await c.close();
 }console.log(JSON.stringify({profiles:out,js:0,external:0}));
