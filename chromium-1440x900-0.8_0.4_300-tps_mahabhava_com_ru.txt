@@ -1,0 +1,22 @@
+https://mahabhava.com/ru · chromium 1440x900 0.8/0.4/300
+{"первый экран в странице":1291,"меню в странице":1291,"меню видно":1312,"приложение встало":5404,"живая страница":9490,"есть что прокручивать":9490,"nav":{"ttfb":241,"dcl":5397,"load":0},"прокрутка работает":9501,"загрузок страницы":2,"с начала, мс":12531}
+запросов 19, всего 0.62 МБ
+     5 →    593 мс     19 КБ document /ru
+   454 →   1069 мс      3 КБ script /assets/menu.client-SWO-JQ3D.js
+   454 →   2600 мс     23 КБ script /assets/styles-tddEOOsx.js
+   454 →   4431 мс     61 КБ script /assets/react-vendor-CCZBWZg_.js
+   454 →   5331 мс     81 КБ script /assets/pdf-BDmQw7AY.js
+   454 →   5391 мс     85 КБ script /assets/index-DQnFkb-6.js
+   455 →   1293 мс      7 КБ stylesheet /assets/styles-CyiNjzpE.css
+   591 →   1173 мс      3 КБ stylesheet /assets/standard-Cb_31GKk.css
+   591 →   1608 мс      7 КБ stylesheet /assets/menu-97_0AbIW.css
+   591 →   1774 мс      8 КБ image /mahabhava-dhama-logo-2009-white.svg
+   591 →   3411 мс     36 КБ stylesheet /assets/ContentDetailPage-BK1-1p0O.css
+   591 →   6048 мс      8 КБ script /assets/menu-BZmgwGWZ.js
+   591 →   6408 мс      1 КБ script /assets/voice-DixhVLTJ.js
+   591 →   6904 мс      7 КБ script /assets/Skt-CAZ4eDFm.js
+   591 →   9298 мс    156 КБ script /assets/ContentDetailPage-BFqAIQol.js
+   592 →   1894 мс     10 КБ script /beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+  1635 →   2239 мс      3 КБ image /iskcon.svg
+  2793 →   6382 мс     73 КБ fetch /api/content/detail?slug=mahabhava
+  9558 →  10405 мс     17 КБ fetch /?_u=1798850586541
