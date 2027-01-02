@@ -125,8 +125,8 @@
   };
 
   const initialise = async () => {
-    const [m,v]=place(), n=stageAt(); if(n||v!==null||m!=="y")await show(m,v??makeView(D,n).DEFAULT,true,true,n);
-    restorePicker(); month(); await restoreList(); if(q.value.trim()&&hits.hidden)await ask();
+    const [m,v]=place(), n=stageAt(), monthArrival=/^#m19\d{2}-\d{2}$/.test(location.hash); if(n||v!==null||m!=="y")await show(m,v??makeView(D,n).DEFAULT,!monthArrival,true,n);
+    restorePicker(); const arrival=safeState(); if(!monthArrival||!userIntent||arrival.card!==undefined||arrival.focus)month(monthArrival&&!userIntent&&arrival.card===undefined&&!arrival.focus); await restoreList(); if(q.value.trim()&&hits.hidden)await ask();
     const state=safeState(); if(state.card!==undefined&&V.data[state.card])await open(state.card);
   };
   const begin = again => {
