@@ -1,0 +1,29 @@
+  окно place-puri: 213…844 из 844
+
+══ /bhaktisiddhanta 390 · экранов 64.7 · находок 9 · 80 с
+  слово разорвано посередине: 8
+    wk-group > LI ×4 | Baṅge Sāmājikatā / Full text · 1900 · Society and its dharma in
+    b-bs-places > LI ×39 | Svānanda-sukhada-kuñja / Godruma
+    b-bs-roll > P ×25 | Name before / Haripada dāsa
+    b-bs-stream > bs-from ×11 | Founder / Śrīla Bhakti Prajñāna Keśava
+    b-pl-wave > pl-ref ×1 | Śrī Caitanya-caritāmṛtaMadhya‑līlā / chapter 19text 132purport
+    b-pl-kin > LI ×5 | Instruction / Śrīla Gaurakiśora dāsa
+    b-pl-kin > me ×2 | Initiation / Śrīla Bhaktisiddhānta Sarasvatī
+    b-pl-kin > pl-father ×1 | Father / Śrīla Bhaktivinoda Ṭhākura
+  слово разорвано по дефису: 1
+    слово разорвано посередине ×1 | b-pl-pranama > P
+  окно place-puri: 209…844 из 844
+
+══ /bhaktivinoda 390 · экранов 50.2 · находок 5 · 57 с
+  слово разорвано посередине: 5
+    b-pl-lila > pl-ref ×1 | Śrī Navadvīpa-dhāma-māhātmya / Parikramā‑khaṇḍaChapter 5Text 74
+    wk-group > LI ×4 | Vijana‑grāma / Full text · 1863 · The deserted village
+    b-pl-wave > pl-ref ×1 | Śrī Caitanya-caritāmṛtaĀdi‑līlā / Chapter 10Text 160purport
+    b-pl-ties > LI ×6 | Śrīla Baladeva Vidyābhūṣaṇa / departed ~1793
+    b-pl-ties > me ×1 | Instruction / Śrīla Saccidānanda
+  окно place-puri: 165…844 из 844
+
+══ /jagannatha-das-babaji 390 · экранов 25.4 · находок 2 · 33 с
+  слово разорвано посередине: 2
+    b-pl-ties > LI ×5 | Instruction / Śrīla Baladeva Vidyābhūṣaṇa
+    b-pl-ties > me ×2 | Succession / Śrīla Jagannātha dāsa
