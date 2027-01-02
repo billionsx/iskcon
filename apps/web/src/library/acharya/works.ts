@@ -10,13 +10,19 @@ import { placeAt } from "../server";
 import { HEADS } from "../../dhama/persons/heads";
 import { at as addressOf, indic, isOpen, langAt, langsOf, near as nearest, type Lang } from "../../dhama/langs";
 import { native } from "../../dhama/translit";
-import { aboutOf, saidOf, titleOf, latin } from "./native";
+import { aboutOf as nativeAboutOf, saidOf, titleOf, latin } from "./native";
+import explanations from "./explanations.ru-en.json";
 
 /** В самом списке трудов два языка; хинди и бенгали даёт native.ts. */
 type Pair = Record<"en" | "ru", string>;
 type Words = Record<Lang, string>;
 export interface Work { id: string; by: string; kind: string; title: Pair; /** Первая строка бхаджана по-русски: стоит в русском списке под звучанием. */ line?: string; about?: Pair; year?: string; date?: Pair; lang?: string[]; in?: string; part?: Pair; ord?: number; end?: boolean; source?: Pair; note?: Pair; href: string; open: boolean; /** Текст стоит на самой странице труда (texts.json). */ text?: boolean }
 export const WORKS = (data as unknown as { works: Work[] }).works;
+type Explanation = { en: string; ru: string; scope: string; sources: string[] };
+const EXPLANATIONS = explanations as Record<string, Explanation>;
+// This supplement is explicitly RU/EN. Existing translations and their validation remain untouched.
+const editorialAbout = (w: Work, l: Lang): string | undefined => (l === "ru" || l === "en") && !w.about?.[l] ? EXPLANATIONS[w.id]?.[l] : undefined;
+const aboutOf = (w: Work, l: Lang): string | undefined => nativeAboutOf(w, l) ?? editorialAbout(w, l);
 /** У RU карточки второй заголовок не всегда транслитерация. Эти проверенные
  * английские названия принадлежат трудам с lang=["en"]; индийские названия
  * даже у англоязычных трудов остаются отдельно. Не угадываем язык по ASCII. */
@@ -130,7 +136,7 @@ export function worksAt(path: string): { page?: WorkPage; move?: string } | null
   const place = up ? `${titleOf(up, lang)}${w!.ord ? `, ${isPart(w!) ? UI.chapter[lang].toLowerCase() + " " : ""}${w!.ord}` : ""}` : "";
   /* У статей одного журнала за один год без аннотаций описание различается названием. */
   const about = w && aboutOf(w, lang);
-  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: w ? searchTitle(w, lang, name, place, stop) : `${name}${stop}${lang === "hi" ? "महाभाव धाम" : lang === "bn" ? "মহাভাব ধাম" : "Mahābhāva Dhāma"}`, description: w ? [!about && w.kind === "article" ? name : "", about ?? KINDS.find((k) => k[0] === w.kind)![1][lang], up ? place : "", w.year].filter(Boolean).join(", ") : UI.about[lang], image: shareOf(w?.by ?? "bvt", lang), at: Object.fromEntries(langsOf(slug).map((l) => [l, addressOf(l, slug)])) } };
+  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: w ? searchTitle(w, lang, name, place, stop) : `${name}${stop}${lang === "hi" ? "महाभाव धाम" : lang === "bn" ? "মহাভাব ধাম" : "Mahābhāva Dhāma"}`, description: w ? editorialAbout(w, lang) ?? [!about && w.kind === "article" ? name : "", about ?? KINDS.find((k) => k[0] === w.kind)![1][lang], up ? place : "", w.year].filter(Boolean).join(", ") : UI.about[lang], image: shareOf(w?.by ?? "bvt", lang), at: Object.fromEntries(langsOf(slug).map((l) => [l, addressOf(l, slug)])) } };
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -274,7 +280,8 @@ export function workDescription(p: WorkPage, text: Text | null): string {
   const stop = indic(l) ? "।" : ".";
   const sentence = (s: string) => /[.!?…»।]$/.test(s) ? s : s + stop;
   const about = sentence(p.description);
-  const first = text ? firstWords(text, l) : "";
+  const editorial = editorialAbout(w, l);
+  const first = text && !editorial ? firstWords(text, l) : "";
   if (first) {
     // Сохраняем уже подходящее описание, в том числе границы предложений.
     const old = p.description + (/[.!?…»]$/.test(p.description) ? " " : ". ") + lead(first, Math.max(70, 165 - p.description.length));
@@ -284,7 +291,8 @@ export function workDescription(p: WorkPage, text: Text | null): string {
   }
 
   const title = titleOf(w, l), author = ACHARYAS[w.by].name[l];
-  const parts = [about.includes(title) ? "" : title, about, about.includes(author) ? "" : author];
+  const includeTitle = about.includes(title) ? "" : title;
+  const parts = editorial ? [about, includeTitle, about.includes(author) ? "" : author] : [includeTitle, about, about.includes(author) ? "" : author];
   const language = w.lang?.map(k => LANGS[k][l]).join(", ");
   if (w.part) parts.push(UI.part[l] + ": " + saidOf(w.part, l));
   if (w.source) parts.push((w.kind === "saying" ? UI.known : UI.source)[l] + ": " + saidOf(w.source, l));
