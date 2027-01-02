@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { KINDS, RELS, type Kind, type Rel } from "./model";
 import { collect, siteMedia, siteTexts, type Graph } from "./sources";
 import { core, index, near } from "./words";
-import { bucket, CHUNK, TEXTS, SHARDS, type Head } from "./shape";
+import { bucket, CHUNK, TEXTS, SHARDS, VAGUE, type Head } from "./shape";
 
 const cut = (s: string, n: number) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n)) + "…");
 /** Соседи, чьи имена помогают найти: событие находится по месту, песня по автору. */
@@ -39,13 +39,13 @@ export function pack(g: Graph, out: string): string[] {
   const say = (word: string, field: 0 | 1 | 2, i: number) => { const s = word.slice(0, 2), m = shards.get(s) ?? shards.set(s, new Map()).get(s)!, p = m.get(word) ?? m.set(word, [[], [], []]).get(word)!; p[field].push(i); };
   const rows: unknown[][] = [], texts: [string, string][] = [];
   list.forEach((x, i) => {
-    kind[i] = kinds.indexOf(x.kind); rank[i] = weight(x.key); const [y, m = "0", d = "0"] = (x.date ?? "0").split("-"); date[i] = +y * 10000 + +m * 100 + +d;
+    kind[i] = kinds.indexOf(x.kind); rank[i] = weight(x.key); const [y, m = "0", d = "0"] = (x.date ?? "0").split("-"); date[i] = +y * 10000 + +m * 100 + +d + (+d && (x.to || x.near || x.sure === "disputed") ? VAGUE : 0);
     const ctx = [...(around.get(x.key) ?? [])].slice(0, 24).flatMap((k) => { const v = g.nodes.get(k)!, u = v.kind === "place" ? g.nodes.get(up.get(k) ?? "") : undefined; return [v.ru, v.en, ...(v.kind === "place" ? v.names ?? [] : []), u?.ru, u?.en]; });
     const f = [index(x.ru, x.en, ...(x.names ?? [])), index(x.lineRu, x.lineEn, x.date?.slice(0, 4), KINDS[x.kind].word, ...ctx), index(x.textRu, x.textEn, x.extra)]; let total = 0;
     f.forEach((s, k) => { const w = s ? s.split(" ") : []; total += w.length; for (const v of w) say(v, k as 0 | 1 | 2, i); }); len[i] = Math.min(65535, total);
     if (x.kind !== "photo" && x.kind !== "event") for (const w of f[0].split(" ")) if (/^[a-z]{4,}$/.test(w)) vocab.add(w);
     const url = (u?: string) => (u && /^(\/|https:\/\/)/.test(u) ? u : 0), same = x.en === x.ru;
-    rows.push([x.key, x.type ?? 0, x.ru, same ? 0 : x.en, x.lineRu || 0, x.lineEn || 0, url(x.href), x.img?.startsWith("/") ? x.img : 0, x.date ?? 0, x.to ?? 0, x.lat ?? 0, x.lng ?? 0, (x.dhama ? 1 : 0) | (x.ruOnly ? 2 : 0) | (x.textRu || x.textEn ? 4 : 0), x.sure && x.sure !== "primary" && x.sure !== "witness" ? x.sure : 0, x.kind !== "photo" && x.kind !== "event" && x.names?.length ? [...new Set(x.names.filter(Boolean).map(core))].join("|") : 0, ...(x.file ? [x.file] : [])]);
+    rows.push([x.key, x.type ?? 0, x.ru, same ? 0 : x.en, x.lineRu || 0, x.lineEn || 0, url(x.href), x.img?.startsWith("/") ? x.img : 0, x.date ?? 0, x.to ?? 0, x.lat ?? 0, x.lng ?? 0, (x.dhama ? 1 : 0) | (x.ruOnly ? 2 : 0) | (x.textRu || x.textEn ? 4 : 0) | (x.near ? 8 : 0), x.sure && x.sure !== "primary" && x.sure !== "witness" ? x.sure : 0, x.kind !== "photo" && x.kind !== "event" && x.names?.length ? [...new Set(x.names.filter(Boolean).map(core))].join("|") : 0, ...(x.file ? [x.file] : [])]);
     texts.push([cut(x.textRu ?? "", 8000), cut(x.textEn ?? "", 8000)]);
   });
   for (let i = 0; i < n; i += CHUNK) put(`n/${i / CHUNK}.json`, rows.slice(i, i + CHUNK)); for (let i = 0; i < n; i += TEXTS) put(`x/${i / TEXTS}.json`, texts.slice(i, i + TEXTS).map(([a, b]) => (a || b ? [a, b] : 0)));

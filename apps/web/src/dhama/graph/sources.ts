@@ -17,6 +17,7 @@ import { ETERNAL, ETERNAL_RU, REFS, SOULS } from "../chrono/data";
 import { lite } from "../lite";
 import { thumbFor } from "../../personaGallery";
 import { captionFact, compileCatalogue, code } from "../archive/photos/catalogue";
+import { loadPublicSource } from "../events/compile";
 
 export interface Entry extends Node { /** Слова, по которым ищут, но которые не показывают. */ extra?: string }
 export interface Graph { nodes: Map<string, Entry>; edges: Map<string, Edge>; alias: Map<string, string>; lost: [string, number][]; merged: string[]; counts: { inDhama: number; life: number; photos: number; records: number } }
@@ -35,7 +36,7 @@ const cut = (s: string | undefined | null, n: number) => { const t = (s ?? "").r
 function put(n: Entry): string {
   const key = real(n.key), old = nodes.get(key);
   if (!old) { nodes.set(key, { ...n, key }); return key; }
-  for (const k of ["type", "ru", "en", "lineRu", "lineEn", "href", "img", "date", "to", "place", "lat", "lng", "dhama", "sure"] as const) if ((old[k] === undefined || old[k] === "") && n[k] !== undefined) (old as any)[k] = n[k];
+  for (const k of ["type", "ru", "en", "lineRu", "lineEn", "href", "img", "date", "to", "place", "lat", "lng", "dhama", "sure", "near"] as const) if ((old[k] === undefined || old[k] === "") && n[k] !== undefined) (old as any)[k] = n[k];
   old.rank = Math.max(old.rank, n.rank); old.names = [...new Set([...(old.names ?? []), ...(n.names ?? []), n.ru, n.en])].filter(Boolean);
   if (n.extra) old.extra = [old.extra, n.extra].filter(Boolean).join("\n");
   for (const k of ["textRu", "textEn"] as const) if (n[k] && !(old[k] ?? "").includes(n[k]!)) old[k] = [old[k], n[k]].filter(Boolean).join("\n");
@@ -219,7 +220,17 @@ const discOfSP = new Set([...edges.values()].filter((e) => e.rel === "disciple-o
 const END_RU: Record<string, string> = { m: " дас", f: " деви даси", d: " даси", "": "" }, END_EN: Record<string, string> = { m: " dāsa", f: " devī dāsī", d: " dāsī", "": "" };
 const sayRu = (d: string) => { const [y, m, k] = d.split("-"), M = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" "), N = "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split(" "); return !m ? `${y} год` : k ? `${+k} ${M[+m - 1]} ${y} года` : `${N[+m - 1]} ${y} года`; };
 const sayEn = (d: string) => { const [y, m, k] = d.split("-"), M = "January February March April May June July August September October November December".split(" "); return !m ? y : k ? `${M[+m - 1]} ${+k}, ${y}` : `${M[+m - 1]} ${y}`; };
-const rites = new Map<string, { at: string; who: string[] }>(), disName = new Map<string, string[]>();
+/** Промежуток и приблизительная дата словами: день не выдаётся за точный. */
+const span = (d: string, to: string | undefined, near: boolean, ru: boolean): string => {
+  const say = ru ? sayRu : sayEn, a = d.split("-"), b = to?.split("-") ?? []; let s = say(d);
+  if (to && to !== d) { if (a.length === 1 && b.length === 1) s = ru ? `${d}–${to} годы` : `${d}–${to}`; else if (a.length === 3 && b.length === 3 && a[0] === b[0] && a[1] === b[1]) s = ru ? say(d).replace(/^\d+/, `${+a[2]}–${+b[2]}`) : say(d).replace(/ \d+,/, ` ${+a[2]}–${+b[2]},`); else s = `${a[0] === b[0] && a.length > 1 && b.length > 1 ? say(d).replace(ru ? / \d{4} года$/ : /,? \d{4}$/, "") : say(d)} — ${say(to)}`; }
+  return near ? (ru ? `примерно ${s}` : `about ${s}`) : s;
+};
+/** Что редакция держит спорным и какой рассказ говорит о том же обряде, что и список учеников: одно решение на весь сайт, dhama/events/compile.ts. */
+const held = loadPublicSource(D).events, heldLife = new Set(held.filter((e) => e.conflict && e.kind !== "initiation").map((e) => `${e.iso}|${e.en}`)), heldStep = new Set(held.filter((e) => e.conflict && e.kind === "initiation").flatMap((e) => e.members!.map((m) => `${m.id}:${e.step}`))), sameRite = new Map(held.flatMap((e) => (e.context ?? []).map((c) => [`${e.iso}|${c.en}`, e] as const)));
+const differ = (sure: Sure | undefined | false, ru: boolean) => (sure === "disputed" ? (ru ? ". Источники называют разные дни" : ". Sources give different days") : "");
+interface Rite { date: string; step: number; at?: string; who: string[]; sure?: Sure } const RITE = [["initiation", "Посвящение учеников Шрилы Прабхупады", "Initiation of Śrīla Prabhupāda’s disciples"], ["second-initiation", "Второе посвящение от Шрилы Прабхупады", "Second initiation from Śrīla Prabhupāda"], ["sannyasa", "Шрила Прабхупада даёт санньясу", "Śrīla Prabhupāda gives sannyāsa"]] as const;
+const rites = new Map<string, Rite>(), disName = new Map<string, string[]>();
 for (const [en, ru, end, date, at, x] of dis.people) {
   const own = `person:${x.id}`, place = disAt[at], title = x.s3 as [string, string, string, string] | undefined;
   let key = own; if (x.dhama) key = personKey(x.dhama);
@@ -229,11 +240,18 @@ for (const [en, ru, end, date, at, x] of dis.people) {
   const k = put({ key, kind: "person", type: "disciple", ru: full, en: fullEn, lineRu: ["Ученик Шрилы Прабхупады", "Ученица Шрилы Прабхупады"][end === "m" || !end ? 0 : 1] + (date ? `, ${sayRu(date)}` : "") + (place ? `, ${where[0]}` : ""), lineEn: "Disciple of Śrīla Prabhupāda" + (date ? `, ${sayEn(date)}` : "") + (place ? `, ${where[1]}` : ""), names: [en, ru, x.b].filter(Boolean), rank: 28, href: `/disciples#${x.id}`, src: SP });
   tie(k, "disciple-of", PRABHUPADA, SP, { sure: "primary" }); if (place) tie(k, "initiated-at", place, SP, { sure: x.q ? "disputed" : "primary", note: date || undefined });
   for (const s of ["s2", "s3"] as const) { const p = x.e?.[s[1]]?.p; if (x[s] && p !== undefined && disAt[p]) tie(k, "initiated-at", disAt[p], SP, { sure: "primary", note: x[s][0] || undefined }); }
-  if (x.day && date.length === 10 && place) { const r = rites.get(date + "|" + place) ?? rites.set(date + "|" + place, { at: place, who: [] }).get(date + "|" + place)!; r.who.push(k); }
+  for (const [step, on, day, spot] of [[1, date, x.day, place], [2, x.s2?.[0], x.s2?.[1] === "c", disAt[x.e?.[2]?.p ?? -1]], [3, x.s3?.[0], x.s3?.[1] === "c", disAt[x.e?.[3]?.p ?? -1]]] as [number, string?, unknown?, string?][]) {
+    if (!day || on?.length !== 10) continue; const sure = heldStep.has(`${x.id}:${step}`) ? "disputed" as const : undefined, id = `${RITE[step - 1][0]}-${on}${spot ? "-" + spot.slice(6) : ""}${sure && step > 1 ? "-disputed" : ""}`; (rites.get(id) ?? rites.set(id, { date: on, step, at: spot, who: [], sure }).get(id)!).who.push(k);
+  }
   const c = core(en); (disName.get(c) ?? disName.set(c, []).get(c)!).push(k);
 }
 const names = (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "ученик" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? "ученика" : "учеников"}`;
-for (const [k, r] of rites) { const date = k.split("|")[0], p = nodes.get(r.at)!, e = put({ key: `event:initiation-${date}-${r.at.slice(6)}`, kind: "event", type: "initiation", ru: `Посвящение учеников Шрилы Прабхупады, ${p.ru}`, en: `Initiation of Śrīla Prabhupāda’s disciples, ${p.en}`, lineRu: names(r.who.length), lineEn: `${r.who.length} ${r.who.length === 1 ? "disciple" : "disciples"}`, date, place: r.at, rank: 24, src: SP }); tie(e, "at", r.at, SP); tie(e, "who", PRABHUPADA, SP); for (const w of r.who) tie(e, "who", w, SP, { sure: "primary" }); }
+const riteAt = new Map<string, string>();
+for (const [id, r] of rites) {
+  const p = r.at ? nodes.get(r.at)! : undefined, t = RITE[r.step - 1], own = r.step > 1 && r.who.length < 4 ? r.who.map((w) => nodes.get(real(w))!) : undefined;
+  const e = put({ key: `event:${id}`, kind: "event", type: "initiation", ru: t[1] + (p ? `, ${p.ru}` : ""), en: t[2] + (p ? `, ${p.en}` : ""), lineRu: (own?.map((w) => w.ru).join(", ") ?? names(r.who.length)) + differ(r.sure, true), lineEn: (own?.map((w) => w.en).join(", ") ?? `${r.who.length} ${r.who.length === 1 ? "disciple" : "disciples"}`) + differ(r.sure, false), date: r.date, place: r.at, rank: 24, src: SP, sure: r.sure });
+  riteAt.set(`${r.date}|${r.step}`, e); tie(e, "at", r.at, SP); tie(e, "who", PRABHUPADA, SP); for (const w of r.who) tie(e, "who", w, SP, { sure: r.sure ?? "primary" });
+}
 
 /* ── Парампара и её годы ── */
 const soul = new Map<string, string>();
@@ -273,7 +291,8 @@ for (const f of readdirSync(LIFE).filter((x) => /^\d{4}\.json$/.test(x)).sort())
   for (const [list, rec] of [[r.e, 0], [r.r, 1]] as const) for (const [w, ru, en, pRu, pEn] of (list ?? []) as [number, string, string, string?, string?][]) {
     const at = pEn || pRu ? spots(pEn || pRu!, pRu || "", "life") : base, id = createHash("sha256").update(r.d + en).digest("hex").slice(0, 10), pl = at.length === 1 ? at[0] : undefined, type = typeOf(en);
     const long = ru.length > 110 || en.length > 110;
-    const k = put({ key: `event:sp-${r.d}-${id}`, kind: "event", type, ru: cut(ru, 110), en: cut(en, 110), lineRu: [sayRu(r.d), pRu || r.w?.[0]].filter(Boolean).join(", "), lineEn: [sayEn(r.d), pEn || r.w?.[1]].filter(Boolean).join(", "), textRu: long ? ru : undefined, textEn: long ? en : undefined, date: r.d, to: r.to, place: pl, rank: 10 + (3 - Math.min(3, w)) * 4, href: `/srila-prabhupada#${r.d.slice(0, 4)}`, src: `life/${f}${r.a ? "#a" : ""}` }); lifeN++;
+    const hold = heldLife.has(`${r.d}|${en}`) ? "disputed" as const : undefined, rite = sameRite.get(`${r.d}|${en}`), its = rite && riteAt.get(`${rite.iso}|${rite.step}`); if (its) { const n = nodes.get(its)!; alias.set(`event:sp-${r.d}-${id}`, its); n.textRu = ru; n.textEn = en; n.rank = Math.max(n.rank, 10 + (3 - Math.min(3, w)) * 4); merged.push(`${n.ru} ← ${cut(ru, 60)}`); continue; }
+    const k = put({ key: `event:sp-${r.d}-${id}`, kind: "event", type, ru: cut(ru, 110), en: cut(en, 110), lineRu: [span(r.d, r.to, !!r.a, true), pRu || r.w?.[0]].filter(Boolean).join(", ") + differ(hold, true), lineEn: [span(r.d, r.to, !!r.a, false), pEn || r.w?.[1]].filter(Boolean).join(", ") + differ(hold, false), textRu: long ? ru : undefined, textEn: long ? en : undefined, date: r.d, to: r.to, near: r.a ? 1 : undefined, sure: hold, place: pl, rank: 10 + (3 - Math.min(3, w)) * 4, href: `/srila-prabhupada#${r.d.slice(0, 4)}`, src: `life/${f}${r.a ? "#a" : ""}` }); lifeN++;
     tie(k, "who", PRABHUPADA, "life", { sure: "secondary" }); for (const p of at) tie(k, "at", p, "life");
     for (const t of en.match(/\p{Lu}[\p{L}\p{M}’'-]{4,}/gu) ?? []) { const p = single.get(core(t.replace(/’s$/, ""))); if (p && !(nodes.get(p)!.names?.some((v) => /^\d/.test(v)))) { const first = dis.people.find((q) => real(`person:${q[5].id}`) === p)?.[3] ?? ""; if (!first || first.slice(0, 4) <= r.d.slice(0, 4)) tie(k, "who", p, "life", { sure: "secondary" }); } }
     for (const h of landName) if (h.k !== PRABHUPADA && h.en.test(en)) tie(k, "who", h.k, "life", { sure: "secondary" });
