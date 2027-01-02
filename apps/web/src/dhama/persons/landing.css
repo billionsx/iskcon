@@ -607,6 +607,7 @@ a.pl-src-go, a.pl-src-go span { color: inherit; text-decoration-line: underline;
 a.pl-src-go[aria-haspopup="dialog"], a.pl-src-go[aria-haspopup="dialog"] span { text-decoration-style: dotted; }
 a.pl-src-go span::after { display: inline-block; }   /* точка между частями строки остаётся без линии */
 .by a.pl-src-go { display: block; padding-block: 0; margin-block: 0; text-decoration-line: none; }
+.by a.pl-src-go[data-ref] { width: fit-content; max-width: 100%; margin-inline: 0; padding-block: 14px; margin-block: -14px; }   /* короткая подпись в одну строку: место для пальца 44 точки */
 .by cite a.pl-src-go { display: inline; text-decoration-line: underline; }
 
 /* ════ В65, В66, В57: одна цитата, одна подпись, одна строка источника на всех страницах личностей ════
