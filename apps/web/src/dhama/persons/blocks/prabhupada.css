@@ -125,7 +125,16 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 .sp-deck img { position: absolute; inset: 0; height: 100% !important; object-fit: cover; }
 .b-sp-lands .sp-deck figcaption { width: 100%; max-width: calc(980px + 2 * var(--side)); margin: 0 auto; padding: var(--sp-caption) var(--side) var(--sp-6); text-wrap: pretty; }
 .sp-deck figcaption :is(b, span) { display: block; } .sp-deck figcaption b { font-weight: 600; color: var(--ink); }
-@media (min-width: 735px) { .b-sp-lands .sp-deck figcaption { text-align: center; } }
+/* В86: на iPad и MacBook снимки стоят друг под другом, каждый в размере, где он чёткий; на iPhone старый снимок не растягивается на весь экран */
+@media (min-width: 735px) {
+  .b-sp-lands .sp-deck figcaption { text-align: center; padding-bottom: 0; }
+  .sp-deck { display: grid; gap: var(--sp-16); }
+  .sp-deck figure { position: static; height: auto; grid-template-rows: auto auto; overflow: visible; }
+  .sp-deck figure + figure { margin-top: 0 !important; }
+  .sp-deck picture { width: min(980px, calc(100% - 2 * var(--side)), var(--sharp, 980px)); aspect-ratio: var(--ar); margin-inline: auto; border-radius: var(--r); }
+  .sp-deck img { animation: none !important; }
+}
+@media (max-width: 734px) { .sp-deck figure { height: min(calc(100svh - var(--deck-top)), calc(var(--sharp, 9999px) * .74 / var(--ar) + 72px)); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .sp-deck img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
 } }

@@ -2,6 +2,7 @@
  "portrait": {
   "kind": "image",
   "w": 601,
+  "real": 601,
   "h": 862,
   "focus": "50% 40%",
   "alt": {
@@ -14,6 +15,7 @@
  "kusum": {
   "kind": "image",
   "w": 439,
+  "real": 439,
   "h": 354,
   "alt": {
    "en": "Kusuma-sarovara in Vraja in the 1860s: water, stone steps and a domed pavilion among the trees",
@@ -26,6 +28,7 @@
  "boat": {
   "kind": "image",
   "w": 1405,
+  "real": 1405,
   "h": 789,
   "alt": {
    "en": "A wooden boat with a canopy crosses the Gaṅgā at Navadvīpa",
@@ -37,6 +40,7 @@
  "yogapitha": {
   "kind": "image",
   "w": 1281,
+  "real": 1281,
   "h": 1872,
   "alt": {
    "en": "The white temple of the Yogapīṭha in Māyāpur, reflected in the pond",
@@ -49,6 +53,7 @@
  "bhaktivinoda": {
   "kind": "image",
   "w": 915,
+  "real": 586,
   "h": 1202,
   "focus": "50% 20%",
   "alt": {
@@ -61,6 +66,7 @@
  "gaurakisora": {
   "kind": "image",
   "w": 1351,
+  "real": 1351,
   "h": 1523,
   "focus": "50% 20%",
   "alt": {
@@ -73,6 +79,7 @@
  "bhaktisiddhanta": {
   "kind": "image",
   "w": 1038,
+  "real": 581,
   "h": 1592,
   "focus": "50% 15%",
   "alt": {

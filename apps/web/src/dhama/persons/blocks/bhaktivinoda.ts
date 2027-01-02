@@ -58,7 +58,7 @@ export const blocks: Record<string, Block> = {
   /** Пять мест той же речи: на iPhone листаются в сторону, на MacBook лежат рядом. */
   "bv-deck": (c, s) => `<div class="wrap bv-deck-head"><h2 class="head">${w(c, s.title)}</h2></div><ul class="bv-deck" tabindex="0" aria-label="${w(c, s.title)}">${(s.cites ?? []).map((k) => `<li><p>${quoted(c, k)}</p></li>`).join("")}</ul><div class="wrap bv-deck-foot">${read(c, s.own)}</div>`,
   /** Его супруга и слова Шрилы Прабхупады о доме, в котором он жил. */
-  "bv-wife": (c, s) => `<div class="bv-pairing"><figure>${picture(c, s.media!, "(max-width: 734px) 60vw, 320px")}${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div><div class="wrap"><div class="twin quotes">${(s.cites ?? []).map((k) => `<div class="rise">${verse(c, k)}</div>`).join("")}</div></div>`,
+  "bv-wife": (c, s) => `<div class="bv-pairing"><figure>${picture(c, s.media!, "(max-width: 734px) 90vw, 480px")}${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div><div class="wrap"><div class="twin quotes">${(s.cites ?? []).map((k) => `<div class="rise">${verse(c, k)}</div>`).join("")}</div></div>`,
   /** Храм из его книги 1890 года. */
   "bv-temple": (c, s) => `<div class="wrap narrow rise">${verse(c, s.cite!)}</div><figure class="bv-tower"><div>${picture(c, s.media!, "(max-width: 734px) max(160vw, 132vh), 1100px")}</div>${note(c, s.note)}</figure>`,
   /** День в его песнях: небо идёт от ночи к вечеру, пока страницу листают. */

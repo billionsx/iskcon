@@ -2,6 +2,7 @@
  "danda": {
   "kind": "image",
   "w": 1320,
+  "real": 950,
   "h": 1984,
   "focus": "50% 20%",
   "alt": {
@@ -14,6 +15,7 @@
  "signature": {
   "kind": "image",
   "w": 1576,
+  "real": 1576,
   "h": 505,
   "alt": {
    "en": "The signature: A. C. Bhaktivedanta Swami",
@@ -25,6 +27,7 @@
  "jagannath": {
   "kind": "image",
   "w": 1296,
+  "real": 1140,
   "h": 866,
   "focus": "39% 40%",
   "alt": {
@@ -37,6 +40,7 @@
  "moscow": {
   "kind": "image",
   "w": 1268,
+  "real": 1167,
   "h": 708,
   "focus": "46% 60%",
   "alt": {
@@ -49,6 +53,7 @@
  "schiphol": {
   "kind": "image",
   "w": 2226,
+  "real": 2226,
   "h": 1480,
   "focus": "72% 40%",
   "alt": {
@@ -61,6 +66,7 @@
  "walk": {
   "kind": "image",
   "w": 1162,
+  "real": 651,
   "h": 870,
   "focus": "30% 40%",
   "alt": {
@@ -73,6 +79,7 @@
  "singing": {
   "kind": "image",
   "w": 1288,
+  "real": 721,
   "h": 1976,
   "focus": "60% 22%",
   "alt": {
@@ -85,6 +92,7 @@
  "studio": {
   "kind": "image",
   "w": 2242,
+  "real": 897,
   "h": 1474,
   "focus": "70% 40%",
   "alt": {
@@ -97,6 +105,7 @@
  "samadhi": {
   "kind": "image",
   "w": 1976,
+  "real": 1976,
   "h": 1488,
   "alt": {
    "en": "The samādhi of Śrīla Prabhupāda in Vṛndāvana at night",
@@ -122,6 +131,7 @@
  "dawn": {
   "kind": "image",
   "w": 1920,
+  "real": 1920,
   "h": 1080,
   "focus": "53% 50%",
   "alt": {
