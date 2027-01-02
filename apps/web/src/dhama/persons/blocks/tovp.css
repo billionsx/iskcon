@@ -45,7 +45,7 @@
 .tv-shot[data-part] img { transform: scale(1.06); transition: transform 1.2s var(--soft); }
 .tv-shot[data-part].on img { transform: none; }
 .tv-model { position: absolute; inset: 0; z-index: 2; }
-.tv-parts { display: grid; gap: var(--sp-2); align-content: start; }
+.tv-parts { display: grid; gap: var(--sp-2); align-content: start; align-items: start; }
 .tv-parts details { border-radius: var(--radius-s); background: var(--ground-2); }
 .tv-parts summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-3); }
 .tv-parts b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
@@ -200,9 +200,9 @@
 .tv-chips { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin: var(--sp-4) calc(-1 * var(--side)) 0; padding-inline: var(--side); } .tv-chips::-webkit-scrollbar { display: none; }
 .tv-chips button { flex: none; height: 44px; padding: 0 var(--sp-4); border-radius: 980px; background: var(--ground-2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-variant-numeric: tabular-nums; } .tv-chips button[aria-pressed="true"] { background: var(--ink); color: #000; }
 .tv-list { margin-top: var(--sp-5); min-height: 50svh; }
-.tv-said > div { display: grid; gap: var(--sp-2); } .tv-said blockquote { display: grid; gap: var(--sp-2); } .tv-said blockquote p { font-family: var(--text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); text-wrap: pretty; } .tv-by-who { color: var(--ink-2); }
-.tv-list .tv-said { padding: var(--sp-5) 0; } .tv-said + .tv-said { border-top: 1px solid var(--line); }
-@media (min-width: 1069px) { .tv-chips { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; } }
+.tv-line > div { display: grid; gap: var(--sp-2); } .tv-line blockquote { display: grid; gap: var(--sp-2); margin: 0; } .tv-line .pl-ref { margin: 0; } .tv-line blockquote p { font-family: var(--text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); text-wrap: pretty; } .tv-by-who { color: var(--ink-2); }
+.tv-list .tv-line { padding: var(--sp-5) 0; } .tv-line + .tv-line { border-top: 1px solid var(--line); }
+@media (min-width: 735px) { .tv-chips { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; } }
 
 /* ── открытие ── */
 .tv-open-in .tv-day-big { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); color: var(--gold); }
