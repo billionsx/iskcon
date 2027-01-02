@@ -125,7 +125,7 @@
     if(saved&&q.value!==saved.q){q.value=saved.q;await ask();if(parts().id!==id)return;}
     const row=[...document.querySelectorAll('[data-sp="'+id+'"]')].find(el=>el.getClientRects().length), box=row?.getBoundingClientRect();
     back=box&&box.bottom>0&&box.top<innerHeight?row:document.activeElement;who.dataset.sp=id;who.classList.remove("long-card");
-    const outside=!V.ids.includes(i)||(q.value.trim()?!find(q.value).includes(i):!row);
+    const outside=!V.ids.includes(i)||(q.value.trim()!==""&&!find(q.value).includes(i));
     $("#who-in").innerHTML=V.card(i,outside);
     if(!who.open)who.showModal();who.scrollTop=0;keepClose();returnContext();
   };
