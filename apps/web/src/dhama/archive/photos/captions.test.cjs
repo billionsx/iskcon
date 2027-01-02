@@ -10,9 +10,9 @@ const srv=http.createServer((req,res)=>{let p=new URL(req.url,'http://localhost'
  res.setHeader('Content-Type','text/html');return res.end(fs.readFileSync(path.join(dist,'photo-pages',p.startsWith('/ru')?'ru.html':'en.html')))
 });
 const countText=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
-const overlays=Object.values(index.captions);assert.equal(overlays.length,49);
-assert.equal(overlays.filter(c=>c.year).length,29);assert.equal(overlays.filter(c=>c.place).length,41);assert.equal(overlays.filter(c=>c.author).length,29);
-assert.equal(overlays.filter(c=>c.activity).length,44);assert.equal(overlays.filter(c=>c.event).length,0);
+const overlays=Object.values(index.captions);assert.equal(overlays.length,81);
+assert.equal(overlays.filter(c=>c.year).length,33);assert.equal(overlays.filter(c=>c.place).length,71);assert.equal(overlays.filter(c=>c.author).length,61);
+assert.equal(overlays.filter(c=>c.activity).length,72);assert.equal(overlays.filter(c=>c.event).length,0);
 assert.equal([...facts.values()].filter(p=>p.g.year).length,9573);assert.equal([...facts.values()].filter(p=>p.g.place).length,10693);
 for(const c of overlays){assert(facts.has(c.id));const u=new URL(c.source);assert.equal(u.origin,'https://yoga.krishna.com');assert.equal(u.searchParams.get('image'),c.id.toUpperCase()+'.jpg');for(const k of ['year','place','author'])if(c[k]&&facts.get(c.id).g[k])assert.equal(c[k],facts.get(c.id).g[k]);}
 assert.equal(overlays.filter(c=>c.author&&!facts.get(c.id).g.author).length,12);
@@ -25,7 +25,7 @@ try{for(let w of [390,820,1440])for(let lang of ['ru','en']){
  const route=(lang==='ru'?'/ru':'')+'/srila-prabhupada/photos',input=p.locator('[name=q]'),activity=p.locator('.ph-activity'),evidence=p.locator('.ph-caption-source');
  await p.goto(origin+route);await p.waitForFunction(()=>document.querySelector('.ph-grid article[data-film-id] img')?.naturalWidth>0);
  const q=async(term,n)=>{await input.fill(term);await p.waitForFunction(n=>document.querySelector('#ph-count').textContent.startsWith(n+' '),countText(n));};
- await q('japa',3);await q('джапу',3);await q('palanquin',2);await q('Париж джапу',2);await q('1976 japa',1);
+ await q('japa',3);await q('джапу',3);await q('palanquin',3);await q('Париж джапу',2);await q('1976 japa',1);await q('Eiffel',1);await q('Эйфелевой',1);
  await q('japa',3);await p.locator('[name=year]').selectOption('unknown');await p.waitForFunction(()=>document.querySelector('#ph-count').textContent.startsWith('2 '));
  await p.locator('[data-photo="ct08-217"]').click();
  const show=async id=>{await p.waitForFunction(id=>document.querySelector('.ph-dialog').open&&document.querySelector('.ph-original').textContent===id.toUpperCase()&&!document.querySelector('.ph-large').hidden,id);let cap=index.captions[id];if(cap){assert(await evidence.isVisible());assert.equal(await evidence.getAttribute('href'),cap.source);let text=[lang==='ru'?cap.activityRu:cap.activity,lang==='ru'?cap.eventRu:cap.event].filter(Boolean).join(' · ');assert.equal(await activity.textContent(),text);assert.equal(await activity.isVisible(),!!text);}else{assert(await activity.isHidden());assert(await evidence.isHidden());assert.equal(await evidence.getAttribute('href'),null);}
@@ -34,7 +34,7 @@ try{for(let w of [390,820,1440])for(let lang of ['ru','en']){
  await p.evaluate(()=>location.hash='ct08-222');await show('ct08-222');await p.evaluate(()=>location.hash='ct08-221');await show('ct08-221');
  await p.evaluate(()=>location.hash='ct08-066');await show('ct08-066');assert((await p.locator('#ph-caption').textContent()).includes('1976'));
  await p.evaluate(()=>location.hash='ct01-088');await show('ct01-088');await p.evaluate(()=>location.hash='ct07-158');await show('ct07-158');
- await p.evaluate(()=>location.hash='ct60-104');await show('ct60-104');assert((await activity.textContent()).includes(lang==='ru'?'портретом':'portrait'));assert((await p.locator('.ph-source').textContent()).includes(lang==='ru'?'Ядубара':'Yadubara'));await p.evaluate(()=>location.hash='ct60-105');await show('ct60-105');
- assert.deepEqual(errs,[]);assert.deepEqual(external,[]);out.push({w,lang,records:49,activity:44,historicalEvents:0,search:true,source:true});await c.close();
+ await p.evaluate(()=>location.hash='ct60-104');await show('ct60-104');assert((await activity.textContent()).includes(lang==='ru'?'портретом':'portrait'));assert((await p.locator('.ph-source').textContent()).includes(lang==='ru'?'Ядубара':'Yadubara'));await p.evaluate(()=>location.hash='ct60-105');await show('ct60-105');await p.evaluate(()=>location.hash='ct04-173');await show('ct04-173');assert(!(await p.locator('#ph-caption').textContent()).match(/19\d{2}/));
+ assert.deepEqual(errs,[]);assert.deepEqual(external,[]);out.push({w,lang,records:81,activity:72,historicalEvents:0,search:true,source:true});await c.close();
 }console.log(JSON.stringify({profiles:out,external:0,js:0}));
 }finally{await b.close();srv.close()}})().catch(e=>{console.error(e);srv.close();process.exitCode=1});

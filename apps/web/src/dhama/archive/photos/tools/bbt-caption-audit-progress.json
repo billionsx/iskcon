@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "source": "https://yoga.krishna.com/cgi-bin/ImageFolio42/imageFolio.cgi?search=br%20ahmananda%20s%20atsvarupa%20g%20opal%20murali&cat=Prabhupada_Photos&bool=or",
+  "declaredSearchResults": 511,
+  "scope": "public-search-index-not-global-catalogue",
+  "pagesRead": [
+    0,
+    20,
+    40
+  ],
+  "records": [
+    {
+      "id": "CT01-049",
+      "state": "checked"
+    },
+    {
+      "id": "CT01-085",
+      "state": "checked"
+    },
+    {
+      "id": "CT01-088",
+      "state": "previous"
+    },
+    {
+      "id": "CT02-034",
+      "state": "checked"
+    },
+    {
+      "id": "CT02-066",
+      "state": "previous"
+    },
+    {
+      "id": "CT02-081",
+      "state": "checked"
+    },
+    {
+      "id": "CT02-101",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-007",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-027",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-044",
+      "state": "hold",
+      "reason": "missing archive derivatives"
+    },
+    {
+      "id": "CT03-045",
+      "state": "previous"
+    },
+    {
+      "id": "CT03-062",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-069",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-076",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-089",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-093",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-004",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-030",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-056",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-077",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-079",
+      "state": "previous"
+    },
+    {
+      "id": "CT04-101",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-117",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-119",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-125",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-128",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-143",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-173",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-182",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-186",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-193",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-195",
+      "state": "previous"
+    },
+    {
+      "id": "CT05-001",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-029",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-032",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-033",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-046",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-054",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-056",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-062",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-070",
+      "state": "hold",
+      "reason": "headline/code conflict"
+    },
+    {
+      "id": "CT05-071",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-077",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-079",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-080",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-083",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-089",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-094",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-099",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-105",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-115",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-118",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-138",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-139",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-140",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-151",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-152",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-156",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-169",
+      "state": "pending"
+    },
+    {
+      "id": "CT05-175",
+      "state": "pending"
+    }
+  ]
+}
