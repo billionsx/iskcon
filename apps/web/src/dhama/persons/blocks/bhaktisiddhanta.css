@@ -144,7 +144,7 @@
 .bs-lands h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-bottom: var(--sp-2); }
 .bs-lands ul { list-style: none; padding: 0; }
 .bs-lands li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: .5px solid var(--line); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
-.bs-lands small { display: block; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
+.bs-lands small { display: block; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 .bs-lands i { font-style: normal; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 @media (min-width: 735px) { .bs-count { text-align: center; } .bs-all summary { margin-inline: auto; } .bs-lands { display: block; columns: 2; column-gap: var(--sp-14); } .bs-lands section { margin-bottom: var(--sp-10); } }
 @media (min-width: 1069px) { .bs-lands { columns: 3; } }
@@ -200,11 +200,11 @@
 .bs-book li summary svg { width: 20px; color: var(--ink-2); transition: transform .3s var(--curve); }
 .bs-book li details[open] summary svg { transform: rotate(45deg); }
 .bs-book li b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
-.bs-book li i { display: block; font-style: normal; font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-top: var(--sp-1); text-wrap: pretty; }
+.bs-book li i { display: block; font-style: normal; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: var(--sp-1); text-wrap: pretty; }
 .bs-book li details > div { padding: 0 var(--sp-8) var(--sp-5) 0; display: grid; gap: var(--sp-4); }
 .bs-book li details p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 .bs-book li small { display: block; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
-.bs-book li .bs-src { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
+.bs-book li .bs-src { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 .bs-rest { margin-top: var(--sp-10); } .bs-rest > ul { margin-top: var(--sp-5); }
 @media (min-width: 735px) {
   .bs-book > section { display: grid; grid-template-columns: 150px 1fr; padding-top: 0; } .bs-book > section h3 { padding-top: var(--sp-4); }
@@ -223,7 +223,7 @@
 .bs-river::before { content: ""; position: absolute; left: var(--side); top: 0; bottom: 0; width: 2px; background: linear-gradient(transparent, var(--gold) 3%, var(--gold) 90%, transparent); transform-origin: 50% 0; }
 .bs-river > li { position: relative; }
 .bs-river > li::before { content: ""; position: absolute; left: -29px; top: -14px; width: 22px; height: 26px; border: solid var(--gold); border-width: 0 0 2px 2px; border-bottom-left-radius: 22px; }
-.bs-river .date { margin-bottom: var(--sp-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+.bs-river .date { margin-bottom: var(--sp-2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .bs-river h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
 .bs-river p:not(.date), .bs-river li li { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 .bs-river small { display: block; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
