@@ -171,7 +171,7 @@ for (const d of db("dhamas") as any[]) dhamaKey[d.id] = placeBy.get(nameKey(d.na
 const tirtha = new Map<string, string>();
 for (const t of db("tirthas") as any[]) {
   const same = placeBy.get(nameKey(t.name)) ?? (t.iast ? placeBy.get(nameKey(t.iast)) : undefined), key = same ?? `place:${t.dhama_id}-${t.id}`;
-  const k = put({ key, kind: "place", type: "holy", ru: t.name, en: t.iast || t.name, lineRu: cut(law(t.blurb), 150) || undefined, textRu: law([t.blurb, t.about].filter(Boolean).join("\n")) || undefined, extra: [t.blurb, t.about].filter(Boolean).join("\n"), lat: t.lat ?? undefined, lng: t.lng ?? undefined, img: t.hero_image || undefined, rank: 35, href: `/dhama/${t.dhama_id}/${t.id}`, ruOnly: 1, src: `tirthas/${t.id}` });
+  const k = put({ key, kind: "place", type: "holy", ru: t.name, en: t.iast || t.name, lineRu: cut(law(t.blurb), 150) || undefined, textRu: law(t.about || ((t.blurb ?? "").length > 150 ? t.blurb : "") || "") || undefined, extra: [t.blurb, t.about].filter(Boolean).join("\n"), lat: t.lat ?? undefined, lng: t.lng ?? undefined, img: t.hero_image || undefined, rank: 35, href: `/dhama/${t.dhama_id}/${t.id}`, ruOnly: 1, src: `tirthas/${t.id}` });
   tirtha.set(t.id, k); tirtha.set(`${t.dhama_id}/${t.id}`, k); tie(k, "within", dhamaKey[t.dhama_id], "tirthas");
 }
 for (const r of db("tirtha_persons") as any[]) { const k = r.entity_id && entKind.get(r.entity_id); if (k) tie(k, k.startsWith("person:") ? "was-at" : "see", tirtha.get(r.tirtha_id), "tirtha_persons", { sure: "secondary" }); }
