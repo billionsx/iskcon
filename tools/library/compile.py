@@ -242,8 +242,12 @@ def span(x):
     return int(m[2]) - int(m[1]) + 1 if m else 1
 
 
-def compile_book(st, root, skip=(), kept=None):
+def compile_book(st, root, skip=(), kept=None, *, phrase=False):
     """Книга в том виде, в каком её берут экраны ISKCON ONE LOVE: оглавление, лист главы (номер и перевод), стих целиком, глава целиком (печать), указатель слов."""
+    if phrase:
+        from phrase_index import PhraseIndexError, build_phrase_index, validate_phrase_index
+        if not getattr(st, "src", None) or not getattr(st, "out", None):
+            raise PhraseIndexError("phrase index must use a local input and output")
     lang, book = root.split("/"); have = st.list(root); work = WORK.get(book, book)
     if root not in have: print(f"{root}: ещё не собрана"); return None
     if kept is None:
@@ -291,7 +295,7 @@ def compile_book(st, root, skip=(), kept=None):
     if lost:
         # большая книга открывается частями: песнь или лила выходит, когда собрана целиком
         wait = {"/".join(p.split("/")[:3]) for p in lost}
-        if book in PARTED and not skip and any(g["id"] not in {cid(p) for p in wait} for g in groups): return compile_book(st, root, wait, kept)
+        if book in PARTED and not skip and any(g["id"] not in {cid(p) for p in wait} for g in groups): return compile_book(st, root, wait, kept, phrase=phrase)
         print(f"::notice::{root}: собрано страниц {len(have)}, не хватает не меньше {len(lost)}"); return None
     seen = Counter(c["id"] for c in chapters)
     for i, n in seen.items():
@@ -372,11 +376,16 @@ def compile_book(st, root, skip=(), kept=None):
     if groups: toc["divisions"] = [{"id": f"{work}.{g['id']}", "slug": g["id"], "number": g["id"], "kick": g["k"], "title_ru": g["t"], "chapters": [row(c) for c in chapters if c["g"] == g["id"]]} for g in groups]
     else: toc["chapters"] = [row(c) for c in chapters]
     out["toc"] = toc
+    if phrase:
+        positional = build_phrase_index(out)
+        validate_phrase_index(out, positional)
+        out.update(positional)
     rev = hashlib.sha256(json.dumps(out, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
     where = f"{book}/{lang}/{rev}/"
     with ThreadPoolExecutor(32) as ex: list(ex.map(lambda x: st.put(where + x[0] + ".json", x[1]), out.items()))
     nv = sum(span(x) for _, x in order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({"soon": len(whole & set(skip))} if skip else {}), **({} if nv else {"prose": 1}),
                             "keys": {"c": [c["id"] for c in chapters], "v": [r for r in ref.values()]}}
+    if phrase: man["phrase"] = 1
     kinds = Counter(b[0] for c in chapters for bl in [c["b"], *[x["b"] for x in c["v"]]] for b in bl)
     print(f"::notice::{root}: глав {len(chapters)}, частей {len(groups)}, стихов {nv}, слов {words}, указателей {len(shards)}, слои {dict(layers)}, блоки {dict(kinds)}, файлов {len(out)}, сборка {rev}")
     print("  начало глав:", [(c["id"], c["k"], c["t"][:40]) for c in chapters[:9]], "части:", [(g["id"], g["k"], g["t"][:40]) for g in groups[:14]], "подписи стихов:", [x["l"] for _, x in order[:3]] + [x["l"] for _, x in order if "-" in x["n"]][:2])
@@ -391,6 +400,15 @@ def compile_book(st, root, skip=(), kept=None):
 def main(a):
     src = a[a.index("--dir") + 1] if "--dir" in a else None; out = a[a.index("--out") + 1] if "--out" in a else None
     books = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] not in ("--dir", "--out"))]
+    phrase = "--phrase-index" in a
+    if phrase:
+        from phrase_index import PhraseIndexError, local_phrase_paths
+        try:
+            if not books or any(not re.fullmatch(r"(en|ru)/[a-z0-9-]+", b) for b in books) or "--mask" in a:
+                raise PhraseIndexError("phrase index needs explicit books, not new/--mask")
+            src, out = local_phrase_paths(src, out, REPO)
+        except PhraseIndexError as e:
+            print(f"::error::{e}"); return 2
     st = Store(src, out)
     if "--mask" in a:
         x = lambda s: re.sub(r"[^\W\d_]", "x", re.sub(r"(<[^>]+>)|([^<]+)", lambda m: m[1] or m[2], s)) if "<" not in s else "".join(t if t.startswith("<") else re.sub(r"[^\W\d_]", "x", t) for t in re.split(r"(<[^>]+>)", s))
@@ -399,17 +417,17 @@ def main(a):
             print("==", p, "|", pg.kick, "|", pg.title, "| страниц ниже:", len(pg.kids), pg.kids[:2])
             for b in bl[:14]: print("  ", b[0], *b[2:], x(b[1])[:260])
         print(dict(odd)); return 0
-    ready = json.loads(READY.read_text()) if READY.exists() else {"en": {}, "ru": {}}; bad, got = 0, {}
+    ready = json.loads(READY.read_text()) if not phrase and READY.exists() else {"en": {}, "ru": {}}; bad, got = 0, {}
     if books == ["new"]:      # всё, что ещё не открыто или открыто не до конца
         ids = [b["id"] for b in json.loads(READY.with_name("catalog.json").read_text())["books"]]
         books = [f"{l}/{i}" for i in ids for l in ("en", "ru") if i not in ready[l] or ready[l][i].get("soon")]
     if out: ready = {"en": {}, "ru": {}}
     for r in books:
-        m = compile_book(st, r)
+        m = compile_book(st, r, phrase=phrase)
         if not m: bad += 1; continue
         keys = m.pop("keys"); got[r] = keys
         if m.pop("bad"): bad += 1; print(f"::warning::{r}: не полна, в ready.json не записана"); continue
-        ready[m["lang"]][m["id"]] = {k: m[k] for k in ("rev", "words", "verses", "chapters", "parts", "prose", "soon") if k in m}
+        ready[m["lang"]][m["id"]] = {k: m[k] for k in ("rev", "words", "verses", "chapters", "parts", "prose", "soon", "phrase") if k in m}
     # два языка рядом
     for r in [x for x in got if x.startswith("en/") and "ru/" + x[3:] in got]:
         e, u = got[r], got["ru/" + r[3:]]
@@ -417,6 +435,7 @@ def main(a):
             print(f"{r[3:]}: {name}: только по-английски {[x for x in e[k] if x not in set(u[k])][:24]}, только по-русски {[x for x in u[k] if x not in set(e[k])][:24]}")
     f = Path(out) / "ready.json" if out else READY; f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(ready, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    if phrase and bad: return 1
     print("необычное в разметке:", dict(odd.most_common(40)))
     return 1 if bad and (not out or "ru/cc" in books or "ru/sb" in books) else 0
 
