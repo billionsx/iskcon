@@ -5,16 +5,16 @@
    Единственное место страницы, где текст получает шрифт. Типы те же, что у общих блоков (landing.css): имя на первом экране и строка под ним как .pl-hero,
    имя пункта, текст, метка, подпись, источник; цитата одним письмом 400 (В66) и в размере текста. Один тип на роль, на всех трёх экранах. */
 .tv-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
-.tv-said h3, .tv-three h3, .tv-wing h3, .tv-eras summary b, .tv-people dt, .tv-bars b, .tv-view .vw-info h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.tv-said h3, .tv-three h3, .tv-wing h3, .tv-eras summary b, .tv-bars b, .tv-view .vw-info h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 .tv-levels h3, .tv-nums b { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 .tv-year, .tv-film-year, .tv-kinds b { font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); }
 .tv-left b { font-family: var(--display); font-weight: 600; font-size: var(--t-figure); line-height: var(--l-figure); letter-spacing: var(--k-figure); }
 .tv-when, .tv-no, .tv-eras summary span, .tv-view .vw-top p { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
-.tv-parts b, .tv-was summary b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.tv-parts b, .tv-was summary b, .tv-people dt { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .tv-big p, .tv-name p, .tv-verses > p, .tv-will blockquote p, .tv-say blockquote p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); text-wrap: pretty; }
 .tv-tell, .tv-said-who, .tv-said blockquote p, .tv-line blockquote p, .tv-parts details > div, .tv-levels h3 + p, .tv-three h3 + p, :is(.tv-eras, .tv-list) li, .tv-people dd, .tv-was summary, .tv-was li b, .tv-left span, .tv-view .vw-info dd { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .tv-by-who, .tv-bars span, .tv-nums span, .tv-kinds span, .tv-film-date, .tv-day, .tv-chips button, .tv-was li a { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
-.tv-by, [class*="b-pl-tv-"] figure figcaption, .tv-view .vw-info dt { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
+.tv-by, .tv-verses > p.tv-whose, [class*="b-pl-tv-"] figure figcaption, .tv-view .vw-info dt { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
 @media (min-width: 735px) { .tv-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); } .tv-nums b { font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); } }
 @media (min-width: 1069px) { .tv-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-tile); line-height: var(--l-tile); letter-spacing: var(--k-tile); } }
 
@@ -82,7 +82,7 @@
 
 .tv-orig span { display: block; }
 .tv-orig + .tv-orig { margin-top: calc(-1 * var(--sp-3)); }
-.tv-verses > p.tv-whose { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); margin-top: 0; }
+.tv-verses > p.tv-whose { margin-top: 0; }
 .tv-whose + .tv-by { margin-top: calc(-1 * var(--sp-5)); }
 @media (min-width: 735px) { .tv-verses { margin-inline: auto; text-align: center; } .tv-verses > p { text-wrap: balance; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
