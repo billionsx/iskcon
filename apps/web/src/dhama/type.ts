@@ -32,7 +32,7 @@ const loosen = (s: string): string => s.split(" ").map((c, k, all) => {
 }).join(" ");
 /** Скобка не отрывается от своего слова: Safari ставил «]» в начало новой строки. */
 const clasp = (s: string): string => s.replace(/(\S)([\])][,.;:!?»]*)/g, "$1\u2060$2");
-export const typeset = (s: string, l: boolean | "en" | "ru" | "hi" | "bn"): string => clasp(l === "hi" || l === "bn" ? knitIndic(s) : l === true || l === "en" ? loosenEn(knitEn(s)) : PRESS(loosen(knit(s))));
+export const typeset = (s: string, l: boolean | "en" | "ru" | "hi" | "bn"): string => clasp(((x: string) => x.replace(/(\d) (?=\d{3}(?!\d))/g, "$1" + NB))(l === "hi" || l === "bn" ? knitIndic(s) : l === true || l === "en" ? loosenEn(knitEn(s)) : PRESS(loosen(knit(s)))));
 /** Набор на хинди и бенгали: обращение не отрывается от имени, тире не начинает строку, число стоит при своём слове, дан́да при последнем слове,
  *  а короткое слово не остаётся в последней строке одно. Остальное делает сам браузер: у письма нет предлогов, которые висели бы в конце строки. */
 export const knitIndic = (s: string): string => s.replace(/ +(?=[।॥])/g, "").replace(/ (?=[—–])/g, NB).replace(/(^|[\s\u00a0(“‘])(श्रीमद्|श्रीमती|श्रीमान्|श्रील|श्री|শ্রীমদ্|শ্রীমতী|শ্রীমান|শ্রীল|শ্রী) (?=\S)/g, "$1$2" + NB)

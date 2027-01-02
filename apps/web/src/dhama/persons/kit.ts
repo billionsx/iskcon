@@ -12,7 +12,7 @@ import { aboutOf, latin, titleOf } from "../../library/acharya/native";
 import shelf from "../../library/acharya/works.json";
 import ready from "../../library/ready.json";
 
-export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; /** номер версии файла */ v?: number; /** настоящая ширина: до неё в снимке есть подробности (tools/dhama/real_width.py, В86) */ real?: number; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
+export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; /** ширины, которых нет на сервере */ lack?: number[]; h?: number; focus?: string; whole?: boolean; small?: boolean; /** номер версии файла */ v?: number; /** настоящая ширина: до неё в снимке есть подробности (tools/dhama/real_width.py, В86) */ real?: number; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
 /** by: чьё это слово (ачарья или книга); who: кто говорит в самом стихе; key: слова, ради которых стих стоит здесь. */
 export interface Cite { ref: Words; by?: Words; who: Words; text: Words; key?: Words; edition: string; /** Текст уже несёт свои кавычки: печатается как в издании, без вторых кавычек вокруг. */ bare?: boolean }
 export interface Step { cite?: string; text?: Words; source?: string }
@@ -103,7 +103,7 @@ export const sharp = (m?: Media, zoom = 1): string => (m?.real ? `--sharp:${Math
 const src = (c: Ctx, id: string, size: number | string, ext: string) => `${c.base}/${fileOf(c.p, id)}-${size}.${ext}`;
 
 const WIDTHS = [640, 960, 1440, 1920];
-export const widthsOf = (m: Media): number[] => { const all = WIDTHS.filter((x) => x < (m.w ?? 0)); return [...all, m.w ?? 0]; };
+export const widthsOf = (m: Media): number[] => { const all = WIDTHS.filter((x) => x < (m.w ?? 0) && !m.lack?.includes(x)); return [...all, m.w ?? 0]; };
 /** Снимок шире своей рамки подрезан по бокам: браузеру называется его настоящая ширина, иначе он берёт мелкую копию. box — ширина рамки к высоте. */
 export const filled = (m: Media, w: number, box: number, unit = "vw"): string => `${Math.ceil(w * Math.max(1, (m.w ?? 1) / (m.h ?? 1) / box))}${unit}`;
 /** То же для рамки во весь экран высотой: снимок не уже экрана и не ниже его. */
@@ -124,10 +124,10 @@ const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3
 export const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.6v12.8c0 .7.8 1.1 1.4.7l9.6-6.4c.5-.3.5-1.1 0-1.4L9.4 4.9C8.8 4.5 8 4.9 8 5.6z" fill="currentColor"/><path class="hold" d="M8 5h2.8v14H8zM13.2 5H16v14h-2.8z" fill="currentColor"/></svg>`;
 
 /** Хронология: один блок на все страницы (каталог docs/dhama/bloki.md). Периоды раскрываются строкой, как вопросы apple.com/apple-music; внутри дата и событие, на iPad и MacBook в две колонки, как таблица характеристик iPhone. */
-export interface Dated { when: string; text: string }
+export interface Dated { when: string; text: string; id?: string }
 export interface Period { years: string; name?: string; rows: Dated[] }
-const datedRows = (rows: Dated[]): string => `<dl>${rows.map((x) => `<div><dt>${x.when}</dt><dd>${x.text}</dd></div>`).join("")}</dl>`;
-export const dates = (periods: Period[]): string => `<div class="pl-dates">${periods.map((p, i) => `<details${i ? "" : " open"}><summary><span><b>${p.years}</b>${p.name ? `<small>${p.name}</small>` : ""}</span><i class="pl-plus" aria-hidden="true"></i></summary>${datedRows(p.rows)}</details>`).join("")}</div>`;
+const datedRows = (rows: Dated[]): string => `<dl>${rows.map((x) => `<div${x.id ? ` id="${x.id}"` : ""}><dt>${x.when}</dt><dd>${x.text}</dd></div>`).join("")}</dl>`;
+export const dates = (periods: Period[], shut = false): string => `<div class="pl-dates">${periods.map((p, i) => `<details${i || shut ? "" : " open"}><summary><span><b>${p.years}</b>${p.name ? `<small>${p.name}</small>` : ""}</span><i class="pl-plus" aria-hidden="true"></i></summary>${datedRows(p.rows)}</details>`).join("")}</div>`;
 /** Те же строки без периодов: первые видны, остальные по нажатию. */
 export const datesShort = (rows: Dated[], shown: number, all: string): string => `<div class="pl-dates">${datedRows(rows.slice(0, shown))}${rows.length > shown ? `<details class="pl-rest"><summary><span class="pill quiet">${all}</span></summary>${datedRows(rows.slice(shown))}</details>` : ""}</div>`;
 

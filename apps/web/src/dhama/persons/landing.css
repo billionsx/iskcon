@@ -2,7 +2,7 @@
    плитка «Коротко», главы каждая своей формы, стихи по нажатию. Размеры букв и отступы: ../standard.css.
    Движение ведёт прокрутка и палец; где браузер этого не умеет, всё стоит готовым. */
 :where([class*="b-pl-"], [class*="b-rr-"]) :where(figure, blockquote) { margin: 0; }
-:where([class*="b-pl-"], [class*="b-rr-"]) :where(ol, ul) { list-style: none; margin: 0; padding: 0; }
+:where([class*="b-pl-"], [class*="b-rr-"], .pl-part, .pl-life) :where(ol, ul) { list-style: none; margin: 0; padding: 0; }
 .pl-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .pl-under { padding-top: 0; }
 
@@ -18,14 +18,12 @@
 .pl-kick { font-family: var(--display); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--gold); margin-bottom: var(--sp-eyebrow); }
 .pl-head h2, .pl-bar h2 { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
 .pl-lead { font-family: var(--display); font-weight: 600; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: var(--sp-lead); text-wrap: pretty; max-width: 620px; }
-@media (min-width: 735px) { .pl-head { text-align: center; margin-inline: auto; } .pl-lead { margin-inline: auto; text-wrap: balance; } }
 
 /* крупная цитата главы */
 .pl-pull { margin-top: var(--sp-content); max-width: 860px; }
-.pl-pull > p { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink-2); text-wrap: pretty; }
-.pl-pull > p em { font-style: normal; color: var(--ink); }
+.pl-pull > p:not(.pl-ref) { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink); text-wrap: pretty; }
+.pl-pull > p em { font-style: normal; }
 .pl-pull .by i { color: var(--ink-2); }
-@media (min-width: 735px) { .pl-pull { margin: var(--sp-content) auto 0; text-align: center; } .pl-pull > p { text-wrap: balance; } }
 
 /* стихи по нажатию */
 .pl-more { margin-top: var(--sp-item); max-width: 860px; }
@@ -37,7 +35,6 @@
 .pl-more[open] summary i { transform: rotate(45deg); }
 .pl-more > div { display: grid; gap: var(--sp-8); padding: var(--sp-card); margin-top: var(--sp-4); border-radius: var(--r); background: var(--ground-2); text-align: left; }
 .pl-more .verse p { max-width: none; text-wrap: pretty; }
-@media (min-width: 735px) { .pl-more { margin-inline: auto; text-align: center; } }
 
 /* ── первый экран: один на все лендинги личностей (слово владельца 1 января 2027: «чтобы страницы открывались, и было видно, что это единый проект») ──
    Снимок, имя с титулом, одна строка, подпись руки там, где она есть. Имя переносится по словам и стоит на левой линии страницы.
@@ -121,7 +118,7 @@
 .pl-card-photo .pl-cap, .pl-card-map .pl-cap { margin-top: auto; color: var(--ink); }
 .pl-gold { display: grid; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); }
 .pl-gold span { background: linear-gradient(100deg, rgb(255, 240, 190), var(--gold) 45%, rgb(214, 150, 70)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.pl-gold span + span { background-image: linear-gradient(100deg, rgb(255, 226, 214), rgb(240, 150, 150) 50%, rgb(226, 106, 136)); }
+.pl-gold span + span { background-image: linear-gradient(100deg, rgb(255, 240, 190), var(--gold) 45%, rgb(214, 150, 70)); }
 .pl-card-words a, .pl-card-name a { background: linear-gradient(160deg, rgb(38, 30, 18), rgb(16, 16, 18) 70%); }
 .pl-card-name a { background: linear-gradient(160deg, rgb(44, 20, 34), rgb(16, 16, 18) 70%); }
 .pl-card-date a { background: linear-gradient(160deg, rgb(18, 30, 44), rgb(16, 16, 18) 70%); }
@@ -154,26 +151,23 @@
 .pl-river { fill: none; stroke: rgb(86, 124, 168); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .pl-route { fill: none; stroke: var(--gold); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; }
 :is(.pl-map, .pl-chart) circle { fill: var(--ink); }
-.pl-pin { position: absolute; transform: translate(var(--pin-x, 14px), var(--pin-y, -50%)); width: max-content; max-width: 9em; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-shadow: 0 1px 10px #000; }
+.pl-pin { position: absolute; transform: translate(var(--pin-x, 14px), var(--pin-y, -50%)); width: max-content; max-width: 9em; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 4px #000, 0 0 10px #000; }   /* имя места читается поверх реки и пути: обводка цветом карты, как на картах Apple */
 .pl-pin.left { --pin-x: calc(-100% - 14px); text-align: right; }
 .pl-pin.up { --pin-y: -100%; } .pl-pin.down { --pin-y: 0%; }   /* две точки рядом (Навадвипа и Калькутта на карте страны): подпись северной стоит выше точки, южной ниже */
-@media (min-width: 735px) { .pl-map { aspect-ratio: var(--ar); max-width: 1260px; margin: var(--sp-content) auto 0; } .pl-pin { width: auto; white-space: nowrap; } .pl-map svg { -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); } }
+@media (min-width: 735px) { .pl-map { aspect-ratio: var(--ar); max-width: 1260px; margin: var(--sp-content) auto 0; } .pl-pin { max-width: none; white-space: nowrap; } .pl-map svg { -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .pl-map { view-timeline: --pl-map; }
   .pl-map .pl-route { animation: pl-draw linear both; animation-timeline: --pl-map; animation-range: entry 70% cover 55%; }
 } }
 @keyframes pl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .pl-stops { display: grid; gap: var(--sp-card-gap); max-width: 1060px; margin: var(--sp-5) auto 0; }
-.pl-stops li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--sp-2); padding: var(--sp-card); border-radius: var(--r); background: var(--ground-2); min-width: 0; }
-.pl-stops li > :not(.pl-n) { grid-column: 2; }
-.pl-stops .pl-n { grid-row: 1 / span 3; }
+.pl-stops li { display: grid; align-content: start; padding: var(--sp-card); border-radius: var(--r); background: var(--ground-2); min-width: 0; }
 .pl-n { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--gold); font-variant-numeric: tabular-nums; }
 .pl-stops h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); text-wrap: balance; }
 .pl-stops h3 + p { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: var(--sp-2); text-wrap: pretty; }
 @media (min-width: 735px) { .pl-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-card-gap); } .pl-stops li { padding: var(--sp-card); } }
 
 /* ── ступени беседы: одна ступень на карточку ── */
-.pl-stairs > ol > li { width: min(84vw, 420px); min-height: min(124vw, 560px); display: flex; flex-direction: column; padding: var(--sp-card); border-radius: var(--r); background: var(--ground-2); }
 .pl-num { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); color: var(--gold); font-variant-numeric: tabular-nums; margin-bottom: var(--sp-3); }
 .pl-ans { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; }
 .pl-ans em, .pl-reply em { font-style: normal; color: var(--ink); font-weight: 600; }
@@ -181,33 +175,21 @@
 .pl-reply { border-top: 1px solid var(--line); }
 .pl-reply > p:first-child { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: pretty; }
 .pl-reply em { color: var(--gold); }
-.pl-stairs .pl-peak { background: linear-gradient(150deg, rgb(56, 42, 16), rgb(22, 22, 24) 80%); justify-content: flex-end; }
-.pl-peak .pl-eye { color: var(--gold); margin-bottom: var(--sp-kicker); }
-.pl-peak .pl-ans { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink-2); }
-.pl-peak .pl-ans em { font-weight: 600; }
-@media (min-width: 735px) { .pl-stairs > ol > li { width: 420px; min-height: 560px; padding: var(--sp-card); } .pl-stairs > ol > li:nth-child(2) { margin-top: 0; } }
 
 /* ── главная сцена: линия идёт от времени личности к нашему ── */
-.pl-wave { margin: var(--sp-content) auto 0; padding: 0 0 0 calc(var(--sp-6) + var(--sp-1)); max-width: 720px; position: relative; }
-.pl-wave::before, .pl-wave::after { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background: var(--line); }
-.pl-wave::after { background: var(--gold); transform-origin: 50% 0; }
-.pl-wave li { position: relative; padding: 0 0 var(--sp-10); }
-.pl-wave li:last-child { padding-bottom: 0; }
-.pl-wave li::before { content: ""; position: absolute; left: -29px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px #000; z-index: 1; }
+.pl-wave { margin: var(--sp-content) 0 0; }
 .pl-when { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); margin-bottom: var(--sp-kicker); }
 .pl-what { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
 .pl-wave blockquote { margin-top: var(--sp-para); }
 .pl-wave blockquote > p:first-child { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; }
 .pl-wave .pl-ref { margin-top: var(--sp-source); }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  .pl-wave { view-timeline: --pl-wave; }
-  .pl-wave::after { animation: pl-grow linear both; animation-timeline: --pl-wave; animation-range: entry 40% exit 30%; }
 } }
 @keyframes pl-grow { from { transform: scaleY(0); } }
 
 /* ── связи: ряд карточек ── */
 .pl-people { padding-bottom: var(--pad); }
-.pl-people > ol > li { width: min(68vw, 280px); min-height: 220px; display: flex; flex-direction: column; padding: var(--sp-card-s); border-radius: var(--r); background: var(--ground-2); }
+.pl-people > ol > li { width: min(82vw, 340px); min-height: 220px; display: flex; flex-direction: column; padding: var(--sp-card-s); border-radius: var(--r); background: var(--ground-2); }
 .pl-people b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: var(--sp-kicker); text-wrap: balance; }
 .pl-people b + p { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: var(--sp-para); text-wrap: pretty; }
 .pl-people .pl-ref { margin-top: auto; padding-top: var(--sp-4); }
@@ -220,8 +202,9 @@
 .pl-pair p { margin: 0; }
 .pl-pair span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-bottom: var(--sp-kicker); }
 .pl-pair b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
+@media (max-width: 734px) { .pl-pair .pl-a b { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }   /* полное имя стоит одной строкой */
 .pl-pair .pl-b b { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
-.pl-b b { background: linear-gradient(100deg, rgb(255, 226, 214), rgb(240, 150, 150) 50%, rgb(226, 106, 136)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pl-b b { background: linear-gradient(100deg, rgb(255, 240, 190), var(--gold) 45%, rgb(214, 150, 70)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (min-width: 735px) { .pl-pair { text-align: center; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .pl-pair { view-timeline: --pl-pair; }
@@ -264,7 +247,6 @@
 .pl-act > ol > li { position: relative; padding: var(--sp-4) 0 var(--sp-6); border-top: 1px solid var(--line); }
 .pl-act > ol > li:first-child { border-top: 0; }
 .pl-act > ol > li::before { content: ""; position: absolute; left: -26px; top: 26px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--ground-2); }
-.pl-epn { font-family: var(--text); font-weight: 600; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--gold); font-variant-numeric: tabular-nums; }
 .pl-act h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: 2px; text-wrap: balance; }
 .pl-where { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: var(--sp-1); }
 .pl-ept { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-para); text-wrap: pretty; }
@@ -274,32 +256,14 @@
 .pl-act .pl-more > div { background: #000; padding: var(--sp-5); gap: var(--sp-6); }
 .pl-act .pl-more .verse p { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .pl-links { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-para); }
-.pl-links a { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: rgb(224, 186, 112); text-decoration: none; min-height: 28px; display: inline-flex; align-items: center; }
+.pl-links a { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: rgb(224, 186, 112); text-decoration: none; display: inline-block; padding-block: var(--sp-1); }
 .pl-links a::after { content: "›"; margin-left: .3em; }
 
 /* ── беседа лестницей ── */
 .pl-ask { margin: var(--sp-content) auto 0; max-width: 720px; }
 .pl-ask > p:first-child { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; }
 .pl-ask em { font-style: normal; color: var(--ink); }
-.pl-ladder { margin: var(--sp-6) auto 0; max-width: 720px; display: flex; flex-direction: column-reverse; gap: var(--sp-2); }
-.pl-ladder > li { width: calc(52% + 48% * var(--at)); margin-left: auto; border-radius: 20px; background: linear-gradient(90deg, rgba(244, 214, 122, calc(.10 + .22 * var(--at))), var(--ground-2) 82%); transition-delay: calc(.5s * (1 - var(--at))); }
-.pl-ladder summary { position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: var(--sp-3) var(--sp-12) var(--sp-3) var(--sp-4); cursor: pointer; list-style: none; }
-.pl-ladder summary::-webkit-details-marker { display: none; }
 .pl-rung { display: none; }
-.pl-stepn { flex: none; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--gold); font-variant-numeric: tabular-nums; }
-.pl-ladder summary b { font-family: var(--display); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: balance; }
-.pl-ladder summary .pl-plus { position: absolute; right: 14px; top: 50%; margin-top: calc((var(--sp-6) + var(--sp-1)) / -2); transition: transform .4s var(--soft); }
-.pl-ladder details[open] summary .pl-plus { transform: rotate(45deg); }
-.pl-ladder li:has(details[open]) { width: 100%; }
-.pl-ladder details > div { padding: var(--sp-1) var(--sp-4) var(--sp-4); display: grid; gap: var(--sp-4); }
-.pl-ladder blockquote > p:first-child { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; }
-.pl-ladder blockquote em { font-style: normal; font-weight: 600; color: var(--ink); }
-.pl-ladder .pl-reply { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
-.pl-ladder .pl-reply > p:first-child { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); }
-.pl-summit { margin: var(--sp-3) auto 0; max-width: 720px; padding: var(--sp-6) var(--sp-5); border-radius: var(--r); background: linear-gradient(150deg, rgb(72, 54, 18), rgb(22, 22, 24) 85%); }
-.pl-summit .pl-eye { color: var(--gold); margin-bottom: var(--sp-kicker); }
-.pl-summit > p:first-of-type { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink-2); text-wrap: pretty; }
-.pl-summit em { font-style: normal; color: var(--ink); }
 
 /* ── снимки мест ── */
 .pl-shots > ol > li { width: min(86vw, 720px); }
@@ -349,8 +313,6 @@
 .pl-act > ol::before { background: linear-gradient(to bottom, var(--gold) calc(var(--p, 0) * 140% - 20%), var(--line) calc(var(--p, 0) * 140% - 20%)); }
 
 /* лестница: ступень наливается светом, когда входит в экран */
-.pl-ladder > li { background-repeat: no-repeat; background-size: 0% 100%; background-color: var(--ground-2); transition: opacity .7s var(--soft), transform .7s var(--soft), background-size 1.1s var(--soft), width .5s var(--soft); }
-.pl-ladder > li.on { background-size: 100% 100%; }
 
 /* истинный образ: свет собирается за двумя словами */
 .rr-one[data-sp] { position: relative; isolation: isolate; }
@@ -418,7 +380,7 @@
 .pl-verses li p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-1); text-wrap: pretty; max-width: 68ch; }
 .pl-read .pl-links { padding: var(--sp-1) var(--sp-6) var(--sp-5); }
 @media (min-width: 735px) { .pl-verses { padding-inline: var(--sp-8); } }
-@media (prefers-reduced-motion: reduce) { .pl-sons li, .pl-trunk { opacity: 1; transform: none; transition: none; } .pl-ladder > li { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .pl-sons li, .pl-trunk { opacity: 1; transform: none; transition: none; } }
 
 /* по пометкам с iPhone: счёт эпизодов стоит первым и не падает на строку один; карта подписана; под снимком нет строки автора */
 .pl-actt small em { font-style: normal; color: var(--ink); white-space: nowrap; }
@@ -439,11 +401,9 @@
 .b-pl-lila > .pl-lila-pic + .wrap { padding-top: var(--sp-10); }
 .pl-lila-head h2, .pl-chapter h2 { overflow-wrap: break-word; }
 .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
-.pl-lilas { position: relative; max-width: 860px; margin: var(--sp-content) auto 0; padding-left: calc(var(--sp-6) + 2px); text-align: left; }
-.pl-lilas::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 2px; border-radius: 1px; background: linear-gradient(to bottom, var(--gold) calc(var(--p, 0) * 130% - 15%), var(--line) calc(var(--p, 0) * 130% - 15%)); }
+.pl-lilas { margin: var(--sp-content) 0 0; text-align: left; }
 .pl-lilas > li { position: relative; padding: 0 0 var(--sp-10); }
 .pl-lilas > li:last-child { padding-bottom: 0; }
-.pl-lilas > li::before { content: ""; position: absolute; left: -26px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--ground); }
 .pl-lilas h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 2px; text-wrap: balance; }
 .pl-said { margin: var(--sp-quote) 0 0; padding: var(--sp-4) var(--sp-5); border-radius: 20px; background: var(--ground-2); }
 .pl-said > p:first-child { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
@@ -452,7 +412,7 @@
 .pl-lilas .pl-lila-pic figcaption { padding-inline: 0; }
 .pl-stops .pl-links { margin-top: var(--sp-2); }
 .pl-stops .pl-when + h3 { margin-top: 0; }   /* остановка с датой: дата, под ней место */
-@media (min-width: 735px) { .pl-lila-pic > div { aspect-ratio: 21 / 9; max-height: 620px; width: 100%; } .pl-lila-pic figcaption { text-align: center; } .pl-lilas .pl-lila-pic > div { aspect-ratio: 16 / 9; } .pl-lilas > li { padding-bottom: var(--sp-14); } }
+@media (min-width: 735px) { .pl-lila-pic > div { aspect-ratio: 21 / 9; max-height: 620px; width: 100%; }  .pl-lilas .pl-lila-pic > div { aspect-ratio: 16 / 9; } .pl-lilas > li { padding-bottom: var(--sp-14); } }
 .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 @media (max-width: 734px) { .pl-lilas h3 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
 @media (min-width: 735px) { .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
@@ -499,7 +459,6 @@ a.pl-place { cursor: pointer; }
 .pl-pair { gap: var(--sp-item); margin-top: var(--sp-para); }
 .pl-pair span { margin-bottom: var(--sp-kicker); }
 .pl-pull, .pl-wave { margin-top: var(--sp-content); }
-.pl-wave li { padding-bottom: var(--sp-10); }
 .pl-more { margin-top: var(--sp-item); }
 
 /* семья: отец, ствол, сыновья одинаковыми строками */
@@ -529,14 +488,14 @@ a.pl-place { cursor: pointer; }
 .pl-chain li.me::before { content: ""; position: absolute; left: calc(-1 * var(--sp-6)); top: 0; bottom: 0; width: 1px; background: var(--ink); }
 .pl-chain b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); overflow-wrap: anywhere; text-wrap: pretty; }
 .pl-chain small { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-@media (min-width: 735px) {
+@media (min-width: 1069px) {
   .pl-chain > ol { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; gap: var(--sp-5); padding: var(--sp-5) 0 0; }
   .pl-chain > ol::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; background: linear-gradient(to right, transparent, var(--line) var(--sp-6), var(--line) calc(100% - var(--sp-6)), transparent); }
   .pl-chain li.me::before { left: 0; right: 0; top: calc(-1 * var(--sp-5)); bottom: auto; width: auto; height: 1px; }
   .pl-chain li { grid-template-rows: var(--l-sign) auto auto; }   /* у первого звена слова о связи нет: имена всё равно стоят на одной строке */
   .pl-chain li > b { grid-row: 2; } .pl-chain li > small { grid-row: 3; }
 }
-@media (min-width: 735px) and (max-width: 1068px) { .pl-chain > ol { gap: var(--sp-2); } .pl-chain b { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+@media (min-width: 1069px) { .pl-chain b { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 
 /* чтение: главы строками на чёрном, стихи открываются тут же без рамки в рамке */
 .pl-read { margin-top: var(--sp-content); background: none; border-radius: 0; overflow: visible; border-block: 1px solid var(--line); }
@@ -601,6 +560,7 @@ a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotte
 .pl-full + .pl-ept { color: var(--ink-2); }
 
 a.pl-src-go, a.pl-src-go span { color: inherit; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 3px; }
+:is(li, p) > a.pl-src-go:only-child, dd > a.pl-src-go { display: inline-block; padding-block: var(--sp-3); margin-block: calc(-1 * var(--sp-3)); }   /* строка списка одной ссылкой: место для пальца 44 */
 a.pl-src-go[aria-haspopup="dialog"], a.pl-src-go[aria-haspopup="dialog"] span { text-decoration-style: dotted; }
 a.pl-src-go span::after { display: inline-block; }   /* точка между частями строки остаётся без линии */
 .by a.pl-src-go { display: block; padding-block: 0; margin-block: 0; text-decoration-line: none; }
@@ -625,13 +585,11 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
    кнопки в конце и подвал стоят на одной вертикали. MacBook: колонка 980 по середине, та же, что у шапки и подвала сайта (1024 − 2 × 22); мера чтения 720.
    iPad и iPhone: поле страницы. Заголовок раздела стоит по левой линии везде, где содержимое раздела набрано от левого края;
    по середине он остаётся только там, где по середине стоит всё содержимое (pl-chapter, pl-two, карта пути, снимки мест). */
-.pl-lilas { padding-left: calc(var(--sp-6) + var(--sp-1)); }   /* один шаг отступа у списков с меткой: 28, как у .pl-wave */
-.pl-lilas > li::before { left: -28px; }
 @media (min-width: 735px) {
-  :is(.b-pl-who, .b-pl-lila, .b-pl-books, .b-pl-wave, .b-pl-ties, .b-pl-ladder, .b-pl-read, .b-pl-acts, .b-pl-kin, .b-pl-bento, .b-pl-steps) .pl-head { text-align: left; margin-inline: 0; }
-  :is(.b-pl-who, .b-pl-lila, .b-pl-books, .b-pl-wave, .b-pl-ties, .b-pl-ladder, .b-pl-read, .b-pl-acts, .b-pl-kin, .b-pl-bento, .b-pl-steps) .pl-lead { margin-inline: 0; text-wrap: pretty; }
-  .pl-facts, .pl-lilas, .pl-shelf, .pl-wave, .pl-ladder, .pl-summit, .pl-read, .pl-readmore, .pl-acts, .pl-tree, .pl-kin, .pl-kinnote, .pl-more { max-width: 980px; }
-  .pl-lilas > li > p, .pl-lilas > li > h3, .pl-lilas > li > blockquote, .pl-lilas .pl-said, .pl-shelf > li > p, .pl-shelf > li > h3, .pl-wave > li > p, .pl-wave > li > blockquote, .pl-ladder > li > *, .pl-read > details > div > *, .pl-acts > li > * { max-width: 720px; }
+  :is(.b-pl-who, .b-pl-lila, .b-pl-books, .b-pl-wave, .b-pl-ties, .b-pl-ladder, .b-pl-read, .b-pl-acts, .b-pl-kin, .b-pl-bento) .pl-head { text-align: left; margin-inline: 0; }
+  :is(.b-pl-who, .b-pl-lila, .b-pl-books, .b-pl-wave, .b-pl-ties, .b-pl-ladder, .b-pl-read, .b-pl-acts, .b-pl-kin, .b-pl-bento) .pl-lead { margin-inline: 0; text-wrap: pretty; }
+  .pl-facts, .pl-lilas, .pl-shelf, .pl-wave, .pl-read, .pl-readmore, .pl-acts, .pl-tree, .pl-kin, .pl-kinnote, .pl-more { max-width: 980px; }
+  .pl-lilas > li > p, .pl-lilas > li > h3, .pl-lilas > li > blockquote, .pl-lilas .pl-said, .pl-shelf > li > p, .pl-shelf > li > h3, .pl-wave > li > p, .pl-wave > li > blockquote, .pl-read > details > div > *, .pl-acts > li > * { max-width: 720px; }
   .b-pl-lila > .pl-lila-pic figcaption { text-align: left; }
 }
 @media (min-width: 1069px) {
@@ -675,7 +633,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 }
 
 /* ── Хронология (kit.ts: dates, datesShort) ── образец: вопросы apple.com/apple-music (строка периода), архив apple.com/newsroom (дата серым 14/18 600), таблица характеристик iPhone (две колонки с iPad) */
-.pl-dates { margin-top: var(--sp-content); }
+.pl-dates { margin-top: var(--sp-content); text-align: left; }
 .pl-dates > details:not(.pl-rest) { border-top: 1px solid var(--line); } .pl-dates > details:not(.pl-rest):last-child { border-bottom: 1px solid var(--line); }
 .pl-dates summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-4); padding: var(--sp-row) 0; } .pl-dates summary::-webkit-details-marker { display: none; }
 .pl-dates summary b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-variant-numeric: tabular-nums; }
@@ -689,7 +647,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 @media (min-width: 735px) { .pl-dates dl > div { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: var(--sp-8); align-items: baseline; } .pl-dates dd { margin: 0; max-width: 720px; } }
 @media (min-width: 1069px) { .pl-dates dl > div { grid-template-columns: 216px minmax(0, 1fr); column-gap: var(--sp-8); } }
 /* Длинное имя в строке страницы на iPhone стоит целиком, в две строки: одно правило на все страницы */
-@media (max-width: 734px) { .ln .ln-strip.full .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+@media (max-width: 734px) { .ln .ln-strip.full .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } .ln .ln-strip.many .ln-name { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } }
 
 /* ── Числа с подписью (kit.ts: nums) ── образец: apple.com/iphone-18-pro, #battery: число 48/48 600, подпись 14/18 · 17/21 · 17/21 серым */
 .pl-nums { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10) var(--sp-5); margin-top: var(--sp-content); } .pl-nums.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -759,6 +717,9 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .lf-main span { display: block; margin-top: var(--sp-1); font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
 .lf-months { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin: calc(-1 * var(--sp-5)) calc(-1 * var(--side)) 0; padding: var(--sp-16) var(--side) var(--sp-3); position: sticky; top: 0; z-index: 2; background: linear-gradient(var(--lf-bg) 92%, transparent); }
 .lf-months::-webkit-scrollbar { display: none; }
+/* год крупно, под ним месяцы или виды событий: поле у них одно, фон ряда не закрывает низ цифр */
+.lf-list .lf-head h3 { margin: 0; }
+.lf-head + .lf-months { position: static; margin-top: var(--sp-5); padding-top: 0; background: none; }
 .lf-months button { flex: none; min-height: 44px; padding: 0 var(--sp-4); border-radius: 22px; background: var(--s-2, rgb(38, 38, 40)); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); white-space: nowrap; }
 .lf-months button:is([aria-current], [aria-pressed="true"]) { background: var(--ink); color: var(--s-1, #000); }
 .lf-days { margin-top: var(--sp-2); } .lf-days > li:first-child { border-top: 0; }
@@ -798,4 +759,160 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 @media (min-width: 1069px) { .pl-life { max-width: 980px; padding-inline: 0; } }
 .lf-list h3, .lf-more h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; } .lf-list h3 { margin-top: var(--sp-8); }
 .lf-more { margin-top: var(--sp-8); border-block: .5px solid var(--line); } .lf-more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 64px; } .lf-more summary h3 { margin: 0; } .lf-more .pl-plus { flex: none; }
+
+/* ── Глава со снимком, ряд снимков, карточки слов (blocks/parts.ts) ── образец: apple.com/iphone-18-pro, #battery и #cameras: слова, под ними снимок во всю колонку 980 со скруглением 28, под снимком подпись и остальное; высокий снимок с iPad стоит рядом со словами */
+.pl-part > * + *, .pl-rest-of > * + * { margin-top: var(--sp-content); }
+.pl-part > .pl-rest-of > .pl-life { padding-inline: 0; } .pl-rest-of > :is(.pl-life, .pl-film, .pl-pics, .pl-facts, .pl-dates, .pl-bento, .pl-nums, .pl-pull):first-child { margin-top: 0; } .pl-rest-of > .pl-small + .pl-on, .pl-rest-of > .by, .pl-rest-of > .pl-ref { margin-top: var(--sp-para); }
+.pl-shot figure { margin: 0; } .pl-shot img { display: block; width: 100%; height: auto; border-radius: var(--r); } .pl-shot.two { display: grid; gap: var(--sp-item) var(--sp-card-gap); }
+.pl-small, .pl-facts dd > p b { font-family: var(--text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } .pl-small { font-weight: 400; max-width: 720px; text-wrap: pretty; } .pl-facts dd > p b, .pl-dates dd > b { font-weight: 600; }
+.pl-facts dd > * + p:not(.pl-ref), .pl-dates dd > * + p:not(.pl-ref) { margin-top: var(--sp-1); } .pl-dates dd p:not(.pl-ref), .pl-dates dd small { color: var(--ink-2); } .pl-dates dd small { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.pl-part .verse, .pl-facts .verse { margin: 0; } .pl-facts dd > * + .verse { margin-top: var(--sp-para); }
+.pl-bento.plain { text-align: left; } .pl-bento.plain > li:first-child > div { background: var(--ground-2); } .pl-bento.plain > li > div { padding: var(--sp-card); } .pl-bento.plain > li > div > * + * { margin-top: var(--sp-kicker); }
+.pl-bento.plain p:not(.pl-note) { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.pl-pics { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--side)); scroll-padding-left: var(--side); } .pl-pics::-webkit-scrollbar { display: none; }
+.pl-pics ul { text-align: left; display: flex; gap: var(--sp-card-gap); width: max-content; padding-inline: var(--side); } .pl-pics li { width: 260px; scroll-snap-align: start; } .pl-pics li > a { display: block; color: inherit; text-decoration: none; }
+.pl-pics li div { border-radius: var(--r); overflow: hidden; aspect-ratio: var(--ar); background: var(--ground-2); } .pl-pics img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.pl-pics p { margin-top: var(--sp-caption); font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: pretty; } .pl-pics b { font-weight: 600; color: var(--ink); }
+@media (min-width: 735px) {
+  .pl-pics { margin-inline: 0; overflow: visible; } .pl-pics ul { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: auto; padding-inline: 0; } .pl-pics li { width: auto; }
+  .pl-shot figure { max-width: var(--w); margin-inline: auto; } .pl-shot.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .pl-part:is(.side, .left) .pl-head, .pl-part:is(.side, .left) .pl-pull { text-align: left; margin-inline: 0; } .pl-part:is(.side, .left) .pl-pull > p:not(.pl-ref) { text-wrap: pretty; } .pl-part:is(.side, .left) .pl-lead { margin-inline: 0; text-wrap: pretty; }
+  .pl-part.side { display: grid; grid-template: "pic head" auto "pic rest" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-10); align-items: start; } .pl-part.side > * { margin-top: 0; }
+  .pl-part.side .pl-head { grid-area: head; } .pl-part.side .pl-shot { grid-area: pic; } .pl-part.side .pl-rest-of { grid-area: rest; margin-top: var(--sp-content); } .pl-part.side .pl-shot figure { margin-inline: 0; }
+  .pl-part.side .pl-facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-kicker); }
+}
+@media (min-width: 1069px) { :is(.wrap.pl-part, .pl-world > .wrap) { max-width: 980px; margin-inline: auto; padding-inline: 0; } .pl-part.side { column-gap: var(--sp-16); } }
 .lf-days small button { position: relative; letter-spacing: var(--k-note); } .lf-days small button::after { content: ""; position: absolute; inset: -14px -8px; }
+/* ── Фильм (parts.ts: film) ── образец: ролик в статье apple.com/newsroom: 390×221 · 692×389 · 980×551, скругление 10 (у нас 12, ближайшее из таблицы), кнопка слева внизу */
+.pl-film { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 9; max-width: 980px; margin-inline: auto; border-radius: 12px; background: var(--ground-2); }
+.pl-film :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pl-film .pill { position: absolute; z-index: 1; left: var(--sp-4); bottom: var(--sp-4); white-space: nowrap; gap: var(--sp-2); } .pl-film .pill svg { width: 18px; } .pl-film .pill .hold { display: none; } .pl-film .pill i { font-style: normal; font-variant-numeric: tabular-nums; opacity: .6; }
+.pl-film:focus-visible { outline-offset: -6px; }
+.pl-shot img { aspect-ratio: var(--crop, auto); object-fit: cover; object-position: var(--at, 50% 50%); }
+.pl-part + .pl-part { margin-top: var(--sp-24); } .pl-part:has(> .pl-head:only-child) + .pl-part { margin-top: var(--sp-content); }
+.pl-pull.long > p:not(.pl-ref) { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } .pl-pull.long > p + p { margin-top: var(--sp-para); }
+.pl-nums button { display: block; width: 100%; text-align: inherit; } .pl-nums.one { grid-template-columns: minmax(0, 1fr); } .pl-nums[hidden] { display: none; }
+
+/* ── Рассмотреть вблизи (parts.ts: look) ── образец: «Take a closer look» apple.com/iphone-18-pro и /apple-watch-series-12: сцена 390×640 · 820×720 · 1440×760, капсулы 56 со скруглением 28 через 12, на iPhone одна карточка внизу */
+.pl-look { position: relative; margin-top: var(--sp-content); overflow: hidden; }
+.pl-look-stage { position: relative; height: 640px; }
+.pl-look-shot, .pl-look-model { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--curve); } .pl-look-shot.on, .pl-look-model:not([hidden]) { opacity: 1; }
+.pl-look-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.2s var(--soft); } .pl-look-shot.on img { transform: none; }
+.pl-look-row { position: absolute; inset: auto 0 var(--sp-5); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-left: var(--side); } .pl-look-row::-webkit-scrollbar { display: none; }
+.pl-look-row ul { list-style: none; margin: 0; padding: 0 var(--side); display: flex; align-items: flex-end; gap: var(--sp-3); width: max-content; }
+.pl-look-row li { width: calc(100vw - 2 * var(--side)); scroll-snap-align: start; border-radius: var(--radius); background: rgba(42, 42, 45, .72); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); padding: var(--sp-5); }
+.pl-look-row button { min-height: 44px; margin-block: calc(-1 * var(--sp-2)); display: flex; align-items: center; gap: var(--sp-3); text-align: left; } .pl-look-row .pl-plus { display: none; flex: none; }
+.pl-look-row b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.pl-look-row li p:not(.pl-ref) { margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); text-wrap: pretty; }
+@media (min-width: 735px) {
+  .pl-look-stage { height: 720px; } .pl-look-shot:not(.all) img { left: auto; width: 720px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%); mask-image: linear-gradient(90deg, transparent, #000 24%); }
+  .pl-look-row { inset: 0 auto 0 var(--side); width: 340px; overflow: visible; display: flex; align-items: center; } .pl-look-row ul { padding: 0; flex-direction: column; align-items: flex-start; width: 100%; }
+  .pl-look-row li { width: auto; max-width: 100%; padding: 0; } .pl-look-row button { min-height: 56px; margin-block: 0; padding: 0 var(--sp-6) 0 var(--sp-4); } .pl-look-row .pl-plus { display: block; transition: transform .4s var(--soft); }
+  .pl-look-row li > div { display: none; padding: 0 var(--sp-6) var(--sp-5); } .pl-look-row li.on > div { display: block; } .pl-look-row li.on .pl-plus { transform: rotate(45deg); } .pl-look-row li p:not(.pl-ref) { margin-top: 0; }
+}
+@media (min-width: 1069px) { .pl-look-stage { height: 760px; } .pl-look-shot:not(.all) img { right: var(--col-side); width: 760px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); } .pl-look-row { left: var(--col-side); } }
+
+/* ── Величины полосами (parts.ts: bars) ── образец: apple.com/mac-studio, сравнение скорости: полоса 10 со скруглением 5, под ней имя 17, справа число 28 · 32 · 40, шаг 106 · 106 · 138, ширина 820 */
+.pl-bars { display: grid; gap: var(--sp-item); max-width: 820px; margin: var(--sp-content) 0 0; text-align: left; }
+.pl-bars li { display: grid; grid-template-columns: minmax(0, 1fr) 112px; column-gap: var(--sp-6); align-items: start; }
+.pl-bars i { height: 10px; width: calc(var(--h) * 100%); border-radius: 5px; background: var(--ink-3); transform-origin: 0 50%; transition: transform 1.1s var(--soft); } .pl-bars:not(.on) i { transform: scaleX(0); }
+.pl-bars span { grid-area: 2 / 1; margin-top: var(--sp-2); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); }
+.pl-bars b { grid-area: 1 / 2 / span 2; margin-top: calc(-1 * var(--sp-2)); font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+.pl-bars .own i { background: var(--gold); } .pl-bars .own :is(span, b) { color: var(--ink); }
+
+/* ── Кадры по порядку (parts.ts: reel) ── образец: apple.com/iphone-18-pro, #highlights: карточка 321×480 · 718×576 · 1260×612 (у нас 980×612 по колонке), слова под кадром 14 · 17, точки снизу */
+.pl-reel > ol > li { width: calc(100vw - 2 * var(--side)); } .pl-reel li > div { position: relative; height: 480px; border-radius: var(--r); overflow: hidden; } .pl-reel li img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pl-reel p, .pl-reel small { display: block; margin-top: var(--sp-caption); max-width: 620px; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; } .pl-reel small { margin-top: var(--sp-1); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
+.pl-reel p b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (min-width: 735px) { .pl-reel li > div { height: 576px; } } @media (min-width: 1069px) { .pl-reel > ol > li { width: 980px; } .pl-reel li > div { height: 612px; } }
+
+/* ── Слова карточками в ряд (parts.ts: words) ── образец: ряд карточек apple.com/iphone: ширина 372, скругление 28, поле 28 · 28 · 32 */
+.pl-words > ol > li { display: flex; flex-direction: column; width: min(82vw, 340px); padding: var(--sp-card); border-radius: var(--r); background: var(--ground-2); text-align: left; }
+.pl-words li > p:not(.pl-ref) { margin: var(--sp-kicker) 0 var(--sp-6); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; } .pl-words li > .pl-ref { margin-top: auto; }
+@media (min-width: 735px) { .pl-words > ol > li { width: 372px; } } .pl-row + .pl-part { margin-top: var(--sp-content); }
+
+/* ── Собрание с поиском и отбором ── образец: архив apple.com/newsroom: строка поиска, отбор, строки списка */
+.pl-whole-in > * + * { margin-top: var(--sp-5); } .pl-whole-in .lf-ask { max-width: 520px; } .pl-whole-in .pl-facts { min-height: 50svh; }
+.pl-chips { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); } .pl-chips::-webkit-scrollbar { display: none; } .pl-chips[hidden] { display: none; }
+.pl-chips button { flex: none; height: 44px; padding: 0 var(--sp-4); border-radius: 22px; background: var(--ground-2); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-variant-numeric: tabular-nums; } .pl-chips button[aria-pressed="true"] { background: var(--ink); color: #000; }
+@media (min-width: 735px) { .pl-chips { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; } }
+
+/* ── Карта мира и карта мест ── образца на apple.com нет: области выбираются капсулами, как в меню глав; точка открывает окно места, внизу ползунок лет */
+.pl-world { margin-top: var(--sp-content); } .pl-world > .pl-chips { flex-wrap: nowrap; margin-inline: 0; padding: 0 var(--side) var(--sp-5); }
+.pl-globe { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; touch-action: pan-y; } .pl-world.near .pl-globe { aspect-ratio: auto; max-height: 76svh; margin-inline: auto; -webkit-mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%); }
+.pl-spots circle { fill: var(--gold); fill-opacity: .82; stroke: #000; stroke-width: .5px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity .35s; } .pl-spots circle:hover { fill-opacity: 1; } .pl-spots circle.off { fill-opacity: 0; stroke-opacity: 0; pointer-events: none; }
+.pl-way { fill: none; stroke: var(--ink); stroke-opacity: .55; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.pl-spot-names text { font-family: var(--text); font-weight: 600; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); fill: var(--ink); text-anchor: start; paint-order: stroke; stroke: #000; stroke-width: 3px; stroke-opacity: .8; vector-effect: non-scaling-stroke; pointer-events: none; } .pl-spot-names text[hidden] { display: none; }
+.pl-when-now { display: flex; align-items: baseline; gap: var(--sp-3); font-variant-numeric: tabular-nums; } .pl-when-now b { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } .pl-when-now span { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); }
+.pl-slide input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.pl-slide input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line); } .pl-slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: calc(-1 * var(--sp-3)); border-radius: 50%; background: var(--ink); }
+.pl-slide input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); } .pl-slide input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--ink); }
+.pl-slide p { display: flex; justify-content: space-between; font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
+.pl-spot { position: relative; display: inline; font: inherit; letter-spacing: var(--k-body); color: inherit; text-align: left; text-decoration: underline dotted 1px; text-underline-offset: 3px; } .pl-spot::after { content: ""; position: absolute; inset: -12px 0; }
+.pl-touch :is(.pl-spot, .pl-sheet .pl-x):focus-visible { outline: none; }
+.pl-sheet li { padding-block: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; } .pl-sheet li small { display: block; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); } .pl-sheet ul { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
+@media (min-width: 735px) { .pl-globe { aspect-ratio: 21 / 10; } }
+@media (min-width: 1069px) { .pl-world > .pl-chips { padding-inline: var(--col-side); } }
+.pl-pull > p + p:not(.pl-ref) { margin-top: var(--sp-para); }
+@media (min-width: 735px) { .pl-people > ol > li { width: 372px; } }
+
+/* ── Путь по карте прокруткой ── образец: сцена, которая стоит, пока страница едет: apple.com/iphone-18-pro, #cameras; одна карта, путь ведёт прокрутка, подписано только то место, где он сейчас */
+.pl-road figure { margin: 0; } .pl-road figure img { width: 100%; height: auto; }
+.pl-road-map figure { position: relative; overflow: hidden; }
+.pl-road-map svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.pl-road-map path { stroke: rgb(255, 255, 255); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
+.pl-road-map figure > i { position: absolute; width: 0; height: 0; font-style: normal; }
+.pl-road-map figure > i::before { content: ""; position: absolute; width: 11px; height: 11px; margin: calc((var(--sp-3) - 1px) / -2); border-radius: 50%; background: rgb(255, 255, 255); box-shadow: 0 0 0 1px rgba(0, 0, 0, .3); }
+.pl-road-map b { position: absolute; bottom: 14px; left: 0; transform: translateX(-50%); white-space: nowrap; padding: var(--sp-2) var(--sp-3); border-radius: 18px; background: rgba(30, 30, 32, .9); color: rgb(245, 245, 247); font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.pl-road-list { padding: var(--sp-6) var(--side) var(--pad); }
+.pl-road-list ol { list-style: none; padding: 0; margin: var(--sp-6) 0 0; display: grid; gap: var(--sp-6); }
+.pl-road-list li > b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; }
+.pl-road-list h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+.pl-road-list li p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); max-width: 24em; text-wrap: pretty; }
+@media (min-width: 735px) { .pl-road-map { padding: var(--pad) var(--side) 0; } .pl-road-map figure { max-width: 620px; margin-inline: auto; border-radius: var(--r); } }
+@media (min-width: 1069px) {
+  .pl-road .pl-road-in { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: var(--sp-20); padding: 0 var(--side); }
+  .pl-road-map { order: 2; padding: 0; } .pl-road-map figure { width: min(100%, 82svh); max-width: none; margin: 0 0 0 auto; } .pl-road-list { padding: 0; }
+  .pl-road-list li p { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+}
+
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .pl-road { view-timeline: --pl-road block; height: 460vh; height: 460lvh; }
+  .pl-road .pl-road-in { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .pl-road-map { padding-top: var(--sp-12); }
+  .pl-road-map path { animation: pl-road-go linear both; animation-timeline: --pl-road; animation-range: contain var(--a) contain var(--b); }
+  .pl-road-map figure > i::before { animation: pl-road-dot linear both; animation-timeline: --pl-road; animation-range: contain var(--a) contain calc(var(--a) + 1%); }
+  .pl-road-map b { opacity: 0; animation: pl-road-tag linear both; animation-timeline: --pl-road; animation-range: contain var(--a) contain var(--b); }
+  .pl-road-map i:last-of-type b { animation-name: pl-road-tag-last; } .pl-road-map i:first-of-type b { animation-name: pl-road-tag-first; }
+  .pl-road-list { position: relative; padding-top: var(--sp-4); padding-bottom: 0; }
+  .pl-road-list h2 { display: none; }
+  .pl-road-list ol { display: block; margin: 0; }
+  .pl-road-list li { position: absolute; left: var(--side); right: var(--side); --y: 0%; opacity: 0; animation: pl-road-line linear both; animation-timeline: --pl-road; animation-range: contain var(--a) contain var(--b); }
+  .pl-road-list li:first-child { animation-name: pl-road-first; } .pl-road-list li:last-child { animation-name: pl-road-stay; }
+  @media (min-width: 735px) and (max-width: 1068px) { .pl-road-map { padding-top: var(--sp-20); } .pl-road-map figure { width: min(100%, 56svh); } .pl-road-list li { text-align: center; } .pl-road-list li p { margin-inline: auto; } }
+  @media (min-width: 1069px) { .pl-road .pl-road-in { padding-top: var(--sp-12); } .pl-road-map { padding-top: 0; } .pl-road-list { min-height: 300px; } .pl-road-list li { left: 0; right: 0; } }
+} }
+@keyframes pl-road-go { 0% { stroke-dashoffset: 1; stroke-opacity: 1; } 27.5% { stroke-dashoffset: 0; } 66% { stroke-opacity: 1; } 100% { stroke-dashoffset: 0; stroke-opacity: .3; } }
+@keyframes pl-road-dot { from { transform: scale(0); } to { transform: none; } }
+@keyframes pl-road-tag { 0% { opacity: 0; } 12%, 60% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes pl-road-tag-first { 0%, 60% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes pl-road-tag-last { 0% { opacity: 0; } 12%, 100% { opacity: 1; } }
+@keyframes pl-road-line { 0% { opacity: 0; transform: translate3d(0, calc(var(--y) + 40px), 0); } 18%, 78% { opacity: 1; transform: translate3d(0, var(--y), 0); } 100% { opacity: 0; transform: translate3d(0, calc(var(--y) - 30px), 0); } }
+@keyframes pl-road-stay { 0% { opacity: 0; transform: translate3d(0, calc(var(--y) + 40px), 0); } 18%, 100% { opacity: 1; transform: translate3d(0, var(--y), 0); } }
+@keyframes pl-road-first { 0%, 72% { opacity: 1; transform: translate3d(0, var(--y), 0); } 100% { opacity: 0; transform: translate3d(0, calc(var(--y) - 30px), 0); } }
+@media (min-width: 1069px) { .pl-road .pl-road-in { padding-inline: var(--col-side); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-16); } }
+
+/* ── События по порядку (pl-lila, pl-wave) ── образец: список по месяцам apple.com/newsroom/archive: строки через линию, дата и место слева, событие справа. Оси, точек и номеров нет (закон 11.2); всё стоит по одному левому краю (15.5) */
+.pl-wave > li, .pl-lilas > li { padding: var(--sp-row) 0; border-top: 1px solid var(--line); } .pl-wave > li:last-child, .pl-lilas > li:last-child { padding-bottom: 0; }
+.pl-lilas > li > .pl-where { margin: 0 0 var(--sp-kicker); } .pl-lilas h3 { margin-top: 0; }
+@media (min-width: 735px) { .pl-wave > li, .pl-lilas > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); align-items: baseline; } .pl-wave > li > *, .pl-lilas > li > * { grid-column: 2; min-width: 0; } .pl-wave > li > .pl-when, .pl-lilas > li > .pl-where { grid-column: 1; grid-row: 1; margin: 0; } }
+.pl-open { padding-bottom: var(--sp-row); display: grid; gap: var(--sp-5); max-width: 720px; }
+
+/* ── Запись голоса ── образец: music.apple.com, страница альбома: кнопка, полоса 4, время под ней 12/16; полоса ведётся пальцем на 44 */
+.pl-part .voice { max-width: 620px; margin: var(--sp-content) 0 0; }
+.voice-line { position: relative; height: 44px; }
+.voice-line::before, .voice-line .over { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 2px; background: var(--line); }
+.voice-line .over { background: var(--ink); clip-path: inset(0 100% 0 0); }
+.voice-line input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+.voice-line:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.voice-time { grid-column: 2; display: flex; justify-content: space-between; margin-top: calc(-1 * var(--sp-3)); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-variant-numeric: tabular-nums; color: var(--ink-2); }

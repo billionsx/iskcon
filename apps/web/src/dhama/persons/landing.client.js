@@ -20,12 +20,21 @@
     new IntersectionObserver((es) => { seen = es[0].isIntersecting; tick(); }, { threshold: .6 }).observe(row);
     show();
   });
+  /* рассмотреть вблизи: на iPhone часть выбирает ряд карточек, на iPad и MacBook капсула */
+  document.querySelectorAll(".pl-look").forEach((box) => {
+    const row = box.querySelector(".pl-look-row"), items = [...row.querySelectorAll("li")], shots = [...box.querySelectorAll(".pl-look-shot")], phone = matchMedia("(max-width: 734px)"); let at = "-";
+    const show = (id) => { if (id === at) return; at = id; box.dataset.at = id; shots.forEach((x) => x.classList.toggle("on", (x.dataset.part || "") === id)); items.forEach((x) => { const on = x.dataset.part === id; x.classList.toggle("on", on); x.querySelector("button").setAttribute("aria-expanded", on || phone.matches); }); };
+    const near = () => { const w = items[1] ? items[1].offsetLeft - items[0].offsetLeft : 1; show(items[Math.max(0, Math.min(items.length - 1, Math.round(row.scrollLeft / w)))].dataset.part); };
+    items.forEach((x) => x.querySelector("button").addEventListener("click", () => { if (!phone.matches) show(at === x.dataset.part ? "" : x.dataset.part); }));
+    row.addEventListener("scroll", () => { if (phone.matches) near(); }, { passive: true });
+    show(""); new IntersectionObserver((es, o) => { if (es[0].isIntersecting && phone.matches) { o.disconnect(); setTimeout(near, 900); } }, { threshold: .7 }).observe(row);
+    phone.addEventListener("change", () => { at = "-"; if (phone.matches) near(); else show(""); });
+  });
   /* появление: блок проявляется, когда входит в экран */
   const count = (li) => { const b = li.querySelector("b"), t = b && b.textContent.trim(), m = t && /^(\d+)(\D*)$/.exec(t); if (!m || calm) return; const n = +m[1]; let i = 0; b.textContent = "0"; const id = setInterval(() => { i++; b.textContent = i >= n ? t : String(i); if (i >= n) clearInterval(id); }, Math.max(60, 700 / n)); };
   const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); if (e.target.classList.contains("num")) count(e.target); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".pl-io").forEach((x) => seen.observe(x));
   /* в лестнице открыта одна ступень */
-  document.querySelectorAll(".pl-ladder details").forEach((d) => d.addEventListener("toggle", () => { if (d.open) document.querySelectorAll(".pl-ladder details[open]").forEach((o) => { if (o !== d) o.open = false; }); }));
   /* день личности: ближайшая дата календаря от сегодняшнего дня */
   document.querySelectorAll("[data-days]").forEach((b) => { const t = new Date().toISOString().slice(0, 10), all = b.dataset.days.split(","), d = all.find((x) => x >= t) || all[all.length - 1], lab = b.previousElementSibling; b.textContent = new Intl.DateTimeFormat(b.dataset.lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")); if (lab && lab.dataset.dayLabel) lab.textContent = lab.dataset.dayLabel.replace("{y}", d.slice(0, 4)); });
   /* место, личность, издание: имя открывает своё окно (окно из окна встаёт поверх); нажатие мимо окна закрывает */
