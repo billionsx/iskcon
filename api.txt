@@ -1,0 +1,14 @@
+api 1.328562 1.341765 363714 200
+api 0.978319 0.990695 363714 200
+api 1.276531 1.291172 363714 200
+api 1.397103 1.411219 363714 200
+api 0.933799 0.948695 363714 200
+api 1.102949 1.116114 363714 200
+cf-ray: a735bb570bf677fa-SEA
+cache-control: no-store
+strict-transport-security: max-age=15552000; includeSubDomains
+origin-agent-cluster: ?1
+server-timing: v1;dur=966
+x-robots-tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=1QCCasfGfHUDMUjmWAaLARQfPNRK0xpBg3sLfG8zO4WS2jmy8sM3mmxG8B9Td92md9xQau7iwYBr9RVIS7waBIds40jC%2BXYuVvUFTGtPjGwEVxuV1z8jrZBOmdEkoRU9"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
