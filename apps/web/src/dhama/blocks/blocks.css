@@ -54,7 +54,7 @@
 @media (min-width: 1069px) and (max-width: 1440px) { .mds.mds.mds .ab-tiles:not(.one) figure { padding: 48px 24px 32px; } .mds.mds.mds .ab-tiles:not(.one) figcaption { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
 
 /* 2. бенто чисел: белые карточки на сером */
-.mds.mds.mds .ab .mds-nums { max-width: calc(var(--column)); } .mds.mds.mds .ab.mds-scene { padding-left: var(--gutter); padding-right: var(--gutter); } .mds.mds.mds .ab .mds-num { background: var(--s-card); } .mds.mds.mds .ab .mds-num .mds-gold { background: none; color: var(--s-ink); } .mds.mds.mds .ab .mds-num span { color: var(--s-ink-2); } .mds.mds.mds .ab .mds-num.year b { font-size: var(--t-figure); line-height: var(--l-figure); letter-spacing: var(--k-figure); }
+.mds.mds.mds .ab .mds-nums { max-width: calc(var(--column)); } .mds.mds.mds .ab.mds-scene { padding-left: var(--gutter); padding-right: var(--gutter); } .mds.mds.mds .ab .mds-num { background: var(--s-card); } .mds.mds.mds .ab .mds-num .mds-gold { background: none; color: var(--s-ink); } .mds.mds.mds .ab .mds-num span { color: var(--s-ink-2); } .mds.mds.mds .ab .mds-num.year b { font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); }
 
 /* 3. ряд моделей */
 .mds.mds.mds .ab-trio li { display: flex; flex-direction: column; align-items: flex-start; width: min(78vw, 300px); } .mds.mds.mds .ab-trio .pic { width: 100%; margin-bottom: 24px; border-radius: var(--radius); overflow: hidden; aspect-ratio: 407 / 460; background: var(--s-well); transform: translateZ(0); } .mds.mds.mds .ab-trio .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }

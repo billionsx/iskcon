@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, type Block, type Ctx, sharp } from "../kit";
+import { nums, by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, type Block, type Ctx, sharp } from "../kit";
 import { sitePage } from "../../pages";
 import { typeset } from "../../type";
 import { at, cited, closed, indic, langsOf, MONTHS, near, opening } from "../../langs";
@@ -76,7 +76,7 @@ export const blocks: Record<string, Block> = {
     return `<div class="sp-hold"><div>${date(c, s)}<blockquote><p>${t.map((x, i) => `<span style="--a:${12 + i * 15}%;--b:${26 + i * 15}%">${set((i ? "" : opening(c.lang)) + (i === t.length - 1 ? closed(x, c.lang) : x), c.lang)}</span>`).join(" ")}</p>${by(c, s.cite!)}</blockquote><p class="sp-none">${w(c, s.text)}</p></div></div>`;
   },
   /** Двенадцать лет спустя: каждое число во всю ширину, следующая строка мельче. */
-  "sp-twelve": (c, s) => `<div class="sp-ledger"><h2 class="head">${w(c, s.title)}</h2><dl>${own<Row[]>(s.own, "rows").map((r) => `<div style="--n:${r.n![c.lang].length}"><dt>${set(r.n![c.lang], c.lang)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
+  "sp-twelve": (c, s) => `<div class="wrap"><h2 class="head">${w(c, s.title)}</h2>${nums(own<Row[]>(s.own, "rows").map((r) => ({ n: set(r.n![c.lang], c.lang), text: w(c, r.text) })))}</div>`,
   /** До корабля: счёт идёт его возрастом. */
   "sp-ages": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-road">${own<Row[]>(s.own, "rows").map((r) => `<li><p class="sp-age"><b>${r.n![c.lang]}</b><span>${c.lang === "ru" && /[^1][2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}</span></p><div><h3>${placed(c, r)}</h3><p>${w(c, r.text)}</p></div></li>`).join("")}</ol>${go(c, "movement", own<Words>(s.own, "go"))}`,
   /** Фильм: рассвет в океане стоит кадром и тихо движется, нажатие открывает проигрыватель. data-best берёт prabhupada.client.js, если экран и браузер его тянут. */

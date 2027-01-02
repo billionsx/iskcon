@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { dates, esc, picture, quoted, set, sourced, w, type Block, type Ctx, type Scene } from "../kit";
+import { nums, dates, esc, picture, quoted, set, sourced, w, type Block, type Ctx, type Scene } from "../kit";
 import { near } from "../../langs";
 import photosData from "../content/tovp/photos.json";
 
@@ -113,7 +113,7 @@ const raw: Record<string, Block> = {
   /** Размеры: высоты рядом в одном масштабе и шесть чисел. */
   "pl-tv-scale": (c, s) => {
     const o = s.own as { bars: { name: Words; m: number; own?: boolean }[]; unit: Words; ref: Words; url: string; tiles: { n: Words; text: Words; url: string }[] }, top = Math.max(...o.bars.map((b) => b.m));
-    return `<div class="wrap">${head(c, s)}<ol class="tv-bars pl-io">${o.bars.map((b) => `<li${b.own ? ' class="own"' : ""} style="--h:${(b.m / top).toFixed(4)}"><b>${b.m}\u00a0${w(c, o.unit)}</b><i aria-hidden="true"></i><span>${loose(w(c, b.name))}</span></li>`).join("")}</ol>${from(c, o.ref, o.url)}<ul class="tv-nums">${o.tiles.map((t) => `<li class="pl-io"><a href="${esc(t.url)}" target="_blank" rel="noopener"><b>${w(c, t.n)}</b><span>${w(c, t.text)}</span></a></li>`).join("")}</ul></div>`;
+    return `<div class="wrap">${head(c, s)}<ol class="tv-bars pl-io">${o.bars.map((b) => `<li${b.own ? ' class="own"' : ""} style="--h:${(b.m / top).toFixed(4)}"><b>${b.m}\u00a0${w(c, o.unit)}</b><i aria-hidden="true"></i><span>${loose(w(c, b.name))}</span></li>`).join("")}</ol>${from(c, o.ref, o.url)}${nums(o.tiles.map((t) => ({ n: w(c, t.n), text: w(c, t.text), url: t.url })))}</div>`;
   },
 
   /** Годы стройки: кадр стоит, год меняется прокруткой. */

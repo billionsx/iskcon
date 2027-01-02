@@ -28,21 +28,8 @@
 @keyframes sp-lit { from { opacity: .16; } }
 
 /* ── двенадцать лет спустя ── */
-.sp-ledger { padding: var(--pad) var(--side) var(--gap); max-width: calc(1180px + 2 * var(--side)); margin-inline: auto; }
-.sp-ledger dl { margin-top: var(--sp-6); }
-.sp-ledger dl > div { padding: var(--sp-6) 0 var(--sp-6); border-top: .5px solid var(--line); }
-/* число здесь картина: оно занимает строку целиком, чем оно длиннее, тем мельче знак */
-.sp-ledger dt { font-family: var(--display); font-weight: 600; font-size: min(calc(132vw / var(--n)), var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: -.03em; }
-.sp-ledger dd { margin: var(--sp-3) 0 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
 @media (min-width: 735px) {
-  .sp-ledger .head { text-align: center; }
-  .sp-ledger dl > div { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: clamp(var(--sp-8), 4vw, var(--sp-16)); padding: var(--sp-8) 0; }
-  .sp-ledger dt { font-size: min(calc(76vw / var(--n)), var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); } .sp-ledger dd { margin: 0; }
 }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  .sp-ledger dt { animation: sp-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; transform-origin: 0 60%; }
-} }
-@keyframes sp-grow { from { opacity: .14; transform: scale(.62); } }
 
 /* ── до корабля: счёт возрастом ── */
 .b-sp-ages { padding-bottom: var(--gap); }
@@ -168,7 +155,7 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 /* ── книги ── */
 .sp-night { padding: var(--pad) var(--side); }
 /* час здесь картина во всю ширину, как время на странице Праудха Майи */
-.sp-hour { font-family: var(--display); font-weight: 600; font-size: var(--t-poster); line-height: var(--l-poster); letter-spacing: var(--k-poster); font-variant-numeric: tabular-nums; margin-left: -.04em; }
+.sp-hour { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); font-variant-numeric: tabular-nums; }
 .sp-night .verse { margin-top: var(--sp-quote); }
 .sp-night .verse p, .sp-law .verse p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
 .sp-shelf { padding: 0 var(--side) !important; max-width: calc(980px + 2 * var(--side)); margin: var(--sp-3) auto 0; }
@@ -220,6 +207,7 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 /* ответ здесь слоган его собственными словами */
 .sp-big { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); margin-top: var(--sp-8); text-wrap: balance; }
 .sp-rest { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: var(--sp-6); max-width: 20em; text-wrap: balance; }
+@keyframes sp-grow { from { opacity: .14; transform: scale(.62); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .sp-big { animation: sp-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 46%; transform-origin: 0 50%; } } }
 
 /* ── ученики ── */
@@ -244,7 +232,7 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 .lf-marks span { position: absolute; transform: translateX(-50%); } .lf-marks span:first-child { transform: none; margin-left: calc(-1 * var(--sp-1)); } .lf-marks span:last-child { transform: translateX(-100%); margin-left: var(--sp-1); }
 .lf-year { min-height: 60svh; }
 .lf-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin-top: var(--sp-5); }
-.lf-head h3 { text-align: center; font-family: var(--display); font-weight: 600; font-size: min(24vw, var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; }   /* год здесь картина */
+.lf-head h3 { text-align: center; font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); font-variant-numeric: tabular-nums; }
 .lf-head button { width: 44px; height: 44px; border-radius: 50%; background: var(--plate); display: grid; place-items: center; } .lf-head button:disabled { opacity: .3; }
 .lf-head svg { width: 20px; }
 .lf-sum { text-align: center; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: var(--sp-2); text-wrap: balance; }
@@ -345,7 +333,6 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
    Список «метка и значение»: метка 200, как у .pl-facts. Заголовок над списком, набранным от левого края, стоит на той же левой линии.
    Фильм, страны и жизнь по дням стоят по середине: всё их содержимое набрано по середине. */
 @media (min-width: 735px) {
-  .sp-ledger .head { text-align: left; }
   .b-sp-ages > .narrow { text-align: left; max-width: none; }
   .b-sp-ages > .narrow .head { margin-inline: 0; }
   .b-sp-ages .sp-go { text-align: left; }
@@ -356,13 +343,11 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 }
 @media (min-width: 1069px) {
   .b-sp-library { padding-inline: var(--col-side); }
-  .sp-ledger, .sp-road, .sp-aims, .b-sp-seven > .wrap, .b-sp-ages > .narrow, .lf { max-width: 980px; padding-inline: 0 !important; }
+  .sp-road, .sp-aims, .b-sp-seven > .wrap, .b-sp-ages > .narrow, .lf { max-width: 980px; padding-inline: 0 !important; }
   .b-sp-ages > .narrow { margin-inline: auto; }
   .b-sp-ages > .narrow .head { max-width: 720px; }
   .b-sp-ages .sp-go { padding-inline: var(--col-side); }
   .sp-road div > p { max-width: 720px; }
-  .sp-ledger dl > div { gap: var(--sp-16); }
-  .sp-ledger dt { font-size: min(calc(820px / var(--n)), var(--t-figure)); }
   .sp-aims > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-16); }
   .sp-reel { width: 980px; }
   .sp-sing { grid-template-columns: 458px minmax(0, 1fr); padding-left: var(--col-side); }

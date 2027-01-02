@@ -60,7 +60,7 @@
 /* ── обет ── */
 .b-bs-vow .bs-hold { padding: var(--pad) var(--side); }
 /* число здесь картина во всю ширину экрана, как время на странице Праудха Майи */
-.bs-sum { font-family: var(--display); font-weight: 600; font-size: min(13vw, var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); word-spacing: -.06em; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; }
+.bs-sum { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; }
 .bs-hut { display: grid; gap: var(--sp-6); margin-top: var(--sp-8); }
 .bs-hut figure { width: min(62vw, 420px); }
 .bs-hut img { border-radius: var(--r); }
@@ -133,7 +133,7 @@
 @keyframes bs-raise { from { clip-path: inset(46% 0 0 0); } to { clip-path: inset(0); } }
 
 /* ── шестьдесят четыре ── */
-.bs-count b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-poster); line-height: var(--l-poster); letter-spacing: var(--k-poster); margin-left: -.03em; }
+.bs-count b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); }
 .bs-count span { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; margin-top: var(--sp-6); }
 .bs-all { margin-top: var(--sp-8); }
 .bs-all summary, .bs-rest > summary { list-style: none; cursor: pointer; width: max-content; max-width: 100%; }

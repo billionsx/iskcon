@@ -57,12 +57,8 @@
   /* исключение: слоган «Беспрецедентно» на первом экране, во всю ширину снимка */
   --t-slogan: clamp(38px, 11.2vw, 148px); --l-slogan: 1.04; --k-slogan: -0.045em;
 
-  /* крупная цифра во всю плитку бенто */
-  --t-figure: min(118px, 30vw); --l-figure: 0.92; --k-figure: -0.03em;
-
-  /* огромный заголовок рассказа (apple.com, 96/100 на MacBook) и число-картина во весь экран: час, счёт. Одна мерка на все страницы */
+  /* огромный заголовок рассказа (apple.com, 96/100 на MacBook) и одна на все страницы мерка числа, которое стоит само: час, счёт, дни */
   --t-giant: min(48px, 12.8vw); --l-giant: 52px; --k-giant: -0.52px;
-  --t-poster: min(39vw, 420px); --l-poster: 0.98; --k-poster: -0.045em;
 
   /* слово в разрядку над заголовком: GAMECHANGERS (слово владельца 29.12.2026). Последней букве лишний промежуток убирает отступ самой строки */
   --t-wide: 19px; --l-wide: 27px; --k-wide: 0.42em;
@@ -84,10 +80,10 @@
   --sp-source: 14px;            /* цитата → строка источника: 14 · 14 · 14 */
   --sp-caption: var(--sp-3);    /* фото → подпись: 12 · 12 · 16 */
   --sp-card: 28px;              /* поле внутри карточки: 28 · 28 · 32 */
-  --sp-card-s: var(--sp-5);     /* поле внутри малой плитки (у Apple такой нет): 20 · 20 · 24 */
+  --sp-card-s: var(--sp-6);     /* поле внутри карточки в ряд по две и по три: 24 · 28 · 32 */
   --sp-card-gap: var(--sp-5);   /* между карточками: 20 · 20 · 20 */
   --sp-row: var(--sp-6);        /* строка списка сверху и снизу: 24 · 24 · 28 */
-  --sp-item: var(--sp-6);       /* между соседними пунктами: 24 · 32 · 32 */
+  --sp-item: var(--sp-8);       /* между соседними пунктами без линии: 32 · 28 · 52 */
 
   /* прочие меры и углы */
   --bar: 48px;
@@ -114,7 +110,7 @@
 @media (min-width: 735px) {
   :root {
     --t-giant: 80px; --l-giant: 84px; --k-giant: -1.24px;
-    --t-figure: min(118px, 13.6vw); --t-number: 48px; --t-hero: 64px; --l-hero: 68px; --k-hero: -0.82px;
+    --t-number: 48px; --t-hero: 64px; --l-hero: 68px; --k-hero: -0.82px;
     --t-phrase: 64px; --l-phrase: 68px; --k-phrase: -0.82px;
     --t-tile: 48px; --l-tile: 52px; --k-tile: -0.52px;
     --t-title: 40px; --l-title: 44px; --k-title: -0.39px;
@@ -126,7 +122,7 @@
     --t-wide: 24px; --l-wide: 28px; --k-wide: 0.5em;
     --t-local: 32px; --l-local: 36px; --k-local: -0.29px;
     --section: 120px;
-    --sp-eyebrow: 18px; --sp-lead: var(--sp-6); --sp-content: var(--sp-10); --sp-quote: var(--sp-14); --sp-item: var(--sp-8);
+    --sp-eyebrow: 18px; --sp-lead: var(--sp-6); --sp-content: var(--sp-10); --sp-quote: var(--sp-14); --sp-card-s: 28px; --sp-item: 28px;
   }
 }
 @media (min-width: 834px) {
@@ -135,7 +131,7 @@
 @media (min-width: 1069px) {
   :root {
     --t-giant: 96px; --l-giant: 100px; --k-giant: -1.48px;
-    --t-figure: 160px; --t-hero: 80px; --l-hero: 84px; --k-hero: -1.24px;
+    --t-hero: 80px; --l-hero: 84px; --k-hero: -1.24px;
     --t-phrase: 80px; --l-phrase: 84px; --k-phrase: -1.24px;
     --t-tile: 56px; --l-tile: 60px; --k-tile: -0.6px; --t-tile2: 40px; --l-tile2: 44px; --k-tile2: -0.39px;
     --t-title: 48px; --l-title: 52px; --k-title: -0.52px;
@@ -143,7 +139,7 @@
     --t-sub: 28px; --l-sub: 32px; --k-sub: -0.2px;
     --t-local: 40px; --l-local: 44px; --k-local: -0.39px;
     --section: 144px;
-    --sp-eyebrow: var(--sp-5); --sp-content: var(--sp-12); --sp-quote: var(--sp-16); --sp-caption: var(--sp-4); --sp-card: var(--sp-8); --sp-card-s: var(--sp-6); --sp-row: 28px;
+    --sp-eyebrow: var(--sp-5); --sp-content: var(--sp-12); --sp-quote: var(--sp-16); --sp-caption: var(--sp-4); --sp-card: var(--sp-8); --sp-card-s: var(--sp-8); --sp-row: 28px; --sp-item: 52px;
   }
 }
 @media (min-aspect-ratio: 4/5) { :root { --t-slogan: clamp(40px, 5.05vw, 98px); } }
@@ -169,8 +165,8 @@
   --l-hero: calc(var(--t-hero) * 1.34); --l-phrase: calc(var(--t-phrase) * 1.34); --l-title: calc(var(--t-title) * 1.34); --l-tile: calc(var(--t-tile) * 1.34); --l-tile2: calc(var(--t-tile2) * 1.34); --l-title2: calc(var(--t-title2) * 1.34); --l-giant: calc(var(--t-giant) * 1.34); --l-number: calc(var(--t-number) * 1.34); --l-menu: calc(var(--t-menu) * 1.34); --l-local: calc(var(--t-local) * 1.34);
   --l-sub: calc(var(--t-sub) * 1.42); --l-eyebrow: calc(var(--t-eyebrow) * 1.42); --l-strip: calc(var(--t-strip) * 1.42);
   --l-sub2: calc(var(--t-sub2) * 1.6); --l-body: calc(var(--t-body) * 1.6); --l-name: calc(var(--t-name) * 1.6); --l-card: calc(var(--t-card) * 1.6); --l-note: calc(var(--t-note) * 1.6); --l-sign: calc(var(--t-sign) * 1.6); --l-link: calc(var(--t-link) * 1.6); --l-mhead: calc(var(--t-mhead) * 1.6); --l-msmall: calc(var(--t-msmall) * 1.6); --l-quick: calc(var(--t-quick) * 1.6);
-  --l-slogan: 1.3; --l-figure: 1.1; --l-poster: 1.1; --l-wide: calc(var(--t-wide) * 1.42); --l-mbig: calc(var(--t-menu) * 1.34); --l-family: 22px;
-  --k-hero: 0px; --k-phrase: 0px; --k-title: 0px; --k-tile: 0px; --k-tile2: 0px; --k-title2: 0px; --k-sub: 0px; --k-sub2: 0px; --k-eyebrow: 0px; --k-number: 0px; --k-body: 0px; --k-name: 0px; --k-card: 0px; --k-note: 0px; --k-sign: 0px; --k-menu: 0px; --k-link: 0px; --k-mhead: 0px; --k-msmall: 0px; --k-strip: 0px; --k-quick: 0px; --k-local: 0px; --k-slogan: 0px; --k-figure: 0px; --k-giant: 0px; --k-poster: 0px; --k-wide: 0px;
+  --l-slogan: 1.3; --l-wide: calc(var(--t-wide) * 1.42); --l-mbig: calc(var(--t-menu) * 1.34); --l-family: 22px;
+  --k-hero: 0px; --k-phrase: 0px; --k-title: 0px; --k-tile: 0px; --k-tile2: 0px; --k-title2: 0px; --k-sub: 0px; --k-sub2: 0px; --k-eyebrow: 0px; --k-number: 0px; --k-body: 0px; --k-name: 0px; --k-card: 0px; --k-note: 0px; --k-sign: 0px; --k-menu: 0px; --k-link: 0px; --k-mhead: 0px; --k-msmall: 0px; --k-strip: 0px; --k-quick: 0px; --k-local: 0px; --k-slogan: 0px; --k-giant: 0px; --k-wide: 0px;
 }
 :root:is(:lang(hi), :lang(bn)) :is(.mds, .dhs, .lib) { --font-scripture: var(--font-text); --scripture: var(--font-text); }
 :root:is(:lang(hi), :lang(bn)) * { font-style: normal !important; }   /* у цитат презентации курсив стоит в самом теге */

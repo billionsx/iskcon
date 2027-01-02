@@ -131,6 +131,9 @@ export const dates = (periods: Period[]): string => `<div class="pl-dates">${per
 /** Те же строки без периодов: первые видны, остальные по нажатию. */
 export const datesShort = (rows: Dated[], shown: number, all: string): string => `<div class="pl-dates">${datedRows(rows.slice(0, shown))}${rows.length > shown ? `<details class="pl-rest"><summary><span class="pill quiet">${all}</span></summary>${datedRows(rows.slice(shown))}</details>` : ""}</div>`;
 
+/** Числа с подписью: один блок на все страницы. Образец: apple.com/iphone-18-pro, раздел #battery: число 48/48, под ним подпись серым. Короткие числа стоят на iPhone по два в ряд. */
+export const nums = (items: { n: string; text: string; url?: string }[]): string => `<ul class="pl-nums${items.every((x) => x.n.length < 7) ? " pair" : ""}">${items.map((x) => `<li class="pl-io">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">` : ""}<b>${x.n}</b><span>${x.text}</span>${x.url ? "</a>" : ""}</li>`).join("")}</ul>`;
+
 export type Block = (c: Ctx, s: Scene) => string;
 export const BLOCKS: Record<string, Block> = {
   /** Первый экран: Личность во весь рост кадра, имя рядом, никогда не поверх. */
