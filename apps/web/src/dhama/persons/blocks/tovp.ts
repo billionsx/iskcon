@@ -68,7 +68,7 @@ const ui = (c: Ctx, k: keyof typeof UI) => UI[k][c.lang === "ru" ? "ru" : "en"];
 
 const raw: Record<string, Block> = {
   /** Первый экран: купол во весь кадр, имя под ним, рядом вход к осмотру храма. */
-  "pl-tv-hero": (c, s) => `<div class="tv-hero"><figure class="tv-hero-pic">${picture(c, s.media!, "(max-width: 734px) 100vw, 62vw", { eager: true })}</figure><div class="tv-hero-in"><p class="pl-kick">${w(c, s.chapter)}</p><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><p class="tv-hero-line">${w(c, s.text)}</p><p class="tv-go"><a class="pill" href="${own<string>(s, "to")}">${w(c, own<Words>(s, "go"))}</a></p></div></div>`,
+  "pl-tv-hero": (c, s) => `<div class="tv-hero"><figure class="tv-hero-pic">${picture(c, s.media!, "(max-width: 734px) 100vw, 62vw", { eager: true })}</figure><div class="tv-hero-in"><p class="pl-kick">${w(c, s.chapter)}</p><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><p class="pl-hero-line tv-hero-line">${w(c, s.text)}</p><p class="tv-go"><a class="pill" href="${own<string>(s, "to")}">${w(c, own<Words>(s, "go"))}</a></p></div></div>`,
 
   /** Осмотр: часть храма выбрана в списке, кадр подходит к ней. */
   "pl-tv-look": (c, s) => {

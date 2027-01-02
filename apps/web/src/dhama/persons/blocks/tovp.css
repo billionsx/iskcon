@@ -5,7 +5,7 @@
    Единственное место страницы, где текст получает шрифт. Типы те же, что у общих блоков (landing.css): имя на первом экране и строка под ним как .pl-hero,
    имя пункта, текст, метка, подпись, источник; цитата одним письмом 400 (В66) и в размере текста. Один тип на роль, на всех трёх экранах. */
 .tv-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
-.tv-hero-line, .tv-said h3, .tv-three h3, .tv-wing h3, .tv-eras summary b, .tv-people dt, .tv-bars b, .tv-view .vw-info h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.tv-said h3, .tv-three h3, .tv-wing h3, .tv-eras summary b, .tv-people dt, .tv-bars b, .tv-view .vw-info h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 .tv-levels h3, .tv-nums b { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 .tv-year, .tv-film-year, .tv-kinds b { font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); }
 .tv-left b { font-family: var(--display); font-weight: 600; font-size: var(--t-figure); line-height: var(--l-figure); letter-spacing: var(--k-figure); }
@@ -37,7 +37,7 @@
 .tv-hero-pic img { object-fit: cover; object-position: 50% 34%; }
 .tv-hero-in { position: relative; padding: var(--sp-3) var(--side) var(--sp-6); animation: rise-in .9s .1s var(--soft) both; }
 
-.tv-hero-line { color: var(--ink-2); margin-top: var(--sp-lead); max-width: 520px; text-wrap: pretty; }
+.tv-hero-line { max-width: 520px; text-wrap: balance; }
 .tv-go { margin-top: var(--sp-5); }
 @media (min-width: 735px) {.tv-hero-in { padding-bottom: var(--sp-14); } .tv-hero h1 span { display: block; } }
 @media (min-width: 1069px) {
@@ -189,7 +189,7 @@
 .tv-film li { position: absolute; inset: 0; opacity: 0; transition: opacity .4s var(--curve); } .tv-film li.on { opacity: 1; }
 .tv-film-year { font-variant-numeric: tabular-nums; }
 .tv-film .tv-tell { margin-top: var(--sp-2); } .tv-film-date { color: var(--ink-2); margin-top: var(--sp-2); }
-@media (min-width: 735px) { .tv-film-pic { aspect-ratio: 16 / 9; max-height: 62svh; } .tv-film ol { min-height: 140px; } .tv-film li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-8); } .tv-film-year { grid-row: 1 / span 2; } }
+@media (min-width: 735px) { .tv-film-pic { aspect-ratio: 16 / 9; max-height: 62svh; } .tv-film ol { min-height: 140px; } .tv-film li { display: grid; grid-template: auto 1fr / 200px minmax(0, 1fr); column-gap: var(--sp-8); } .tv-film-year { grid-row: 1 / span 2; } }
 @media (min-width: 735px) and (max-width: 1068px) and (orientation: portrait) { .tv-film-pic { aspect-ratio: 1 / 1; } }
 @media (min-width: 1069px) { .tv-film-in { padding-inline: var(--col-side); } }
 
