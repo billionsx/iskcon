@@ -5846,5 +5846,38 @@
     "m25.224-228"
    ]
   }
+ ],
+ "forCatalogueReview": [
+  {
+   "site": "ananta",
+   "book": "m1.115p",
+   "authority": "Department of Tourism, Government of Kerala",
+   "url": "https://www.keralatourism.org/temples/thiruvananthapuram/sree-padmanabhaswamy",
+   "reported": "8.482793, 76.943610",
+   "feature": "temple",
+   "status": "review",
+   "variant": {
+    "url": "https://www.keralatourism.org/french/destination/padmanabha-swamy-temple-thiruvananthapuram/13",
+    "reported": "8.483026, 76.943563"
+   }
+  },
+  {
+   "site": "mahismati",
+   "book": "m9.310p",
+   "authority": "Census of India, 1961, Madhya Pradesh, Handicraft Survey Monograph 2, Maheshwar",
+   "url": "https://censusindia.gov.in/nada/index.php/catalog/30618/download/33799/48828_1961_MAH.pdf#page=17",
+   "reported": "22°11′ N, 75°35′ E",
+   "feature": "town",
+   "status": "review"
+  },
+  {
+   "site": "udupi",
+   "book": "m9.245p",
+   "authority": "Ministry of Housing and Urban Affairs, Profile of the City, Udupi",
+   "url": "https://www.mohua.gov.in/upload/uploadfiles/files/udupi.pdf#page=2",
+   "reported": "13°23′ N, 74°45′ E",
+   "feature": "city",
+   "status": "review"
+  }
  ]
 }

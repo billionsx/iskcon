@@ -64,7 +64,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "Caitanya Mahāprabhu was born in Māyāpur,",
+    "locator": {
+     "start": "Caitanya Mahāprabhu",
+     "occurrence": 1
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -238,7 +241,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "In His eighth year, He was",
+    "locator": {
+     "start": "In His",
+     "occurrence": 1
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -370,7 +376,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "It was at the age of",
+    "locator": {
+     "start": "It was",
+     "occurrence": 1
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -653,7 +662,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "It was at the age of",
+    "locator": {
+     "start": "It was",
+     "occurrence": 3
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -866,7 +878,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "He then resolved to be a",
+    "locator": {
+     "start": "He then",
+     "occurrence": 1
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -1504,7 +1519,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "Caitanya visited numerous places in southern",
+    "locator": {
+     "start": "Caitanya visited",
+     "occurrence": 1
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -1515,7 +1533,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "Upon His return to Purī, Rāja",
+    "locator": {
+     "start": "Upon His",
+     "occurrence": 2
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -1607,7 +1628,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "Upon His return to Purī, Rāja",
+    "locator": {
+     "start": "Upon His",
+     "occurrence": 2
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -2110,7 +2134,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "There He resided in the house",
+    "locator": {
+     "start": "There He",
+     "occurrence": 2
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -2223,7 +2250,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "From this time, that is, from",
+    "locator": {
+     "start": "From this",
+     "occurrence": 1
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -2342,7 +2372,10 @@
    {
     "work": "tlc",
     "ref": "prologue",
-    "locator": "From this time, that is, from",
+    "locator": {
+     "start": "From this",
+     "occurrence": 1
+    },
     "part": "prose",
     "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
     "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
