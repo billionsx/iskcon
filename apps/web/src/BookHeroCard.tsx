@@ -76,7 +76,7 @@ export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, prese
             <ActionBtn active={favorited} activeColor="#FF453A" ariaLabel={tx("В избранное")} onClick={() => toggleFav(flash)}><HeartIcon size={18} filled={favorited} /></ActionBtn>
             {(!LIB || AUDIO_WORKS[book.work]) && <ActionBtn ariaLabel={tx("Слушать")} onClick={onListen ?? (() => player.playBook({ book: book.work, mode: "plain", chapter: 1 }))}><HeadphonesIcon size={18} /></ActionBtn>}
             {!LIB && <ActionBtn active={inCart} activeColor="#4a86e8" ariaLabel={inCart ? tx("Убрать из корзины") : tx("В корзину")} onClick={() => { const v = !inCart; setInCart(v); flash?.(v ? tx("Добавлено в корзину") : tx("Убрано из корзины")); }}><BagIcon size={18} cornerGlyph={inCart ? "minus" : "plus"} /></ActionBtn>}
-            <span ref={moreRef} style={{ display: "inline-flex" }}><ActionBtn ariaLabel={tx("Ещё")} onClick={() => setMenuOpen(true)}><MoreIcon size={16} /></ActionBtn></span>
+            <span ref={moreRef} data-lib-more-target={LIB ? "" : undefined} style={{ display: "inline-flex" }}><ActionBtn ariaLabel={tx("Ещё")} onClick={() => setMenuOpen(true)}><MoreIcon size={16} /></ActionBtn></span>
             </>}
             {coverActions}
           </div>

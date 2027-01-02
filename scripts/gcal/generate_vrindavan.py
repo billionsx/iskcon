@@ -10,7 +10,7 @@ Standard: Vrindavan (lat 27.583, lng 77.73, Asia/Kolkata) — the fixed location
 Validated: output matches iskconvrindavan.com's official temple calendar, including
            festival dates and parana (break-fast) times to the minute.
 
-Install:  pip install "gaurabda @ git+https://github.com/gopa810/gaurabda-calendar.git"
+Engine:   checked-in apps/gcal/src (including embedded resources), no pip install
 Run:      python generate_vrindavan.py \
               --start "1 jan 2026" --count 765 \
               --out ../../apps/api/data/vaisnava-calendar-vrindavan.json
@@ -25,7 +25,9 @@ import datetime
 import json
 from math import modf
 
-import gaurabda as gcal
+from local_engine import load_engine
+
+gcal = load_engine()
 from gaurabda import GCStrings
 
 VRINDAVAN = {

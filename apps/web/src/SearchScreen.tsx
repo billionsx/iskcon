@@ -15,7 +15,7 @@ import { rememberNavState } from "./nav";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { api } from "./api";
 import { BOOKS, type CatalogBook } from "./books";
-import { useCatalog, catalogNow } from "./bookCatalog";
+import { useCatalog, catalogNow, canonicalCatalogScriptures } from "./bookCatalog";
 import { searchBooks } from "./bookSearch";
 import { loadCityDocs, searchStatic, type StaticHit, type CityDoc, type LocCity } from "./searchStatic";
 import type { PlaceItem } from "./placesShared";
@@ -131,13 +131,13 @@ function Row({ ch, title, meta, sub, iast, toks, active, voice, onTap, resumeKey
   );
 }
 
-function ExactCard({ ex, active, onTap }: { ex: ExactHit; active: boolean; onTap: () => void }) {
+function ExactCard({ ex, active, onTap, resumeKey }: { ex: ExactHit; active: boolean; onTap: () => void; resumeKey: string }) {
   const ref = useRef<HTMLButtonElement | null>(null);
   useEffect(() => { if (active) ref.current?.scrollIntoView({ block: "nearest" }); }, [active]);
   const eyebrow = ex.kind === "verse" ? "Стих" : ex.level === "chapter" ? "Глава" : "Раздел";
   const second = ex.kind === "verse" ? ex.snippet : ex.title;
   return (
-    <button ref={ref} type="button" onClick={onTap}
+    <button ref={ref} type="button" data-search-resume-key={resumeKey} onClick={onTap}
       style={{ display: "flex", alignItems: "center", gap: 13, width: "100%", textAlign: "left", marginTop: 14,
         padding: "13px 14px", borderRadius: 14, border: "0.5px solid var(--color-hairline)", background: active ? "var(--color-bg-3)" : "var(--color-bg-2)", cursor: "pointer" }}>
       <span style={{ flexShrink: 0, width: 42, height: 42, borderRadius: 11, display: "grid", placeItems: "center", background: "var(--color-bg-3)", color: "var(--color-label-2)" }}>
@@ -188,6 +188,25 @@ const GROUP_LABEL = { people: "Личности", books: "Книги", verses: "
 type GroupKey = keyof typeof GROUP_LABEL;
 const GROUP_ORDER: GroupKey[] = ["people", "places", "books", "verses", "chapters", "prayers", "kirtans", "centers", "restaurants", "cities", "recipes", "tools", "pages"];
 type PlaceHit = { id: string; title: string; sub: string | null; href: string };
+const RESULT_GROUP: Record<string, GroupKey | "all"> = {
+  exact: "all", p: "people", pl: "places", b: "books", bs: "books", v: "verses", c: "chapters", pr: "prayers",
+  ki: "kirtans", ce: "centers", re: "restaurants", ci: "cities", rc: "recipes", to: "tools", pg: "pages",
+};
+function resultGroup(key: string): GroupKey | "all" | null {
+  const colon = key.indexOf(":");
+  if (colon < 1 || colon === key.length - 1) return null;
+  const prefix = key.slice(0, colon);
+  return Object.prototype.hasOwnProperty.call(RESULT_GROUP, prefix) ? RESULT_GROUP[prefix] : null;
+}
+// Порядок выдачи может меняться; адрес результата устойчивее номера строки.
+function hrefKeys(prefix: string, rows: readonly { href: string }[]): string[] {
+  const seen = new Map<string, number>();
+  return rows.map(({ href }) => {
+    const n = seen.get(href) ?? 0;
+    seen.set(href, n + 1);
+    return prefix + ":" + JSON.stringify([href, n]);
+  });
+}
 
 function Chip({ label, count, active, onClick }: { label: string; count: number; active: boolean; onClick: () => void }) {
   return (
@@ -211,12 +230,13 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   onNavigate: (href: string) => void;
 }) {
   // 27.12.2026: ссылка вида /search?q=… открывала пустой поиск — запросом нельзя было поделиться.
-  type ResultReturn = { q: string; entry: string; filter: "all" | "centers" | "cities"; key: string; top: number; scroll: number };
+  type ResultReturn = { q: string; entry: string; filter: GroupKey | "all"; key: string; top: number; scroll: number };
   const [initialReturn] = useState<ResultReturn | null>(() => {
     const st = window.history.state?.searchCenterReturn;
     const entry = window.location.pathname + window.location.search;
-    return st && typeof st.q === "string" && st.q.length <= 120 && st.entry === entry &&
-      (st.filter === "all" || st.filter === "centers" || st.filter === "cities") && typeof st.key === "string" && ((st.key.startsWith("ce:") && st.filter !== "cities") || (st.key.startsWith("ci:") && st.filter !== "centers")) &&
+    const group = typeof st?.key === "string" && st.key.length <= 4096 ? resultGroup(st.key) : null;
+    return st && typeof st.q === "string" && st.q.length <= 120 && st.entry === entry && group &&
+      (st.filter === "all" || st.filter === group) &&
       Number.isFinite(st.top) && Number.isFinite(st.scroll) ? st : null;
   });
   const pendingReturn = useRef(initialReturn);
@@ -365,7 +385,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
     onNavigate("/calendar");
   };
   // Статический результат → действие по типу навигации (путь или город).
-  const goStatic = (h: StaticHit) => { if (h.nav.kind === "city") { rememberResult("ci:" + h.id, "cities"); goCity(h.nav.loc); } else goNav(h.nav.href); };
+  const goStatic = (h: StaticHit) => { if (h.nav.kind === "city") goCity(h.nav.loc); else goNav(h.nav.href); };
   const openBook = (b: CatalogBook) => {
     recordRecent(query);
     if (b.readable && (BOOKS as Record<string, unknown>)[b.id]) onOpenBook(b.id);
@@ -373,7 +393,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   };
 
   // труды ачарьев, у которых есть карточка, но нет в каталоге книг: показываем в «Книгах» следом за каталогом
-  const scriptRows: Person[] = (r.scriptures ?? []).filter((x) => !bookHits.some((b) => b.id === x.id || (b.title || "").toLowerCase() === (x.name_ru || "").toLowerCase()));
+  const scriptRows: Person[] = canonicalCatalogScriptures(r.scriptures ?? [], catalog).filter((x) => !bookHits.some((b) => b.id === x.id || (b.title || "").toLowerCase() === (x.name_ru || "").toLowerCase()));
   // «Святые места»: карточки мест из библиотеки и места раздела «Дхама» (у тех свой адрес /dhama/<дхама>/<место>)
   const placeRows: Person[] = [...r.places, ...(r.tirthas ?? []).map((t) => ({ id: t.dhama + "/" + t.id, type: "tirtha", name_ru: t.name_ru, name_iast: t.name_iast }))];
   const goPlace = (p: Person) => (p.type === "tirtha" ? goNav("/dhama/" + p.id) : goEntity(p.id, p.type));
@@ -394,48 +414,54 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   const PREVIEW = 6;
   const vis = (k: GroupKey) => (activeFilter === "all" ? Math.min(PREVIEW, counts[k]) : counts[k]);
 
+  const exactKey = r.exact ? "exact:" + r.exact.href : "";
+  const verseKeys = hrefKeys("v", r.verses), chapterKeys = hrefKeys("c", r.chapters);
+  const prayerKeys = hrefKeys("pr", r.prayers), pageKeys = hrefKeys("pg", r.pages);
+  const openResult = (key: string, go: () => void) => {
+    const main = inputRef.current?.closest("main");
+    const node = main && Array.from(main.querySelectorAll<HTMLElement>("[data-search-resume-key]")).find(x => x.dataset.searchResumeKey === key);
+    // Историческое имя поля сохранено: прежние записи центров и городов по-прежнему читаются.
+    if (main && node) rememberNavState({ searchCenterReturn: { q, entry: window.location.pathname + window.location.search, filter: activeFilter, key, scroll: main.scrollTop, top: node.getBoundingClientRect().top - main.getBoundingClientRect().top } });
+    go();
+  };
+
   // Плоский список видимых результатов в порядке отображения — для навигации стрелками.
   const navItems: { id: string; label: string; go: () => void }[] = [];
-  if (searching && r.exact && activeFilter === "all") navItems.push({ id: "exact", label: [r.exact.book, r.exact.ref || r.exact.title].filter(Boolean).join(" · "), go: () => goNav(r.exact!.href) });
+  if (searching && r.exact && activeFilter === "all") navItems.push({ id: exactKey, label: [r.exact.book, r.exact.ref || r.exact.title].filter(Boolean).join(" · "), go: () => openResult(exactKey, () => goNav(r.exact!.href)) });
   const pushGroup = <T,>(k: GroupKey, rows: T[], idOf: (row: T, i: number) => string, goOf: (row: T) => void, labelOf: (row: T) => string) => {
     if (!show(k)) return;
-    rows.slice(0, vis(k)).forEach((row, i) => navItems.push({ id: idOf(row, i), label: labelOf(row), go: () => goOf(row) }));
+    rows.slice(0, vis(k)).forEach((row, i) => { const key = idOf(row, i); navItems.push({ id: key, label: labelOf(row), go: () => openResult(key, () => goOf(row)) }); });
     if (activeFilter === "all" && counts[k] > PREVIEW) navItems.push({ id: "more:" + k, label: "Показать все · " + GROUP_LABEL[k] + " · " + counts[k], go: () => setFilter(k) });
   };
   pushGroup("people", r.personalities, (p) => "p:" + p.id, (p) => goEntity(p.id, p.type), p => p.name_ru || p.id);
   pushGroup("places", placeRows, (p) => "pl:" + p.id, (p) => goPlace(p), p => p.name_ru || p.id);
   const bookNav = [...bookHits.map(b => ({ id: "b:" + b.id, label: b.title, go: () => openBook(b) })), ...scriptRows.map(x => ({ id: "bs:" + x.id, label: x.name_ru || x.id, go: () => goEntity(x.id, "scripture") }))];
   pushGroup("books", bookNav, b => b.id, b => b.go(), b => b.label);
-  pushGroup("verses", r.verses, (_v, i) => "v:" + i, (v) => goNav(v.href), v => [v.book,v.ref].filter(Boolean).join(" · "));
-  pushGroup("chapters", r.chapters, (_c, i) => "c:" + i, (c) => goNav(c.href), c => c.title || workLabel(c.work));
-  pushGroup("prayers", r.prayers, (_p, i) => "pr:" + i, (p) => goNav(p.href), p => p.name || "Молитва");
+  pushGroup("verses", r.verses, (_v, i) => verseKeys[i], (v) => goNav(v.href), v => [v.book,v.ref].filter(Boolean).join(" · "));
+  pushGroup("chapters", r.chapters, (_c, i) => chapterKeys[i], (c) => goNav(c.href), c => c.title || workLabel(c.work));
+  pushGroup("prayers", r.prayers, (_p, i) => prayerKeys[i], (p) => goNav(p.href), p => p.name || "Молитва");
   pushGroup("kirtans", kirtanHits, (h) => "ki:" + h.id, (h) => goStatic(h), h => h.title);
-  const rememberResult = (key: string, group: "centers" | "cities") => {
-    const node = Array.from(document.querySelectorAll<HTMLElement>("[data-search-resume-key]")).find(x => x.dataset.searchResumeKey === key);
-    const main = node?.closest("main");
-    if (node && main) rememberNavState({ searchCenterReturn: { q, entry: window.location.pathname + window.location.search, filter: filter === group ? group : "all", key, scroll: main.scrollTop, top: node.getBoundingClientRect().top - main.getBoundingClientRect().top } });
-  };
-  const goCenter = (h: PlaceHit) => { rememberResult("ce:" + h.id, "centers"); goNav(h.href); };
+  const goCenter = (h: PlaceHit) => goNav(h.href);
   pushGroup("centers", centresUnified, (h) => "ce:" + h.id, (h) => goCenter(h), h => h.title);
   pushGroup("restaurants", restaurantsHits, (h) => "re:" + h.id, (h) => goNav(h.href), h => h.title);
   pushGroup("cities", cityHits, (h) => "ci:" + h.id, (h) => goStatic(h), h => h.title);
   pushGroup("recipes", recipeHits, (h) => "rc:" + h.id, (h) => goStatic(h), h => h.title);
   pushGroup("tools", toolHits, (h) => "to:" + h.id, (h) => goStatic(h), h => h.title);
-  pushGroup("pages", r.pages, (_p, i) => "pg:" + i, (p) => goNav(p.href), p => p.name || "Страница");
+  pushGroup("pages", r.pages, (_p, i) => pageKeys[i], (p) => goNav(p.href), p => p.name || "Страница");
   useLayoutEffect(() => {
     const saved = pendingReturn.current;
     if (!saved || !res || resScope !== query || dirScope !== query || loading || !dirReady || saved.q !== q || saved.filter !== filter) return;
     if (saved.key.startsWith("ci:") && !citiesReady && !citiesError) return;
+    const main = inputRef.current?.closest("main");
+    const node = main && Array.from(main.querySelectorAll<HTMLElement>("[data-search-resume-key]")).find(x => x.dataset.searchResumeKey === saved.key);
+    if (!node || !main) return; // поздний каталог книг ещё может добавить точный результат
     pendingReturn.current = null;
-    const node = Array.from(document.querySelectorAll<HTMLElement>("[data-search-resume-key]")).find(x => x.dataset.searchResumeKey === saved.key);
-    const main = node?.closest("main");
-    if (!node || !main) return;
     main.scrollTop = saved.scroll;
     main.scrollTop += node.getBoundingClientRect().top - main.getBoundingClientRect().top - saved.top;
     node.focus({ preventScroll: true });
     node.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
     setActiveKey(saved.key);
-  }, [q, filter, res, resScope, dirScope, query, loading, dirReady, centresUnified, citiesReady, citiesError, cityHits]);
+  }, [q, filter, res, resScope, dirScope, query, loading, dirReady, centresUnified, restaurantsHits, citiesReady, citiesError, staticHits, bookHits]);
   const active = navItems.findIndex(item => item.id === activeKey);
   const activeId = active >= 0 ? activeKey : null;
   const activeLabel = active >= 0 ? navItems[active].label : "";
@@ -527,13 +553,13 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         )}
 
         {searching && r.exact && activeFilter === "all" && (
-          <ExactCard ex={r.exact} active={activeId === "exact"} onTap={() => goNav(r.exact!.href)} />
+          <ExactCard ex={r.exact} resumeKey={exactKey} active={activeId === exactKey} onTap={() => openResult(exactKey, () => goNav(r.exact!.href))} />
         )}
 
         {show("people") && (
           <Section title="Личности" count={counts.people}>
             {r.personalities.slice(0, vis("people")).map((p) => (
-              <Row key={"p" + p.id} active={activeId === "p:" + p.id} ch="person" title={p.name_ru || p.id} iast={p.name_iast} toks={toks} onTap={() => goEntity(p.id, p.type)} />
+              <Row key={"p" + p.id} resumeKey={"p:" + p.id} active={activeId === "p:" + p.id} ch="person" title={p.name_ru || p.id} iast={p.name_iast} toks={toks} onTap={() => openResult("p:" + p.id, () => goEntity(p.id, p.type))} />
             ))}
             {activeFilter === "all" && counts.people > PREVIEW && <MoreLink n={counts.people} active={activeId === "more:people"} onTap={() => setFilter("people")} />}
           </Section>
@@ -543,7 +569,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("places") && (
           <Section title="Святые места" count={counts.places}>
             {placeRows.slice(0, vis("places")).map((p) => (
-              <Row key={"pl" + p.id} active={activeId === "pl:" + p.id} ch="place" title={p.name_ru || p.id} iast={p.name_iast} toks={toks} onTap={() => goPlace(p)} />
+              <Row key={"pl" + p.id} resumeKey={"pl:" + p.id} active={activeId === "pl:" + p.id} ch="place" title={p.name_ru || p.id} iast={p.name_iast} toks={toks} onTap={() => openResult("pl:" + p.id, () => goPlace(p))} />
             ))}
             {activeFilter === "all" && counts.places > PREVIEW && <MoreLink n={counts.places} active={activeId === "more:places"} onTap={() => setFilter("places")} />}
           </Section>
@@ -552,10 +578,10 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("books") && (
           <Section title="Книги" count={counts.books}>
             {bookHits.slice(0, vis("books")).map((b) => (
-              <Row key={"b" + b.id} active={activeId === "b:" + b.id} ch="book" title={b.title} iast={b.iast || null} sub={b.readable ? null : "скоро"} toks={toks} onTap={() => openBook(b)} />
+              <Row key={"b" + b.id} resumeKey={"b:" + b.id} active={activeId === "b:" + b.id} ch="book" title={b.title} iast={b.iast || null} sub={b.readable ? null : "скоро"} toks={toks} onTap={() => openResult("b:" + b.id, () => openBook(b))} />
             ))}
             {scriptRows.slice(0, Math.max(0, vis("books") - bookHits.length)).map((x) => (
-              <Row key={"bs" + x.id} active={activeId === "bs:" + x.id} ch="book" title={x.name_ru || x.id} iast={x.name_iast} toks={toks} onTap={() => goEntity(x.id, "scripture")} />
+              <Row key={"bs" + x.id} resumeKey={"bs:" + x.id} active={activeId === "bs:" + x.id} ch="book" title={x.name_ru || x.id} iast={x.name_iast} toks={toks} onTap={() => openResult("bs:" + x.id, () => goEntity(x.id, "scripture"))} />
             ))}
             {activeFilter === "all" && counts.books > PREVIEW && <MoreLink n={counts.books} active={activeId === "more:books"} onTap={() => setFilter("books")} />}
           </Section>
@@ -564,7 +590,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("verses") && (
           <Section title="Стихи" count={counts.verses}>
             {r.verses.slice(0, vis("verses")).map((v, i) => (
-              <Row key={"v" + i + v.href} active={activeId === "v:" + i} ch="verse" title={v.book} meta={v.ref || undefined} sub={v.snippet} toks={toks} onTap={() => goNav(v.href)} />
+              <Row key={verseKeys[i]} resumeKey={verseKeys[i]} active={activeId === verseKeys[i]} ch="verse" title={v.book} meta={v.ref || undefined} sub={v.snippet} toks={toks} onTap={() => openResult(verseKeys[i], () => goNav(v.href))} />
             ))}
             {activeFilter === "all" && counts.verses > PREVIEW && <MoreLink n={counts.verses} active={activeId === "more:verses"} onTap={() => setFilter("verses")} />}
           </Section>
@@ -573,7 +599,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("chapters") && (
           <Section title="Главы и части" count={counts.chapters}>
             {r.chapters.slice(0, vis("chapters")).map((c, i) => (
-              <Row key={"c" + i + c.href} active={activeId === "c:" + i} ch="chapter" title={c.title || "—"} sub={`${workLabel(c.work)}${c.level ? " · " + (LEVEL_LABEL[c.level] || c.level) : ""}`} toks={toks} onTap={() => goNav(c.href)} />
+              <Row key={chapterKeys[i]} resumeKey={chapterKeys[i]} active={activeId === chapterKeys[i]} ch="chapter" title={c.title || "—"} sub={`${workLabel(c.work)}${c.level ? " · " + (LEVEL_LABEL[c.level] || c.level) : ""}`} toks={toks} onTap={() => openResult(chapterKeys[i], () => goNav(c.href))} />
             ))}
             {activeFilter === "all" && counts.chapters > PREVIEW && <MoreLink n={counts.chapters} active={activeId === "more:chapters"} onTap={() => setFilter("chapters")} />}
           </Section>
@@ -582,7 +608,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("prayers") && (
           <Section title="Молитвы" count={counts.prayers}>
             {r.prayers.slice(0, vis("prayers")).map((p, i) => (
-              <Row key={"pr" + i + p.href} active={activeId === "pr:" + i} ch="prayer" title={p.name || "—"} sub={p.snippet || p.subtitle} toks={toks} onTap={() => goNav(p.href)} />
+              <Row key={prayerKeys[i]} resumeKey={prayerKeys[i]} active={activeId === prayerKeys[i]} ch="prayer" title={p.name || "—"} sub={p.snippet || p.subtitle} toks={toks} onTap={() => openResult(prayerKeys[i], () => goNav(p.href))} />
             ))}
             {activeFilter === "all" && counts.prayers > PREVIEW && <MoreLink n={counts.prayers} active={activeId === "more:prayers"} onTap={() => setFilter("prayers")} />}
           </Section>
@@ -591,7 +617,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("kirtans") && (
           <Section title="Киртаны" count={counts.kirtans}>
             {kirtanHits.slice(0, vis("kirtans")).map((h) => (
-              <Row key={"ki" + h.id} active={activeId === "ki:" + h.id} ch="music" title={h.title} sub={h.subtitle} toks={toks} onTap={() => goStatic(h)} />
+              <Row key={"ki" + h.id} resumeKey={"ki:" + h.id} active={activeId === "ki:" + h.id} ch="music" title={h.title} sub={h.subtitle} toks={toks} onTap={() => openResult("ki:" + h.id, () => goStatic(h))} />
             ))}
             {activeFilter === "all" && counts.kirtans > PREVIEW && <MoreLink n={counts.kirtans} active={activeId === "more:kirtans"} onTap={() => setFilter("kirtans")} />}
           </Section>
@@ -600,7 +626,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("centers") && (
           <Section title="Центры" count={counts.centers}>
             {centresUnified.slice(0, vis("centers")).map((h) => (
-              <Row key={"ce" + h.id} resumeKey={"ce:" + h.id} active={activeId === "ce:" + h.id} ch="place" title={h.title} sub={h.sub} toks={toks} onTap={() => goCenter(h)} />
+              <Row key={"ce" + h.id} resumeKey={"ce:" + h.id} active={activeId === "ce:" + h.id} ch="place" title={h.title} sub={h.sub} toks={toks} onTap={() => openResult("ce:" + h.id, () => goCenter(h))} />
             ))}
             {activeFilter === "all" && counts.centers > PREVIEW && <MoreLink n={counts.centers} active={activeId === "more:centers"} onTap={() => setFilter("centers")} />}
           </Section>
@@ -609,7 +635,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("restaurants") && (
           <Section title="Рестораны" count={counts.restaurants}>
             {restaurantsHits.slice(0, vis("restaurants")).map((h) => (
-              <Row key={"re" + h.id} active={activeId === "re:" + h.id} ch="food" title={h.title} sub={h.sub} toks={toks} onTap={() => goNav(h.href)} />
+              <Row key={"re" + h.id} resumeKey={"re:" + h.id} active={activeId === "re:" + h.id} ch="food" title={h.title} sub={h.sub} toks={toks} onTap={() => openResult("re:" + h.id, () => goNav(h.href))} />
             ))}
             {activeFilter === "all" && counts.restaurants > PREVIEW && <MoreLink n={counts.restaurants} active={activeId === "more:restaurants"} onTap={() => setFilter("restaurants")} />}
           </Section>
@@ -618,7 +644,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("cities") && (
           <Section title="Города" count={counts.cities}>
             {cityHits.slice(0, vis("cities")).map((h) => (
-              <Row key={"ci" + h.id} resumeKey={"ci:" + h.id} active={activeId === "ci:" + h.id} ch="place" title={h.title} sub={h.subtitle} toks={toks} onTap={() => goStatic(h)} />
+              <Row key={"ci" + h.id} resumeKey={"ci:" + h.id} active={activeId === "ci:" + h.id} ch="place" title={h.title} sub={h.subtitle} toks={toks} onTap={() => openResult("ci:" + h.id, () => goStatic(h))} />
             ))}
             {activeFilter === "all" && counts.cities > PREVIEW && <MoreLink n={counts.cities} active={activeId === "more:cities"} onTap={() => setFilter("cities")} />}
           </Section>
@@ -627,7 +653,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("recipes") && (
           <Section title="Рецепты" count={counts.recipes}>
             {recipeHits.slice(0, vis("recipes")).map((h) => (
-              <Row key={"rc" + h.id} active={activeId === "rc:" + h.id} ch="food" title={h.title} iast={h.iast} sub={h.subtitle} toks={toks} onTap={() => goStatic(h)} />
+              <Row key={"rc" + h.id} resumeKey={"rc:" + h.id} active={activeId === "rc:" + h.id} ch="food" title={h.title} iast={h.iast} sub={h.subtitle} toks={toks} onTap={() => openResult("rc:" + h.id, () => goStatic(h))} />
             ))}
             {activeFilter === "all" && counts.recipes > PREVIEW && <MoreLink n={counts.recipes} active={activeId === "more:recipes"} onTap={() => setFilter("recipes")} />}
           </Section>
@@ -636,7 +662,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("tools") && (
           <Section title="Разделы" count={counts.tools}>
             {toolHits.slice(0, vis("tools")).map((h) => (
-              <Row key={"to" + h.id} active={activeId === "to:" + h.id} ch="tool" title={h.title} sub={h.subtitle} toks={toks} onTap={() => goStatic(h)} />
+              <Row key={"to" + h.id} resumeKey={"to:" + h.id} active={activeId === "to:" + h.id} ch="tool" title={h.title} sub={h.subtitle} toks={toks} onTap={() => openResult("to:" + h.id, () => goStatic(h))} />
             ))}
             {activeFilter === "all" && counts.tools > PREVIEW && <MoreLink n={counts.tools} active={activeId === "more:tools"} onTap={() => setFilter("tools")} />}
           </Section>
@@ -645,7 +671,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("pages") && (
           <Section title="Страницы и разделы" count={counts.pages}>
             {r.pages.slice(0, vis("pages")).map((p, i) => (
-              <Row key={"pg" + i + p.href} active={activeId === "pg:" + i} ch="prayer" title={p.name || "—"} sub={p.snippet || p.subtitle} toks={toks} onTap={() => goNav(p.href)} />
+              <Row key={pageKeys[i]} resumeKey={pageKeys[i]} active={activeId === pageKeys[i]} ch="prayer" title={p.name || "—"} sub={p.snippet || p.subtitle} toks={toks} onTap={() => openResult(pageKeys[i], () => goNav(p.href))} />
             ))}
             {activeFilter === "all" && counts.pages > PREVIEW && <MoreLink n={counts.pages} active={activeId === "more:pages"} onTap={() => setFilter("pages")} />}
           </Section>

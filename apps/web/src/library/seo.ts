@@ -6,6 +6,7 @@
  */
 import { matchChapterVerse } from "../bookVerseRef";
 import { journalCollection } from "./journal-links";
+import { libraryAuthorPath } from "./author-link";
 import acharya from "./acharya/catalog.json";
 import { libBase, libSides, placeAt, siteName, type LibBook, type Place, type Side } from "./server";
 import type { Hint } from "../seo/policy";
@@ -133,7 +134,8 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   const home = `${root}/${book.slug}`, who = authorOf(book, l), title = book.title[l], list = rows(toc), folder = `/media/library/app/${book.id}/${own.in ?? l}/${own.rev}/`, files = [`${folder}toc.json`];
   const journal = side.root === "/acharya-books" ? journalCollection(book.id, l) : null;
   const journalNav = journal ? `<p>${link(journal.href, journal.label)}</p>` : "";
-  const ldBook = { "@type": "Book", "@id": `${abs(home)}#book`, name: title, author: { "@type": "Person", name: who }, inLanguage: own.in ?? l, url: abs(home), image: `${origin}/media/library/covers/${l}/${book.id}.jpg`, description: book.about[l], ...(/^\d{4}$/.test(book.year?.[l] ?? "") ? { datePublished: book.year![l] } : {}) };
+  const authorPath = libraryAuthorPath(side, book, l);
+  const ldBook = { "@type": "Book", "@id": `${abs(home)}#book`, name: title, author: { "@type": "Person", name: who, ...(authorPath ? { url: origin + authorPath } : {}) }, inLanguage: own.in ?? l, url: abs(home), image: `${origin}/media/library/covers/${l}/${book.id}.jpg`, description: book.about[l], ...(/^\d{4}$/.test(book.year?.[l] ?? "") ? { datePublished: book.year![l] } : {}) };
   const way: [string, string][] = [...top, [title, `${side.root}/${book.slug}`]];
   const toRow = (c: Row) => `<li>${link(`${home}/${tailOf(toc, c)}`, (/^\d/.test(c.number) && !/\d/.test(c.title_ru) ? `${c.number}. ` : "") + bare(c.title_ru))}</li>`;
   if (!tail.length) {
@@ -142,7 +144,7 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     /* одной строки о книге мало: дальше идут имена её глав */
     const heads = list.filter((c) => /^\d/.test(c.number)).map((c) => bare(c.title_ru)).filter((x) => !/^(?:Текст|Text|Глава|Chapter) \d+$/i.test(x)), about = book.about[l];
     const says = about.length > 110 || !heads.length ? about : lead(`${about} ${heads.join(". ")}`, 170).replace(/\. [^.]*…$/, ".");
-    return { title: `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p>${start}<h2>${UI.contents[l]}</h2>${inside}${journalNav}<p>${link(root, name)}</p>` };
+    return { title: book.seoTitle?.[l] ?? `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p>${start}<h2>${UI.contents[l]}</h2>${inside}${journalNav}<p>${link(root, name)}</p>` };
   }
   const n = toc.divisions ? 2 : 1, want = tail.slice(0, n).join("/"), i = list.findIndex((c) => tailOf(toc, c) === want), c = list[i], num = tail[n]; if (!c || tail.length > n + 1) {
     // Полная нумерованная глава отсутствует в непустом оглавлении. Не путать с пропавшим файлом.

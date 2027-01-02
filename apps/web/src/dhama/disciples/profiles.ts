@@ -1,3 +1,4 @@
+import { profilesDhama } from "./profiles-dhama";
 import { profiles1973to1975 } from "./profiles-1973-1975";
 import { profiles1976 } from "./profiles-1976";
 import { profiles1977 } from "./profiles-1977";
@@ -13,6 +14,7 @@ const labels = {
   departure: words("Departure", "Уход", "तिरोभाव", "তিরোভাব"),
   service: words("Service", "Служение", "सेवा", "সেবা"),
   book: words("Book", "Книга", "पुस्तक", "গ্রন্থ"),
+  laterSannyasa: words("Sannyāsa (after 1977)", "Санньяса (после 1977 года)", "संन्यास (1977 के बाद)", "সন্ন্যাস (১৯৭৭ সালের পরে)"),
 };
 export type Source = { title: ReturnType<typeof words>; url: string };
 /** Имя статьи стоит в ссылке: у одного человека источников бывает несколько, и «ISKCON News» дважды подряд ничего не говорит. */
@@ -119,14 +121,15 @@ const profiles: Profile[] = [
   }, words("She consulted Śrīla Prabhupāda about how to depict Brahmā and Śiva in paintings.", "Она обсуждала со Шрилой Прабхупадой, как изображать на картинах Брахму и Шиву.", "उन्होंने श्रील प्रभुपाद से पूछा कि चित्रों में ब्रह्मा और शिव को कैसे दर्शाएँ।", "তিনি শ্রীল প্রভুপাদের কাছে জানতে চান, ছবিতে ব্রহ্মা ও শিবকে কীভাবে আঁকা উচিত।")]]],
 ];
 
+const DHAMA_SOURCES = new Set(["https://wavesofdevotion.com/about/dhanurdhara-swami/","https://btg.krishna.com/a-texas-sized-temple-with-room-to-grow/","https://iskconsannyasa.com/departed-sannyasis","https://prabhupadavani.org/bio/transcendental-diary/volume-1/chapter-9/","https://tulasiseva.com/bhakti-visrambha-madhava-swami/"]);
 export function profilesFor(people: [string, string, string, string, ...unknown[]][], lang: Lang) {
   const cards: Record<number, { label: string; value: string; date?: string; source: string; url: string }[]> = {};
-  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968(), ...profiles1969to1971(), ...profiles1972(), ...profiles1973to1975(), ...profiles1976(), ...profiles1977()]) {
+  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968(), ...profiles1969to1971(), ...profiles1972(), ...profiles1973to1975(), ...profiles1976(), ...profiles1977(), ...profilesDhama()]) {
     const matches = people.flatMap(([en, , , initiation], i) => en === name && initiation === date ? [i] : []);
     const index = matches[0];
     if (matches.length !== 1 || cards[index]) throw new Error(`disciples: проверьте имя и посвящение: ${name}, ${date}`);
     cards[index] = facts.map(([kind, ref, text, day]) => {
-      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com|gbc\.iskcon\.org|iskconroorkee\.in|www\.radhanathswami\.com|gopaljiu\.org|srimayapurdhama\.com)\//.test(ref.url))
+      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || (!/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com|gbc\.iskcon\.org|iskconroorkee\.in|www\.radhanathswami\.com|gopaljiu\.org|srimayapurdhama\.com)\//.test(ref.url) && !DHAMA_SOURCES.has(ref.url)))
         throw new Error(`disciples: нет текста или источника: ${name}, ${lang}, ${kind}`);
       if (day && new Date(day).toISOString().slice(0, 10) !== day) throw new Error(`disciples: неверная дата: ${name}, ${day}`);
       return { label: labels[kind][lang], value: text[lang], date: day, source: ref.title[lang], url: ref.url };

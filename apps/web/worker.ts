@@ -38,6 +38,8 @@ import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
 import { sClassAt, bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
+import { photosAt } from "./src/dhama/archive/photos/address";
+import { librarySlash } from "./src/seo/library-slash";
 import { chronoAt } from "./src/dhama/chrono/address";
 import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server";
 import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
@@ -3948,6 +3950,8 @@ export default {
     }
 
     /* ТРУДЫ ДВУХ АЧАРЬЕВ (src/library/acharya, 29.12.2026): у каждой книги, бхаджана, статьи, речи и письма своя страница. */
+    /* Адрес полки, книги или труда с лишней чертой в конце: навсегда на главный адрес, вопрос в адресе сохраняется. */
+    const tidy = librarySlash(url); if (tidy) return Response.redirect(tidy, 301);
     const work = worksAt(url.pathname);
     if (work?.move) return Response.redirect(url.origin + work.move, 302);
     if (work?.page) {
@@ -4013,7 +4017,8 @@ export default {
 
     /* УЧЕНИКИ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/disciples): /disciples и /ru/disciples, готовая страница на языке адреса. */
     /* ХРОНОЛОГИЯ ПАРАМПАРЫ (src/dhama/chrono): /parampara-chronology на 14 вариантах языков, так же готовой страницей. */
-    const dl = disciplesAt(url.pathname) ?? chronoAt(url.pathname);
+    /* ФОТОАРХИВ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/archive/photos): /srila-prabhupada/photos, так же готовой страницей. */
+    const dl = disciplesAt(url.pathname) ?? chronoAt(url.pathname) ?? photosAt(url.pathname);
     if (dl?.move) return Response.redirect(url.origin + dl.move + url.search, dl.temp ? 302 : 301);
     if (dl?.page) {
       const got = await env.ASSETS.fetch(new Request(url.origin + dl.page, { headers: request.headers }));

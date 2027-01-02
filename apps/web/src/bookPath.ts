@@ -27,7 +27,7 @@
  * Обратимость проверяется живым self-тестом на РЕАЛЬНЫХ форматах всех книг
  * (`tools/book-path-selftest.mjs`, гейт `nav-audit.py::check_n092`).
  */
-import { BOOKS, bookSlug, bookWork } from "./books";
+import { BOOKS, bookSlug, bookWork, canonicalCatalogWork } from "./books";
 import { BASE, offBase } from "./i18n";
 
 /** Все виды тире → дефис: диапазон стихов «16–17» приходит и с en-dash. */
@@ -137,7 +137,11 @@ export interface BookTarget {
 export function parseBookPath(path: string | null | undefined): { work: string; target: BookTarget } | null {
   const clean = offBase(String(path ?? "")).split("?")[0].replace(/\/+$/, "") || "/";
   const parts = clean.split("/");
-  const work = bookWork(parts[1] ?? "");
+  const slug = parts[1] ?? "";
+  const canonical = canonicalCatalogWork(slug);
+  // Старые карточки без текста знали только корень. Не переносим их глубокие адреса между редакциями.
+  if (parts.length > 2 && canonical !== slug && bookSlug(canonical) !== slug) return null;
+  const work = bookWork(slug);
   if (!work) return null;
   const target: BookTarget = isHierBook(work)
     ? { div: parts[2] || null, chapter: parts[3] || null, verse: parts[4] || null }

@@ -129,6 +129,8 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 
   /* избранное и заметки: колонка по центру поля, стрелка «Назад» не нужна, разделы стоят слева */
   .rd-tab > div:not([class]) { width: 100%; max-width: 760px; margin-inline: auto; }
+  /* Пустое состояние не растягиваем на высокий планшет: высота поля как на 390×844 (844 − 100 px двух строк сайта). */
+  .lib .rd-tab > [data-lib-empty] { max-block-size: 744px; }
 
   /* страница книги: карточка слева, вкладки и текст справа */
   .bk { min-height: 100%; }
@@ -336,3 +338,22 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 }
 .lib .rd-chapter-book { display: flex; justify-content: center; color: var(--rd-ink2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .lib .rd-prose .rd-h { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; }
+
+/* Только библиотека: системная модальность, меню у источника на широком экране. */
+.lib-bms, .lib-report { position: fixed; border: 0; color: var(--color-label); background: var(--color-bg-2); overflow: auto; overscroll-behavior: contain; }
+.lib-bms::backdrop, .lib-report::backdrop { background: rgb(0 0 0 / 32%); }
+.lib-bms { inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: calc(100dvh - 24px); padding: 0 10px max(16px, env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--sheet-bg, var(--color-bg-2)); }
+.lib-bms-grab { height: 5px; width: 36px; border-radius: 999px; background: var(--sheet-grab, var(--color-label-2)); margin: 8px auto 12px; }
+.lib-bms [role="menuitem"]:focus-visible, .lib-report :is(button, input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lib-report { inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: calc(100dvh - 24px); border-radius: 28px 28px 0 0; padding: 0; }
+.lib-report-inner { padding: 24px 20px max(24px, env(safe-area-inset-bottom)); }
+@media (min-width: 735px) {
+  .lib-bms { inset: auto; width: min(380px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 12px 10px; border-radius: 18px; }
+  .lib-bms-grab { display: none; }
+  .lib-report { inset: 0; margin: auto; width: min(440px, 100% - 32px); max-height: calc(100dvh - 32px); border-radius: 28px; }
+  .lib-report-inner { padding: 24px; }
+}
+
+/* Круг More остаётся 36×36; прозрачная область на 4px по краям даёт 44×44, не меняя ряд. У Чаритамриты кнопка уже 44. */
+.lib article:not(.lib-cc-cover) [data-lib-more-target] > button { position: relative; }
+.lib article:not(.lib-cc-cover) [data-lib-more-target] > button::after { content: ""; position: absolute; inset: -4px; }
