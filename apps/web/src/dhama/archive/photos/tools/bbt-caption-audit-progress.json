@@ -6,7 +6,10 @@
   "pagesRead": [
     0,
     20,
-    40
+    40,
+    60,
+    80,
+    100
   ],
   "records": [
     {
@@ -164,11 +167,11 @@
     },
     {
       "id": "CT05-056",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-062",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-070",
@@ -177,78 +180,320 @@
     },
     {
       "id": "CT05-071",
-      "state": "pending"
+      "state": "hold",
+      "reason": "headline CT05-171 conflicts"
     },
     {
       "id": "CT05-077",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-079",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-080",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-083",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-089",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-094",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-099",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-105",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-115",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-118",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-138",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-139",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-140",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-151",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-152",
-      "state": "pending"
+      "state": "hold",
+      "reason": "temporary HTTP 503; defer retry"
     },
     {
       "id": "CT05-156",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-169",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT05-175",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-176",
+      "state": "previous"
+    },
+    {
+      "id": "CT05-179",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-180",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-182",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-186",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-187",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-188",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-189",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-194",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-195",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-196",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-197",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-008",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-012",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-018",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-019",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-024",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-031",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-033",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-035",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-040",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-051",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-052",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-061",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-067",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-073",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-121",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-122",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-123",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-124",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-125",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-137",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-138",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-139",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-146",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-147",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-155",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-157",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-158",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-159",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-160",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-164",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-168",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-172",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-180",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-185",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-187",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-197",
+      "state": "pending"
+    },
+    {
+      "id": "CT06-217",
+      "state": "pending"
+    },
+    {
+      "id": "CT07-027",
+      "state": "pending"
+    },
+    {
+      "id": "CT07-055",
+      "state": "previous"
+    },
+    {
+      "id": "CT07-068",
+      "state": "pending"
+    },
+    {
+      "id": "CT07-071",
+      "state": "pending"
+    },
+    {
+      "id": "CT07-073",
+      "state": "pending"
+    },
+    {
+      "id": "CT07-074",
+      "state": "pending"
+    },
+    {
+      "id": "CT07-116",
+      "state": "pending"
+    },
+    {
+      "id": "CT07-131",
+      "state": "pending"
+    },
+    {
+      "id": "CT07-134",
+      "state": "pending"
+    },
+    {
+      "id": "CT07-136",
+      "state": "previous"
+    },
+    {
+      "id": "CT07-147",
       "state": "pending"
     }
   ]
