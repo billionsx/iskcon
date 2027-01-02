@@ -342,7 +342,7 @@ export function workDescription(p: WorkPage, text: Text | null): string {
     const open = readableChildren(children, l);
     const count = {
       en: `Available to read: ${open} of ${children.length} entries in the contents.`,
-      ru: `Доступно для чтения: ${open} из ${children.length} в оглавлении.`,
+      ru: `Здесь доступно для чтения: ${open} из ${children.length} в оглавлении.`,
       hi: `विषय-सूची की ${children.length} प्रविष्टियों में से ${open} के पाठ उपलब्ध हैं।`,
       bn: `সূচিপত্রে মোট ${children.length}টি রচনার মধ্যে ${open}টি এখানে পড়া যায়।`,
     };
