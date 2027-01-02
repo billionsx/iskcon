@@ -26,7 +26,7 @@ export function Numbers({ guests, light }: { guests: Guest[]; light?: boolean })
         <ul aria-hidden>{FACES.map((x, k) => <li key={x} style={vars({ "--c": at(k), "--r": Math.floor(at(k) / 3) + 1, "--i": k })} className={k >= ROOM ? "next" : undefined}><img src={`/who/s/${x}.webp`} width={372} height={392} alt="" loading="lazy" decoding="async" draggable={false} /></li>)}</ul>
         <p><b className="mds-gold">150+</b><span>{typo("Личностей в Махабхава Дхаме")}</span></p>
       </div>
-      <div className="mds-num year mds-reveal"><p><b className="mds-gold">2009</b><span>{typo("Год, когда всё началось")}</span></p></div>
+      <div className="mds-num year mds-reveal"><p><b className="mds-gold">2009</b><span>{typo("В сердце dāsa проявилось имя Гауранга")}</span></p></div>
       {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
       <div className="mds-num met mds-reveal">
         {seen.length >= SEATS && <ul aria-hidden>{seen.map((x, k) => <li key={x} style={vars({ "--c": k % SEATS, "--i": k })} className={k >= SEATS ? "next" : undefined}><Pic src={x} sizes="(min-width: 1069px) 160px, 32vw" /></li>)}</ul>}

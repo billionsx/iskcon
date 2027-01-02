@@ -23,7 +23,7 @@ export const DHAMA_PARTS: readonly DhamaPart[] = [
     say: ["The story of how Mahābhāva Dhāma appeared, from 2009 to this day.", "История проявления Махабхава Дхамы с 2009 года до наших дней."] },
   { id: "here", slug: "companions", label: "Личности", name: ["Personalities", "Личности"], title: ["The personalities of Mahābhāva Dhāma", "Личности Махабхава Дхамы"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The companions of Gaurāṅga Mahāprabhu are manifesting once again in this world.", "Спутники Гауранги Махапрабху вновь проявляются в этом мире."] },
-  { id: "home", slug: "goloka", label: "Голока", name: ["Goloka", "Голока"], title: ["Goloka, the abode of Śrīmatī Rādhārāṇī and Kṛṣṇa", "Голока, обитель Шримати Радхарани и Кришны"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+  { id: "home", slug: "goloka", label: "Голока", name: ["Goloka", "Голока"], title: ["Where it leads", "Куда это ведёт"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur.", "Путь души домой, на Голоку: Вриндаван и Маяпур."] },
   { id: "everyone", slug: "everyone", label: "Сампрадаи", name: ["Sampradāyas", "Сампрадаи"], title: ["To whom we speak", "К кому мы обращаемся"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["This road is open to all: to every maṭha, every parivāra and every sampradāya.", "Эта дорога открыта всем: каждому матху, каждому паривару и каждой сампрадае."] },
@@ -146,9 +146,9 @@ export const HOME_CARD: { name: Pair; say: Pair } = {
   say: ["A small traveling temple where two oceans of divine love meet: the pastimes of Śrīmatī Rādhārāṇī and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.", "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Шримати Радхарани и Кришны и игры Гауранги Махапрабху."],
 };
 /** Строка о странице внутри презентации, которая не из семи частей. */
-export const MOVEMENT_SAY: Pair = ["Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.", "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы."];
+export const MOVEMENT_SAY: Pair = ["His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness, ISKCON, manifested the unprecedented wave of Gaurāṅga-līlā. Today ISKCON temples stand in nearly a hundred countries.", "Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного общества сознания Кришны, ИСККОН, проявил беспрецедентную волну Гауранга Лилы. Сегодня храмы ИСККОН стоят почти в ста странах."];
 /** Строка о странице ступеней: она стоит под заголовком и в карточке ссылки. */
-export const LEVELS_SAY: Pair = ["Mahābhāva is the highest expression of ecstatic love. Every stage of bhakti from śraddhā to mahābhāva, with the words of Śrī Caitanya-caritāmṛta.", "Махабхава — высшее проявление экстатической любви. Все ступени бхакти от шраддхи до махабхавы словами «Шри Чайтанья Чаритамриты»."];
+export const LEVELS_SAY: Pair = ["Mahābhāva is the highest expression of ecstatic love. Śrīmatī Rādhārāṇī manifests it, and for the sake of this love Kṛṣṇa came as Gaurāṅga Mahāprabhu.", "Махабхава — высшее проявление экстатической любви. Её являет Шримати Радхарани, и ради этой любви Кришна пришёл как Гауранга Махапрабху."];
 /** Строка о странице презентации по её адресу. */
 export const sayOf = (slug: string): Pair => DHAMA_PARTS.find((x) => x.slug === slug)?.say ?? (slug === LEVELS ? LEVELS_SAY : MOVEMENT_SAY);
 /** Заголовок вкладки и ссылки в поиске: имя страницы из меню, её заголовок и имя сайта. Один на воркер и на переходы внутри презентации. */
