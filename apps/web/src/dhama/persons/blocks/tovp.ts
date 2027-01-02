@@ -62,7 +62,7 @@ const whole = (c: Ctx, kind: string, src: string | undefined, n: number, o: { al
 const UI = {
   what: { en: "Collection", ru: "Собрание" }, who: { en: "Whose words", ru: "Чьи слова" },
   close: { en: "Close", ru: "Закрыть" }, info: { en: "About the photograph", ru: "О снимке" }, next: { en: "Next", ru: "Следующий" }, prev: { en: "Previous", ru: "Предыдущий" },
-  author: { en: "Photograph", ru: "Снимок" }, rights: { en: "Rights", ru: "Права" }, source: { en: "Source", ru: "Источник" }, shelf: { en: "Open in the library", ru: "Открыть в библиотеке" }, date: { en: "Date", ru: "Дата" }, place: { en: "Place", ru: "Место" }, maps: { en: "Open in maps", ru: "Открыть на карте" }, year: { en: "Year", ru: "Год" }, day: { en: "day|days", ru: "день|дня|дней" }, level: { en: "Level", ru: "Уровень" },
+  author: { en: "Photograph", ru: "Снимок" }, rights: { en: "Rights", ru: "Права" }, source: { en: "Source", ru: "Источник" }, shelf: { en: "Open in the library", ru: "Открыть в библиотеке" }, date: { en: "Date", ru: "Дата" }, place: { en: "Place", ru: "Место" }, maps: { en: "Open in maps", ru: "Открыть на карте" }, google: { en: "Google Maps", ru: "Google Карты" }, apple: { en: "Apple Maps", ru: "Apple Карты" }, year: { en: "Year", ru: "Год" }, day: { en: "day|days", ru: "день|дня|дней" }, level: { en: "Level", ru: "Уровень" },
 } as const;
 const ui = (c: Ctx, k: keyof typeof UI) => UI[k][c.lang === "ru" ? "ru" : "en"];
 
@@ -78,9 +78,9 @@ const raw: Record<string, Block> = {
 
   /** Предсказание: стих за стихом загорается под пальцем, последний стоит один. */
   "pl-tv-word": (c, s) => {
-    const o = s.own as { verses: Words[]; bn: string; iast: string; href: string; said: Words; when: Words[] };
+    const o = s.own as { verses: Words[]; bn: string; iast: string; href: string; said: Words; saidText?: Words; when: Words[] };
     const [L, R] = c.lang === "ru" ? ["«", "»."] : ["“", ".”"];
-    return `<div class="tv-mist">${picture(c, s.media!, "(max-width: 734px) 200vw, 1440px")}</div><div class="wrap tv-word">${head(c, s)}<blockquote class="tv-verses">${o.verses.map((v, i) => `<p>${i ? "" : L}${w(c, v)}</p>`).join("")}<p class="tv-last">${set(c.p.sources[s.cite!].key![c.lang].replace(/\.$/, ""), c.lang)}${R}</p><p class="tv-orig" lang="bn">${esc(o.bn)}</p><p class="tv-orig" lang="bn-Latn">${o.iast.split("\n").map((x) => `<span>${esc(x)}</span>`).join(" ")}</p><p class="pl-ref tv-whose">${w(c, c.p.sources[s.cite!].by)}</p>${book(c, s.cite!, o.href)}</blockquote><div class="tv-said"><h3>${w(c, o.said)}</h3><ol>${(s.cites ?? []).map((k, i) => `<li class="pl-io"><p class="tv-said-who">${w(c, o.when[i])}</p><blockquote><p>${quoted(c, k)}</p>${book(c, k)}</blockquote></li>`).join("")}</ol></div></div>`;
+    return `<div class="tv-mist">${picture(c, s.media!, "(max-width: 734px) 200vw, 1440px")}</div><div class="wrap tv-word">${head(c, s)}<blockquote class="tv-verses">${o.verses.map((v, i) => `<p>${i ? "" : L}${w(c, v)}</p>`).join("")}<p class="tv-last">${set(c.p.sources[s.cite!].key![c.lang].replace(/\.$/, ""), c.lang)}${R}</p><p class="tv-orig" lang="bn">${esc(o.bn)}</p><p class="tv-orig" lang="bn-Latn">${o.iast.split("\n").map((x) => `<span>${esc(x)}</span>`).join(" ")}</p><p class="pl-ref tv-whose">${w(c, c.p.sources[s.cite!].by)}</p>${book(c, s.cite!, o.href)}</blockquote><div class="tv-said"><h3>${w(c, o.said)}</h3>${o.saidText ? `<p class="tv-tell">${w(c, o.saidText)}</p>` : ""}<ol>${(s.cites ?? []).map((k, i) => `<li class="pl-io"><p class="tv-said-who">${w(c, o.when[i])}</p><blockquote><p>${quoted(c, k)}</p>${book(c, k)}</blockquote></li>`).join("")}</ol></div></div>`;
   },
 
   /** Желания ачарьев: год, что произошло, подлинные слова. */
@@ -107,7 +107,7 @@ const raw: Record<string, Block> = {
   /** Божества: три места под куполом так, как они встанут, и восточное крыло. */
   "pl-tv-deities": (c, s) => {
     const o = s.own as Record<string, Words> & { three: { side: Words; name: Words; text: Words }[]; sizeUrl: string; wingUrl: string };
-    return `<div class="wrap">${head(c, s)}<ol class="tv-three">${o.three.map((x) => `<li class="pl-io"><p class="pl-eye">${w(c, x.side)}</p><h3>${loose(w(c, x.name))}</h3><p>${w(c, x.text)}</p></li>`).join("")}</ol><div class="tv-under"><p class="tv-tell">${w(c, o.size)}</p>${from(c, o.sizeRef, o.sizeUrl as unknown as string)}</div><div class="tv-wing"><figure class="pl-io"><div>${picture(c, s.media!, "(max-width: 734px) 100vw, 490px")}</div><figcaption>${w(c, o.wingCap)}</figcaption></figure><div><h3>${w(c, o.wing)}</h3><p class="tv-tell">${w(c, o.wingText)}</p>${from(c, o.wingRef, o.wingUrl as unknown as string)}</div></div></div>`;
+    return `<div class="wrap">${head(c, s)}<ol class="tv-three">${o.three.map((x) => `<li class="pl-io"><p class="pl-eye">${w(c, x.side)}</p><h3>${loose(w(c, x.name))}</h3><p>${w(c, x.text)}</p></li>`).join("")}</ol><div class="tv-under"><p class="tv-tell">${w(c, o.size)}</p>${from(c, o.sizeRef, o.sizeUrl as unknown as string)}</div><div class="tv-wing${s.media ? "" : " solo"}">${s.media ? `<figure class="pl-io"><div>${picture(c, s.media, "(max-width: 734px) 100vw, 490px")}</div><figcaption>${w(c, o.wingCap)}</figcaption></figure>` : ""}<div><h3>${w(c, o.wing)}</h3><p class="tv-tell">${w(c, o.wingText)}</p>${from(c, o.wingRef, o.wingUrl as unknown as string)}</div></div></div>`;
   },
 
   /** Размеры: высоты рядом в одном масштабе и шесть чисел. */
@@ -131,16 +131,16 @@ const raw: Record<string, Block> = {
   /** Архив: шесть собраний с числом; нажатие открывает список этого собрания, строка ведёт туда, где запись хранится. */
   "pl-tv-archive": (c, s) => `<div class="wrap">${head(c, s)}${whole(c, "archive", archivePath[c.lang], 0, own(s, "whole"), ui(c, "what"), archiveCount)}</div>`,
 
-  /** Открытие: день, сколько осталось, и какие сроки называли раньше. */
+  /** Открытие: день и сколько осталось. */
   "pl-tv-open": (c, s) => {
-    const o = s.own as { left: Words; day: string; ref: Words; url: string; was: Words; rows: { said: Words; for: Words; url: string }[] };
-    return `<div class="wrap tv-open-in"><div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2 class="tv-day-big">${w(c, s.title)}</h2><p class="pl-lead">${w(c, s.text)}</p>${from(c, o.ref, o.url)}<p class="tv-left" data-until="${o.day}" data-words="${ui(c, "day")}" hidden><b></b><span data-rest="${esc(o.left[c.lang])}"></span></p></div><details class="tv-was"><summary><b>${w(c, o.was)}</b><i class="pl-plus" aria-hidden="true"></i></summary><ol>${o.rows.map((r) => `<li><b>${w(c, r.for)}</b><a class="pl-src-go" href="${esc(r.url)}" target="_blank" rel="noopener">${w(c, r.said)}</a></li>`).join("")}</ol></details></div>`;
+    const o = s.own as { left: Words; day: string; ref: Words; url: string };
+    return `<div class="wrap tv-open-in"><div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2 class="tv-day-big">${w(c, s.title)}</h2><p class="pl-lead">${w(c, s.text)}</p>${from(c, o.ref, o.url)}<p class="tv-left" data-until="${o.day}" data-words="${ui(c, "day")}" hidden><b></b><span data-rest="${esc(o.left[c.lang])}"></span></p></div></div>`;
   },
 
-  /** Место: закат с колоннады храма, часы для посетителей, карты. */
+  /** Место: закат с колоннады храма, дорога, часы для посетителей, карты. */
   "pl-tv-place": (c, s) => {
-    const o = s.own as Record<string, Words> & { url: string; google: string; apple: string };
-    return `<div class="wrap tv-place"><figure class="pl-io"><div>${picture(c, s.media!, "(max-width: 734px) 100vw, 490px")}</div><figcaption>${w(c, o.cap)}</figcaption></figure><div class="tv-place-in">${head(c, s)}${from(c, o.ref, o.url as unknown as string)}<p class="pl-eye">${ui(c, "maps")}</p><p class="tv-maps"><a class="pill quiet" href="${esc(o.google as unknown as string)}" target="_blank" rel="noopener">Google Maps</a><a class="pill quiet" href="${esc(o.apple as unknown as string)}" target="_blank" rel="noopener">Apple Maps</a></p></div></div>`;
+    const o = s.own as Record<string, Words> & { url: string; wayUrl: string; google: string; apple: string; ways: { name: Words; text: Words }[] };
+    return `<div class="wrap tv-place"><figure class="pl-io"><div>${picture(c, s.media!, "(max-width: 734px) 100vw, 490px")}</div><figcaption>${w(c, o.cap)}</figcaption></figure><div class="tv-place-in">${head(c, s)}<dl class="tv-people">${(o.ways as unknown as { name: Words; text: Words }[]).map((r) => `<div><dt>${w(c, r.name)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl>${from(c, o.wayRef, o.wayUrl as unknown as string)}${from(c, o.ref, o.url as unknown as string)}<p class="pl-eye">${ui(c, "maps")}</p><p class="tv-maps"><a class="pill quiet" href="${esc(o.google as unknown as string)}" target="_blank" rel="noopener">${ui(c, "google")}</a><a class="pill quiet" href="${esc(o.apple as unknown as string)}" target="_blank" rel="noopener">${ui(c, "apple")}</a></p></div></div>`;
   },
 
   "pl-tv-people": (c, s) => `<div class="wrap">${head(c, s)}<dl class="tv-people">${own<{ name: Words; text: Words }[]>(s, "rows").map((r) => `<div><dt>${w(c, r.name)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl>${from(c, own<Words>(s, "ref"), own<string>(s, "url"))}</div>`,

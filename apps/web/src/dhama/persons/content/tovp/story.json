@@ -11,8 +11,8 @@
    "ru": "Храм Ведического\nПланетария"
   },
   "text": {
-   "en": "The main temple of ISKCON on the bank of the Gaṅgā. Beneath its dome will hang a model of the universe according to Śrīmad-Bhāgavatam.",
-   "ru": "Главный храм ИСККОН на берегу Ганги. Под его куполом встанет модель вселенной по «Шримад-Бхагаватам»."
+   "en": "The main temple of ISKCON on the bank of the Gaṅgā. Śrīla Prabhupāda founded it in the unprecedented wave of Gaurāṅga Līlā, to bring the people of the whole world to Māyāpur.",
+   "ru": "Главный храм ИСККОН на берегу Ганги. Шрила Прабхупада основал храм в беспрецедентной волне Гауранга Лилы, чтобы в Маяпур пришли люди всего мира."
   },
   "media": "hero",
   "own": {
@@ -26,6 +26,346 @@
  {
   "id": "tabs",
   "block": "pl-tabs"
+ },
+ {
+  "id": "prediction",
+  "block": "pl-tv-word",
+  "chapter": {
+   "en": "The prediction",
+   "ru": "Предсказание"
+  },
+  "title": {
+   "en": "Nityānanda Prabhu told Śrīla Jīva Gosvāmī the future of Māyāpur",
+   "ru": "Нитьянанда Прабху открыл Шриле Дживе Госвами будущее Маяпура"
+  },
+  "media": "film-21",
+  "cite": "ndm",
+  "cites": [
+   "jps2017",
+   "jps2020"
+  ],
+  "own": {
+   "tab": {
+    "en": "Prediction",
+    "ru": "Предсказание"
+   },
+   "verses": [
+    {
+     "en": "When the Lord passes from the sight of the world, then by His will the Gaṅgā will rise.",
+     "ru": "Когда Господь скроется от взоров мира, по Его воле Ганга разольётся."
+    },
+    {
+     "en": "The Gaṅgā will cover almost all of Māyāpur with her water; for a hundred years she will keep it so, and then by her own might release it.",
+     "ru": "Ганга покроет водой почти весь Маяпур, сто лет продержит его так и снова отпустит своей силой."
+    },
+    {
+     "en": "Only the land will emerge; the houses will not remain, and for some time it will stay without inhabitants.",
+     "ru": "Выступит только земля, домов не останется, и долгое время место это будет безлюдным."
+    },
+    {
+     "en": "Then one day the Lord’s will shall again be strong, and in Māyāpur there will be dwellings as there are now.",
+     "ru": "Но однажды воля Господа вновь проявит силу, и в Маяпуре снова будут жить, как теперь."
+    },
+    {
+     "en": "All these ghāṭas on the bank of the Gaṅgā will exist again, and all the devotees will build the Lord’s temple.",
+     "ru": "На берегу Ганги вновь появятся все эти гхаты, и преданные построят храм Господа."
+    }
+   ],
+   "bn": "অদ্ভুত মন্দির এক হইবে প্রকাশ। গৌরাঙ্গের নিত্যসেবা হইবে বিকাশ॥",
+   "iast": "adbhuta mandira eka haibe prakāśa\ngaurāṅgera nityasevā haibe vikāśa",
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-05",
+   "said": {
+    "en": "Jayapatākā Swami Mahārāja on the predicted temple",
+    "ru": "Джаяпатака Свами Махарадж о предсказанном храме"
+   },
+   "saidText": {
+    "en": "Adbhuta-mandira, “wonderful temple”, are the words of the Bengali verse.",
+    "ru": "Адбхута-мандир: «удивительный храм», слова бенгальского стиха."
+   },
+   "when": [
+    {
+     "en": "The first cakra is raised onto the west dome",
+     "ru": "На западный купол поднята первая чакра"
+    },
+    {
+     "en": "The floor for the service of the Deities is opened",
+     "ru": "Открыт этаж служения Божествам"
+    }
+   ]
+  }
+ },
+ {
+  "id": "acharyas",
+  "block": "pl-tv-will",
+  "chapter": {
+   "en": "The will of the ācāryas",
+   "ru": "Желания ачарьев"
+  },
+  "title": {
+   "en": "The Māyāpur awaited by Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "ru": "Маяпур, который ждали Шрила Бхактивинода Тхакур и Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+  },
+  "own": {
+   "tab": {
+    "en": "Ācāryas",
+    "ru": "Ачарьи"
+   },
+   "who": [
+    {
+     "photo": {
+      "src": "bhaktivinoda/portrait",
+      "w": 915,
+      "h": 1202
+     },
+     "href": "/bhaktivinoda",
+     "cap": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura, about 1910",
+      "ru": "Шрила Бхактивинода Тхакур, около 1910 года"
+     },
+     "rows": [
+      {
+       "year": "1885",
+       "text": {
+        "en": "Śrīla Bhaktivinoda Ṭhākura writes of the day when devotees of many countries will chant the holy name.",
+        "ru": "Шрила Бхактивинода Тхакур пишет о дне, когда преданные разных стран будут вместе петь святое имя."
+       },
+       "cite": "bvt1885",
+       "href": "/acharya-books/works/sri-sajjana-tosani"
+      },
+      {
+       "year": "1887",
+       "text": {
+        "en": "In Navadvīpa, at ten o’clock on a dark night, Śrīla Bhaktivinoda Ṭhākura saw from a roof a light on the other bank. There Śrīla Bhaktivinoda Ṭhākura found the place where Gaurāṅga Mahāprabhu appeared, and Śrīla Jagannātha dāsa Bābājī Mahārāja confirmed it.",
+        "ru": "В Навадвипе, в десять часов тёмной ночи, Шрила Бхактивинода Тхакур увидел с крыши свет на другом берегу. Там Шрила Бхактивинода Тхакур нашёл место явления Гауранги Махапрабху, и Шрила Джаганнатха дас Бабаджи Махарадж подтвердил это."
+       },
+       "cite": "bvt1887",
+       "href": "/acharya-books/works/svalikhita-jivani"
+      },
+      {
+       "year": "1891",
+       "text": {
+        "en": "Śrīla Bhaktivinoda Ṭhākura writes of the revival of the city at the place where Gaurāṅga Mahāprabhu appeared.",
+        "ru": "Шрила Бхактивинода Тхакур пишет о возрождении города на месте явления Гауранги Махапрабху."
+       },
+       "cite": "bvt1891",
+       "href": "/acharya-books/works/sri-visnupriya-patrika"
+      }
+     ]
+    },
+    {
+     "photo": {
+      "src": "bhaktisiddhanta/portrait",
+      "w": 1038,
+      "h": 1592
+     },
+     "href": "/bhaktisiddhanta",
+     "cap": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     },
+     "rows": [
+      {
+       "year": "1930",
+       "text": {
+        "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda held a spiritual exhibition in Māyāpur. The order of the worlds was shown by globes: the fourteen worlds, the river Virajā, Vaikuṇṭha and Goloka.",
+        "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада открыл в Маяпуре духовную выставку. Устройство миров показали глобусами: четырнадцать миров, река Вираджа, Вайкунтха и Голока."
+       },
+       "cite": "expo1930",
+       "href": "/acharya-books/works/the-harmonist-shree-sajjanatoshani"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "prabhupada",
+  "block": "pl-tv-stone",
+  "chapter": {
+   "en": "Śrīla Prabhupāda",
+   "ru": "Шрила Прабхупада"
+  },
+  "title": {
+   "en": "The model of 1971 and the foundation of the temple",
+   "ru": "Макет 1971 года и основание храма"
+  },
+  "pics": [
+   "model-71",
+   "stone-72",
+   "pit-72"
+  ],
+  "cite": "head1972",
+  "own": {
+   "tab": {
+    "en": "Śrīla Prabhupāda",
+    "ru": "Шрила Прабхупада"
+   },
+   "caps": [
+    {
+     "en": "The first model of the temple in the ISKCON temple of Calcutta, 1971",
+     "ru": "Первый макет храма в калькуттском храме ИСККОН, 1971 год"
+    },
+    {
+     "en": "The foundation ceremony, Māyāpur, 29 February 1972",
+     "ru": "Основание храма, Маяпур, 29 февраля 1972 года"
+    },
+    {
+     "en": "Śrīla Prabhupāda goes down to the foundation",
+     "ru": "Шрила Прабхупада спускается к основанию храма"
+    }
+   ],
+   "text": {
+    "en": "On 29 February 1972, the appearance day of Gaurāṅga Mahāprabhu, Śrīla Prabhupāda personally went down a ladder to a depth of fifteen feet and installed the golden Deity of Ananta Śeṣa in the foundation of the temple.",
+    "ru": "29 февраля 1972 года, в день явления Гауранги Махапрабху, Шрила Прабхупада сам спустился по лестнице на глубину пятнадцати футов и установил в основании храма золотое Божество Ананта Шеши."
+   }
+  }
+ },
+ {
+  "id": "name",
+  "block": "pl-tv-name",
+  "title": {
+   "en": "Śrīla Prabhupāda names the temple",
+   "ru": "Шрила Прабхупада даёт храму имя"
+  },
+  "text": {
+   "en": "On a morning walk in Māyāpur a devotee reads out the proposed name, “World’s largest planetarium and Temple of Understanding”. Śrīla Prabhupāda leaves one.",
+   "ru": "На утренней прогулке в Маяпуре преданный читает предложенное имя: «Крупнейший в мире планетарий и Храм Понимания». Шрила Прабхупада оставляет одно."
+  },
+  "cite": "name1976"
+ },
+ {
+  "id": "words",
+  "block": "pl-tv-say",
+  "title": {
+   "en": "Śrīla Prabhupāda’s words about the temple",
+   "ru": "Слова Шрилы Прабхупады о храме"
+  },
+  "cites": [
+   "c1973",
+   "c1974",
+   "c1976a",
+   "c1976b",
+   "c1976c",
+   "c1976d",
+   "c1976e",
+   "c1976f",
+   "c1976g",
+   "c1976h",
+   "c1977a"
+  ],
+  "cite": "do1977",
+  "own": {
+   "last": {
+    "en": "Six days before departing, Śrīla Prabhupāda speaks with Jayapatākā Swami Mahārāja about the construction: first open the inner temple, then raise the building higher.",
+    "ru": "За шесть дней до ухода Шрила Прабхупада говорит с Джаяпатакой Свами Махараджем о строительстве: сначала открыть внутренний храм, потом поднимать здание выше."
+   },
+   "whole": {
+    "all": {
+     "en": "All the words about the temple",
+     "ru": "Все слова о храме"
+    },
+    "find": {
+     "en": "Search the words",
+     "ru": "Найти слова"
+    },
+    "none": {
+     "en": "No such words here",
+     "ru": "Таких слов здесь нет"
+    },
+    "by": [
+     {
+      "en": "Nityānanda Prabhu",
+      "ru": "Нитьянанда Прабху"
+     },
+     {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     },
+     {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     {
+      "en": "Devotees and journals",
+      "ru": "Преданные и журналы"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "wave",
+  "block": "pl-wave",
+  "two": true,
+  "chapter": {
+   "en": "In the unprecedented wave",
+   "ru": "В беспрецедентной волне"
+  },
+  "title": {
+   "en": "A temple for the people of the whole world",
+   "ru": "Храм для людей всего мира"
+  },
+  "cites": [
+   "arr1974",
+   "cc1975",
+   "ndm75"
+  ],
+  "own": {
+   "tab": {
+    "en": "Unprecedented wave",
+    "ru": "Беспрецедентная волна"
+   },
+   "steps": [
+    {
+     "label": {
+      "en": "The preparation",
+      "ru": "Подготовка"
+     },
+     "text": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura wrote down the prediction of Nityānanda Prabhu and desired that devotees of many countries would chant in Māyāpur.",
+      "ru": "Шрила Бхактивинода Тхакур записал предсказание Нитьянанды Прабху и желал, чтобы в Маяпуре пели преданные разных стран."
+     }
+    },
+    {
+     "label": {
+      "en": "The unprecedented wave",
+      "ru": "Беспрецедентная волна"
+     },
+     "text": {
+      "en": "On 27 September 1974, the day of arrival in Māyāpur, Śrīla Prabhupāda speaks of the desire of Śrīla Bhaktivinoda Ṭhākura: people of Europe and America will come here to chant the mahā-mantra.",
+      "ru": "27 сентября 1974 года, в день приезда в Маяпур, Шрила Прабхупада говорит о желании Шрилы Бхактивиноды Тхакура: люди из Европы и Америки придут сюда петь маха-мантру."
+     },
+     "cite": "arr1974"
+    },
+    {
+     "label": {
+      "en": "The Rising Moon of Māyāpur",
+      "ru": "Восходящая Луна Маяпура"
+     },
+     "text": {
+      "en": "On 30 March 1975 Śrīla Prabhupāda explains the name Śrī Māyāpur Candrodaya Mandir. The Moon that rose in Māyāpur is Gaurāṅga Mahāprabhu.",
+      "ru": "30 марта 1975 года Шрила Прабхупада объясняет имя Шри Маяпур Чандродая Мандир. Луна, взошедшая в Маяпуре: Гауранга Махапрабху."
+     },
+     "cite": "cc1975"
+    },
+    {
+     "label": {
+      "en": "In Mahābhāva Dhāma",
+      "ru": "В Махабхава Дхаме"
+     },
+     "text": {
+      "en": "In the verse that follows the verse about the temple, Nityānanda Prabhu speaks of the return of Prauḍhā Māyā Devī and Vṛddha Śiva. On 30 November 2025 Prauḍhā Māyā Devī was found. In Mahābhāva Dhāma the companions of Gaurāṅga Mahāprabhu are manifest again, and together with Them those who came in the unprecedented wave of Gaurāṅga Līlā.",
+      "ru": "В стихе сразу после стиха о храме Нитьянанда Прабху говорит о возвращении Праудха Майи Деви и Вриддха Шивы. 30 ноября 2025 года Праудха Майя Деви обретена. В Махабхава Дхаме вновь проявлены спутники Гауранги Махапрабху и вместе с Ними те, кто пришёл в беспрецедентной волне Гауранга Лилы."
+     },
+     "cite": "ndm75",
+     "dasa": true
+    }
+   ]
+  }
  },
  {
   "id": "look",
@@ -177,273 +517,6 @@
   }
  },
  {
-  "id": "prediction",
-  "block": "pl-tv-word",
-  "chapter": {
-   "en": "The prediction",
-   "ru": "Предсказание"
-  },
-  "title": {
-   "en": "Nityānanda Prabhu told Śrīla Jīva Gosvāmī the future of Māyāpur",
-   "ru": "Нитьянанда Прабху открыл Шриле Дживе Госвами будущее Маяпура"
-  },
-  "media": "film-21",
-  "cite": "ndm",
-  "cites": [
-   "gau1935",
-   "jps2017",
-   "jps2020"
-  ],
-  "own": {
-   "tab": {
-    "en": "Prediction",
-    "ru": "Предсказание"
-   },
-   "verses": [
-    {
-     "en": "When the Lord passes from the sight of the world, then by His will the Gaṅgā will rise.",
-     "ru": "Когда Господь скроется от взоров мира, по Его воле Ганга разольётся."
-    },
-    {
-     "en": "The Gaṅgā will cover almost all of Māyāpur with her water; for a hundred years she will keep it so, and then by her own might release it.",
-     "ru": "Ганга покроет водой почти весь Маяпур, сто лет продержит его так и снова отпустит своей силой."
-    },
-    {
-     "en": "Only the land will emerge; the houses will not remain, and for some time it will stay without inhabitants.",
-     "ru": "Выступит только земля, домов не останется, и долгое время место это будет безлюдным."
-    },
-    {
-     "en": "Then one day the Lord’s will shall again be strong, and in Māyāpur there will be dwellings as there are now.",
-     "ru": "Но однажды воля Господа вновь проявит силу, и в Маяпуре снова будут жить, как теперь."
-    },
-    {
-     "en": "All these ghāṭas on the bank of the Gaṅgā will exist again, and all the devotees will build the Lord’s temple.",
-     "ru": "На берегу Ганги вновь появятся все эти гхаты, и преданные построят храм Господа."
-    }
-   ],
-   "bn": "অদ্ভুত মন্দির এক হইবে প্রকাশ। গৌরাঙ্গের নিত্যসেবা হইবে বিকাশ॥",
-   "iast": "adbhuta mandira eka haibe prakāśa\ngaurāṅgera nityasevā haibe vikāśa",
-   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-05",
-   "said": {
-    "en": "The temples to which this verse has been applied",
-    "ru": "Храмы, с которыми связали этот стих"
-   },
-   "when": [
-    {
-     "en": "The journal Gauḍīya applies the verse to the new temple at the Yogapīṭha",
-     "ru": "Журнал «Гаудия» относит стих к новому храму на Йогапитхе"
-    },
-    {
-     "en": "Jayapatākā Swami Mahārāja speaks of the Temple of the Vedic Planetarium",
-     "ru": "Джаяпатака Свами Махарадж говорит о Храме Ведического Планетария"
-    },
-    {
-     "en": "Jayapatākā Swami Mahārāja opens the floor for the service of the Deities",
-     "ru": "Джаяпатака Свами Махарадж открывает этаж служения Божествам"
-    }
-   ]
-  }
- },
- {
-  "id": "acharyas",
-  "block": "pl-tv-will",
-  "chapter": {
-   "en": "The will of the ācāryas",
-   "ru": "Желания ачарьев"
-  },
-  "title": {
-   "en": "The Māyāpur awaited by Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-   "ru": "Маяпур, который ждали Шрила Бхактивинода Тхакур и Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
-  },
-  "own": {
-   "tab": {
-    "en": "Ācāryas",
-    "ru": "Ачарьи"
-   },
-   "who": [
-    {
-     "photo": {
-      "src": "bhaktivinoda/portrait",
-      "w": 915,
-      "h": 1202
-     },
-     "href": "/bhaktivinoda",
-     "cap": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura, about 1910",
-      "ru": "Шрила Бхактивинода Тхакур, около 1910 года"
-     },
-     "rows": [
-      {
-       "year": "1885",
-       "text": {
-        "en": "Śrīla Bhaktivinoda Ṭhākura writes of the day when devotees of many countries will chant the holy name.",
-        "ru": "Шрила Бхактивинода Тхакур пишет о дне, когда преданные разных стран будут вместе петь святое имя."
-       },
-       "cite": "bvt1885",
-       "href": "/acharya-books/works/sri-sajjana-tosani"
-      },
-      {
-       "year": "1887",
-       "text": {
-        "en": "In Navadvīpa, at ten o’clock on a dark night, Śrīla Bhaktivinoda Ṭhākura saw from a roof a light on the other bank. There the place of the appearance of Gaurāṅga Mahāprabhu was found.",
-        "ru": "В Навадвипе, в десять часов тёмной ночи, Шрила Бхактивинода Тхакур увидел с крыши свет на другом берегу. Там было найдено место явления Гауранги Махапрабху."
-       },
-       "cite": "bvt1887",
-       "href": "/acharya-books/works/svalikhita-jivani"
-      },
-      {
-       "year": "1891",
-       "text": {
-        "en": "Śrīla Bhaktivinoda Ṭhākura writes of the revival of the city at the place where Gaurāṅga Mahāprabhu appeared.",
-        "ru": "Шрила Бхактивинода Тхакур пишет о возрождении города на месте явления Гауранги Махапрабху."
-       },
-       "cite": "bvt1891",
-       "href": "/acharya-books/works/sri-visnupriya-patrika"
-      }
-     ]
-    },
-    {
-     "photo": {
-      "src": "bhaktisiddhanta/portrait",
-      "w": 1038,
-      "h": 1592
-     },
-     "href": "/bhaktisiddhanta",
-     "cap": {
-      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
-     },
-     "rows": [
-      {
-       "year": "1930",
-       "text": {
-        "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda held a spiritual exhibition in Māyāpur. The order of the worlds was shown by globes: the fourteen worlds, the river Virajā, Vaikuṇṭha and Goloka.",
-        "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада открыл в Маяпуре духовную выставку. Устройство миров показали глобусами: четырнадцать миров, река Вираджа, Вайкунтха и Голока."
-       },
-       "cite": "expo1930",
-       "href": "/acharya-books/works/the-harmonist-shree-sajjanatoshani"
-      }
-     ]
-    }
-   ]
-  }
- },
- {
-  "id": "prabhupada",
-  "block": "pl-tv-stone",
-  "chapter": {
-   "en": "Śrīla Prabhupāda",
-   "ru": "Шрила Прабхупада"
-  },
-  "title": {
-   "en": "The model of 1971 and the foundation of the temple",
-   "ru": "Макет 1971 года и основание храма"
-  },
-  "pics": [
-   "model-71",
-   "stone-72",
-   "pit-72"
-  ],
-  "cite": "head1972",
-  "own": {
-   "tab": {
-    "en": "Śrīla Prabhupāda",
-    "ru": "Шрила Прабхупада"
-   },
-   "caps": [
-    {
-     "en": "The first model of the temple in the ISKCON temple of Calcutta, 1971",
-     "ru": "Первый макет храма в калькуттском храме ИСККОН, 1971 год"
-    },
-    {
-     "en": "The foundation ceremony, Māyāpur, 29 February 1972",
-     "ru": "Основание храма, Маяпур, 29 февраля 1972 года"
-    },
-    {
-     "en": "Śrīla Prabhupāda goes down to the foundation",
-     "ru": "Шрила Прабхупада спускается к основанию храма"
-    }
-   ],
-   "text": {
-    "en": "On 29 February 1972, the appearance day of Gaurāṅga Mahāprabhu, Śrīla Prabhupāda personally went down a ladder to a depth of fifteen feet and installed the golden Deity of Ananta Śeṣa in the foundation of the temple.",
-    "ru": "29 февраля 1972 года, в день явления Гауранги Махапрабху, Шрила Прабхупада сам спустился по лестнице на глубину пятнадцати футов и установил в основании храма золотое Божество Ананта Шеши."
-   }
-  }
- },
- {
-  "id": "name",
-  "block": "pl-tv-name",
-  "title": {
-   "en": "Śrīla Prabhupāda names the temple",
-   "ru": "Шрила Прабхупада даёт храму имя"
-  },
-  "cite": "name1976"
- },
- {
-  "id": "words",
-  "block": "pl-tv-say",
-  "title": {
-   "en": "Śrīla Prabhupāda’s words about the temple",
-   "ru": "Слова Шрилы Прабхупады о храме"
-  },
-  "cites": [
-   "c1973",
-   "c1974",
-   "c1976a",
-   "c1976b",
-   "c1976c",
-   "c1976d",
-   "c1976e",
-   "c1976f",
-   "c1976g",
-   "c1976h",
-   "c1977a"
-  ],
-  "cite": "do1977",
-  "own": {
-   "last": {
-    "en": "Six days before departing, Śrīla Prabhupāda speaks with Jayapatākā Swami Mahārāja about the construction: first open the inner temple, then raise the building higher.",
-    "ru": "За шесть дней до ухода Шрила Прабхупада говорит с Джаяпатакой Свами Махараджем о строительстве: сначала открыть внутренний храм, потом поднимать здание выше."
-   },
-   "whole": {
-    "all": {
-     "en": "All the words about the temple",
-     "ru": "Все слова о храме"
-    },
-    "find": {
-     "en": "Search the words",
-     "ru": "Найти слова"
-    },
-    "none": {
-     "en": "No such words here",
-     "ru": "Таких слов здесь нет"
-    },
-    "by": [
-     {
-      "en": "Nityānanda Prabhu",
-      "ru": "Нитьянанда Прабху"
-     },
-     {
-      "en": "Śrīla Bhaktivinoda Ṭhākura",
-      "ru": "Шрила Бхактивинода Тхакур"
-     },
-     {
-      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
-     },
-     {
-      "en": "Śrīla Prabhupāda",
-      "ru": "Шрила Прабхупада"
-     },
-     {
-      "en": "Devotees and journals",
-      "ru": "Преданные и журналы"
-     }
-    ]
-   }
-  }
- },
- {
   "id": "universe",
   "block": "pl-tv-cosmos",
   "chapter": {
@@ -471,7 +544,7 @@
       "ru": "Низшая система планет"
      },
      "text": {
-      "en": "The seven worlds down to Pātāla",
+      "en": "The seven worlds from Atala to Pātāla",
       "ru": "Семь миров от Аталы до Паталы"
      }
     },
@@ -481,8 +554,8 @@
       "ru": "Бху-мандала"
      },
      "text": {
-      "en": "Sumeru, the seven islands, the seven oceans, Mānasottara, Lokāloka, Alokavarṣa",
-      "ru": "Сумеру, семь островов, семь океанов, Манасоттара, Локалока, Алокаварша"
+      "en": "Mount Sumeru in the middle, seven islands and seven oceans around it",
+      "ru": "Гора Сумеру в середине, семь островов и семь океанов вокруг"
      }
     },
     {
@@ -509,24 +582,40 @@
      "name": {
       "en": "Maharloka",
       "ru": "Махарлока"
+     },
+     "text": {
+      "en": "The abode of Bhṛgu and other sages",
+      "ru": "Обитель Бхригу и других мудрецов"
      }
     },
     {
      "name": {
       "en": "Janaloka",
       "ru": "Джаналока"
+     },
+     "text": {
+      "en": "The world of the sages born of the mind of Brahmā",
+      "ru": "Мир мудрецов, рождённых из ума Брахмы"
      }
     },
     {
      "name": {
       "en": "Tapoloka",
       "ru": "Таполока"
+     },
+     "text": {
+      "en": "The world of great ascetics",
+      "ru": "Мир великих аскетов"
      }
     },
     {
      "name": {
       "en": "Satyaloka",
       "ru": "Сатьялока"
+     },
+     "text": {
+      "en": "The planet of Brahmā, the highest in the universe",
+      "ru": "Планета Брахмы, высшая во вселенной"
      }
     },
     {
@@ -535,26 +624,38 @@
       "ru": "Гарбходакашайи Вишну"
      },
      "text": {
-      "en": "On Śeṣa-nāga",
-      "ru": "На Шеша-наге"
+      "en": "Resting on Ananta Śeṣa",
+      "ru": "Возлежит на Ананта Шеше"
      }
     },
     {
      "name": {
       "en": "The seven coverings of the universe",
       "ru": "Семь оболочек вселенной"
+     },
+     "text": {
+      "en": "Each ten times thicker than the one before",
+      "ru": "Каждая в десять раз толще предыдущей"
      }
     },
     {
      "name": {
       "en": "Śivaloka",
       "ru": "Шивалока"
+     },
+     "text": {
+      "en": "The abode of Lord Śiva",
+      "ru": "Обитель Господа Шивы"
      }
     },
     {
      "name": {
       "en": "Kāraṇārṇavaśāyī Viṣṇu",
       "ru": "Каранарнавашайи Вишну"
+     },
+     "text": {
+      "en": "From Him all the universes come forth",
+      "ru": "Из Него исходят все вселенные"
      }
     },
     {
@@ -563,32 +664,40 @@
       "ru": "Брахмаджьоти"
      },
      "text": {
-      "en": "The impersonal effulgence",
-      "ru": "Безличное сияние"
+      "en": "The effulgence of the spiritual world",
+      "ru": "Сияние духовного мира"
      }
     },
     {
      "name": {
       "en": "Vaikuṇṭhaloka",
       "ru": "Вайкунтхалока"
+     },
+     "text": {
+      "en": "The spiritual planets of Nārāyaṇa",
+      "ru": "Духовные планеты Нараяны"
      }
     },
     {
      "name": {
       "en": "Goloka Vṛndāvana",
       "ru": "Голока Вриндавана"
+     },
+     "text": {
+      "en": "The abode of Śrīmatī Rādhārāṇī and Kṛṣṇa",
+      "ru": "Обитель Шримати Радхарани и Кришны"
      }
     }
    ],
    "now": {
-    "en": "The model now being made is 62 metres long and 20 metres wide. The Sun and the Moon move on their chariots, and it will be seen from balconies at 6, 12 and 18 metres.",
-    "ru": "Модель, которую делают сейчас, длиной 62 метра и шириной 20 метров. На колесницах движутся Солнце и Луна, смотреть на неё будут с балконов на высоте 6, 12 и 18 метров."
+    "en": "The size is the one Śrīla Prabhupāda gave: 61 metres high and 30 metres wide. The rotating model was designed by Antardvīpa Prabhu.",
+    "ru": "Размеры остались теми, которые назвал Шрила Прабхупада: 61 метр в высоту и 30 метров в ширину. Проект вращающейся модели создал Антардвипа Прабху."
    },
    "nowRef": {
-    "en": "TOVP · report on the model of the universe · 2 December 2019",
-    "ru": "TOVP · отчёт о модели вселенной · 2 декабря 2019 года"
+    "en": "TOVP · press kit · January 2027",
+    "ru": "TOVP · сведения для печати · январь 2027 года"
    },
-   "nowUrl": "https://cdn.tovp.org/wp-content/uploads/2019/12/20191202-TOVP_Chandelier_Report.pdf"
+   "nowUrl": "https://cdn.tovp.org/wp-content/uploads/2027/01/tovp-media-press-kit-features.pdf"
   }
  },
  {
@@ -602,7 +711,10 @@
    "en": "The Deities of Māyāpur will enter the new temple",
    "ru": "Божества Маяпура войдут в новый храм"
   },
-  "media": "g-nrs-1",
+  "text": {
+   "en": "The opening festival will last from 1 November 2027 to March 2028, and in these months the Deities will enter the temple.",
+   "ru": "Праздник открытия продлится с 1 ноября 2027 года до марта 2028 года, и в эти месяцы Божества войдут в храм."
+  },
   "own": {
    "tab": {
     "en": "Deities",
@@ -619,8 +731,8 @@
       "ru": "Гуру-парампара"
      },
      "text": {
-      "en": "Fifteen new mūrtis of the ācāryas in white marble, carved in Jaipur",
-      "ru": "Пятнадцать новых мурти ачарьев из белого мрамора, их вырезают в Джайпуре"
+      "en": "Fifteen ācāryas, from the six Gosvāmīs of Vṛndāvana to Śrīla Prabhupāda. They will enter together with the Deities",
+      "ru": "Пятнадцать ачарьев, от шести Госвами Вриндавана до Шрилы Прабхупады. Войдут вместе с Божествами"
      }
     },
     {
@@ -633,8 +745,8 @@
       "ru": "Шри Панча-таттва"
      },
      "text": {
-      "en": "Gaurāṅga Mahāprabhu, Nityānanda Prabhu, Śrī Advaita Ācārya, Śrī Gadādhara Paṇḍita and Śrīvāsa Ṭhākura",
-      "ru": "Гауранга Махапрабху, Нитьянанда Прабху, Шри Адвайта Ачарья, Шри Гададхара Пандит и Шривас Тхакур"
+      "en": "Gaurāṅga Mahāprabhu, Nityānanda Prabhu, Śrī Advaita Ācārya, Śrī Gadādhara Paṇḍita and Śrīvāsa Ṭhākura. In Māyāpur since 2004",
+      "ru": "Гауранга Махапрабху, Нитьянанда Прабху, Шри Адвайта Ачарья, Шри Гададхара Пандит и Шривас Тхакур. В Маяпуре с 2004 года"
      }
     },
     {
@@ -647,14 +759,14 @@
       "ru": "Шри Шри Радха-Мадхава"
      },
      "text": {
-      "en": "With the eight principal sakhīs",
-      "ru": "И восемь главных сакхи"
+      "en": "With the eight principal sakhīs. In the present temple of Māyāpur since 1986",
+      "ru": "С восемью главными сакхи. В нынешнем храме Маяпура с 1986 года"
      }
     }
    ],
    "size": {
-    "en": "The place of the Deities under the main dome is 41 metres long, 15 metres high and 15 metres deep: blue and white marble with gold inlay.",
-    "ru": "Место Божеств под главным куполом длиной 41 метр, высотой и глубиной 15 метров: голубой и белый мрамор с золотой инкрустацией."
+    "en": "The Deities will stand together beneath the main dome, in a place 41 metres long.",
+    "ru": "Божества встанут под главным куполом, все вместе, на месте длиной 41 метр."
    },
    "sizeRef": {
     "en": "TOVP · press kit · January 2027",
@@ -666,18 +778,14 @@
     "ru": "Шри Шри Прахлада-Нрисимхадева"
    },
    "wingText": {
-    "en": "Installed in Māyāpur on 28–30 July 1986. In the east wing a place of black granite 11 metres high awaits Them, with a six-metre cakra of flames behind.",
-    "ru": "Установлены в Маяпуре 28–30 июля 1986 года. В восточном крыле Их ждёт место из чёрного гранита высотой 11 метров, за ним чакра в шесть метров с языками пламени."
+    "en": "On 24 March 1984 thirty-five armed dacoits attacked the temple in Māyāpur, and after this the devotees proposed to begin the worship of Śrī Nṛsiṁhadeva in Māyāpur. The installation festival took place on 28–30 July 1986. In the new temple the east wing awaits Śrī Śrī Prahlāda-Nṛsiṁhadeva.",
+    "ru": "24 марта 1984 года на храм в Маяпуре напали тридцать пять вооружённых грабителей, и после этого преданные предложили начать в Маяпуре поклонение Шри Нрисимхадеве. Праздник установления прошёл 28–30 июля 1986 года. В новом храме Шри Шри Прахладу-Нрисимхадеву ждёт восточное крыло."
    },
    "wingRef": {
-    "en": "TOVP · booklet of the Nṛsiṁhadeva wing · 2023",
-    "ru": "TOVP · буклет крыла Нрисимхадевы · 2023 год"
+    "en": "Sri Mayapur Dhama · Śrī Nṛsiṁhadeva in Māyāpur",
+    "ru": "Sri Mayapur Dhama · Шри Нрисимхадева в Маяпуре"
    },
-   "wingUrl": "https://online.flippingbook.com/view/533886009",
-   "wingCap": {
-    "en": "Śrī Nṛsiṁhadeva in the present temple, ārati, 7 August 2021",
-    "ru": "Шри Нрисимхадева в нынешнем храме, арати, 7 августа 2021 года"
-   }
+   "wingUrl": "https://srimayapurdhama.com/?p=33617"
   }
  },
  {
@@ -776,39 +884,6 @@
       "ru": "колонн внутри храма"
      },
      "url": "https://tovp.org/art-architecture-design/page/8/"
-    },
-    {
-     "n": {
-      "en": "69",
-      "ru": "69"
-     },
-     "text": {
-      "en": "rooms on the floor for the service of the Deities",
-      "ru": "комнат на этаже служения Божествам"
-     },
-     "url": "https://cdn.tovp.org/wp-content/uploads/2027/01/tovp-media-press-kit-features.pdf"
-    },
-    {
-     "n": {
-      "en": "45",
-      "ru": "45"
-     },
-     "text": {
-      "en": "sandstone windows in Jaipur style",
-      "ru": "окон из песчаника в джайпурском стиле"
-     },
-     "url": "https://cdn.tovp.org/wp-content/uploads/2027/01/tovp-media-press-kit-features.pdf"
-    },
-    {
-     "n": {
-      "en": "8,000",
-      "ru": "8000"
-     },
-     "text": {
-      "en": "drawings and more were made by the architects",
-      "ru": "чертежей и больше выполнили архитекторы"
-     },
-     "url": "https://tovp.org/architectural-dept-reports/tovp-architecture-department-report-june-2022-traveling-through-the-tovp/"
     }
    ]
   }
@@ -1020,8 +1095,8 @@
         "ru": "1977 год"
        },
        "text": {
-        "en": "A second foundation on the eastern plot; the golden Ananta Śeṣa is stolen the same night",
-        "ru": "Второе основание, на восточном участке; золотой Ананта Шеша украден в ту же ночь"
+        "en": "A second foundation, on the eastern plot",
+        "ru": "Второе основание, на восточном участке"
        },
        "url": "https://www.backtogodhead.in/a-temple-for-the-next-millennium-by-abhirama-dasa/"
       },
@@ -1031,8 +1106,8 @@
         "ru": "8 ноября 1977 года"
        },
        "text": {
-        "en": "The last words of Śrīla Prabhupāda about the temple that have been found",
-        "ru": "Последние найденные слова Шрилы Прабхупады о храме"
+        "en": "Vṛndāvana: Śrīla Prabhupāda approves how Jayapatākā Swami Mahārāja proposes to build the temple",
+        "ru": "Вриндаван: Шрила Прабхупада одобряет, как Джаяпатака Свами Махарадж предлагает строить храм"
        },
        "url": "https://vedabase.io/en/library/transcripts/771108r1vrn/"
       }
@@ -1355,8 +1430,8 @@
         "ru": "14 октября 2021 года"
        },
        "text": {
-        "en": "Śrīla Prabhupāda enters the temple: a two-day welcome of the new mūrti made by Locana Prabhu",
-        "ru": "Шрила Прабхупада входит в храм: двухдневная встреча новой мурти работы Лочаны Прабху"
+        "en": "Śrīla Prabhupāda enters the temple: a two-day festival of welcome",
+        "ru": "Шрила Прабхупада входит в храм: двухдневный праздник встречи"
        },
        "url": "https://online.flippingbook.com/view/1041625030"
       },
@@ -1410,8 +1485,8 @@
         "ru": "15 декабря 2026 года"
        },
        "text": {
-        "en": "The masters who made the Deities of Māyāpur inspect the path of the Deities to the new temple",
-        "ru": "Мастера, создавшие Божества Маяпура, осматривают путь Божеств в новый храм"
+        "en": "The path by which the Deities will enter the new temple is chosen",
+        "ru": "Выбирают путь, которым Божества войдут в новый храм"
        },
        "url": "https://www.dandavats.com/?p=120710"
       }
@@ -1444,8 +1519,8 @@
    "ru": "1 ноября 2027 года"
   },
   "text": {
-   "en": "For the fiftieth anniversary of the departure of Śrīla Prabhupāda. The festival will last until March 2028, and during it the Deities will enter the temple. The date was confirmed on 21 December 2026.",
-   "ru": "К пятидесятилетию ухода Шрилы Прабхупады. Праздник продлится до марта 2028 года, за это время Божества войдут в храм. Срок подтверждён 21 декабря 2026 года."
+   "en": "The temple will open for the fiftieth anniversary of the departure of Śrīla Prabhupāda.",
+   "ru": "Храм откроют к пятидесятилетию ухода Шрилы Прабхупады."
   },
   "own": {
    "tab": {
@@ -1461,142 +1536,7 @@
     "en": "TOVP · 21 December 2026",
     "ru": "TOVP · 21 декабря 2026 года"
    },
-   "url": "https://tovp.org/announcements/a-historic-year-ahead-for-iskcon-new-year-message/",
-   "was": {
-    "en": "The dates announced earlier",
-    "ru": "Какие сроки называли раньше"
-   },
-   "rows": [
-    {
-     "said": {
-      "en": "28 February 2011",
-      "ru": "28 февраля 2011 года"
-     },
-     "for": {
-      "en": "2014",
-      "ru": "2014 год"
-     },
-     "url": "https://www.dandavats.com/?p=9339"
-    },
-    {
-     "said": {
-      "en": "31 March 2012",
-      "ru": "31 марта 2012 года"
-     },
-     "for": {
-      "en": "2016",
-      "ru": "2016 год"
-     },
-     "url": "https://iskconnews.org/devotees-launch-fundraising-campaigns-for-60-million-for-tovp/"
-    },
-    {
-     "said": {
-      "en": "27 October 2014",
-      "ru": "27 октября 2014 года"
-     },
-     "for": {
-      "en": "2022",
-      "ru": "2022 год"
-     },
-     "url": "https://tovp.org/tovp-in-the-press/temple-of-vedic-planetarium-to-come-up-in-wbs-mayapur-by-2022/"
-    },
-    {
-     "said": {
-      "en": "25 October 2020",
-      "ru": "25 октября 2020 года"
-     },
-     "for": {
-      "en": "2023",
-      "ru": "2023 год"
-     },
-     "url": "https://tovp.org/announcements/important-tovp-announcement-from-ambarisa-and-braja-vilasa-prabhus/"
-    },
-    {
-     "said": {
-      "en": "2 October 2021",
-      "ru": "2 октября 2021 года"
-     },
-     "for": {
-      "en": "Late 2024",
-      "ru": "Конец 2024 года"
-     },
-     "url": "https://iskconnews.org/temple-of-the-vedic-planetarium-to-welcome-new-srila-prabhupada-murti/"
-    },
-    {
-     "said": {
-      "en": "24 December 2022",
-      "ru": "24 декабря 2022 года"
-     },
-     "for": {
-      "en": "December 2024",
-      "ru": "Декабрь 2024 года"
-     },
-     "url": "https://tovp.org/construction/tovp-new-years-message-from-ambarisa-and-braja-vilasa-prabhus/"
-    },
-    {
-     "said": {
-      "en": "5 March 2024",
-      "ru": "5 марта 2024 года"
-     },
-     "for": {
-      "en": "Early 2027",
-      "ru": "Начало 2027 года"
-     },
-     "url": "https://tovp.org/fundraising/tovp-presents-sri-nrsimha-vaibhavotsava-overview/"
-    },
-    {
-     "said": {
-      "en": "22 November 2024",
-      "ru": "22 ноября 2024 года"
-     },
-     "for": {
-      "en": "December 2026",
-      "ru": "Декабрь 2026 года"
-     },
-     "url": "https://online.flippingbook.com/view/852625144"
-    },
-    {
-     "said": {
-      "en": "23 October 2025",
-      "ru": "23 октября 2025 года"
-     },
-     "for": {
-      "en": "1 November 2027",
-      "ru": "1 ноября 2027 года"
-     },
-     "url": "https://iskcondesiretree.com/profiles/blogs/prabhupada-50-campaign-announces-tovp-grand-opening-dates"
-    }
-   ]
-  }
- },
- {
-  "id": "place",
-  "block": "pl-tv-place",
-  "chapter": {
-   "en": "Visiting",
-   "ru": "Как увидеть храм"
-  },
-  "title": {
-   "en": "Māyāpur, Navadvīpa, West Bengal",
-   "ru": "Маяпур, Навадвипа, Западная Бенгалия"
-  },
-  "media": "sundown",
-  "text": {
-   "en": "While the temple is being built, visitors enter with a guide, from 10:00 to 12:30 and from 16:00 to 17:30.",
-   "ru": "В храм, пока он строится, входят с проводником: с 10:00 до 12:30 и с 16:00 до 17:30."
-  },
-  "own": {
-   "ref": {
-    "en": "ISKCON Mayapur · 24 September 2026",
-    "ru": "ISKCON Mayapur · 24 сентября 2026 года"
-   },
-   "url": "https://srimayapurdhama.com/iskconmayapur-tovp/tour/",
-   "cap": {
-    "en": "Sunset from the colonnade of the temple, 13 October 2023",
-    "ru": "Закат с колоннады храма, 13 октября 2023 года"
-   },
-   "google": "https://www.google.com/maps/search/?api=1&query=23.4249%2C88.38977",
-   "apple": "https://maps.apple.com/?q=Temple+of+the+Vedic+Planetarium&ll=23.4249,88.38977"
+   "url": "https://tovp.org/announcements/a-historic-year-ahead-for-iskcon-new-year-message/"
   }
  },
  {
@@ -1702,8 +1642,8 @@
       "ru": "Амбхода Деви Даси"
      },
      "text": {
-      "en": "Art department",
-      "ru": "Художественная группа"
+      "en": "Painting of the images of the demigods in the Nṛsiṁhadeva wing",
+      "ru": "Роспись изображений полубогов в крыле Нрисимхадевы"
      }
     },
     {
@@ -1712,8 +1652,8 @@
       "ru": "Антардвипа Прабху"
      },
      "text": {
-      "en": "The rotating model of the universe",
-      "ru": "Вращающаяся модель вселенной"
+      "en": "Author of the rotating model of the universe; the design was chosen in 2010",
+      "ru": "Автор вращающейся модели вселенной; проект выбран в 2010 году"
      }
     },
     {
@@ -1722,8 +1662,8 @@
       "ru": "Лочана Прабху"
      },
      "text": {
-      "en": "The mūrti of Śrīla Prabhupāda",
-      "ru": "Мурти Шрилы Прабхупады"
+      "en": "A disciple of Śrīla Prabhupāda; made the mūrti of Śrīla Prabhupāda for the temple",
+      "ru": "Ученик Шрилы Прабхупады; создал мурти Шрилы Прабхупады для храма"
      }
     }
    ],
@@ -1732,6 +1672,87 @@
     "ru": "TOVP · отделы строительства и планетария · 26 октября 2024 года"
    },
    "url": "https://tovp.org/meet-the-team/construction-department/"
+  }
+ },
+ {
+  "id": "place",
+  "block": "pl-tv-place",
+  "chapter": {
+   "en": "Visiting",
+   "ru": "Посещение"
+  },
+  "title": {
+   "en": "How to reach the temple",
+   "ru": "Как приехать в храм"
+  },
+  "media": "sundown",
+  "text": {
+   "en": "Māyāpur, Nadia district, West Bengal, India. The nearest airport is in Kolkata, 117 kilometres away.",
+   "ru": "Маяпур, район Надия, Западная Бенгалия, Индия. Ближайший аэропорт в Калькутте, в 117 километрах."
+  },
+  "own": {
+   "tab": {
+    "en": "Visiting",
+    "ru": "Как приехать"
+   },
+   "ways": [
+    {
+     "name": {
+      "en": "By train and boat",
+      "ru": "Поездом и лодкой"
+     },
+     "text": {
+      "en": "From Howrah station to Nabadwip Dham, then across the Gaṅgā by boat.",
+      "ru": "От вокзала Ховра до станции Навадвипа-Дхама, затем через Гангу на лодке."
+     }
+    },
+    {
+     "name": {
+      "en": "By train and car",
+      "ru": "Поездом и машиной"
+     },
+     "text": {
+      "en": "From Sealdah station to Krishnanagar, then by road.",
+      "ru": "От вокзала Сеалда до Кришнанагара, затем по дороге."
+     }
+    },
+    {
+     "name": {
+      "en": "By the ISKCON bus",
+      "ru": "Автобусом ИСККОН"
+     },
+     "text": {
+      "en": "From Kolkata, Friday to Sunday.",
+      "ru": "Из Калькутты с пятницы по воскресенье."
+     }
+    },
+    {
+     "name": {
+      "en": "Into the temple",
+      "ru": "В храм"
+     },
+     "text": {
+      "en": "While construction goes on, with a guide: from 10:00 to 12:30 and from 16:00 to 17:30.",
+      "ru": "Пока идёт стройка, с проводником: с 10:00 до 12:30 и с 16:00 до 17:30."
+     }
+    }
+   ],
+   "wayRef": {
+    "en": "ISKCON Mayapur · how to reach",
+    "ru": "ISKCON Mayapur · как добраться"
+   },
+   "wayUrl": "https://www.mayapur.com/visit-mayapur/how-to-reach-us",
+   "ref": {
+    "en": "ISKCON Mayapur · 24 September 2026",
+    "ru": "ISKCON Mayapur · 24 сентября 2026 года"
+   },
+   "url": "https://srimayapurdhama.com/iskconmayapur-tovp/tour/",
+   "cap": {
+    "en": "Sunset from the colonnade of the temple, 13 October 2023",
+    "ru": "Закат с колоннады храма, 13 октября 2023 года"
+   },
+   "google": "https://www.google.com/maps/search/?api=1&query=23.4249%2C88.38977",
+   "apple": "https://maps.apple.com/?q=Temple+of+the+Vedic+Planetarium&ll=23.4249,88.38977"
   }
  },
  {
@@ -1769,8 +1790,8 @@
       "ru": "Видео"
      },
      {
-      "en": "The voice of Śrīla Prabhupāda",
-      "ru": "Голос Шрилы Прабхупады"
+      "en": "Recordings of Śrīla Prabhupāda",
+      "ru": "Записи голоса Шрилы Прабхупады"
      },
      {
       "en": "Books and booklets",
