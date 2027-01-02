@@ -21,7 +21,7 @@ import { ScreenFallback } from "./ScreenFallback";
 import { requestHomeTab } from "./homeNav";
 import type { HomeTabId } from "./HomeTabs";
 import { DonateModal } from "./DonateModal";
-import { BOOKS, bookFullTitle } from "./books";
+import { BOOKS, bookFullTitle, canonicalCatalogWork, catalogAliasPath } from "./books";
 // ЗКН-Н092: единственный построитель/разборщик адреса книги.
 import { bookPath, parseBookPath } from "./bookPath";
 // 27.12.2026 · СКОРОСТЬ: «./bookPdf» тянет за собой всю читалку (188 КБ) — из-за одной строки она попадала
@@ -1089,6 +1089,12 @@ const RESERVED: readonly string[] = [
   function applyPath(path: string) {
     fromPop.current = true;
     const clean = (path || "/").replace(/\/+$/, "") || "/";
+    const duplicate = catalogAliasPath(clean);
+    if (duplicate) {
+      replaceUrl(duplicate + window.location.search + window.location.hash, true);
+      applyPath(duplicate);
+      return;
+    }
     readLang();   // язык презентации читается с адреса: dhama/langs.ts
     if (clean === "/donate") { setDonate(true); return; }   // оверлей доната — подложку не трогаем
     setDonate(false);
@@ -1628,7 +1634,8 @@ const RESERVED: readonly string[] = [
      * Здесь строился СТАРЫЙ адрес `/books/bg/2/13` — витрина плюс шифр. Он спасался
      * только 301-редиректом, а до редиректа успевал лечь в историю лишней записью:
      * «назад» приходилось жать дважды, и один из этих шагов вёл на /books. */
-    const bw = BOOKS[work] ? work : "bg";
+    const requested = kind === "book" ? canonicalCatalogWork(work) : work;
+    const bw = BOOKS[requested] ? requested : "bg";
     if (kind === "book") { navigate(bookPath(bw)); return; }
     const seg = kind === "verse" ? `/${div ?? ""}/${ch ?? ""}/${v ?? ""}` : kind === "chap" ? `/${div ?? ""}/${ch ?? ""}` : "";
     navigate(`${bookPath(bw)}${seg}`.replace(/\/+$/, ""));
@@ -1660,7 +1667,8 @@ const RESERVED: readonly string[] = [
   function openEntityTarget(id: string, type: string | null) {
     setOpenCollection(null);
     setOpenBhajan(null); setOpenKirtanArtist(null); setOpenBook(null); setBookTarget(null); setOpenCatalog(false); setOpenContent(null); setOpenPost(null);
-    if (type === "scripture" && BOOKS[id]) { setOpenEntity(null); openRef("book:" + id); return; }
+    const work = canonicalCatalogWork(id);
+    if ((type === "scripture" || work !== id) && BOOKS[work]) { setOpenEntity(null); openRef("book:" + work); return; }
     setOpenEntity(id);
     // адрес личности — в КОРНЕ (ЗКН-Н023). pushUrl, чтобы «назад» вернул откуда пришёл.
     if (typeof window !== "undefined" && window.location.pathname !== "/" + id) pushUrl("/" + id);
