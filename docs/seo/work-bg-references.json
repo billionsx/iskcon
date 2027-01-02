@@ -1,0 +1,403 @@
+{
+  "version": 1,
+  "status": "awaiting-target-index",
+  "sourceDecision": "issue #26, comments 8290946994 and 8294856557",
+  "targetWork": "bg",
+  "references": [
+    {
+      "locale": "en",
+      "source": "datta-kaustubham",
+      "block": 9,
+      "sha12": "28387f1cd0b9",
+      "occurrence": 1,
+      "chapter": 4,
+      "verse": 7
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-06",
+      "block": 82,
+      "sha12": "598cfdae237b",
+      "occurrence": 1,
+      "chapter": 6,
+      "verse": 47
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-06",
+      "block": 8,
+      "sha12": "f35b6f121057",
+      "occurrence": 1,
+      "chapter": 9,
+      "verse": 30
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-06",
+      "block": 27,
+      "sha12": "ffeac26a08aa",
+      "occurrence": 1,
+      "chapter": 9,
+      "verse": 32
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-12",
+      "block": 11,
+      "sha12": "38cccebea395",
+      "occurrence": 1,
+      "chapter": 9,
+      "verse": 21
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-16",
+      "block": 115,
+      "sha12": "b33bfbae429e",
+      "occurrence": 1,
+      "chapter": 2,
+      "verse": 20
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-18",
+      "block": 73,
+      "sha12": "ae873bf875f0",
+      "occurrence": 1,
+      "chapter": 9,
+      "verse": 21
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-19",
+      "block": 74,
+      "sha12": "7d3434448a5f",
+      "occurrence": 2,
+      "chapter": 9,
+      "verse": 31
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-19",
+      "block": 74,
+      "sha12": "7d3434448a5f",
+      "occurrence": 1,
+      "chapter": 18,
+      "verse": 66
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-23",
+      "block": 46,
+      "sha12": "794ade29e8e8",
+      "occurrence": 1,
+      "chapter": 11,
+      "verse": 36
+    },
+    {
+      "locale": "en",
+      "source": "jaiva-dharma-23",
+      "block": 3,
+      "sha12": "c91be5f95f2e",
+      "occurrence": 1,
+      "chapter": 15,
+      "verse": 6
+    },
+    {
+      "locale": "en",
+      "source": "matsarya",
+      "block": 4,
+      "sha12": "9ff10a215f9a",
+      "occurrence": 1,
+      "chapter": 3,
+      "verse": 43
+    },
+    {
+      "locale": "en",
+      "source": "sri-krsna-samhita-upasamhara",
+      "block": 86,
+      "sha12": "4819d442f035",
+      "occurrence": 1,
+      "chapter": 2,
+      "verse": 59
+    },
+    {
+      "locale": "en",
+      "source": "sri-krsna-samhita-upasamhara",
+      "block": 6,
+      "sha12": "3f2d7c226189",
+      "occurrence": 1,
+      "chapter": 7,
+      "verse": 4
+    },
+    {
+      "locale": "en",
+      "source": "sriman-mahaprabhura-siksa-03",
+      "block": 22,
+      "sha12": "66bd8e0059cb",
+      "occurrence": 1,
+      "chapter": 10,
+      "verse": 42
+    },
+    {
+      "locale": "en",
+      "source": "tattva-sutram-02",
+      "block": 22,
+      "sha12": "b22c293b5b82",
+      "occurrence": 1,
+      "chapter": 2,
+      "verse": 28
+    },
+    {
+      "locale": "en",
+      "source": "tattva-sutram-03",
+      "block": 113,
+      "sha12": "5c38476cfda5",
+      "occurrence": 1,
+      "chapter": 4,
+      "verse": 33
+    },
+    {
+      "locale": "en",
+      "source": "tattva-sutram-03",
+      "block": 114,
+      "sha12": "3693122d464c",
+      "occurrence": 1,
+      "chapter": 4,
+      "verse": 39
+    },
+    {
+      "locale": "ru",
+      "source": "datta-kaustubham",
+      "block": 134,
+      "sha12": "2e26b3c6a46c",
+      "occurrence": 1,
+      "chapter": 3,
+      "verse": 26
+    },
+    {
+      "locale": "ru",
+      "source": "datta-kaustubham",
+      "block": 9,
+      "sha12": "28b9d3cee1ad",
+      "occurrence": 1,
+      "chapter": 4,
+      "verse": 7
+    },
+    {
+      "locale": "ru",
+      "source": "datta-kaustubham",
+      "block": 37,
+      "sha12": "4e118b7a372d",
+      "occurrence": 1,
+      "chapter": 16,
+      "verse": 24
+    },
+    {
+      "locale": "ru",
+      "source": "jaiva-dharma-06",
+      "block": 82,
+      "sha12": "7837f999d3d7",
+      "occurrence": 1,
+      "chapter": 6,
+      "verse": 47
+    },
+    {
+      "locale": "ru",
+      "source": "jaiva-dharma-06",
+      "block": 27,
+      "sha12": "193b8f200836",
+      "occurrence": 1,
+      "chapter": 9,
+      "verse": 32
+    },
+    {
+      "locale": "ru",
+      "source": "jaiva-dharma-12",
+      "block": 11,
+      "sha12": "d2a304d91f97",
+      "occurrence": 1,
+      "chapter": 9,
+      "verse": 21
+    },
+    {
+      "locale": "ru",
+      "source": "jaiva-dharma-16",
+      "block": 115,
+      "sha12": "8483e457e606",
+      "occurrence": 1,
+      "chapter": 2,
+      "verse": 20
+    },
+    {
+      "locale": "ru",
+      "source": "jaiva-dharma-18",
+      "block": 73,
+      "sha12": "ab7824954e41",
+      "occurrence": 1,
+      "chapter": 9,
+      "verse": 21
+    },
+    {
+      "locale": "ru",
+      "source": "jaiva-dharma-19",
+      "block": 74,
+      "sha12": "0a52d597afd9",
+      "occurrence": 2,
+      "chapter": 9,
+      "verse": 31
+    },
+    {
+      "locale": "ru",
+      "source": "jaiva-dharma-19",
+      "block": 74,
+      "sha12": "0a52d597afd9",
+      "occurrence": 1,
+      "chapter": 18,
+      "verse": 66
+    },
+    {
+      "locale": "ru",
+      "source": "jaiva-dharma-23",
+      "block": 46,
+      "sha12": "eb2efe802c7e",
+      "occurrence": 1,
+      "chapter": 11,
+      "verse": 36
+    },
+    {
+      "locale": "ru",
+      "source": "matsarya",
+      "block": 4,
+      "sha12": "519080df46c9",
+      "occurrence": 1,
+      "chapter": 3,
+      "verse": 43
+    },
+    {
+      "locale": "ru",
+      "source": "sri-krsna-samhita-upasamhara",
+      "block": 86,
+      "sha12": "4ac54c359d02",
+      "occurrence": 1,
+      "chapter": 2,
+      "verse": 59
+    },
+    {
+      "locale": "ru",
+      "source": "sri-krsna-samhita-upasamhara",
+      "block": 6,
+      "sha12": "b22d707af1aa",
+      "occurrence": 1,
+      "chapter": 7,
+      "verse": 4
+    },
+    {
+      "locale": "ru",
+      "source": "tattva-sutram-02",
+      "block": 22,
+      "sha12": "29cf98d1429c",
+      "occurrence": 1,
+      "chapter": 2,
+      "verse": 28
+    },
+    {
+      "locale": "ru",
+      "source": "tattva-sutram-03",
+      "block": 113,
+      "sha12": "8157a720bca8",
+      "occurrence": 1,
+      "chapter": 4,
+      "verse": 33
+    },
+    {
+      "locale": "ru",
+      "source": "tattva-sutram-03",
+      "block": 114,
+      "sha12": "1879db182bb6",
+      "occurrence": 1,
+      "chapter": 4,
+      "verse": 39
+    },
+    {
+      "locale": "ru",
+      "source": "tattva-sutram-03",
+      "block": 117,
+      "sha12": "b7a8cc18b663",
+      "occurrence": 3,
+      "chapter": 7,
+      "verse": 16
+    },
+    {
+      "locale": "ru",
+      "source": "tattva-sutram-03",
+      "block": 117,
+      "sha12": "b7a8cc18b663",
+      "occurrence": 1,
+      "chapter": 16,
+      "verse": 16
+    },
+    {
+      "locale": "ru",
+      "source": "tattva-sutram-03",
+      "block": 117,
+      "sha12": "b7a8cc18b663",
+      "occurrence": 2,
+      "chapter": 16,
+      "verse": 21
+    },
+    {
+      "locale": "ru",
+      "source": "tattva-sutram-05",
+      "block": 26,
+      "sha12": "675c81f08421",
+      "occurrence": 1,
+      "chapter": 17,
+      "verse": 1
+    },
+    {
+      "locale": "ru",
+      "source": "vairagya",
+      "block": 13,
+      "sha12": "8d695e747905",
+      "occurrence": 1,
+      "chapter": 2,
+      "verse": 59
+    }
+  ],
+  "excluded": [
+    {
+      "locale": "en",
+      "source": "sriman-mahaprabhura-siksa-04",
+      "block": 46,
+      "sha12": "7d27eeba3766",
+      "chapter": 9,
+      "verse": 8,
+      "reason": "Multiple references in source block; editorial confirmation required."
+    },
+    {
+      "locale": "ru",
+      "source": "sriman-mahaprabhura-siksa-04",
+      "block": 46,
+      "sha12": "f802bdb28366",
+      "chapter": 9,
+      "verse": 8,
+      "reason": "Multiple references in source block; editorial confirmation required."
+    }
+  ],
+  "disputed": [
+    {
+      "source": "tattva-sutram-04",
+      "locales": [
+        "en",
+        "ru",
+        "bn"
+      ],
+      "chapter": 18,
+      "from": 52,
+      "to": 85,
+      "knownLastVerse": 78,
+      "reason": "Source range exceeds the chapter; preserve original until editorial review. No autolink."
+    }
+  ]
+}
