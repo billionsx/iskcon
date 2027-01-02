@@ -20,7 +20,8 @@
    "en": "One wonderful temple will be revealed, and the eternal service of Gaurāṅga will unfold.",
    "ru": "Явится один дивный храм, и раскроется вечное служение Гауранге."
   },
-  "edition": "ndm-bn"
+  "edition": "ndm-bn",
+  "url": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-05"
  },
  "bvt1885": {
   "ref": {
@@ -39,7 +40,12 @@
    "en": "Oh, for that day when all the fortunate people of countries such as England, France, Russia, Prussia and America will take up banners, mṛdaṅgas, karatālas etc. and repeatedly chant the name of Śrī Caitanya Mahāprabhu in their towns, followed by riding the waves of hari-nāma kīrtana.",
    "ru": "О, когда же настанет день, когда счастливые люди таких стран, как Англия, Франция, Россия, Пруссия и Америка, возьмут знамёна, мриданги и караталы и будут снова и снова петь имя Шри Чайтаньи Махапрабху в своих городах, поднимая волны хари-нама-киртана!"
   },
-  "edition": "bvi"
+  "edition": "bvi",
+  "about": {
+   "en": "Published by the Bhaktivinoda Institute",
+   "ru": "Публикация Института Бхактивиноды"
+  },
+  "url": "/acharya-books/works/sri-sajjana-tosani"
  },
  "bvt1887": {
   "ref": {
@@ -58,7 +64,12 @@
    "en": "Across the Gaṅgā, in a northerly direction, I saw a large building flooded with light.",
    "ru": "На другом берегу Ганги к северу от нас я вдруг увидел огромное здание, залитое светом."
   },
-  "edition": "auto"
+  "edition": "auto",
+  "about": {
+   "en": "English text by Shukavak dāsa",
+   "ru": "Английский текст: Шукавак дас"
+  },
+  "url": "/acharya-books/works/svalikhita-jivani"
  },
  "bvt1891": {
   "ref": {
@@ -77,7 +88,12 @@
    "en": "It is understood that the city of Śrī Mahāprabhu will soon be manifest as before.",
    "ru": "Понятно, что город Шри Махапрабху вскоре проявится, как прежде."
   },
-  "edition": "bvi"
+  "edition": "bvi",
+  "about": {
+   "en": "Published by the Bhaktivinoda Institute",
+   "ru": "Публикация Института Бхактивиноды"
+  },
+  "url": "/acharya-books/works/sri-visnupriya-patrika"
  },
  "expo1930": {
   "ref": {
@@ -96,7 +112,12 @@
    "en": "The visualised hemisphere of Vaikuntha is surmounted by the full sphere of Goloka, Krishna’s own Realm.",
    "ru": "Зримую полусферу Вайкунтхи венчает полная сфера Голоки, собственной обители Кришны."
   },
-  "edition": "harmonist"
+  "edition": "harmonist",
+  "about": {
+   "en": "The journal of the Gaudiya Math",
+   "ru": "Журнал Гаудия Матха"
+  },
+  "url": "/acharya-books/works/the-harmonist-shree-sajjanatoshani"
  },
  "head1972": {
   "ref": {
@@ -115,7 +136,12 @@
    "en": "He will hold the temple on His head.",
    "ru": "Он будет держать храм на Своей голове."
   },
-  "edition": "spl"
+  "edition": "spl",
+  "about": {
+   "en": "Satsvarūpa dāsa Goswami, the Bhaktivedanta Book Trust",
+   "ru": "Сатсварупа дас Госвами, «Бхактиведанта Бук Траст»"
+  },
+  "url": "https://vedabase.io/en/library/spl/2/39/"
  },
  "name1976": {
   "ref": {
@@ -134,7 +160,12 @@
    "en": "Temple of Vedic Planetarium",
    "ru": "Храм Ведического Планетария"
   },
-  "edition": "sp7476"
+  "edition": "sp7476",
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vanisource.org/wiki/760227_-_Morning_Walk_-_Mayapur"
  },
  "c1973": {
   "ref": {
@@ -153,7 +184,16 @@
    "en": "About our temple contemplation, it will be almost a skyscraper building.",
    "ru": "Наш задуманный храм будет почти небоскрёбом."
   },
-  "edition": "vaniquotes"
+  "edition": "vaniquotes",
+  "short": {
+   "en": "Conversation in Navadvīpa",
+   "ru": "Разговор в Навадвипе"
+  },
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vanisource.org/wiki/730627_-_Conversation_-_Navadvipa"
  },
  "c1974": {
   "ref": {
@@ -172,7 +212,12 @@
    "en": "I have named this temple Sri Mayapur Candrodaya Mandir, the Rising Moon of Mayapur.",
    "ru": "Я назвал этот храм Шри Маяпур Чандродая Мандир, Восходящая Луна Маяпура."
   },
-  "edition": "sp-letters"
+  "edition": "sp-letters",
+  "about": {
+   "en": "Letters of Śrīla Prabhupāda",
+   "ru": "Письма Шрилы Прабхупады"
+  },
+  "url": "https://vaniquotes.org/wiki/Mayapur_(Letters_1974)"
  },
  "c1976a": {
   "ref": {
@@ -191,7 +236,12 @@
    "en": "It is not only a temple, but a planetarium according to Bhāgavatam, where which planet is situated…",
    "ru": "Это не только храм, но и планетарий по «Бхагаватам»: где какая планета находится…"
   },
-  "edition": "sp7476"
+  "edition": "sp7476",
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vanisource.org/wiki/760209_-_Morning_Walk_-_Mayapur"
  },
  "c1976b": {
   "ref": {
@@ -210,7 +260,12 @@
    "en": "That is our plan, to make a very big temple and to show all the planetary system within that from Śrīmad-Bhāgavatam.",
    "ru": "Таков наш замысел: построить очень большой храм и показать в нём всю систему планет по «Шримад-Бхагаватам»."
   },
-  "edition": "sp7476"
+  "edition": "sp7476",
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vanisource.org/wiki/Lecture_on_SB_7.9.8_--_Mayapur,_February_15,_1976"
  },
  "c1976c": {
   "ref": {
@@ -229,7 +284,12 @@
    "en": "And we have asked government to give us 350 acres of land in Māyāpur to construct Vedic planetarium, 350 feet high.",
    "ru": "И мы попросили правительство дать нам 350 акров земли в Маяпуре, чтобы построить ведический планетарий высотой 350 футов."
   },
-  "edition": "sp7476"
+  "edition": "sp7476",
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vanisource.org/wiki/760412_-_Morning_Walk_-_Bombay"
  },
  "c1976d": {
   "ref": {
@@ -248,7 +308,12 @@
    "en": "Now our Ph.D’s must collaborate and study the 5th Canto to make a model for building the Vedic Planetarium.",
    "ru": "Теперь наши доктора наук должны вместе изучить Пятую песнь и сделать модель для строительства Ведического Планетария."
   },
-  "edition": "sp-letters"
+  "edition": "sp-letters",
+  "about": {
+   "en": "Letters of Śrīla Prabhupāda",
+   "ru": "Письма Шрилы Прабхупады"
+  },
+  "url": "https://prabhupadabooks.com/letters/auckland/april/27/1976/svarupa_damodara"
  },
  "c1976e": {
   "ref": {
@@ -267,7 +332,16 @@
    "en": "My idea is to attract people of the whole world to Māyāpur.",
    "ru": "Мой замысел в том, чтобы привлечь в Маяпур людей всего мира."
   },
-  "edition": "vaniquotes"
+  "edition": "vaniquotes",
+  "short": {
+   "en": "Conversation in Detroit",
+   "ru": "Разговор в Детройте"
+  },
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vanisource.org/wiki/760615_-_Conversation_B_-_Detroit"
  },
  "c1976f": {
   "ref": {
@@ -286,7 +360,12 @@
    "en": "It is a scientific presentation of spiritual life.",
    "ru": "Это научное представление духовной жизни."
   },
-  "edition": "sp-letters"
+  "edition": "sp-letters",
+  "about": {
+   "en": "Letters of Śrīla Prabhupāda",
+   "ru": "Письма Шрилы Прабхупады"
+  },
+  "url": "https://vaniquotes.org/wiki/Planetarium"
  },
  "c1976g": {
   "ref": {
@@ -305,7 +384,16 @@
    "en": "Planetarium name, actually it will be temple.",
    "ru": "Называется планетарием, а на деле это будет храм."
   },
-  "edition": "vaniquotes"
+  "edition": "vaniquotes",
+  "short": {
+   "en": "Conversation in Washington",
+   "ru": "Разговор в Вашингтоне"
+  },
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vanisource.org/wiki/760706_-_Conversation_C_-_Washington_D.C."
  },
  "c1976h": {
   "ref": {
@@ -324,7 +412,12 @@
    "en": "The construction will be like your Washington Capitol, like that.",
    "ru": "Здание будет как ваш вашингтонский Капитолий."
   },
-  "edition": "vaniquotes"
+  "edition": "vaniquotes",
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vanisource.org/wiki/760726_-_Conversation_A_-_London"
  },
  "c1977a": {
   "ref": {
@@ -343,7 +436,12 @@
    "en": "We have got very good scheme so that people from the world will come to see the Vedic idea of planetary system.",
    "ru": "У нас есть очень хороший замысел: люди со всего мира приедут увидеть ведическое представление о системе планет."
   },
-  "edition": "vaniquotes"
+  "edition": "vaniquotes",
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vedabase.io/en/library/transcripts/770430r2bom/"
  },
  "do1977": {
   "ref": {
@@ -362,7 +460,16 @@
    "en": "Do like that. That is very good idea.",
    "ru": "Так и сделайте. Это очень хорошая мысль."
   },
-  "edition": "vaniquotes"
+  "edition": "vaniquotes",
+  "short": {
+   "en": "Conversation in Vṛndāvana",
+   "ru": "Разговор во Вриндаване"
+  },
+  "about": {
+   "en": "A recording of Śrīla Prabhupāda",
+   "ru": "Запись Шрилы Прабхупады"
+  },
+  "url": "https://vedabase.io/en/library/transcripts/771108r1vrn/"
  },
  "dhani": {
   "ref": {
@@ -381,7 +488,12 @@
    "en": "This model (approximately 200 feet high and 100 feet wide) will be engineered to suspend from the structure of the dome and rotate according to the real movement of the planets.",
    "ru": "Эта модель (около 200 футов в высоту и 100 футов в ширину) будет подвешена к конструкции купола и станет вращаться согласно настоящему движению планет."
   },
-  "edition": "sp-letters"
+  "edition": "sp-letters",
+  "about": {
+   "en": "Letters of Śrīla Prabhupāda",
+   "ru": "Письма Шрилы Прабхупады"
+  },
+  "url": "https://vedabase.io/en/library/letters/letter-to-sl-dhani-deputy-secretary/"
  },
  "jps2017": {
   "ref": {
@@ -400,7 +512,12 @@
    "en": "This is a monumental step towards the completion of this adbhuta mandira, predicted by Lord Nityananda.",
    "ru": "Это огромный шаг к завершению этого адбхута-мандира, предсказанного Господом Нитьянандой."
   },
-  "edition": "iskcon-news"
+  "edition": "iskcon-news",
+  "about": {
+   "en": "ISKCON News, Madhava Smullen",
+   "ru": "ISKCON News, Мадхава Смаллен"
+  },
+  "url": "https://iskconnews.org/3000-pound-golden-chakra-installed-on-tovp-planetarium-dome/"
  },
  "jps2020": {
   "ref": {
@@ -419,7 +536,12 @@
    "en": "We hope that this temple is that adbhuta-mandira.",
    "ru": "Мы надеемся, что этот храм и есть тот самый адбхута-мандир."
   },
-  "edition": "jps-archive"
+  "edition": "jps-archive",
+  "about": {
+   "en": "Jayapataka Swami Archives",
+   "ru": "Архив Джаяпатаки Свами Махараджа"
+  },
+  "url": "https://jayapatakaswamiarchives.net/20200213.html"
  },
  "gau1935": {
   "ref": {
@@ -438,6 +560,11 @@
    "en": "Today, Bhaktivinoda’s prediction has become manifest.",
    "ru": "Сегодня предсказание Бхактивиноды проявилось."
   },
-  "edition": "gaudiya1935"
+  "edition": "gaudiya1935",
+  "about": {
+   "en": "Gaudiya Math; English text at gosai.com",
+   "ru": "Гаудия Матх; английский текст на gosai.com"
+  },
+  "url": "https://gosai.com/writings/adbhuta-mandira-report-from-the-gaudiya-1934"
  }
 }
