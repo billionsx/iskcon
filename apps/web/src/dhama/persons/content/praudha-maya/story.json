@@ -10,10 +10,10 @@
    "bn": "প্রৌঢ়ামায়া দেবী\nও বৃদ্ধশিব"
   },
   "text": {
-   "en": "The protectors of Māyāpur have returned, as Nityānanda Prabhu foretold.",
-   "ru": "Хранители Маяпура вернулись, как предсказал Нитьянанда Прабху.",
-   "hi": "मायापुर के रक्षक लौट आए हैं, जैसा नित्यानन्द प्रभु ने पहले ही कहा था।",
-   "bn": "মায়াপুরের রক্ষকেরা ফিরে এসেছেন, যেমন নিত্যানন্দ প্রভু আগেই বলেছিলেন।"
+   "en": "The protectors of Māyāpur have returned, as Nityānanda Prabhu foretold. They have come in the unprecedented wave of Gaurāṅga Līlā.",
+   "ru": "Хранители Маяпура вернулись, как предсказал Нитьянанда Прабху. Они пришли в беспрецедентной волне Гауранга Лилы.",
+   "hi": "मायापुर के रक्षक लौट आए हैं, जैसा नित्यानन्द प्रभु ने पहले ही कहा था। वे गौरांग लीला की अभूतपूर्व लहर में आए हैं।",
+   "bn": "মায়াপুরের রক্ষকেরা ফিরে এসেছেন, যেমন নিত্যানন্দ প্রভু আগেই বলেছিলেন। তাঁরা এসেছেন গৌরাঙ্গ লীলার অভূতপূর্ব তরঙ্গে।"
   }
  },
  {
@@ -34,12 +34,8 @@
    "ru": "Основные сведения о Праудха Майе Деви и Вриддха Шиве"
   },
   "cites": [
-   "ndm-6-74",
    "ndm-6-76",
    "ndm-5-69",
-   "ndm-6-73",
-   "np-sb-10-22-4",
-   "cc-2-8-90",
    "ndm-5-86",
    "ndm-5-return"
   ],
@@ -49,17 +45,6 @@
     "ru": "Основные сведения"
    },
    "facts": [
-    {
-     "label": {
-      "en": "In Vraja and in Navadvīpa",
-      "ru": "Во Врадже и в Навадвипе"
-     },
-     "text": {
-      "en": "Pārvatī Devī is eternally present in Vraja as Paurṇamāsī and in Navadvīpa as Prauḍhā Māyā, with Lord Śiva, the guardian of the dhāma.",
-      "ru": "Парвати Деви вечно пребывает во Врадже как Паурнамаси, а в Навадвипе как Праудха Майя и вместе с Господом Шивой защищает дхаму."
-     },
-     "cite": "ndm-6-74"
-    },
     {
      "label": {
       "en": "In Sīmantadvīpa and in Māyāpur",
@@ -84,41 +69,8 @@
     },
     {
      "label": {
-      "en": "In the pastimes of Gaurāṅga Mahāprabhu",
-      "ru": "В играх Гауранги Махапрабху"
-     },
-     "text": {
-      "en": "Without Pārvatī Devī the pastimes of Gaurāṅga Mahāprabhu are not complete: in them Pārvatī Devī acts as Yogamāyā.",
-      "ru": "Без участия Парвати Деви игры Гауранги Махапрабху не осуществляются: в них Парвати Деви действует как Йогамайя."
-     },
-     "cite": "ndm-6-73"
-    },
-    {
-     "label": {
-      "en": "Yogamāyā and Mahāmāyā",
-      "ru": "Йогамайя и Махамайя"
-     },
-     "text": {
-      "en": "The internal potency, Yogamāyā, has a covering potency, Mahāmāyā, who rules the material world.",
-      "ru": "Внутренней энергии, Йогамайе, подчинена внешняя энергия, Махамайя, которая правит материальным миром."
-     },
-     "cite": "np-sb-10-22-4"
-    },
-    {
-     "label": {
-      "en": "Under the control of Yogamāyā",
-      "ru": "Под надзором Йогамайи"
-     },
-     "text": {
-      "en": "Those who wish to be promoted to the spiritual world attain spiritual perfection under the control of Yogamāyā.",
-      "ru": "Те, кто стремится попасть в духовный мир, обретают духовное совершенство под надзором Йогамайи."
-     },
-     "cite": "cc-2-8-90"
-    },
-    {
-     "label": {
-      "en": "Leaving Māyāpur",
-      "ru": "Уход из Маяпура"
+      "en": "During the flood",
+      "ru": "Во время потопа"
      },
      "text": {
       "en": "When the Gaṅgā hides Māyāpur, Vṛddha Śiva and Prauḍhā Māyā will stay for some time on the bank of the Gaṅgā.",
@@ -153,6 +105,50 @@
      "edition": "md-account"
     }
    ]
+  }
+ },
+ {
+  "id": "two-lilas",
+  "block": "pl-two",
+  "two": true,
+  "chapter": {
+   "en": "In two pastimes",
+   "ru": "В двух лилах"
+  },
+  "title": {
+   "en": "Paurṇamāsī in Vraja, Prauḍhā Māyā Devī in Māyāpur",
+   "ru": "Паурнамаси во Врадже, Праудха Майя Деви в Маяпуре"
+  },
+  "cite": "ndm-6-74",
+  "cites": [
+   "np-sb-10-22-4",
+   "cc-2-8-90"
+  ],
+  "own": {
+   "here": {
+    "en": "Prauḍhā Māyā Devī",
+    "ru": "Праудха Майя Деви"
+   },
+   "hereIn": {
+    "en": "Gaurāṅga Līlā",
+    "ru": "Гауранга Лила"
+   },
+   "there": {
+    "en": "Paurṇamāsī Devī",
+    "ru": "Паурнамаси Деви"
+   },
+   "thereIn": {
+    "en": "Pastimes of Rādhā and Kṛṣṇa",
+    "ru": "Радха Кришна Лила"
+   },
+   "other": {
+    "en": "Yogamāyā and Mahāmāyā",
+    "ru": "Йогамайя и Махамайя"
+   },
+   "tab": {
+    "en": "In two līlās",
+    "ru": "В двух лилах"
+   }
   }
  },
  {
@@ -321,17 +317,16 @@
    "ru": "Шри Навадвипа-дхама-махатмья"
   },
   "title": {
-   "en": "Prauḍhā Māyā Devī and Vṛddha Śiva in Śrīla Bhaktivinoda Ṭhākura’s book",
-   "ru": "Праудха Майя Деви и Вриддха Шива в книге Шрилы Бхактивиноды Тхакура"
+   "en": "Lord Śiva and Pārvatī Devī come to Navadvīpa",
+   "ru": "Господь Шива и Парвати Деви приходят в Навадвипу"
   },
   "text": {
-   "en": "Māyāpur, Sīmantadvīpa, Navadvīpa",
-   "ru": "Маяпур, Симантадвипа, Навадвипа"
+   "en": "Pārvatī Devī asked Lord Śiva how to find Gaurāṅga Mahāprabhu. Since then Lord Śiva worships Gaurāṅga Mahāprabhu in Māyāpur, and Pārvatī Devī lives there as Prauḍhā Māyā.",
+   "ru": "Парвати Деви спросила Господа Шиву, как найти Гаурангу Махапрабху. С тех пор Господь Шива поклоняется в Маяпуре Гауранге Махапрабху, а Парвати Деви живёт там как Праудха Майя."
   },
   "cites": [
    "ndm-6-55",
-   "ndm-6-74",
-   "ndm-6-76",
+   "ndm-6-73",
    "ndm-18-14",
    "ndm-18-15"
   ],
@@ -351,8 +346,8 @@
       "ru": "Маяпур, берег Ганги"
      },
      "text": {
-      "en": "Lord Śiva speaks these words to Pārvatī Devī.",
-      "ru": "Слова Господа Шивы обращены к Парвати Деви."
+      "en": "Lord Śiva danced for a long time, chanting the name of Gaurāṅga Mahāprabhu. Pārvatī Devī asked who Gaurāṅga Mahāprabhu is. Lord Śiva told of the coming of Gaurāṅga Mahāprabhu to Māyāpur and of the prema that will be given to everyone.",
+      "ru": "Господь Шива долго танцевал, повторяя имя Гауранги Махапрабху. Парвати Деви спросила, Кто такой Гауранга Махапрабху. Господь Шива рассказал о приходе Гауранги Махапрабху в Маяпур и о преме, которую получит каждый."
      },
      "ref": {
       "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 6 · Verse 55",
@@ -363,55 +358,36 @@
     },
     {
      "title": {
-      "en": "Gaurāṅga Mahāprabhu speaks to Pārvatī Devī of Vraja and Navadvīpa",
-      "ru": "Гауранга Махапрабху говорит Парвати Деви о Врадже и Навадвипе"
+      "en": "Gaurāṅga Mahāprabhu answers Pārvatī Devī in Sīmantadvīpa",
+      "ru": "Гауранга Махапрабху отвечает Парвати Деви в Симантадвипе"
      },
      "where": {
-      "en": "Sīmantadvīpa, Navadvīpa",
-      "ru": "Симантадвипа, Навадвипа"
+      "en": "Sīmantadvīpa",
+      "ru": "Симантадвипа"
      },
      "text": {
-      "en": "The words of Gaurāṅga Mahāprabhu are addressed to Pārvatī Devī. Nityānanda Prabhu tells Śrīla Jīva Gosvāmī of this when speaking about Sīmantadvīpa.",
-      "ru": "Слова Гауранги Махапрабху обращены к Парвати Деви. Об этом Нитьянанда Прабху рассказывает Шриле Дживе Госвами, говоря о Симантадвипе."
+      "en": "Pārvatī Devī came to Sīmantadvīpa and chanted the name of Gaurāṅga Mahāprabhu until Gaurāṅga Mahāprabhu appeared. Pārvatī Devī spoke of Her sorrow: having arranged worldly life, She is left without prema and does not see the pastimes of Gaurāṅga Mahāprabhu.",
+      "ru": "Парвати Деви пришла на Симантадвипу и повторяла имя Гауранги Махапрабху, пока Гауранга Махапрабху не явился. Парвати Деви поведала о Своём горе: устроив мирское бытие, Она лишена премы и не видит игр Гауранги Махапрабху."
      },
      "ref": {
-      "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 6 · Verse 74",
-      "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 6 · стих 74"
+      "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 6 · Verse 73",
+      "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 6 · стих 73"
      },
      "read": "sources",
-     "cite": "ndm-6-74"
+     "cite": "ndm-6-73"
     },
     {
      "title": {
-      "en": "Where the temple of Vṛddha Śiva and Prauḍhā Māyā stood",
-      "ru": "Где стоял храм Вриддха Шивы и Праудха Майи"
-     },
-     "where": {
-      "en": "Māyāpur, the bank of the Bāgdevī",
-      "ru": "Маяпур, берег Багдеви"
-     },
-     "text": {
-      "en": "The temple of Vṛddha Śiva and Prauḍhā Māyā stood in Māyāpur itself, on the bank of the Bāgdevī, near the house of Jagannātha Miśra.",
-      "ru": "Храм Вриддха Шивы и Праудха Майи стоял в самом Маяпуре, на берегу Багдеви, рядом с домом Джаганнатхи Мишры."
-     },
-     "ref": {
-      "en": "“Vṛddha Śiva Ghāṭa (Prauḍhā Māyā)”, srimayapurdhama.com",
-      "ru": "«Вриддха Шива Гхат (Праудха Майя)», srimayapurdhama.com"
-     },
-     "read": "sources"
-    },
-    {
-     "title": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura: whom Prauḍhā Māyā keeps far from the dhāma",
-      "ru": "Шрила Бхактивинода Тхакур: кого Праудха Майя держит вдали от дхамы"
+      "en": "Whom Prauḍhā Māyā Devī keeps far from the dhāma",
+      "ru": "Кого Праудха Майя Деви держит вдали от дхамы"
      },
      "where": {
       "en": "Navadvīpa",
       "ru": "Навадвипа"
      },
      "text": {
-      "en": "Verse 15 of chapter 18 says: if by some fortune the souls whom Prauḍhā Māyā keeps far from the dhāma attain the association of sādhus, a relationship with Gaurāṅga Mahāprabhu develops.",
-      "ru": "В стихе 15 главы 18 сказано: если человеку, которого Праудха Майя держит вдали от дхамы, посчастливится встретить садху, отношения с Гаурангой Махапрабху смогут развиться."
+      "en": "A net of māyā is spread over the holy dhāma. Those who have no relationship with Gaurāṅga Mahāprabhu live on top of this net and do not see the dhāma itself. Meeting a sādhu opens the way to this relationship.",
+      "ru": "Над святой дхамой раскинута сеть майи. Тот, у кого нет отношений с Гаурангой Махапрабху, живёт поверх этой сети и самой дхамы не видит. Путь к этим отношениям открывает встреча с садху."
      },
      "ref": {
       "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 18 · Verse 14",
@@ -430,7 +406,6 @@
  {
   "id": "temple",
   "block": "vision",
-  "old": true,
   "chapter": {
    "en": "The prophecy",
    "ru": "Пророчество",
@@ -438,8 +413,8 @@
    "bn": "ভবিষ্যদ্বাণী"
   },
   "title": {
-   "en": "Their temple stood in Māyāpur itself.",
-   "ru": "Когда-то Их храм стоял в самом Маяпуре.",
+   "en": "The temple of Vṛddha Śiva and Prauḍhā Māyā stood in Māyāpur itself.",
+   "ru": "Храм Вриддха Шивы и Праудха Майи стоял в самом Маяпуре.",
    "hi": "उनका मन्दिर मायापुर में ही था।",
    "bn": "তাঁদের মন্দির ছিল মায়াপুরেই।"
   },
@@ -451,56 +426,6 @@
   },
   "source": "site-ghat",
   "media": "old-temple"
- },
- {
-  "id": "flood",
-  "block": "film",
-  "old": true,
-  "film": [
-   "mayapur-1",
-   "mayapur-2",
-   "mayapur-2",
-   "mayapur-2",
-   "mayapur-2",
-   "mayapur-3",
-   "mayapur-3"
-  ],
-  "steps": [
-   {
-    "cite": "ndm-5-70"
-   },
-   {
-    "cite": "ndm-5-81"
-   },
-   {
-    "cite": "ndm-5-86"
-   },
-   {
-    "text": {
-     "en": "Brāhmaṇas carried Them across the river to Kuliyā. She is still worshiped there at the roots of a banyan, but Her form is no longer there.",
-     "ru": "Брахманы унесли Их за реку, в Кулию. Там, у корней баньяна, Ей поклоняются до сих пор, но самого образа больше нет.",
-     "hi": "ब्राह्मण उन्हें नदी के पार कुलिया ले गए। वहाँ आज भी बरगद की जड़ों में उनकी पूजा होती है, पर उनका विग्रह वहाँ नहीं रहा।",
-     "bn": "ব্রাহ্মণেরা তাঁদের নদী পেরিয়ে কুলিয়ায় নিয়ে যান। সেখানে বটগাছের শিকড়ে আজও তাঁর পূজা হয়, কিন্তু তাঁর বিগ্রহ আর সেখানে নেই।"
-    },
-    "source": "vani-vaibhava"
-   },
-   {
-    "cite": "ndm-5-temple"
-   },
-   {
-    "cite": "ndm-5-return"
-   }
-  ],
-  "water": "flood",
-  "levels": [
-   0,
-   0.45,
-   0.8,
-   1,
-   1.1,
-   1.9,
-   2
-  ]
  },
  {
   "id": "devi-today",
@@ -543,19 +468,14 @@
    "ru": "Предсказание Нитьянанды Прабху о потопе и возвращении в Маяпур"
   },
   "text": {
-   "en": "Māyāpur, Kuliyā",
-   "ru": "Маяпур, Кулия"
+   "en": "The Gaṅgā will hide almost all of Māyāpur for a hundred years. Then people, ghāṭas and a temple will return to Māyāpur, and the guardians of the dhāma will come back too.",
+   "ru": "Ганга скроет почти весь Маяпур на сто лет. Потом в Маяпур вернутся люди, гхаты и храм, а с ними и хранители дхамы."
   },
-  "cites": [
-   "ndm-5-70",
-   "ndm-5-81",
-   "ndm-5-86",
-   "ndm-5-return"
-  ],
+  "cites": [],
   "own": {
    "tab": {
-    "en": "The prophecy of the return",
-    "ru": "Предсказание о возвращении"
+    "en": "The prophecy",
+    "ru": "Предсказание"
    },
    "items": [
     {
@@ -568,74 +488,52 @@
       "ru": "Маяпур"
      },
      "text": {
-      "en": "Nityānanda Prabhu speaks with Śrīla Jīva Gosvāmī about the Gaṅgā after the disappearance of Gaurāṅga Mahāprabhu.",
-      "ru": "Нитьянанда Прабху говорит со Шрилой Дживой Госвами о Ганге после ухода Гауранги Махапрабху."
+      "en": "At the edge of Māyāpur, by the abode of Vṛddha Śiva, Nityānanda Prabhu told Śrīla Jīva Gosvāmī what will happen after the disappearance of Gaurāṅga Mahāprabhu: the Gaṅgā will overflow and then withdraw, and for a long time no one will live there.",
+      "ru": "На краю Маяпура, у обители Вриддха Шивы, Нитьянанда Прабху рассказал Шриле Дживе Госвами, что будет после ухода Гауранги Махапрабху: Ганга разольётся, потом отступит, и долгое время там никто не будет жить."
      },
      "ref": {
       "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 5 · Verses 70–71",
       "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 5 · стихи 70–71"
      },
-     "read": "sources",
-     "cite": "ndm-5-70"
+     "read": "sources"
     },
     {
      "title": {
       "en": "Where Vṛddha Śiva and Prauḍhā Māyā will stay during the flood",
-      "ru": "Где Вриддха Шива и Праудха Майя переждут потоп"
+      "ru": "Где пребудут Вриддха Шива и Праудха Майя во время потопа"
      },
      "where": {
       "en": "Navadvīpa, the bank of the Gaṅgā",
       "ru": "Навадвипа, берег Ганги"
      },
      "text": {
-      "en": "Nityānanda Prabhu answers the question of Śrīla Jīva Gosvāmī about what will become of the guardians of Māyāpur during the flood.",
-      "ru": "Нитьянанда Прабху отвечает Шриле Дживе Госвами на вопрос о том, что будет с хранителями Маяпура во время потопа."
+      "en": "Śrīla Jīva Gosvāmī asked about the guardians of Māyāpur. Nityānanda Prabhu pointed to the sandy bank west of the Gaṅgā, where a town will grow.",
+      "ru": "Шрила Джива Госвами спросил о хранителях Маяпура. Нитьянанда Прабху указал на песчаный берег к западу от Ганги, где вырастет город."
      },
      "ref": {
       "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 5 · Verse 85",
       "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 5 · стих 86"
-     },
-     "read": "sources",
-     "cite": "ndm-5-86"
-    },
-    {
-     "title": {
-      "en": "Vṛddha Śiva and Prauḍhā Māyā in Kuliyā",
-      "ru": "Вриддха Шива и Праудха Майя в Кулии"
-     },
-     "where": {
-      "en": "Kuliyā, across the river from Māyāpur",
-      "ru": "Кулия, за рекой от Маяпура"
-     },
-     "text": {
-      "en": "Brāhmaṇas carried Vṛddha Śiva and Prauḍhā Māyā across the river to Kuliyā. Prauḍhā Māyā Devī is still worshiped there at the roots of a banyan, but the Deity is no longer there.",
-      "ru": "Брахманы унесли Вриддха Шиву и Праудха Майю за реку, в Кулию. Там, у корней баньяна, Праудха Майе Деви поклоняются до сих пор, но самого Божества там больше нет."
-     },
-     "ref": {
-      "en": "Bhaktivinoda-vāṇī-vaibhava, chapter 33",
-      "ru": "«Бхактивинода-вани-вайбхава», глава 33"
      },
      "read": "sources"
     },
     {
      "title": {
       "en": "Nityānanda Prabhu foretells the return of Prauḍhā Māyā and Vṛddha Śiva",
-      "ru": "Нитьянанда Прабху о возвращении Праудха Майи и Вриддха Шивы"
+      "ru": "Нитьянанда Прабху предсказывает возвращение Праудха Майи и Вриддха Шивы"
      },
      "where": {
       "en": "Māyāpur",
       "ru": "Маяпур"
      },
      "text": {
-      "en": "The words are addressed to Śrīla Jīva Gosvāmī. One verse earlier Nityānanda Prabhu speaks of a wonderful temple that will manifest in Māyāpur.",
-      "ru": "Слова обращены к Шриле Дживе Госвами. Стихом раньше Нитьянанда Прабху говорит об удивительном храме, который проявится в Маяпуре."
+      "en": "By the will of Gaurāṅga Mahāprabhu people will settle in Māyāpur again, and devotees will build a temple. Then a wonderful temple will manifest, and Prauḍhā Māyā and Vṛddha Śiva will come again.",
+      "ru": "По воле Гауранги Махапрабху в Маяпуре снова поселятся люди, и преданные построят храм. Тогда проявится удивительный храм, и Праудха Майя и Вриддха Шива придут снова."
      },
      "ref": {
       "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 5 · Verse 75",
       "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 5 · стих 76"
      },
-     "read": "sources",
-     "cite": "ndm-5-return"
+     "read": "sources"
     }
    ],
    "toScene": {
@@ -643,6 +541,55 @@
     "ru": "К сцене"
    }
   }
+ },
+ {
+  "id": "flood",
+  "block": "film",
+  "film": [
+   "mayapur-1",
+   "mayapur-2",
+   "mayapur-2",
+   "mayapur-2",
+   "mayapur-2",
+   "mayapur-3",
+   "mayapur-3"
+  ],
+  "steps": [
+   {
+    "cite": "ndm-5-70"
+   },
+   {
+    "cite": "ndm-5-81"
+   },
+   {
+    "cite": "ndm-5-86"
+   },
+   {
+    "text": {
+     "en": "Brāhmaṇas carried Vṛddha Śiva and Prauḍhā Māyā across the river to Kuliyā. Prauḍhā Māyā Devī is still worshiped there at the roots of a banyan, but the Deity is no longer there.",
+     "ru": "Брахманы унесли Вриддха Шиву и Праудха Майю за реку, в Кулию. Там, у корней баньяна, Праудха Майе Деви поклоняются до сих пор, но самого Божества там больше нет.",
+     "hi": "ब्राह्मण उन्हें नदी के पार कुलिया ले गए। वहाँ आज भी बरगद की जड़ों में उनकी पूजा होती है, पर उनका विग्रह वहाँ नहीं रहा।",
+     "bn": "ব্রাহ্মণেরা তাঁদের নদী পেরিয়ে কুলিয়ায় নিয়ে যান। সেখানে বটগাছের শিকড়ে আজও তাঁর পূজা হয়, কিন্তু তাঁর বিগ্রহ আর সেখানে নেই।"
+    },
+    "source": "vani-vaibhava"
+   },
+   {
+    "cite": "ndm-5-temple"
+   },
+   {
+    "cite": "ndm-5-return"
+   }
+  ],
+  "water": "flood",
+  "levels": [
+   0,
+   0.45,
+   0.8,
+   1,
+   1.1,
+   1.9,
+   2
+  ]
  },
  {
   "id": "guests",
@@ -699,31 +646,31 @@
   "block": "pl-lila",
   "two": true,
   "chapter": {
-   "en": "November 29, 2025",
-   "ru": "29 ноября 2025 года"
+   "en": "The evening before",
+   "ru": "Накануне"
   },
   "title": {
-   "en": "Kartik Chandra Prabhu and Ramanuja Prabhu on the eve of the finding",
-   "ru": "Картик Чандра Прабху и Рамануджа Прабху в Маяпуре накануне обретения"
+   "en": "The evening before Prauḍhā Māyā Devī was found, November 29, 2025",
+   "ru": "Вечер перед обретением Праудха Майи Деви, 29 ноября 2025 года"
   },
   "text": {
-   "en": "Māyāpur, Belpukur",
-   "ru": "Маяпур, Белпукур"
+   "en": "One day in Māyāpur: an evening with Madana Gopāla in Belpukur and a whisper on the dark road back.",
+   "ru": "Один день в Маяпуре: вечер у Мадана Гопала в Белпукуре и шёпот на тёмной обратной дороге."
   },
   "own": {
    "tab": {
-    "en": "The eve of the finding",
-    "ru": "Накануне обретения"
+    "en": "The evening before",
+    "ru": "Накануне"
    },
    "items": [
     {
      "title": {
-      "en": "The evening with Madana Gopāla in Belpukur, November 29, 2025",
-      "ru": "Вечер у Мадана Гопала в Белпукуре, 29 ноября 2025 года"
+      "en": "The evening with Madana Gopāla in Belpukur",
+      "ru": "Вечер у Мадана Гопала в Белпукуре"
      },
      "where": {
-      "en": "Māyāpur and Belpukur, November 29, 2025",
-      "ru": "Маяпур и Белпукур, 29 ноября 2025 года"
+      "en": "Māyāpur and Belpukur",
+      "ru": "Маяпур и Белпукур"
      },
      "text": {
       "en": "H.G. Kartik Chandra Prabhu and H.G. Ramanuja Prabhu, disciples of H.H. Śivarāma Swami, came to Māyāpur for one day. That evening Kartik Chandra Prabhu and Ramanuja Prabhu were in Belpukur with Madana Gopāla, the Deity of the family of Gaurāṅga Mahāprabhu.",
@@ -741,8 +688,8 @@
       "ru": "Шёпот под баньяном на дороге из Белпукура"
      },
      "where": {
-      "en": "Megher Char, the road from Belpukur, the evening of November 29, 2025",
-      "ru": "Мегхер-чар, дорога из Белпукура, вечер 29 ноября 2025 года"
+      "en": "Megher Char, the road from Belpukur",
+      "ru": "Мегхер-чар, дорога из Белпукура"
      },
      "text": {
       "en": "On the dark road Kartik Chandra Prabhu heard a whisper and braked under a banyan. The whisper was right at the ear, like a muffled mantra, and no one was there. A year later the name of that place became known: Megher Char, the land of clouds.",
@@ -771,14 +718,14 @@
   "block": "night",
   "clock": "3:07",
   "date": {
-   "en": "November 30, 2025",
-   "ru": "30 ноября 2025 года",
+   "en": "Verses in Bengali spoken in sleep, November 30, 2025",
+   "ru": "Стихи на бенгали, сказанные во сне, 30 ноября 2025 года",
    "hi": "30 नवंबर 2025",
    "bn": "30 নভেম্বর 2025"
   },
   "text": {
-   "en": "In the night Kartik Chandra Prabhu asleep, began to speak in Bengali verses never learned before. Ramanuja Prabhu pressed record.",
-   "ru": "Ночью Картик Чандра Прабху заговорил во сне на бенгали, стихами, которых не знал. Рамануджа Прабху включил запись.",
+   "en": "At 3:07 in the night Kartik Chandra Prabhu, asleep, began to speak in Bengali verses never learned before. Ramanuja Prabhu pressed record.",
+   "ru": "В 3:07 ночи Картик Чандра Прабху заговорил во сне на бенгали, стихами, которых не знал. Рамануджа Прабху включил запись.",
    "hi": "रात में कार्तिक चन्द्र प्रभु नींद में बोलने लगे, बंगला के ऐसे पद, जिन्हें वे कभी नहीं जानते थे। रामानुज प्रभु ने रिकॉर्डिंग चालू कर दी।",
    "bn": "রাতে কার্তিক চন্দ্র প্রভু ঘুমের মধ্যে কথা বলতে লাগলেন, এমন বাংলা পদে, যা তিনি কোনোদিন জানতেন না। রামানুজ প্রভু রেকর্ডিং চালু করলেন।"
   },
@@ -793,25 +740,80 @@
    {
     "sung": "Jei kuṇḍe Gaurācānd korilen snān, sei sthāne āche ek Ṭhākur Mohan",
     "deva": "जेइ कुण्डे गौरचन्द्र करिलेन स्नान, सेइ स्थाने आछे एक ठाकुर मोहन",
-    "en": "In the kuṇḍa where Gauracandra bathed, in that place there is Ṭhākura Mohana.",
-    "ru": "В той кунде, где омывался Гаурачандра, есть Тхакур Мохан.",
+    "en": "“In the kuṇḍa where Gauracandra bathed, in that place there is Ṭhākura Mohana.”",
+    "ru": "«В той кунде, где омывался Гаурачандра, есть Тхакур Мохан».",
     "hi": "जिस कुण्ड में गौरचन्द्र ने स्नान किया, उसी स्थान पर ठाकुर मोहन हैं।",
     "bn": "যেই কুণ্ডে গৌরচন্দ্র করিলেন স্নান, সেই স্থানে আছে এক ঠাকুর মোহন।"
    },
    {
-    "en": "Those whose hands rescue Them must at once establish eternal service.",
-    "ru": "Те, чьи руки спасут Их, должны сразу установить вечное служение.",
+    "en": "“Those whose hands rescue Them must at once establish eternal service.”",
+    "ru": "«Те, чьи руки спасут Их, должны сразу установить вечное служение».",
     "hi": "जिनके हाथ उन्हें निकालेंगे, उन्हें तुरन्त नित्य सेवा स्थापित करनी होगी।",
     "bn": "যাঁদের হাত তাঁদের উদ্ধার করবে, তাঁদের সঙ্গে সঙ্গে নিত্যসেবা স্থাপন করতে হবে।"
    },
    {
-    "en": "Whoever wishes to see this Deity will surely attain Kṛṣṇa.",
-    "ru": "Кто захочет увидеть это Божество, непременно обретёт Кришну.",
+    "en": "“Whoever wishes to see this Deity will surely attain Kṛṣṇa.”",
+    "ru": "«Кто захочет увидеть это Божество, непременно обретёт Кришну».",
     "hi": "जो इन श्रीविग्रह का दर्शन करना चाहेगा, वह निश्चय ही कृष्ण को पाएगा।",
     "bn": "যে এই বিগ্রহ দর্শন করতে চাইবে, সে নিশ্চয়ই কৃষ্ণকে লাভ করবে।"
    }
   ],
   "episode": 1
+ },
+ {
+  "id": "path",
+  "block": "map",
+  "map": "navadvipa",
+  "places": [
+   {
+    "id": "belpukur",
+    "name": {
+     "en": "Belpukur",
+     "ru": "Белпукур",
+     "hi": "बेलपुकुर",
+     "bn": "বেলপুকুর"
+    },
+    "at": [
+     0.505,
+     0.2529
+    ],
+    "top": [
+     0.5051,
+     0.2143
+    ],
+    "text": {
+     "en": "On the evening of November 29, 2025, Kartik Chandra Prabhu and Ramanuja Prabhu left Madana Gopāla in Belpukur.",
+     "ru": "Вечером 29 ноября 2025 года Картик Чандра Прабху и Рамануджа Прабху уехали из Белпукура от Мадана Гопала.",
+     "hi": "29 नवंबर 2025 की शाम कार्तिक चन्द्र प्रभु और रामानुज प्रभु बेलपुकुर में मदनगोपाल के पास से चले।",
+     "bn": "29 নভেম্বর 2025 সন্ধ্যায় কার্তিক চন্দ্র প্রভু ও রামানুজ প্রভু বেলপুকুরে মদনগোপালের কাছ থেকে রওনা হলেন।"
+    },
+    "cite": "ndm-16-7"
+   },
+   {
+    "id": "sridhara",
+    "name": {
+     "en": "The house of Kholāvecā Śrīdhara",
+     "ru": "Дом Кхолавечи Шридхара",
+     "hi": "खोलावेचा श्रीधर का घर",
+     "bn": "খোলাবেচা শ্রীধরের বাড়ি"
+    },
+    "at": [
+     0.655,
+     0.318
+    ],
+    "top": [
+     0.655,
+     0.305
+    ],
+    "text": {
+     "en": "On the morning of November 30, 2025, Kartik Chandra Prabhu and Ramanuja Prabhu came to the house of Kholāvecā Śrīdhara.",
+     "ru": "Утром 30 ноября 2025 года Картик Чандра Прабху и Рамануджа Прабху пришли к дому Кхолавечи Шридхара.",
+     "hi": "30 नवंबर 2025 की सुबह दोनों खोलावेचा श्रीधर के घर पहुँचे।",
+     "bn": "30 নভেম্বর 2025 সকালে দু’জনে খোলাবেচা শ্রীধরের বাড়িতে এলেন।"
+    },
+    "cite": "ndm-6-98"
+   }
+  ]
  },
  {
   "id": "dream",
@@ -887,23 +889,23 @@
    "ru": "Обретение Праудха Майи Деви и Тхакура Мохана у дома Кхолавечи Шридхара"
   },
   "text": {
-   "en": "The house of Kholāvecā Śrīdhara",
-   "ru": "Дом Кхолавечи Шридхара"
+   "en": "Kartik Chandra Prabhu and Ramanuja Prabhu brought Gaṅgā water to the house of Kholāvecā Śrīdhara, and there Prauḍhā Māyā Devī and Ṭhākura Mohana were found.",
+   "ru": "Картик Чандра Прабху и Рамануджа Прабху принесли воду Ганги к дому Кхолавечи Шридхара и обрели там Праудха Майю Деви и Тхакура Мохана."
   },
   "own": {
    "tab": {
-    "en": "The finding, November 30, 2025",
-    "ru": "Обретение, 30 ноября 2025 года"
+    "en": "The finding",
+    "ru": "Обретение"
    },
    "items": [
     {
      "title": {
-      "en": "The dream of a woman in a deep red sari, night of November 30, 2025",
-      "ru": "Сон о женщине в тёмно-красном сари в ночь на 30 ноября 2025 года"
+      "en": "The dream of a woman in a deep red sari",
+      "ru": "Сон о женщине в тёмно-красном сари"
      },
      "where": {
-      "en": "the night of November 30, 2025, after the verses",
-      "ru": "ночь 30 ноября 2025 года, после стихов"
+      "en": "Night, after the verses",
+      "ru": "Ночь, после стихов"
      },
      "text": {
       "en": "After the verses came a dream: by a huge tree a woman in a deep red sari was rising from the water. In the dream these words were heard: “Give me Gaṅgā water. Rescue me.”",
@@ -921,12 +923,12 @@
       "ru": "Картик Чандра Прабху и Рамануджа Прабху несут воду Ганги"
      },
      "where": {
-      "en": "the house of Kholāvecā Śrīdhara, the morning of November 30, 2025",
-      "ru": "дом Кхолавечи Шридхара, утро 30 ноября 2025 года"
+      "en": "The house of Kholāvecā Śrīdhara, morning",
+      "ru": "Дом Кхолавечи Шридхара, утро"
      },
      "text": {
-      "en": "In the morning Kartik Chandra Prabhu and Ramanuja Prabhu took Gaṅgā water for an offering and came to the house of Kholāvecā Śrīdhara. Five years earlier Kartik Chandra Prabhu and Ramanuja Prabhu had sat there chanting, and a woman of about ninety, bent to the ground, came out of the forest and began to sweep. The woman said: “A huge snake is protecting someone here”; these words had been forgotten.",
-      "ru": "Утром Картик Чандра Прабху и Рамануджа Прабху набрали воды Ганги для предложения и пришли к дому Кхолавечи Шридхара. За пять лет до этого Картик Чандра Прабху и Рамануджа Прабху повторяли там мантру, и из леса вышла женщина лет девяноста, согнутая до земли, и стала подметать. Женщина сказала: «Здесь огромная змея кого-то охраняет»; эти слова забылись."
+      "en": "In the morning Kartik Chandra Prabhu and Ramanuja Prabhu took Gaṅgā water for an offering and came to the house of Kholāvecā Śrīdhara. Five years earlier Kartik Chandra Prabhu and Ramanuja Prabhu had sat there chanting, and a woman of about ninety, bent to the ground, came out of the forest and began to sweep. The woman said: “A huge snake is protecting someone here.” These words had been forgotten.",
+      "ru": "Утром Картик Чандра Прабху и Рамануджа Прабху набрали воды Ганги для предложения и пришли к дому Кхолавечи Шридхара. За пять лет до этого Картик Чандра Прабху и Рамануджа Прабху повторяли там мантру, и из леса вышла женщина лет девяноста, согнутая до земли, и стала подметать. Женщина сказала: «Здесь огромная змея кого-то охраняет». Эти слова забылись."
      },
      "ref": {
       "en": "the account of Kartik Chandra Prabhu and Ramanuja Prabhu at Mahābhāva Dhāma, December 20, 2026",
@@ -936,16 +938,16 @@
     },
     {
      "title": {
-      "en": "Prauḍhā Māyā Devī is found tied to an iron box",
-      "ru": "Праудха Майя Деви найдена привязанной к железному ящику"
+      "en": "Prauḍhā Māyā Devī appears by the house of Kholāvecā Śrīdhara, November 30, 2025",
+      "ru": "Праудха Майя Деви явилась у дома Кхолавечи Шридхара, 30 ноября 2025 года"
      },
      "where": {
-      "en": "the thicket by the house of Kholāvecā Śrīdhara, the morning of November 30, 2025",
-      "ru": "заросли у дома Кхолавечи Шридхара, утро 30 ноября 2025 года"
+      "en": "The thicket by the house of Kholāvecā Śrīdhara",
+      "ru": "Заросли у дома Кхолавечи Шридхара"
      },
      "text": {
-      "en": "A black Devī was tied to an iron box with wire. Kartik Chandra Prabhu touched the box, and everything went dark. The farmer heard that the Devī would be taken to a temple, and froze like a statue.",
-      "ru": "К железному ящику проволокой была привязана чёрная Деви. Картик Чандра Прабху коснулся ящика, и всё потемнело. Крестьянин, услышав, что Деви отнесут в храм, застыл, как статуя."
+      "en": "In the thicket Kartik Chandra Prabhu and Ramanuja Prabhu saw the black Devī; a wire held Her by an iron box. Kartik Chandra Prabhu touched the box, and everything went dark. The farmer heard that Prauḍhā Māyā Devī would be taken to a temple, and froze like a statue.",
+      "ru": "В зарослях Картик Чандра Прабху и Рамануджа Прабху увидели чёрную Деви: проволока держала Её у железного ящика. Картик Чандра Прабху коснулся ящика, и всё потемнело. Крестьянин, услышав, что Праудха Майю Деви отнесут в храм, застыл, как статуя."
      },
      "ref": {
       "en": "the account of Kartik Chandra Prabhu and Ramanuja Prabhu at Mahābhāva Dhāma, December 20, 2026",
@@ -960,46 +962,22 @@
     },
     {
      "title": {
-      "en": "In the iron box Ṭhākura Mohana, of whom the verses spoke, is found",
-      "ru": "В железном ящике найден Тхакур Мохан, о котором говорили стихи"
+      "en": "Ṭhākura Mohana, of whom the verses spoke, is found there too",
+      "ru": "Тхакур Мохан, о Котором говорили стихи, обретён там же"
      },
      "where": {
-      "en": "the thicket by the house of Kholāvecā Śrīdhara, November 30, 2025",
-      "ru": "заросли у дома Кхолавечи Шридхара, 30 ноября 2025 года"
+      "en": "The thicket by the house of Kholāvecā Śrīdhara",
+      "ru": "Заросли у дома Кхолавечи Шридхара"
      },
      "text": {
-      "en": "The wire broke in the hands, and the box was turning to powder. Inside was Ṭhākura Mohana with a laḍḍu in each hand; this form of Gopāla is worshiped almost nowhere. Sweets offered to Ṭhākura Mohana are sometimes found beside the plate: Ṭhākura Mohana throws the offering out.",
-      "ru": "Проволока ломалась в руках, ящик превращался в порошок. Внутри был Тхакур Мохан с ладду в обеих руках; такому образу Гопала почти нигде не поклоняются. Сладости, предложенные Тхакуру Мохану, иногда находят рядом с тарелкой: Тхакур Мохан выбрасывает предложенное."
+      "en": "The wire broke in the hands, and the box was turning to powder. Inside was Ṭhākura Mohana with a laḍḍu in each hand. This form of Gopāla is worshiped almost nowhere. Sometimes Ṭhākura Mohana does not accept the sweets that are offered: they are found beside the plate.",
+      "ru": "Проволока ломалась в руках, ящик рассыпался в порошок. Внутри был Тхакур Мохан с ладду в обеих руках. Такому образу Гопала почти нигде не поклоняются. Иногда Тхакур Мохан не принимает предложенные сладости: их находят рядом с тарелкой."
      },
      "ref": {
       "en": "the account of Kartik Chandra Prabhu and Ramanuja Prabhu at Mahābhāva Dhāma, December 20, 2026",
       "ru": "рассказ Картик Чандры Прабху и Рамануджи Прабху в Махабхава Дхаме, 20 декабря 2026 года"
      },
      "read": "sources"
-    },
-    {
-     "title": {
-      "en": "Jananivāsa Prabhu says: ‘This is Prauḍhā Māyā Devī’",
-      "ru": "Джананивас Прабху говорит: «Это Праудха Майя Деви»"
-     },
-     "where": {
-      "en": "Māyāpur, November 30, 2025",
-      "ru": "Маяпур, 30 ноября 2025 года"
-     },
-     "text": {
-      "en": "The head pūjārī of Māyāpur, H.G. Jananivāsa Prabhu, looked at the Devī for a long time in silence and then asked to open the fifth chapter of Śrī Navadvīpa-dhāma-māhātmya. Jananivāsa Prabhu and many devotees had asked Prauḍhā Māyā Devī to appear now: in the temple a clay form and a yantra were made and a yajña was held, calling Prauḍhā Māyā Devī.",
-      "ru": "Главный пуджари Маяпура, Е.М. Джананивас Прабху, долго молча смотрел на Деви, а потом попросил открыть пятую главу «Шри Навадвипа-дхама-махатмьи». Джананивас Прабху и многие преданные просили Праудха Майю Деви явиться сейчас: в храме сделали глиняную форму и янтру и провели ягью, призывая Праудха Майю Деви."
-     },
-     "ref": {
-      "en": "the account of Kartik Chandra Prabhu and Ramanuja Prabhu at Mahābhāva Dhāma, December 20, 2026",
-      "ru": "рассказ Картик Чандры Прабху и Рамануджи Прабху в Махабхава Дхаме, 20 декабря 2026 года"
-     },
-     "read": "sources",
-     "media": "jananivasa",
-     "cap": {
-      "en": "Jananivāsa Prabhu in Māyāpur, November 30, 2025",
-      "ru": "Джананивас Прабху в Маяпуре, 30 ноября 2025 года"
-     }
     }
    ],
    "toScene": {
@@ -1007,61 +985,6 @@
     "ru": "К сцене"
    }
   }
- },
- {
-  "id": "path",
-  "block": "map",
-  "map": "navadvipa",
-  "places": [
-   {
-    "id": "belpukur",
-    "name": {
-     "en": "Belpukur",
-     "ru": "Белпукур",
-     "hi": "बेलपुकुर",
-     "bn": "বেলপুকুর"
-    },
-    "at": [
-     0.505,
-     0.2529
-    ],
-    "top": [
-     0.5051,
-     0.2143
-    ],
-    "text": {
-     "en": "On the evening of November 29, 2025, Kartik Chandra Prabhu and Ramanuja Prabhu left Madana Gopāla in Belpukur.",
-     "ru": "Вечером 29 ноября 2025 года Картик Чандра Прабху и Рамануджа Прабху уехали из Белпукура от Мадана Гопала.",
-     "hi": "29 नवंबर 2025 की शाम कार्तिक चन्द्र प्रभु और रामानुज प्रभु बेलपुकुर में मदनगोपाल के पास से चले।",
-     "bn": "29 নভেম্বর 2025 সন্ধ্যায় কার্তিক চন্দ্র প্রভু ও রামানুজ প্রভু বেলপুকুরে মদনগোপালের কাছ থেকে রওনা হলেন।"
-    },
-    "cite": "ndm-16-7"
-   },
-   {
-    "id": "sridhara",
-    "name": {
-     "en": "The house of Kholāvecā Śrīdhara",
-     "ru": "Дом Кхолавечи Шридхара",
-     "hi": "खोलावेचा श्रीधर का घर",
-     "bn": "খোলাবেচা শ্রীধরের বাড়ি"
-    },
-    "at": [
-     0.655,
-     0.318
-    ],
-    "top": [
-     0.655,
-     0.305
-    ],
-    "text": {
-     "en": "On the morning of November 30, 2025, Kartik Chandra Prabhu and Ramanuja Prabhu came to the house of Kholāvecā Śrīdhara.",
-     "ru": "Утром 30 ноября 2025 года Картик Чандра Прабху и Рамануджа Прабху пришли к дому Кхолавечи Шридхара.",
-     "hi": "30 नवंबर 2025 की सुबह दोनों खोलावेचा श्रीधर के घर पहुँचे।",
-     "bn": "30 নভেম্বর 2025 সকালে দু’জনে খোলাবেচা শ্রীধরের বাড়িতে এলেন।"
-    },
-    "cite": "ndm-6-98"
-   }
-  ]
  },
  {
   "id": "place",
@@ -1094,8 +1017,8 @@
   "two": true,
   "clip": "finding",
   "title": {
-   "en": "The iron box in the thicket by the house of Kholāvecā Śrīdhara",
-   "ru": "Железный ящик в зарослях у дома Кхолавечи Шридхара"
+   "en": "The place by the house of Kholāvecā Śrīdhara where Prauḍhā Māyā Devī appeared",
+   "ru": "Место у дома Кхолавечи Шридхара, где явилась Праудха Майя Деви"
   },
   "text": {
    "en": "At this place it became heavy, silent and cold. The box lay in an untouched thicket, half in the ground.",
@@ -1192,6 +1115,55 @@
    "ru": "На первом снимке Тхакур Мохан в руках Джананиваса Прабху."
   },
   "episode": 4
+ },
+ {
+  "id": "naming",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "November 30, 2025",
+   "ru": "30 ноября 2025 года"
+  },
+  "title": {
+   "en": "Jananivāsa Prabhu recognizes Prauḍhā Māyā Devī",
+   "ru": "Джананивас Прабху узнаёт Праудха Майю Деви"
+  },
+  "text": {
+   "en": "Jananivāsa Prabhu and many devotees had long prayed for Prauḍhā Māyā Devī to come. In the temple a clay form and a yantra were made and a yajña was held.",
+   "ru": "Джананивас Прабху и многие преданные давно молились о приходе Праудха Майи Деви. В храме сделали глиняную форму и янтру и провели ягью."
+  },
+  "own": {
+   "items": [
+    {
+     "title": {
+      "en": "Jananivāsa Prabhu says: ‘This is Prauḍhā Māyā Devī’",
+      "ru": "Джананивас Прабху говорит: «Это Праудха Майя Деви»"
+     },
+     "where": {
+      "en": "Māyāpur",
+      "ru": "Маяпур"
+     },
+     "text": {
+      "en": "The head pūjārī of Māyāpur, H.G. Jananivāsa Prabhu, looked at the Devī for a long time in silence and then asked to open the fifth chapter of Śrī Navadvīpa-dhāma-māhātmya.",
+      "ru": "Главный пуджари Маяпура, Е.М. Джананивас Прабху, долго молча смотрел на Деви, а потом попросил открыть пятую главу «Шри Навадвипа-дхама-махатмьи»."
+     },
+     "ref": {
+      "en": "the account of Kartik Chandra Prabhu and Ramanuja Prabhu at Mahābhāva Dhāma, December 20, 2026",
+      "ru": "рассказ Картик Чандры Прабху и Рамануджи Прабху в Махабхава Дхаме, 20 декабря 2026 года"
+     },
+     "read": "sources",
+     "media": "jananivasa",
+     "cap": {
+      "en": "Jananivāsa Prabhu in Māyāpur, November 30, 2025",
+      "ru": "Джананивас Прабху в Маяпуре, 30 ноября 2025 года"
+     }
+    }
+   ],
+   "toScene": {
+    "en": "See the scene",
+    "ru": "К сцене"
+   }
+  }
  },
  {
   "id": "sweets",
@@ -1391,13 +1363,13 @@
    "ru": "Первое омовение Праудха Майи Деви и шила Вриддха Шивы"
   },
   "text": {
-   "en": "Calcutta",
-   "ru": "Калькутта"
+   "en": "The water of the first bath turned white and red. Six weeks later the śilā of Vṛddha Śiva appeared in the vessel with this water.",
+   "ru": "Вода первого омовения стала белой и алой. Через шесть недель в сосуде с этой водой явилась шила Вриддха Шивы."
   },
   "own": {
    "tab": {
-    "en": "The śilā of Vṛddha Śiva, 2026",
-    "ru": "Шила Вриддха Шивы, 2026 год"
+    "en": "The śilā of Vṛddha Śiva",
+    "ru": "Шила Вриддха Шивы"
    },
    "items": [
     {
@@ -1410,8 +1382,8 @@
       "ru": "Калькутта, 6 декабря 2025 года"
      },
      "text": {
-      "en": "At the first bath the Gaṅgā water turned white as milk, and where it touched the body of Prauḍhā Māyā Devī, it became red. Kartik Chandra Prabhu lost consciousness and was uttering mantras. The recording was sent to the spiritual master; the answer was: this is a bīja-mantra and a gāyatrī-mantra.",
-      "ru": "При первом омовении вода Ганги стала белой, как молоко, а там, где вода касалась тела Праудха Майи Деви, алой. Картик Чандра Прабху потерял сознание и произносил мантры. Запись послали духовному учителю; в ответе сказано: это биджа-мантра и гаятри-мантра."
+      "en": "At the first bath the Gaṅgā water turned white as milk, and where it touched the body of Prauḍhā Māyā Devī, it became red. Kartik Chandra Prabhu lost consciousness and was uttering mantras. The recording was sent to the spiritual master. The answer was: this is a bīja-mantra and a gāyatrī-mantra.",
+      "ru": "При первом омовении вода Ганги стала белой, как молоко, а там, где вода касалась тела Праудха Майи Деви, алой. Картик Чандра Прабху потерял сознание и произносил мантры. Запись послали духовному учителю. Ответ был: это биджа-мантра и гаятри-мантра."
      },
      "ref": {
       "en": "the account of Kartik Chandra Prabhu and Ramanuja Prabhu at Mahābhāva Dhāma, December 20, 2026",
@@ -1425,8 +1397,8 @@
       "ru": "Сосуд с водой омовения Праудха Майи Деви вспыхнул 18 января 2026 года"
      },
      "where": {
-      "en": "the night of the new moon, January 18, 2026",
-      "ru": "ночь новолуния, 18 января 2026 года"
+      "en": "The night of the new moon",
+      "ru": "Ночь новолуния"
      },
      "text": {
       "en": "The vessel held the water that flowed from the body of Prauḍhā Māyā Devī and the cloth Prauḍhā Māyā Devī wore that day. Held to the ear, the vessel gives the sound of water boiling. On the night of the new moon the vessel burst into flame.",
@@ -1440,27 +1412,22 @@
     },
     {
      "title": {
-      "en": "The śilā of Vṛddha Śiva is found in the water after the flame",
-      "ru": "Шила Вриддха Шивы найдена в воде наутро после вспышки"
+      "en": "The śilā of Vṛddha Śiva appears in the water on the morning after the flame",
+      "ru": "Шила Вриддха Шивы явилась в воде наутро после вспышки"
      },
      "where": {
-      "en": "the morning after the new-moon night of January 18, 2026",
-      "ru": "утро после ночи новолуния 18 января 2026 года"
+      "en": "The morning after the night of the new moon",
+      "ru": "Утро после ночи новолуния"
      },
      "text": {
-      "en": "In the morning a śilā lay in the water. H.G. Savyasācī Prabhu and senior Vaiṣṇavas at once recognized in the śilā Lord Śiva, who came from the fire. The śilā was black; now the śilā is red.",
-      "ru": "Наутро в воде лежала шила. Е.М. Савьясачи Прабху и старшие вайшнавы сразу узнали в шиле Господа Шиву, явившегося из огня. Шила была чёрной; теперь шила красная."
+      "en": "In the morning a śilā lay in the water. H.G. Savyasācī Prabhu and senior Vaiṣṇavas at once recognized in the śilā Lord Śiva, who came from the fire. That morning the śilā was black; now the śilā is red.",
+      "ru": "Наутро в воде лежала шила. Е.М. Савьясачи Прабху и старшие вайшнавы сразу узнали в шиле Господа Шиву, явившегося из огня. В то утро шила была чёрной, теперь шила красная."
      },
      "ref": {
       "en": "the account of Kartik Chandra Prabhu and Ramanuja Prabhu at Mahābhāva Dhāma, December 20, 2026",
       "ru": "рассказ Картик Чандры Прабху и Рамануджи Прабху в Махабхава Дхаме, 20 декабря 2026 года"
      },
-     "read": "sources",
-     "media": "shila",
-     "cap": {
-      "en": "The śilā of Vṛddha Śiva today",
-      "ru": "Шила Вриддха Шивы сегодня"
-     }
+     "read": "sources"
     }
    ],
    "toScene": {
@@ -1502,23 +1469,22 @@
   "clip": "fire",
   "tall": true,
   "title": {
-   "en": "The flame in the vessel with the bath water: recorded January 18, 2026",
-   "ru": "Вспышка в сосуде с водой омовения: запись 18 января 2026 года"
+   "en": "The flame in the vessel with the water of Prauḍhā Māyā Devī’s bath",
+   "ru": "Вспышка в сосуде с водой омовения Праудха Майи Деви"
   },
   "text": {
    "en": "There was a sound like a clap, and nothing was burnt.",
    "ru": "Раздался хлопок, но ничего не сгорело."
   },
   "note": {
-   "en": "The recording is on the phone",
-   "ru": "Запись идёт на экране телефона"
+   "en": "Recorded on January 18, 2026",
+   "ru": "Запись 18 января 2026 года"
   },
   "episode": 7
  },
  {
   "id": "birth",
   "block": "birth",
-  "old": true,
   "clip": "birth",
   "media": "shila"
  },
@@ -1610,8 +1576,8 @@
    "ru": "Рассказ Картик Чандры Прабху и Рамануджи Прабху в Махабхава Дхаме"
   },
   "text": {
-   "en": "The devotees heard of the finding of Prauḍhā Māyā Devī from the participants themselves. The series of nine episodes was filmed from these words.",
-   "ru": "Об обретении Праудха Майи Деви преданным рассказали сами участники событий. С этих слов снят сериал из девяти серий."
+   "en": "The disciples of H.H. Śivarāma Swami themselves told the devotees how Prauḍhā Māyā Devī and Vṛddha Śiva returned.",
+   "ru": "Ученики Е.С. Шиварамы Свами Махараджа сами рассказали преданным, как вернулись Праудха Майя Деви и Вриддха Шива."
   },
   "episode": 8,
   "own": {
@@ -1626,16 +1592,14 @@
   "block": "pl-wave",
   "two": true,
   "chapter": {
-   "en": "In the unprecedented wave",
-   "ru": "В беспрецедентной волне"
+   "en": "From the prophecy to our days",
+   "ru": "От предсказания до наших дней"
   },
   "title": {
-   "en": "Prauḍhā Māyā Devī and Vṛddha Śiva: from the prophecy to our days",
-   "ru": "Путь Праудха Майи Деви и Вриддха Шивы от предсказания до наших дней"
+   "en": "Prauḍhā Māyā Devī and Vṛddha Śiva in the unprecedented wave of Gaurāṅga Līlā",
+   "ru": "Праудха Майя Деви и Вриддха Шива в беспрецедентной волне Гауранга Лилы"
   },
-  "cites": [
-   "ndm-5-temple"
-  ],
+  "cites": [],
   "own": {
    "tab": {
     "en": "Unprecedented wave",
@@ -1648,10 +1612,9 @@
       "ru": "Записано"
      },
      "text": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura wrote down the words of Nityānanda Prabhu in Śrī Navadvīpa-dhāma-māhātmya; these words also speak of a temple in Māyāpur.",
-      "ru": "Шрила Бхактивинода Тхакур записал слова Нитьянанды Прабху в «Шри Навадвипа-дхама-махатмье»; в этих словах сказано и о храме в Маяпуре."
-     },
-     "cite": "ndm-5-temple"
+      "en": "Śrīla Bhaktivinoda Ṭhākura wrote down the prophecy of Nityānanda Prabhu in Śrī Navadvīpa-dhāma-māhātmya: a wonderful temple will manifest in Māyāpur, and the guardians of the dhāma will return.",
+      "ru": "Шрила Бхактивинода Тхакур записал предсказание Нитьянанды Прабху в «Шри Навадвипа-дхама-махатмье»: в Маяпуре проявится удивительный храм, и хранители дхамы вернутся."
+     }
     },
     {
      "label": {
@@ -1662,6 +1625,17 @@
       "en": "Prauḍhā Māyā Devī was found by the house of Kholāvecā Śrīdhara.",
       "ru": "Праудха Майя Деви обретена у дома Кхолавечи Шридхара."
      }
+    },
+    {
+     "label": {
+      "en": "December 2026",
+      "ru": "Декабрь 2026 года"
+     },
+     "text": {
+      "en": "The first kīrtana was held in Māyāpur with the prayer that Prauḍhā Māyā Devī return to Māyāpur, to Her mandira.",
+      "ru": "В Маяпуре прошёл первый киртан с молитвой о том, чтобы Праудха Майя Деви вернулась в Маяпур, в Свой мандир."
+     },
+     "dasa": true
     },
     {
      "text": {
@@ -1694,14 +1668,14 @@
   ],
   "own": {
    "tab": {
-    "en": "Ties with other personalities",
-    "ru": "Связи с другими личностями"
+    "en": "Ties",
+    "ru": "Связи"
    },
    "items": [
     {
      "kind": {
-      "en": "Prauḍhā Māyā Devī serves Gaurāṅga Mahāprabhu",
-      "ru": "Праудха Майя Деви служит Гауранге Махапрабху"
+      "en": "Whom Prauḍhā Māyā Devī serves",
+      "ru": "Кому служит Праудха Майя Деви"
      },
      "name": {
       "en": "Gaurāṅga Mahāprabhu",
@@ -1712,8 +1686,8 @@
     },
     {
      "kind": {
-      "en": "Spoke of Lord Śiva in Harihara-kṣetra",
-      "ru": "Рассказал о Господе Шиве в Харихара-кшетре"
+      "en": "Tells how Lord Śiva glorifies Gaurāṅga Mahāprabhu",
+      "ru": "Рассказывает, как Господь Шива прославляет Гаурангу Махапрабху"
      },
      "name": {
       "en": "Nityānanda Prabhu",
@@ -1724,8 +1698,8 @@
     },
     {
      "kind": {
-      "en": "Asked Nityānanda Prabhu where Vṛddha Śiva and Prauḍhā Māyā would go during the flood",
-      "ru": "Спросил Нитьянанду Прабху, куда пойдут Вриддха Шива и Праудха Майя во время потопа"
+      "en": "Heard the prophecy of the return from Nityānanda Prabhu",
+      "ru": "Услышал предсказание о возвращении от Нитьянанды Прабху"
      },
      "name": {
       "en": "Śrīla Jīva Gosvāmī",
@@ -1736,8 +1710,8 @@
     },
     {
      "kind": {
-      "en": "Prays for the mercy of Vṛddha Śiva, the protector of the dhāma",
-      "ru": "Просит милости у Вриддха Шивы, защитника дхамы"
+      "en": "Prays to Vṛddha Śiva for mercy",
+      "ru": "Молит Вриддха Шиву о милости"
      },
      "name": {
       "en": "Śrīla Bhaktivinoda Ṭhākura",
@@ -1748,8 +1722,8 @@
     },
     {
      "kind": {
-      "en": "Explains why a Vaiṣṇava offers respect to Māyā",
-      "ru": "Объясняет, почему вайшнав оказывает Майе почтение"
+      "en": "Teaches respect for Māyā",
+      "ru": "Учит почитать Майю"
      },
      "name": {
       "en": "Śrīla Prabhupāda",
@@ -1842,8 +1816,8 @@
   },
   "own": {
    "tab": {
-    "en": "The series on the finding",
-    "ru": "Сериал об обретении"
+    "en": "The series",
+    "ru": "Сериал"
    }
   }
  },
