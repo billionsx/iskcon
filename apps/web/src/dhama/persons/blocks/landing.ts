@@ -8,6 +8,10 @@ import namesList from "../names.json";
 import placesData from "../places.json";
 import peopleData from "../people.json";
 import gcalMayapur from "../../../../public/data/gcal/mayapur-india.json";
+import mapRamananda from "../content/ramananda-raya/map.json";
+import mapBhaktisiddhanta from "../content/bhaktisiddhanta/map.json";
+import mapGaurakishora from "../content/gaurakishora-dasa-babaji/map.json";
+import mapJagannatha from "../content/jagannatha-dasa-babaji/map.json";
 import type { Words } from "../heads";
 import { by, esc, flat, go as toVerse, picture, quoted, set, sourced, sourcedFree, verse, verseId, w, widthsOf, type Block, type Ctx, type Scene } from "../kit";
 import { near } from "../../langs";
@@ -105,20 +109,38 @@ const chain = (c: Ctx, s: Scene): string => { const o = s.own?.line as { me: str
 /** Подробности по нажатию: плюс раскрывает стихи целиком. */
 const more = (c: Ctx, keys: string[], label?: Words) => (keys.length ? `<details class="pl-more"><summary><span>${label ? w(c, label) : say(c, UI.more)}</span><i aria-hidden="true"></i></summary><div>${keys.map((k) => verse(c, k)).join("")}</div></details>` : "");
 
-interface Stop { name: Words; at: [number, number]; text: Words; cite: string; now?: Words; map?: string }
+/** Остановка пути. at: долгота и широта из данных сайта; без них место стоит в списке без точки на карте. year: когда (в сцене с датами); place: запись места в ../places.json, имя открывает её окно;
+    cite: источник из sources.json; ref и read: источник своей строкой, ведёт в раздел чтения страницы, как у лилы. */
+interface Stop { name: Words; at?: [number, number]; year?: Words; place?: string; text: Words; cite?: string; ref?: Words; read?: string; now?: Words; map?: string }
 export interface MapData { w: number; h: number; box: number[]; k: number; land: string; rivers: string }
+/** Точки остановок на карте. Остановка без координат точки не имеет. Остановки ближе NEAR единиц холста друг к другу (Навадвипа и Маяпур на карте страны) стоят одной точкой:
+    host называет остановку, чья это точка. Линия идёт по порядку остановок от точки к точке и стоит только там, где порядок известен. */
+const NEAR = 16;
 const plot = (m: MapData, stops: Stop[]) => {
-  const [W, , , N] = m.box, sc = m.w / ((m.box[2] - W) * m.k), pts = stops.map((x) => [(x.at[0] - W) * m.k * sc, (N - x.at[1]) * sc]);
-  const line = pts.slice(1).map((p, i) => { const a = pts[i], mx = (a[0] + p[0]) / 2, my = (a[1] + p[1]) / 2 - Math.hypot(p[0] - a[0], p[1] - a[1]) * .18; return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`; }).join("");
-  return { pts, line };
+  const [W, , , N] = m.box, sc = m.w / ((m.box[2] - W) * m.k), pts = stops.map((x) => (x.at ? [(x.at[0] - W) * m.k * sc, (N - x.at[1]) * sc] : null));
+  const host = pts.map((p, i) => { if (!p) return -1; const j = pts.findIndex((q, k) => k < i && !!q && Math.hypot(q[0] - p[0], q[1] - p[1]) < NEAR); return j < 0 ? i : j; });
+  const way = host.filter((h, i) => h >= 0 && h !== host.slice(0, i).reverse().find((x) => x >= 0)).map((h) => pts[h]!);
+  const line = way.slice(1).map((p, i) => { const a = way[i], mx = (a[0] + p[0]) / 2, my = (a[1] + p[1]) / 2 - Math.hypot(p[0] - a[0], p[1] - a[1]) * .18; return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`; }).join("");
+  return { pts, host, line };
 };
-const chart = (m: MapData, stops: Stop[], label: string, r = 7) => { const { pts, line } = plot(m, stops); return `<svg viewBox="0 0 ${m.w} ${m.h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}"><path class="pl-land" d="${m.land}"/><path class="pl-river" d="${m.rivers}"/>${line ? `<path class="pl-route" d="${line}" pathLength="1"/>` : ""}${pts.map((p) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"/>`).join("")}</svg>`; };
+/** keep: круг стоит у каждой остановки, и у той, что без своей точки (нулевой): движение карты считает круги и подписи по номеру остановки (../landing.client.js). */
+const chart = (m: MapData, stops: Stop[], label: string, r = 7, keep = false, route = true) => { const { pts, host, line: way } = plot(m, stops), line = route ? way : ""; return `<svg viewBox="0 0 ${m.w} ${m.h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}"><path class="pl-land" d="${m.land}"/><path class="pl-river" d="${m.rivers}"/>${line ? `<path class="pl-route" d="${line}" pathLength="1"/>` : ""}${pts.map((p, i) => (p && host[i] === i ? `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"/>` : keep ? `<circle r="0"/>` : "")).join("")}</svg>`; };
 
-/** Путь на настоящей карте: суша и река из открытых данных, остановки по порядку. Линия стоит только там, где порядок известен. */
+/** «Путь», один блок на все лендинги (pl-path): карта области из открытых данных (content/<личность>/map.json, пишет tools/dhama/person_map.py), на ней подписанные места, под ней остановки по порядку,
+    каждая со своим временем и источником. Линия соединяет остановки там, где это путь личности; own.route: false оставляет точки без линии (места служения по годам, а не дорога). Место с записью в places.json открывает своё окно; место без записи стоит словом. Место без координат в данных сайта стоит в списке без точки на карте. */
 export const pathBlock = (m: MapData): Block => (c, s) => {
-  const stops = (s.own?.stops ?? []) as Stop[], { pts } = plot(m, stops);
-  return `<div class="wrap">${head(c, s)}</div><div class="pl-trip" data-pin style="--n:${stops.length}"><div class="pl-trip-in"><figure class="pl-map rise" style="--ar:${(m.w / m.h).toFixed(4)}">${chart(m, stops, s.title![c.lang])}${pts.map((p, i) => `<b class="pl-pin${p[0] > m.w * .62 ? " left" : ""}" style="left:${(p[0] / m.w * 100).toFixed(2)}%;top:${(p[1] / m.h * 100).toFixed(2)}%">${w(c, stops[i].name)}</b>`).join("")}${((s.own?.labels ?? []) as { name: Words; x: number; y: number }[]).map((l) => `<span class="pl-geo" style="left:${l.x}%;top:${l.y}%">${w(c, l.name)}</span>`).join("")}</figure><div class="wrap pl-under"><ol class="pl-stops">${stops.map((x, i) => `<li class="rise"><span class="pl-n">${i + 1}</span><h3>${w(c, x.name)}</h3><p>${w(c, x.text)}</p>${x.now ? `<p class="pl-now">${w(c, x.now)}</p>` : ""}${x.map ? `<p class="pl-links"><a href="${x.map}" target="_blank" rel="noopener">${w(c, s.own!.mapLabel as Words)}</a></p>` : ""}${ref(c, x.cite)}</li>`).join("")}</ol></div></div></div>`;
+  const stops = (s.own?.stops ?? []) as Stop[], { pts, host } = plot(m, stops), says = s.own?.versesLabel as Words | undefined;
+  const name = (x: Stop) => (x.place && PLACES[x.place] ? `<a class="pl-nm pl-place" href="#${x.place}" data-place="${x.place}" aria-haspopup="dialog">${w(c, x.name)}</a>` : w(c, x.name));
+  const many = (i: number) => host.filter((h) => h === i).length > 1;
+  /* две точки рядом по высоте: подпись северной стоит над точкой, южной под точкой; у точки с несколькими местами подпись длиннее, ей нужно больше места */
+  const lift = (p: number[], i: number) => { const k = pts.findIndex((o, j) => !!o && j !== i && host[j] === j && Math.abs(o[0] - p[0]) < 250 && Math.abs(o[1] - p[1]) < (many(i) || many(j) ? 70 : 45)); return k < 0 ? "" : p[1] < pts[k]![1] ? " up" : " down"; };
+  const pin = (p: number[] | null, i: number) => (p && host[i] === i ? `<b class="pl-pin${p[0] > m.w * .62 ? " left" : ""}${lift(p, i)}" style="left:${(p[0] / m.w * 100).toFixed(2)}%;top:${(p[1] / m.h * 100).toFixed(2)}%">${[...new Set(stops.filter((_, k) => host[k] === i).map((x) => w(c, x.name)))].join(" · ")}</b>` : `<b class="pl-pin" hidden></b>`);
+  const src = (x: Stop) => (x.cite ? ref(c, x.cite) : x.ref ? `<p class="pl-links"><a href="#read-${(x.read ?? "sources").replace("/", "-")}" data-open>${says ? `${w(c, says)}: ` : ""}${w(c, x.ref)}</a></p>` : "");
+  return `<div class="wrap">${head(c, s)}</div><div class="pl-trip${stops.length > 6 ? " pl-many" : ""}" data-pin style="--n:${stops.length}"><div class="pl-trip-in"><figure class="pl-map rise" style="--ar:${(m.w / m.h).toFixed(4)}">${chart(m, stops, s.title![c.lang], 7, true, s.own?.route !== false)}${pts.map(pin).join("")}${((s.own?.labels ?? []) as { name: Words; x: number; y: number }[]).map((l) => `<span class="pl-geo" style="left:${l.x}%;top:${l.y}%">${w(c, l.name)}</span>`).join("")}</figure><div class="wrap pl-under"><ol class="pl-stops">${stops.map((x, i) => `<li class="rise"><span class="pl-n">${i + 1}</span>${x.year ? `<p class="pl-when">${w(c, x.year)}</p>` : ""}<h3>${name(x)}</h3><p>${w(c, x.text)}</p>${x.now ? `<p class="pl-now">${w(c, x.now)}</p>` : ""}${x.map ? `<p class="pl-links"><a href="${x.map}" target="_blank" rel="noopener">${w(c, s.own!.mapLabel as Words)}</a></p>` : ""}${src(x)}</li>`).join("")}</ol></div></div></div>`;
 };
+
+/** Карты путей по личностям: у каждой свой масштаб, рамка задана жизнью личности. */
+const MAPS: Record<string, MapData> = { "ramananda-raya": mapRamananda as MapData, bhaktisiddhanta: mapBhaktisiddhanta as MapData, "gaurakishora-dasa-babaji": mapGaurakishora as MapData, "jagannatha-dasa-babaji": mapJagannatha as MapData };
 
 interface Card { kind: "photo" | "quote" | "words" | "map" | "name" | "date"; label: Words; to: string; cite?: string; media?: string; big?: Words; small?: Words; lines?: Words[] }
 /** «Главное»: галерея больших карточек, каждая своего вида; листается сама и под пальцем, каждая ведёт к своей главе. */
@@ -153,6 +175,8 @@ export const blocks: Record<string, Block> = {
   /** Лента глав: всегда под рукой, показывает, где читатель. */
   "pl-tabs": (c) => `<nav class="pl-tabs" aria-label="${say(c, UI.tabs)}"><ol>${c.p.story.filter((x) => x.own?.tab && !x.old).map((x) => `<li><a href="#${x.id}">${w(c, x.own!.tab as Words)}</a></li>`).join("")}</ol></nav>`,
   "pl-glance": glanceBlock(),
+  /** Путь на карте: карта берётся по личности страницы (MAPS). */
+  "pl-path": (c, s) => { const m = MAPS[c.p.head.id]; if (!m) throw new Error(`pl-path: у страницы «${c.p.head.id}» нет карты (content/${c.p.head.id}/map.json, tools/dhama/person_map.py)`); return pathBlock(m)(c, s); },
   /** «Коротко»: плитка ответов разного размера. Волна Гауранга Лилы стоит первой и ведёт на страницу волн. */
   "pl-bento": (c, s) => `<div class="wrap"><div class="pl-head rise"><h2>${say(c, UI.brief)}</h2></div><ul class="pl-bento">${((s.own?.tiles ?? []) as Tile[]).map((t) => { const v = `<span class="pl-eye">${w(c, t.label)}</span><b>${w(c, t.value)}</b>${t.note ? `<p class="pl-note">${w(c, t.note)}</p>` : ""}${t.cite ? ref(c, t.cite, !!t.href) : ""}${t.href ? `<i class="pl-plus" aria-hidden="true"></i>` : ""}`; return `<li class="rise${t.wide ? " wide" : ""}${t.big ? " big" : ""}">${t.href ? `<a href="${esc(go(c, t.href))}">${v}</a>` : `<div>${v}</div>`}</li>`; }).join("")}</ul></div>`,
   /** Глава: название, вывод, одна крупная цитата; остальные стихи по нажатию. */
