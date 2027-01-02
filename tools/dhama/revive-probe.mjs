@@ -190,8 +190,7 @@ const podp = async (l, size) => {
   await step("язык", res, async () => {
     const B = P(l) + "/prabhupada-books/bhagavad-gita/2/13", top = () => p.evaluate(() => { const e = [...document.querySelectorAll("[data-read-scroll]")].filter((x) => x.getClientRects().length).pop(); return e ? Math.round(e.scrollTop) : -1; });
     await p.goto(base + B, { waitUntil: "load" }); await p.waitForTimeout(4500); await p.evaluate(() => { const e = [...document.querySelectorAll("[data-read-scroll]")].filter((x) => x.getClientRects().length).pop(); e.scrollTop = 420; }); await p.waitForTimeout(900); const was = await top();
-    const a = p.locator(`a[hreflang=${l ? "en" : "ru"}]`); res["ссылок"] = await a.count(); let hit = false; for (let i = 0; i < await a.count(); i++) if (await a.nth(i).isVisible()) { await a.nth(i).click(); hit = true; break; }
-    if (!hit) { await p.locator("[aria-label*='зык'],[aria-label*='anguage']").first().click(); await p.waitForTimeout(700); await p.locator(`a[hreflang=${l ? "en" : "ru"}]:visible`).first().click(); }
+    const n = p.locator(".gn-lang:visible"); if (await n.count()) await n.click(); else await p.locator(".gn-tongues .gn-top:visible").first().click(); await p.waitForTimeout(900); await p.locator(`.gn-tongue[hreflang="${l ? "en" : "ru"}"]:visible`).last().click();
     await p.waitForTimeout(4500); const there = [path(p), await top()]; await p.goBack(); await p.waitForTimeout(4500); res["язык"] = [was, ...there, path(p), await top()]; await shot(p, `p-yazyk-${tag}`);
   });
   if (p.errs.length) res["ошибки"] = p.errs; say(`подписи ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
