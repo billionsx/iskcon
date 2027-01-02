@@ -1,4 +1,4 @@
-import { canonicalPath } from "../../routes";
+import { canonicalPath, ORIGIN } from "../../routes";
 export type SearchLang = "en" | "ru";
 type Source = "section" | "page" | "book" | "work";
 export interface CatalogHit {
@@ -27,7 +27,7 @@ export interface RemoteSearchHit { href:string; title:string; kind:string; snipp
 export type UnifiedHit = CatalogHit | (RemoteSearchHit & { source:"api"; section:null; language:null });
 export function canonicalSearchKey(href:string):string|null{
   if(!href.startsWith("/")||href.startsWith("//"))return null;
-  try { const u=new URL(href,"https://mahabhava.com"); if(u.origin!=="https://mahabhava.com")return null;
+  try { const u=new URL(href,ORIGIN); if(u.origin!==ORIGIN)return null;
     const path=u.pathname, canonical=canonicalPath(path)??path;return canonical+u.search+u.hash;
   }catch{return null;}
 }
