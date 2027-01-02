@@ -32,7 +32,7 @@
   const facet = m => { pick(m); rail.dataset.mode=m; };
   /* History contains the selected stage, year/place, focus and scroll. */
   const catalogueVersion=body.dataset.list;
-  const focusKey = () => { const el=document.activeElement; if(!el)return ""; for(const k of ["y","p","i"])if(el.dataset[k]!==undefined)return '[data-'+k+'="'+el.dataset[k]+'"]'; if(el.name==="facet")return '#facet input[value="'+el.value+'"]'; if(el.name==="initiation-step")return '#step-filter input[value="'+el.value+'"]'; if(el.id)return '#'+el.id; return ""; };
+  const focusKey = () => { const el=document.activeElement; if(!el)return ""; for(const k of ["y","p","i"])if(el.dataset[k]!==undefined)return '[data-'+k+'="'+el.dataset[k]+'"]'; if(el.matches("#list nav a")&&/^#m19\d{2}-\d{2}$/.test(el.hash))return '#list nav a[href="'+el.hash+'"]'; if(el.name==="facet")return '#facet input[value="'+el.value+'"]'; if(el.name==="initiation-step")return '#step-filter input[value="'+el.value+'"]'; if(el.id)return '#'+el.id; return ""; };
   const step = (state, url) => { try { history.replaceState({ ...history.state, y: scrollY, width: innerWidth, focus: focusKey(), focusData:catalogueVersion, q: q.value }, ""); history.pushState(state, "", url); } catch(e) { /* address unavailable */ } };
   const stageAt = () => { const n=new URL(location.href).searchParams.get("step"); return ["1","2","3"].includes(n)?+n:0; };
   const urlOf = (n,m,v) => { const u=new URL(location.href); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step"); u.hash=m==="y"?(v||"undated"):"p"+v;return u.pathname+u.search+u.hash; };
@@ -108,7 +108,8 @@
 
   /* ── year, place and stage from address ── */
   const place=()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}const m=/^m?(19\d{2})(?:-\d\d)?$/.exec(h);return m?["y",m[1]]:h==="undated"?["y",""]:/^p-?\d+$/.test(h)?["p",h.slice(1)]:["y",null];};
-  const month=()=>{const h=location.hash.slice(1),e=h[0]==="m"&&document.getElementById(h);if(e)e.scrollIntoView({behavior:"instant"});};
+  const month=(focus=false)=>{const h=location.hash.slice(1),e=h[0]==="m"&&document.getElementById(h);if(!e)return; e.scrollIntoView({behavior:"instant"});if(focus){const title=e.querySelector("h3");if(title){title.tabIndex=-1;title.focus({preventScroll:true});const intent=userIntent;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(intent===userIntent&&document.activeElement===title&&location.hash==="#"+h){e.scrollIntoView({behavior:"instant"});rememberMonth();}}));}}};
+  document.addEventListener("click",e=>{const a=e.target.closest("#list nav a");if(!a||!/^#m19\d{2}-\d{2}$/.test(a.hash)||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(!document.getElementById(a.hash.slice(1)))return;e.preventDefault();a.focus({preventScroll:true});if(location.hash!==a.hash)step({monthJump:true},a.hash);month(true);});
   // Keep an explicitly reached month pinned across width changes, never after browsing away.
   let pin="", pinWidth=innerWidth; const rememberMonth=()=>{if(innerWidth!==pinWidth||who.open)return;const h=location.hash.slice(1),e=h[0]==="m"&&document.getElementById(h);pin=e&&Math.abs(e.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop))<3?h:"";}; addEventListener("scroll",rememberMonth,{passive:true}); addEventListener("resize",()=>{if(innerWidth===pinWidth)return;pinWidth=innerWidth;if(pin&&location.hash==="#"+pin&&!who.open){month();requestAnimationFrame(rememberMonth);}else pin="";});
   const langMemory = "mds-disciples-language";
@@ -166,9 +167,9 @@
     if(changed)await show(m,v,state.y===undefined,true,n);
     if(intent===userIntent)restorePicker();
     if(rev===queryRevision){if(q.value!==(state.q||"")){q.value=state.q||"";await ask();}else restoreLimit();}
-    if(!changed&&!closing)return;
-    const y=state.y;if(y===undefined){if(changed)month();return;}
-    const to=()=>{if(state.width&&state.width!==innerWidth&&safeFocus(state)?.startsWith("[data-i=")){const el=document.querySelector(safeFocus(state)); if(el&&el.getClientRects().length){el.scrollIntoView({block:"center",behavior:"instant"});return;}}window.scrollTo({top:y,behavior:"instant"});};const restore=()=>{if(state.focus){try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});}catch(e){}}};if(intent!==userIntent||rev!==queryRevision)return;restore();to();const active=document.activeElement;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(intent===userIntent&&rev===queryRevision&&active===document.activeElement){to();restore();}}));
+    if(!changed&&!closing&&!state.monthJump&&!(typeof state.focus==="string"&&state.focus.startsWith("#list nav a[")))return;
+    const y=state.y;if(y===undefined){if(state.monthJump)month(true);else if(changed)month();return;}
+    const to=()=>{if(state.width&&state.width!==innerWidth&&typeof safeFocus(state)==="string"&&(safeFocus(state).startsWith("[data-i=")||safeFocus(state).startsWith("#list nav a["))){const el=document.querySelector(safeFocus(state)); if(el&&el.getClientRects().length){el.scrollIntoView({block:"center",behavior:"instant"});return;}}window.scrollTo({top:y,behavior:"instant"});};const restore=()=>{if(state.focus){try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});}catch(e){}}};if(intent!==userIntent||rev!==queryRevision)return;restore();to();const active=document.activeElement;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(intent===userIntent&&rev===queryRevision&&active===document.activeElement){to();restore();}}));
   });
 
   /* меню одно на весь сайт (../menu/) */
