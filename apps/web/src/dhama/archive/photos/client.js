@@ -161,22 +161,26 @@ async function wirePhotos() {
  grid.addEventListener("focusin",e=>{if(e.target.dataset.photo)focusCode=e.target.dataset.photo;});
  // The tile, not the scroll offset of the first photo, anchors the return.
  const frame=$(".ph-frame"),track=$(".ph-track"),scrim=$(".ph-scrim"),panel=$(".ph-cap");
- const zoomButton=$(".ph-zoom"),infoButton=$(".ph-info"),preview=$(".ph-preview");
+ const zoomButton=$(".ph-zoom"),infoButton=$(".ph-info");
+ let preview=$(".ph-preview"),beforePreview=$(".ph-before"),afterPreview=$(".ph-after");
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
  // A ring shows only for the keyboard: a tap opens the photo without it.
  let keys=false;addEventListener("keydown",()=>{keys=true;dialog.classList.remove("ph-pointer");},true);addEventListener("pointerdown",()=>{keys=false;},true);
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
  const pointers=new Map();
  let scale=1,x=0,y=0,drag=null,dx=0,dy=0,closing=false,tapTimer,lastTap,notice;
+ let stageBox={w:0,h:0,left:0,top:0};
+ function measureStage(){const r=stage.getBoundingClientRect();stageBox={w:r.width,h:r.height,left:r.left,top:r.top};}
+ if("ResizeObserver" in window)new ResizeObserver(()=>{if(!dialog.open||!current)return;const old=stageBox;measureStage();if(old.w!==stageBox.w||old.h!==stageBox.h)paint();}).observe(stage);
  function animate(el,frames,ms=300){
   if(reduced.matches||!el.animate)return;
   return el.animate(frames,{duration:ms,easing:"cubic-bezier(0,0,.5,1)"});
  }
  function interrupt(){
-  for(const el of [frame,track,scrim,panel])el.getAnimations().forEach(a=>a.cancel());
+  for(const el of [frame,preview,track,scrim,panel])el.getAnimations().forEach(a=>a.cancel());
  }
  function fit(){
-  const w=stage.clientWidth,h=stage.clientHeight;
+  if(!stageBox.w||!stageBox.h)measureStage();const {w,h}=stageBox;
   const ratio=Math.min(w/current.width,h/current.height);
   return {w,h,pw:current.width*ratio,ph:current.height*ratio};
  }
@@ -184,9 +188,9 @@ async function wirePhotos() {
   const {w,h,pw,ph}=fit();
   const mx=Math.max(0,(pw*scale-w)/2),my=Math.max(0,(ph*scale-h)/2);
   x=clamp(x,-mx,mx);y=clamp(y,-my,my);
-  frame.style.transform="translate("+x+"px,"+y+"px) scale("+scale+")";
-  dialog.classList.toggle("ph-zoomed",scale>1);
-  zoomButton.setAttribute("aria-label",scale>1?u.fit:u.zoom);
+  const transform="translate("+x+"px,"+y+"px) scale("+scale+")";if(frame.style.transform!==transform)frame.style.transform=transform;if(preview.style.transform!==transform)preview.style.transform=transform;
+  const zoomed=scale>1;if(dialog.classList.contains("ph-zoomed")!==zoomed)dialog.classList.toggle("ph-zoomed",zoomed);
+  const label=zoomed?u.fit:u.zoom;if(zoomButton.getAttribute("aria-label")!==label)zoomButton.setAttribute("aria-label",label);
  }
  function zoom(next,cx=0,cy=0,oldX=cx,oldY=cy){
   const {pw}=fit(),to=clamp(next,1,Math.max(3,current.width/Math.max(1,pw)));
@@ -194,25 +198,25 @@ async function wirePhotos() {
   paint();
  }
  function centre(clientX,clientY){
-  const r=stage.getBoundingClientRect();
-  return [clientX-r.left-r.width/2,clientY-r.top-r.height/2];
+  const r=stageBox;
+  return [clientX-r.left-r.w/2,clientY-r.top-r.h/2];
  }
  function toggleZoom(cx,cy){
   const before=frame.style.transform;
   zoom(scale>1?1:2.5,cx,cy);
-  animate(frame,[{transform:before},{transform:frame.style.transform}]);
+  const frames=[{transform:before},{transform:frame.style.transform}];animate(frame,frames);animate(preview,frames);
  }
  function clearTaps(){clearTimeout(tapTimer);lastTap=null;}
  function quiet(on){
   if(on&&!panel.hidden){info(false);return;}
   if(on)dialog.focus({preventScroll:true});
   dialog.classList.toggle("ph-quiet",on);
-  paint();
+  measureStage();paint();
  }
  function info(open){
   if(open)quiet(false);
   infoButton.setAttribute("aria-expanded",String(open));
-  panel.hidden=!open;paint();
+  panel.hidden=!open;measureStage();paint();
   if(open){
    $(".ph-info-body").scrollTop=0;
    $(".ph-done").focus({preventScroll:true});
@@ -241,7 +245,7 @@ async function wirePhotos() {
   animate(scrim,reverseIfNeeded([{opacity:0},{opacity:1}]));
   if(reduced.matches)return;
   stage.classList.add("ph-flight");
-  const a=animate(frame,reverseIfNeeded([{transform:small},{transform:normal}]));
+  const frames=reverseIfNeeded([{transform:small},{transform:normal}]);const a=animate(frame,frames);animate(preview,frames);
   const cleanup=()=>{stage.classList.remove("ph-flight");};
   if(a)a.finished.then(cleanup,cleanup);else cleanup();
   return a;
@@ -253,16 +257,37 @@ async function wirePhotos() {
  function clearMedia(){
   epoch++;clearTimeout(timer);timer=null;
   if(pending){pending.removeAttribute("src");pending=null;}
-  image.hidden=true;image.removeAttribute("src");image.alt="";
+  if(!image.hidden)image.hidden=true;if(image.hasAttribute("src"))image.removeAttribute("src");image.alt="";stage.classList.remove("ph-full-ready","ph-media-error");
   $(".ph-loading").hidden=true;$(".ph-error").hidden=true;stage.setAttribute("aria-busy","false");
  }
+ function previewState(){const shown=!preview.hidden;if(stage.classList.contains("ph-has-preview")!==shown)stage.classList.toggle("ph-has-preview",shown);}
  function fillPreview(el,p){
-  el.hidden=true;el.removeAttribute("src");
-  if(!p)return;
-  el.onload=()=>{el.hidden=false;};
-  el.onerror=()=>{el.hidden=true;};
-  el.src=photoURL(p,"small");
-  if(el.complete&&el.naturalWidth)el.hidden=false;
+  const id=p?.id||"",src=p?photoURL(p,"small"):"";
+  if((el.dataset.previewId||"")===id&&(el.getAttribute("src")||"")===src){if(el===preview)previewState();return;}
+  if(!el.hidden)el.hidden=true;if(el.hasAttribute("src"))el.removeAttribute("src");
+  el.dataset.previewId=id;
+  if(!p){el.onload=el.onerror=null;if(el===preview)previewState();return;}
+  const relevant=()=>el.dataset.previewId===id&&el.getAttribute("src")===src;
+  el.onload=()=>{if(relevant()){el.hidden=false;if(el===preview)previewState();}};
+  el.onerror=()=>{if(relevant()){el.hidden=true;if(el===preview)previewState();}};
+  el.src=src;
+  if(el.complete&&el.naturalWidth&&el.currentSrc===new URL(src,location.href).href)el.hidden=false;
+  if(el===preview)previewState();
+ }
+ // Moving from A to B reuses B's already loaded adjacent preview and A's
+ // current preview. Only the newly entering neighbour gets a new src.
+ function setPreviewSlots(a,p,b){
+  const desired=[a,p,b],pool=[beforePreview,preview,afterPreview],chosen=desired.map(photo=>{
+   const id=photo?.id||"",index=pool.findIndex(el=>(el.dataset.previewId||"")===id);return index>=0?pool.splice(index,1)[0]:null;
+  });
+  for(let k=0;k<3;k++)if(!chosen[k])chosen[k]=pool.shift();
+  [beforePreview,preview,afterPreview]=chosen;
+  if(beforePreview.className!=="ph-before")beforePreview.className="ph-before";
+  if(preview.className!=="ph-preview")preview.className="ph-preview";
+  if(afterPreview.className!=="ph-after")afterPreview.className="ph-after";
+  // All three img elements stay in the track; only their role/class and transform change.
+  beforePreview.style.transform="";afterPreview.style.transform="";preview.style.transform=frame.style.transform;
+  fillPreview(beforePreview,a);fillPreview(preview,p);fillPreview(afterPreview,b);previewState();
  }
  function loadMedia(p){
   const request=epoch,candidate=new Image();
@@ -270,10 +295,13 @@ async function wirePhotos() {
   const relevant=()=>epoch===request&&dialog.open&&current?.id===p.id;
   function finish(ok){
    if(!relevant())return;
+   // Keep the decoded preview through the compositor flight. Painting the new
+   // full-size image mid-swipe would invalidate the layer during the animation.
+   if(ok){clearTimeout(timer);timer=null;const running=[...track.getAnimations(),...frame.getAnimations()].filter(a=>a.playState==="running");if(running.length){Promise.allSettled(running.map(a=>a.finished)).then(()=>finish(true));return;}}
    epoch++;clearTimeout(timer);timer=null;pending=null;$(".ph-loading").hidden=true;
    stage.setAttribute("aria-busy","false");
-   if(ok){image.replaceWith(candidate);image=candidate;image.hidden=false;}
-   else{candidate.removeAttribute("src");$(".ph-error").hidden=false;info(true);}
+   if(ok){image.replaceWith(candidate);image=candidate;image.hidden=false;stage.classList.add("ph-full-ready");}
+   else{candidate.removeAttribute("src");$(".ph-error").hidden=false;stage.classList.add("ph-media-error");info(true);}
   }
   timer=setTimeout(()=>finish(false),10000);
   candidate.addEventListener("error",()=>finish(false),{once:true});
@@ -307,10 +335,8 @@ async function wirePhotos() {
   const set=setFor(p),index=set.indexOf(p);
   $(".ph-prev").disabled=index<=0;$(".ph-next").disabled=index>=set.length-1;
   if(document.activeElement?.matches(".ph-prev:disabled,.ph-next:disabled"))infoButton.focus({preventScroll:true});
-  paint();
-  fillPreview(preview,p);
-  fillPreview($(".ph-before"),set[index-1]);
-  fillPreview($(".ph-after"),set[index+1]);
+  if(firstOpen)measureStage();paint();
+  setPreviewSlots(set[index-1],p,set[index+1]);
   if(firstOpen)fly(clicked||positionTile());
   $(".ph-loading").hidden=false;stage.setAttribute("aria-busy","true");
   const request=epoch;
@@ -322,7 +348,7 @@ async function wirePhotos() {
    loadMedia(detail);
   },()=>{
    if(epoch!==request||!dialog.open||current?.id!==p.id)return;
-   $(".ph-loading").hidden=true;$(".ph-error").hidden=false;
+   $(".ph-loading").hidden=true;$(".ph-error").hidden=false;stage.classList.add("ph-media-error");
    stage.setAttribute("aria-busy","false");info(true);
   });
  }
@@ -330,7 +356,7 @@ async function wirePhotos() {
   if(!current||closing)return;
   const set=setFor(current),p=set[set.indexOf(current)+n];
   if(!p)return rebound();
-  const from=dx+n*stage.clientWidth;
+  const from=dx+n*stageBox.w;
   show(p.id,true);
   animate(track,[{transform:"translateX("+from+"px)"},{transform:"none"}],speed?clamp(Math.abs(from/speed),100,300):300);
  }
@@ -339,7 +365,7 @@ async function wirePhotos() {
   closing=true;interrupt();clearTaps();
   const offset=dy;
   resetGesture();
-  frame.style.transform="translate("+x+"px,"+(y+offset)+"px) scale("+scale+")";
+  frame.style.transform="translate("+x+"px,"+(y+offset)+"px) scale("+scale+")";preview.style.transform=frame.style.transform;
   const a=fly(positionTile(),true);
   const done=()=>{
    if(!dialog.open||!closing)return;
@@ -381,7 +407,7 @@ async function wirePhotos() {
   document.documentElement.style.overflow="";closing=false;ownHistory=false;
   dialog.classList.remove("ph-quiet","ph-zoomed");
   panel.hidden=true;infoButton.setAttribute("aria-expanded","false");
-  for(const el of [preview,$(".ph-before"),$(".ph-after")])fillPreview(el,null);
+  for(const el of [preview,beforePreview,afterPreview])fillPreview(el,null);
   const same=innerWidth===openerW&&innerHeight===openerH&&current.id===openerCode;
   if(same)window.scrollTo({top:openerY,behavior:"instant"});
   const a=positionTile();current=null;delete dialog.dataset.current;
@@ -429,7 +455,7 @@ async function wirePhotos() {
  }
  stage.addEventListener("pointerdown",e=>{
   if(closing||e.button!==0||pointers.size>=2)return;
-  interrupt();
+  interrupt();measureStage();
   if(stage.hasPointerCapture&&e.isTrusted)stage.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId,e);
   if(pointers.size===2){
@@ -453,7 +479,7 @@ async function wirePhotos() {
    drag.vx=(e.clientX-drag.last.clientX)/dt;drag.vy=(e.clientY-drag.last.clientY)/dt;drag.last=e;
   }
   if(scale>1){x=drag.x+tx;y=drag.y+ty;paint();}
-  const w=stage.clientWidth,h=stage.clientHeight;
+  const {w,h}=stageBox;
   dx=drag.axis==="x"?clamp(drag.x+tx-x,-w,w):0;
   dy=drag.axis==="y"&&scale===1?clamp(ty,-h,h):0;
   if(dx>0&&$(".ph-prev").disabled||dx<0&&$(".ph-next").disabled)dx*=.18;
@@ -475,9 +501,9 @@ async function wirePhotos() {
   }
   const fresh=e.timeStamp-drag.last.timeStamp<90;
   const vx=fresh?clamp(drag.vx,-3,3):0,vy=fresh?clamp(drag.vy,-3,3):0;
-  if(Math.abs(dx)>12&&Math.abs(dx+vx*130)>stage.clientWidth*.2&&dx*(dx+vx*130)>0)move(dx>0?-1:1,Math.abs(vx));
-  else if(dy>12&&dy+vy*130>stage.clientHeight*.17)dismiss();
-  else{if(dy< -12&&dy+vy*130< -stage.clientHeight*.12)info(true);rebound();}
+  if(Math.abs(dx)>12&&Math.abs(dx+vx*130)>stageBox.w*.2&&dx*(dx+vx*130)>0)move(dx>0?-1:1,Math.abs(vx));
+  else if(dy>12&&dy+vy*130>stageBox.h*.17)dismiss();
+  else{if(dy< -12&&dy+vy*130< -stageBox.h*.12)info(true);rebound();}
  });
  stage.addEventListener("wheel",e=>{
   if(!e.metaKey&&!e.ctrlKey)return;
@@ -490,7 +516,7 @@ async function wirePhotos() {
   if(!pointers.size&&startScale){e.preventDefault();zoom(startScale*e.scale,...centre(e.clientX,e.clientY));}
  },{passive:false});
  stage.addEventListener("gestureend",()=>{startScale=null;});
- window.addEventListener("resize",()=>{if(dialog.open&&current&&!closing){interrupt();resetGesture();paint();}});
+ window.addEventListener("resize",()=>{if(dialog.open&&current&&!closing){interrupt();resetGesture();measureStage();paint();}});
  function restorePersonFocus(){const marker=history.state?.personReturn,link=$(".ph-person");if(!marker||!dialog.open||current?.id!==marker.frame||current.personLink?.person!==marker.person||!link?.hasAttribute("href"))return;const state={...history.state};delete state.personReturn;history.replaceState(state,"",location.href);if(panel.hidden)info(true);link.focus({preventScroll:true});}
  dialog.addEventListener("click",e=>{const link=e.target.closest(".ph-person");if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||!current?.personLink)return;history.replaceState({...history.state,personReturn:{frame:current.id,person:current.personLink.person}},"",location.href);});
  window.addEventListener("pageshow",e=>{if(e.persisted)requestAnimationFrame(()=>restorePersonFocus());});

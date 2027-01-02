@@ -117,6 +117,9 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
 
 .ph-image-stage.ph-flight { overflow: visible; }
 .ph-flight :is(.ph-before,.ph-after) { visibility: hidden; }
-.ph-frame:has(.ph-large:not([hidden])) .ph-preview { visibility: hidden; }
-.ph-image-stage:has(.ph-preview:not([hidden])) .ph-loading { visibility: hidden; }
-.ph-image-stage:has(.ph-error:not([hidden])) .ph-track { display: none; }
+.ph-image-stage.ph-full-ready .ph-preview { visibility: hidden; }
+.ph-image-stage.ph-has-preview .ph-loading { visibility: hidden; }
+.ph-image-stage.ph-media-error .ph-track { display: none; }
+
+.ph-track > .ph-preview { z-index: 0; }
+.ph-track > .ph-frame { z-index: 1; }
