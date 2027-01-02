@@ -43,3 +43,6 @@ export function match(t: Term[], any = false): string {
 }
 /** Ключи поиска слова с одной ошибкой: само слово и слово без одной буквы. Те же ключи у слов указателя. */
 export const near = (w: string): string[] => [...new Set([w, ...Array.from(w, (_c, i) => w.slice(0, i) + w.slice(i + 1))])];
+/** Имя без титулов: «Шрила Рупа Госвами» и «Рупа» сходятся. Из одних титулов имя остаётся как есть. */
+const TITLE = new Set(split("sri srila srimati srimat srimad his grace holiness divine shri das dasa dasi devi prabhu svami swami goswami gosvami maharaja maharaj thakura thakur acarya acharya babaji lord шри шрила шримати шримад его святейшество милость дас даса даси деви прабху свами госвами махарадж махараджа тхакур ачарья бабаджи господь").flatMap(forms));
+export function core(s: string): string { const w = split(s).map((x) => forms(x).at(-1)!), k = w.filter((x) => !TITLE.has(x)); return (k.length ? k : w).join(" "); }
