@@ -17,7 +17,7 @@ import { isOpen } from "../langs";
 import anchors from "../../../../../docs/dhama/disciples-history/anchors.json";
 import originalExtras from "../../../../../docs/data/dhama/original-extras.json";
 import { ORIGIN } from "../../routes";
-import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, type Menu } from "../menu/menu";
 import { hotIn, typeset } from "../type";
 import { LANGS, at as siteAt, cited, langsOf, type Lang } from "../langs";
 import { native } from "../translit";
@@ -113,7 +113,7 @@ ${quote(words[0], l)}
 </main>
 <div id="rail" data-mode="y"><div class="r-y">${C.ry}</div><div class="r-p">${C.rp}</div></div>
 <dialog id="who" tabindex="-1" autofocus aria-labelledby="who-name"><div id="who-close"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button></div><div id="who-in"></div></dialog>
-${nextBar(menu)}${footBar(menu, notes)}
+${footBar(menu, notes)}
 <script src="${js}" defer></script>
 </body>
 </html>
