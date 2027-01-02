@@ -1,0 +1,16 @@
+name: persona-look (страница TOVP на трёх экранах)
+on: { push: { branches: ['claude/tovp-look'] } }
+permissions: { contents: write }
+jobs:
+  look:
+    runs-on: macos-15
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { include: [ { n: 0, s: "390 664 ru" }, { n: 1, s: "820 1180 ru" }, { n: 2, s: "1440 900 ru" }, { n: 3, s: "390 745 en" } ] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: claude/tovp, path: site }
+      - uses: oven-sh/setup-bun@v2
+      - run: bun site/apps/web/src/dhama/persons/build.ts "$PWD/www" | grep tovp; mkdir g && cp shots.mjs g/ && cd g && npm init -y >/dev/null && npm i playwright@1.57.0 >/dev/null 2>&1 && npx playwright install webkit >/dev/null 2>&1; node shots.mjs ../www ${{ matrix.s }}; cp ../site/tools/dhama/persons-gauge.mjs . && node persons-gauge.mjs ../www ${{ matrix.s }} tovp > gauge.txt 2>&1 || true; head -c 9000 gauge.txt > shots/gauge.txt
+      - if: always()
+        run: cd g/shots && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/site-gauge-tovp-${{ matrix.n }}"
