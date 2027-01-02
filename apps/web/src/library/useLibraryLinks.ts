@@ -4,6 +4,7 @@ import { bookPath, chapterPath } from "../bookPath";
 import { LANG, SHELF } from "../i18n";
 import { api } from "../api";
 import { readingFetch } from "./readerCache";
+import { subscribeLibraryToc, validLibraryToc } from "./tocState";
 import { shelf } from "./shell";
 import { OPEN, workHref } from "./acharya/WorkCards";
 
@@ -20,11 +21,14 @@ export function useLibraryLinks(work: string | undefined, path: string) {
   useEffect(() => {
     if (!work) return;
     const abort = new AbortController();
+    let updated = false;
+    const accept = (toc: unknown) => { if (!abort.signal.aborted && validLibraryToc(toc, work, !!BOOKS[work]?.hierarchical)) setLoaded({ key: work, toc: toc as Toc }); };
+    const unsubscribe = subscribeLibraryToc(work, toc => { updated = true; accept(toc); });
     readingFetch(api(`/books/${work}/toc`), { signal: abort.signal })
       .then(r => r.ok ? r.json() : null)
-      .then(toc => { if (toc && !abort.signal.aborted) setLoaded({ key: work, toc }); })
+      .then(toc => { if (!updated) accept(toc); })
       .catch(() => undefined);
-    return () => abort.abort();
+    return () => { abort.abort(); unsubscribe(); };
   }, [work]);
   const links: Link[] = [];
   let current = path;
