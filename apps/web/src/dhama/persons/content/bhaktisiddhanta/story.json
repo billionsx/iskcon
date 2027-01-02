@@ -39,7 +39,7 @@
    "ru": "Явление и уход"
   },
   "title": {
-   "en": "The main facts about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "en": "Main facts about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
    "ru": "Основные сведения о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
   },
   "cites": [
@@ -136,6 +136,16 @@
       "en": "Śrīla Bhakti Ballabh Tīrtha Gosvāmī Mahārāja · Śrī Caitanya: His Life and Associates",
       "ru": "Шрила Бхакти Баллабх Тиртха Госвами Махарадж · «Шри Чайтанья: Его жизнь и спутники»"
      }
+    },
+    {
+     "label": {
+      "en": "Mahābhāva Dhāma",
+      "ru": "Махабхава Дхама"
+     },
+     "text": {
+      "en": "Manifested in Mahābhāva Dhāma.",
+      "ru": "Проявлен в Махабхава Дхаме."
+     }
     }
    ]
   }
@@ -183,7 +193,7 @@
     },
     {
      "title": {
-      "en": "The chariot of Lord Jagannātha stands for three days at the house, Ratha-yātrā in Purī",
+      "en": "The chariot of Lord Jagannātha stands at the house for three days",
       "ru": "Колесница Господа Джаганнатхи три дня стоит у дома, Ратха-ятра в Пури"
      },
      "where": {
@@ -202,8 +212,8 @@
     },
     {
      "title": {
-      "en": "Seven-year-old Bimala Prasāda begins to worship the Deity of Kūrmadeva, 1881",
-      "ru": "Семилетний Бимала Прасада начинает служить Божеству Курмадевы, 1881 год"
+      "en": "Bimala Prasāda begins to worship the Deity of Kūrmadeva, 1881",
+      "ru": "Бимала Прасада начинает служить Божеству Курмадевы, 1881 год"
      },
      "where": {
       "en": "Calcutta, 1881",
@@ -217,7 +227,12 @@
       "en": "the chronologies of the Gauḍīya Maṭhas",
       "ru": "хронологии Гаудия Матхов"
      },
-     "read": "sources"
+     "read": "sources",
+     "media": "child",
+     "cap": {
+      "en": "Bimala Prasāda, the future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, in childhood",
+      "ru": "Бимала Прасада, будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада, в детстве"
+     }
     },
     {
      "title": {
@@ -259,8 +274,8 @@
     },
     {
      "title": {
-      "en": "The Bengali edition of Sūrya-siddhānta and the school of astronomy in Calcutta, 1896–1897",
-      "ru": "Издание «Сурья-сиддханты» и школа астрономии, Калькутта, 1896–1897 годы"
+      "en": "Sūrya-siddhānta in Bengali and the school of astronomy, 1896–1897",
+      "ru": "Издание «Сурья-сиддханты» и школа астрономии, 1896–1897 годы"
      },
      "where": {
       "en": "Tripura, 1895; Calcutta, 1896–1897",
@@ -274,7 +289,12 @@
       "en": "the chronologies of the Gauḍīya Maṭhas",
       "ru": "хронологии Гаудия Матхов"
      },
-     "read": "sources"
+     "read": "sources",
+     "media": "youth",
+     "cap": {
+      "en": "Siddhānta Sarasvatī, before 1900",
+      "ru": "Сиддханта Сарасвати, до 1900 года"
+     }
     }
    ],
    "versesLabel": {
@@ -426,7 +446,6 @@
    "ru": "Навадвипа, Маяпур, Калькутта"
   },
   "cites": [
-   "master",
    "will-dhama",
    "will-books"
   ],
@@ -438,23 +457,22 @@
    "items": [
     {
      "title": {
-      "en": "Initiation from Śrīla Gaurakiśora dāsa Bābājī Mahārāja, about 1900",
-      "ru": "Посвящение у Шрилы Гаура Кишоры даса Бабаджи Махараджа, около 1900 года"
+      "en": "Initiation in Godruma, about 1900",
+      "ru": "Посвящение в Годруме, около 1900 года"
      },
      "where": {
       "en": "Navadvīpa, 1898; Godruma, about 1900",
       "ru": "Навадвипа, 1898 год; Годрума, около 1900 года"
      },
      "text": {
-      "en": "In 1898, in Navadvīpa, Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda meets Śrīla Gaurakiśora dāsa Bābājī Mahārāja. About 1900, in Godruma, Navadvīpa, Śrīla Gaurakiśora dāsa Bābājī Mahārāja gives initiation. The words about the spiritual master were written by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
-      "ru": "В 1898 году в Навадвипе Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада встречает Шрилу Гаура Кишору даса Бабаджи Махараджа. Около 1900 года в Годруме, Навадвипа, Шрила Гаура Кишора дас Бабаджи Махарадж даёт посвящение. Слова о духовном учителе написал Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+      "en": "In 1898, in Navadvīpa, Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda meets Śrīla Gaurakiśora dāsa Bābājī Mahārāja. About 1900, in Godruma, Navadvīpa, Śrīla Gaurakiśora dāsa Bābājī Mahārāja gives initiation.",
+      "ru": "В 1898 году в Навадвипе Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада встречает Шрилу Гаура Кишору даса Бабаджи Махараджа. Около 1900 года в Годруме, Навадвипа, Шрила Гаура Кишора дас Бабаджи Махарадж даёт посвящение."
      },
      "ref": {
       "en": "the chronologies of the Gauḍīya Maṭhas",
       "ru": "хронологии Гаудия Матхов"
      },
-     "read": "sources",
-     "cite": "master"
+     "read": "sources"
     },
     {
      "title": {
@@ -473,11 +491,16 @@
       "en": "the chronologies of the Gauḍīya Maṭhas",
       "ru": "хронологии Гаудия Матхов"
      },
-     "read": "sources"
+     "read": "sources",
+     "media": "vrata",
+     "cap": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda in Māyāpur, in the years of the vow",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада в Маяпуре, в годы обета"
+     }
     },
     {
      "title": {
-      "en": "Speaking before the paṇḍitas in Balighai and the Vaiṣṇavas in Kasimbazar, 1911–1912",
+      "en": "Addresses in Balighai and Kasimbazar, 1911–1912",
       "ru": "Речи перед пандитами в Балигхае и вайшнавами в Касимбазаре, 1911–1912"
      },
      "where": {
@@ -496,20 +519,20 @@
     },
     {
      "title": {
-      "en": "The instruction of Śrīla Bhaktivinoda Ṭhākura to the son about the service of Śrī Māyāpur-dhāma",
-      "ru": "Наставление Шрилы Бхактивиноды Тхакура сыну о служении Шри Маяпур-дхаме"
+      "en": "Four things entrusted to the son by Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Четыре дела, порученные сыну Шрилой Бхактивинодой Тхакуром"
      },
      "where": {
       "en": "Before June 23, 1914, the day of the departure of Śrīla Bhaktivinoda Ṭhākura",
       "ru": "До 23 июня 1914 года, дня ухода Шрилы Бхактивиноды Тхакура"
      },
      "text": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura entrusts four things to the son: to open a printing press and distribute books on devotion, to begin the parikramā of Śrīdhāma Navadvīpa, to open a place of learning in Śrī Māyāpur, and to care for the service of Śrī Māyāpur-dhāma. On June 23, 1914 Śrīla Bhaktivinoda Ṭhākura departs, and the son continues the father’s journal, Sajjana-toṣaṇī.",
-      "ru": "Шрила Бхактивинода Тхакур поручает сыну четыре дела: открыть типографию и распространять книги о преданности, начать парикраму Шридхамы Навадвипы, открыть в Шри Маяпуре место учения и заботиться о служении Шри Маяпур-дхаме. 23 июня 1914 года Шрила Бхактивинода Тхакур уходит, и сын продолжает журнал отца, «Саджджана-тошани»."
+      "en": "Śrīla Bhaktivinoda Ṭhākura entrusts four things to the son: to open a printing press and distribute books on devotion, to begin the parikramā of Śrīdhāma Navadvīpa, to open a place of learning in Śrī Māyāpur, and to care for the service of Śrī Māyāpur-dhāma. On June 23, 1914 Śrīla Bhaktivinoda Ṭhākura departs, and the son continues the father’s journal, Sajjana-toṣaṇī. Of Śrī Māyāpur-dhāma Śrīla Bhaktivinoda Ṭhākura said to the son:",
+      "ru": "Шрила Бхактивинода Тхакур поручает сыну четыре дела: открыть типографию и распространять книги о преданности, начать парикраму Шридхамы Навадвипы, открыть в Шри Маяпуре место учения и заботиться о служении Шри Маяпур-дхаме. 23 июня 1914 года Шрила Бхактивинода Тхакур уходит, и сын продолжает журнал отца, «Саджджана-тошани». О Шри Маяпур-дхаме Шрила Бхактивинода Тхакур говорил сыну:"
      },
      "ref": {
-      "en": "Śrī Bhaktisiddhānta Vaibhava, volume 1",
-      "ru": "«Шри Бхактисиддханта Вайбхава», том 1"
+      "en": "Śrī Bhaktisiddhānta Vaibhava, Bhakti Vikāsa Swami · volume 1 · pages 63 to 65",
+      "ru": "«Шри Бхактисиддханта Вайбхава», Бхакти Викаша Свами · том 1 · страницы 63–65"
      },
      "read": "sources",
      "cite": "will-dhama",
@@ -529,8 +552,8 @@
       "ru": "Калькутта, 1913 год"
      },
      "text": {
-      "en": "In 1913 the printing house Bhāgavata Press opens in Calcutta. This is the first of the four things that Śrīla Bhaktivinoda Ṭhākura entrusted to the son; the words below belong to Śrīla Bhaktivinoda Ṭhākura.",
-      "ru": "В 1913 году в Калькутте открывается типография Бхагавата Пресс. Это первое из четырёх дел, порученных сыну Шрилой Бхактивинодой Тхакуром; слова ниже принадлежат Шриле Бхактивиноде Тхакуру."
+      "en": "In 1913 the printing house Bhāgavata Press opens in Calcutta: the first of the four things that Śrīla Bhaktivinoda Ṭhākura entrusted to the son. Of the press and the books Śrīla Bhaktivinoda Ṭhākura said to the son:",
+      "ru": "В 1913 году в Калькутте открывается типография Бхагавата Пресс: первое из четырёх дел, порученных сыну Шрилой Бхактивинодой Тхакуром. О типографии и книгах Шрила Бхактивинода Тхакур говорил сыну:"
      },
      "ref": {
       "en": "the chronologies of the Gauḍīya Maṭhas",
@@ -541,7 +564,7 @@
     },
     {
      "title": {
-      "en": "Anubhāṣya, the commentary on Śrī Caitanya-caritāmṛta, is completed in Māyāpur, June 14, 1915",
+      "en": "The commentary Anubhāṣya is completed in Māyāpur, June 14, 1915",
       "ru": "Комментарий «Анубхашья» завершён в Маяпуре 14 июня 1915 года"
      },
      "where": {
@@ -560,7 +583,7 @@
     },
     {
      "title": {
-      "en": "The samādhi of Śrīla Gaurakiśora dāsa Bābājī Mahārāja, November 17, 1915",
+      "en": "Samādhi of Śrīla Gaurakiśora dāsa Bābājī Mahārāja, November 17, 1915",
       "ru": "Самадхи Шрилы Гаура Кишоры даса Бабаджи Махараджа, 17 ноября 1915 года"
      },
      "where": {
@@ -764,8 +787,12 @@
    "ru": "Журнал «Саджджана-тошани», том 19"
   },
   "title": {
-   "en": "The article of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda about the spiritual master, Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
-   "ru": "Статья Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады о духовном учителе, Шриле Гаура Кишоре дасе Бабаджи Махарадже"
+   "en": "The article on the spiritual master, “My Master and His Teachings”",
+   "ru": "Статья о духовном учителе «Мой учитель и его наставления»"
+  },
+  "text": {
+   "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda writes of the spiritual master, Śrīla Gaurakiśora dāsa Bābājī Mahārāja.",
+   "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада пишет о духовном учителе, Шриле Гаура Кишоре дасе Бабаджи Махарадже."
   },
   "cite": "yours",
   "own": {
@@ -814,7 +841,12 @@
       "en": "the chronologies of the Gauḍīya Maṭhas",
       "ru": "хронологии Гаудия Матхов"
      },
-     "read": "sources"
+     "read": "sources",
+     "media": "sannyasa",
+     "cap": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda with the staff of a sannyāsī, 1918",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада с посохом санньяси, 1918 год"
+     }
     },
     {
      "title": {
@@ -974,12 +1006,12 @@
       "ru": "Навадвипа, с начала 1920‑х годов; Гауда-мандала, с 29 января 1925 года"
      },
      "text": {
-      "en": "From the early 1920s, every year thousands of devotees go round the nine islands of Navadvīpa together with Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. On January 29, 1925 the parikramā of Gauḍa-maṇḍala begins. The words about the parikramā below belong to Śrīla Bhaktivinoda Ṭhākura and were spoken to the son.",
-      "ru": "С начала 1920‑х годов каждый год тысячи преданных обходят девять островов Навадвипы вместе со Шрилой Бхактисиддхантой Сарасвати Тхакуром Прабхупадой. 29 января 1925 года начинается парикрама Гауда-мандалы. Слова о парикраме ниже принадлежат Шриле Бхактивиноде Тхакуру и сказаны сыну."
+      "en": "From the early 1920s, every year thousands of devotees go round the nine islands of Navadvīpa together with Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. On January 29, 1925 the parikramā of Gauḍa-maṇḍala begins. Of the parikramā Śrīla Bhaktivinoda Ṭhākura said to the son:",
+      "ru": "С начала 1920‑х годов каждый год тысячи преданных обходят девять островов Навадвипы вместе со Шрилой Бхактисиддхантой Сарасвати Тхакуром Прабхупадой. 29 января 1925 года начинается парикрама Гауда-мандалы. О парикраме Шрила Бхактивинода Тхакур говорил сыну:"
      },
      "ref": {
-      "en": "Śrī Bhaktisiddhānta Vaibhava, volume 1",
-      "ru": "«Шри Бхактисиддханта Вайбхава», том 1"
+      "en": "Śrī Bhaktisiddhānta Vaibhava, Bhakti Vikāsa Swami · volume 1 · pages 63 to 65",
+      "ru": "«Шри Бхактисиддханта Вайбхава», Бхакти Викаша Свами · том 1 · страницы 63–65"
      },
      "read": "sources",
      "cite": "will-walk"
@@ -1029,7 +1061,7 @@
     },
     {
      "title": {
-      "en": "The exhibition of the pastimes of Kṛṣṇa in Kurukṣetra, November 4, 1928",
+      "en": "The exhibition of Kṛṣṇa’s pastimes in Kurukṣetra, November 4, 1928",
       "ru": "Выставка о лилах Кришны в Курукшетре, 4 ноября 1928 года"
      },
      "where": {
@@ -1250,8 +1282,8 @@
    "bn": "যেখানে যেখানে গৌরাঙ্গ মহাপ্রভু পদার্পণ করেছিলেন, সেখানে শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ গৌরাঙ্গ মহাপ্রভুর পাদপদ্মের চিহ্নযুক্ত শিলা স্থাপন করেন। সংকল্প ছিল একশো আটটি শিলার। 1929 থেকে 1934 সালের মধ্যে আটটি স্থাপিত হয়।"
   },
   "note": {
-   "en": "Jajpur, Orissa. The name cut in the stone: Śrī Siddhānta Sarasvatī.",
-   "ru": "Джаджпур, Орисса. На камне вырезано имя: Шри Сиддханта Сарасвати.",
+   "en": "The stone with the footprints in Jajpur, Orissa, India, today. The name cut in the stone: Śrī Siddhānta Sarasvatī.",
+   "ru": "Камень со следами в Джаджпуре, штат Орисса, Индия, сегодня. На камне вырезано имя: Шри Сиддханта Сарасвати.",
    "hi": "जाजपुर, उड़ीसा। शिला पर नाम खुदा है: श्री सिद्धान्त सरस्वती।",
    "bn": "যাজপুর, উড়িষ্যা। শিলায় নাম খোদাই করা: শ্রীসিদ্ধান্ত সরস্বতী।"
   },
@@ -1398,7 +1430,7 @@
    "ru": "1931–1932 годы"
   },
   "title": {
-   "en": "The Bhaktivinoda Institute in Māyāpur and the parikramā of Vraja-maṇḍala",
+   "en": "The Bhaktivinoda Institute and the parikramā of Vraja-maṇḍala",
    "ru": "Институт Бхактивиноды в Маяпуре и парикрама Враджа-мандалы"
   },
   "text": {
@@ -1424,12 +1456,12 @@
       "ru": "Маяпур, 3 апреля 1931 года"
      },
      "text": {
-      "en": "On April 3, 1931 the Bhaktivinoda Institute opens in Māyāpur. The words about a place of learning below belong to Śrīla Bhaktivinoda Ṭhākura and were spoken to the son.",
-      "ru": "3 апреля 1931 года в Маяпуре открывается Институт Бхактивиноды. Слова о месте учения ниже принадлежат Шриле Бхактивиноде Тхакуру и сказаны сыну."
+      "en": "On April 3, 1931 the Bhaktivinoda Institute opens in Māyāpur. Of a place of learning Śrīla Bhaktivinoda Ṭhākura said to the son:",
+      "ru": "3 апреля 1931 года в Маяпуре открывается Институт Бхактивиноды. О месте учения Шрила Бхактивинода Тхакур говорил сыну:"
      },
      "ref": {
-      "en": "Śrī Bhaktisiddhānta Vaibhava, volume 1",
-      "ru": "«Шри Бхактисиддханта Вайбхава», том 1"
+      "en": "Śrī Bhaktisiddhānta Vaibhava, Bhakti Vikāsa Swami · volume 1 · pages 63 to 65",
+      "ru": "«Шри Бхактисиддханта Вайбхава», Бхакти Викаша Свами · том 1 · страницы 63–65"
      },
      "read": "sources",
      "cite": "will-school"
@@ -1480,8 +1512,8 @@
    "bn": "64"
   },
   "text": {
-   "en": "maṭhas founded by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda in eighteen years, from Māyāpur to London",
-   "ru": "матха основал Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада за восемнадцать лет, от Маяпура до Лондона",
+   "en": "maṭhas founded in eighteen years, from Māyāpur to London",
+   "ru": "матха основаны за восемнадцать лет, от Маяпура до Лондона",
    "hi": "मठ श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद ने अठारह वर्षों में स्थापित किए, मायापुर से लन्दन तक",
    "bn": "মঠ শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ আঠারো বছরে স্থাপন করেন, মায়াপুর থেকে লন্ডন পর্যন্ত"
   },
@@ -1493,8 +1525,8 @@
   },
   "own": {
    "tab": {
-    "en": "Maṭhas",
-    "ru": "Матхи",
+    "en": "64 maṭhas",
+    "ru": "64 матха",
     "hi": "मठ",
     "bn": "মঠ"
    }
@@ -1559,8 +1591,8 @@
     }
    ],
    "tab": {
-    "en": "Europe",
-    "ru": "Европа",
+    "en": "Preaching in Europe",
+    "ru": "Проповедь в Европе",
     "hi": "यूरोप",
     "bn": "ইউরোপ"
    }
@@ -1583,7 +1615,7 @@
    "bn": "মায়াপুর, 20 মার্চ 1935"
   },
   "title": {
-   "en": "The opening of the temple at the place where Gaurāṅga Mahāprabhu appeared",
+   "en": "The temple at the appearance place of Gaurāṅga Mahāprabhu opens",
    "ru": "Открытие храма на месте явления Гауранги Махапрабху",
    "hi": "गौरांग महाप्रभु के आविर्भाव-स्थल पर मन्दिर का उद्घाटन",
    "bn": "গৌরাঙ্গ মহাপ্রভুর আবির্ভাবস্থানে মন্দিরের দ্বারোদ্ঘাটন"
@@ -1595,8 +1627,8 @@
    "bn": "গৌরাঙ্গ মহাপ্রভুর আবির্ভাব-তিথিতে ত্রিপুরার মহারাজা মন্দিরের দ্বারোদ্ঘাটন করেন।"
   },
   "note": {
-   "en": "Yogapīṭha today.",
-   "ru": "Йогапитха сегодня.",
+   "en": "The temple of Yogapīṭha in Māyāpur, West Bengal, India, today.",
+   "ru": "Храм Йогапитхи в Маяпуре, штат Западная Бенгалия, Индия, сегодня.",
    "hi": "आज का योगपीठ।",
    "bn": "আজকের যোগপীঠ।"
   },
@@ -1680,7 +1712,7 @@
    "bn": "পুরী, ডিসেম্বর 1936"
   },
   "title": {
-   "en": "The letter to Abhay Charan De, the future Śrīla Prabhupāda, December 1936",
+   "en": "Letter to Abhay Charan De, the future Śrīla Prabhupāda, December 1936",
    "ru": "Письмо Абхаю Чарану Де, будущему Шриле Прабхупаде, декабрь 1936 года",
    "hi": "अभय चरण दे, भावी श्रील प्रभुपाद, को पत्र, दिसंबर 1936",
    "bn": "ভবিষ্যতের শ্রীল প্রভুপাদ অভয়চরণ দে-কে লেখা পত্র, ডিসেম্বর 1936"
@@ -1718,12 +1750,12 @@
   "block": "pl-chapter",
   "two": true,
   "chapter": {
-   "en": "The last instructions",
-   "ru": "Последние наставления"
+   "en": "Bagbazar, Calcutta",
+   "ru": "Багбазар, Калькутта"
   },
   "title": {
-   "en": "The last instructions of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda to the disciples, Bagbazar, Calcutta, December 23, 1936",
-   "ru": "Последние наставления Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады ученикам, Багбазар, Калькутта, 23 декабря 1936 года"
+   "en": "The last instructions to the disciples, December 23, 1936",
+   "ru": "Последние наставления ученикам, 23 декабря 1936 года"
   },
   "cite": "united",
   "own": {
@@ -1769,7 +1801,7 @@
    "bn": "বাগবাজার, কলকাতা, 1 জানুয়ারি 1937"
   },
   "title": {
-   "en": "The disappearance of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "en": "Disappearance of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
    "ru": "Уход Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады",
    "hi": "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद का तिरोभाव",
    "bn": "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের তিরোভাব"
@@ -1783,8 +1815,8 @@
   "cite": "flame",
   "media": "samadhi",
   "note": {
-   "en": "The samādhi of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda in Śrī Caitanya Maṭha, Māyāpur.",
-   "ru": "Самадхи Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады в Шри Чайтанья Матхе, Маяпур.",
+   "en": "The samādhi of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda in Śrī Caitanya Maṭha, Māyāpur, West Bengal, India, today.",
+   "ru": "Самадхи Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады в Шри Чайтанья Матхе, Маяпур, штат Западная Бенгалия, Индия, сегодня.",
    "hi": "मायापुर के श्री चैतन्य मठ में श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद की समाधि।",
    "bn": "মায়াপুরের শ্রীচৈতন্য মঠে শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের সমাধি।"
   },
@@ -1853,8 +1885,8 @@
     }
    ],
    "tab": {
-    "en": "Disappearance",
-    "ru": "Уход",
+    "en": "Disappearance, 1937",
+    "ru": "Уход, 1937",
     "hi": "तिरोभाव",
     "bn": "তিরোভাব"
    }
@@ -1870,8 +1902,8 @@
    "bn": "শিষ্যেরা"
   },
   "title": {
-   "en": "The disciples of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda in the order of initiation",
-   "ru": "Ученики Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады в порядке посвящения",
+   "en": "The disciples in the order of initiation",
+   "ru": "Ученики в порядке посвящения",
    "hi": "दीक्षा के क्रम से श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद के शिष्य",
    "bn": "দীক্ষার ক্রমে শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের শিষ্যেরা"
   },
@@ -1912,8 +1944,8 @@
    "bn": "মিশনের শাখা"
   },
   "title": {
-   "en": "The maṭhas and societies that come from Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-   "ru": "Матхи и общества, идущие от Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады",
+   "en": "The maṭhas and societies from 1918 to our days",
+   "ru": "Матхи и общества с 1918 года до наших дней",
    "hi": "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद से निकले मठ और संस्थाएँ",
    "bn": "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ থেকে আসা মঠ ও প্রতিষ্ঠান"
   },
@@ -1923,8 +1955,8 @@
   ],
   "media": "matha",
   "note": {
-   "en": "Śrī Caitanya Maṭha in Māyāpur today.",
-   "ru": "Шри Чайтанья Матх в Маяпуре сегодня.",
+   "en": "Śrī Caitanya Maṭha in Māyāpur, West Bengal, India, today.",
+   "ru": "Шри Чайтанья Матх в Маяпуре, штат Западная Бенгалия, Индия, сегодня.",
    "hi": "आज मायापुर का श्री चैतन्य मठ।",
    "bn": "আজ মায়াপুরের শ্রীচৈতন্য মঠ।"
   },
@@ -1951,8 +1983,8 @@
    "ru": "Места на карте"
   },
   "title": {
-   "en": "The places of the service of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda year by year: from Jagannātha Purī to Vraja",
-   "ru": "Места служения Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады по годам: от Джаганнатха Пури до Враджа"
+   "en": "The places of service year by year: from Jagannātha Purī to Vraja",
+   "ru": "Места служения по годам: от Джаганнатха Пури до Враджа"
   },
   "text": {
    "en": "Eight places, 1874–1932.",
@@ -2270,12 +2302,12 @@
   "block": "pl-kin",
   "two": true,
   "chapter": {
-   "en": "Connections",
-   "ru": "Связи"
+   "en": "Paramparā and connections",
+   "ru": "Парампара и связи"
   },
   "title": {
-   "en": "The father, the spiritual master and the disciple of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-   "ru": "Отец, духовный учитель и ученик Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
+   "en": "The father, the spiritual master and the disciple",
+   "ru": "Отец, духовный учитель и ученик"
   },
   "cites": [
    "stream",
@@ -2294,8 +2326,8 @@
     }
    },
    "tab": {
-    "en": "Connections",
-    "ru": "Связи"
+    "en": "Paramparā and connections",
+    "ru": "Парампара и связи"
    },
    "tree": {
     "father": {
@@ -2404,8 +2436,8 @@
    "bn": "বছরে বছরে"
   },
   "title": {
-   "en": "The life of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda year by year",
-   "ru": "Жизнь Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады год за годом",
+   "en": "The life year by year, 1874–1937",
+   "ru": "Жизнь год за годом, 1874–1937 годы",
    "hi": "वर्ष-दर-वर्ष श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद का जीवन",
    "bn": "বছরে বছরে শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের জীবন"
   },

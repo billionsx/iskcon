@@ -194,7 +194,8 @@
      "bn": "প্রৌঢ়ামায়া দেবী পাশ থেকে, ফুলের সঙ্গে"
     }
    }
-  ]
+  ],
+  "old": true
  },
  {
   "id": "faces",
@@ -320,7 +321,7 @@
    "ru": "Шри Навадвипа-дхама-махатмья"
   },
   "title": {
-   "en": "Prauḍhā Māyā Devī and Vṛddha Śiva in the book of Śrīla Bhaktivinoda Ṭhākura",
+   "en": "Prauḍhā Māyā Devī and Vṛddha Śiva in Śrīla Bhaktivinoda Ṭhākura’s book",
    "ru": "Праудха Майя Деви и Вриддха Шива в книге Шрилы Бхактивиноды Тхакура"
   },
   "text": {
@@ -342,7 +343,7 @@
    "items": [
     {
      "title": {
-      "en": "Lord Śiva resolves to live in a hut on the bank of the Gaṅgā in Māyāpur",
+      "en": "Lord Śiva resolves to live in a hut by the Gaṅgā in Māyāpur",
       "ru": "Господь Шива решает жить в хижине на берегу Ганги в Маяпуре"
      },
      "where": {
@@ -354,8 +355,8 @@
       "ru": "Слова Господа Шивы обращены к Парвати Деви."
      },
      "ref": {
-      "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa, chapter 6",
-      "ru": "«Шри Навадвипа-дхама-махатмья», Парикрама-кханда, глава 6"
+      "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 6 · Verse 55",
+      "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 6 · стих 55"
      },
      "read": "sources",
      "cite": "ndm-6-55"
@@ -370,12 +371,12 @@
       "ru": "Симантадвипа, Навадвипа"
      },
      "text": {
-      "en": "The words of Gaurāṅga Mahāprabhu are addressed to Pārvatī Devī and stand in the sixth chapter, where Nityānanda Prabhu speaks with Śrīla Jīva Gosvāmī about Sīmantadvīpa.",
-      "ru": "Слова Гауранги Махапрабху обращены к Парвати Деви и стоят в шестой главе, где Нитьянанда Прабху говорит со Шрилой Дживой Госвами о Симантадвипе."
+      "en": "The words of Gaurāṅga Mahāprabhu are addressed to Pārvatī Devī. Nityānanda Prabhu tells Śrīla Jīva Gosvāmī of this when speaking about Sīmantadvīpa.",
+      "ru": "Слова Гауранги Махапрабху обращены к Парвати Деви. Об этом Нитьянанда Прабху рассказывает Шриле Дживе Госвами, говоря о Симантадвипе."
      },
      "ref": {
-      "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa, chapter 6",
-      "ru": "«Шри Навадвипа-дхама-махатмья», Парикрама-кханда, глава 6"
+      "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 6 · Verse 74",
+      "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 6 · стих 74"
      },
      "read": "sources",
      "cite": "ndm-6-74"
@@ -401,20 +402,20 @@
     },
     {
      "title": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura on those whom Prauḍhā Māyā keeps far from the dhāma",
-      "ru": "Шрила Бхактивинода Тхакур о том, кого Праудха Майя держит вдали от дхамы"
+      "en": "Śrīla Bhaktivinoda Ṭhākura: whom Prauḍhā Māyā keeps far from the dhāma",
+      "ru": "Шрила Бхактивинода Тхакур: кого Праудха Майя держит вдали от дхамы"
      },
      "where": {
       "en": "Navadvīpa",
       "ru": "Навадвипа"
      },
      "text": {
-      "en": "The next verse says: if by some fortune the souls whom Prauḍhā Māyā keeps far from the dhāma attain the association of sādhus, a relationship with Gaurāṅga Mahāprabhu develops.",
-      "ru": "В следующем стихе сказано: если человеку, которого Праудха Майя держит вдали от дхамы, посчастливится встретить садху, отношения с Гаурангой Махапрабху смогут развиться."
+      "en": "Verse 15 of chapter 18 says: if by some fortune the souls whom Prauḍhā Māyā keeps far from the dhāma attain the association of sādhus, a relationship with Gaurāṅga Mahāprabhu develops.",
+      "ru": "В стихе 15 главы 18 сказано: если человеку, которого Праудха Майя держит вдали от дхамы, посчастливится встретить садху, отношения с Гаурангой Махапрабху смогут развиться."
      },
      "ref": {
-      "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa, chapter 18",
-      "ru": "«Шри Навадвипа-дхама-махатмья», Парикрама-кханда, глава 18"
+      "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 18 · Verse 14",
+      "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 18 · стих 14"
      },
      "read": "sources",
      "cite": "ndm-18-14"
@@ -506,6 +507,34 @@
   ]
  },
  {
+  "id": "devi-today",
+  "block": "details",
+  "items": [
+   {
+    "media": "devi-parrot",
+    "text": {
+     "en": "The parrot in the hand of Prauḍhā Māyā Devī today",
+     "ru": "Попугай в руке Праудха Майи Деви сегодня"
+    }
+   },
+   {
+    "media": "devi-hand",
+    "text": {
+     "en": "The hand and bracelet of Prauḍhā Māyā Devī today",
+     "ru": "Рука и браслет Праудха Майи Деви сегодня"
+    }
+   },
+   {
+    "media": "devi-side",
+    "text": {
+     "en": "Prauḍhā Māyā Devī in profile, with a flower, today",
+     "ru": "Праудха Майя Деви в профиль, с цветком, сегодня"
+    }
+   }
+  ],
+  "two": true
+ },
+ {
   "id": "prophecy",
   "block": "pl-lila",
   "two": true,
@@ -514,8 +543,8 @@
    "ru": "Предсказание"
   },
   "title": {
-   "en": "The prophecy of Nityānanda Prabhu about the flood and the return of the guardians of Māyāpur",
-   "ru": "Предсказание Нитьянанды Прабху о потопе и возвращении хранителей Маяпура"
+   "en": "The prophecy of Nityānanda Prabhu: the flood and the return to Māyāpur",
+   "ru": "Предсказание Нитьянанды Прабху о потопе и возвращении в Маяпур"
   },
   "text": {
    "en": "Māyāpur, Kuliyā",
@@ -547,16 +576,16 @@
       "ru": "Нитьянанда Прабху говорит со Шрилой Дживой Госвами о Ганге после ухода Гауранги Махапрабху."
      },
      "ref": {
-      "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa, chapter 5",
-      "ru": "«Шри Навадвипа-дхама-махатмья», Парикрама-кханда, глава 5"
+      "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 5 · Verses 70–71",
+      "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 5 · стихи 70–71"
      },
      "read": "sources",
      "cite": "ndm-5-70"
     },
     {
      "title": {
-      "en": "Nityānanda Prabhu says where Vṛddha Śiva and Prauḍhā Māyā will stay during the flood",
-      "ru": "Нитьянанда Прабху говорит, где Вриддха Шива и Праудха Майя переждут потоп"
+      "en": "Where Vṛddha Śiva and Prauḍhā Māyā will stay during the flood",
+      "ru": "Где Вриддха Шива и Праудха Майя переждут потоп"
      },
      "where": {
       "en": "Navadvīpa, the bank of the Gaṅgā",
@@ -567,8 +596,8 @@
       "ru": "Нитьянанда Прабху отвечает Шриле Дживе Госвами на вопрос о том, что будет с хранителями Маяпура во время потопа."
      },
      "ref": {
-      "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa, chapter 5",
-      "ru": "«Шри Навадвипа-дхама-махатмья», Парикрама-кханда, глава 5"
+      "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 5 · Verse 85",
+      "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 5 · стих 86"
      },
      "read": "sources",
      "cite": "ndm-5-86"
@@ -595,19 +624,19 @@
     {
      "title": {
       "en": "Nityānanda Prabhu foretells the return of Prauḍhā Māyā and Vṛddha Śiva",
-      "ru": "Нитьянанда Прабху предсказывает возвращение Праудха Майи и Вриддха Шивы"
+      "ru": "Нитьянанда Прабху о возвращении Праудха Майи и Вриддха Шивы"
      },
      "where": {
       "en": "Māyāpur",
       "ru": "Маяпур"
      },
      "text": {
-      "en": "The words are addressed to Śrīla Jīva Gosvāmī and stand in the same chapter that tells of the flood. Just before these words Nityānanda Prabhu speaks of a wonderful temple that will manifest in Māyāpur.",
-      "ru": "Слова обращены к Шриле Дживе Госвами и стоят в той же главе, где сказано о потопе. Перед ними Нитьянанда Прабху говорит об удивительном храме, который проявится в Маяпуре."
+      "en": "The words are addressed to Śrīla Jīva Gosvāmī. One verse earlier Nityānanda Prabhu speaks of a wonderful temple that will manifest in Māyāpur.",
+      "ru": "Слова обращены к Шриле Дживе Госвами. Стихом раньше Нитьянанда Прабху говорит об удивительном храме, который проявится в Маяпуре."
      },
      "ref": {
-      "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa, chapter 5",
-      "ru": "«Шри Навадвипа-дхама-махатмья», Парикрама-кханда, глава 5"
+      "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 5 · Verse 75",
+      "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 5 · стих 76"
      },
      "read": "sources",
      "cite": "ndm-5-return"
@@ -682,7 +711,7 @@
    "ru": "29 ноября 2025 года"
   },
   "title": {
-   "en": "Kartik Chandra Prabhu and Ramanuja Prabhu in Māyāpur on the eve of the finding",
+   "en": "Kartik Chandra Prabhu and Ramanuja Prabhu on the eve of the finding",
    "ru": "Картик Чандра Прабху и Рамануджа Прабху в Маяпуре накануне обретения"
   },
   "text": {
@@ -716,8 +745,8 @@
     },
     {
      "title": {
-      "en": "Kartik Chandra Prabhu hears a whisper under a banyan on the road from Belpukur",
-      "ru": "Картик Чандра Прабху слышит шёпот под баньяном на дороге из Белпукура"
+      "en": "The whisper under a banyan on the road from Belpukur",
+      "ru": "Шёпот под баньяном на дороге из Белпукура"
      },
      "where": {
       "en": "Megher Char, the road from Belpukur, the evening of November 29, 2025",
@@ -866,7 +895,7 @@
    "ru": "30 ноября 2025 года"
   },
   "title": {
-   "en": "The finding of Prauḍhā Māyā Devī and Ṭhākura Mohana by the house of Kholāvecā Śrīdhara",
+   "en": "Prauḍhā Māyā and Ṭhākura Mohana found by Kholāvecā Śrīdhara’s house",
    "ru": "Обретение Праудха Майи Деви и Тхакура Мохана у дома Кхолавечи Шридхара"
   },
   "text": {
@@ -881,7 +910,7 @@
    "items": [
     {
      "title": {
-      "en": "The dream of a woman in a deep red sari on the night of November 30, 2025",
+      "en": "The dream of a woman in a deep red sari, night of November 30, 2025",
       "ru": "Сон о женщине в тёмно-красном сари в ночь на 30 ноября 2025 года"
      },
      "where": {
@@ -947,8 +976,8 @@
       "ru": "В железном ящике найден Тхакур Мохан, о котором говорили стихи"
      },
      "where": {
-      "en": "the same place, November 30, 2025",
-      "ru": "там же, 30 ноября 2025 года"
+      "en": "the thicket by the house of Kholāvecā Śrīdhara, November 30, 2025",
+      "ru": "заросли у дома Кхолавечи Шридхара, 30 ноября 2025 года"
      },
      "text": {
       "en": "The wire broke in the hands, and the box was turning to powder. Inside was Ṭhākura Mohana with a laḍḍu in each hand; this form of Gopāla is worshiped almost nowhere. Sweets offered to Ṭhākura Mohana are sometimes found beside the plate: Ṭhākura Mohana throws the offering out.",
@@ -1291,7 +1320,7 @@
   "clip": "kirtana",
   "sound": true,
   "title": {
-   "en": "Jananivāsa Prabhu leads the kīrtana on the day Prauḍhā Māyā Devī was found",
+   "en": "Jananivāsa Prabhu leads the kīrtana on the day of the finding",
    "ru": "Джананивас Прабху ведёт киртан в день обретения Праудха Майи Деви"
   },
   "text": {
@@ -1408,7 +1437,7 @@
     },
     {
      "title": {
-      "en": "The vessel with the bath water of Prauḍhā Māyā Devī burst into flame on January 18, 2026",
+      "en": "The vessel with the bath water burst into flame on January 18, 2026",
       "ru": "Сосуд с водой омовения Праудха Майи Деви вспыхнул 18 января 2026 года"
      },
      "where": {
@@ -1427,7 +1456,7 @@
     },
     {
      "title": {
-      "en": "The śilā of Vṛddha Śiva is found in the water on the morning after the flame",
+      "en": "The śilā of Vṛddha Śiva is found in the water after the flame",
       "ru": "Шила Вриддха Шивы найдена в воде наутро после вспышки"
      },
      "where": {
@@ -1493,7 +1522,7 @@
   "clip": "fire",
   "tall": true,
   "title": {
-   "en": "The flame in the vessel with the water of the bath: the recording of January 18, 2026",
+   "en": "The flame in the vessel with the bath water: recorded January 18, 2026",
    "ru": "Вспышка в сосуде с водой омовения: запись 18 января 2026 года"
   },
   "text": {
@@ -1597,7 +1626,7 @@
   },
   "media": "meeting",
   "title": {
-   "en": "The account of Kartik Chandra Prabhu and Ramanuja Prabhu at Mahābhāva Dhāma",
+   "en": "Kartik Chandra Prabhu and Ramanuja Prabhu speak at Mahābhāva Dhāma",
    "ru": "Рассказ Картик Чандры Прабху и Рамануджи Прабху в Махабхава Дхаме"
   },
   "text": {
@@ -1621,7 +1650,7 @@
    "ru": "В беспрецедентной волне"
   },
   "title": {
-   "en": "The path of Prauḍhā Māyā Devī and Vṛddha Śiva from the prophecy to our days",
+   "en": "Prauḍhā Māyā Devī and Vṛddha Śiva: from the prophecy to our days",
    "ru": "Путь Праудха Майи Деви и Вриддха Шивы от предсказания до наших дней"
   },
   "cites": [

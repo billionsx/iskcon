@@ -122,6 +122,16 @@
       "ru": "Парамананда дас Брахмачари · «Церемония самадхи» · «Саджджана-тошани», том 18, выпуск 1, 1915 год"
      },
      "edition": "st18"
+    },
+    {
+     "label": {
+      "en": "In Mahābhāva Dhāma",
+      "ru": "В Махабхава Дхаме"
+     },
+     "text": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura is manifested in Mahābhāva Dhāma.",
+      "ru": "Шрила Бхактивинода Тхакур проявлен в Махабхава Дхаме."
+     }
     }
    ]
   },
@@ -189,7 +199,7 @@
    "items": [
     {
      "title": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura appears in the home of the maternal grandfather",
+      "en": "Śrīla Bhaktivinoda Ṭhākura appears in the maternal grandfather’s home",
       "ru": "Шрила Бхактивинода Тхакур является в доме деда по матери"
      },
      "where": {
@@ -611,8 +621,8 @@
    "items": [
     {
      "title": {
-      "en": "Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta reach Śrīla Bhaktivinoda Ṭhākura",
-      "ru": "«Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита» приходят к Шриле Бхактивиноде Тхакуру"
+      "en": "Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta in Dinajpur",
+      "ru": "«Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита» в Динаджпуре"
      },
      "where": {
       "en": "Dinajpur, 1868",
@@ -631,7 +641,7 @@
     },
     {
      "title": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura delivers the speech “The Bhagavat” in Dinajpur",
+      "en": "Śrīla Bhaktivinoda Ṭhākura gives the speech “The Bhagavat” in Dinajpur",
       "ru": "Шрила Бхактивинода Тхакур произносит в Динаджпуре речь «The Bhagavat»"
      },
      "where": {
@@ -672,8 +682,8 @@
   },
   "media": "puri",
   "title": {
-   "en": "The service of Śrīla Bhaktivinoda Ṭhākura in Purī: almost five years from 1871",
-   "ru": "Служба Шрилы Бхактивиноды Тхакура в Пури: почти пять лет с 1871 года",
+   "en": "Service in Purī: almost five years from 1871",
+   "ru": "Служба в Пури: почти пять лет с 1871 года",
    "hi": "पुरी में श्रील भक्तिविनोद ठाकुर की सेवा: 1871 से लगभग पाँच वर्ष",
    "bn": "পুরীতে শ্রীল ভক্তিবিনোদ ঠাকুরের সেবা: 1871 থেকে প্রায় পাঁচ বছর"
   },
@@ -872,8 +882,8 @@
       "ru": "Лондон, 16 апреля 1880 года"
      },
      "text": {
-      "en": "In 1880 Śrī Kṛṣṇa-saṁhitā comes out. On April 16 of that year Dr. Reinhold Rost of the India Office Library writes a letter from London.",
-      "ru": "В 1880 году выходит «Шри Кришна-самхита». 16 апреля того же года из Лондона приходит письмо: пишет доктор Рейнхольд Рост, библиотека Индийского ведомства."
+      "en": "In 1880 Śrī Kṛṣṇa-saṁhitā comes out. On April 16, 1880 Dr. Reinhold Rost of the India Office Library writes a letter from London.",
+      "ru": "В 1880 году выходит «Шри Кришна-самхита». 16 апреля 1880 года из Лондона приходит письмо: пишет доктор Рейнхольд Рост, библиотека Индийского ведомства."
      },
      "ref": {
       "en": "Letter from London, April 16, 1880",
@@ -884,16 +894,16 @@
     },
     {
      "title": {
-      "en": "In 1886 the Gosvāmīs give the name Bhaktivinoda",
-      "ru": "В 1886 году Госвами дают имя Бхактивинода"
+      "en": "The house Bhakti Bhavan and the name Bhaktivinoda, Calcutta, 1882–1886",
+      "ru": "Дом Бхакти Бхаван и имя Бхактивинода, Калькутта, 1882–1886 годы"
      },
      "where": {
-      "en": "1886",
-      "ru": "1886 год"
+      "en": "Calcutta, 1882–1886",
+      "ru": "Калькутта, 1882–1886 годы"
      },
      "text": {
-      "en": "In 1882 the house Bhakti Bhavan appears in Calcutta. In 1886 the Gosvāmīs give the name Bhaktivinoda. The same year Śrī Caitanya-śikṣāmṛta and the Bhagavad-gītā come out from the press of Śrīla Bhaktivinoda Ṭhākura.",
-      "ru": "В 1882 году в Калькутте появляется дом Бхакти Бхаван. В 1886 году Госвами дают имя Бхактивинода. В том же году в собственной типографии Шрилы Бхактивиноды Тхакура выходят «Шри Чайтанья-шикшамрита» и «Бхагавад-гита»."
+      "en": "In 1882 the house Bhakti Bhavan appears in Calcutta. In 1886 the Gosvāmīs give the name Bhaktivinoda, and Śrī Caitanya-śikṣāmṛta and the Bhagavad-gītā come out from the press of Śrīla Bhaktivinoda Ṭhākura.",
+      "ru": "В 1882 году в Калькутте появляется дом Бхакти Бхаван. В 1886 году Госвами дают имя Бхактивинода, и в собственной типографии Шрилы Бхактивиноды Тхакура выходят «Шри Чайтанья-шикшамрита» и «Бхагавад-гита»."
      },
      "ref": {
       "en": "the autobiography Svalikhita-jīvanī",
@@ -1019,7 +1029,7 @@
   "block": "bv-wife",
   "media": "bhagavati",
   "title": {
-   "en": "The family life of Śrīla Bhaktivinoda Ṭhākura: the wife, Bhagavatī Devī",
+   "en": "Family life of Śrīla Bhaktivinoda Ṭhākura: the wife, Bhagavatī Devī",
    "ru": "Семейная жизнь Шрилы Бхактивиноды Тхакура: супруга Бхагавати Деви",
    "hi": "भगवती देवी, श्रील भक्तिविनोद ठाकुर की पत्नी",
    "bn": "ভগবতী দেবী, শ্রীল ভক্তিবিনোদ ঠাকুরের পত্নী"
@@ -1218,7 +1228,7 @@
    "ru": "1887–1894 годы"
   },
   "title": {
-   "en": "Navadvīpa and Māyāpur: the place of the appearance of Gaurāṅga Mahāprabhu",
+   "en": "Navadvīpa and Māyāpur: the place where Gaurāṅga Mahāprabhu appeared",
    "ru": "Навадвипа и Маяпур: место явления Гауранги Махапрабху"
   },
   "text": {
@@ -1240,16 +1250,16 @@
    "items": [
     {
      "title": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura hears in a dream in Tarakeshwar words about Navadvīpa",
-      "ru": "Шрила Бхактивинода Тхакур слышит во сне в Таракешваре слова о Навадвипе"
+      "en": "The dream in Tarakeshwar: words about Navadvīpa, 1887",
+      "ru": "Сон в Таракешваре: слова о Навадвипе, 1887 год"
      },
      "where": {
       "en": "Tarakeshwar, 1887",
       "ru": "Таракешвар, 1887 год"
      },
      "text": {
-      "en": "The words heard in the dream in 1887 are written down in the autobiography. The same year brings the service in Krishnanagar and the first journey to Navadvīpa.",
-      "ru": "Слова, услышанные во сне в 1887 году, записаны в автобиографии. В том же году начинается служба в Кришнанагаре и первая поездка в Навадвипу."
+      "en": "In 1887 the service in Krishnanagar and the first journey to Navadvīpa begin.",
+      "ru": "В 1887 году начинаются служба в Кришнанагаре и первая поездка в Навадвипу."
      },
      "ref": {
       "en": "Autobiography “Svalikhita-jīvanī”, Paragraph 341",
@@ -1260,7 +1270,7 @@
     },
     {
      "title": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura finds the place of the appearance of Gaurāṅga Mahāprabhu",
+      "en": "Finding the place where Gaurāṅga Mahāprabhu appeared",
       "ru": "Шрила Бхактивинода Тхакур находит место явления Гауранги Махапрабху"
      },
      "where": {
@@ -1285,12 +1295,12 @@
     },
     {
      "title": {
-      "en": "The book Śrī Navadvīpa-dhāma-māhātmya comes out",
-      "ru": "Выходит книга «Шри Навадвипа-дхама-махатмья»"
+      "en": "Śrīla Bhaktivinoda Ṭhākura brings out Śrī Navadvīpa-dhāma-māhātmya",
+      "ru": "Шрила Бхактивинода Тхакур выпускает «Шри Навадвипа-дхама-махатмью»"
      },
      "where": {
-      "en": "1890",
-      "ru": "1890 год"
+      "en": "Godruma, 1888–1890",
+      "ru": "Годрума, 1888–1890 годы"
      },
      "text": {
       "en": "In 1888 the land of Surabhi-kuñja in Godruma is obtained. In 1890 Śrīla Bhaktivinoda Ṭhākura brings out the book Śrī Navadvīpa-dhāma-māhātmya.",
@@ -1304,14 +1314,14 @@
      "cite": "temple",
      "media": "house",
      "cap": {
-      "en": "The house of Śrīla Bhaktivinoda Ṭhākura in Godruma",
-      "ru": "Дом Шрилы Бхактивиноды Тхакура в Годруме"
+      "en": "The house of Śrīla Bhaktivinoda Ṭhākura in Godruma today",
+      "ru": "Дом Шрилы Бхактивиноды Тхакура в Годруме сегодня"
      }
     },
     {
      "title": {
-      "en": "Nāma-haṭṭa in Godruma and two years of preaching",
-      "ru": "Нама-хатта в Годруме и два года проповеди"
+      "en": "Nāma-haṭṭa in Godruma and two years of preaching, 1890–1891",
+      "ru": "Нама-хатта в Годруме и два года проповеди, 1890–1891 годы"
      },
      "where": {
       "en": "Godruma, Navadvīpa, 1890–1891",
@@ -1329,13 +1339,13 @@
      "cite": "hatta",
      "media": "study",
      "cap": {
-      "en": "The study of Śrīla Bhaktivinoda Ṭhākura in the house in Godruma",
-      "ru": "Кабинет Шрилы Бхактивиноды Тхакура в доме в Годруме"
+      "en": "The study of Śrīla Bhaktivinoda Ṭhākura in the house in Godruma today",
+      "ru": "Кабинет Шрилы Бхактивиноды Тхакура в доме в Годруме сегодня"
      }
     },
     {
      "title": {
-      "en": "The Deities of Gaurāṅga Mahāprabhu are installed in Māyāpur; collecting for the temple begins",
+      "en": "The Deities are installed in Māyāpur; collecting for the temple begins",
       "ru": "В Маяпуре установлены Мурти Гауранги Махапрабху; начат сбор на храм"
      },
      "where": {
@@ -1371,8 +1381,8 @@
    "bn": "21 জুন 1896"
   },
   "title": {
-   "en": "The autobiography of Śrīla Bhaktivinoda Ṭhākura is written as a letter to a son",
-   "ru": "Автобиография Шрилы Бхактивиноды Тхакура написана как письмо сыну",
+   "en": "The autobiography of Śrīla Bhaktivinoda Ṭhākura: a letter to a son",
+   "ru": "Автобиография Шрилы Бхактивиноды Тхакура: письмо сыну",
    "hi": "श्रील भक्तिविनोद ठाकुर की आत्मकथा पुत्र को पत्र के रूप में लिखी गई",
    "bn": "শ্রীল ভক্তিবিনোদ ঠাকুরের আত্মজীবনী পুত্রকে লেখা পত্ররূপে রচিত"
   },
@@ -1615,8 +1625,8 @@
    "bn": "23 জুন 1914"
   },
   "title": {
-   "en": "The disappearance of Śrīla Bhaktivinoda Ṭhākura in the house Bhakti Bhavan in Calcutta",
-   "ru": "Уход Шрилы Бхактивиноды Тхакура в доме Бхакти Бхаван в Калькутте",
+   "en": "The disappearance in the house Bhakti Bhavan, Calcutta, June 23, 1914",
+   "ru": "Уход в доме Бхакти Бхаван в Калькутте, 23 июня 1914 года",
    "hi": "कलकत्ता के भक्ति भवन में श्रील भक्तिविनोद ठाकुर का तिरोभाव",
    "bn": "কলকাতার ভক্তিভবনে শ্রীল ভক্তিবিনোদ ঠাকুরের তিরোভাব"
   },
@@ -1765,8 +1775,8 @@
    "items": [
     {
      "title": {
-      "en": "The words of Śrīla Bhaktivinoda Ṭhākura about five countries and the name of Gaurāṅga Mahāprabhu",
-      "ru": "Слова Шрилы Бхактивиноды Тхакура о пяти странах и имени Гауранги Махапрабху"
+      "en": "The words of Śrīla Bhaktivinoda Ṭhākura about five countries",
+      "ru": "Слова Шрилы Бхактивиноды Тхакура о пяти странах"
      },
      "where": {
       "en": "The journal Sajjana-toṣaṇī, volume 4, issue 3",
@@ -1824,8 +1834,8 @@
    "ru": "Наставления из речи 1869 года"
   },
   "title": {
-   "en": "The instructions of Śrīla Bhaktivinoda Ṭhākura from the speech “The Bhagavat”, Dinajpur, 1869",
-   "ru": "Наставления Шрилы Бхактивиноды Тхакура из речи «The Bhagavat», Динаджпур, 1869 год"
+   "en": "Instructions from the speech “The Bhagavat”, Dinajpur, 1869",
+   "ru": "Наставления из речи «The Bhagavat», Динаджпур, 1869 год"
   },
   "cites": [
    "d-think",

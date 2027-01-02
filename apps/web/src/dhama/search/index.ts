@@ -20,6 +20,15 @@ const unique = (xs: (string | undefined | null)[]): string[] => [...new Set(xs.f
 
 const titlePair = (p:Pair) => [p[0],p[1]];
 const pairValues=(p?:{en:string;ru:string})=>p?[p.en,p.ru]:[];
+/** Registered names/aliases are metadata for an existing page, not new spellings.
+ * Only singleton library linkage is an unambiguous person ID; grouped pages keep their separate cards. */
+function identity(slug:string){
+  const h=HEADS.find(x=>x.slug===slug&&x.status==="live");
+  if(!h)return {};
+  const identityIds=unique([h.id,h.slug,...h.aliases,...h.aliasesRu,...(h.library.length===1?h.library:[])]);
+  const identityTerms=unique([...identityIds,...pairValues(h.name),...pairValues(h.short)]);
+  return {identityIds,identityTerms};
+}
 /** Only classify an address if the already-registered identity says what it is. */
 export function siteSearchIndex(l:SearchLang): CatalogHit[] {
   const byHref=new Map<string,CatalogHit>(), put=(hit:CatalogHit)=>{if(!byHref.has(hit.href))byHref.set(hit.href,hit);};
@@ -27,16 +36,15 @@ export function siteSearchIndex(l:SearchLang): CatalogHit[] {
     const record=sitePage(s.slug);
     const kind=record?.kind??(libSides.some(x=>x.root==="/"+s.slug)?"catalogue":"section"), language=choose(l,x=>isOpen(x,s.slug));
     if(!language)continue;
-    const title=say(language,record?.name??s.title), titles=titlePair(record?.name??s.title);
-    put({id:"section:"+s.id,href:at(language,s.slug),language,title,section:say(l,s.name),sectionId:s.id,kind:say(l,KIND[kind]),kindId:kind,source:"section",titleTerms:unique([title,...titles]),terms:unique([s.slug,...titles,...titlePair(s.name)])});
+    const title=say(language,record?.name??s.title), titles=titlePair(record?.name??s.title), person=identity(s.slug);
+    put({id:"section:"+s.id,href:at(language,s.slug),language,title,section:say(l,s.name),sectionId:s.id,kind:say(l,KIND[kind]),kindId:kind,source:"section",...person,titleTerms:unique([title,...titles]),terms:unique([s.slug,...titles,...titlePair(s.name),...(person.identityTerms??[])])});
   }
   for(const p of SITE_PAGES){
     if(!p.kind)continue;
     const language=choose(l,x=>isOpen(x,p.slug)), section=sectionFor(p.under,l);
     if(!language||!section)continue;
-    const title=say(language,p.name),head=HEADS.find(x=>x.slug===p.slug), titles=titlePair(p.name);
-    const aliases=head?unique([head.slug,...head.aliases,...pairValues(head.name),...pairValues(head.short)]):[];
-    put({id:"page:"+p.slug,href:at(language,p.slug),language,title,section,sectionId:p.under,kind:say(l,KIND[p.kind]),kindId:p.kind,source:"page",titleTerms:unique([title,...titles,...(p.short?titlePair(p.short):[])]),terms:unique([p.slug,...titles,...aliases])});
+    const title=say(language,p.name),person=identity(p.slug), titles=titlePair(p.name);
+    put({id:"page:"+p.slug,href:at(language,p.slug),language,title,section,sectionId:p.under,kind:say(l,KIND[p.kind]),kindId:p.kind,source:"page",...person,titleTerms:unique([title,...titles,...(p.short?titlePair(p.short):[])]),terms:unique([p.slug,...titles,...(person.identityTerms??[])])});
   }
   const books=sectionFor("books",l)!;
   for(const side of libSides)for(const book of side.books){

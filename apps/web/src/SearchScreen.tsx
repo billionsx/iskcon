@@ -24,7 +24,7 @@ import { uniqueCentreHits } from "./searchCentreIdentity";
 import { SearchField } from "./ui/ios";
 import { bookPath } from "./bookPath";
 import { canonicalCatalogWork } from "./books";
-import { canonicalSearchKey, searchSiteIndex, type CatalogHit } from "./dhama/search/query";
+import { canonicalSearchKey, searchSiteIndex, registeredPersonHit, type CatalogHit } from "./dhama/search/query";
 
 type Person = { id: string; type: string | null; name_ru: string | null; name_iast: string | null };
 type Verse = { book: string; ref: string; work?: string; snippet: string; href: string };
@@ -444,7 +444,7 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
       add({key,group,href,title,section:parent?.section??catalogue?.section??null,kind:words.groups[group],language:null,sub,go,stateful});
     };
     const entityHref=(p:Person)=>{const work=canonicalCatalogWork(p.id);return (p.type==="scripture"||work!==p.id)&&BOOKS[work]?bookPath(work):"/"+p.id;};
-    const samePerson=(p:Person)=>{const h=byID.get("page:"+p.id);return h&&(h.kindId==="person"||h.kindId==="acharya")?h:undefined;};
+    const samePerson=(p:Person)=>{const h=registeredPersonHit(site.index,p.id)??byID.get("page:"+p.id);return h&&(h.kindId==="person"||h.kindId==="acharya")?h:undefined;};
     // Exact hits stay at the top, even when local metadata also matches.
     if(r.exact)remote(r.exact.kind==="verse"?"verses":"chapters",(r.exact.kind==="verse"?"v:":"c:")+r.exact.href,r.exact.href,[r.exact.book,r.exact.ref||r.exact.title].filter(Boolean).join(" · "),r.exact.snippet,()=>goNav(r.exact!.href));
     for(const h of matched)add(fromCatalog(h));
