@@ -4,7 +4,7 @@
     "lib": ["ES2022"],
     "types": ["@cloudflare/workers-types", "@types/bun"],
     "outDir": "./dist",
-    "rootDir": "./src",
+    "rootDir": "../..",
     "baseUrl": ".",
     "paths": { "~/*": ["./src/*"] }
   },

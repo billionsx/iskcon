@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import type { Bindings, Variables } from '~/index';
+import { open } from '../../../web/src/dhama/closed';
 
 /**
  * Бхаджаны (молитвенник) — витрина, каталог и карточка.
@@ -216,7 +217,7 @@ bhajansRouter.get('/detail', async (c) => {
               (SELECT value FROM entity_names n2 WHERE n2.entity_id = n.entity_id AND n2.lang = 'ru'
                  ORDER BY (n2.kind = 'canonical') DESC LIMIT 1) AS title
          FROM entity_names n JOIN entities e ON e.id = n.entity_id
-        WHERE e.type = 'personality' AND lower(n.value) = lower(?) LIMIT 1`,
+        WHERE e.type = 'personality' AND lower(n.value) = lower(?) AND ${open('e.id')} LIMIT 1`,
     ).bind(row.author_name).first()) as Row | null;
     if (ae && ae.id) { authorEntity = String(ae.id); authorEntityTitle = ae.title ? String(ae.title) : null; }
   }

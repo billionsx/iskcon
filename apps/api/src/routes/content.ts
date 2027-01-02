@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import type { Bindings, Variables } from '~/index';
+import { open } from '../../../web/src/dhama/closed';
 
 /**
  * Контент iskcone.com (полный перенос сайта): статьи раздела dāsa,
@@ -21,7 +22,7 @@ contentRouter.get('/resolve', async (c) => {
   // Личность-сущность (чистый URL /{id} без /person)
   const eid = slug.replace(/^\//, '');
   const en = (await c.env.DB.prepare(
-    `SELECT 1 AS x FROM entities WHERE id = ? AND type = 'personality' AND status = 'published' LIMIT 1`,
+    `SELECT 1 AS x FROM entities WHERE id = ? AND type = 'personality' AND status = 'published' AND ${open('entities.id')} LIMIT 1`,
   ).bind(eid).first()) as Row | null;
   if (en) return c.json({ kind: 'entity', id: eid });
   const ci = (await c.env.DB.prepare(
@@ -33,7 +34,7 @@ contentRouter.get('/resolve', async (c) => {
   // 27.12.2026: место, писание, понятие — тоже карточки с адресом /{id}, но холодный вход по такой ссылке
   // показывал «Такой страницы нет»: проверялись только личности. Статья и бхаджан с тем же адресом — раньше.
   const any = (await c.env.DB.prepare(
-    `SELECT 1 AS x FROM entities WHERE id = ? AND status = 'published' LIMIT 1`,
+    `SELECT 1 AS x FROM entities WHERE id = ? AND status = 'published' AND ${open('entities.id')} LIMIT 1`,
   ).bind(eid).first()) as Row | null;
   if (any) return c.json({ kind: 'entity', id: eid });
   return c.json({ kind: 'none' });
@@ -215,7 +216,7 @@ contentRouter.get('/personalities', async (c) => {
             (SELECT en.tattva FROM entities en WHERE en.id = ci.slug) AS tattva
        FROM content_items ci
        LEFT JOIN page_text pt ON pt.slug = ci.slug
-      WHERE ci.type = 'personality' AND ci.lang = 'ru'
+      WHERE ci.type = 'personality' AND ci.lang = 'ru' AND ${open('ci.slug')}
       ORDER BY (ci.subtype='bhagavan') DESC, (ci.subtype='avatar') DESC, n_quotes DESC, tlen DESC`,
   ).all();
   const SUB: Record<string, string> = {
@@ -256,7 +257,7 @@ contentRouter.get('/pkl', async (c) => {
             (length(COALESCE(ep.longform, '')) - length(replace(COALESCE(ep.longform, ''), '"byId"', ''))) / 6 AS n_quotes
        FROM entities e
        LEFT JOIN entity_profiles ep ON ep.entity_id = e.id
-      WHERE e.type = 'personality' AND e.status = 'published'
+      WHERE e.type = 'personality' AND e.status = 'published' AND ${open('e.id')}
       ORDER BY name`,
   ).all();
   const items = ((results as Row[]) ?? []).map((r) => ({

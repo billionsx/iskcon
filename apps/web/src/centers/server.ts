@@ -32,6 +32,7 @@
 
 import type { D1Database } from "@cloudflare/workers-types";
 import { currentUserId } from "../account/server";
+import { open } from "../dhama/closed";
 
 interface DB {
   DB: D1Database;
@@ -827,7 +828,7 @@ export async function centersApi(request: Request, env: DB, url: URL): Promise<R
         ].filter(Boolean))] as string[];
         if (ids.length) {
           const nm = await env.DB.prepare(
-            `SELECT entity_id, value FROM entity_names WHERE lang='ru' AND kind='canonical' AND entity_id IN (${ids.map(() => "?").join(",")})`,
+            `SELECT entity_id, value FROM entity_names WHERE lang='ru' AND kind='canonical' AND entity_id IN (${ids.map(() => "?").join(",")}) AND ${open("entity_names.entity_id")}`,
           ).bind(...ids).all<{ entity_id: string; value: string }>();
           const nameMap = new Map<string, string>();
           for (const r of nm.results ?? []) nameMap.set(r.entity_id, r.value);
