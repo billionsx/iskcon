@@ -67,6 +67,7 @@ for record in (ROOT / D / "persons/content").glob("*/record.json"):
 for slug, paths in {
     "dasa": ["book/author.json","editorial/sources"],
     "disciples": ["disciples/disciples.json","disciples/marks.json"],
+    "srila-prabhupada/photos": ["archive/photos/ct14.json"],
     "parampara-chronology": ["chrono/data.ts","chrono/words"],
     "s-class": ["book/s-class.json"],
     "gauranga-book": ["book/book.json","book/book.en.json","book/ui.json"],

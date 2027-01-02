@@ -2,7 +2,7 @@
  "pages": {
   "": "2027-01-01",
   "about": "2026-12-31",
-  "acharya-books": "2026-12-30",
+  "acharya-books": "2027-01-02",
   "acharya-books/works": "2026-12-30",
   "acharya-books/works/a-beacon-of-light": "2026-12-29",
   "acharya-books/works/a-few-words-on-vedanta": "2026-12-29",
@@ -1052,7 +1052,7 @@
   "dasa/ya-skuchau-po-tem-kto-plachet-ot-toski": "2026-12-31",
   "dasa/zhivaya-bhava-v-dhame": "2027-01-01",
   "dasa/zhivoi-altar-v-serdce": "2026-12-31",
-  "disciples": "2027-01-01",
+  "disciples": "2027-01-02",
   "everyone": "2027-01-01",
   "gaurakishora-das-babaji": "2027-01-01",
   "gauranga-book": "2027-01-01",
@@ -1064,11 +1064,12 @@
   "movement": "2026-12-31",
   "now": "2026-12-31",
   "parampara-chronology": "2027-01-01",
-  "prabhupada-books": "2027-01-01",
+  "prabhupada-books": "2027-01-02",
   "praudha-maya": "2027-01-01",
   "ramananda-ray": "2027-01-01",
   "s-class": "2026-12-31",
   "srila-prabhupada": "2027-01-02",
+  "srila-prabhupada/photos": "2027-01-02",
   "what-is-mahabhava": "2026-12-31"
  },
  "revisions": {
