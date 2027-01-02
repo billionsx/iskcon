@@ -10,16 +10,104 @@
    "bn": "শ্রীল\nগৌরকিশোর দাস\nবাবাজী মহারাজ"
   },
   "text": {
-   "en": "The spiritual master of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. Taught one thing: continuous hari-bhajana.",
-   "ru": "Духовный учитель Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады. Учил одному: непрерывной хари-бхаджане.",
-   "hi": "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद के गुरु। एक ही शिक्षा दी: निरन्तर हरिभजन।",
-   "bn": "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের গুরু। একটিই শিক্ষা দিয়েছেন: নিরন্তর হরিভজন।"
+   "en": "Gave initiation to one disciple, Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, the spiritual master of Śrīla Prabhupāda, who manifests the unprecedented wave of Gaurāṅga Līlā.",
+   "ru": "Дал посвящение одному ученику, Шриле Бхактисиддханте Сарасвати Тхакуру Прабхупаде, духовному учителю Шрилы Прабхупады, который проявляет беспрецедентную волну Гауранга Лилы.",
+   "hi": "एक ही शिष्य को दीक्षा दी: श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद, श्रील प्रभुपाद के गुरु। श्रील प्रभुपाद गौरांग लीला की अभूतपूर्व लहर प्रकट करते हैं।",
+   "bn": "একজন শিষ্যকেই দীক্ষা দিয়েছেন: শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ, শ্রীল প্রভুপাদের গুরু। শ্রীল প্রভুপাদ গৌরাঙ্গ লীলার অভূতপূর্ব তরঙ্গ প্রকাশ করেন।"
   }
  },
  {
   "id": "tabs",
   "block": "pl-tabs",
   "two": true
+ },
+ {
+  "id": "main",
+  "block": "pl-who",
+  "two": true,
+  "chapter": {
+   "en": "Highlights",
+   "ru": "Главное"
+  },
+  "title": {
+   "en": "What Śrīla Gaurakiśora dāsa Bābājī Mahārāja is known for",
+   "ru": "Чем известен Шрила Гаура Кишора дас Бабаджи Махарадж"
+  },
+  "cites": [
+   "cc-adi-1-intro",
+   "krsna",
+   "only",
+   "realization"
+  ],
+  "own": {
+   "tab": {
+    "en": "Highlights",
+    "ru": "Главное"
+   },
+   "tiles": [
+    {
+     "label": {
+      "en": "In Gaurāṅga Līlā",
+      "ru": "В Гауранга Лиле"
+     },
+     "value": {
+      "en": "Preparing the unprecedented wave",
+      "ru": "Подготовка беспрецедентной волны"
+     },
+     "note": {
+      "en": "The link of the paramparā between Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+      "ru": "Звено парампары между Шрилой Бхактивинодой Тхакуром и Шрилой Бхактисиддхантой Сарасвати Тхакуром Прабхупадой."
+     },
+     "cite": "cc-adi-1-intro",
+     "wide": true,
+     "big": true
+    },
+    {
+     "label": {
+      "en": "years in Vraja, from village to village, with the holy name",
+      "ru": "лет во Врадже, из деревни в деревню, со святым именем"
+     },
+     "value": {
+      "en": "30",
+      "ru": "30"
+     },
+     "num": true
+    },
+    {
+     "label": {
+      "en": "By night from Kuliyā to Māyāpur",
+      "ru": "Ночью из Кулии в Маяпур"
+     },
+     "value": {
+      "en": "Kṛṣṇa takes the traveller across the river",
+      "ru": "Через реку перевозит Кришна"
+     },
+     "cite": "krsna"
+    },
+    {
+     "label": {
+      "en": "One instruction for a whole life",
+      "ru": "Одно наставление на всю жизнь"
+     },
+     "value": {
+      "en": "Continuous hari-bhajana, the service of Hari, Kṛṣṇa",
+      "ru": "Непрерывная хари-бхаджана, служение Хари, Кришне"
+     },
+     "cite": "only"
+    },
+    {
+     "label": {
+      "en": "Without book learning",
+      "ru": "Без книжной учёности"
+     },
+     "value": {
+      "en": "Answered intricate spiritual questions at once",
+      "ru": "Сразу отвечал на сложные духовные вопросы"
+     },
+     "cite": "realization"
+    }
+   ]
+  }
  },
  {
   "id": "who",
@@ -56,17 +144,33 @@
     },
     {
      "label": {
-      "en": "Appearance",
-      "ru": "Явление"
+      "en": "Time of appearance",
+      "ru": "Время явления"
      },
      "text": {
-      "en": "In a merchant family in the village of Vāgyāna on the bank of the Padmā. Traded in grain until the age of twenty-nine.",
-      "ru": "В купеческой семье в деревне Вагьяна на берегу Падмы. До двадцати девяти лет торговал зерном."
+      "en": "The 1830s: the disciple wrote of some eighty years of life.",
+      "ru": "1830-е годы: ученик писал примерно о восьмидесяти годах жизни."
+     },
+     "src": {
+      "en": "“My Master and His Teachings” · Sajjana-toṣaṇī · volume 19 · issues 5 and 6",
+      "ru": "«Мой учитель и его наставления» · «Саджджана-тошани» · том 19 · выпуски 5 и 6"
+     },
+     "edition": "rays"
+    },
+    {
+     "label": {
+      "en": "Place of appearance",
+      "ru": "Место явления"
+     },
+     "text": {
+      "en": "The village of Vāgyāna on the bank of the Padmā, Faridpur district, today Bangladesh. A merchant family.",
+      "ru": "Деревня Вагьяна на берегу Падмы, округ Фаридпур, сегодня Бангладеш. Купеческая семья."
      },
      "src": {
       "en": "Paramaguru Śrī Gaurakiśora, compiled by disciples of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, 1934",
       "ru": "«Парамагуру Шри Гаура Кишора», составлено учениками Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, 1934 год"
-     }
+     },
+     "edition": "parama"
     },
     {
      "label": {
@@ -176,10 +280,10 @@
       "bn": "নবদ্বীপ, 1894"
      },
      "text": {
-      "en": "He came by the will of Śrīla Jagannātha dāsa Bābājī Mahārāja and stayed until his last day.",
-      "ru": "Он пришёл по воле Шрилы Джаганнатхи даса Бабаджи Махараджа и остался до последнего дня.",
-      "hi": "वे श्रील जगन्नाथ दास बाबाजी महाराज की इच्छा से आए और अन्तिम दिन तक यहीं रहे।",
-      "bn": "তিনি শ্রীল জগন্নাথ দাস বাবাজী মহারাজের ইচ্ছায় আসেন এবং শেষ দিন পর্যন্ত এখানেই থাকেন।"
+      "en": "He came with the permission of Śrīla Jagannātha dāsa Bābājī Mahārāja and stayed until his last day.",
+      "ru": "Он пришёл с разрешения Шрилы Джаганнатхи даса Бабаджи Махараджа и остался до последнего дня.",
+      "hi": "वे श्रील जगन्नाथ दास बाबाजी महाराज की अनुमति से आए और अन्तिम दिन तक यहीं रहे।",
+      "bn": "তিনি শ্রীল জগন্নাথ দাস বাবাজী মহারাজের অনুমতিতে আসেন এবং শেষ দিন পর্যন্ত এখানেই থাকেন।"
      }
     }
    ],
@@ -724,12 +828,12 @@
    "ru": "Врадж и Навадвипа"
   },
   "title": {
-   "en": "Thirty years in Vraja and the coming to Navadvīpa in 1894",
-   "ru": "Тридцать лет во Врадже и приход в Навадвипу в 1894 году"
+   "en": "Thirty years in Vraja and the coming to Navadvīpa",
+   "ru": "Тридцать лет во Врадже и приход в Навадвипу"
   },
   "text": {
-   "en": "Vraja, Navadvīpa",
-   "ru": "Врадж, Навадвипа"
+   "en": "From a merchant’s house on the Padmā the road leads to Vraja, to the holy name and solitude, and after thirty years to Navadvīpa.",
+   "ru": "Из купеческого дома на Падме дорога ведёт во Врадж, к святому имени и уединению, а через тридцать лет в Навадвипу."
   },
   "media": "radhakunda",
   "own": {
@@ -744,16 +848,16 @@
    "items": [
     {
      "title": {
-      "ru": "Одежда отречённого и тридцать лет во Врадже",
-      "en": "The dress of a renunciate and thirty years in Vraja"
+      "en": "The house on the Padmā and the grain trade",
+      "ru": "Дом на Падме и торговля зерном"
      },
      "where": {
-      "en": "Vraja",
-      "ru": "Врадж"
+      "en": "Vāgyāna, East Bengal",
+      "ru": "Вагьяна, Восточная Бенгалия"
      },
      "text": {
-      "ru": "Во Врадже Шрила Гаура Кишора дас Бабаджи Махарадж получает одежду отречённого от Шрилы Бхагаваты даса Бабаджи и тридцать лет ходит из деревни в деревню, один, со святым именем.",
-      "en": "In Vraja Śrīla Gaurakiśora dāsa Bābājī Mahārāja receives the dress of a renunciate from Śrīla Bhāgavata dāsa Bābājī and for thirty years walks from village to village, alone with the holy name."
+      "en": "The father gives the son the home name Vaṁśīdāsa, and the parents arrange an early marriage. Until the age of twenty-nine Śrīla Gaurakiśora dāsa Bābājī Mahārāja lives in the family and works as a broker in the grain trade. After the wife passes away the trade is left behind.",
+      "ru": "Отец даёт сыну домашнее имя Вамшидас, родители рано устраивают брак. До двадцати девяти лет Шрила Гаура Кишора дас Бабаджи Махарадж живёт семьёй и посредничает в торговле зерном. После ухода супруги торговля оставлена."
      },
      "ref": {
       "en": "Paramaguru Śrī Gaurakiśora",
@@ -763,16 +867,54 @@
     },
     {
      "title": {
-      "ru": "Приход в Навадвипу, 1894 год",
-      "en": "The coming to Navadvīpa, 1894"
+      "en": "The dress of a renunciate from Śrīla Bhāgavata dāsa Bābājī",
+      "ru": "Одежда отречённого от Шрилы Бхагаваты даса Бабаджи"
      },
      "where": {
-      "en": "Navadvīpa, 1894",
-      "ru": "Навадвипа, 1894 год"
+      "en": "Vraja",
+      "ru": "Врадж"
      },
      "text": {
-      "ru": "В Навадвипу Шрила Гаура Кишора дас Бабаджи Махарадж приходит по воле Шрилы Джаганнатхи даса Бабаджи Махараджа и остаётся до дня ухода, 17 ноября 1915 года.",
-      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja comes to Navadvīpa by the will of Śrīla Jagannātha dāsa Bābājī Mahārāja and stays until the day of disappearance, November 17, 1915."
+      "en": "The dress of a renunciate is given by Śrīla Bhāgavata dāsa Bābājī, a disciple of Śrīla Jagannātha dāsa Bābājī Mahārāja.",
+      "ru": "Одежду отречённого даёт Шрила Бхагавата дас Бабаджи, ученик Шрилы Джаганнатхи даса Бабаджи Махараджа."
+     },
+     "ref": {
+      "en": "Paramaguru Śrī Gaurakiśora",
+      "ru": "«Парамагуру Шри Гаура Кишора»"
+     },
+     "read": "sources"
+    },
+    {
+     "title": {
+      "en": "Thirty years from village to village with the holy name",
+      "ru": "Тридцать лет из деревни в деревню со святым именем"
+     },
+     "where": {
+      "en": "Vraja",
+      "ru": "Врадж"
+     },
+     "text": {
+      "en": "For thirty years Śrīla Gaurakiśora dāsa Bābājī Mahārāja walks from one village of Vraja to another and worships Kṛṣṇa in solitude. At times the road leads farther: to the holy places of northern India and to the nine islands of Navadvīpa.",
+      "ru": "Тридцать лет Шрила Гаура Кишора дас Бабаджи Махарадж переходит из одной деревни Враджа в другую и в уединении поклоняется Кришне. Иногда дорога ведёт дальше: к святым местам севера Индии и к девяти островам Навадвипы."
+     },
+     "ref": {
+      "en": "Paramaguru Śrī Gaurakiśora",
+      "ru": "«Парамагуру Шри Гаура Кишора»"
+     },
+     "read": "sources"
+    },
+    {
+     "title": {
+      "en": "The coming to Navadvīpa with the permission of Śrīla Jagannātha dāsa Bābājī Mahārāja",
+      "ru": "Приход в Навадвипу с разрешения Шрилы Джаганнатхи даса Бабаджи Махараджа"
+     },
+     "where": {
+      "en": "Navadvīpa, March 1894",
+      "ru": "Навадвипа, март 1894 года"
+     },
+     "text": {
+      "en": "The place of the appearance of Gaurāṅga Mahāprabhu in Māyāpur has already been revealed. Śrīla Gaurakiśora dāsa Bābājī Mahārāja receives permission to leave Vṛndāvana and lives in the villages of Navadvīpa until the last day. Dry food comes from begging, the pots are discarded ones washed clean, and cloth left at the burning grounds serves as clothing.",
+      "ru": "Место явления Гауранги Махапрабху в Маяпуре уже открыто. Шрила Гаура Кишора дас Бабаджи Махарадж получает разрешение оставить Вриндаван и живёт в деревнях Навадвипы до последнего дня. Сухая пища собрана подаянием, посуда отмыта из выброшенной, одеждой служит ткань, оставленная у мест кремации."
      },
      "ref": {
       "en": "Paramaguru Śrī Gaurakiśora",
@@ -780,11 +922,7 @@
      },
      "read": "sources"
     }
-   ],
-   "toScene": {
-    "en": "To the instruction",
-    "ru": "К наставлению"
-   }
+   ]
   }
  },
  {
@@ -796,12 +934,12 @@
    "en": "Godruma, 1898"
   },
   "title": {
-   "ru": "Песня Шрилы Гаура Кишоры даса Бабаджи Махараджа в Годруме, 1898 год",
-   "en": "The song of Śrīla Gaurakiśora dāsa Bābājī Mahārāja in Godruma, 1898"
+   "en": "The first meeting with the disciple and the song “Kothāya go premamayi”",
+   "ru": "Первая встреча с учеником и песня «Котхая го премамайи»"
   },
   "text": {
-   "ru": "«Котхая го премамайи»: песня о том, как Шрила Рагхунатха дас Госвами зовёт Шримати Радхарани. Будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада впервые слышит Шрилу Гаура Кишору даса Бабаджи Махараджа, записывает песню и получает чётки из туласи и деревянную печать со словами «Харе Кришна».",
-   "en": "“Kothāya go premamayi”: a song of how Śrīla Raghunātha dāsa Gosvāmī calls Śrīmatī Rādhārāṇī. The future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda hears Śrīla Gaurakiśora dāsa Bābājī Mahārāja for the first time, writes the song down and receives strings of tulasī beads and a wooden stamp with the words Hare Kṛṣṇa."
+   "en": "The future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda hears Śrīla Gaurakiśora dāsa Bābājī Mahārāja for the first time. The song tells how Śrīla Raghunātha dāsa Gosvāmī calls Śrīmatī Rādhārāṇī. The disciple writes the words down and receives as a gift strings of tulasī beads and a wooden stamp with the words Hare Kṛṣṇa.",
+   "ru": "Будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада впервые слышит Шрилу Гаура Кишору даса Бабаджи Махараджа. Звучит песня о том, как Шрила Рагхунатха дас Госвами зовёт Шримати Радхарани. Ученик записывает слова и получает в дар чётки из туласи и деревянную печать со словами «Харе Кришна»."
   },
   "cite": "song-first",
   "own": {
@@ -816,35 +954,35 @@
   "block": "pl-lila",
   "two": true,
   "chapter": {
-   "ru": "Годрума",
-   "en": "Godruma"
+   "en": "Godruma, about 1900",
+   "ru": "Годрума, около 1900 года"
   },
   "title": {
-   "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж в Годруме, около 1900 года",
-   "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja in Godruma, about 1900"
+   "en": "The reading of Śrīmad-Bhāgavatam and three days of asking for initiation",
+   "ru": "Чтение «Шримад-Бхагаватам» и три дня просьбы о посвящении"
   },
   "text": {
-   "en": "Godruma, Navadvīpa",
-   "ru": "Годрума, Навадвипа"
+   "en": "Here Śrīmad-Bhāgavatam is heard, and here the only disciple is accepted.",
+   "ru": "Здесь звучит «Шримад-Бхагаватам», и здесь же принят единственный ученик."
   },
   "own": {
    "tab": {
-    "ru": "Годрума, около 1900",
-    "en": "Godruma, about 1900"
+    "en": "The disciple",
+    "ru": "Ученик"
    },
    "items": [
     {
      "title": {
-      "ru": "Шрила Бхактивинода Тхакур объясняет «Шримад-Бхагаватам» в Годруме",
-      "en": "Śrīla Bhaktivinoda Ṭhākura explains Śrīmad-Bhāgavatam in Godruma"
+      "en": "Śrīmad-Bhāgavatam with Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "«Шримад-Бхагаватам» у Шрилы Бхактивиноды Тхакура"
      },
      "where": {
-      "en": "Svānanda-sukhada-kuñja, Godruma",
-      "ru": "Свананда-сукхада-кундж, Годрума"
+      "en": "Svānanda-sukhada-kuñja",
+      "ru": "Свананда-сукхада-кундж"
      },
      "text": {
-      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж приходит слушать в Свананда-сукхада-кундж в три часа дня и уходит в пять.",
-      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja comes to Svānanda-sukhada-kuñja to listen at three in the afternoon and leaves at five."
+      "en": "Śrīla Bhaktivinoda Ṭhākura explains Śrīmad-Bhāgavatam. Śrīla Gaurakiśora dāsa Bābājī Mahārāja comes to listen at three in the afternoon and leaves at five.",
+      "ru": "Шрила Бхактивинода Тхакур объясняет «Шримад-Бхагаватам». Шрила Гаура Кишора дас Бабаджи Махарадж приходит слушать в три часа дня и уходит в пять."
      },
      "ref": {
       "en": "Paramaguru Śrī Gaurakiśora",
@@ -856,58 +994,93 @@
       "ru": "Дом Шрилы Бхактивиноды Тхакура в Свананда-сукхада-кундже в Годруме, штат Западная Бенгалия, Индия, сегодня",
       "en": "The house of Śrīla Bhaktivinoda Ṭhākura in Svānanda-sukhada-kuñja, Godruma, West Bengal, India, today"
      }
+    },
+    {
+     "title": {
+      "en": "The request for initiation",
+      "ru": "Просьба о посвящении"
+     },
+     "where": {
+      "en": "The first day",
+      "ru": "Первый день"
+     },
+     "text": {
+      "en": "On the instruction of Śrīla Bhaktivinoda Ṭhākura the future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda asks for initiation.",
+      "ru": "По указанию Шрилы Бхактивиноды Тхакура будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада просит посвящения."
+     },
+     "ref": {
+      "en": "Paramaguru Śrī Gaurakiśora\n“Prayer for Initiation”",
+      "ru": "«Парамагуру Шри Гаура Кишора»\n«Просьба о посвящении»"
+     },
+     "read": "sources",
+     "cite": "day-1"
+    },
+    {
+     "title": {
+      "en": "The disciple comes for the answer",
+      "ru": "Ученик приходит за ответом"
+     },
+     "where": {
+      "en": "The second day",
+      "ru": "Второй день"
+     },
+     "text": {
+      "en": "The disciple asks what Gaurāṅga Mahāprabhu has said.",
+      "ru": "Ученик спрашивает, что сказал Гауранга Махапрабху."
+     },
+     "ref": {
+      "en": "Paramaguru Śrī Gaurakiśora\n“Prayer for Initiation”",
+      "ru": "«Парамагуру Шри Гаура Кишора»\n«Просьба о посвящении»"
+     },
+     "read": "sources",
+     "cite": "day-2"
+    },
+    {
+     "title": {
+      "en": "The words on learning and pure devotion",
+      "ru": "Слова об учёности и чистой преданности"
+     },
+     "where": {
+      "en": "The third day",
+      "ru": "Третий день"
+     },
+     "text": {
+      "en": "The disciple comes again and asks for mercy.",
+      "ru": "Ученик приходит снова и просит о милости."
+     },
+     "ref": {
+      "en": "Paramaguru Śrī Gaurakiśora\n“Prayer for Initiation”",
+      "ru": "«Парамагуру Шри Гаура Кишора»\n«Просьба о посвящении»"
+     },
+     "read": "sources",
+     "cite": "day-3"
+    },
+    {
+     "title": {
+      "en": "The only disciple is accepted",
+      "ru": "Единственный ученик принят"
+     },
+     "where": {
+      "en": "Svānanda-sukhada-kuñja",
+      "ru": "Свананда-сукхада-кундж"
+     },
+     "text": {
+      "en": "The disciple replies with a refusal to leave, and Śrīla Gaurakiśora dāsa Bābājī Mahārāja covers the disciple with the dust of the master’s feet.",
+      "ru": "Ученик отвечает, что не отступит, и Шрила Гаура Кишора дас Бабаджи Махарадж осыпает ученика пылью со своих стоп."
+     },
+     "ref": {
+      "en": "Paramaguru Śrī Gaurakiśora",
+      "ru": "«Парамагуру Шри Гаура Кишора»"
+     },
+     "read": "sources"
     }
-   ],
-   "toScene": {
-    "en": "To the instruction",
-    "ru": "К наставлению"
-   }
-  }
- },
- {
-  "id": "request",
-  "block": "pl-ladder",
-  "two": true,
-  "chapter": {
-   "ru": "Годрума, около 1900 года",
-   "en": "Godruma, about 1900"
-  },
-  "title": {
-   "ru": "Три дня просьбы о посвящении в Годруме, около 1900 года",
-   "en": "Three days of asking for initiation in Godruma, about 1900"
-  },
-  "text": {
-   "ru": "Будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада три дня просит посвящения у Шрилы Гаура Кишоры даса Бабаджи Махараджа. На третий день ученик отвечает, что не отступит, и Шрила Гаура Кишора дас Бабаджи Махарадж осыпает ученика пылью со своих стоп.",
-   "en": "For three days the future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda asks Śrīla Gaurakiśora dāsa Bābājī Mahārāja for initiation. On the third day the disciple replies with a refusal to leave, and Śrīla Gaurakiśora dāsa Bābājī Mahārāja covers the disciple with the dust of the master’s feet."
+   ]
   },
   "cites": [
    "day-1",
    "day-2",
    "day-3"
-  ],
-  "own": {
-   "steps": [
-    {
-     "label": {
-      "ru": "Ответ первого дня",
-      "en": "The answer of the first day"
-     },
-     "cite": "day-1"
-    },
-    {
-     "label": {
-      "ru": "Ответ второго дня",
-      "en": "The answer of the second day"
-     },
-     "cite": "day-2"
-    }
-   ],
-   "top": "day-3",
-   "topLabel": {
-    "ru": "Слова третьего дня",
-    "en": "The words of the third day"
-   }
-  }
+  ]
  },
  {
   "id": "navadvipa",
@@ -918,12 +1091,12 @@
    "en": "1894–1915"
   },
   "title": {
-   "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж в Навадвипе, 1894–1915 годы",
-   "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja in Navadvīpa, 1894–1915"
+   "en": "The night crossing, gifts to the Vaiṣṇavas and the answer to the Maharaja of Kasimbazar",
+   "ru": "Ночная переправа, дары вайшнавам и ответ махарадже Касимбазара"
   },
   "text": {
-   "en": "Kuliyā, Māyāpur, the bank of the Gaṅgā",
-   "ru": "Кулия, Маяпур, берег Ганги"
+   "en": "Twenty-one years on the banks of the Gaṅgā: a hut, alms and the holy name.",
+   "ru": "Двадцать один год на берегах Ганги: хижина, подаяние и святое имя."
   },
   "cites": [
    "krsna",
@@ -938,16 +1111,16 @@
    "items": [
     {
      "title": {
-      "ru": "Ночью из Кулии в Маяпур, к месту явления Гауранги Махапрабху",
-      "en": "By night from Kuliyā to Māyāpur, where Gaurāṅga Mahāprabhu appeared"
+      "en": "By night to the place where Gaurāṅga Mahāprabhu appeared",
+      "ru": "Ночью к месту явления Гауранги Махапрабху"
      },
      "where": {
-      "en": "Kuliyā and Māyāpur, Navadvīpa, two in the morning",
-      "ru": "Кулия и Маяпур, Навадвипа, два часа ночи"
+      "en": "From Kuliyā to Māyāpur, two in the morning",
+      "ru": "Из Кулии в Маяпур, два часа ночи"
      },
      "text": {
-      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja is almost blind, and from Kuliyā to Māyāpur there is no path and no landing for a boat. At two in the morning the river is crossed, and in the morning Śrīla Gaurakiśora dāsa Bābājī Mahārāja is found at the place where Gaurāṅga Mahāprabhu appeared. Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda asks: “Who could have brought you across the river in the dead of night?” The answer: “One person took me across the river.” The biography tells what the disciple understood:",
-      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж почти не видит, а из Кулии в Маяпур нет ни тропы, ни пристани. В два часа ночи совершается переправа через реку, и утром Шрилу Гаура Кишору даса Бабаджи Махараджа находят на месте явления Гауранги Махапрабху. Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада спрашивает: «Кто мог перевезти вас через реку глухой ночью?» Ответ: «Один человек перевёз меня через реку». О том, что понял ученик, говорит жизнеописание:"
+      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja is almost blind, and on the way there is no path and no landing for a boat. In the morning the disciple meets the master at the place where Gaurāṅga Mahāprabhu appeared and asks: “Who could have brought you across the river in the dead of night?” The answer is a smile and the words: “One person took me across the river.”",
+      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж почти не видит, а на пути нет ни тропы, ни пристани. Утром ученик встречает учителя на месте явления Гауранги Махапрабху и спрашивает: «Кто мог перевезти вас через реку глухой ночью?» В ответ улыбка и слова: «Один человек перевёз меня через реку»."
      },
      "ref": {
       "en": "Paramaguru Śrī Gaurakiśora · “Sri Mayapura”",
@@ -963,16 +1136,16 @@
     },
     {
      "title": {
-      "ru": "Сто рупий, шаль и деньги гостей отданы вайшнавам, Навадвипа",
-      "en": "A hundred rupees, a shawl and guests’ money go to the Vaiṣṇavas"
+      "en": "A hundred rupees, a shawl and guests’ money go to the Vaiṣṇavas",
+      "ru": "Сто рупий, шаль и деньги гостей отданы вайшнавам"
      },
      "where": {
       "en": "Navadvīpa",
       "ru": "Навадвипа"
      },
      "text": {
-      "ru": "Сто рупий из сбережений Шрилы Бхактивиноды Тхакура Шрила Гаура Кишора дас Бабаджи Махарадж отдаёт преданным Вриндавана. Дорогую шаль и деньги, принесённые гостями, получают вайшнавы.",
-      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja gives one hundred rupees from the savings of Śrīla Bhaktivinoda Ṭhākura to the devotees of Vṛndāvana. A costly shawl and the money brought by guests go to the Vaiṣṇavas."
+      "en": "One hundred rupees from the savings of Śrīla Bhaktivinoda Ṭhākura go to the devotees of Vṛndāvana. The costly shawl and the money of the guests Śrīla Gaurakiśora dāsa Bābājī Mahārāja also gives to the Vaiṣṇavas.",
+      "ru": "Сто рупий из сбережений Шрилы Бхактивиноды Тхакура уходят преданным Вриндавана. Дорогую шаль и деньги гостей Шрила Гаура Кишора дас Бабаджи Махарадж тоже отдаёт вайшнавам."
      },
      "ref": {
       "en": "the address on Vyāsa-pūjā, 1930",
@@ -982,16 +1155,16 @@
     },
     {
      "title": {
-      "ru": "Ответ махарадже Касимбазара на приглашение во дворец, Навадвипа",
-      "en": "The answer to the Maharaja of Kasimbazar’s invitation to the palace"
+      "en": "The Maharaja of Kasimbazar is invited to live in a hut",
+      "ru": "Махараджа Касимбазара приглашён жить в хижине"
      },
      "where": {
-      "en": "The bank of the Gaṅgā, Navadvīpa",
-      "ru": "Берег Ганги, Навадвипа"
+      "en": "The bank of the Gaṅgā",
+      "ru": "Берег Ганги"
      },
      "text": {
-      "en": "Maṇīndra Candra, the Maharaja of Kasimbazar, invites Śrīla Gaurakiśora dāsa Bābājī Mahārāja to the palace. In reply Śrīla Gaurakiśora dāsa Bābājī Mahārāja invites the Maharaja to the bank of the Gaṅgā:",
-      "ru": "Махараджа Касимбазара Маниндра Чандра приглашает Шрилу Гаура Кишору даса Бабаджи Махараджа во дворец. Шрила Гаура Кишора дас Бабаджи Махарадж в ответ приглашает махараджу на берег Ганги:"
+      "en": "Maharaja Maṇīndra Candra Nandī invites Śrīla Gaurakiśora dāsa Bābājī Mahārāja to the palace, to an assembly of Vaiṣṇavas. The reply is an invitation in return: to hand the wealth over to a steward and to live by alms.",
+      "ru": "Махараджа Маниндра Чандра Нанди зовёт Шрилу Гаура Кишору даса Бабаджи Махараджа во дворец, на собрание вайшнавов. В ответ звучит встречное приглашение: передать богатство управляющему и жить подаянием."
      },
      "ref": {
       "en": "Paramaguru Śrī Gaurakiśora · “Srila Gaurakisora and Manindra Candra”",
@@ -1002,16 +1175,16 @@
     },
     {
      "title": {
-      "ru": "Благословение гостю, пришедшему от Шрилы Бхактивиноды Тхакура",
-      "en": "The blessing of a guest who came from Śrīla Bhaktivinoda Ṭhākura"
+      "en": "The guest with a watermelon and the words on preaching to come",
+      "ru": "Гость с арбузом и слова о будущей проповеди"
      },
      "where": {
       "en": "Navadvīpa",
       "ru": "Навадвипа"
      },
      "text": {
-      "ru": "Гость приносит арбуз. Шрила Гаура Кишора дас Бабаджи Махарадж почти ни от кого не принимает даров, но этот дар принимает и говорит гостю о будущем. Гость впоследствии стал Шрилой Бхакти Прадипой Тиртхой Махараджем, первым санньяси Гаудия Матха.",
-      "en": "The guest brings a watermelon. Śrīla Gaurakiśora dāsa Bābājī Mahārāja takes gifts from almost no one, yet takes this one and tells the guest of the future. The guest later became Śrīla Bhakti Pradīpa Tīrtha Mahārāja, the first sannyāsī of the Gauḍīya Maṭha."
+      "en": "The guest comes from Śrīla Bhaktivinoda Ṭhākura and brings a watermelon. Śrīla Gaurakiśora dāsa Bābājī Mahārāja takes gifts from almost no one, yet accepts this one and speaks of the future. On November 1, 1920 the guest will become the first sannyāsī of the Gauḍīya Maṭha, Śrīla Bhakti Pradīpa Tīrtha Mahārāja.",
+      "ru": "Гость приходит от Шрилы Бхактивиноды Тхакура и приносит арбуз. Шрила Гаура Кишора дас Бабаджи Махарадж почти ни от кого не берёт даров, но этот принимает и говорит о будущем. 1 ноября 1920 года гость станет первым санньяси Гаудия Матха, Шрилой Бхакти Прадипой Тиртхой Махараджем."
      },
      "ref": {
       "en": "Paramaguru Śrī Gaurakiśora · “Srila Gaurakisora’s Blessing”",
@@ -1020,11 +1193,7 @@
      "read": "sources",
      "cite": "future"
     }
-   ],
-   "toScene": {
-    "en": "To the instruction",
-    "ru": "К наставлению"
-   }
+   ]
   }
  },
  {
@@ -1036,10 +1205,14 @@
    "en": "Navadvīpa"
   },
   "title": {
-   "ru": "Объявление о празднике в канун дня ухода Шрилы Санатаны Госвами",
-   "en": "The festival on the eve of the disappearance of Śrīla Sanātana Gosvāmī"
+   "en": "Fasting and the holy name in place of a feast on the disappearance day of Śrīla Sanātana Gosvāmī",
+   "ru": "Пост и святое имя вместо пира в день ухода Шрилы Санатаны Госвами"
   },
-  "cite": "feast"
+  "cite": "feast",
+  "text": {
+   "en": "On the eve Śrīla Gaurakiśora dāsa Bābājī Mahārāja calls one devotee and says that tomorrow there will be a great festival. The devotee asks how everything needed for the feast will be arranged. The reply begins with a request to tell no one.",
+   "ru": "Накануне Шрила Гаура Кишора дас Бабаджи Махарадж подзывает одного преданного и говорит, что завтра будет великий праздник. Преданный спрашивает, откуда взять всё нужное для пира. Звучит просьба никому не говорить, а за ней ответ."
+  }
  },
  {
   "id": "close",
@@ -1058,8 +1231,8 @@
    "bn": "কুলিয়া, নবদ্বীপ, 17 নভেম্বর 1915, ভোরের আগে"
   },
   "title": {
-   "en": "The disappearance on Utthāna Ekādaśī, 1915",
-   "ru": "Уход в день Уттхана Экадаши, 1915 год",
+   "en": "The disappearance on Utthāna Ekādaśī",
+   "ru": "Уход в день Уттхана Экадаши",
    "hi": "उत्थान एकादशी को श्रील गौरकिशोर दास बाबाजी महाराज का तिरोभाव",
    "bn": "উত্থান একাদশীতে শ্রীল গৌরকিশোর দাস বাবাজী মহারাজের তিরোভাব"
   },
@@ -1090,123 +1263,192 @@
  },
  {
   "id": "words",
-  "block": "pl-ladder",
+  "block": "pl-chapter",
   "two": true,
   "chapter": {
    "en": "Instructions",
    "ru": "Наставления"
   },
   "title": {
-   "en": "The instructions of Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
-   "ru": "Наставления Шрилы Гаура Кишоры даса Бабаджи Махараджа"
+   "en": "The main instruction: continuous hari-bhajana",
+   "ru": "Главное наставление: непрерывная хари-бхаджана"
   },
   "text": {
-   "ru": "Слова Шрилы Гаура Кишоры даса Бабаджи Махараджа запомнил ученик, Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада; позднее слова были напечатаны.",
-   "en": "The disciple, Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, remembered the words of Śrīla Gaurakiśora dāsa Bābājī Mahārāja; later the words were printed."
+   "en": "Hari-bhajana means the service of Hari, Kṛṣṇa: hearing, chanting the holy name and remembering. Śrīla Gaurakiśora dāsa Bābājī Mahārāja gave the disciple no other task.",
+   "ru": "Хари-бхаджана значит служение Хари, Кришне: слушание, повторение святого имени и памятование. Другого дела Шрила Гаура Кишора дас Бабаджи Махарадж ученику не давал."
   },
-  "cites": [
-   "company",
-   "heart",
-   "hidden",
-   "comes",
-   "worship",
-   "kunda",
-   "grass",
-   "lords",
-   "free",
-   "trees",
-   "residents",
-   "only"
-  ],
+  "cite": "only",
   "own": {
    "tab": {
     "en": "Instructions",
     "ru": "Наставления"
-   },
-   "steps": [
+   }
+  }
+ },
+ {
+  "id": "counsel",
+  "block": "pl-ties",
+  "two": true,
+  "chapter": {
+   "en": "Answers",
+   "ru": "Ответы"
+  },
+  "title": {
+   "en": "What those who came for counsel heard",
+   "ru": "Что слышали те, кто приходил за советом"
+  },
+  "text": {
+   "en": "The disciple, Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, remembered these words and retold them.",
+   "ru": "Эти слова помнил и пересказывал ученик, Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+  },
+  "cites": [
+   "company",
+   "heart",
+   "grass",
+   "free",
+   "hidden",
+   "comes",
+   "worship",
+   "lords",
+   "kunda",
+   "trees",
+   "residents"
+  ],
+  "own": {
+   "items": [
     {
-     "label": {
+     "kind": {
+      "en": "The holy name",
+      "ru": "Святое имя"
+     },
+     "name": {
       "en": "On the association of devotees and the holy name",
       "ru": "Об обществе преданных и святом имени"
      },
-     "cite": "company"
+     "cite": "company",
+     "to": "company"
     },
     {
-     "label": {
+     "kind": {
+      "en": "The holy name",
+      "ru": "Святое имя"
+     },
+     "name": {
       "en": "On what is revealed in the heart",
       "ru": "О том, что раскрывается в сердце"
      },
-     "cite": "heart"
+     "cite": "heart",
+     "to": "heart"
     },
     {
-     "label": {
-      "en": "On the outward signs of love of Godhead",
-      "ru": "О внешних признаках любви к Богу"
+     "kind": {
+      "en": "The holy name",
+      "ru": "Святое имя"
      },
-     "cite": "hidden"
-    },
-    {
-     "label": {
-      "en": "On the devotee to whom Kṛṣṇa comes in person",
-      "ru": "О том, к кому приходит Сам Кришна"
-     },
-     "cite": "comes"
-    },
-    {
-     "label": {
-      "en": "On the attitude to everyone",
-      "ru": "Об отношении к каждому"
-     },
-     "cite": "worship"
-    },
-    {
-     "label": {
-      "en": "On the place that is the same as Śrī Rādhā-kuṇḍa",
-      "ru": "О месте, равном Шри Радха-кунде"
-     },
-     "cite": "kunda"
-    },
-    {
-     "label": {
+     "name": {
       "en": "On humility and the holy names",
       "ru": "О смирении и святых именах"
      },
-     "cite": "grass"
+     "cite": "grass",
+     "to": "grass"
     },
     {
-     "label": {
-      "en": "On what this world is meant for",
-      "ru": "О том, для чего предназначен этот мир"
+     "kind": {
+      "en": "Mercy",
+      "ru": "Милость"
      },
-     "cite": "lords"
-    },
-    {
-     "label": {
+     "name": {
       "en": "On the mercy of Gaurāṅga Mahāprabhu and Nityānanda Prabhu",
       "ru": "О милости Гауранги Махапрабху и Нитьянанды Прабху"
      },
-     "cite": "free"
+     "cite": "free",
+     "to": "free"
     },
     {
-     "label": {
+     "kind": {
+      "en": "Love of Godhead",
+      "ru": "Любовь к Богу"
+     },
+     "name": {
+      "en": "On the outward signs of love of Godhead",
+      "ru": "О внешних признаках любви к Богу"
+     },
+     "cite": "hidden",
+     "to": "hidden"
+    },
+    {
+     "kind": {
+      "en": "Love of Godhead",
+      "ru": "Любовь к Богу"
+     },
+     "name": {
+      "en": "On the devotee to whom Kṛṣṇa comes in person",
+      "ru": "О том, к кому приходит Сам Кришна"
+     },
+     "cite": "comes",
+     "to": "comes"
+    },
+    {
+     "kind": {
+      "en": "The life of a devotee",
+      "ru": "Жизнь преданного"
+     },
+     "name": {
+      "en": "On the attitude to everyone",
+      "ru": "Об отношении к каждому"
+     },
+     "cite": "worship",
+     "to": "worship"
+    },
+    {
+     "kind": {
+      "en": "The life of a devotee",
+      "ru": "Жизнь преданного"
+     },
+     "name": {
+      "en": "On what this world is meant for",
+      "ru": "О том, для чего предназначен этот мир"
+     },
+     "cite": "lords",
+     "to": "lords"
+    },
+    {
+     "kind": {
+      "en": "The holy dhāma",
+      "ru": "Святая дхама"
+     },
+     "name": {
+      "en": "On the place that is the same as Śrī Rādhā-kuṇḍa",
+      "ru": "О месте, равном Шри Радха-кунде"
+     },
+     "cite": "kunda",
+     "to": "kunda"
+    },
+    {
+     "kind": {
+      "en": "The holy dhāma",
+      "ru": "Святая дхама"
+     },
+     "name": {
       "en": "On the trees and vines of Śrī Navadvīpa Dhāma",
       "ru": "О деревьях и лианах Шри Навадвипа-дхамы"
      },
-     "cite": "trees"
+     "cite": "trees",
+     "to": "trees"
     },
     {
-     "label": {
+     "kind": {
+      "en": "The holy dhāma",
+      "ru": "Святая дхама"
+     },
+     "name": {
       "en": "On the residents of Śrī Māyāpur Dhāma",
       "ru": "О жителях Шри Маяпур-дхамы"
      },
-     "cite": "residents"
+     "cite": "residents",
+     "to": "residents"
     }
-   ],
-   "top": "only",
-   "topLabel": {
-    "en": "The main instruction",
-    "ru": "Главное наставление"
-   }
+   ]
   }
  },
  {
@@ -1235,8 +1477,8 @@
       "ru": "«Котхая го премамайи»"
      },
      "text": {
-      "en": "Sung in Godruma in 1898",
-      "ru": "Спета в Годруме в 1898 году"
+      "en": "Of how Śrīla Raghunātha dāsa Gosvāmī calls Śrīmatī Rādhārāṇī",
+      "ru": "О том, как Шрила Рагхунатха дас Госвами зовёт Шримати Радхарани"
      },
      "work": "kothaya-go-premamayi"
     },
@@ -1247,8 +1489,8 @@
       "ru": "«Гора паху на бхаджийа майну»"
      },
      "text": {
-      "en": "A song of Śrīla Narottama dāsa Ṭhākura, often sung",
-      "ru": "Песня Шрилы Нароттамы даса Тхакура, звучала часто"
+      "en": "A song of Śrīla Narottama dāsa Ṭhākura on how the treasure of prema is lost without the worship of Gaurāṅga Mahāprabhu",
+      "ru": "Песня Шрилы Нароттамы даса Тхакура о том, как без служения Гауранге Махапрабху теряют сокровище премы"
      },
      "bn": "gorā pahũ nā bhajiyā mainu\nprema-ratana-dhana helāya hārāinu"
     }
@@ -1264,12 +1506,12 @@
    "ru": "Места на карте"
   },
   "title": {
-   "en": "The path from the bank of the Padmā to Vraja and Navadvīpa",
-   "ru": "Путь от берега Падмы до Враджа и Навадвипы"
+   "en": "The bank of the Padmā, Vraja and Navadvīpa",
+   "ru": "Берег Падмы, Врадж и Навадвипа"
   },
   "text": {
-   "en": "Six places in the order of the years.",
-   "ru": "Шесть мест по порядку лет."
+   "en": "The appearance in East Bengal, thirty years in Vraja and twenty-one years in Navadvīpa.",
+   "ru": "Явление в Восточной Бенгалии, тридцать лет во Врадже и двадцать один год в Навадвипе."
   },
   "cites": [
    "song-first",
@@ -1294,7 +1536,15 @@
       "en": "Paramaguru Śrī Gaurakiśora",
       "ru": "«Парамагуру Шри Гаура Кишора»"
      },
-     "read": "sources"
+     "read": "sources",
+     "now": {
+      "en": "Today: Faridpur district, Bangladesh",
+      "ru": "Сегодня: округ Фаридпур, Бангладеш"
+     },
+     "year": {
+      "en": "The 1830s",
+      "ru": "1830-е годы"
+     }
     },
     {
      "name": {
@@ -1331,8 +1581,8 @@
       "ru": "Навадвипа"
      },
      "year": {
-      "en": "1894",
-      "ru": "1894 год"
+      "en": "March 1894",
+      "ru": "Март 1894 года"
      },
      "at": [
       88.37,
@@ -1340,15 +1590,19 @@
      ],
      "place": "place-navadvipa",
      "text": {
-      "en": "The coming by the will of Śrīla Jagannātha dāsa Bābājī Mahārāja.",
-      "ru": "Приход по воле Шрилы Джаганнатхи даса Бабаджи Махараджа."
+      "en": "The coming with the permission of Śrīla Jagannātha dāsa Bābājī Mahārāja.",
+      "ru": "Приход с разрешения Шрилы Джаганнатхи даса Бабаджи Махараджа."
      },
      "map": "https://www.google.com/maps/search/?api=1&query=23.41,88.37",
      "ref": {
       "en": "Paramaguru Śrī Gaurakiśora",
       "ru": "«Парамагуру Шри Гаура Кишора»"
      },
-     "read": "sources"
+     "read": "sources",
+     "now": {
+      "en": "Today: West Bengal, India",
+      "ru": "Сегодня: штат Западная Бенгалия, Индия"
+     }
     },
     {
      "name": {
@@ -1394,7 +1648,11 @@
       "ru": "Уход перед рассветом, в Уттхана Экадаши."
      },
      "map": "https://www.google.com/maps/search/?api=1&query=23.409,88.368",
-     "cite": "heads"
+     "cite": "heads",
+     "now": {
+      "en": "Today: West Bengal, India",
+      "ru": "Сегодня: штат Западная Бенгалия, Индия"
+     }
     },
     {
      "name": {
@@ -1455,12 +1713,12 @@
    "ru": "В беспрецедентной волне"
   },
   "title": {
-   "ru": "Наставление о непрерывной хари-бхаджане и единственный ученик",
-   "en": "The instruction on continuous hari-bhajana and the only disciple"
+   "en": "One initiation through which the paramparā came to Śrīla Prabhupāda",
+   "ru": "Одно посвящение, через которое парампара пришла к Шриле Прабхупаде"
   },
   "text": {
-   "ru": "Статья ученика, лекция Шрилы Прабхупады 1968 года и цепь ученической преемственности.",
-   "en": "The disciple’s article, Śrīla Prabhupāda’s lecture of 1968 and the chain of disciplic succession."
+   "en": "The disciple initiated in Godruma became the spiritual master of Śrīla Prabhupāda.",
+   "ru": "Ученик, посвящённый в Годруме, стал духовным учителем Шрилы Прабхупады."
   },
   "cites": [
    "never",
@@ -1475,12 +1733,12 @@
    "steps": [
     {
      "label": {
-      "en": "The disciple’s article on the master",
-      "ru": "Статья ученика об учителе"
+      "en": "The disciple",
+      "ru": "Ученик"
      },
      "text": {
-      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja gave initiation to one disciple, Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. The disciple wrote of the master and of the master’s teachings.",
-      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж дал посвящение одному ученику, Шриле Бхактисиддханте Сарасвати Тхакуру Прабхупаде. Ученик написал об учителе и о наставлениях учителя."
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda accepts from Śrīla Gaurakiśora dāsa Bābājī Mahārāja one instruction, hari-bhajana, and writes of it in the article “My Master and His Teachings”.",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада принимает у Шрилы Гаура Кишоры даса Бабаджи Махараджа одно наставление, хари-бхаджану, и пишет об этом в статье «Мой учитель и его наставления»."
      },
      "cite": "never"
     },
@@ -1490,8 +1748,8 @@
       "ru": "1968 год"
      },
      "text": {
-      "en": "Śrīla Prabhupāda told the disciples how Śrīla Gaurakiśora dāsa Bābājī Mahārāja, though illiterate, answered intricate spiritual questions.",
-      "ru": "Шрила Прабхупада рассказал ученикам, как Шрила Гаура Кишора дас Бабаджи Махарадж, не знавший грамоты, отвечал на сложные духовные вопросы."
+      "en": "In Los Angeles Śrīla Prabhupāda tells the disciples what realization is: Śrīla Gaurakiśora dāsa Bābājī Mahārāja could not read or write.",
+      "ru": "Шрила Прабхупада рассказывает ученикам в Лос-Анджелесе, что такое осознание: Шрила Гаура Кишора дас Бабаджи Махарадж не знал грамоты."
      },
      "cite": "realization"
     },
@@ -1501,8 +1759,8 @@
       "ru": "Беспрецедентная волна"
      },
      "text": {
-      "en": "Śrīla Prabhupāda named Śrīla Gaurakiśora dāsa Bābājī Mahārāja in the chain of disciplic succession. With Śrīla Prabhupāda, the disciple of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, the unprecedented wave of Gaurāṅga Līlā began.",
-      "ru": "Шрила Прабхупада назвал Шрилу Гаура Кишору даса Бабаджи Махараджа в цепи ученической преемственности. Со Шрилы Прабхупады, ученика Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, началась беспрецедентная волна Гауранга Лилы."
+      "en": "Śrīla Prabhupāda, the disciple of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, manifests the unprecedented wave of Gaurāṅga Līlā. Śrīla Gaurakiśora dāsa Bābājī Mahārāja is named in the chain of disciplic succession that Śrīla Prabhupāda gives.",
+      "ru": "Шрила Прабхупада, ученик Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, проявляет беспрецедентную волну Гауранга Лилы. Шрила Гаура Кишора дас Бабаджи Махарадж назван в цепи ученической преемственности, которую приводит Шрила Прабхупада."
      },
      "cite": "cc-adi-1-intro"
     },
@@ -1512,8 +1770,8 @@
       "ru": "В Махабхава Дхаме"
      },
      "text": {
-      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja is manifested in Mahābhāva Dhāma.",
-      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж проявлен в Махабхава Дхаме."
+      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja is manifested in Mahābhāva Dhāma together with the ācāryas who prepared the wave: Śrīla Jagannātha dāsa Bābājī Mahārāja, Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. Śrīla Prabhupāda is here as well.",
+      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж проявлен в Махабхава Дхаме вместе с ачарьями, которые готовили волну: Шрилой Джаганнатхой дасом Бабаджи Махараджем, Шрилой Бхактивинодой Тхакуром и Шрилой Бхактисиддхантой Сарасвати Тхакуром Прабхупадой. Здесь же Шрила Прабхупада."
      }
     }
    ]
@@ -1549,8 +1807,8 @@
    "items": [
     {
      "kind": {
-      "ru": "Ученик Шрилы Гаура Кишоры даса Бабаджи Махараджа; слова об учителе сказаны на Вьяса-пудже в Маяпуре 18 февраля 1930 года",
-      "en": "The disciple of Śrīla Gaurakiśora dāsa Bābājī Mahārāja; the words about the master were spoken on Vyāsa-pūjā in Māyāpur on February 18, 1930"
+      "en": "The only disciple",
+      "ru": "Единственный ученик"
      },
      "name": {
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада",
@@ -1561,8 +1819,8 @@
     },
     {
      "kind": {
-      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж повторял строку Шрилы Бхактивиноды Тхакура",
-      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja used to repeat a line of Śrīla Bhaktivinoda Ṭhākura"
+      "en": "The instructing master",
+      "ru": "Наставник"
      },
      "name": {
       "en": "Śrīla Bhaktivinoda Ṭhākura",
@@ -1573,8 +1831,8 @@
     },
     {
      "kind": {
-      "en": "Of Śrīla Raghunātha dāsa Gosvāmī Śrīla Gaurakiśora dāsa Bābājī Mahārāja sang in Godruma in 1898",
-      "ru": "О Шриле Рагхунатхе дасе Госвами Шрила Гаура Кишора дас Бабаджи Махарадж пел в Годруме в 1898 году"
+      "en": "Sung of in Godruma",
+      "ru": "О ком пел в Годруме"
      },
      "name": {
       "en": "Śrīla Raghunātha dāsa Gosvāmī",
@@ -1585,8 +1843,8 @@
     },
     {
      "kind": {
-      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja often sang a song of Śrīla Narottama dāsa Ṭhākura",
-      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж часто пел песню Шрилы Нароттамы даса Тхакура"
+      "en": "Whose song was often sung",
+      "ru": "Чью песню часто пел"
      },
      "name": {
       "en": "Śrīla Narottama dāsa Ṭhākura",

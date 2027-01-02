@@ -389,7 +389,7 @@
  "cc-intro": {
   "ref": {
    "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 1 · Introduction",
-   "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 1 · введение",
+   "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 1 · вступление",
    "hi": "श्री चैतन्य-चरितामृत\nआदि-लीला · अध्याय 1 · भूमिका",
    "bn": "শ্রীচৈতন্যচরিতামৃত\nআদিলীলা · অধ্যায় 1 · ভূমিকা"
   },
@@ -539,5 +539,55 @@
    "ru": "В качестве окончательного доказательства Шрила Бхактивинода показал это место Джаганнатхе дасу Бабаджи, первому среди преданных Господа Чайтаньи в то время, и тот подтвердил, что это несомненно то самое место, где явился Господь"
   },
   "edition": "btg1976"
+ },
+ "sarva": {
+  "ref": {
+   "en": "Address at Śrī Caitanya Maṭha\nDecember 21, 1927",
+   "ru": "Обращение в Шри Чайтанья Матхе\n21 декабря 1927 года",
+   "hi": "श्री चैतन्य मठ में अभिभाषण\n21 दिसंबर 1927",
+   "bn": "শ্রীচৈতন্য মঠে অভিভাষণ\n21 ডিসেম্বর 1927"
+  },
+  "who": {
+   "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада",
+   "hi": "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद",
+   "bn": "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ"
+  },
+  "text": {
+   "en": "Sārvabhauma Śrī Jagannātha Dāsa Bābājī Mahārāja held the position of guru of all the renunciates in the Gauḍīya Vaiṣṇava sampradāya.",
+   "ru": "Сарвабхаума Шри Джаганнатха дас Бабаджи Махарадж был гуру всех отрёкшихся от мира в Гаудия-вайшнава-сампрадае.",
+   "hi": "सार्वभौम श्री जगन्नाथ दास बाबाजी महाराज गौड़ीय वैष्णव सम्प्रदाय के सभी विरक्तों के गुरु के पद पर थे।",
+   "bn": "সার্বভৌম শ্রীজগন্নাথ দাস বাবাজী মহারাজ গৌড়ীয় বৈষ্ণব সম্প্রদায়ের সমস্ত বিরক্তজনের গুরুর পদে অধিষ্ঠিত ছিলেন।"
+  },
+  "key": {
+   "en": "Sārvabhauma Śrī Jagannātha Dāsa Bābājī Mahārāja held the position of guru of all the renunciates in the Gauḍīya Vaiṣṇava sampradāya.",
+   "ru": "Сарвабхаума Шри Джаганнатха дас Бабаджи Махарадж был гуру всех отрёкшихся от мира в Гаудия-вайшнава-сампрадае.",
+   "hi": "सभी विरक्तों के गुरु",
+   "bn": "সমস্ত বিরক্তজনের গুরু"
+  },
+  "edition": "bvi"
+ },
+ "dance": {
+  "ref": {
+   "en": "Sajjana-toṣaṇī, “The Inauguration of a Prapannāśrama in Āmalājoḍā”\nvolume 4 · issue 2 · 1892",
+   "ru": "«Саджджана-тошани», «Открытие прапанна-ашрама в Амаладжоре»\nтом 4 · выпуск 2 · 1892 год",
+   "hi": "सज्जन-तोषणी, “आमलाजोड़ा में प्रपन्नाश्रम का उद्घाटन”\nखण्ड 4 · अंक 2 · 1892",
+   "bn": "সজ্জনতোষণী, “আমলাজোড়ায় প্রপন্নাশ্রমের উদ্বোধন”\nখণ্ড 4 · সংখ্যা 2 · 1892"
+  },
+  "who": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Шрила Бхактивинода Тхакур",
+   "hi": "श्रील भक्तिविनोद ठाकुर",
+   "bn": "শ্রীল ভক্তিবিনোদ ঠাকুর"
+  },
+  "text": {
+   "en": "At the age of more than a hundred years of age, feeling the bliss of prema, he danced like a lion and occasionally cried out, “Oh, what is this Name that Nitāi has brought?” … “Nitāi has brought the Name to this marketplace of the Holy Name, and He is distributing that Name for the price of your śraddhā!” … “O My merciful Nitāi was hit on the head by Jagāi, yet still He gave him prema.” Singing in this way, at that time he shed many tears and rolled upon the ground. Such an astounding sight had never been seen before.",
+   "ru": "В возрасте более ста лет, испытывая блаженство премы, он танцевал, как лев, и временами восклицал: «О, что за Имя принёс Нитай?» … «Нитай принёс Имя на рынок святого имени и раздаёт его по цене вашей шраддхи!» … «О мой милостивый Нитай! Джагай ударил Его по голове, а Он всё равно дал ему прему». Так он пел, и слёзы лились потоком, и он катался по земле. Такого удивительного зрелища ещё никто не видел."
+  },
+  "key": {
+   "en": "At the age of more than a hundred years of age, feeling the bliss of prema, he danced like a lion and occasionally cried out",
+   "ru": "В возрасте более ста лет, испытывая блаженство премы, он танцевал, как лев, и временами восклицал"
+  },
+  "edition": "bvi"
  }
 }

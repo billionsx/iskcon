@@ -80,8 +80,14 @@
   "appearance": null,
   "disappearance": {
    "event": "Srila Jagannatha Dasa Babaji -- Disappearance",
-   "tithi": null,
-   "source": null
+   "tithi": {
+    "en": "Śukla-pratipat, the first day of the bright fortnight, month of Phālguna",
+    "ru": "Шукла-пратипат, первый день светлой половины месяца, месяц Пхалгуна"
+   },
+   "source": {
+    "en": "Sampradaya Sun · “Disappearance of Jagannatha Dasa Babaji” · March 11, 2013",
+    "ru": "Sampradaya Sun · «Уход Джаганнатхи даса Бабаджи» · 11 марта 2013 года"
+   }
   }
  },
  "srinivasa-acharya": {
