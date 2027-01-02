@@ -135,7 +135,7 @@ function Library() {
   const place = placeOf(view.tab, twin(path, slug), view.book ? bookFullTitle(BOOKS[view.book]) : shelfLabel);
   const about = view.book && (LANG === "en" || !["bg", "sb", "cc", "brs"].includes(view.book) && !BOOK_ABOUT[view.book]) ? <About work={view.book} /> : undefined;
   const screen: ReactNode = view.book
-    ? <><BookDetailPage captureVerse={captureVerse} verseBar={verseBar} key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next captureVerse={captureVerse} /></>
+    ? <><BookDetailPage captureVerse={captureVerse} verseBar={verseBar} key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next /></>
     : view.note ? <NoteDetail key={view.note} id={view.note} onBack={back} onNavigate={go} />
     : view.tab === "favorites" ? <FavoritesScreen onBack={() => go(BASE)} onNavigate={go} capture={captureList} />
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} capture={captureList} />
@@ -144,7 +144,7 @@ function Library() {
 
   return (
     <PlayerProvider>
-      <SiteBar verseBar={verseBar} place={place} work={view.book} path={path} tabs={TABS} go={go} captureVerse={captureVerse} />
+      <SiteBar verseBar={verseBar} place={place} work={view.book} path={path} tabs={TABS} go={go} />
       <div className="app-viewport lib">
         <div className="app-shell lib-pane">
           <CardActionsProvider onDonate={() => {}}>
