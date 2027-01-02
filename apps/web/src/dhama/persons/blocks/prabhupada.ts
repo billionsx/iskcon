@@ -5,6 +5,8 @@
  * Вся жизнь по дням лежит в content/prabhupada/life/<год>.json, её собирает tools/dhama/life/build_life.py из общей хронологии.
  */
 import photoUI from "./photos-ui.json";
+import { PHOTOS } from "../../archive/photos/address";
+import { compileCatalogue, photoOf, type Photo } from "../../archive/photos/catalogue";
 import placesData from "../places.json";
 import catalog from "../../../library/catalog.json";
 import ready from "../../../library/ready.json";
@@ -49,13 +51,17 @@ function packed(lang: Lang): string {
   const y = Object.fromEntries(Object.entries(lives[lang]!).map(([k, ds]) => [k, ds.map((x) => [x.d, x.to ?? "", x.a ?? 0, spot(x.w?.[at]), (x.e ?? []).map((f) => [f[0], f[1 + at], spot(f[3 + at] as string)]), (x.r ?? []).map((f) => [f[1 + at], spot(f[3 + at] as string)]), x.l ?? 0, x.i ?? 0])]));
   return JSON.stringify({ places, y });
 }
-let photoPath = "";
+let photoPath = "", archive: { total: number; shots: Photo[] } = { total: 0, shots: [] };
+/** Три снимка на входе в фотоархив: разные годы и места, подпись из журнала плёнок. */
+const SHOTS = ["ct60-106", "ct05-182", "ct14-003"];
 export function files(root: string): [string, string][] {
   const d = join(root, "content/prabhupada/life"); life = Object.fromEntries(readdirSync(d).sort().map((f) => [f.slice(0, 4), JSON.parse(readFileSync(join(d, f), "utf8")) as Day[]]));
   lives = Object.fromEntries(langsOf("srila-prabhupada").map((l) => [l, indic(l) ? told(l, JSON.parse(readFileSync(join(root, `content/prabhupada/life-words/${l}.json`), "utf8"))) : life]));
   const readPhoto = (n:string) => JSON.parse(readFileSync(join(root,"content/prabhupada/photos"+n+".json"),"utf8"));
   const index=JSON.stringify({...readPhoto(""),rows:[0,1,2,3,4].flatMap(n=>readPhoto("-"+n))});
   photoPath = "assets/photos-"+createHash("sha256").update(index).digest("hex").slice(0,12)+".json";
+  const all = compileCatalogue(join(root, "../archive/photos"));
+  archive = { total: all.total, shots: SHOTS.map((id) => { const roll = all.rolls.find((r) => id.startsWith(r.film))!; return photoOf(roll, roll.rows.find((r) => r[0] === Number(id.slice(5)))!); }) };
   const result:[string,string][]=[[photoPath,index]];
   return result.concat(langsOf("srila-prabhupada").map((l) => { const s = packed(l), f = `assets/life-${l}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.json`; urls[l] = "/" + f; return [f, s] as [string,string]; }));
 }
@@ -126,6 +132,9 @@ export const blocks: Record<string, Block> = {
   },
   /** Фотоархив: своя сцена со своим пунктом в ленте глав, чтобы содержание страницы и лента совпадали (В40). Адрес #photos несёт сама сцена. */
   "sp-photos": (c) => { const ph = photoUI[c.lang as keyof typeof photoUI];
+    /* Полный архив живёт своей страницей (../../archive/photos). Там, где она открыта, глава ведёт в неё: три снимка, число снимков и вход. Прежняя выборка из 21 снимка остаётся на языках, где страницы архива ещё нет. */
+    if (c.lang === "ru" || c.lang === "en") { const l = c.lang, to = near(l, `/${PHOTOS}`);
+      return `<div class="wrap sp-door"><h2 class="head">${l === "ru" ? "Фотоархив Шрилы Прабхупады" : "Śrīla Prabhupāda Photo Archive"}</h2><p class="sp-sum">${archive.total.toLocaleString(l === "ru" ? "ru" : "en-US")} ${l === "ru" ? "фото" : "photographs"}</p><ul>${archive.shots.map((x) => { const where = `${l === "ru" ? x.fact.placeRu : x.fact.place}, ${x.fact.year}`; return `<li><a href="${esc(to)}"><img src="/media/sp-archive/small/${x.id}.webp" width="${x.width}" height="${x.height}" alt="${esc(`${l === "ru" ? "Шрила Прабхупада" : "Śrīla Prabhupāda"}, ${where}`)}" loading="lazy" decoding="async"><span>${esc(where)}</span></a></li>`; }).join("")}</ul><p class="sp-go"><a class="pill quiet" href="${esc(to)}">${esc(ph[1])}</a></p></div>`; }
     return `<div class="sp-photos" data-index="/${photoPath}" data-labels="${esc(JSON.stringify(ph))}">
 <h2 class="head">${esc(ph[0])}</h2>
 <button type="button" class="pill quiet sp-enter" aria-expanded="false" aria-controls="sp-results">${esc(ph[1])}</button>
