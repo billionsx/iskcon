@@ -14,7 +14,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefO
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { plural } from "./ui/primitives";
 import { validLibraryToc, publishLibraryToc } from "./library/tocState";
-import { loadProseEntry, restoreProseEntry, useProseEntryPosition, loadVerseChapterEntry, restoreVerseChapterEntry, useVerseChapterEntryPosition, loadVerseEntry, restoreVerseEntry, useVerseEntryPosition } from "./library/proseEntry";
+import { loadProseEntry, restoreProseEntry, useProseEntryPosition, loadVerseChapterEntry, restoreVerseChapterEntry, useVerseChapterEntryPosition, loadVerseEntry, restoreVerseEntry, useVerseEntryPosition, discardNativeVerseForNoteReturn, nativeVerseToWarm } from "./library/proseEntry";
 import { goBookSource, useBookSourceFocus, restoreBookSourceFocus, discardBookSourceFocus } from "./library/sourceLinkReturn";
 import { journalCollection } from "./library/journal-links";
 import { loadChapterAnchor, restoreChapterAnchor, useChapterReadingAnchor, chapterLayoutReady, chapterProgressAllowed, type ChapterAnchor, type ChapterLayout } from "./library/chapterAnchor";
@@ -2578,6 +2578,7 @@ function VerseReader({ captureVerse, navigationPending = false, verseBar, semant
       vMoreRef.current?.querySelector("button")?.focus({ preventScroll: true });
       rememberNavState({ libNoteOriginV2: null });
       discardBookSourceFocus();
+      discardNativeVerseForNoteReturn();
     } else if (verseEntryReady && !restoredVerse.current) {
       const entry = loadVerseEntry(work, refStr, confirmedVerseHref);
       if (entry) restoreVerseEntry(vScrollRef.current, entry);
@@ -3197,6 +3198,14 @@ export function BookDetailPage({ captureVerse, verseBar, book, onBack, onDonate,
     setReaderRef(null);
     setOpenChapter(target);
   }, [player.active, player.book, player.track, chapters, flatHierChapters, openChapter, readerRef, book.work, book.hierarchical]);
+
+  useEffect(() => {
+    if (!LIB) return;
+    const target = nativeVerseToWarm(book.work, window.location.pathname);
+    if (!target) return;
+    void readingFetch(api(`/books/${book.work}/division/${target.divisionId}/read`)).catch(() => {});
+    void readingFetch(api(`/books/${book.work}/verses/${encodeURIComponent(target.ref)}`)).catch(() => {});
+  }, [book.work]);
 
   useEffect(() => {
     if (book.hierarchical) return;
