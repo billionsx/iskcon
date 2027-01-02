@@ -647,7 +647,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 @media (min-width: 735px) { .pl-dates dl > div { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: var(--sp-8); align-items: baseline; } .pl-dates dd { margin: 0; max-width: 720px; } }
 @media (min-width: 1069px) { .pl-dates dl > div { grid-template-columns: 216px minmax(0, 1fr); column-gap: var(--sp-8); } }
 /* Длинное имя в строке страницы на iPhone стоит целиком, в две строки: одно правило на все страницы */
-@media (max-width: 734px) { .ln .ln-strip.full .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+@media (max-width: 734px) { .ln .ln-strip.full .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } .ln .ln-strip.many .ln-name { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } }
 
 /* ── Числа с подписью (kit.ts: nums) ── образец: apple.com/iphone-18-pro, #battery: число 48/48 600, подпись 14/18 · 17/21 · 17/21 серым */
 .pl-nums { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10) var(--sp-5); margin-top: var(--sp-content); } .pl-nums.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
