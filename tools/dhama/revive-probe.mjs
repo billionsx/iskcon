@@ -5,7 +5,7 @@ const base = process.argv[2], LIVE = "https://mahabhava.com", out = []; const b 
 const say = (s) => { out.push(s); console.log(s); }, path = (p) => new URL(p.url()).pathname;
 const open = async ([w, h]) => {
   const c = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, serviceWorkers: "block" }), p = await c.newPage(); p.errs = []; p.on("pageerror", (e) => p.errs.push(String(e).slice(0, 120)));
-  await c.route(/\/(media|api|content|cdn-cgi)\//, async (r) => { const u = new URL(r.request().url()); if (u.origin !== base) return r.continue(); if (/\/pdf/.test(u.pathname)) { await new Promise((k) => setTimeout(k, 6000)); return r.abort().catch(() => {}); } try { const a = await fetch(LIVE + u.pathname + u.search); await r.fulfill({ status: a.status, headers: { "content-type": a.headers.get("content-type") ?? "" }, body: Buffer.from(await a.arrayBuffer()) }); } catch { await r.abort().catch(() => {}); } });
+  await c.route(/\/(media|api|content|cdn-cgi)\//, async (r) => { const u = new URL(r.request().url()); if (u.origin !== base) return r.continue(); if (base === LIVE && !/\/pdf/.test(u.pathname)) return r.continue(); if (/\/pdf/.test(u.pathname)) { await new Promise((k) => setTimeout(k, 6000)); return r.abort().catch(() => {}); } try { const a = await fetch(LIVE + u.pathname + u.search); await r.fulfill({ status: a.status, headers: { "content-type": a.headers.get("content-type") ?? "" }, body: Buffer.from(await a.arrayBuffer()) }); } catch { await r.abort().catch(() => {}); } });
   return [c, p];
 };
 const shot = (p, n) => p.screenshot({ path: `out/${n}.jpg`, type: "jpeg", quality: 65 });
@@ -51,5 +51,32 @@ const prilozhenie = async (size) => {
   });
   if (p.errs.length) res["ошибки"] = p.errs; say(`приложение ${size[0]}: ${JSON.stringify(res)}`); await c.close();
 };
-for (const s of [[390, 844], [820, 1180], [1440, 900]]) await Promise.all([prilozhenie(s), spisok("ru", s)]);
+const reader = async (l, size) => {
+  const L = l ? "/" + l : "", B = L + "/prabhupada-books/bhagavad-gita", tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size);
+  const next = () => p.getByRole("button", { name: /^(Вперёд|Next)$/ }).last(), up = () => p.getByRole("button", { name: /^(К главе|Chapter)$/ }).last();
+  await step("сосед", res, async () => {
+    await p.goto(base + B + "/2/72", { waitUntil: "load" }); await next().waitFor({ timeout: 20000 }); await p.waitForTimeout(1200); await next().click(); await p.waitForTimeout(2500);
+    res["2.72 → дальше"] = path(p); res["заголовок"] = await p.locator("h1").first().innerText().catch(() => "?"); await shot(p, `sosed-${tag}`);
+    await up().click(); await p.waitForTimeout(1500); res["к главе"] = path(p);
+  });
+  await step("место", res, async () => {
+    const at = () => p.evaluate(() => { const r = [...document.querySelectorAll(".rd-chapter [data-vref]")].find((x) => x.getBoundingClientRect().bottom > 130); return r ? [r.dataset.vref, Math.round(r.getBoundingClientRect().top)] : null; });
+    await p.goto(base + B + "/2", { waitUntil: "load" }); await p.locator(".rd-chapter [data-vref]").nth(30).waitFor({ timeout: 20000 }); await p.waitForTimeout(800);
+    await p.mouse.move(size[0] / 3, size[1] / 2); for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 400); await p.waitForTimeout(120); } await p.waitForTimeout(1600);
+    res["было"] = await at(); await p.reload({ waitUntil: "load" }); await p.locator(".rd-chapter [data-vref]").nth(30).waitFor({ timeout: 20000 }); await p.waitForTimeout(3000); res["после обновления"] = await at();
+  });
+  await step("поделиться", res, async () => {
+    await p.goto(base + B + "/2/13", { waitUntil: "load" }); await next().waitFor({ timeout: 20000 }); await p.waitForTimeout(1200);
+    await p.evaluate(() => { window.__w = 0; Object.defineProperty(navigator, "share", { configurable: true, value: async () => { window.__s = 1; throw new DOMException("x", "AbortError"); } }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { window.__w++; } } }); });
+    await p.getByRole("button", { name: /^(Ещё|More)$/ }).last().click(); await p.waitForTimeout(500); await p.getByText(/^(Поделиться|Share)$/).last().click(); await p.waitForTimeout(700);
+    res["поделиться вызвано"] = await p.evaluate(() => window.__s ?? 0); res["в буфер"] = await p.evaluate(() => window.__w); res["фокус"] = await p.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.tagName);
+  });
+  await step("пдф", res, async () => {
+    await p.goto(base + B, { waitUntil: "load" }); await p.waitForTimeout(3000); await p.getByRole("button", { name: /^(Ещё|More)$/ }).last().click(); await p.waitForTimeout(500); await p.getByText(/^(Скачать PDF|Download PDF)$/).last().click(); await p.waitForTimeout(1500);
+    res["окно пдф"] = await p.locator("dialog.lib-pdf-dialog").count(); await shot(p, `pdf-${tag}`);
+  });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`читалка ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
+const ALL = [[390, 844], [820, 1180], [1440, 900]];
+for (const s of ALL) await Promise.all([reader("ru", s), reader("", s), prilozhenie(s), spisok("ru", s), spisok("", s), trudy("ru", s)]);
 fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close();
