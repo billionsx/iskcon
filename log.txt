@@ -1,0 +1,20 @@
+  окно place-puri: 151…749 из 900
+
+══ /ru/bhaktivinoda 1440 · экранов 44.0 · находок 0 · 67 с
+  окно place-puri: 173…727 из 900
+
+══ /ru/bhaktisiddhanta 1440 · экранов 56.3 · находок 1 · 75 с
+  слово разорвано по дефису: 1
+    b-pl-pranama > P ×1 | āna- / dāyine
+  окно place-puri: 151…749 из 900
+
+══ /ru/jagannatha-das-babaji 1440 · экранов 23.9 · находок 0 · 38 с
+
+── /ru 1440: движок закрылся (page.evaluate: Target page, context or browser has been closed), меряю ещё раз
+
+══ /ru 1440 · экранов 29.7 · находок 3 · 53 с
+  слова на словах: 1
+    mds-gold > mds-gold ×1 | ∞ + Встреч с гостями Махабхава Дхамы
+  снимок мягкий: 2
+    /media/persona/ramananda-raya/hero-640.webp ×1 | ab.ab-white > IMG 0.55
+    /media/persona/jayapataka-swami/hero-640.webp ×1 | ab.ab-white > IMG 0.91
