@@ -1,0 +1,19 @@
+name: persona-media jayapataka-swami (просмотр снимков)
+on:
+  push:
+    branches: ['persona-media-jayapataka-swami']
+permissions: { contents: write }
+jobs:
+  run:
+    if: "contains(github.event.head_commit.message, '[view]')"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow
+      - run: python view.py
+      - env: { TOKEN: "${{ github.token }}" }
+        run: |
+          cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки для просмотра" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" "HEAD:refs/heads/persona-media-jayapataka-swami-view"
