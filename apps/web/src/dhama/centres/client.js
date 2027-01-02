@@ -33,9 +33,12 @@
     retry.addEventListener("click",load);load();return;
   }
   const q=$("#ce-q"), country=$("#ce-country"), city=$("#ce-city"), type=$("#ce-type"), clear=$("#ce-clear"), list=$("#ce-results"), more=$("#ce-more"), counter=$("#ce-count");
+  const panel=$("#ce-filter-panel"), mapButtons=$("#ce-map-buttons"), mapCanvas=$(".ce-map-canvas");
   const restored=history.state?.centreCatalogue, validState=restored&&restored.entry===location.pathname;
   const string=v=>typeof v==="string"?v:"";
   const f={q:validState?string(restored.q).slice(0,160):"",country:validState?string(restored.country):"",city:validState?string(restored.city):"",type:validState?string(restored.type):""};
+  let selected=validState&&Array.isArray(restored.selected)?restored.selected.filter(V.validSlug):[];
+  panel.open=!!(validState&&restored.filterOpen);
   let shown=validState&&Number.isSafeInteger(restored.shown)&&restored.shown>=30?restored.shown:30;
   let rows=[], offset=0, complete=false, loading=false, failed=false, restarting=false, renderSig="", mapSig="", intent=0;
   const cardData=new WeakMap();
@@ -57,7 +60,7 @@
   };
   const save=(row=null,keyboard=false)=>{
     const r=row?.getBoundingClientRect();
-    try{history.replaceState({...history.state,centreCatalogue:{entry:location.pathname,...f,shown,scroll:window.scrollY,slug:row?.dataset.centre||"",top:r?.top??0,keyboard:!!keyboard}},"");}catch{/* private browsing */}
+    try{history.replaceState({...history.state,centreCatalogue:{entry:location.pathname,...f,shown,selected,filterOpen:panel.open,scroll:window.scrollY,slug:row?.dataset.centre||"",top:r?.top??0,keyboard:!!keyboard}},"");}catch{/* private browsing */}
   };
   const restore=()=>{
     if(!pending)return;
@@ -71,13 +74,36 @@
       if(wanted.keyboard&&row.tagName==="A")row.focus({preventScroll:true});
     }));
   };
+  const drawTargets=filtered=>{
+    const {width,height}=mapCanvas.getBoundingClientRect();if(width<48||height<48)return;
+    const groups=[];
+    for(const row of filtered){const pt=V.project(row);if(!pt)continue;
+      const x=Math.max(24,Math.min(width-24,pt[0]*width/1440)),y=Math.max(24,Math.min(height-24,pt[1]*height/720));
+      const g=groups.find(g=>Math.abs(g.x-x)<48&&Math.abs(g.y-y)<48);
+      if(g)g.rows.push(row);else groups.push({x,y,rows:[row]});
+    }
+    const active=document.activeElement, old=active?.dataset?.points?.split(" ")||[];
+    const sig=JSON.stringify(groups.map(g=>[g.x,g.y,g.rows.map(r=>r.slug),g.rows.map(r=>r.name)]));
+    if(mapButtons.dataset.sig!==sig){
+      mapButtons.replaceChildren(...groups.map(g=>{
+        const b=document.createElement("button");b.type="button";b.className="ce-map-point";
+        b.dataset.points=g.rows.map(r=>r.slug).join(" ");b.style.left=g.x+"px";b.style.top=g.y+"px";
+        b.setAttribute("aria-label",g.rows.length===1?g.rows[0].name:u("mapGroup")+": "+g.rows.length);
+        if(g.rows.length>1){const n=document.createElement("span");n.textContent=String(g.rows.length);b.append(n);}
+        return b;
+      }));mapButtons.dataset.sig=sig;
+      if(old.length){const target=[...mapButtons.children].find(b=>b.dataset.points.split(" ").some(x=>old.includes(x)));target?.focus({preventScroll:true});}
+    }
+    for(const b of mapButtons.children)b.setAttribute("aria-pressed",String(b.dataset.points.split(" ").every(x=>selected.includes(x))));
+  };
   const render=()=>{
     if(q.value!==f.q)q.value=f.q;clear.hidden=!f.q;
     applyOptions(country,"country",rows);
     applyOptions(city,"city",f.country?rows.filter(r=>r.country===f.country):rows);
     applyOptions(type,"type",rows);
     const filtered=rows.filter(r=>V.matches(r,f));
-    const visible=filtered.slice(0,shown),sig=JSON.stringify(visible);
+    const listed=selected.length?filtered.filter(r=>selected.includes(r.slug)):filtered;
+    const visible=listed.slice(0,shown),sig=JSON.stringify(visible);
     if(sig!==renderSig){
       // Keep mounted cards when later pages append; do not steal focus from a person browsing.
       const active=document.activeElement,focused=active?.matches("a[data-centre]")&&list.contains(active),before=focused?active.getBoundingClientRect():null;
@@ -89,11 +115,13 @@
       renderSig=sig;}
     const pts=filtered.map(V.project),pointSig=JSON.stringify(pts);
     if(pointSig!==mapSig){const g=$("#ce-pins");g.replaceChildren(...pts.filter(Boolean).map(([x,y])=>{const el=document.createElementNS("http://www.w3.org/2000/svg","circle");el.setAttribute("cx",String(x));el.setAttribute("cy",String(y));el.setAttribute("r","4");return el;}));mapSig=pointSig;}
+    drawTargets(filtered);
+    $("#ce-map-selection").hidden=!selected.length;$("#ce-selected-count").textContent=u("mapSelected")+": "+listed.length;
     const n=pts.filter(Boolean).length;$("#ce-map-count").textContent=u("mapped")+": "+n.toLocaleString(config.l)+" · "+u("unmapped")+": "+(filtered.length-n).toLocaleString(config.l);
-    counter.textContent=(complete?u("matches"):u("loaded"))+": "+(complete?filtered.length:rows.length).toLocaleString(config.l);
+    counter.textContent=(complete?u("matches"):u("loaded"))+": "+(complete?listed.length:rows.length).toLocaleString(config.l);
     status.textContent=failed?(restarting?u("changed"):rows.length?u("partialError"):u("error")):loading?(rows.length?u("loadingPartial"):u("loading")):!filtered.length?(complete?u("none"):u("partialNone")):"";
     retry.hidden=!failed;
-    more.hidden=visible.length>=filtered.length;
+    more.hidden=visible.length>=listed.length;
     restore();
   };
   const PAGE=100;
@@ -117,7 +145,14 @@
       rows=scan;offset=at;complete=done;restarting=false;
     }catch(e){failed=true;if(e?.repeat)restarting=true;}finally{loading=false;render();}
   };
-  const changed=()=>{shown=30;pending=null;render();save();};
+  const changed=()=>{selected=[];shown=30;pending=null;render();save();};
+  mapButtons.addEventListener("click",e=>{
+    const b=e.target.closest?.("button[data-points]");if(!b||!mapButtons.contains(b))return;
+    selected=b.dataset.points.split(" ");shown=30;pending=null;render();save();
+  });
+  $("#ce-map-clear").addEventListener("click",e=>{selected=[];shown=30;render();save();if(e.detail===0)mapButtons.querySelector("button")?.focus();});
+  panel.addEventListener("toggle",()=>{if(!pending)save();});
+  new ResizeObserver(()=>drawTargets(rows.filter(r=>V.matches(r,f)))).observe(mapCanvas);
   $("#ce-search").addEventListener("submit",e=>{e.preventDefault();});
   q.addEventListener("input",()=>{f.q=q.value;changed();});
   clear.addEventListener("click",()=>{f.q="";changed();q.focus();});

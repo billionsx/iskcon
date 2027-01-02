@@ -254,5 +254,21 @@
   "WhatsApp": [
     "WhatsApp",
     "WhatsApp"
+  ],
+  "filters": [
+    "Filters",
+    "Отбор"
+  ],
+  "clearSelection": [
+    "Clear map selection",
+    "Снять выбор на карте"
+  ],
+  "mapGroup": [
+    "Centers on map",
+    "Центры на карте"
+  ],
+  "mapSelected": [
+    "Selected on map",
+    "Выбрано на карте"
   ]
 }
