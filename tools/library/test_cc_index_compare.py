@@ -107,6 +107,12 @@ def preserve(case):
     new_files["l/"+target[3:]]={**new_files["l/adi.about"],"id":target}
     if case=="named_rekey_change":new_files["l/"+target[3:]]["blocks"]=[]
    del new_files["l/adi.about"];(new/"l/adi.about.json").unlink()
+  if case in ("named_rekey_duplicate","named_rekey_unrelated"):
+   row=new_files["toc"]["divisions"][0]["chapters"][-1]
+   target="cc.madhya.about"
+   new_files["toc"]["divisions"][1]["chapters"].append({**row,"id":target})
+   new_files["l/madhya.about"]={**new_files["l/adi.about"],"id":target}
+   if case=="named_rekey_unrelated":new_files["l/madhya.about"]["blocks"]=[["p","Different neutral appendix"]]
   if case=="named_added":
    new_files["toc"]["divisions"][0]["chapters"].append({"id":"cc.adi.extra","verses":1,"prose":1})
    new_files["l/adi.extra"]={"id":"cc.adi.extra","blocks":[["p","New appendix"]]}
@@ -115,11 +121,12 @@ def preserve(case):
   assert "Private sentinel" not in json.dumps(result)
   return result["errors"]
 assert preserve("normal")=={}
+assert preserve("named_rekey_unrelated")=={}
 for case,kind in {"next":"boundary_next","old_next":"boundary_next","body":"verse_changed","prev":"verse_changed",
                   "l":"section_changed","c":"section_changed","missing":"numbered_compiled_missing","toc":"toc_section_changed",
                   "named_change":"supplement_changed","named_move":"supplement_moved_unchanged","named_move_change":"supplement_moved_changed",
                   "named_duplicate":"supplement_duplicate","named_lost":"supplement_lost","named_added":"supplement_added",
-                  "named_rekey":"supplement_rekeyed_unchanged","named_rekey_change":"supplement_rekey_candidate_changed","named_rekey_ambiguous":"supplement_rekey_ambiguous"}.items():
+                  "named_rekey":"supplement_rekeyed_unchanged","named_rekey_change":"supplement_rekey_candidate_changed","named_rekey_ambiguous":"supplement_rekey_ambiguous","named_rekey_duplicate":"supplement_duplicate_rekey_candidate"}.items():
  assert kind in preserve(case),(case,preserve(case))
 with tempfile.TemporaryDirectory() as tmp:
  root=Path(tmp);old,new,rr,nn,_,_,_=preservation_fixture(root)
@@ -130,7 +137,7 @@ with tempfile.TemporaryDirectory() as tmp:
   with patch.object(m,"ADI_ACCEPTED_REV",m.revision_hash(old)):
    assert m.main()==0
    assert json.loads(out.getvalue())["previous_adi"]["errors"]=={}
-print("preserved revision: 1 positive, 17 negative/move cases, exact compiler hash, 2 CLI pin checks")
+print("preserved revision: 2 positive, 18 negative/move cases, exact compiler hash, 2 CLI pin checks")
 
 if len(sys.argv)>1:
  legacy_raw=Path(sys.argv[1]).read_bytes()

@@ -215,14 +215,16 @@ def compare_previous_adi(previous,compiled,refs):
                     if not before.is_file() or not after.is_file():same=False;continue
                     if not equal_except_id(json.loads(before.read_text(encoding="utf-8")),json.loads(after.read_text(encoding="utf-8")),k,target):same=False
                 return same
+            def rekey_candidates(k):
+                suffix=k.split(".")[-1]
+                return [(target,g,row) for p in PARTS[1:] for target in (f"cc.{p}.{suffix}",) for g,row in by_id.get(target,[])]
             for k in sorted(v for v in ra if not numbered(v)):
                 matches=by_id.get(k,[])
                 if not matches:
                     # Compiler groups root-level front/back matter with the nearest
                     # included part. Same suffix is only a candidate until exact
                     # TOC and every expected payload match except their scoped ID.
-                    suffix=k.split(".")[-1]
-                    candidates=[(target,g,row) for p in PARTS[1:] for target in (f"cc.{p}.{suffix}",) for g,row in by_id.get(target,[])]
+                    candidates=rekey_candidates(k)
                     if len(candidates)>1:add("supplement_rekey_ambiguous",k)
                     elif candidates:
                         target,slug,row=candidates[0]
@@ -235,6 +237,12 @@ def compare_previous_adi(previous,compiled,refs):
                 if not same:add("supplement_changed",k)
                 if slug!="adi" and same:add("supplement_moved_unchanged",k)
                 elif slug!="adi":add("supplement_moved_changed",k)
+                # An unchanged exact ID can survive while a second scoped copy
+                # of the identical supplement appears. Same suffix alone is
+                # not evidence: unrelated part introductions are common.
+                if same:
+                    copies={target for target,g,row in rekey_candidates(k) if g==target.split(".")[1] and supplement_equal(k,target,row)}
+                    for target in sorted(copies):add("supplement_duplicate_rekey_candidate",k+" -> "+target)
             for k in sorted(v for v in rb if not numbered(v) and v not in ra):
                 add("supplement_added",k)
     return {"compared_numbered_chapters":len(adi),"compared_verse_refs":len(verse_ids),
