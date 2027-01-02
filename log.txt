@@ -1,0 +1,10 @@
+
+══ /ru 820 · экранов 26.3 · находок 3 · 44 с
+  снимок мягкий: 3
+    /media/persona/praudha-maya/devi-close-640.webp ×1 | ab.ab-white > IMG 0.95
+    /media/persona/ramananda-raya/hero-640.webp ×1 | ab.ab-white > IMG 0.53
+    /media/persona/jayapataka-swami/hero-640.webp ×1 | ab.ab-white > IMG 0.88
+
+══ /ru/disciples 820 · экранов 4.0 · находок 1 · 8 с
+  слово разорвано по дефису: 1
+    m > LI ×1 | Равиндра- / сварупа
