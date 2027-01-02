@@ -180,9 +180,9 @@ async function wirePhotos() {
   }
   if(push){if(firstOpen){history.pushState({...history.state,photo:true,openerPhoto:openerCode,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
   const g=facts(p);$("#ph-caption").textContent=[p.id.toUpperCase(),loc(g),p.caption?.date?dateLabel(p):g.year&&(l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");
-  const activity=$(".ph-activity"),evidence=$(".ph-caption-source"),captionSeparator=$(".ph-caption-separator");activity.textContent=description(p);activity.hidden=!activity.textContent;evidence.hidden=!p.caption;captionSeparator.hidden=true;if(p.caption)evidence.href=p.caption.source;else evidence.removeAttribute("href");
+  const activity=$(".ph-activity"),evidence=$(".ph-caption-source");activity.textContent=description(p);activity.hidden=!activity.textContent;evidence.hidden=!p.caption;if(p.caption)evidence.href=p.caption.source;else evidence.removeAttribute("href");
   const group=p.journalEvent,context=$(".ph-journal-context");context.hidden=!group||!!p.caption?.event&&p.caption.event===group.event;context.textContent=group?u.journalContext+": "+(l==="ru"?group.eventRu:group.event):"";
-  for(const [cls,url] of [["journal",group?.source],["event",group?.corroboration],["date",p.caption?.dateSource===group?.corroboration?null:p.caption?.dateSource]]){const a=$(".ph-"+cls+"-source");a.hidden=!url;$(".ph-"+cls+"-separator").hidden=!url;if(url)a.href=url;else a.removeAttribute("href");}
+  for(const [cls,url] of [["journal",group?.source],["event",group?.corroboration],["date",p.caption?.dateSource===group?.corroboration?null:p.caption?.dateSource]]){const a=$(".ph-"+cls+"-source");a.hidden=!url;if(url)a.href=url;else a.removeAttribute("href");}
   $(".ph-source").hidden=true;$(".ph-credit-separator").hidden=true;
   const original=$(".ph-original");original.href=photoURL(p,"o");original.textContent=p.id.toUpperCase();original.setAttribute("aria-label",u.original+": "+original.textContent);
   const set=setFor(p),index=set.indexOf(p);$(".ph-counter span").textContent=(index+1)+" / "+num(set.length);$(".ph-prev").disabled=index<=0;$(".ph-next").disabled=index>=set.length-1;

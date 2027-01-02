@@ -96,17 +96,10 @@
     history.replaceState({ ...s, worksIndexSearch: snapshot() }, "");
     return true;
   } catch { return false; } };
-  // Cold cross-document Back may lose history.state, even on a second traversal.
-  // When supported, use the browser-owned history entry key, not the URL or history length.
-  // No URL change, localStorage, shared storage or query restoration on ordinary entry.
-  const reserveKey = "mah:works-reader-return:v1", entriesKey = "mah:works-reader-entries:v1", source = () => location.pathname + location.search + location.hash;
-  const TTL = 30 * 60 * 1000, LIMIT = 8;
-  const entryKey = () => { try { const k = window.navigation?.currentEntry?.key; return typeof k === "string" && k.length > 0 && k.length <= 128 ? k : null; } catch { return null; } };
-  const expires = r => Number.isFinite(r?.expires) && r.expires >= Date.now() && r.expires <= Date.now() + TTL;
-  const liveKeys = () => { try { const k=entryKey(), all=window.navigation?.entries?.(); if(!k||!Array.isArray(all))return null; const keys=new Set(all.map(e=>e.key));return keys.has(k)?keys:null; }catch{return null;} };
-  const entries = () => { try { const raw=sessionStorage.getItem(entriesKey); if(!raw || raw.length>256000)return []; const all=JSON.parse(raw); if(!Array.isArray(all))return []; const live=liveKeys();return all.filter(r=>r?.version===2&&typeof r.entry==="string"&&r.entry.length<=128&&expires(r)&&(!live||live.has(r.entry))).slice(0,LIMIT); } catch {return [];} };
-  const writeEntries = rows => { try { if(rows.length)sessionStorage.setItem(entriesKey,JSON.stringify(rows.slice(0,LIMIT))); else sessionStorage.removeItem(entriesKey); }catch{} };
-  const discardEntry = () => { const k=entryKey();if(k)writeEntries(entries().filter(r=>r.entry!==k)); };
+  // A real native jump into the reading app loses the outgoing history state on cold Back.
+  // The one-shot reserve is scoped to this tab, this exact index and one forward entry.
+  // No URL change, localStorage, shared storage or query persistence on ordinary entry.
+  const reserveKey = "mah:works-reader-return:v1", source = () => location.pathname + location.search + location.hash;
   const discardReserve = () => { try { sessionStorage.removeItem(reserveKey); } catch {} };
   const isReader = p => /^\/(?:ru\/)?acharya-books\/(?!works(?:\/|$))[^/?#]+\/\d+(?:\/\d+)?$/.test(p)
     && p.startsWith(language === "ru" ? "/ru/acharya-books/" : "/acharya-books/");
@@ -115,29 +108,25 @@
   const prepareReserve = a => {
     discardReserve();
     if (!earlyReturn || !/^\/(?:ru\/)?acharya-books\/works$/.test(location.pathname) || !isReader(a.pathname)
-      || a.search || a.hash || !field.value.trim() || field.value.length > 256 || !plain(field.value)) { discardEntry(); return; }
-    const k=entryKey(), shared={source:source(),language,destination:a.pathname,expires:Date.now()+TTL,memory:snapshot()};
-    if(k){writeEntries([{version:2,entry:k,...shared},...entries().filter(r=>r.entry!==k)]);return;}
-    const reserve={version:1,...shared,expected:history.length+1};
+      || a.search || a.hash || !field.value.trim() || field.value.length > 256 || !plain(field.value)) return;
+    const reserve={version:1,source:source(),language,destination:a.pathname,expected:history.length+1,expires:Date.now()+30*60*1000,memory:snapshot()};
     try {sessionStorage.setItem(reserveKey,JSON.stringify(reserve));}catch{}
   };
   const takeReserve = back => {
     try {
-      const k=entryKey(), raw=sessionStorage.getItem(reserveKey);sessionStorage.removeItem(reserveKey);
-      if(!back){if(k)discardEntry();return null;}
-      let r;
-      if(k){ const all=entries();writeEntries(all);r=all.find(x=>x.entry===k); }
-      else {if(!raw||raw.length>32000)return null;r=JSON.parse(raw);if(r?.version!==1||r.expected!==history.length)return null;}
-      const m=r?.memory, invalid = () => { if(k)discardEntry();return null; };
-      if(!r||r.source!==source()||r.language!==language||!expires(r)||!isReader(r.destination)||
+      const raw=sessionStorage.getItem(reserveKey);sessionStorage.removeItem(reserveKey);
+      if(!back || !raw || raw.length>32000) return null;
+      const r=JSON.parse(raw),m=r?.memory;
+      if(r?.version!==1||r.source!==source()||r.language!==language||r.expected!==history.length||
+        !Number.isFinite(r.expires)||r.expires<Date.now()||r.expires>Date.now()+30*60*1000||!isReader(r.destination)||
         !validState(m)||!m.value.trim()||m.value.length>256||(field.value&&field.value!==m.value)||
-        m.place?.href!==r.destination||typeof m.place?.group!=="string"||!Number.isFinite(m.place.y)||!Number.isFinite(m.place.top)) return invalid();
-      const keys=new Set(groups.map(key));if(!m.open.every(k=>keys.has(k))||m.before!==null&&!m.before.every(k=>keys.has(k)))return invalid();
+        m.place?.href!==r.destination||typeof m.place?.group!=="string"||!Number.isFinite(m.place.y)||!Number.isFinite(m.place.top)) return null;
+      const keys=new Set(groups.map(key));if(!m.open.every(k=>keys.has(k))||m.before!==null&&!m.before.every(k=>keys.has(k)))return null;
       const owner=groups.find(g=>key(g)===m.place.group),hits=owner&&[...owner.querySelectorAll("li a")].filter(a=>a.getAttribute("href")===r.destination);
-      if(hits?.length!==1||!m.open.includes(m.place.group))return invalid();
+      if(hits?.length!==1||!m.open.includes(m.place.group))return null;
       const indexed=rows.find(([el])=>el.contains(hits[0]))?.[1];
-      if(!indexed||!plain(m.value).split(" ").filter(Boolean).every(word=>indexed.includes(word)))return invalid();
-      if(m.focus&&(m.focus.href!==m.place.href||m.focus.group!==m.place.group))return invalid();
+      if(!indexed||!plain(m.value).split(" ").filter(Boolean).every(word=>indexed.includes(word)))return null;
+      if(m.focus&&(m.focus.href!==m.place.href||m.focus.group!==m.place.group))return null;
       return m;
     } catch {return null;}
   };
@@ -169,14 +158,14 @@
   };
   const restore = back => {
     let s = history.state?.worksIndexSearch;
-    if(validState(s)) { if(earlyReturn) { discardReserve(); if(!back)discardEntry(); } }
+    if(validState(s)) { if(earlyReturn) discardReserve(); }
     else if(earlyReturn) { s=resumed??takeReserve(back); if(s) {resumed=s;try {history.replaceState({...history.state,worksIndexSearch:s},"");}catch{}} }
     if (validState(s)) {
       field.value = s.value; before = s.before; run(s.open);
       if (back) { restoreFocus(s.focus); if (earlyReturn) restorePlace(s.place); }
     } else if (field.value) run();
   };
-  field.addEventListener("input", () => { returnLink = returnRow = null; clickedSaved = false; resumed=null; if(earlyReturn){discardReserve();discardEntry();}announce(...run()); });
+  field.addEventListener("input", () => { returnLink = returnRow = null; clickedSaved = false; resumed=null; if(earlyReturn)discardReserve();announce(...run()); });
   window.addEventListener("pagehide", () => { clearTimeout(announceTimer); if (!clickedSaved) save(); restoredPlace = false; });
   window.addEventListener("pageshow", e => {
     const back = e.persisted || performance.getEntriesByType("navigation")[0]?.type === "back_forward";
