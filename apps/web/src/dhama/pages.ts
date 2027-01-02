@@ -15,8 +15,8 @@ export interface DhamaPart { id: string; slug: string; label: string; name: Pair
 export const DHAMA_PARTS: readonly DhamaPart[] = [
   { id: "dhama", slug: "about", label: "Махабхава Дхама", name: ["Mahābhāva Dhāma", "Махабхава Дхама"], title: ["What Mahābhāva Dhāma is", "Что такое Махабхава Дхама"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The bhakti creeper from śraddhā to mahābhāva, two oceans of divine love and the lotus of Navadvīpa.", "Лиана бхакти от шраддхи до махабхавы, два океана любви к Богу и лотос Навадвипы."] },
-  { id: "now", slug: "now", label: "Гауранга Лила", name: ["Gaurāṅga Līlā", "Гауранга Лила"], title: ["Why now", "Почему именно сейчас"], image: "/media/site/9f5feb0637d2f6c112c6.png",
-    say: ["The līlā of Bhagavān is unfolding right now, on this planet. The sages of Śrīmad-Bhāgavatam were waiting for it.", "Лила Бхагавана идёт прямо сейчас, на этой планете. Её ждали мудрецы «Шримад-Бхагаватам»."] },
+  { id: "now", slug: "now", label: "Гауранга Лила", name: ["Gaurāṅga Līlā", "Гауранга Лила"], title: ["Gaurāṅga Līlā: why now", "Гауранга Лила: почему именно сейчас"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+    say: ["Gaurāṅga-līlā is unfolding right now, on this planet. The sages of Śrīmad-Bhāgavatam say that even in Satya-yuga people longed to be born in this time.", "Гауранга Лила идёт прямо сейчас, на этой планете. Мудрецы «Шримад-Бхагаватам» говорят: родиться в это время мечтали ещё в Сатья-югу."] },
   { id: "lineage", slug: "lineage", label: "Парампара", name: ["Paramparā", "Парампара"], title: ["How this love reached us", "Как эта любовь дошла до нас"], image: "/media/sp/arms-l.webp",
     say: ["An ocean of prema: from Kṛṣṇa to Śrīla Prabhupāda and onward.", "Океан премы: от Кришны до Шрилы Прабхупады и дальше."] },
   { id: "unprecedented", slug: "history", label: "История", name: ["History", "История"], title: ["How Mahābhāva Dhāma appeared", "Как проявилась Махабхава Дхама"], image: "/media/site/9f5feb0637d2f6c112c6.png",
