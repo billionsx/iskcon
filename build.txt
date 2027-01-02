@@ -1,0 +1,26 @@
+/hi/movement: слов 3006, КБ 21
+/bn: слов 963, КБ 8
+/bn/about: слов 145, КБ 2
+/bn/what-is-mahabhava: слов 663, КБ 7
+/bn/now: слов 805, КБ 8
+/bn/lineage: слов 1187, КБ 11
+/bn/history: слов 1953, КБ 16
+/bn/companions: слов 2896, КБ 24
+/bn/goloka: слов 1492, КБ 14
+/bn/everyone: слов 380, КБ 4
+/bn/movement: слов 2371, КБ 20
+find: 33855 сущностей, 69264 связей, 11144 имён
+28M	dist/find
+200 0.008188  /search <!doctype html> <html lang="en"> <head> <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> <title>Search the site</title><meta name="description" content="Personalities, places, events, photographs, books and verses, recordings and videos o
+200 0.007353  /ru/search <!doctype html> <html lang="ru"> <head> <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> <title>Поиск по сайту</title><meta name="description" content="Личности, места, события, фотографии, кни
+301 0.003557 https://localhost:8787/search /search/ 
+302 0.003656 https://localhost:8787/search /hi/search 
+200 0.005277  /ru/search?q=x <!doctype html> <html lang="ru"> <head> <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> <title>Поиск по сайту</title><meta name="description" content="Личности, места, события, фотографии, кни
+200 0.289060  /api/find?l=ru&q=%D0%9A%D1%80%D0%B8%D1%88%D0%BD%D0%B0 {"q":"Кришна","total":2848,"tabs":{"person":511,"photo":62,"event":1087,"place":502,"book":329,"text":202,"video":12,"audio":130,"page":2,"more":11},"groups":[{"tab":"person","n":511,"hits":[{"k":"person:krishna","kind":"person","t":"Шри Кришна","s":"Изначальная Верхо�
+200 0.024940  /api/find?l=en&q=krsna {"q":"krsna","total":2178,"tabs":{"person":511,"photo":62,"event":1087,"place":92,"book":248,"text":156,"video":12,"audio":2,"page":1,"more":7},"groups":[{"tab":"person","n":511,"hits":[{"k":"person:krishna","kind":"person","t":"Śrī Kṛṣṇa","s":"Kṛṣṇa Līlā","img":"/media/personalities
+200 0.009081  /api/find/card?k=place:mayapur&l=ru {"k":"place:mayapur","kind":"place","type":"city","t":"Маяпур","s":"Навадвипа, округ Надия, штат Западная Бенгалия, Индия","lat":23.425,"lng":88.388,"text":"Место явления Гауранги Махапрабху в Навадвипе; зде
+200 0.006927  /api/find/card?k=person:net-takogo {"missing":1}
+200 0.063785  /api/find/day?d=01-02&l=ru {"d":"01-02","hits":[{"k":"event:sp-1967-01-02-895864dd8e","kind":"event","type":"lecture","t":"Лекция: «Шри Чайтанья-чаритамрита», Мадхья-лила 20.391–405","s":"2 января 1967 года, Нью-Йорк","href":"/ru/srila-prabhupada#1967","d":"1967-01-02
+200 0.018083  /api/find/books?q=krishna {"q":"krishna","total":0,"books":[],"hits":[]}
+404 0.003896  /api/find/zzz {"error":"not found"}
+X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex

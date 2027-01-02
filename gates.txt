@@ -1,0 +1,17 @@
+== laws-lint: 0
+== dhama/standard-lint: 0
+== dhama/space-lint: 0
+== surface-lint: 0
+== css-vars-lint: 0
+== voice-lint: 0
+== conflict-lint: 0
+== tsc-gate: 0
+== dhama/quotes-lint: 0
+== tools/dhama/site_links.cjs: 0
+СВЯЗЬ СТРАНИЦ: 190 страниц на языках en, ru, hi, bn, ar, es, fr, id, ja, ko, pt-br, vi, zh-hans, zh-hant, пар в одно нажатие 5008, в два 4750, больше двух нет
+== tools/dhama/two_langs.cjs: 0
+hi: не переведено 0, из них на открытых страницах 0
+bn: не переведено 0, из них на открытых страницах 0
+ДВА ЯЗЫКА: одно и то же
+== tools/seo/text.test.cjs: 0
+Страницы без скриптов: 40
