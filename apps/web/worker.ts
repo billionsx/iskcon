@@ -39,14 +39,14 @@ import { HEADS } from "./src/dhama/persons/heads";
 import { sClassAt, bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
 import { chronoAt } from "./src/dhama/chrono/address";
-import { photosAt } from "./src/dhama/archive/photos/address";
 import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server";
 import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
-import { fillLibrary, lead } from "./src/library/seo";
-import { pre, first, firstAt, shareOf, early, wordsAt } from "./src/seo/pre";
+import { fillLibrary } from "./src/library/seo";
+import { pre, first, firstAt, shareOf, early, menuFirst, wordsAt, SLOT } from "./src/seo/pre";
+import { appScreen, LOOKUP, missingPage, type Match } from "./src/seo/fallback";
 import { sitemapAt } from "./src/seo/sitemap";
-import { fill as fillWork, firstWords, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
+import { fill as fillWork, workDescription, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -583,29 +583,35 @@ const OG_SECTIONS: Record<string, [string, string]> = {
 };
 const OG_BRAND = "Mahābhāva Dhāma.";   // 26.12.2026: у сайта одно имя: имя во вкладке и в превью то же, что в шапке
 
-/** Превью страницы личности (/<id> в корне): имя и одна строка из карточки.
- *  Дёргается только для односегментного адреса, который не книга и не раздел; читает
- *  единицы строк по индексу. База недоступна или медлит дольше 500 мс — остаётся общее
- *  превью: страница не должна ждать превью. */
-async function ogForEntity(url: URL, env: Env, base: OG): Promise<OG> {
-  const segs = url.pathname.split("/").filter(Boolean);
-  if (segs.length !== 1 || base.title !== OG_BRAND || !/^[a-z0-9][a-z0-9-]{1,80}$/.test(segs[0])) return base;
+async function notFound(request: Request, env: Env, url: URL): Promise<Response> {
+  const head = request.method === "HEAD";
+  const files = head ? null : await env.ASSETS.fetch(new Request(url.origin + "/seo/files.json"))
+    .then(r => r.ok && r.headers.get("Content-Type")?.includes("application/json") ? r.json<{ css?: string[] }>() : null)
+    .catch(() => null);
+  return missingPage(url.pathname, head, files?.css);
+}
+
+/** null означает подтверждённое отсутствие. При сбое базы разрешаем приложению
+ * повторить поиск, не превращая временный отказ в постоянное удаление адреса. */
+async function ogForEntity(url: URL, env: Env, base: OG): Promise<OG | null> {
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  if (appScreen(path)) return base;
+  let timeout: ReturnType<typeof setTimeout> | undefined;
   try {
     const row = await Promise.race([
-      env.DB.prepare(
-        `SELECT (SELECT value FROM entity_names WHERE entity_id = ?1 AND lang = 'ru' AND kind = 'canonical' LIMIT 1) AS name,
-                (SELECT summary FROM entity_profiles WHERE entity_id = ?1) AS summary`
-      ).bind(segs[0]).first<{ name: string | null; summary: string | null }>(),
-      new Promise<null>((r) => setTimeout(() => r(null), 500)),
+      env.DB.prepare(LOOKUP).bind(path.slice(1), path).first<Match>(),
+      new Promise<null>(resolve => { timeout = setTimeout(() => resolve(null), 500); }),
     ]);
-    if (!row?.name) return base;
+    if (!row) return base;
+    if (!row.entity && !row.content && !row.prayer) return null;
+    if (!row.entity || !row.name) return base;
     const sum = (row.summary || "").replace(/\s+/g, " ").trim();
     return {
       ...base,
       title: `${row.name}. ${OG_BRAND}`,
       description: sum ? (sum.length > 200 ? sum.slice(0, 197).replace(/[\s,;:—-]+\S*$/, "") + "…" : sum) : base.description,
     };
-  } catch { return base; }
+  } catch { return base; } finally { clearTimeout(timeout); }
 }
 
 /** Derive share metadata from the route. Books come straight from books.ts (single source);
@@ -2765,7 +2771,16 @@ export default {
       /* 28.12.2026: при повторном визите браузер спрашивает «не изменилось ли», и сборка отвечает 304. Это не
        * «ok», и вместо снимка уходило 404: на втором заходе пропадали карты планеты и форма в сцене святого имени. */
       if (built.status === 304) return built;
-      if (!built.ok || ct.startsWith("text/html")) return fromStore;
+      if (!built.ok || ct.startsWith("text/html")) {
+        /* Лёгкой копии снимка первого экрана (t2560/<ключ>.webp, делает tools/dhama/media_fast.py) в хранилище ещё нет: отдаём исходник, а не пустую рамку.
+         * Ответ живёт пять минут: копия появится — браузеры возьмут её. */
+        const light = /^t2560\/(.+)\.webp$/i.exec(mediaM[1]);
+        if (light && request.method === "GET" && !request.headers.get("range")) for (const ext of ["jpg", "jpeg", "png"]) {
+          const src = await serveMedia(request, env, `${light[1]}.${ext}`); if (src.status !== 200) continue;
+          const sh = new Headers(src.headers); sh.set("Cache-Control", "public, max-age=300"); return new Response(src.body, { status: 200, headers: sh });
+        }
+        return fromStore;
+      }
       const h = new Headers(built.headers); h.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800"); return new Response(built.body, { status: built.status, headers: h });
     }
 
@@ -3938,7 +3953,8 @@ export default {
     if (work?.page) {
       const got = await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/${work.page.lang}`));
       const own = work.page.text ? await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/t/${work.page.id}.json`)) : null;
-      const text2 = own?.ok ? await own.json() as WorkText : null, first = text2 && firstWords(text2, work.page.lang), about = work.page.description, wp = first ? { ...work.page, description: `${about}${/[.!?…»]$/.test(about) ? "" : "."} ${lead(first, Math.max(70, 165 - about.length))}` } : work.page;
+      const text2 = own?.ok ? await own.json() as WorkText : null;
+      const wp = { ...work.page, description: workDescription(work.page, text2) };
       if (got.ok) return new Response(fillWork(await got.text(), wp, url.origin, text2 ? textHtml(text2, wp.lang) : ""), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": work.page.lang, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
     }
 
@@ -3961,12 +3977,16 @@ export default {
     if (lib?.move) return Response.redirect(url.origin + lib.move, 302);
     if (lib?.page) {
       const p = lib.page, shut = p.open ? null : { none: true as const };   // поиск, избранное, заметки, печать
-      const [got, words] = await Promise.all([env.ASSETS.fetch(new Request(`${url.origin}/library`)), shut ?? (env.MEDIA ? fillLibrary(url.pathname, ORIGIN, env.MEDIA).catch(() => null) : null)]);
+      const [got, filled] = await Promise.all([env.ASSETS.fetch(new Request(`${url.origin}/library`)), shut ?? (env.MEDIA ? fillLibrary(url.pathname, ORIGIN, env.MEDIA).catch(() => "down" as const) : null)]);
+      /* Хранилище не ответило: страница откроется и дочитает книгу сама, а поиску говорим «зайди позже», чтобы пустая страница не попала в указатель. */
+      const down = filled === "down", words = filled === "down" ? null : filled;
+      if (words && "absent" in words && words.absent) return notFound(request, env, url);
       if (got.ok) {
         const w = words && "html" in words ? words : null;
         const tags = ogTagsHtml({ title: w?.title ?? p.title, description: w?.description ?? p.description, image: url.origin + p.image, url: url.origin + p.url }) + (w ? w.files.map((f) => `<link rel="preload" as="fetch" crossorigin href="${f}">`).join("") + (w.ld ? ldTag(w.ld) : "") : "");
         const page = new HTMLRewriter().on("html", { element(el: Element) { el.setAttribute("lang", p.lang); } }).on("title", new TitleRewriter(w?.title ?? p.title)).on("head", new HeadInjector(tags)).on("#root", { element(el: Element) { if (w) el.setInnerContent(pre(url.pathname, w.html), { html: true }); } }).transform(got);
-        const out = new Response(page.body, page);
+        const out = new Response(page.body, down ? { status: 503, headers: page.headers } : page);
+        if (down) out.headers.set("Retry-After", "120");
         out.headers.set("Content-Language", p.lang); out.headers.set("X-Robots-Tag", NOINDEX); if (w || (words && "none" in words)) out.headers.set(HINT, pack(w ? w.hint : { none: true }));
         for (const k of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) out.headers.set(k, "no-store");
         out.headers.set("Strict-Transport-Security", "max-age=31536000"); out.headers.set("X-Content-Type-Options", "nosniff"); out.headers.set("X-Frame-Options", "SAMEORIGIN"); out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -3993,8 +4013,7 @@ export default {
 
     /* УЧЕНИКИ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/disciples): /disciples и /ru/disciples, готовая страница на языке адреса. */
     /* ХРОНОЛОГИЯ ПАРАМПАРЫ (src/dhama/chrono): /parampara-chronology на 14 вариантах языков, так же готовой страницей. */
-    /* ФОТОАРХИВ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/archive/photos): /srila-prabhupada/photos и /ru/…, так же готовой страницей. */
-    const dl = disciplesAt(url.pathname) ?? chronoAt(url.pathname) ?? photosAt(url.pathname);
+    const dl = disciplesAt(url.pathname) ?? chronoAt(url.pathname);
     if (dl?.move) return Response.redirect(url.origin + dl.move + url.search, dl.temp ? 302 : 301);
     if (dl?.page) {
       const got = await env.ASSETS.fetch(new Request(url.origin + dl.page, { headers: request.headers }));
@@ -4048,11 +4067,18 @@ export default {
     }
     if (ct.includes("text/html")) {
       const og = await ogForEntity(url, env, ogFor(url));
+      if (!og) return notFound(request, env, url);
       /* Слова презентации для тех, кто скриптов не запускает: src/seo/pre.ts, собирает tools/seo/text.cjs. */
       const shown = inSearch(url.pathname) && !url.search.includes("pdf"), here = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
       const [words, files, top] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json"), own(firstAt(here))]) : ["", "", ""];
       const transformed = new HTMLRewriter()
-        .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); if (top) el.after(first(here, top), { html: true }); } })
+        /* Страница до скриптов несёт меню, первый экран, слова и подвал и листается сразу (src/seo/pre.ts → first): слова тогда стоят в ней, а не в #root. */
+        .on("#root", { element(el: Element) { const whole = top.includes(SLOT); if (words && !whole) el.setInnerContent(pre(url.pathname, words), { html: true }); if (top) el.after(first(here, top, whole ? words : "", files), { html: true }); } })
+        /* Шрифт стихов первому экрану презентации не нужен: его ранняя загрузка (84 КБ) шла впереди стилей меню. Понадобится — браузер возьмёт его сам. */
+        .on('link[rel="preload"][as="font"]', { element(el: Element) { if (top) el.remove(); } })
+        /* Файл меню (4 КБ) просится первым из скриптов, раньше основного кода; остальной ранний код первому экрану не нужен и уступает стилям и снимку. */
+        .on('head script[type="module"][src]', { element(el: Element) { if (top) el.before(menuFirst(files, here), { html: true }); } })
+        .on('head link[rel="modulepreload"]', { element(el: Element) { if (top && !el.getAttribute("fetchpriority")) el.setAttribute("fetchpriority", "low"); } })
         .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); if (top) el.setAttribute("class", "first"); } })
         .on("title", new TitleRewriter(og.title))
         .on("head", new HeadInjector(ogTagsHtml(og) + early(here, words, files)))

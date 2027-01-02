@@ -32,6 +32,13 @@ export const setDims = (d?: Record<string, number[]>) => { if (d) dims = d; };
 export const sizeOf = (src: string | null | undefined): number[] | null => (src ? dims[src.replace(/^\/media\//, "")] ?? null : null);
 export const ratioOf = (src: string | null | undefined, other = 0.75): number => { const d = sizeOf(src); return d ? d[0] / d[1] : other; };
 
+/** Снимок первого экрана на широком экране стоит справа в 52 % ширины окна (show.css → .mds-hero-side): браузер сам берёт копию под своё окно и плотность,
+ *  самая крупная копия достаётся только экрану, которому она нужна (Мак с Retina). Один и тот же набор стоит в странице до скриптов (tools/seo/text.cjs) и в живой. */
+export const HERO_SIZES = "(max-aspect-ratio: 1/1) 66vw, 52vw";
+/** Самая крупная ступень — не исходный JPEG (у первого снимка 510 КБ), а его WebP той же ширины (t2560/, media_fast.py → full): Мак с Retina берёт его.
+ *  Пока копии в хранилище нет, по её адресу воркер отдаёт исходник (worker.ts → /media). */
+export const heroSet = (src: string): string | undefined => { const d = sizeOf(src), a = lite(src), b = sharp(src); return d && d[0] > 1280 && a !== src && b !== src ? `${a} 640w, ${b} 1280w, ${huge(src) ?? src} ${d[0]}w` : undefined; };
+
 export function liteFallback(full: string | null | undefined) {
   return (e: SyntheticEvent<HTMLImageElement>) => {
     const el = e.currentTarget;

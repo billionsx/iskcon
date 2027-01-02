@@ -835,8 +835,8 @@
    "bn": "শ্রীল গৌরকিশোর দাস বাবাজী মহারাজ"
   },
   "who": {
-   "en": "a line of Śrīla Bhaktivinoda Ṭhākura, which he repeated",
-   "ru": "строка Шрилы Бхактивиноды Тхакура, которую он повторял",
+   "en": "a line of Śrīla Bhaktivinoda Ṭhākura, which Śrīla Gaurakiśora dāsa Bābājī Mahārāja repeated",
+   "ru": "строка Шрилы Бхактивиноды Тхакура, которую повторял Шрила Гаура Кишора дас Бабаджи Махарадж",
    "hi": "श्रील भक्तिविनोद ठाकुर की पंक्ति, जिसे वे दोहराते थे",
    "bn": "শ্রীল ভক্তিবিনোদ ঠাকুরের পদ, যা তিনি বারবার বলতেন"
   },
@@ -973,5 +973,28 @@
    "bn": "এমন প্রভুর সেবার জন্য আকুল হওয়া"
   },
   "edition": "rays"
+ },
+ "cc-adi-1-intro": {
+  "ref": {
+   "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 1 · introduction",
+   "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 1 · вступление",
+   "hi": "श्री चैतन्य-चरितामृत\nआदि-लीला · अध्याय 1 · भूमिका",
+   "bn": "শ্রীচৈতন্যচরিতামৃত\nআদিলীলা · অধ্যায় 1 · ভূমিকা"
+  },
+  "who": {
+   "en": "Śrīla Prabhupāda",
+   "ru": "Шрила Прабхупада",
+   "hi": "श्रील प्रभुपाद",
+   "bn": "শ্রীল প্রভুপাদ"
+  },
+  "text": {
+   "en": "Śrīla Viśvanātha Cakravartī Ṭhākura accepted Śrīla Jagannātha dāsa Bābājī, the spiritual master of Śrīla Bhaktivinoda Ṭhākura, who in turn accepted Śrīla Gaurakiśora dāsa Bābājī, the spiritual master of Oṁ Viṣṇupāda Śrīla Bhaktisiddhānta Sarasvatī Gosvāmī Mahārāja, the divine master of our humble self.",
+   "ru": "Учеником Шрилы Вишванатхи Чакраварти Тхакура, в свою очередь, стал Шрила Джаганнатха дас Бабаджи, его учеником — Шрила Бхактивинода Тхакур, а учеником Бхактивиноды Тхакура — Шрила Гауракишора дас Бабаджи, чьим учеником стал Ом Вишнупада Шрила Бхактисиддханта Сарасвати Госвами — наш божественный учитель и господин."
+  },
+  "key": {
+   "en": "Śrīla Gaurakiśora dāsa Bābājī, the spiritual master of Oṁ Viṣṇupāda Śrīla Bhaktisiddhānta Sarasvatī Gosvāmī Mahārāja, the divine master of our humble self",
+   "ru": "Шрила Гауракишора дас Бабаджи, чьим учеником стал Ом Вишнупада Шрила Бхактисиддханта Сарасвати Госвами — наш божественный учитель и господин"
+  },
+  "edition": "bbt"
  }
 }

@@ -34,7 +34,7 @@ export const CHAPTERS: readonly (readonly Chapter[])[] = [
   [v("Kṛṣṇa’s līlā is happening now", "Кришна Лила прямо сейчас", "wait"), v("The hidden līlā of Kṛṣṇa", "Скрытая Лила Кришны", "hidden"), b("To whom He foretold His coming", "Кому Он открыл Свой приход", "heard"), b("Companions from Goloka", "Спутники из Голоки", "aside")],
   [b("The paramparā and the waves", "Парампара и волны", "tide"), b("The chronology of the paramparā", "Хронология Парампары", "chrono"), b("Rādhā-Dāmodara", "Радха Дамодар", "tale"), b("The unprecedented wave", "Беспрецедентная волна", "wave"), v("Prema in the form of a seed", "Према в форме семени", "seed"), b("Ācārya Śiromaṇi", "Ачарья Широмани", "prophecy"), v("The garland of holy names", "Гирлянда святых имён", "garland")],
   [b("The seven purposes of ISKCON", "Семь целей ИСККОН", "aims"), v("Our beloved spiritual master", "Возлюбленный духовный учитель", "lamps"), b("The story of the manifestation", "История проявления", "chapter", "История проявления"), b("The main Deities", "Главные Божества", "chapter", "В июне 2017"), v("The nitya-rūpa of Govardhana", "Нитья-рупа Говардхана", "hill"), v("Signs of the golden age", "Знаки золотого века", "dawn")],
-  [b("The companions of Gaurāṅga Mahāprabhu", "Спутники Гауранги Махапрабху", "chapter", "Спутники Гауранги"), v("The Lord’s expansions and energies", "Экспансии Господа и Его энергии", "candles"), b("The personalities of Mahābhāva Dhāma", "Личности Махабхава Дхамы", "rail", "Личности Махабхава Дхамы"), b("There is nothing else like it in the world", "Такого в мире больше нет", "chapter", "Такого в мире больше нет"), b("Vraja and Māyāpur", "Врадж и Маяпур", "road"), b("Guests of Mahābhāva Dhāma", "Гости Махабхава Дхамы", "guests")],
+  [b("The companions of Gaurāṅga Mahāprabhu", "Спутники Гауранги Махапрабху", "chapter", "Спутники Гауранги"), v("The Lord’s expansions and energies", "Экспансии Господа и Его энергии", "candles"), b("All the personalities", "Все личности", "rail", "Личности Махабхава Дхамы"), b("There is nothing else like it in the world", "Такого в мире больше нет", "chapter", "Такого в мире больше нет"), b("Vraja and Māyāpur", "Врадж и Маяпур", "road"), b("Guests of Mahābhāva Dhāma", "Гости Махабхава Дхамы", "guests")],
   [v("The holy name", "Святое имя", "name"), b("The six forms of Kṛṣṇa", "Шесть форм Кришны", "forms"), v("The journey of the soul", "Путешествие души", "journey"), v("Goloka Dhāma", "Голока Дхама", "goloka")],
   [v("The four sampradāyas", "Четыре сампрадаи", "braid"), v("Ten thousand years", "Десять тысяч лет", "years"), v("One tree", "Одно древо", "one")],
 ];
@@ -80,7 +80,9 @@ export interface Menu {
 const tongues = (m: Menu): [Lang, string][] => (m.tongues ? ALL_LANGS.filter((x) => m.tongues![x]) : tonguesOf(m.here)).map((x) => [x, m.tongues?.[x] ?? siteAt(x, m.here)]);
 /** Открыта ли страница или раздел на языке меню: ссылка на страницу, которой на нём ещё нет, не ставится. */
 const has = (l: Lang) => (x: { slug: string }) => isOpen(isMore(l) ? "en" : l, x.slug);
-const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), PAGES = (l: Lang) => SITE_PAGES.filter(x => !x.slug.startsWith("dasa/") && has(l)(x)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
+const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
+// Читалка открывается со страницы GAURANGA!, а не вторым пунктом той же книги.
+const PAGES = (l: Lang) => SITE_PAGES.filter(x => !x.slug.startsWith("dasa/") && x.slug !== "gauranga-book/read" && has(l)(x));
 const a = (x: Link, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(x.href)}"${x.to === undefined ? "" : ` data-to="${esc(x.to)}" data-hash="${esc(x.hash ?? "")}"`}>${glue(x.label)}</a>`;
 const place = (l: Lang, slug: string, label: string, hash = ""): Link => ({ label, href: at(l, slug, hash), to: slug, hash });
 /** Ссылка на страницу сайта: внутри презентации она меняется без перезагрузки. */
@@ -135,12 +137,17 @@ export function globalBar(m: Menu): string {
 }
 
 /** Куда ведёт «Далее»: на следующую страницу по порядку чтения, с последней — к началу. */
-const nextOf = (slug: string) => (l: Lang): Link | undefined => { const all = ORDER(l), i = all.findIndex((x) => x.slug === slug), x = all[(i + 1) % all.length]; return i < 0 ? undefined : link(l, x.slug, x.name, x.spa); };
+const nextOf = (slug: string) => (l: Lang): Link | undefined => {
+  /* страница личности ведёт к следующей личности, последняя: ко всем личностям (docs/dhama/landing-lichnosti.md, блок «Дальше») */
+  const own = sectionOf(slug); if (own?.id === "here" && slug !== own.slug) { const mine = pagesOf("here").filter((x) => isOpen(l, x.slug)), k = mine.findIndex((x) => x.slug === slug), nx = mine[k + 1]; return nx ? link(l, nx.slug, nx.name, nx.spa) : link(l, own.slug, own.name, own.spa); }
+  const all = ORDER(l), i = all.findIndex((x) => x.slug === slug), x = all[(i + 1) % all.length]; return i < 0 ? undefined : link(l, x.slug, x.name, x.spa); };
 /**
  * Конец страницы, как у Apple под каждой линейкой (apple.com/iphone: «Explore iPhone», «Shop iPhone», «More from iPhone»): крупно — остальные страницы
  * этого раздела, рядом следующий раздел и другие страницы. Раздел из одной страницы сразу показывает следующие. Первая ссылка — та же, что у «Далее».
  */
 export function nextBar(m: Menu): string {
+  /* слово владельца 01.01.2027: «зачем этот блок Дальше, если внизу есть подвал?» Перечень страниц живёт только в подвале, блок «Дальше» не ставится ни на одной странице. */
+  if (m) return "";
   const { l } = m, own = sectionOf(m.here); if (!own || !SITE_ORDER.some((x) => x.slug === m.here)) return ""; const S = SHOWN(l);
   const whole = (s: Section) => [{ slug: s.slug, name: s.title, spa: s.spa }, ...pagesIn(l, s.id)].filter(has(l)), k = Math.max(0, S.indexOf(own)), i = whole(own).findIndex((x) => x.slug === m.here), ahead = [...whole(own).slice(i + 1), ...whole(own).slice(0, i)];
   const ways = [...(i + 1 < whole(own).length ? [[own, ahead] as const] : []), ...[1, 2].map((d) => S[(k + d) % S.length]).map((s) => [s, whole(s)] as const)].slice(0, 2);
@@ -168,21 +175,49 @@ const SOCIAL: readonly (readonly [string, readonly (readonly [string, string])[]
 const SOCIETY: Pair = ["The International Society for Krishna Consciousness. Founder\u2011Ācārya His Divine Grace A.C.\u00a0Bhaktivedanta Swami Shrila\u00a0Prabhupada", "Международное общество сознания Кришны. Ачарья\u2011основатель Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила\u00a0Прабхупада"];
 const TURN = `<svg width="11" height="6" viewBox="0 0 11 6" aria-hidden="true">${line("M0.8 0.7L5.5 5.2L10.2 0.7", 1.2)}</svg>`, STEP = `<svg width="6" height="11" viewBox="0 0 6 11" aria-hidden="true">${line("M0.7 0.8L5.3 5.5L0.7 10.2", 1)}</svg>`;
 /**
+ * Указатель подвала. Слово владельца 01.01.2027: «подвал не оптимизирован и не структуризирован не систематизирован».
+ * Только страницы, каждая один раз и под ясным именем; места внутри страниц остаются в «Содержании» и в верхнем меню. Первая ссылка не повторяет
+ * заголовок группы. Новая страница из ../pages.ts сама встаёт в группу своего раздела; страницы из pick стоят в своей группе.
+ */
+const sect = (id: string) => SECTIONS.find(s => s.id === id)!;
+interface FootGroup { name: Pair; of?: readonly string[]; pick?: readonly string[]; first?: readonly string[] }
+const FOOT: readonly (readonly FootGroup[])[] = [
+  [{ name: UI.parts, of: ["dhama", "now", "home", "unprecedented"] }],
+  [{ name: sect("lineage").name, of: ["lineage", "everyone"] }],
+  [{ name: sect("here").name, of: ["here"] }, { name: ["ISKCON", "ИСККОН"], pick: ["movement", "disciples"] }],
+  [{ name: sect("books").name, of: ["books"], first: ["prabhupada-books", "acharya-books", "acharya-books/works"] }],
+];
+const FOOT_PICKED = FOOT.flat().flatMap(g => g.pick ?? []);
+/** Имя ссылки в подвале, где имя раздела само по себе неясно или повторяет заголовок группы. */
+const FOOT_NAMES: Record<string, Pair> = {
+  about: sect("dhama").title, goloka: ["Goloka Dhāma", "Голока Дхама"], history: sect("unprecedented").title,
+  lineage: ["The paramparā and the waves", "Парампара и волны"], companions: sect("here").title, "prabhupada-books": sect("books").title, "acharya-books": ["Books by the ācāryas", "Книги ачарьев"],
+};
+/** Личностей станет много: в подвале стоят первые, все вместе они на странице раздела. */
+const FOOT_MOST = 6;
+const footLinks = (l: Lang, g: FootGroup): Link[] => {
+  const to = (x: { slug: string; name: Pair; spa?: boolean }) => link(l, x.slug, FOOT_NAMES[x.slug] ?? x.name, x.spa);
+  const rank = (slug: string) => { const k = g.first?.indexOf(slug) ?? -1; return k < 0 ? 99 : k; };
+  const own = (g.of ?? []).map(sect).filter(has(l)).flatMap(s => [s, ...PAGES(l).filter(p => p.under === s.id && !FOOT_PICKED.includes(p.slug)).slice(0, s.id === "here" ? FOOT_MOST : undefined)]).sort((x, y) => rank(x.slug) - rank(y.slug)).map(to);
+  const picked = PAGES(l).filter(p => g.pick?.includes(p.slug)).map(to);
+  return unique([...own, ...picked, ...(g.pick?.includes("movement") ? [photoLink(l)] : []), ...(g.of?.includes("dhama") ? feed(l).slice(0, 1) : [])]);
+};
+/**
  * Подвал: один на все страницы, как у Apple. Слово владельца 29.12.2026: «Явно, что этот подвал не по стандарту apple.com».
- * Сверху сноски страницы (notes — готовая разметка: источники, издание), путь к странице, указатель всех страниц сайта в пять столбцов, строка об Обществе, внизу имя и язык.
+ * Сверху сноски страницы (notes — готовая разметка: источники, издание), путь к странице, указатель страниц сайта в пять столбцов (FOOT), строка об Обществе, внизу имя и язык.
  * На iPhone и iPad столбцы становятся списком разделов, раздел раскрывается на месте.
  */
 export function footBar(m: Menu, notes = ""): string {
   const { l } = m, u = (k: keyof typeof UI) => say(l, UI[k]), own = sectionOf(m.here), top = !own || own.slug === m.here, mine = top ? undefined : SITE_PAGES.find((x) => x.slug === m.here), name = (mine && say(l, mine.name)) ?? m.title ?? (own && say(l, own.name)) ?? m.name ?? say(l, HOME);
   const out = ([label, href]: readonly [string, string]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const block = (n: number, head: string, list: string[]) => `<section style="--n:${n}"><h3><button type="button" aria-expanded="false" aria-controls="gf-${n}">${head}${TURN}</button><span>${head}</span></h3><ul id="gf-${n}">${list.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
-  const gs = groups(l), N = gs.length;
-  const group = (g: typeof gs[number], j: number) => block(j + 1, glue(say(l, g.name)), unique(g.sections.flatMap(s => [...sectionLinks(l, s), ...chapters(l, SECTIONS.indexOf(s))])).map(x => a(x)));
-  const news = block(N + 1, u("feed"), feed(l).map(x => a(x))), [insta, tele] = SOCIAL.map(([head, list], j) => block(N + 2 + j, head, list.map(out)));
+  let n = 0;
+  const map = [...FOOT.map(col => col.map(g => [glue(say(l, g.name)), footLinks(l, g).map(x => a(x))] as const)), SOCIAL.map(([head, list]) => [head, list.map(out)] as const)]
+    .map(col => `<div>${col.filter(([, list]) => list.length).map(([head, list]) => block(++n, head, list)).join("")}</div>`).join("");
   const crumb = own && !top ? `<a class="gf-up" href="${open(l, own.slug)}"${own.spa ? ` data-to="${own.slug}" data-hash=""` : ""}>${glue(say(l, own.name))}</a>${STEP}` : "";
   const tongue = ([x, href]: [Lang, string]) => (x === l ? `<span lang="${tongueOf(x).tag}">${tongueOf(x).label}</span>` : `<a class="gf-tongue" href="${esc(href)}" hreflang="${tongueOf(x).tag}" lang="${tongueOf(x).tag}">${tongueOf(x).label}</a>`);
   return `<footer class="gf${m.light ? " lit" : ""}"${m.light ? " data-light" : ""}><div class="gf-in">${notes ? `<div class="gf-notes">${notes}</div>` : ""}`
     + `<nav class="gf-path" aria-label="${esc(name)}"><a class="gf-home" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a>${STEP}${crumb}<span aria-current="page">${glue(name)}</span></nav>`
-    + `<nav class="gf-map" aria-label="${u("parts")}">${gs.map(group).join("") + news + insta + tele}</nav>`
+    + `<nav class="gf-map" aria-label="${u("parts")}">${map}</nav>`
     + `<p class="gf-society">${esc(say(l, SOCIETY))}</p><div class="gf-end"><p>ISKCON ${DHAMA_NAME}</p><p class="gf-lang">${tongues(m).map(tongue).join("")}</p></div></div></footer>`;
 }

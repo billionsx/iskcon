@@ -1,7 +1,7 @@
 [
  {
   "id": "hero",
-  "block": "sp-hero",
+  "block": "pl-hero",
   "media": "danda",
   "pics": [
    "signature"
@@ -20,8 +20,155 @@
   }
  },
  {
+  "id": "tabs",
+  "block": "pl-tabs",
+  "two": true
+ },
+ {
+  "id": "who",
+  "block": "pl-who",
+  "two": true,
+  "chapter": {
+   "en": "Appearance and disappearance",
+   "ru": "Явление и уход"
+  },
+  "title": {
+   "en": "Basic facts about Śrīla Prabhupāda",
+   "ru": "Основные сведения о Шриле Прабхупаде"
+  },
+  "own": {
+   "dayLabel": {
+    "en": "by our calendar in {y}",
+    "ru": "по нашему календарю в {y} году"
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Appearance",
+      "ru": "Явление"
+     },
+     "day": "Srila Prabhupada -- Appearance",
+     "text": {
+      "en": "September 1, 1896, the day after Janmāṣṭamī, on Nandotsava, in Tollygunge, a suburb of Calcutta.",
+      "ru": "1 сентября 1896 года, на следующий день после Джанмаштами, в день Нандотсавы, в Толлигандже, пригороде Калькутты."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 1",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 1"
+     }
+    },
+    {
+     "label": {
+      "en": "Family",
+      "ru": "Семья"
+     },
+     "text": {
+      "en": "Father Gour Mohan De, mother Rajani. The son was named Abhay Charan.",
+      "ru": "Отец Гоур Мохан Де, мать Раджани. Сына назвали Абхай Чаран."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 1",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 1"
+     }
+    },
+    {
+     "label": {
+      "en": "Spiritual master",
+      "ru": "Духовный учитель"
+     },
+     "text": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. The first meeting took place in Calcutta in 1922; initiation in Allahabad, with the name Abhay Caraṇāravinda.",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада. Первая встреча в Калькутте в 1922 году; посвящение в Аллахабаде, с именем Абхай Чаранаравинда."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 4",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 4"
+     }
+    },
+    {
+     "label": {
+      "en": "Sannyāsa",
+      "ru": "Санньяса"
+     },
+     "text": {
+      "en": "September 17, 1959, in Mathurā, at the Keśavajī Gaudiya Math; the name Bhaktivedanta Swami.",
+      "ru": "17 сентября 1959 года в Матхуре, в Кешаваджи Гаудия-матхе; имя Бхактиведанта Свами."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 9",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 9"
+     }
+    },
+    {
+     "label": {
+      "en": "Disappearance",
+      "ru": "Уход"
+     },
+     "day": "Srila Prabhupada -- Disappearance",
+     "text": {
+      "en": "November 14, 1977, at 7:30 in the evening, in Śrīla Prabhupāda’s room at the Krishna-Balaram Mandir in Vṛndāvana.",
+      "ru": "14 ноября 1977 года в 19:30, в своей комнате в храме Кришны-Баларамы во Вриндаване."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume Two · Chapter 55",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 2 · глава 55"
+     }
+    },
+    {
+     "label": {
+      "en": "Samādhi",
+      "ru": "Самадхи"
+     },
+     "text": {
+      "en": "In front of the Krishna-Balaram Mandir in Vṛndāvana.",
+      "ru": "Перед храмом Кришны-Баларамы во Вриндаване."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume Two · Chapter 54",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 2 · глава 54"
+     }
+    }
+   ],
+   "tiles": [
+    {
+     "label": {
+      "en": "In Gaurāṅga Līlā",
+      "ru": "В Гауранга Лиле"
+     },
+     "value": {
+      "en": "The unprecedented wave",
+      "ru": "Беспрецедентная волна"
+     },
+     "note": {
+      "en": "Began with Śrīla Prabhupāda.",
+      "ru": "Началась со Шрилы Прабхупады."
+     },
+     "href": "/lineage#4",
+     "wide": true
+    },
+    {
+     "label": {
+      "en": "Disciples",
+      "ru": "Ученики"
+     },
+     "value": {
+      "en": "Disciples of Śrīla Prabhupāda by name",
+      "ru": "Ученики Шрилы Прабхупады по именам"
+     },
+     "href": "/disciples",
+     "wide": true
+    }
+   ],
+   "tab": {
+    "en": "Appearance and disappearance",
+    "ru": "Явление и уход"
+   }
+  }
+ },
+ {
   "id": "bench",
   "block": "sp-bench",
+  "old": true,
   "chapter": {
    "en": "New York, 1965",
    "ru": "Нью-Йорк, 1965",
@@ -40,22 +187,30 @@
    "ru": "У него ещё не было ни одного последователя.",
    "hi": "तब तक उनका एक भी अनुयायी नहीं था।",
    "bn": "তখনও তাঁর একজনও অনুগামী ছিল না।"
+  },
+  "own": {
+   "tab": {
+    "en": "New York, 1965",
+    "ru": "Нью-Йорк, 1965",
+    "hi": "न्यूयॉर्क, 1965",
+    "bn": "নিউ ইয়র্ক, 1965"
+   }
   }
  },
  {
   "id": "twelve",
   "block": "sp-twelve",
   "chapter": {
-   "en": "Twelve years later",
-   "ru": "Через двенадцать лет",
-   "hi": "बारह वर्ष बाद",
-   "bn": "বারো বছর পরে"
+   "en": "In numbers",
+   "ru": "В числах",
+   "hi": "संख्याओं में",
+   "bn": "সংখ্যায়"
   },
   "title": {
-   "en": "Twelve years later",
-   "ru": "Через двенадцать лет",
-   "hi": "बारह वर्ष बाद",
-   "bn": "বারো বছর পরে"
+   "en": "The temples, books, lectures and letters of Śrīla Prabhupāda in numbers",
+   "ru": "Храмы, книги, лекции и письма Шрилы Прабхупады в числах",
+   "hi": "श्रील प्रभुपाद के मन्दिर, पुस्तकें, व्याख्यान और पत्र संख्याओं में",
+   "bn": "সংখ্যায় শ্রীল প্রভুপাদের মন্দির, গ্রন্থ, প্রবচন ও চিঠি"
   },
   "own": {
    "rows": [
@@ -81,10 +236,10 @@
       "bn": "84"
      },
      "text": {
-      "en": "books in print, by his own count, November 1976",
-      "ru": "книги издано, по его собственному счёту, ноябрь 1976 года",
-      "hi": "पुस्तकें छप चुकी थीं, उनकी अपनी गिनती के अनुसार, नवंबर 1976",
-      "bn": "গ্রন্থ মুদ্রিত, তাঁর নিজের গণনায়, নভেম্বর 1976"
+      "en": "books in print by November 1976, by Śrīla Prabhupāda’s own count",
+      "ru": "книги издано к ноябрю 1976 года, по счёту самого Шрилы Прабхупады",
+      "hi": "पुस्तकें नवंबर 1976 तक छप चुकी थीं, स्वयं श्रील प्रभुपाद की गिनती के अनुसार",
+      "bn": "গ্রন্থ নভেম্বর 1976 পর্যন্ত মুদ্রিত, স্বয়ং শ্রীল প্রভুপাদের গণনায়"
      }
     },
     {
@@ -95,10 +250,10 @@
       "bn": "5,53,14,000"
      },
      "text": {
-      "en": "copies of his books in 23 languages, February 1977",
-      "ru": "экземпляров его книг на 23 языках, февраль 1977 года",
-      "hi": "प्रतियाँ उनकी पुस्तकों की, 23 भाषाओं में, फ़रवरी 1977",
-      "bn": "কপি তাঁর গ্রন্থের, 23টি ভাষায়, ফেব্রুয়ারি 1977"
+      "en": "copies of Śrīla Prabhupāda’s books in 23 languages, February 1977",
+      "ru": "экземпляров книг Шрилы Прабхупады на 23 языках, февраль 1977 года",
+      "hi": "प्रतियाँ श्रील प्रभुपाद की पुस्तकों की, 23 भाषाओं में, फ़रवरी 1977",
+      "bn": "কপি শ্রীল প্রভুপাদের গ্রন্থের, 23টি ভাষায়, ফেব্রুয়ারি 1977"
      }
     },
     {
@@ -129,23 +284,29 @@
       "bn": "চিঠি সংরক্ষিত"
      }
     }
-   ]
+   ],
+   "tab": {
+    "en": "Temples and books in numbers",
+    "ru": "Храмы и книги в числах",
+    "hi": "संख्याओं में",
+    "bn": "সংখ্যায়"
+   }
   }
  },
  {
   "id": "before",
   "block": "sp-ages",
   "chapter": {
-   "en": "Before the ship",
-   "ru": "До корабля",
-   "hi": "जहाज़ से पहले",
-   "bn": "জাহাজের আগে"
+   "en": "1896–1965",
+   "ru": "1896–1965 годы",
+   "hi": "1896–1965",
+   "bn": "1896–1965"
   },
   "title": {
-   "en": "When the ship left Calcutta, he was sixty-eight.",
-   "ru": "Когда корабль вышел из Калькутты, ему было шестьдесят восемь.",
-   "hi": "जब जहाज़ कलकत्ता से चला, वे अड़सठ वर्ष के थे।",
-   "bn": "জাহাজ যখন কলকাতা ছাড়ে, তখন তাঁর বয়স আটষট্টি।"
+   "en": "The life of Śrīla Prabhupāda from the appearance to the voyage to America, 1896–1965",
+   "ru": "Жизнь Шрилы Прабхупады от явления до отплытия в Америку: 1896–1965",
+   "hi": "आविर्भाव से अमेरिका-यात्रा तक श्रील प्रभुपाद का जीवन: 1896–1965",
+   "bn": "আবির্ভাব থেকে আমেরিকা-যাত্রা পর্যন্ত শ্রীল প্রভুপাদের জীবন: 1896–1965"
   },
   "own": {
    "unit": {
@@ -169,10 +330,10 @@
       "bn": "কলকাতা, 1 সেপ্টেম্বর 1896"
      },
      "text": {
-      "en": "Abhay Charan De was born to Gour Mohan and Rajani. An astrologer foretold: at seventy he will cross the ocean, become a great preacher and open 108 temples.",
-      "ru": "У Гоур Мохана и Раджани родился Абхай Чаран Де. Астролог предсказал: в семьдесят лет он пересечёт океан, станет великим проповедником и откроет 108 храмов.",
-      "hi": "गौर मोहन और रजनी के घर अभय चरण डे का जन्म हुआ। एक ज्योतिषी ने भविष्यवाणी की: सत्तर वर्ष की आयु में वे महासागर पार करेंगे, महान प्रचारक बनेंगे और 108 मन्दिर खोलेंगे।",
-      "bn": "গৌরমোহন ও রজনীর ঘরে অভয়চরণ দে-র জন্ম। এক জ্যোতিষী ভবিষ্যদ্বাণী করেন: সত্তর বছর বয়সে তিনি মহাসাগর পার হবেন, মহান প্রচারক হবেন এবং 108টি মন্দির খুলবেন।"
+      "en": "Abhay Charan De was born to Gour Mohan and Rajani. An astrologer foretold that at seventy Abhay Charan would cross the ocean, become a great preacher and open 108 temples.",
+      "ru": "У Гоур Мохана и Раджани родился Абхай Чаран Де. Астролог предсказал, что в семьдесят лет Абхай Чаран пересечёт океан, станет великим проповедником и откроет 108 храмов.",
+      "hi": "गौर मोहन और रजनी के घर अभय चरण डे का जन्म हुआ। एक ज्योतिषी ने भविष्यवाणी की कि सत्तर वर्ष की आयु में अभय चरण महासागर पार करेंगे, महान प्रचारक बनेंगे और 108 मन्दिर खोलेंगे।",
+      "bn": "গৌরমোহন ও রজনীর ঘরে অভয়চরণ দে-র জন্ম। এক জ্যোতিষী ভবিষ্যদ্বাণী করেন যে, সত্তর বছর বয়সে অভয়চরণ মহাসাগর পার হবেন, মহান প্রচারক হবেন এবং 108টি মন্দির খুলবেন।"
      }
     },
     {
@@ -189,10 +350,10 @@
       "bn": "কলকাতা, আনুমানিক 1902"
      },
      "text": {
-      "en": "He asked his father for a Deity of his own. To every sādhu who came to the house his father said: “Please bless my son so that Śrīmatī Rādhārāṇī may be pleased with him.”",
-      "ru": "Он попросил у отца собственное Божество. Каждого садху, который приходил в дом, отец просил: «Пожалуйста, благословите моего сына, чтобы Шримати Радхарани была им довольна».",
-      "hi": "उन्होंने अपने पिता से अपने लिए श्रीविग्रह माँगे। घर आने वाले प्रत्येक साधु से उनके पिता कहते थे: “कृपया मेरे पुत्र को आशीर्वाद दीजिए कि श्रीमती राधारानी उससे प्रसन्न हों।”",
-      "bn": "তিনি পিতার কাছে নিজের জন্য শ্রীবিগ্রহ চান। বাড়িতে যত সাধু আসতেন, সকলকেই তাঁর পিতা বলতেন: “কৃপা করে আমার পুত্রকে আশীর্বাদ করুন, যেন শ্রীমতী রাধারাণী তার প্রতি প্রসন্ন হন।”"
+      "en": "Abhay Charan asked Gour Mohan for a personal Deity. To every sādhu who came to the house Gour Mohan said: “Please bless my son so that Śrīmatī Rādhārāṇī may be pleased with him.”",
+      "ru": "Абхай Чаран попросил у отца собственное Божество. Каждого садху, который приходил в дом, Гоур Мохан просил: «Пожалуйста, благословите моего сына, чтобы Шримати Радхарани была им довольна».",
+      "hi": "अभय चरण ने पिता से अपने लिए श्रीविग्रह माँगे। घर आने वाले प्रत्येक साधु से गौर मोहन कहते थे: “कृपया मेरे पुत्र को आशीर्वाद दीजिए कि श्रीमती राधारानी उससे प्रसन्न हों।”",
+      "bn": "অভয়চরণ পিতার কাছে নিজের জন্য শ্রীবিগ্রহ চান। বাড়িতে যত সাধু আসতেন, সকলকেই গৌরমোহন বলতেন: “কৃপা করে আমার পুত্রকে আশীর্বাদ করুন, যেন শ্রীমতী রাধারাণী তার প্রতি প্রসন্ন হন।”"
      }
     },
     {
@@ -209,10 +370,10 @@
       "bn": "কলকাতা, 1922"
      },
      "text": {
-      "en": "At their first meeting Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda asked him to carry the message of Gaurāṅga Mahāprabhu to the whole world.",
-      "ru": "При первой встрече Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада попросил его нести послание Гауранги Махапрабху всему миру.",
-      "hi": "पहली ही भेंट में श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद ने उनसे गौरांग महाप्रभु का सन्देश सारे संसार तक पहुँचाने को कहा।",
-      "bn": "প্রথম সাক্ষাতেই শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ তাঁকে গৌরাঙ্গ মহাপ্রভুর বাণী সারা জগতে পৌঁছে দিতে বলেন।"
+      "en": "At the first meeting Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda asked Abhay Charan to carry the message of Gaurāṅga Mahāprabhu to the whole world.",
+      "ru": "При первой встрече Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада попросил Абхая Чарана нести послание Гауранги Махапрабху всему миру.",
+      "hi": "पहली ही भेंट में श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद ने अभय चरण से गौरांग महाप्रभु का सन्देश सारे संसार तक पहुँचाने को कहा।",
+      "bn": "প্রথম সাক্ষাতেই শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ অভয়চরণকে গৌরাঙ্গ মহাপ্রভুর বাণী সারা জগতে পৌঁছে দিতে বলেন।"
      }
     },
     {
@@ -249,10 +410,10 @@
       "bn": "রাধাকুণ্ড, 1935"
      },
      "text": {
-      "en": "His spiritual master told him: “If you ever get money, print books.”",
-      "ru": "Духовный учитель сказал ему: «Если у тебя когда-нибудь появятся деньги, печатай книги».",
-      "hi": "उनके गुरु महाराज ने उनसे कहा: “यदि कभी तुम्हारे पास धन आए, तो पुस्तकें छापना।”",
-      "bn": "তাঁর গুরুদেব তাঁকে বলেন: “যদি কখনও টাকা পাও, গ্রন্থ ছাপিও।”"
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda told the disciple: “If you ever get money, print books.”",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада сказал ученику: «Если у тебя когда-нибудь появятся деньги, печатай книги».",
+      "hi": "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद ने शिष्य से कहा: “यदि कभी तुम्हारे पास धन आए, तो पुस्तकें छापना।”",
+      "bn": "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ শিষ্যকে বলেন: “যদি কখনও টাকা পাও, গ্রন্থ ছাপিও।”"
      }
     },
     {
@@ -269,10 +430,10 @@
       "bn": "কলকাতা, 1944"
      },
      "text": {
-      "en": "The first issue of Back to Godhead. He wrote it and typed it himself, at home.",
-      "ru": "Первый номер журнала «Назад к Богу». Он сам его написал и сам напечатал на машинке, дома.",
-      "hi": "Back to Godhead का पहला अंक। उन्होंने उसे घर पर स्वयं लिखा और स्वयं टाइप किया।",
-      "bn": "Back to Godhead-এর প্রথম সংখ্যা। বাড়িতে বসে তিনি নিজেই তা লেখেন, নিজেই টাইপ করেন।"
+      "en": "The first issue of Back to Godhead. Abhay Caraṇāravinda wrote it and typed it personally, at home.",
+      "ru": "Первый номер журнала «Назад к Богу». Абхай Чаранаравинда сам написал номер и сам напечатал на машинке, дома.",
+      "hi": "Back to Godhead का पहला अंक। अभय चरणारविन्द ने उसे घर पर स्वयं लिखा और स्वयं टाइप किया।",
+      "bn": "Back to Godhead-এর প্রথম সংখ্যা। বাড়িতে বসে অভয়চরণারবিন্দ নিজেই তা লেখেন, নিজেই টাইপ করেন।"
      }
     },
     {
@@ -309,10 +470,10 @@
       "bn": "কলকাতা, 13 আগস্ট 1965"
      },
      "text": {
-      "en": "He boarded the Jaladuta. He turned sixty-nine at sea.",
-      "ru": "Он поднялся на борт «Джаладуты». Шестьдесят девять ему исполнилось в море.",
-      "hi": "वे जलदूत पर सवार हुए। उनहत्तर वर्ष के वे समुद्र में हुए।",
-      "bn": "তিনি জলদূতে ওঠেন। সমুদ্রেই তাঁর উনসত্তর বছর পূর্ণ হয়।"
+      "en": "Śrīla Prabhupāda boarded the Jaladuta and turned sixty-nine at sea.",
+      "ru": "Шрила Прабхупада поднялся на борт «Джаладуты». Шестьдесят девять лет исполнилось уже в море.",
+      "hi": "श्रील प्रभुपाद जलदूत पर सवार हुए और समुद्र में ही उनहत्तर वर्ष के हुए।",
+      "bn": "শ্রীল প্রভুপাদ জলদূতে ওঠেন। সমুদ্রেই উনসত্তর বছর পূর্ণ হয়।"
      }
     }
    ],
@@ -321,6 +482,12 @@
     "ru": "Весь путь в Америку",
     "hi": "अमेरिका तक का सारा मार्ग",
     "bn": "আমেরিকা পর্যন্ত সমগ্র পথ"
+   },
+   "tab": {
+    "en": "1896–1965",
+    "ru": "1896–1965 годы",
+    "hi": "1896–1965",
+    "bn": "1896–1965"
    }
   }
  },
@@ -328,10 +495,10 @@
   "id": "film",
   "block": "sp-film",
   "chapter": {
-   "en": "The film",
-   "ru": "Фильм",
-   "hi": "फ़िल्म",
-   "bn": "চলচ্চিত্র"
+   "en": "The film about the voyage to America",
+   "ru": "Фильм о пути в Америку",
+   "hi": "अमेरिका के मार्ग पर फ़िल्म",
+   "bn": "আমেরিকার পথ নিয়ে চলচ্চিত্র"
   },
   "title": {
    "en": "Messenger of the Water",
@@ -340,10 +507,10 @@
    "bn": "জলের দূত"
   },
   "text": {
-   "en": "He gave this name to his shipboard diary. His path from Calcutta in 1896 to New York in 1965, in his own words.",
-   "ru": "Так он назвал свой корабельный дневник. Путь от Калькутты 1896 года до Нью-Йорка 1965 года, его собственными словами.",
-   "hi": "यही नाम उन्होंने जहाज़ पर लिखी अपनी डायरी को दिया। 1896 के कलकत्ता से 1965 के न्यूयॉर्क तक उनका मार्ग, उन्हीं के शब्दों में।",
-   "bn": "জাহাজে লেখা তাঁর ডায়েরির এই নাম তিনিই দিয়েছিলেন। 1896 সালের কলকাতা থেকে 1965 সালের নিউ ইয়র্ক পর্যন্ত তাঁর পথ, তাঁরই কথায়।"
+   "en": "Śrīla Prabhupāda gave this name to the shipboard diary. The film tells of the path from Calcutta in 1896 to New York in 1965 in Śrīla Prabhupāda’s own words.",
+   "ru": "Так Шрила Прабхупада назвал корабельный дневник. Фильм рассказывает о пути от Калькутты 1896 года до Нью-Йорка 1965 года словами самого Шрилы Прабхупады.",
+   "hi": "यही नाम श्रील प्रभुपाद ने जहाज़ पर लिखी डायरी को दिया। फ़िल्म 1896 के कलकत्ता से 1965 के न्यूयॉर्क तक का मार्ग श्रील प्रभुपाद के ही शब्दों में बताती है।",
+   "bn": "জাহাজে লেখা ডায়েরির এই নাম শ্রীল প্রভুপাদই দিয়েছিলেন। চলচ্চিত্রটি 1896 সালের কলকাতা থেকে 1965 সালের নিউ ইয়র্ক পর্যন্ত পথের কথা বলে, শ্রীল প্রভুপাদেরই কথায়।"
   },
   "media": "dawn",
   "clip": "dawn-loop",
@@ -367,12 +534,19 @@
     "ru": "voda2-ru",
     "hi": "voda2-en",
     "bn": "voda2-en"
+   },
+   "tab": {
+    "en": "Film",
+    "ru": "Фильм",
+    "hi": "फ़िल्म",
+    "bn": "চলচ্চিত্র"
    }
   }
  },
  {
   "id": "letter",
   "block": "sp-letter",
+  "old": true,
   "date": {
    "en": "Purī, December 13, 1936",
    "ru": "Пури, 13 декабря 1936 года",
@@ -385,6 +559,83 @@
    "ru": "Через две недели его духовный учитель ушёл из этого мира. До корабля оставалось больше двадцати восьми лет.",
    "hi": "दो सप्ताह बाद उनके गुरु महाराज इस संसार से विदा हो गए। जहाज़ तक अभी अट्ठाईस वर्ष से अधिक शेष थे।",
    "bn": "দুই সপ্তাহ পরে তাঁর গুরুদেব এই জগৎ থেকে অপ্রকট হন। জাহাজ পর্যন্ত তখনও আটাশ বছরেরও বেশি বাকি।"
+  }
+ },
+ {
+  "id": "path",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "1936 and 1965",
+   "ru": "1936 и 1965 годы"
+  },
+  "title": {
+   "en": "Śrīla Prabhupāda in 1936 and 1965: the letter from Purī and New York",
+   "ru": "Шрила Прабхупада в 1936 и 1965 годах: письмо из Пури и Нью-Йорк"
+  },
+  "text": {
+   "en": "Purī, New York",
+   "ru": "Пури, Нью-Йорк"
+  },
+  "cites": [
+   "letter",
+   "bench"
+  ],
+  "own": {
+   "tab": {
+    "en": "1936 and 1965",
+    "ru": "1936 и 1965 годы"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The last letter from Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Последнее письмо от Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
+     },
+     "where": {
+      "en": "Purī, December 13, 1936",
+      "ru": "Пури, 13 декабря 1936 года"
+     },
+     "text": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda writes the last letter to Śrīla Prabhupāda, then Abhay Caraṇāravinda, and speaks of preaching in English. Two weeks later Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda departs from this world. More than twenty-eight years remain until the voyage to America.",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада пишет последнее письмо Шриле Прабхупаде, тогда Абхаю Чаранаравинде, и говорит о проповеди на английском языке. Через две недели Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада уходит из этого мира. До отплытия в Америку остаётся больше двадцати восьми лет."
+     },
+     "ref": {
+      "en": "Śrīla Prabhupāda-līlāmṛta, Volume 1, Chapter 4",
+      "ru": "«Шрила Прабхупада-лиламрита», том 1, глава 4"
+     },
+     "read": "sources",
+     "cite": "letter"
+    },
+    {
+     "title": {
+      "en": "Words about temples and books on a park bench in New York",
+      "ru": "Слова о храмах и книгах на скамейке в парке Нью-Йорка"
+     },
+     "where": {
+      "en": "New York, 1965",
+      "ru": "Нью-Йорк, 1965 год"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda does not yet have a single follower in New York. The words were remembered by Mr. Ruben, a New York subway conductor.",
+      "ru": "У Шрилы Прабхупады в Нью-Йорке ещё нет ни одного последователя. Слова запомнил господин Рубен, машинист нью-йоркского метро."
+     },
+     "ref": {
+      "en": "Śrīla Prabhupāda-līlāmṛta, Volume 1, Chapter 15",
+      "ru": "«Шрила Прабхупада-лиламрита», том 1, глава 15"
+     },
+     "read": "sources",
+     "cite": "bench"
+    }
+   ],
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
+   },
+   "toScene": {
+    "en": "To the instruction",
+    "ru": "К наставлению"
+   }
   }
  },
  {
@@ -403,10 +654,10 @@
    "bn": "26 সেকেন্ড অ্যাভিনিউ, নিউ ইয়র্ক, জুলাই 1966"
   },
   "title": {
-   "en": "He wrote down seven purposes when his whole temple was one small storefront.",
-   "ru": "Семь целей он записал, когда весь его храм был одним магазинчиком.",
-   "hi": "ये सात उद्देश्य उन्होंने तब लिखे, जब उनका सारा मन्दिर एक छोटी-सी दुकान था।",
-   "bn": "এই সাতটি উদ্দেশ্য তিনি যখন লেখেন, তখন তাঁর গোটা মন্দির ছিল একটি ছোট দোকানঘর।"
+   "en": "The seven purposes of the International Society for Krishna Consciousness",
+   "ru": "Семь целей Международного общества сознания Кришны",
+   "hi": "अन्तर्राष्ट्रीय कृष्णभावनामृत संघ के सात उद्देश्य",
+   "bn": "আন্তর্জাতিক কৃষ্ণভাবনামৃত সংঘের সাতটি উদ্দেশ্য"
   },
   "cites": [
    "aim1",
@@ -502,10 +753,10 @@
        "bn": "মার্চ 1974"
       },
       "text": {
-       "en": "Māyāpur. Disciples from many countries together. He said that the prediction of Śrīla Bhaktivinoda Ṭhākura had come true.",
-       "ru": "Маяпур. Ученики из многих стран вместе. Он сказал, что предсказание Шрилы Бхактивиноды Тхакура сбылось.",
-       "hi": "मायापुर। अनेक देशों के शिष्य एक साथ। उन्होंने कहा कि श्रील भक्तिविनोद ठाकुर की भविष्यवाणी सत्य हो गई।",
-       "bn": "মায়াপুর। বহু দেশের শিষ্যেরা একসঙ্গে। তিনি বলেন, শ্রীল ভক্তিবিনোদ ঠাকুরের ভবিষ্যদ্বাণী সত্য হয়েছে।"
+       "en": "Māyāpur. Disciples from many countries together. Śrīla Prabhupāda said that the prediction of Śrīla Bhaktivinoda Ṭhākura had come true.",
+       "ru": "Маяпур. Ученики из многих стран вместе. Шрила Прабхупада сказал, что предсказание Шрилы Бхактивиноды Тхакура сбылось.",
+       "hi": "मायापुर। अनेक देशों के शिष्य एक साथ। श्रील प्रभुपाद ने कहा कि श्रील भक्तिविनोद ठाकुर की भविष्यवाणी सत्य हो गई।",
+       "bn": "মায়াপুর। বহু দেশের শিষ্যেরা একসঙ্গে। শ্রীল প্রভুপাদ বলেন, শ্রীল ভক্তিবিনোদ ঠাকুরের ভবিষ্যদ্বাণী সত্য হয়েছে।"
       }
      }
     ],
@@ -629,17 +880,23 @@
       }
      }
     ]
-   ]
+   ],
+   "tab": {
+    "en": "Seven purposes",
+    "ru": "Семь целей",
+    "hi": "सात उद्देश्य",
+    "bn": "সাতটি উদ্দেশ্য"
+   }
   }
  },
  {
   "id": "lands",
   "block": "sp-lands",
   "chapter": {
-   "en": "The journeys",
-   "ru": "Поездки",
-   "hi": "यात्राएँ",
-   "bn": "যাত্রা"
+   "en": "The journeys of Śrīla Prabhupāda",
+   "ru": "Поездки Шрилы Прабхупады",
+   "hi": "श्रील प्रभुपाद की यात्राएँ",
+   "bn": "শ্রীল প্রভুপাদের যাত্রা"
   },
   "pics": [
    "jagannath",
@@ -699,7 +956,7 @@
       "bn": "জার্মানি"
      },
      "text": {
-      "en": "A morning walk with his disciples, June 1974",
+      "en": "A morning walk with disciples, June 1974",
       "ru": "Утренняя прогулка с учениками, июнь 1974",
       "hi": "शिष्यों के साथ प्रातःकालीन भ्रमण, जून 1974",
       "bn": "শিষ্যদের সঙ্গে প্রাতঃভ্রমণ, জুন 1974"
@@ -711,17 +968,24 @@
     "ru": "Четырнадцать раз вокруг Земли",
     "hi": "पृथ्वी की चौदह परिक्रमाएँ",
     "bn": "চোদ্দোবার পৃথিবী পরিক্রমা"
+   },
+   "tab": {
+    "en": "Journeys",
+    "ru": "Поездки",
+    "hi": "यात्राएँ",
+    "bn": "যাত্রা"
    }
   }
  },
  {
   "id": "books",
   "block": "sp-books",
+  "old": true,
   "chapter": {
-   "en": "Books",
-   "ru": "Книги",
-   "hi": "पुस्तकें",
-   "bn": "গ্রন্থ"
+   "en": "The books of Śrīla Prabhupāda",
+   "ru": "Книги Шрилы Прабхупады",
+   "hi": "श्रील प्रभुपाद की पुस्तकें",
+   "bn": "শ্রীল প্রভুপাদের গ্রন্থ"
   },
   "cites": [
    "night",
@@ -827,18 +1091,73 @@
       "bn": "1977"
      },
      "text": {
-      "en": "Śrīmad-Bhāgavatam, the Tenth Canto. He dictated it until his last days.",
-      "ru": "«Шримад-Бхагаватам», Десятая песнь. Он диктовал её до последних дней.",
-      "hi": "श्रीमद्भागवतम्, दशम स्कन्ध। वे अपने अन्तिम दिनों तक इसे बोलकर लिखवाते रहे।",
-      "bn": "শ্রীমদ্ভাগবত, দশম স্কন্ধ। জীবনের শেষ দিনগুলি পর্যন্ত তিনি মুখে বলে লিপিবদ্ধ করিয়েছেন।"
+      "en": "Śrīmad-Bhāgavatam, the Tenth Canto. Śrīla Prabhupāda dictated it until the last days.",
+      "ru": "«Шримад-Бхагаватам», Десятая песнь. Шрила Прабхупада диктовал Десятую песнь до последних дней.",
+      "hi": "श्रीमद्भागवतम्, दशम स्कन्ध। श्रील प्रभुपाद अन्तिम दिनों तक इसे बोलकर लिखवाते रहे।",
+      "bn": "শ্রীমদ্ভাগবত, দশম স্কন্ধ। জীবনের শেষ দিনগুলি পর্যন্ত শ্রীল প্রভুপাদ মুখে বলে লিপিবদ্ধ করিয়েছেন।"
      }
     }
    ],
    "go": {
-    "en": "Read and listen to his books",
-    "ru": "Читать и слушать его книги",
-    "hi": "उनकी पुस्तकें पढ़ें और सुनें",
-    "bn": "তাঁর গ্রন্থ পড়ুন ও শুনুন"
+    "en": "Read and listen to the books of Śrīla Prabhupāda",
+    "ru": "Читать и слушать книги Шрилы Прабхупады",
+    "hi": "श्रील प्रभुपाद की पुस्तकें पढ़ें और सुनें",
+    "bn": "শ্রীল প্রভুপাদের গ্রন্থ পড়ুন ও শুনুন"
+   },
+   "tab": {
+    "en": "Books",
+    "ru": "Книги",
+    "hi": "पुस्तकें",
+    "bn": "গ্রন্থ"
+   }
+  }
+ },
+ {
+  "id": "all-books",
+  "block": "sp-library",
+  "two": true,
+  "chapter": {
+   "en": "The books of Śrīla Prabhupāda",
+   "ru": "Книги Шрилы Прабхупады"
+  },
+  "cites": [
+   "night",
+   "law"
+  ],
+  "own": {
+   "clock": {
+    "en": "1:00",
+    "ru": "1:00"
+   },
+   "groups": {
+    "scripture": {
+     "en": "Translations with commentary",
+     "ru": "Священные писания с комментариями"
+    },
+    "study": {
+     "en": "Summary studies",
+     "ru": "Обзорные труды"
+    },
+    "life": {
+     "en": "Published during the presence of Śrīla Prabhupāda",
+     "ru": "Вышли при Шриле Прабхупаде"
+    },
+    "later": {
+     "en": "Published after the departure of Śrīla Prabhupāda",
+     "ru": "Изданы после ухода Шрилы Прабхупады"
+    }
+   },
+   "english": {
+    "en": "in English",
+    "ru": "на английском"
+   },
+   "go": {
+    "en": "Read and listen to the books of Śrīla Prabhupāda",
+    "ru": "Читать и слушать книги Шрилы Прабхупады"
+   },
+   "tab": {
+    "en": "Books",
+    "ru": "Книги"
    }
   }
  },
@@ -846,47 +1165,54 @@
   "id": "name",
   "block": "sp-name",
   "chapter": {
-   "en": "The holy name",
-   "ru": "Святое имя",
-   "hi": "पवित्र नाम",
-   "bn": "পবিত্র নাম"
+   "en": "The recording of the mahā-mantra",
+   "ru": "Запись маха-мантры",
+   "hi": "महामन्त्र की रिकॉर्डिंग",
+   "bn": "মহামন্ত্রের রেকর্ডিং"
   },
   "media": "singing",
   "pics": [
    "studio"
   ],
   "title": {
-   "en": "On a cold December evening in 1966 he recorded the mahā-mantra with fifteen students.",
-   "ru": "Холодным декабрьским вечером 1966 года он записал маха-мантру с пятнадцатью учениками.",
-   "hi": "1966 में दिसंबर की एक ठंडी शाम को उन्होंने पन्द्रह विद्यार्थियों के साथ महामन्त्र रिकॉर्ड किया।",
-   "bn": "1966 সালের ডিসেম্বরের এক শীতের সন্ধ্যায় তিনি পনেরোজন ছাত্রের সঙ্গে মহামন্ত্র রেকর্ড করেন।"
+   "en": "The recording of the mahā-mantra with fifteen students in December 1966",
+   "ru": "Запись маха-мантры с пятнадцатью учениками в декабре 1966 года",
+   "hi": "दिसंबर 1966 में पन्द्रह विद्यार्थियों के साथ महामन्त्र की रिकॉर्डिंग",
+   "bn": "1966 সালের ডিসেম্বরে পনেরোজন ছাত্রের সঙ্গে মহামন্ত্রের রেকর্ডিং"
   },
   "text": {
-   "en": "In August 1969 his disciples’ record came out in London, and seventy thousand copies went out on the first day.",
-   "ru": "В августе 1969 года в Лондоне вышла пластинка его учеников: семьдесят тысяч экземпляров за первый день.",
-   "hi": "अगस्त 1969 में लन्दन में उनके शिष्यों का रिकॉर्ड निकला, और पहले ही दिन उसकी सत्तर हज़ार प्रतियाँ बिकीं।",
-   "bn": "1969 সালের আগস্টে লন্ডনে তাঁর শিষ্যদের রেকর্ড প্রকাশিত হয়, আর প্রথম দিনেই তার সত্তর হাজার কপি বিক্রি হয়।"
+   "en": "Śrīla Prabhupāda made the recording. In August 1969 a record by Śrīla Prabhupāda’s disciples came out in London, and seventy thousand copies went out on the first day.",
+   "ru": "Маха-мантру записал Шрила Прабхупада. В августе 1969 года в Лондоне вышла пластинка учеников Шрилы Прабхупады: семьдесят тысяч экземпляров за первый день.",
+   "hi": "रिकॉर्डिंग श्रील प्रभुपाद ने की। अगस्त 1969 में लन्दन में श्रील प्रभुपाद के शिष्यों का रिकॉर्ड निकला, और पहले ही दिन उसकी सत्तर हज़ार प्रतियाँ बिकीं।",
+   "bn": "রেকর্ডিং করেন শ্রীল প্রভুপাদ। 1969 সালের আগস্টে লন্ডনে শ্রীল প্রভুপাদের শিষ্যদের রেকর্ড প্রকাশিত হয়, আর প্রথম দিনেই তার সত্তর হাজার কপি বিক্রি হয়।"
   },
   "own": {
    "notes": [
     {
-     "en": "Kīrtana, Germany, June 1974",
-     "ru": "Киртан, Германия, июнь 1974 года",
-     "hi": "कीर्तन, जर्मनी, जून 1974",
-     "bn": "কীর্তন, জার্মানি, জুন 1974"
+     "en": "Śrīla Prabhupāda leads kīrtana. Germany, June 1974",
+     "ru": "Шрила Прабхупада ведёт киртан. Германия, июнь 1974 года",
+     "hi": "श्रील प्रभुपाद कीर्तन कराते हुए। जर्मनी, जून 1974",
+     "bn": "শ্রীল প্রভুপাদ কীর্তন পরিচালনা করছেন। জার্মানি, জুন 1974"
     },
     {
-     "en": "Recording bhajanas, Germany, June 1974",
-     "ru": "Запись бхаджанов, Германия, июнь 1974 года",
-     "hi": "भजनों की रिकॉर्डिंग, जर्मनी, जून 1974",
-     "bn": "ভজনের রেকর্ডিং, জার্মানি, জুন 1974"
+     "en": "Śrīla Prabhupāda records bhajanas. Germany, June 1974",
+     "ru": "Шрила Прабхупада записывает бхаджаны. Германия, июнь 1974 года",
+     "hi": "श्रील प्रभुपाद भजन रिकॉर्ड कराते हुए। जर्मनी, जून 1974",
+     "bn": "শ্রীল প্রভুপাদ ভজন রেকর্ড করছেন। জার্মানি, জুন 1974"
     }
-   ]
+   ],
+   "tab": {
+    "en": "Recording of the mahā-mantra",
+    "ru": "Запись маха-мантры",
+    "hi": "महामन्त्र की रिकॉर्डिंग",
+    "bn": "মহামন্ত্রের রেকর্ডিং"
+   }
   }
  },
  {
   "id": "last",
   "block": "sp-last",
+  "old": true,
   "chapter": {
    "en": "Vṛndāvana, 1977",
    "ru": "Вриндаван, 1977",
@@ -901,8 +1227,8 @@
    "bn": "বৃন্দাবন, 14 নভেম্বর 1977"
   },
   "title": {
-   "en": "He departed among his disciples as they chanted the holy name.",
-   "ru": "Он ушёл среди учеников, поющих святое имя.",
+   "en": "Śrīla Prabhupāda departed among his disciples as they chanted the holy name.",
+   "ru": "Шрила Прабхупада ушёл среди учеников, поющих святое имя.",
    "hi": "वे पवित्र नाम का कीर्तन करते हुए अपने शिष्यों के बीच इस संसार से विदा हुए।",
    "bn": "পবিত্র নাম কীর্তনরত শিষ্যদের মাঝে তিনি এই জগৎ থেকে অপ্রকট হন।"
   },
@@ -912,11 +1238,20 @@
    "ru": "Его самадхи у храма Кришны-Баларамы",
    "hi": "कृष्ण-बलराम मन्दिर में उनकी समाधि",
    "bn": "কৃষ্ণ-বলরাম মন্দিরে তাঁর সমাধি"
+  },
+  "own": {
+   "tab": {
+    "en": "Vṛndāvana, 1977",
+    "ru": "Вриндаван, 1977",
+    "hi": "वृन्दावन, 1977",
+    "bn": "বৃন্দাবন, 1977"
+   }
   }
  },
  {
   "id": "never",
   "block": "sp-never",
+  "old": true,
   "cite": "never",
   "own": {
    "ask": {
@@ -934,8 +1269,224 @@
   }
  },
  {
+  "id": "departure",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "1977",
+   "ru": "1977 год"
+  },
+  "title": {
+   "en": "The disappearance of Śrīla Prabhupāda in Vṛndāvana",
+   "ru": "Уход Шрилы Прабхупады во Вриндаване"
+  },
+  "text": {
+   "en": "Vṛndāvana",
+   "ru": "Вриндаван"
+  },
+  "cites": [
+   "breath"
+  ],
+  "own": {
+   "tab": {
+    "en": "Disappearance, 1977",
+    "ru": "Уход, 1977 год"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Śrīla Prabhupāda departs among disciples chanting the holy name",
+      "ru": "Шрила Прабхупада уходит среди учеников, поющих святое имя"
+     },
+     "where": {
+      "en": "Vṛndāvana, the Krishna-Balaram Mandir, November 14, 1977",
+      "ru": "Вриндаван, храм Кришны-Баларамы, 14 ноября 1977 года"
+     },
+     "text": {
+      "en": "The disappearance takes place at 7:30 in the evening, in Śrīla Prabhupāda’s room at the temple. The samādhi stands in front of the temple. To the words “You are the inspiration” Śrīla Prabhupāda had answered:",
+      "ru": "Уход происходит в 19:30, в комнате Шрилы Прабхупады в храме. Самадхи стоит перед храмом. На слова «Вы наше вдохновение» Шрила Прабхупада ответил:"
+     },
+     "ref": {
+      "en": "Śrīla Prabhupāda-līlāmṛta, Volume 2, Chapter 55",
+      "ru": "«Шрила Прабхупада-лиламрита», том 2, глава 55"
+     },
+     "read": "sources",
+     "cite": "breath",
+     "media": "samadhi",
+     "cap": {
+      "en": "The samādhi of Śrīla Prabhupāda at the Krishna-Balaram Mandir in Vṛndāvana",
+      "ru": "Самадхи Шрилы Прабхупады у храма Кришны-Баларамы во Вриндаване"
+     }
+    }
+   ],
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
+   },
+   "toScene": {
+    "en": "To the instruction",
+    "ru": "К наставлению"
+   }
+  }
+ },
+ {
+  "id": "words",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "Instructions",
+   "ru": "Наставления"
+  },
+  "title": {
+   "en": "The instructions of Śrīla Prabhupāda",
+   "ru": "Наставления Шрилы Прабхупады"
+  },
+  "text": {
+   "en": "Berkeley, New Delhi",
+   "ru": "Беркли, Нью-Дели"
+  },
+  "cites": [
+   "never",
+   "wish"
+  ],
+  "own": {
+   "tab": {
+    "en": "Instructions",
+    "ru": "Наставления"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The answer to a reporter about the future of the movement",
+      "ru": "Ответ репортёру о будущем Движения"
+     },
+     "where": {
+      "en": "Berkeley, a press conference, July 1975",
+      "ru": "Беркли, пресс-конференция, июль 1975 года"
+     },
+     "text": {
+      "en": "A reporter asks: “What will happen to the movement in the United States when you die?” Śrīla Prabhupāda answers about the books.",
+      "ru": "Репортёр спрашивает: «Что случится с вашим Движением в Соединенных Штатах, когда вы умрете?» Шрила Прабхупада отвечает о книгах."
+     },
+     "ref": {
+      "en": "Śrīla Prabhupāda-līlāmṛta, Volume 2, Chapter 46",
+      "ru": "«Шрила Прабхупада-лиламрита», том 2, глава 46"
+     },
+     "read": "sources",
+     "cite": "never"
+    },
+    {
+     "title": {
+      "en": "The letter to Tuṣṭa Kṛṣṇa Swami on the law of disciplic succession",
+      "ru": "Письмо Тушта Кришне Свами о законе ученической преемственности"
+     },
+     "where": {
+      "en": "New Delhi, December 2, 1975",
+      "ru": "Нью-Дели, 2 декабря 1975 года"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda writes to Tuṣṭa Kṛṣṇa Swami about the time when disciples accept disciples of their own.",
+      "ru": "Шрила Прабхупада пишет Тушта Кришне Свами о том, когда ученики сами принимают учеников."
+     },
+     "ref": {
+      "en": "the letter to Tuṣṭa Kṛṣṇa Swami, December 2, 1975",
+      "ru": "письмо Тушта Кришне Свами, 2 декабря 1975 года"
+     },
+     "read": "sources",
+     "cite": "wish"
+    }
+   ],
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
+   },
+   "toScene": {
+    "en": "To the instruction",
+    "ru": "К наставлению"
+   }
+  }
+ },
+ {
+  "id": "wave",
+  "block": "pl-wave",
+  "two": true,
+  "chapter": {
+   "en": "In the unprecedented wave",
+   "ru": "В беспрецедентной волне"
+  },
+  "title": {
+   "en": "What lives of Śrīla Prabhupāda today",
+   "ru": "Что от Шрилы Прабхупады живёт сегодня"
+  },
+  "cites": [
+   "general",
+   "aim4"
+  ],
+  "own": {
+   "steps": [
+    {
+     "label": {
+      "en": "Śrī Caitanya-maṅgala",
+      "ru": "«Шри Чайтанья Мангала»"
+     },
+     "text": {
+      "en": "Gaurāṅga Mahāprabhu speaks of the senāpati-bhakta, the devotee who is a general and will be sent to other countries.",
+      "ru": "Гауранга Махапрабху говорит о сенапати-бхакте, преданном-военачальнике, который будет послан в другие страны."
+     },
+     "cite": "general"
+    },
+    {
+     "label": {
+      "en": "Calcutta, August 13, 1965",
+      "ru": "Калькутта, 13 августа 1965 года"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda boards the Jaladuta and sails for America.",
+      "ru": "Шрила Прабхупада поднимается на борт «Джаладуты» и отплывает в Америку."
+     }
+    },
+    {
+     "label": {
+      "en": "New York, July 1966",
+      "ru": "Нью-Йорк, июль 1966 года"
+     },
+     "text": {
+      "en": "Among the seven purposes of the International Society for Krishna Consciousness stands the saṅkīrtana movement taught by Gaurāṅga Mahāprabhu.",
+      "ru": "Среди семи целей Международного общества сознания Кришны записано движение санкиртаны, которому учил Гауранга Махапрабху."
+     },
+     "cite": "aim4"
+    },
+    {
+     "label": {
+      "en": "The books of Śrīla Prabhupāda",
+      "ru": "Книги Шрилы Прабхупады"
+     },
+     "text": {
+      "en": "Bhagavad-gītā As It Is, The Nectar of Devotion, Śrī Caitanya-caritāmṛta and Śrīmad-Bhāgavatam came out from 1962 to 1977.",
+      "ru": "«Бхагавад-гита как она есть», «Нектар преданности», «Шри Чайтанья-чаритамрита» и «Шримад-Бхагаватам» вышли с 1962 по 1977 год."
+     }
+    },
+    {
+     "label": {
+      "en": "In Mahābhāva Dhāma",
+      "ru": "В Махабхава Дхаме"
+     },
+     "text": {
+      "en": "The Founder-Ācārya of the International Society for Krishna Consciousness is manifested in Mahābhāva Dhāma among the personalities of the unprecedented wave of Gaurāṅga Līlā.",
+      "ru": "Ачарья-основатель Международного общества сознания Кришны проявлен в Махабхава Дхаме среди личностей беспрецедентной волны Гауранга Лилы."
+     }
+    }
+   ],
+   "tab": {
+    "en": "Unprecedented wave",
+    "ru": "Беспрецедентная волна"
+   }
+  }
+ },
+ {
   "id": "next",
   "block": "sp-next",
+  "old": true,
   "chapter": {
    "en": "His disciples",
    "ru": "Его ученики",
@@ -964,29 +1515,84 @@
     "ru": "Его ученики по именам",
     "hi": "उनके शिष्यों के नाम",
     "bn": "তাঁর শিষ্যদের নাম"
+   },
+   "tab": {
+    "en": "Disciples",
+    "ru": "Ученики",
+    "hi": "उनके शिष्य",
+    "bn": "তাঁর শিষ্যগণ"
    }
+  }
+ },
+ {
+  "id": "ties",
+  "block": "pl-ties",
+  "two": true,
+  "chapter": {
+   "en": "Ties",
+   "ru": "Связи"
+  },
+  "title": {
+   "en": "With whom Śrīla Prabhupāda is connected",
+   "ru": "С кем связан Шрила Прабхупада"
+  },
+  "cites": [
+   "letter",
+   "wish"
+  ],
+  "own": {
+   "tab": {
+    "en": "Ties",
+    "ru": "Связи"
+   },
+   "items": [
+    {
+     "kind": {
+      "en": "Spiritual master of Śrīla Prabhupāda; the first meeting in Calcutta in 1922",
+      "ru": "Духовный учитель Шрилы Прабхупады; первая встреча в Калькутте в 1922 году"
+     },
+     "name": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     },
+     "cite": "letter",
+     "to": "bhaktisiddhanta"
+    },
+    {
+     "kind": {
+      "en": "The paramparā continues through the disciples of Śrīla Prabhupāda and the disciples of the disciples",
+      "ru": "Парампара продолжается через учеников Шрилы Прабхупады и учеников учеников"
+     },
+     "name": {
+      "en": "The disciples of Śrīla Prabhupāda",
+      "ru": "Ученики Шрилы Прабхупады"
+     },
+     "cite": "wish",
+     "to": "disciples"
+    }
+   ]
   }
  },
  {
   "id": "life",
   "block": "sp-life",
   "chapter": {
-   "en": "His whole life",
+   "en": "The whole life day by day",
    "ru": "Вся жизнь по дням",
-   "hi": "उनका सम्पूर्ण जीवन",
-   "bn": "তাঁর সমগ্র জীবন"
+   "hi": "सम्पूर्ण जीवन, दिन प्रतिदिन",
+   "bn": "সমগ্র জীবন, দিনের পর দিন"
   },
   "title": {
-   "en": "His whole life, day by day",
-   "ru": "Вся его жизнь, день за днём",
-   "hi": "उनका सम्पूर्ण जीवन, दिन प्रतिदिन",
-   "bn": "তাঁর সমগ্র জীবন, দিনের পর দিন"
+   "en": "The whole life of Śrīla Prabhupāda, day by day",
+   "ru": "Вся жизнь Шрилы Прабхупады, день за днём",
+   "hi": "श्रील प्रभुपाद का सम्पूर्ण जीवन, दिन प्रतिदिन",
+   "bn": "শ্রীল প্রভুপাদের সমগ্র জীবন, দিনের পর দিন"
   },
   "text": {
-   "en": "From September 1, 1896 to November 14, 1977. Choose a year, open a month, or search for a name, a city or a book.",
-   "ru": "С 1 сентября 1896 года по 14 ноября 1977 года. Выберите год, откройте месяц или найдите имя, город, книгу.",
-   "hi": "1 सितंबर 1896 से 14 नवंबर 1977 तक। कोई वर्ष चुनें, कोई मास खोलें, या किसी नाम, नगर अथवा पुस्तक को खोजें।",
-   "bn": "1 সেপ্টেম্বর 1896 থেকে 14 নভেম্বর 1977 পর্যন্ত। কোনো বছর বেছে নিন, কোনো মাস খুলুন, অথবা কোনো নাম, শহর বা গ্রন্থ খুঁজুন।"
+   "en": "From September 1, 1896 to November 14, 1977: by year, by month, with a search by name, city or book.",
+   "ru": "С 1 сентября 1896 года по 14 ноября 1977 года: по годам, по месяцам и с поиском по имени, городу, книге.",
+   "hi": "1 सितंबर 1896 से 14 नवंबर 1977 तक: वर्ष के अनुसार, मास के अनुसार, और नाम, नगर अथवा पुस्तक की खोज के साथ।",
+   "bn": "1 সেপ্টেম্বর 1896 থেকে 14 নভেম্বর 1977 পর্যন্ত: বছর ধরে, মাস ধরে, এবং নাম, শহর বা গ্রন্থের অনুসন্ধানসহ।"
   },
   "own": {
    "ui": {
@@ -1027,10 +1633,10 @@
      "bn": "প্রধান ঘটনা"
     },
     "all": {
-     "en": "The main events of his whole life",
+     "en": "The main events of the whole life",
      "ru": "Главные события всей жизни",
-     "hi": "उनके सम्पूर्ण जीवन की मुख्य घटनाएँ",
-     "bn": "তাঁর সমগ্র জীবনের প্রধান ঘটনা"
+     "hi": "सम्पूर्ण जीवन की मुख्य घटनाएँ",
+     "bn": "সমগ্র জীবনের প্রধান ঘটনা"
     },
     "whole": {
      "en": "Whole year",
@@ -1069,10 +1675,10 @@
      "bn": "পাওয়া গেছে"
     },
     "none": {
-     "en": "Nothing found. Try another word.",
-     "ru": "Ничего не нашлось. Попробуйте другое слово.",
-     "hi": "कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ।",
-     "bn": "কিছু পাওয়া গেল না। অন্য কোনো শব্দ চেষ্টা করুন।"
+     "en": "Nothing found for this word.",
+     "ru": "По этому слову ничего не нашлось.",
+     "hi": "इस शब्द से कुछ नहीं मिला।",
+     "bn": "এই শব্দে কিছু পাওয়া গেল না।"
     },
     "more": {
      "en": "Show more",
@@ -1098,7 +1704,106 @@
      "hi": "आगे",
      "bn": "পরবর্তী"
     }
+   },
+   "tab": {
+    "en": "Life day by day",
+    "ru": "Жизнь по дням",
+    "hi": "जीवन, दिन प्रतिदिन",
+    "bn": "জীবন, দিনের পর দিন"
    }
+  }
+ },
+ {
+  "id": "read-sources",
+  "block": "pl-books",
+  "two": true,
+  "chapter": {
+   "en": "Sources",
+   "ru": "Источники"
+  },
+  "title": {
+   "en": "Where Śrīla Prabhupāda is spoken of",
+   "ru": "Где сказано о Шриле Прабхупаде"
+  },
+  "own": {
+   "tab": {
+    "en": "Sources",
+    "ru": "Источники"
+   },
+   "items": [
+    {
+     "book": {
+      "en": "Śrīla Prabhupāda-līlāmṛta, Volume 1",
+      "ru": "«Шрила Прабхупада-лиламрита», том 1"
+     },
+     "by": {
+      "en": "Satsvarūpa dāsa Goswami",
+      "ru": "Сатсварупа дас Госвами"
+     },
+     "text": {
+      "en": "The appearance and the family; the first meeting with the spiritual master, the initiation and the letter of December 1936; sannyāsa; the years in Vṛndāvana; New York in 1965; the seven purposes.",
+      "ru": "Явление и семья; первая встреча с духовным учителем, посвящение и письмо декабря 1936 года; санньяса; годы во Вриндаване; Нью-Йорк 1965 года; семь целей."
+     },
+     "ref": {
+      "en": "Chapters 1, 4, 9, 10, 15, 18",
+      "ru": "главы 1, 4, 9, 10, 15, 18"
+     }
+    },
+    {
+     "book": {
+      "en": "Śrīla Prabhupāda-līlāmṛta, Volume 2",
+      "ru": "«Шрила Прабхупада-лиламрита», том 2"
+     },
+     "by": {
+      "en": "Satsvarūpa dāsa Goswami",
+      "ru": "Сатсварупа дас Госвами"
+     },
+     "text": {
+      "en": "The press conference in Berkeley in July 1975; the words about the books, 1976; the samādhi; the disappearance on November 14, 1977.",
+      "ru": "Пресс-конференция в Беркли в июле 1975 года; слова о книгах, 1976 год; самадхи; уход 14 ноября 1977 года."
+     },
+     "ref": {
+      "en": "Chapters 46, 50, 54, 55",
+      "ru": "главы 46, 50, 54, 55"
+     }
+    },
+    {
+     "book": {
+      "en": "The letters of Śrīla Prabhupāda",
+      "ru": "Письма Шрилы Прабхупады"
+     },
+     "by": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "text": {
+      "en": "The letter to Tuṣṭa Kṛṣṇa Swami on the law of disciplic succession.",
+      "ru": "Письмо Тушта Кришне Свами о законе ученической преемственности."
+     },
+     "ref": {
+      "en": "New Delhi · December 2, 1975",
+      "ru": "Нью-Дели · 2 декабря 1975 года"
+     }
+    },
+    {
+     "book": {
+      "en": "Śrī Caitanya-maṅgala",
+      "ru": "«Шри Чайтанья Мангала»"
+     },
+     "by": {
+      "en": "Sūtra-khaṇḍa",
+      "ru": "Сутра-кханда"
+     },
+     "text": {
+      "en": "The verse about the senāpati-bhakta, the devotee who is a general.",
+      "ru": "Стих о сенапати-бхакте, преданном-военачальнике."
+     },
+     "ref": {
+      "en": "Sūtra-khaṇḍa · Chapter 2 · Verse 267",
+      "ru": "Сутра-кханда · глава 2 · стих 267"
+     }
+    }
+   ]
   }
  }
 ]

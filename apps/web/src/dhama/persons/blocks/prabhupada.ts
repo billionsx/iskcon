@@ -5,19 +5,22 @@
  * Вся жизнь по дням лежит в content/prabhupada/life/<год>.json, её собирает tools/dhama/life/build_life.py из общей хронологии.
  */
 import photoUI from "./photos-ui.json";
+import catalog from "../../../library/catalog.json";
+import ready from "../../../library/ready.json";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
+import { by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, type Block, type Ctx } from "../kit";
 import { sitePage } from "../../pages";
-import { hotIn, typeset } from "../../type";
-import { cited, closed, indic, langsOf, MONTHS, near, opening } from "../../langs";
+import { typeset } from "../../type";
+import { at, cited, closed, indic, langsOf, MONTHS, near, opening } from "../../langs";
 
 interface Row { label?: Words; text: Words; n?: Words }
 const own = <T,>(o: Record<string, unknown> | undefined, k: string) => o?.[k] as T;
-const lines = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
-const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
+/** Книга из каталога библиотеки сайта: открытая (id, slug, group) или та, что ждёт текста (life: вышла при Шриле Прабхупаде или после). */
+interface Tome { id?: string; slug?: string; group?: string; life?: boolean; title: Record<"en" | "ru", string>; year?: string | Record<"en" | "ru", string> }
+const TOMES = [...catalog.books, ...catalog.waiting] as unknown as Tome[], READY = ready as unknown as Record<"en" | "ru", Record<string, unknown>>;
 /** Дорога на другую страницу сайта. Пока страницы нет в общем списке, ссылка не ставится. */
 const go = (c: Ctx, slug: string, t?: Words, hash = "") => (t && (slug === "prabhupada-books" || sitePage(slug)) ? `<p class="sp-go"><a class="pill quiet" href="${near(c.lang, "/" + slug + hash)}">${w(c, t)}</a></p>` : "");
 
@@ -57,11 +60,6 @@ const count = (ds: Day[]) => ds.reduce((n, x) => n + (x.e?.length ?? 0) + (x.r?.
 const FROM = 1896, TO = 1977;
 
 export const blocks: Record<string, Block> = {
-  /** Он стоит во весь рост: на телефоне имя, снимок, полный титул и подпись друг под другом, на iPad и Маке снимок справа, слова слева. */
-  "sp-hero": (c, s) => {
-    const m = c.p.media[s.pics![0]];
-    return `<h1>${lines(c, s.title)}</h1><figure class="sp-stand">${picture(c, s.media!, "(max-width: 734px) 88vw, 46vw", { eager: true })}</figure><div class="sp-full"><p>${w(c, s.text)}</p><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></div>`;
-  },
   /** Скамейка: его слова загораются одно предложение за другим. */
   "sp-bench": (c, s) => {
     const q = c.p.sources[s.cite!], t = q.text[c.lang].split(/(?<=[.।]) /);
@@ -78,15 +76,28 @@ export const blocks: Record<string, Block> = {
   },
   /** Последнее письмо: лист, который приближается к читающему. */
   "sp-letter": (c, s) => `<div class="sp-sheet">${date(c, s)}${verse(c, s.cite!)}</div><p class="sp-after">${w(c, s.text)}</p>`,
-  /** Семь целей: слева цель его словами, справа то, что по ней сделано при нём. */
+  /** Семь целей: одна сетка в колонке 980. Слева номер, под ним цель его словами, справа то, что по ней сделано при нём, на первой строке цели.
+      Источник стоит под текстом целей, на той же оси, перед делами последней цели. */
   "sp-seven": (c, s) => {
-    const did = own<Row[][]>(s.own, "did");
-    return `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-aims">${s.cites!.map((k, i) => { const q = c.p.sources[k], t = whole(typeset(q.text[c.lang], c.lang)), key = hotIn(t, q.key![c.lang])!, j = t.indexOf(key); return `<li><b class="sp-n">${i + 1}</b><p class="sp-aim">${esc(t.slice(0, j))}<em>${esc(key)}</em>${esc(t.slice(j + key.length))}</p><ul>${did[i].map((r) => `<li><i>${w(c, r.label)}</i><span>${w(c, r.text)}</span></li>`).join("")}</ul></li>`; }).join("")}</ol><div class="wrap narrow sp-by">${by(c, s.cites![0])}</div>`;
+    const did = own<Row[][]>(s.own, "did"), last = s.cites!.length - 1;
+    return `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-aims">${s.cites!.map((k, i) => { const t = whole(typeset(c.p.sources[k].text[c.lang], c.lang)); return `<li><b class="sp-n">${i + 1}</b><p class="sp-aim">${esc(t)}</p>${i === last ? by(c, s.cites![0]) : ""}<ul>${did[i].map((r) => `<li><i>${w(c, r.label)}</i><span>${w(c, r.text)}</span></li>`).join("")}</ul></li>`; }).join("")}</ol>`;
   },
-  /** Поездки: каждый следующий снимок накрывает прежний, как карточка в руках. */
-  "sp-lands": (c, s) => `<div class="sp-deck">${s.pics!.map((p, i) => { const n = own<Row[]>(s.own, "notes")[i]; return `<figure>${picture(c, p, cover(c.p.media[p]))}<figcaption><b>${w(c, n.label)}</b><span>${w(c, n.text)}</span></figcaption></figure>`; }).join("")}</div>${go(c, "movement", own<Words>(s.own, "go"))}`,
-  /** Книги: час ночи, под ним полка по годам. */
+  /** Поездки: каждый следующий снимок накрывает прежний, как карточка в руках. Подпись стоит под своим снимком (В65). */
+  "sp-lands": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.chapter)}</h2></div><div class="sp-deck">${s.pics!.map((p, i) => { const n = own<Row[]>(s.own, "notes")[i]; return `<figure>${picture(c, p, cover(c.p.media[p]))}<figcaption><b>${w(c, n.label)}</b> <span>${w(c, n.text)}</span></figcaption></figure>`; }).join("")}</div>${go(c, "movement", own<Words>(s.own, "go"))}`,
+  /** Книги: час ночи, под ним полка по годам. Прежний блок, остаётся на хинди и бенгали. */
   "sp-books": (c, s) => `<div class="sp-night"><p class="sp-hour" aria-hidden="true">${own<Words>(s.own, "clock")[c.lang]}</p><div class="rise">${verse(c, s.cites![0])}</div></div><ol class="sp-shelf">${own<Row[]>(s.own, "rows").map((r) => `<li><i>${w(c, r.label)}</i><b>${w(c, r.text)}</b></li>`).join("")}</ol><div class="wrap narrow rise sp-law">${verse(c, s.cites![1])}</div>${go(c, "prabhupada-books", own<Words>(s.own, "go"))}`,
+  /** Все книги: полный перечень из каталога библиотеки сайта (library/catalog.json: открытые книги и те, что ждут текста), годы оттуда же.
+      Ссылка стоит у книги, у которой на сайте есть страница (library/ready.json); если текста на языке страницы нет, ссылки нет: страница не уводит на другой язык.
+      Две первые группы открыты, длинные сложены. Всё стоит на одной левой оси в колонке 980. */
+  "sp-library": (c, s) => {
+    const l = c.lang === "ru" ? "ru" : "en", names = own<Record<string, Words>>(s.own, "groups"), only = own<Words>(s.own, "english");
+    const year = (b: Tome) => (typeof b.year === "string" ? b.year : b.year?.[l]) ?? "", first = (b: Tome) => Number(/\d{4}/.exec(year(b))?.[0] ?? 9999);
+    const row = (b: Tome) => { const on = b.id && b.slug && READY[l][b.id] ? l : "", t = set(b.title[l], c.lang), y = year(b);
+      return `<li><b>${on ? `<a class="pl-nm" href="${at(on, `prabhupada-books/${b.slug}`)}"${on !== l ? ` hreflang="en"` : ""}>${t}</a>` : t}${on && on !== l ? ` <small>${w(c, only)}</small>` : ""}</b>${y ? `<span>${set(y, c.lang)}</span>` : ""}</li>`; };
+    const groups = catalog.groups.map(({ id }, i) => { const mine = TOMES.filter((b) => (b.group ?? (b.life ? "life" : "later")) === id), rows = i < 2 ? mine : [...mine].sort((a, b) => first(a) - first(b));
+      return `<details${i < 2 ? " open" : ""}><summary><h3>${w(c, names[id])}</h3><em>${rows.length}</em><i class="pl-plus" aria-hidden="true"></i></summary><ol class="sp-titles">${rows.map(row).join("")}</ol></details>`; }).join("");
+    return `<div class="sp-lib"><h2 class="head">${w(c, s.chapter)}</h2><p class="sp-hour" aria-hidden="true">${own<Words>(s.own, "clock")[c.lang]}</p>${verse(c, s.cites![0])}<div class="sp-lib-groups">${groups}</div>${verse(c, s.cites![1])}${go(c, "prabhupada-books", own<Words>(s.own, "go"))}</div>`;
+  },
   /** Святое имя: он поёт во весь экран, студия ложится углом на край. */
   "sp-name": (c, s) => { const n = own<Words[]>(s.own, "notes"); return `<div class="sp-sing"><figure class="sp-voice">${picture(c, s.media!, "(max-width: 734px) 100vw, 56vw")}<figcaption>${w(c, n[0])}</figcaption></figure><div class="sp-rec"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><figure>${picture(c, s.pics![0], "(max-width: 734px) 100vw, 52vw")}<figcaption>${w(c, n[1])}</figcaption></figure></div></div>`; },
   /** Вриндаван: ночь над самадхи, слова под ним. */

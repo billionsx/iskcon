@@ -266,12 +266,16 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
   useEffect(() => {
     let live = true;
     setData(null); setErr(false); setT(0);
-    fetch(api(`/content/detail?slug=${encodeURIComponent(slug)}`))
-      .then((r) => r.json())
-      .then((d) => { if (live) { if (d && (Array.isArray(d.blocks) || Array.isArray(d.paragraphs))) setData(d); else setErr(true); } })
-      .catch(() => { if (live) setErr(true); });
-    return () => { live = false; };
-  }, [slug]);
+    // Страница презентации начала загрузку данных сама, ещё до скриптов (src/seo/pre.ts → early): берём их один раз, при сбое спрашиваем заново.
+    const ask = () => fetch(api(`/content/detail?slug=${encodeURIComponent(slug)}`)).then((r) => r.json());
+    const w = window as unknown as { __detail?: { slug: string; data: Promise<unknown> } }, early = w.__detail?.slug === slug ? w.__detail.data : null; delete w.__detail;
+    const good = (d: any) => !!d && (Array.isArray(d.blocks) || Array.isArray(d.paragraphs));
+    // Презентация при сбое данных не остаётся мёртвой: первый экран стоит, а данные спрашиваем снова, с растущей паузой.
+    const waits = cover ? [1000, 3000, 8000, 15000] : []; let timer = 0;
+    const turn = (job: Promise<unknown>) => { void job.catch(() => null).then((d) => { if (!live) return; if (good(d)) { setData(d as never); return; } const next = waits.shift(); if (next) timer = window.setTimeout(() => turn(ask()), next); else setErr(true); }); };
+    turn(early ? early.catch(ask) : ask());
+    return () => { live = false; window.clearTimeout(timer); };
+  }, [slug, cover]);
 
   useEffect(() => {
     const el = scrollRef.current; if (!el) return;

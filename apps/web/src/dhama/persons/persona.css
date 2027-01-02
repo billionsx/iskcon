@@ -65,28 +65,12 @@ body { padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
 @keyframes settle { from { transform: scale(1.09); } }
 .card > picture { overflow: hidden; border-radius: var(--r); }
 
-/* ── первый экран ── */
-.b-hero { min-height: calc(100svh - var(--bar)); display: grid; grid-template-columns: 100%; align-content: space-between; overflow: hidden; }
-.hero-art { aspect-ratio: 1440 / 1500; max-height: 62svh; width: 100%; -webkit-mask-image: linear-gradient(#000 82%, transparent 99%); mask-image: linear-gradient(#000 82%, transparent 99%); }
-.hero-art picture, .hero-art img { width: 100%; height: 100%; object-fit: cover; }
-.hero-art img { animation: open 1.5s var(--soft) both; transform-origin: 60% 60%; }
+/* ── первый экран: один на все страницы личностей, блок pl-hero (blocks/landing.ts, landing.css) ── */
 @keyframes open { from { transform: scale(1.06); opacity: .4; } }
-.hero-words { position: relative; padding: 14px var(--side) 40px; animation: rise-in .9s .1s var(--soft) both; }
 @keyframes rise-in { from { opacity: 0; transform: translate3d(0, 26px, 0); } }
 h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
 h1 span { display: block; white-space: nowrap; }
-@media (max-width: 734px) { h1 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } .b-hero { min-height: 0; } }   /* имя целиком в одной строке на самом узком iPhone */
-.intro { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); margin: 16px 0 0; max-width: 620px; text-wrap: balance; }
-@media (min-width: 735px) { .hero-words { padding-bottom: 72px; text-align: center; } .intro { margin-inline: auto; } }
-@media (min-width: 1069px) {
-  .b-hero { align-content: stretch; }
-  .b-hero > * { grid-area: 1 / 1; }
-  .hero-art { position: relative; height: 100%; max-height: none; aspect-ratio: auto; width: 62vw; justify-self: end; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 46%), linear-gradient(#000 78%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 46%), linear-gradient(#000 78%, transparent); mask-composite: intersect; }
-  .hero-art picture { position: absolute; inset: 0; }
-  .hero-words { align-self: center; text-align: left; max-width: calc(var(--side) + 54vw); padding: 0 0 6vh var(--side); }
-  .intro { margin-left: 0; max-width: 480px; }
-}
-@media (min-width: 1069px) and (max-width: 1440px) { .hero-art { width: 54vw; } .hero-art img { object-position: 40% 50%; } }   /* имя рядом с Ней, а не на короне */
+@media (max-width: 734px) { h1 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }   /* имя целиком в одной строке на самом узком iPhone */
 
 /* ── стих рядом со снимком ── */
 .duo-art { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 70%, transparent); overflow: hidden; }
@@ -265,6 +249,8 @@ h1 span { display: block; white-space: nowrap; }
 /* ── конец страницы ── */
 .end { padding: 0 var(--side) calc(64px + env(safe-area-inset-bottom, 0px)); }
 .end-go { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+/* строка страницы: имя стоит на левой линии колонки 980, той же, что у содержимого и подвала (1024 − 2 × 22) */
+@media (min-width: 1069px) { .dhs .ln-strip { padding-left: calc((100vw - 980px) / 2); } }
 .pill { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: #000; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-decoration: none; }
 .pill.quiet { background: rgba(255, 255, 255, .13); color: var(--ink); }
 
@@ -276,3 +262,12 @@ dialog button { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px))
 dialog svg { width: 18px; }
 dialog[open], dialog[open]::backdrop { animation: show .3s var(--curve); } dialog[open].bye, dialog[open].bye::backdrop { animation: gone .24s var(--curve) both; } @keyframes show { from { opacity: 0; } } @keyframes gone { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ── одна левая линия страницы (В67, слово владельца 1 января 2027): на MacBook блоки этой страницы стоят в той же колонке 980, что и общие блоки (--col-side: landing.css).
+   Снимок с рассказом и съёмка с рассказом: левая колонка на линии страницы, правая на одной вертикали внутри колонки. Первый экран, ночь, карта и молитва в конце стоят по середине. ── */
+@media (min-width: 1069px) {
+  :is(.b-details, .b-clip, .b-pair, .b-episodes) > .wrap { max-width: 980px; margin-inline: auto; padding-inline: 0; }
+  .b-photo > .pair-row { padding-inline: var(--col-side); gap: var(--sp-16); }
+  .b-clip > .clip:is(.tall, .heard) { gap: var(--sp-16); }
+  .b-episodes .row { scroll-padding-left: var(--col-side); }
+  .b-episodes .row ol { padding-inline: var(--col-side); }
+}

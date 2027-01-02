@@ -1,4 +1,4 @@
-:root { --display: "SF Pro Display", -apple-system, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, system-ui, sans-serif; --line: rgba(255,255,255,.18); --gold: rgb(244,214,122); }
+:root { --display: "SF Pro Display", -apple-system, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, system-ui, sans-serif; --line: rgba(255,255,255,.18); }
 * { box-sizing: border-box; margin: 0; }
 html { background: #000; color-scheme: dark; scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
 body { color: var(--ink); font: 400 var(--t-body)/var(--l-body) var(--text); letter-spacing: var(--k-body); }
@@ -20,7 +20,9 @@ ul,ol { list-style: none; padding: 0; }
 .journal .notes a { display: grid; gap: 8px; }
 /* Год стоит под шапкой, пока идут его события. */
 .journal .years li > :first-child { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); display: flex; width: 100%; background: #000; }
-.journal .years a, .journal .out { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--gold); width: fit-content; }
+.journal .years a, .journal .out { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; }
+/* Золотые только отдельные ссылки-действия и стрелки; год, имя книги и название заметки цветом текста. */
+.journal .out, .journal :is(.years,.out,.notes) [aria-hidden] { color: var(--accent); }
 .journal .out { min-inline-size: 44px; }
 .journal .years strong { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .journal .years p { margin-top: 8px; }
@@ -29,7 +31,6 @@ ul,ol { list-style: none; padding: 0; }
 .journal .notes a { grid-template-columns: 1fr auto; align-items: baseline; }
 .journal time { color: var(--ink-2); }
 .journal .notes time { grid-column: 1 / -1; }
-.journal .notes span { color: var(--gold); }
 .journal .shelf,.journal .company { display: grid; gap: 18px; }
 .journal .shelf li { background: rgb(29,29,31); padding: 28px; border-radius: var(--radius); }
 .journal .shelf h3 { margin-top: 12px; }
@@ -38,7 +39,10 @@ ul,ol { list-style: none; padding: 0; }
 .journal :is(.company,.shelf) p { color: var(--ink-2); margin-top: 12px; }
 .journal a:hover { text-decoration: underline; text-underline-offset: .18em; }
 @media (min-width:735px) {
-  .journal .years li { display: grid; gap: 8px; grid-template-columns: max(24%, calc(var(--t-title2) * 6.4)) 1fr; align-items: baseline; }
+  /* Год и первая строка события стоят на одной линии, отступы до черты сверху и снизу равны, столбец общий с заметками. */
+  .journal .years li { display: grid; gap: 8px; grid-template-columns: 24% 1fr; align-items: baseline; padding-block: 24px 28px; }
+  .journal .years li > :first-child { top: calc(76px + env(safe-area-inset-top, 0px)); min-height: 0; background: none; }
+  .journal .years a::after { content: ""; position: absolute; inset: -8px 0; }
   .journal .years p:first-child { margin-top: 0; }
   .journal .notes a { grid-template-columns: 24% 1fr auto; }
   .journal .notes time { grid-column: auto; }
@@ -53,3 +57,9 @@ ul,ol { list-style: none; padding: 0; }
   .journal > header nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
   .journal > header nav a { justify-content: center; padding-inline: 8px; text-align: center; }
 }
+
+/* Только /dasa: видимый набор без изменения текста и ссылок. */
+.dasa-author .dasa-word-unit { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; }
+.journal a:hover .dasa-word-unit { text-decoration: underline; text-underline-offset: .18em; }
+
+.dasa-author:lang(ru) #book-2016 .out { align-items: last baseline; }

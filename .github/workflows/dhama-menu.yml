@@ -1,0 +1,33 @@
+name: dhama-menu
+# Секунды до меню и до прокрутки на медленной связи (tools/dhama/first-menu.mjs): 1,5 и 0,8 Мбит/с, Chromium на MacBook, WebKit на iPhone и iPad.
+# url пустой: сборка из этой ветки, иначе живой сайт. limit — предел в секундах для меню и прокрутки; 0 — только числа.
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "https://mahabhava.com или пусто", default: "" }
+      limit: { description: "предел, секунд (0 — только числа)", default: "0" }
+      pages: { description: "адреса через запятую", default: "/ru,/,/ru/movement" }
+permissions: { contents: write }
+jobs:
+  menu:
+    runs-on: macos-15
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { run: ["chromium 1440 900", "webkit 1440 900", "webkit 820 1180", "webkit 390 844"], kbit: ["1500", "800"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - if: ${{ !inputs.url }}
+        uses: oven-sh/setup-bun@v2
+      - if: ${{ !inputs.url }}
+        run: |
+          bun install >/dev/null 2>&1; cd apps/web && bun run build > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
+          mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done; curl -sk https://localhost:8787/ru | grep -o '<div id="first"[^>]*>' || tail -20 /tmp/dev.log
+      - env: { URL: "${{ inputs.url }}", PAGES: "${{ inputs.pages }}", LIMIT: "${{ inputs.limit }}", RUN: "${{ matrix.run }}", KBIT: "${{ matrix.kbit }}" }
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.57.0 >/dev/null 2>&1 && npx playwright install ${RUN%% *} >/dev/null 2>&1 && cp "$GITHUB_WORKSPACE"/tools/dhama/first-menu.mjs . && mkdir -p shots
+          node first-menu.mjs "${URL:-https://localhost:8787}" $RUN "$KBIT" "${PAGES:-/ru,/}" "${LIMIT:-0}"
+      - if: always()
+        env: { TOKEN: "${{ github.token }}", OUT: "menu-shots-${{ strategy.job-index }}" }
+        run: |
+          cd /tmp/pw/shots 2>/dev/null && ls | grep -q . || exit 0
+          git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки страницы до скриптов [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" "HEAD:refs/heads/$OUT"

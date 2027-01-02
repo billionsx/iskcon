@@ -21,12 +21,12 @@ export const DHAMA_PARTS: readonly DhamaPart[] = [
     say: ["An ocean of prema: from Kṛṣṇa to Śrīla Prabhupāda and onward.", "Океан премы: от Кришны до Шрилы Прабхупады и дальше."] },
   { id: "unprecedented", slug: "history", label: "История", name: ["History", "История"], title: ["How Mahābhāva Dhāma appeared", "Как проявилась Махабхава Дхама"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The story of how Mahābhāva Dhāma appeared, from 2009 to this day.", "История проявления Махабхава Дхамы с 2009 года до наших дней."] },
-  { id: "here", slug: "companions", label: "Личности", name: ["Personalities", "Личности"], title: ["Who is here", "Кто здесь"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+  { id: "here", slug: "companions", label: "Личности", name: ["Personalities", "Личности"], title: ["The personalities of Mahābhāva Dhāma", "Личности Махабхава Дхамы"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The companions of Gaurāṅga Mahāprabhu are manifesting once again in this world.", "Спутники Гауранги Махапрабху вновь проявляются в этом мире."] },
   { id: "home", slug: "goloka", label: "Голока", name: ["Goloka", "Голока"], title: ["Where it leads", "Куда это ведёт"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur.", "Путь души домой, на Голоку: Вриндаван и Маяпур."] },
   { id: "everyone", slug: "everyone", label: "Сампрадаи", name: ["Sampradāyas", "Сампрадаи"], title: ["To whom we speak", "К кому мы обращаемся"], image: "/media/site/9f5feb0637d2f6c112c6.png",
-    say: ["This road is open to all: to every maṭha, every parivāra and every sampradāya.", "Эта дорога открыта всем: каждому матху, каждой париваре и каждой сампрадае."] },
+    say: ["This road is open to all: to every maṭha, every parivāra and every sampradāya.", "Эта дорога открыта всем: каждому матху, каждому паривару и каждой сампрадае."] },
 ];
 export const DHAMA_NAME = "Mahābhāva Dhāma";
 
@@ -62,7 +62,6 @@ export const SITE_PAGES: readonly SitePage[] = [
   { slug: "gaurakishora-das-babaji", under: "lineage", name: ["Śrīla Gaurakiśora dāsa Bābājī Mahārāja", "Шрила Гаура Кишора дас Бабаджи Махарадж"] },
   { slug: "bhaktisiddhanta", under: "lineage", name: ["Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"], near: ["now"] },
   { slug: "srila-prabhupada", under: "lineage", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], near: ["now", "books", "everyone"] },
-  { slug: "srila-prabhupada/photos", under: "lineage", name: ["Photographs of Śrīla Prabhupāda", "Фотографии Шрилы Прабхупады"] },
   { slug: "movement", under: "lineage", name: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], near: ["dhama", "unprecedented", "everyone", "books"], spa: true },
   ...noteSlugs.map(slug => ({ slug: "dasa/" + slug, under: "unprecedented", name: ["dāsa", "dāsa"] as Pair, minor: true as const })),
   { slug: "dasa", under: "unprecedented", name: ["dāsa", "dāsa"], near: ["books"] },
@@ -109,5 +108,5 @@ export const sayOf = (slug: string): Pair => DHAMA_PARTS.find((x) => x.slug === 
 export function pageTitle(l: Lang, slug: string): string {
   const site = say(l, HOME_CARD.name), end = l === "hi" || l === "bn" ? "। " : ". ", x = DHAMA_PARTS.find((y) => y.slug === slug); if (!slug) return l === "en" ? DHAMA_NAME : `${DHAMA_NAME}: ${site}`;
   if (!x) return say(l, sitePage(slug)!.name) + end + site;
-  const name = say(l, x.name), title = say(l, x.title); return [title.includes(name) ? "" : name, title, title.includes(site) ? "" : site].filter(Boolean).join(end);
+  const name = say(l, x.name), title = say(l, x.title); return [title.includes(name) ? "" : name, title, title.includes(l === "ru" ? site.slice(0, -1) : site) ? "" : site].filter(Boolean).join(end);
 }

@@ -1,7 +1,7 @@
 {
  "ui": {
   "title": "Kronologi paramparā",
-  "lead": "Delapan abad dalam satu garis: siapa hidup kapan, kehidupan siapa yang bertemu, dan siapa belajar dari siapa.",
+  "lead": "Siapa hidup kapan, kehidupan siapa yang bertemu, dan siapa belajar dari siapa. Paramparā turun dari Śrī Kṛṣṇa; skala tahun dimulai dari Śrīla Madhvācārya, sejak tahun-tahunnya diketahui.",
   "description": "Siapa hidup kapan dalam paramparā Brahma-Madhva-Gauḍīya, dari Śrīla Madhvācārya sampai Śrīla Prabhupāda: tahun, pertemuan, guru dan murid, dengan sumber untuk setiap hubungan.",
   "before": "Sebelum Gaurāṅga Mahāprabhu",
   "first": "Gelombang pertama",
@@ -21,6 +21,8 @@
   "c14_15": "abad ke-14–15",
   "c15": "abad ke-15",
   "c16": "abad ke-16",
+  "c14": "abad ke-14",
+  "c15_16": "abad ke-15–16",
   "none": "tahun tidak diketahui",
   "now": "sampai hari ini",
   "beside": "Hidup pada masa yang sama",

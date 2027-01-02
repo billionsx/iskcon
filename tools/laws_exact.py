@@ -139,10 +139,25 @@ def _full(body):
     return any(re.fullmatch(r"100[sld]?vh(\s*!important)?", v) for v in _decl(body, "(?:min-)?height"))
 
 
+_SCALE = None
+
+
+def _scale():
+    """Ступени шкалы отступов из standard.css: отступ, записанный ступенью var(--sp-16), читается тем же числом, что и 64px."""
+    global _SCALE
+    if _SCALE is None:
+        f = ROOT / "apps/web/src/dhama/standard.css"
+        _SCALE = {k: float(v) for k, v in re.findall(r"(--sp-\d+):\s*(\d+(?:\.\d+)?)px", f.read_text(encoding="utf-8"))} if f.exists() else {}
+    return _SCALE
+
+
 def _px_top(body):
     v = _decl(body, "padding-top") or [x.split()[0] for x in _decl(body, "padding")]
     m = re.fullmatch(r"(\d+(?:\.\d+)?)px", v[-1]) if v else None
-    return float(m.group(1)) if m else 0.0
+    if m:
+        return float(m.group(1))
+    step = re.fullmatch(r"var\((--sp-\d+)\)", v[-1]) if v else None
+    return _scale().get(step.group(1), 0.0) if step else 0.0
 
 
 def n010_layers(text, strip_px):

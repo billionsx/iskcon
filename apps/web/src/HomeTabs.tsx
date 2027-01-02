@@ -96,6 +96,7 @@ export function pathOfTab(id: HomeTabId): string {
 export function tabFromPath(): HomeTabId {
   if (typeof window === "undefined") return "iskcon";
   const seg = window.location.pathname.split("/").filter(Boolean);
+  if (seg[0] === "place" && seg[1]) return "centres";
   if (seg[0] !== "iskcon" || !seg[1]) return "iskcon";
   return SLUG_TAB[seg[1]] ?? "iskcon";
 }

@@ -43,6 +43,23 @@ const ACCENT = "var(--color-gold-deep)";
 /** ЗКН-Н066 — цель касания не меньше 44 точек. Знак может быть мелким, зона — нет. */
 export const TAP = 44;
 
+/** Перебор фокусируемых действий только внутри открытого слоя. */
+export function modalActions(scope: HTMLElement): HTMLElement[] {
+  return Array.from(scope.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex]'))
+    .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert], [aria-hidden="true"]') && el.getClientRects().length > 0);
+}
+
+export function cycleModalTab(event: KeyboardEvent, scope: HTMLElement) {
+  if (event.key !== "Tab") return;
+  const actions = modalActions(scope), first = actions[0], last = actions[actions.length - 1];
+  if (!first || !last) { event.preventDefault(); scope.focus(); return; }
+  const focus = document.activeElement;
+  if (!actions.includes(focus as HTMLElement) || (event.shiftKey ? focus === first : focus === last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}
+
 /* ─────────────────────────── кнопки шапки ─────────────────────────── */
 
 /** Плавающая круглая кнопка шапки — 44, белое стекло, мягкая тень (замер iOS 26.5). */
@@ -187,12 +204,29 @@ export interface MenuAction { id: string; label: string; icon: ReactNode; onSele
  * ЗКН-Н068 — рисуется ПОРТАЛОМ в body: `fixed` внутри скроллера Safari
  * прижимается к скроллеру, а не к окну, и меню запирало бы в коробке.
  */
-export function PopMenu({ anchor, items, actions, onClose, width = 250 }: {
+export function PopMenu({ anchor, items, actions, onClose, width = 250, manageFocus = false }: {
   anchor: HTMLElement | null; items: MenuItem[]; actions?: MenuAction[];
-  onClose: () => void; width?: number;
+  onClose: () => void; width?: number; manageFocus?: boolean;
 }) {
   const [pos, setPos] = useState<{ top: number; left: number; origin: string } | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (!manageFocus || !dialogRef.current) return;
+    const dialog = dialogRef.current;
+    (modalActions(dialog)[0] ?? dialog).focus();
+    return () => {
+      const restore = () => {
+        if (!anchor?.isConnected || anchor.closest('[inert], [aria-hidden="true"]')) return;
+        const active = document.activeElement;
+        if (active === document.body || !active?.isConnected || dialog.contains(active) || active.closest('[inert], [aria-hidden="true"]')) anchor.focus();
+      };
+      queueMicrotask(restore);
+      requestAnimationFrame(restore);
+      window.setTimeout(restore, 80);
+    };
+  }, [manageFocus, anchor]);
 
   useLayoutEffect(() => {
     const r = anchor?.getBoundingClientRect();
@@ -209,16 +243,22 @@ export function PopMenu({ anchor, items, actions, onClose, width = 250 }: {
   }, [anchor, width, items.length]);
 
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const esc = (e: KeyboardEvent) => {
+      if (manageFocus && dialogRef.current) cycleModalTab(e, dialogRef.current);
+      if (e.key === "Escape") {
+        if (manageFocus) { e.preventDefault(); e.stopImmediatePropagation(); }
+        onClose();
+      }
+    };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
-  }, [onClose]);
+  }, [onClose, manageFocus]);
 
   const hasCheck = items.some((i) => i.checked !== undefined);
   const hasIcon = items.some((i) => !!i.icon);
 
   return createPortal(
-    <div role="dialog" aria-modal="true" onClick={onClose}
+    <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={manageFocus ? -1 : undefined} aria-label={manageFocus ? anchor?.getAttribute("aria-label") ?? undefined : undefined} onClick={onClose}
       style={{ position: "fixed", inset: 0, zIndex: 1400, background: "var(--color-scrim-soft)" }}>
       <div ref={boxRef} onClick={(e) => e.stopPropagation()}
         style={{

@@ -40,7 +40,7 @@ export function readLang() {
   const [own, rest] = langAt(at), mark = kept(), chosen = (mark && mark in LANGS && isOpen(mark as Lang, "") ? mark : "en") as Lang;
   const want: Lang = mine ? mine.lang : at === OLD_EN ? "en" : at === "/" || at === "/mahabhava" ? chosen : own !== "en" && !rest && isOpen(own, "") ? own : "ru";
   const home = addressOf(want); if ((at === "/" || at === OLD_EN) && at !== home) replaceUrl(home + location.search + location.hash, true);
-  if (want !== lang) dict = null;
+  if (want !== lang) { dict = null; asked = null; }   // ушли на другой язык: при возврате слова спрашиваются заново, иначе страница ждёт их вечно
   void load(want);
   if (want !== lang || page !== was) { lang = want; if (page !== was) document.title = titleOf(page, lang); tell(); }
 }

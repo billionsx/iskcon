@@ -6,7 +6,8 @@
   --ui: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --face: ui-serif, "New York", Georgia, "Gentium Book Plus", "Times New Roman", serif;
   --curve: cubic-bezier(.4, 0, .6, 1);
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --bg: #000; --fg: #d2d2d7; --dim: #86868b; --line: rgba(255, 255, 255, .16); --panel: #1d1d1f; --well: rgba(255, 255, 255, .1); --chosen: #636366; --hit: rgba(255, 204, 0, .38); color-scheme: dark; } }
+/* Без выбора читателя книга чёрная при любой теме системы: сайт чёрный (слово владельца 30.12.2026, 01.01.2027). */
+:root:not([data-theme]) { --bg: #000; --fg: #d2d2d7; --dim: #86868b; --line: rgba(255, 255, 255, .16); --panel: #1d1d1f; --well: rgba(255, 255, 255, .1); --chosen: #636366; --hit: rgba(255, 204, 0, .38); color-scheme: dark; }
 [data-theme="paper"] { --bg: #f8f1e3; --fg: #3b2f25; --dim: #7d6b59; --line: rgba(80, 55, 25, .18); --panel: #fffaf0; --well: rgba(80, 55, 25, .09); --chosen: #fff; }
 [data-theme="grey"] { --bg: #4a4a4c; --fg: #ececf0; --dim: #b4b4ba; --line: rgba(255, 255, 255, .18); --panel: #38383a; --well: rgba(255, 255, 255, .12); --chosen: #6e6e73; color-scheme: dark; }
 [data-theme="black"] { --bg: #000; --fg: #d2d2d7; --dim: #86868b; --line: rgba(255, 255, 255, .16); --panel: #1d1d1f; --well: rgba(255, 255, 255, .1); --chosen: #636366; --hit: rgba(255, 204, 0, .38); color-scheme: dark; }

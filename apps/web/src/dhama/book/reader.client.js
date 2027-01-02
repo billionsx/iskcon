@@ -138,7 +138,7 @@
 
   /* ── вид страницы ── */
   const tone = () => { $("meta[name=theme-color]").content = getComputedStyle(H).getPropertyValue("--bg").trim(); };
-  $("#look-b").addEventListener("click", () => { const now = { theme: H.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "black" : "white"), font: H.dataset.font, mode: H.dataset.mode }; $$("#look [data-set]").forEach((f) => $$("input", f).forEach((r) => { r.checked = r.value === now[f.dataset.set]; })); open($("#look")); });
+  $("#look-b").addEventListener("click", () => { const now = { theme: H.dataset.theme || "black", font: H.dataset.font, mode: H.dataset.mode }; $$("#look [data-set]").forEach((f) => $$("input", f).forEach((r) => { r.checked = r.value === now[f.dataset.set]; })); open($("#look")); });
   $$("#look [data-set] input").forEach((r) => r.addEventListener("change", () => { mem.set[r.name] = H.dataset[r.name] = r.value; keep(); if (r.name === "theme") tone(); else relay(); }));
   const grow = (d) => { const c = mem.set.size ?? (innerWidth < 735 ? 2 : 3); mem.set.size = Math.min(SIZES.length - 1, Math.max(0, c + d)); keep(); relay(); }; $("#less").addEventListener("click", () => grow(-1)); $("#more").addEventListener("click", () => grow(1));
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tone);

@@ -41,10 +41,10 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 /* годы и места */
 #years { padding: var(--section) var(--side) 0; }
 .total { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
-#facet { display: inline-flex; margin: 28px 0 0; padding: 3px; border: 0; border-radius: 980px; background: var(--d-field); }
-#facet label { position: relative; cursor: pointer; } #facet input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-#facet span { display: grid; place-items: center; min-width: 104px; height: 38px; padding: 0 18px; border-radius: 19px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); transition: background-color var(--move-fade) var(--apple-ease); }
-#facet input:checked + span { background: var(--d-well); } #facet input:focus-visible + span { outline: 2px solid var(--d-ink); outline-offset: 2px; }
+#facet, #step-filter { display: inline-flex; margin: 28px 0 0; padding: 3px; border: 0; border-radius: 980px; background: var(--d-field); }
+#facet label, #step-filter label { position: relative; cursor: pointer; } #facet input, #step-filter input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#facet span, #step-filter span { display: grid; place-items: center; min-width: 104px; height: 38px; padding: 0 18px; border-radius: 19px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); transition: background-color var(--move-fade) var(--apple-ease); }
+#facet input:checked + span, #step-filter input:checked + span { background: var(--d-well); } #facet input:focus-visible + span, #step-filter input:focus-visible + span, #step-filter[data-keyboard] input:focus + span { outline: 2px solid var(--d-ink); outline-offset: 2px; }
 #pick { margin-top: 32px; } #years[data-mode="y"] #at, #years[data-mode="p"] #bars { display: none; }
 .exact { margin-top: 28px; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 /* iPhone: год строкой, полоса показывает, сколько имён */
@@ -98,6 +98,7 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #who::backdrop { background: rgba(0, 0, 0, .56); }
 #who-in { padding: 40px max(25px, env(safe-area-inset-left, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)); }
 #who h2 { padding-right: 48px; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+#who-in > a { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); overflow-wrap: anywhere; }
 #who dl { margin-top: 24px; } #who dl div { padding: 14px 0; border-top: .5px solid var(--line); }
 #who dt { color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); } #who dd { margin: 2px 0 0; } #who dd::first-letter { text-transform: uppercase; } #who small { display: block; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 #who .x { position: absolute; z-index: 1; top: 18px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--d-well); } #who .x svg { width: 18px; height: 18px; } #who .x::after { content: ""; position: absolute; inset: -6px; }
@@ -127,3 +128,42 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
   #at ul { grid-template-columns: repeat(4, 1fr); column-gap: 40px; }
   .g { grid-template-columns: 1fr 3fr; } .g ul { grid-template-columns: repeat(3, 1fr); } .first .g ul { grid-template-columns: 1fr 1fr; }
 }
+
+/* Initiation stages use the same native-looking segmented control and existing surface. */
+#step-filter { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+#step-filter label { flex: 1 1 auto; }
+#step-filter span { min-width: 44px; min-height: 44px; height: auto; padding: 0 var(--sp-3); text-align: center; }
+#who h3 { margin-top: var(--sp-6); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+#who dl.steps { margin-top: var(--sp-3); }
+#who .steps dt { color: var(--d-ink); font-weight: 600; }
+#who .step-number { color: var(--d-ink-2); font-weight: 400; }
+#who .step-place, #who .step-name { display: block; }
+#who .steps a, #who .context-person { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); overflow-wrap: anywhere; }
+#who .steps dd { overflow-wrap: anywhere; }
+#who { max-height: calc(100% - env(safe-area-inset-top, 0px)); overflow-y: auto; }
+.w span { flex: 0 1 auto; }
+
+/* Preserve the measured compact sheet. Only an overflowing card gets a persistent close row. */
+#who-close { display: contents; }
+#who.long-card #who-close { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: calc(var(--sp-4) + 2px); background: var(--d-card); }
+#who.long-card #who-close .x { position: relative; top: auto; right: auto; }
+#who.long-card #who-in { padding-top: 0; }
+#who.long-card h2 { padding-right: 0; }
+#who.long-card { overflow-y: auto; scroll-padding-block: var(--sp-20) var(--sp-2); }
+
+/* Enlarged text may wrap words, rather than exceed the content column. */
+.hero h1 { max-width: 100%; overflow-wrap: anywhere; }
+.hero h1 .sp { white-space: normal; }
+#who-in, #who h2 { overflow-wrap: anywhere; }
+
+/* Keep the static first year readable if the catalogue request fails. */
+#catalogue-state { display: grid; justify-items: center; gap: var(--sp-3); max-width: 100%; overflow-wrap: anywhere; }
+#catalogue-state .pill { max-width: 100%; white-space: normal; }
+#catalogue-state .pill:disabled { opacity: .6; cursor: default; }
+
+/* Real, non-overlapping 44pt touch zones. Two extra vertical points for adjacent rows
+   keep the central 44pt zone stable under fractional WebKit hit-test rounding. */
+#bars button, #at ul button, .g li button { min-width: 44px; min-height: 46px; }
+#list nav a { min-width: 44px; min-height: 44px; justify-content: center; }
+/* Keep all thirteen year columns within the narrow iPad content width. */
+@media (min-width: 735px) and (max-width: 833px) { #bars { column-gap: clamp(var(--sp-1), calc(14vw - 99px), var(--sp-2)); } }

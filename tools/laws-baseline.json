@@ -2,8 +2,8 @@
   "magic_font_size": 25,
   "gates_removed": -54,
   "long_union": 0,
-  "type_errors": 13,
+  "type_errors": 0,
   "bare_urlopen": 23,
-  "hardcoded_hex": 398,
-  "tracked_big_binary": 7
+  "hardcoded_hex": 387,
+  "tracked_big_binary": 37
 }

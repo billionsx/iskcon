@@ -1,7 +1,7 @@
 {
  "ui": {
   "title": "Niên biểu paramparā",
-  "lead": "Tám thế kỷ trên một dòng: ai sống vào thời nào, cuộc đời nào gặp nhau và ai học từ ai.",
+  "lead": "Ai sống vào thời nào, cuộc đời nào gặp nhau và ai học từ ai. Paramparā bắt nguồn từ Śrī Kṛṣṇa; thang năm bắt đầu từ Śrīla Madhvācārya, từ đó các năm được biết rõ.",
   "description": "Ai sống vào thời nào trong paramparā Brahma-Madhva-Gauḍīya, từ Śrīla Madhvācārya đến Śrīla Prabhupāda: năm tháng, những cuộc gặp, thầy và trò, mỗi mối liên hệ đều có nguồn.",
   "before": "Trước Gaurāṅga Mahāprabhu",
   "first": "Làn sóng thứ nhất",
@@ -21,6 +21,8 @@
   "c14_15": "thế kỷ 14–15",
   "c15": "thế kỷ 15",
   "c16": "thế kỷ 16",
+  "c14": "thế kỷ 14",
+  "c15_16": "thế kỷ 15–16",
   "none": "không rõ năm",
   "now": "đến ngày nay",
   "beside": "Sống cùng thời",

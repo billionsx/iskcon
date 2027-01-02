@@ -1,0 +1,146 @@
+[
+ {
+  "id": "book-jagannatha-vallabha-nataka",
+  "ru": "«Джаганнатха-валлабха-натак[а-я]+»",
+  "en": "Jagannātha-vallabha-nāṭaka"
+ },
+ {
+  "id": "book-cc",
+  "page": {
+   "en": "/prabhupada-books/caitanya-caritamrta",
+   "ru": "/prabhupada-books"
+  },
+  "ru": "«Шри[  ]Чайтанья-чаритамрит[а-я]+»",
+  "en": "Śrī[  ]Caitanya-caritāmṛta"
+ },
+ {
+  "id": "book-tlc",
+  "page": {
+   "en": "/prabhupada-books/teachings-of-lord-caitanya",
+   "ru": "/prabhupada-books"
+  },
+  "ru": "«Учени[а-я]+[  ]Шри[  ]Чайтаньи»",
+  "en": "Teachings[  ]of[  ]Lord[  ]Caitanya"
+ },
+ {
+  "id": "book-cb",
+  "ru": "«Шри[  ]Чайтанья-бхагават[а-я]+»",
+  "en": "Śrī[  ]Caitanya-bhāgavata"
+ },
+ {
+  "id": "book-cm",
+  "ru": "«Шри[  ]Чайтанья-мангал[а-я]+»",
+  "en": "Śrī[  ]Caitanya-maṅgala"
+ },
+ {
+  "id": "book-ggd",
+  "ru": "«Гаура-ганоддеша-дипик[а-я]+»",
+  "en": "Śrī[  ]Gaura-gaṇoddeśa-dīpikā"
+ },
+ {
+  "id": "ramananda",
+  "page": "/ramananda-ray",
+  "ru": "(?:Шрил[а-я]+[  ])?Рамананд[а-я]+[  ]Ра[йяюем]+",
+  "en": "(?:Śrīla[  ])?Rāmānanda[  ]Rāya(?:’s)?"
+ },
+ {
+  "id": "jagannatha-babaji",
+  "page": "/jagannatha-das-babaji",
+  "ru": "(?:Шрил[а-я]+[  ])?Джаганнатх[а-я]+[  ]дас[а-я]*[  ]Бабаджи(?:[  ]Махарадж[а-я]*)?",
+  "en": "(?:Śrīla[  ])?Jagannātha[  ]dāsa[  ]Bābājī(?:[  ]Mahārāja)?(?:’s)?"
+ },
+ {
+  "id": "gaurakishora",
+  "page": "/gaurakishora-das-babaji",
+  "ru": "(?:Шрил[а-я]+[  ])?Гаур[а-я]*[  ]?[Кк]ишор[а-я]+[  ]дас[а-я]*[  ]Бабаджи(?:[  ]Махарадж[а-я]*)?",
+  "en": "(?:Śrīla[  ])?Gaura[  ]?[Kk]iśora[  ]dāsa[  ]Bābājī(?:[  ]Mahārāja)?(?:’s)?"
+ },
+ {
+  "id": "bhaktisiddhanta",
+  "page": "/bhaktisiddhanta",
+  "ru": "(?:Шрил[а-я]+[  ])?Бхактисиддхант[а-я]+[  ]Сарасвати(?:[  ]Тхакур[а-я]*|[  ]Госвами(?:[  ]Махарадж[а-я]*)?)?(?:[  ]Прабхупад[а-я]+)?",
+  "en": "(?:Śrīla[  ])?Bhaktisiddhānta[  ]Sarasvatī(?:[  ]Ṭhākura|[  ]Gosvāmī(?:[  ]Mahārāja)?)?(?:[  ]Prabhupāda)?(?:’s)?"
+ },
+ {
+  "id": "bhaktivinoda",
+  "page": "/bhaktivinoda",
+  "ru": "(?:Шрил[а-я]+[  ])?Бхактивинод[а-я]+[  ]Тхакур[а-я]*",
+  "en": "(?:Śrīla[  ])?Bhaktivinoda[  ]Ṭhākura(?:’s)?"
+ },
+ {
+  "id": "prabhupada",
+  "page": "/srila-prabhupada",
+  "ru": "Шрил[а-я]+[  ]Прабхупад[а-я]+",
+  "en": "Śrīla[  ]Prabhupāda(?:’s)?"
+ },
+ {
+  "id": "svarupa-damodara",
+  "ru": "(?:Шрил[а-я]+[  ])?Сваруп[а-я]+[  ]Дамодар[а-я]+(?:[  ]Госвами)?",
+  "en": "(?:Śrīla[  ])?Svarūpa[  ]Dāmodara(?:[  ]Gosvāmī)?"
+ },
+ {
+  "id": "sarvabhauma",
+  "ru": "(?:Шрил[а-я]+[  ])?Сарвабхаум[а-я]+[  ]Бхаттачарь[а-яё]+",
+  "en": "(?:Śrīla[  ])?Sārvabhauma[  ]Bhaṭṭācārya"
+ },
+ {
+  "id": "rupa",
+  "ru": "(?:Шрил[а-я]+[  ])?Руп[а-я]+[  ]Госвами",
+  "en": "(?:Śrīla[  ])?Rūpa[  ]Gosvāmī(?:’s)?"
+ },
+ {
+  "id": "prataparudra",
+  "ru": "(?:цар[а-яё]+[  ])?Пратапарудр[а-я]+",
+  "en": "(?:King[  ])?Pratāparudra"
+ },
+ {
+  "id": "gauranga",
+  "ru": "Гауранг[а-я]+[  ]Махапрабху",
+  "en": "Gaurāṅga[  ]Mahāprabhu(?:’s)?"
+ },
+ {
+  "id": "bhavananda",
+  "ru": "(?:Шрил[а-я]+[  ])?Бхавананд[а-я]+[  ]Ра[йяюем]+",
+  "en": "(?:Bhavānanda[  ]Rāya|Rāya[  ]Bhavānanda)"
+ },
+ {
+  "id": "pradyumna-mishra",
+  "ru": "Прадьюмн[а-я]+[  ]Мишр[а-я]+",
+  "en": "Pradyumna[  ]Miśra"
+ },
+ {
+  "id": "place-puri",
+  "ru": "Джаганнатха[  ]Пури|(?<![А-ЯЁ][а-яё]{2}[  ])(?<![А-ЯЁ][а-яё]{3}[  ])(?<![А-ЯЁ][а-яё]{4}[  ])(?<![А-ЯЁ][а-яё]{5}[  ])(?<![А-ЯЁ][а-яё]{6}[  ])(?<![А-ЯЁ][а-яё]{7}[  ])(?<![А-ЯЁ][а-яё]{8}[  ])(?<![А-ЯЁ][а-яё]{9}[  ])(?<![А-ЯЁ][а-яё]{10}[  ])(?<![А-ЯЁ][а-яё]{11}[  ])(?<![А-ЯЁ][а-яё]{12}[  ])Пури(?![  ]Гос|[а-яё])",
+  "en": "Jagannātha[  ]Purī|(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{2}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{3}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{4}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{5}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{6}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{7}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{8}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{9}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{10}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{11}[  ])(?<![A-ZĀĪŚṚ][a-zāīūṛṣṇñṅśṭḍṁḥ]{12}[  ])Purī(?![  ]Gos|[a-zāī])"
+ },
+ {
+  "id": "place-vidyanagara",
+  "ru": "Видьянагар[а-я]*",
+  "en": "Vidyānagara"
+ },
+ {
+  "id": "place-godavari",
+  "ru": "Годавари",
+  "en": "Godāvarī"
+ },
+ {
+  "id": "place-vrindavan",
+  "ru": "Вриндаван[а-я]*",
+  "en": "Vṛndāvana"
+ },
+ {
+  "id": "place-remuna",
+  "ru": "Ремун[а-я]+",
+  "en": "Remuṇā"
+ },
+ {
+  "id": "place-kataka",
+  "ru": "Каттак[а-я]*",
+  "en": "Kaṭaka"
+ },
+ {
+  "id": "place-alalanatha",
+  "ru": "Алаланатх[а-я]+",
+  "en": "Ālālanātha"
+ }
+]

@@ -39,15 +39,39 @@ export function wireMenu(root, hooks) {
 
   /* ── строка страницы ── */
   let big = false, shown = false, quiet = false;
-  const set = () => { const can = big || (shown && !quiet); ln.classList.toggle("on", can); ln.inert = !can; };
+  const set = () => { if (!ln) return; const can = big || (shown && !quiet); ln.classList.toggle("on", can); ln.inert = !can; };
+  // В листе Safari видимая область может меняться при неизменном svh.
+  const pane = $(".ln-in"), viewport = window.visualViewport;
+  const edge = () => {
+    if (big) pane.toggleAttribute("data-more", pane.scrollHeight - pane.clientHeight - pane.scrollTop > 1);
+  };
+  const fit = () => {
+    if (!big) return;
+    const height = Math.min(window.innerHeight, viewport?.height || window.innerHeight);
+    card.style.setProperty("--ln-height", height + "px");
+    card.style.setProperty("--ln-offset", Math.max(0, viewport?.offsetTop || 0) + "px");
+    edge();
+  };
+  if (pane) {
+    on(pane, "scroll", edge, { passive: true });
+    on(window, "resize", fit);
+    if (viewport) {
+      on(viewport, "resize", fit);
+      on(viewport, "scroll", fit, { passive: true });
+    }
+    const sizes = new ResizeObserver(edge);
+    sizes.observe(pane);
+    for (const child of pane.children) sizes.observe(child);
+    off.push(() => sizes.disconnect());
+  }
   const spread = (on1, focus) => { if (on1 === big) return; big = on1; ln.classList.toggle("open", on1); card.inert = !on1; strip.inert = on1; opener.setAttribute("aria-expanded", String(on1)); hold(on1);
-    if (on1) { $(".ln-in").scrollTop = 0; $(".ln-close").focus({ preventScroll: true }); } else if (focus) opener.focus({ preventScroll: true }); set(); };
-  on(opener, "click", () => spread(true)); on($(".ln-close"), "click", () => spread(false, true)); on($(".ln-veil"), "click", () => spread(false));
+    if (on1) { pane.scrollTop = 0; fit(); $(".ln-close").focus({ preventScroll: true }); } else if (focus) opener.focus({ preventScroll: true }); set(); };
+  if (opener) { on(opener, "click", () => spread(true)); on($(".ln-close"), "click", () => spread(false, true)); on($(".ln-veil"), "click", () => spread(false)); }
   /* над светлым разделом строка светлеет, над тёмным темнеет: раздел под ней находит наблюдатель пересечений */
-  const under = new Set(), light = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); ln.classList.toggle("lit", under.size > 0); }, { root: scroller, rootMargin: "-4% 0px -95% 0px" });
+  const under = new Set(), light = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); ln?.classList.toggle("lit", under.size > 0); }, { root: scroller, rootMargin: "-4% 0px -95% 0px" });
   const seen = new WeakSet(), scan = () => (scroller || document).querySelectorAll("[data-light]").forEach((x) => { if (!seen.has(x)) { seen.add(x); light.observe(x); } }); scan();
   const fresh = new MutationObserver(scan); fresh.observe(scroller || document.body, { childList: true, subtree: true }); off.push(() => { light.disconnect(); fresh.disconnect(); });
-  const roll = () => { const y = topOf(), want = y > innerHeight * .5; if (y > 60 && cur >= 0 && !full) panel(-1); if (want !== shown) { shown = want; set(); } };
+  const roll = () => { const y = topOf(), want = root.hasAttribute("data-pinned-menu") || y > innerHeight * .5; if (y > 60 && cur >= 0 && !full) panel(-1); if (want !== shown) { shown = want; set(); } };
   on(scroller || window, "scroll", roll, { passive: true }); roll();
 
   /* ── общее: ссылки и клавиатура ── */

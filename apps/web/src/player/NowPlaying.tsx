@@ -23,7 +23,7 @@
  * ═══════════════════════════════════════════════════════════════════════════
  */
 import { tx } from "../i18n";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { addFavorite, removeFavorite, useFavorites } from "../cardActions";
 import { usePlayer, fmtTime, trackSubtitle, mediaTrackKey, PLAYER_RATES, type Track } from "./store";
@@ -33,7 +33,7 @@ import {
   OrderForwardIcon, OrderReverseIcon, EllipsisIcon, ListIcon, TextIcon, SpeedIcon,
   ShareIcon, StarIcon, DownloadIcon, NoteEditIcon, HeartGlyph, VoiceIcon, StackIcon,
 } from "./icons";
-import { MediaRow, PopMenu, TAP, fmtDur, type MenuItem, type MenuAction } from "./ui";
+import { MediaRow, PopMenu, TAP, fmtDur, modalActions, cycleModalTab, type MenuItem, type MenuAction } from "./ui";
 import { requestNote } from "../notes";
 import { BOOKS, bookFullTitle, bookSlug } from "../books";
 import { ROUTES, url, ORIGIN as SITE_ORIGIN } from "../routes";
@@ -66,6 +66,10 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
   const startY = useRef<number | null>(null);
   const toastTimer = useRef<number | null>(null);
   const queueRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const previousPane = useRef(pane);
+  const modalOpen = p.active && p.expanded;
+  const menuOpen = !!(menu || rowMenu || sleepAnchor || rateAnchor);
 
   const favs = useFavorites();
   const isMedia = p.kind === "kirtan" || p.kind === "katha";
@@ -74,11 +78,58 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
   const isFav = isMedia ? favs.some((f) => f.key === curKey) : favs.some((f) => f.key === `book:${p.book}`);
 
   useEffect(() => {
-    if (!p.expanded) { setPane("now"); return; }
+    if (!modalOpen) {
+      setPane("now");
+      setMenu(null); setRowMenu(null); setSleepAnchor(null); setRateAnchor(null);
+    }
+  }, [modalOpen]);
+
+  useLayoutEffect(() => {
+    if (!modalOpen || !sheetRef.current) return;
+    const sheet = sheetRef.current;
+    const prior = document.activeElement as HTMLElement | null;
+    const root = document.getElementById("root");
+    const wasInert = root?.inert;
     const prev = document.body.style.overflow;
+    if (root && !root.contains(sheet)) root.inert = true;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
-  }, [p.expanded]);
+    (modalActions(sheet)[0] ?? sheet).focus();
+    return () => {
+      if (root && !root.contains(sheet)) root.inert = !!wasInert;
+      document.body.style.overflow = prev;
+      const restore = () => {
+        if (document.querySelector(".np-sheet[data-open]")) return;
+        const focus = document.activeElement;
+        if (focus && focus !== document.body && focus.isConnected && !sheet.contains(focus) && !focus.closest('[inert], [aria-hidden="true"]')) return;
+        const fallback = document.querySelector<HTMLElement>("[data-player-open-trigger]");
+        const target = prior?.isConnected && prior !== document.body && !sheet.contains(prior) ? prior : fallback;
+        if (target?.isConnected && !target.closest('[inert], [aria-hidden="true"]')) target.focus();
+      };
+      // Safari может освободить фокус инертного слоя после commit.
+      queueMicrotask(restore);
+      requestAnimationFrame(restore);
+      window.setTimeout(restore, 80);
+    };
+  }, [modalOpen]);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const keys = (event: KeyboardEvent) => {
+      if (menuOpen || !sheetRef.current) return; // Escape закрывает только верхний слой.
+      if (event.key === "Escape") { event.preventDefault(); event.stopImmediatePropagation(); p.close(); }
+      else cycleModalTab(event, sheetRef.current);
+    };
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  }, [modalOpen, menuOpen, p.close]);
+
+  useLayoutEffect(() => {
+    if (previousPane.current === pane) return;
+    previousPane.current = pane;
+    if (!modalOpen || !sheetRef.current) return;
+    const label = tx(pane === "queue" ? "К обложке" : "Очередь");
+    modalActions(sheetRef.current).find(el => el.getAttribute("aria-label") === label)?.focus();
+  }, [pane, modalOpen]);
 
   /* Курсор едет за звуком: в очереди на сотни строк играющая запись обязана
      оставаться в поле зрения, иначе человек её ищет пролистыванием. */
@@ -196,7 +247,7 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
   const sleepOn = p.sleepAt != null || p.sleepEnd;
 
   return createPortal(
-    <div className="np-sheet" data-open={p.expanded || undefined} aria-hidden={!p.expanded} role="dialog" aria-label={tx("Плеер")}
+    <div ref={el => { sheetRef.current = el; if (el) el.inert = !modalOpen || menuOpen; }} className="np-sheet" data-open={p.expanded || undefined} aria-hidden={!modalOpen || menuOpen} aria-modal={modalOpen && !menuOpen || undefined} role="dialog" tabIndex={-1} aria-label={tx("Плеер")}
       style={{
         position: "fixed", inset: 0, left: "50%", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 95,
         transform: `translateX(-50%) translateY(${p.expanded ? `${drag}px` : "100%"})`,
@@ -302,20 +353,20 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
       )}
 
       {menu && (() => { const m = trackMenu(p.track); return (
-        <PopMenu anchor={menu} items={m.items} actions={m.actions} onClose={() => setMenu(null)} />
+        <PopMenu manageFocus anchor={menu} items={m.items} actions={m.actions} onClose={() => setMenu(null)} />
       ); })()}
       {rowMenu && (() => { const m = trackMenu(rowMenu.track); return (
-        <PopMenu anchor={rowMenu.el} items={m.items} actions={m.actions} onClose={() => setRowMenu(null)} />
+        <PopMenu manageFocus anchor={rowMenu.el} items={m.items} actions={m.actions} onClose={() => setRowMenu(null)} />
       ); })()}
       {rateAnchor && (
-        <PopMenu anchor={rateAnchor} width={210} onClose={() => setRateAnchor(null)}
+        <PopMenu manageFocus anchor={rateAnchor} width={210} onClose={() => setRateAnchor(null)}
           items={PLAYER_RATES.map((r) => ({
             id: `r${r}`, label: r === 1 ? tx("Обычная · 1×") : `${r}×`, checked: rate === r,
             onSelect: () => p.setRate(r),
           }))} />
       )}
       {sleepAnchor && (
-        <PopMenu anchor={sleepAnchor} width={230} onClose={() => setSleepAnchor(null)}
+        <PopMenu manageFocus anchor={sleepAnchor} width={230} onClose={() => setSleepAnchor(null)}
           items={[
             { id: "off", label: tx("Выключить"), checked: !sleepOn, onSelect: () => p.setSleep(null) },
             { id: "track", label: tx("После этой записи"), checked: p.sleepEnd, divider: true, onSelect: () => p.setSleep("track") },

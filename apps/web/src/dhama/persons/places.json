@@ -1,0 +1,141 @@
+{
+ "place-puri": {
+  "name": {
+   "en": "Jagannātha Purī",
+   "ru": "Джаганнатха Пури"
+  },
+  "where": {
+   "en": "Puri, Orissa, India",
+   "ru": "Город Пури, штат Орисса, Индия"
+  },
+  "about": {
+   "en": "A city on the shore of the Bay of Bengal with the temple of Lord Jagannātha. Gaurāṅga Mahāprabhu lived here after accepting sannyāsa.",
+   "ru": "Город на берегу Бенгальского залива, где стоит храм Господа Джаганнатхи. Здесь Гауранга Махапрабху жил после принятия санньясы."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=19.8049%2C85.8182",
+  "apple": "https://maps.apple.com/?q=Jagannath%20Temple%20Puri&ll=19.8049,85.8182",
+  "who": [
+   "gauranga",
+   "svarupa-damodara",
+   "sarvabhauma",
+   "rupa",
+   "prataparudra"
+  ]
+ },
+ "place-vidyanagara": {
+  "name": {
+   "en": "Vidyānagara",
+   "ru": "Видьянагар"
+  },
+  "where": {
+   "en": "The bank of the Godāvarī at Kovvur and Rajahmundry, Andhra Pradesh, India",
+   "ru": "Берег Годавари у городов Коввур и Раджамандри, штат Андхра-Прадеш, Индия"
+  },
+  "about": {
+   "en": "The place on the Godāvarī where Rāmānanda Rāya governed for King Pratāparudra and where Gaurāṅga Mahāprabhu met him.",
+   "ru": "Место на Годавари, где Рамананда Рай был наместником царя Пратапарудры и где Гауранга Махапрабху встретил его."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=17.0177%2C81.7314",
+  "apple": "https://maps.apple.com/?q=Kovvur&ll=17.0177,81.7314",
+  "who": [
+   "gauranga"
+  ]
+ },
+ "place-godavari": {
+  "name": {
+   "en": "The Godāvarī",
+   "ru": "Годавари"
+  },
+  "where": {
+   "en": "A river of South India; the meeting was at Kovvur and Rajahmundry, Andhra Pradesh",
+   "ru": "Река на юге Индии; встреча была у городов Коввур и Раджамандри, штат Андхра-Прадеш"
+  },
+  "about": {
+   "en": "The river flows east across India into the Bay of Bengal.",
+   "ru": "Река течёт через Индию на восток и впадает в Бенгальский залив."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=17.0177%2C81.7314",
+  "apple": "https://maps.apple.com/?q=Godavari%20River%20Rajahmundry&ll=17.0177,81.7314",
+  "who": [
+   "gauranga"
+  ]
+ },
+ "place-vrindavan": {
+  "name": {
+   "en": "Vṛndāvana",
+   "ru": "Вриндаван"
+  },
+  "where": {
+   "en": "Vrindavan, Uttar Pradesh, India",
+   "ru": "Город Вриндаван, штат Уттар-Прадеш, Индия"
+  },
+  "about": {
+   "en": "The town on the bank of the Yamunā, the place of Kṛṣṇa’s pastimes.",
+   "ru": "Город на берегу Ямуны, место лил Кришны."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=Vrindavan%2C%20Uttar%20Pradesh",
+  "apple": "https://maps.apple.com/?q=Vrindavan%2C%20Uttar%20Pradesh",
+  "who": [
+   "gauranga",
+   "rupa"
+  ]
+ },
+ "place-remuna": {
+  "name": {
+   "en": "Remuṇā",
+   "ru": "Ремуна"
+  },
+  "where": {
+   "en": "Remuna near Balasore, Orissa, India",
+   "ru": "Ремуна близ города Баласор, штат Орисса, Индия"
+  },
+  "about": {
+   "en": "A village with the temple of Kṣīra-corā Gopīnātha. Here Gaurāṅga Mahāprabhu bade farewell to Rāmānanda Rāya.",
+   "ru": "Селение с храмом Кшира-чоры Гопинатхи. Здесь Гауранга Махапрабху простился с Раманандой Раем."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=21.53%2C86.87",
+  "apple": "https://maps.apple.com/?q=Khirachora%20Gopinatha%20Temple%20Remuna&ll=21.53,86.87",
+  "who": [
+   "gauranga"
+  ]
+ },
+ "place-kataka": {
+  "name": {
+   "en": "Kaṭaka",
+   "ru": "Каттак"
+  },
+  "where": {
+   "en": "Cuttack, Orissa, India",
+   "ru": "Город Каттак, штат Орисса, Индия"
+  },
+  "about": {
+   "en": "The capital of King Pratāparudra on the river Mahānadī.",
+   "ru": "Столица царя Пратапарудры на реке Маханади."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=20.4625%2C85.8830",
+  "apple": "https://maps.apple.com/?q=Cuttack&ll=20.4625,85.8830",
+  "who": [
+   "gauranga",
+   "prataparudra"
+  ]
+ },
+ "place-alalanatha": {
+  "name": {
+   "en": "Ālālanātha",
+   "ru": "Алаланатха"
+  },
+  "where": {
+   "en": "Brahmagiri, west of Puri, Orissa, India",
+   "ru": "Селение Брахмагири к западу от Пури, штат Орисса, Индия"
+  },
+  "about": {
+   "en": "A temple on the road Gaurāṅga Mahāprabhu took when He left Jagannātha Purī for South India.",
+   "ru": "Храм на дороге, по которой Гауранга Махапрабху ушёл из Джаганнатха Пури в Южную Индию."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=Alarnath%20Temple%2C%20Brahmagiri%2C%20Odisha",
+  "apple": "https://maps.apple.com/?q=Alarnath%20Temple%20Brahmagiri%20Odisha",
+  "who": [
+   "gauranga"
+  ]
+ }
+}

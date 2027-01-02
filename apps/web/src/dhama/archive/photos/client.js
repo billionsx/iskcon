@@ -4,7 +4,11 @@ function wirePhotos() {
  let image=$(".ph-large"), epoch=0, pending=null, timer=null;
  let keyboardBrowse=false,morePointerHadFocus=false,visible=12, filtered=photos, current=null, opener=null, openerY=0, openerW=0, openerH=0, revealOpener=false, start=null, ownHistory=false, observer=null, adjacent=[];
  const params=new URLSearchParams(location.search);
- form.elements.q.value=params.get("q")||"";
+ const input=form.elements.q,urlQuery=params.get("q")||"";
+ // Preserve a non-empty search entered before the deferred script arrived.
+ if(input.value&&input.value!==urlQuery){
+  params.set("q",input.value);history.replaceState(history.state,"",location.pathname+"?"+params+location.hash);
+ }else input.value=urlQuery;
  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
  const photoURL=(p,kind)=>"/media/sp-archive/"+kind+"/"+p.id+".webp";
  const firstRow=()=>matchMedia("(min-width:1069px)").matches?4:matchMedia("(min-width:735px)").matches?3:2;

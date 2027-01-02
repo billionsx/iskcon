@@ -89,20 +89,29 @@ export const PdfDoc = lazy(() =>
  * в кэше модулей. Экономный режим уважаем: при Save-Data или медленной сети (2g)
  * прогрев пропускаем, чтобы не тратить трафик наперёд.
  */
-export function prefetchTopScreens(): void {
+export function prefetchTopScreens(): (() => void) | undefined {
   try {
     const c = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return;
   } catch {
     /* нет Network Information API — прогреваем как обычно */
   }
+  let cancelled = false;
   const warm = () => {
-    void import("./AcharyaScreen");
-    void import("./BooksHub");
-    void import("./PracticeHub");
-    void import("./AccountScreen");
+    if (cancelled) return;
+    void import("./AcharyaScreen").catch(() => {});
+    void import("./BooksHub").catch(() => {});
+    void import("./PracticeHub").catch(() => {});
+    void import("./AccountScreen").catch(() => {});
   };
-  const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout?: number }) => number }).requestIdleCallback;
-  if (ric) ric(warm, { timeout: 3000 });
-  else setTimeout(warm, 1500);
+  const idle = window as unknown as {
+    requestIdleCallback?: (cb: () => void, o?: { timeout?: number }) => number;
+    cancelIdleCallback?: (id: number) => void;
+  };
+  if (idle.requestIdleCallback) {
+    const id = idle.requestIdleCallback(warm, { timeout: 3000 });
+    return () => { cancelled = true; idle.cancelIdleCallback?.(id); };
+  }
+  const id = setTimeout(warm, 1500);
+  return () => { cancelled = true; clearTimeout(id); };
 }

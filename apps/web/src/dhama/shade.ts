@@ -155,7 +155,8 @@ export function studio(): Studio | null {
   const load = () => { if (!pics) { pics = LANDS.map(plain); pics.forEach((x) => { x.catch(() => { /* ответ ждёт earth */ }); }); } return pics; };
   let hurry = false, moved = 0; window.addEventListener("scroll", () => { moved = performance.now(); }, { capture: true, passive: true });
   const earth = async () => {   // только когда шейдер уже собран: иначе загрузка снимка стоит в очереди за ним, а вместе с ней и страница
-    if (asked) return; asked = true; const rest = () => new Promise<void>((ok) => { const look = () => { if (hurry || performance.now() - moved > 300) ok(); else setTimeout(look, 90); }; setTimeout(look, 90); });   // пока сцена далеко, снимки Земли ложатся в видеопамять, только когда страница стоит try { for (const [i, x] of load().entries()) { const im = await x; await rest(); if (gone) return; lay(im, i); } await rest(); const c = cities(); await rest(); if (!gone) lay(c, 2); } catch { fail(); }
+    if (asked) return; asked = true; const rest = () => new Promise<void>((ok) => { const look = () => { if (hurry || performance.now() - moved > 300) ok(); else setTimeout(look, 90); }; setTimeout(look, 90); });   // пока сцена далеко, снимки Земли ложатся в видеопамять, только когда страница стоит
+    try { for (const [i, x] of load().entries()) { const im = await x; await rest(); if (gone) return; lay(im, i); } await rest(); const c = cities(); await rest(); if (!gone) lay(c, 2); } catch { fail(); }
   };
   /** Картинки сцены ложатся в видеопамять по одной, с передышкой: страница этого не замечает. */
   const dress = async (s: Shade, kit: Kit, U: (n: string) => WebGLUniformLocation | null) => {

@@ -269,7 +269,7 @@
   },
   "who": {
    "en": "sung to Śrīla Jagannātha dāsa Bābājī Mahārāja",
-   "ru": "её поют Шриле Джаганнатхе дасу Бабаджи Махараджу",
+   "ru": "пранама-мантру поют Шриле Джаганнатхе дасу Бабаджи Махараджу",
    "hi": "श्रील जगन्नाथ दास बाबाजी महाराज के लिए गाया जाता है",
    "bn": "শ্রীল জগন্নাথ দাস বাবাজী মহারাজের উদ্দেশে গাওয়া হয়"
   },
@@ -487,5 +487,24 @@
    "bn": "তিনি আমাদের কৃপা করুন"
   },
   "edition": "bvi"
+ },
+ "confirmed": {
+  "ref": {
+   "en": "Back to Godhead, “Discovering the Lord’s Birthplace”\nvolume 11 · number 3–4 · March 1976",
+   "ru": "Журнал «Back to Godhead», статья «Discovering the Lord’s Birthplace»\nтом 11 · номер 3–4 · март 1976 года"
+  },
+  "who": {
+   "en": "Acyutānanda Swami",
+   "ru": "Ачьютананда Свами"
+  },
+  "text": {
+   "en": "As a final proof, Srila Bhaktivinoda showed the site to Jagannatha dasa Babaji, the foremost devotee of Lord Caitanya at that time, who confirmed that it was definitely the site where the Lord had appeared.",
+   "ru": "В качестве окончательного доказательства Шрила Бхактивинода показал это место Джаганнатхе дасу Бабаджи, первому среди преданных Господа Чайтаньи в то время, и тот подтвердил, что это несомненно то самое место, где явился Господь."
+  },
+  "key": {
+   "en": "confirmed that it was definitely the site where the Lord had appeared",
+   "ru": "подтвердил, что это несомненно то самое место, где явился Господь"
+  },
+  "edition": "btg1976"
  }
 }

@@ -25,7 +25,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const SKIP = new Set(["t", "fx", "look", "as", "kind", "mark", "src", "poster", "id", "img", "images", "link", "ar", "key", "dur", "photo", "photos", "pics", "covers", "cam", "at", "slug", "has", "of", "world", "tone", "side", "only", "n", "big", "own", "path", "files", "route", "map", "video", "audio", "tall", "wide", "href", "url", "color", "hue", "icon", "from", "to", "lat", "lon", "xy", "turn"]);
 const HEAD = new Set(["title", "chapter", "ch", "eyebrow", "place", "year", "name", "group", "date", "when"]);
 const SIGN = ["sign", "source", "by", "who"], WORDS = ["text", "quote", "verse", "say"];
-function html(canon) {
+function html(canon, l) {
   const w = (s) => esc(canon.typo(canon.own(String(s))).replace(/\u2060/g, "").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim()), ok = (s) => typeof s === "string" && /\p{L}/u.test(s) && !/^(\/|https?:|#)/.test(s) && !/\.(webp|jpe?g|png|mp4|svg|m4a)$/i.test(s);
   const seen = new Set(), p = (s) => { const x = w(s); if (!x || seen.has(x)) return ""; if (x.length > 60) seen.add(x); return `<p>${x}</p>`; };
   const go = (v, k, deep) => {
@@ -34,6 +34,18 @@ function html(canon) {
     if (!v || typeof v !== "object" || (SKIP.has(k) && k !== "photo")) return "";
     const q = WORDS.find((x) => ok(v[x])), s = SIGN.find((x) => ok(v[x])); let out = "", rest = Object.entries(v);
     if (q && s && !v.own) { const text = w(v[q]); out = ["title", "chapter", "eyebrow"].filter((x) => ok(v[x])).map((x) => go(v[x], x, deep)).join(""); if (!seen.has(text)) { seen.add(text); out += `<blockquote><p>${text}</p><footer>${w(v[s])}${ok(v.about) ? `, ${w(v.about)}` : ""}</footer></blockquote>`; } rest = rest.filter(([x]) => ![q, s, "about", "title", "chapter", "eyebrow", "date"].includes(x)); }
+    // Подпись относится к своему тексту, а не к соседней цитате ачарьи.
+    if (v.sign === "dāsa" && rest.some(([x]) => x === "sign")) {
+      const link = `<a href="${esc(LS.at(l, "dasa"))}" rel="author">dāsa</a>`;
+      const render = ([x, y]) => go(y, x, deep + 1);
+      const fields = rest.filter(([x]) => x !== "sign");
+      if (v.own && q) return out + fields.map(([x, y]) => {
+        const part = render([x, y]);
+        return x === q ? part.replace(/<\/p>$/, ` <span>· ${link}</span></p>`) : part;
+      }).join("");
+      const label = { ru: "Подпись", en: "Signed", hi: "हस्ताक्षर", bn: "স্বাক্ষর" }[l];
+      return `<section>${out}${fields.map(render).join("")}<footer>${label}: ${link}</footer></section>`;
+    }
     return out + rest.map(([x, y]) => go(y, x, deep + 1)).join("");
   };
   return { w, go };
@@ -44,27 +56,53 @@ function levels(o, made) {
   const cite = (text, sign) => `<blockquote><p>${w(text)}</p><footer>${w(sign)}</footer></blockquote>`, one = (x) => `<h2>${w(x.name)}</h2><p>${w(x.ru)}</p>${cite(x.text + (x.signs ? " " + x.signs.join(", ") : ""), x.sign)}`;
   return all.slice(P.HIGH).map(one).join("") + (made.scenes[0].proofs ?? []).map((x) => cite(x.text, x.sign)).join("") + all.slice(0, P.HIGH).map((x) => one(x) + cite(x.vine, `${lang.phrase("Śrī Caitanya-caritāmṛta", "Шри Чайтанья Чаритамрита")}, ${P.where(x.at)}`)).join("");
 }
+/** Генератор выше выдаёт заголовки только из экранированного текста.
+ * Соседние повторы убираем. Повтор места или даты в другой сцене сохраняем как подпись. */
+function headings(body) {
+  const seen = new Set();
+  let previous = "", end = -1;
+  return body.replace(/<h([123])>([^<]*)<\/h\1>/g, (tag, level, text, offset) => {
+    const key = text.normalize().replace(/\s+/g, " ").trim();
+    if (!key) return "";
+    const adjacent = previous === key && !body.slice(end, offset).trim();
+    previous = key;
+    end = offset + tag.length;
+    if (adjacent) return "";
+    if (seen.has(key)) return `<p><strong>${text}</strong></p>`;
+    seen.add(key);
+    return tag;
+  });
+}
 /** Одна страница: заголовок, вступление, сцены по порядку. */
 function page(o, blocks, slug, l) {
-  const { lang, canon, show } = o, made = lang.tr(lang.inRussian(() => show.build(structuredClone(blocks), slug))), { w, go } = html(canon), x = made.extras ?? {};
-  if (slug === PG.LEVELS) return `<h1>${w(LS.say(l, PG.sitePage(slug).name))}</h1><p>${w(LS.say(l, PG.LEVELS_SAY))}</p>${levels(o, made)}`;
+  const { lang, canon, show } = o, made = lang.tr(lang.inRussian(() => show.build(structuredClone(blocks), slug))), { w, go } = html(canon, l), x = made.extras ?? {};
+  if (slug === PG.LEVELS) return `<header><h1>${w(LS.say(l, PG.sitePage(slug).name))}</h1><p>${w(LS.say(l, PG.LEVELS_SAY))}</p></header>${levels(o, made)}`;
   const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), beside = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null;
   const h1 = slug ? beside?.title ?? plot?.ch ?? (part >= 0 ? LS.say(l, PG.DHAMA_PARTS[part].title) : "") : `ISKCON ${PG.DHAMA_NAME}`, say = slug ? beside?.say ?? plot?.say : [x.eyebrow, x.slogan, made.lead].filter(Boolean).join("\n");
   const body = made.scenes.filter((s) => s.t !== "enter" && s.t !== "instagram").map((s) => (s.t === "chronicle" ? "" : go(s, "", 0)));
   if (slug === "companions" && x.visitors) body.push(go(x.visitors, "visitors", 0));
-  return `<h1>${w(h1)}</h1>${String(say ?? "").split("\n").filter(Boolean).map((s) => `<p>${w(s)}</p>`).join("")}${body.join("")}`;
+  /* вступление стоит в <header>: на первом экране эти же слова уже видны, и под ним они второй раз не показываются (show.css → .mds-pre) */
+  return `<header><h1>${w(h1)}</h1>${String(say ?? "").split("\n").filter(Boolean).map((s) => `<p>${w(s)}</p>`).join("")}</header>${body.join("")}`;
 }
-/** Первый экран, каким его рисует сама страница (MahabhavaShow.tsx → mds-hero, beyond.tsx → Opening): та же разметка и те же слова, только без скриптов. h1 на странице один, поэтому здесь класс. */
+/** Страница до скриптов, какой её рисует сама страница (MahabhavaShow.tsx → mds-hero, beyond.tsx → Opening, course.tsx → меню и подвал): та же разметка и
+ *  те же слова. Меню стоит в первом кадре и работает сразу (menu.client.js приходит отдельно от остального кода), страница листается: под первым
+ *  экраном стоят её слова (место SLOT заполняет воркер, src/seo/pre.ts) и подвал. h1 на странице один, поэтому в первом экране класс. */
+const SLOT = "<!--words-->";
 function first(o, blocks, slug, l) {
   const { lang, canon, show } = o, made = lang.tr(lang.inRussian(() => show.build(structuredClone(blocks), slug))), x = made.extras ?? {}, q = (s) => esc(canon.typo(String(s))), dims = JSON.parse(blocks.find((b) => b.kind === "extras").text).dims ?? {};
   const LITE = load(js("lite.ts"), () => ({})); LITE.setDims(dims);
+  /* то же, что знает о странице course.tsx → menuOf; свои места страницы о Шриле Прабхупаде приходят с данными, в карточке до скриптов их нет */
+  const up = slug === PG.LEVELS, m = { l, here: slug, ...(up ? { name: LS.say(l, PG.sitePage(slug).name) } : slug === "movement" ? { name: LS.say(l, ["Śrīla Prabhupāda", "Шрила Прабхупада"]), title: LS.say(l, PG.sitePage(slug).name), places: [] } : {}) };
+  /* Код меню едет в самой странице до скриптов (3 КБ): меню отвечает на нажатие, как только его видно, в любом браузере и без отдельного запроса. */
+  const wire = (() => { try { const dir = path.join(process.argv[2], "assets"), f = fs.readdirSync(dir).find((x) => /^menu\.client-[\w-]+\.js$/.test(x)); if (!f) return ""; const code = fs.readFileSync(path.join(dir, f), "utf8"), ex = /export\{(\w+) as wireFoot,(\w+) as wireMenu\};?\s*$/.exec(code); if (!ex || /\bimport\b/.test(code.slice(0, 200))) return ""; return `<script>(function(){${code.slice(0, ex.index)};window.__mw={wireFoot:${ex[1]},wireMenu:${ex[2]}}})()</script>`.replace(/<\/script>(?!$)/g, "<\\/script>"); } catch { return ""; } })();
+  const whole = (top) => `<div>${MENU.globalBar(m)}${MENU.localBar(m)}</div>${top}<div class="mds-pre"><div>${SLOT}</div></div><div>${MENU.footBar(m)}</div>${wire}`;
   if (slug) {
-    const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), near = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null, up = slug === PG.LEVELS;
+    const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), near = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null;
     const title = up ? LS.say(l, PG.sitePage(slug).name) : near?.title ?? plot?.ch, say = up ? LS.say(l, PG.LEVELS_SAY) : near?.say ?? plot?.say; if (!title) return "";
-    return `<section class="mds-open${part === 2 ? " air" : ""}" data-tone=""><div style="max-width:var(--column)"><div class="h1">${q(title).replace(/\u00a0/g, " ")}</div>${say ? `<p>${q(say)}</p>` : ""}</div></section>`;
+    return whole(`<section class="mds-open${part === 2 ? " air" : ""}" data-tone=""><div style="max-width:var(--column)"><div class="h1">${q(title).replace(/\u00a0/g, " ")}</div>${say ? `<p>${q(say)}</p>` : ""}</div></section>`);
   }
-  const tall = x.hero_tall, wide = tall ?? made.hero; if (!wide || !tall || !x.slogan) return "";
-  return `<section class="mds-hero"><div class="mds-hero-pin"><picture class="mds-hero-side"><source media="(max-aspect-ratio: 4/5)" srcset="${LITE.sharp(tall)}"><img class="mds-hero-img" src="${wide}" alt="" fetchpriority="high"></picture><div class="mds-hero-veil"></div><div class="mds-hero-copy"><div class="h1 mds-hero-logo"><img src="/mahabhava-dhama-logo-2009-white.svg" width="1091" height="1204" alt=""></div><p class="mds-hero-slogan">${esc(x.slogan)}</p>${made.lead ? `<p class="mds-hero-lead">${q(made.lead)}</p>` : ""}</div></div></section>`;
+  const tall = x.hero_tall, wide = tall ?? made.hero; if (!wide || !tall || !x.slogan) return ""; const set = LITE.heroSet(wide);
+  return whole(`<section class="mds-hero"><div class="mds-hero-pin"><picture class="mds-hero-side"><source media="(max-aspect-ratio: 4/5)" srcset="${LITE.sharp(tall)}"><img class="mds-hero-img"${set ? ` sizes="${LITE.HERO_SIZES}" srcset="${set}"` : ""} src="${wide}" alt="" fetchpriority="high"></picture><div class="mds-hero-veil"></div><div class="mds-hero-copy"><div class="h1 mds-hero-logo"><img src="/mahabhava-dhama-logo-2009-white.svg" width="1091" height="1204" alt=""></div><p class="mds-hero-slogan">${esc(x.slogan)}</p>${made.lead ? `<p class="mds-hero-lead">${q(made.lead)}</p>` : ""}</div></div></section>`);
 }
 (async () => {
   const out = process.argv[2]; if (!out) throw new Error("нужна папка"); let live;
@@ -75,9 +113,9 @@ function first(o, blocks, slug, l) {
   blocks.push({ kind: "extras", image: null, text: JSON.stringify({ ...(was ? JSON.parse(was.text) : {}), ...JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")) }) });
   const list = []; for (const l of LS.LANG_LIST) for (const slug of ["", ...PG.DHAMA_SLUGS]) {
     if (!LS.isOpen(l, slug)) continue; const at = LS.at(l, slug), tag = LS.LANGS[l].tag;   // страницы, которой на языке ещё нет, нет и здесь
-    const o = await open(at), s = page(o, blocks, slug, l), f = path.join(out, "seo", tag, (slug || "home") + ".html"), n = s.replace(/<[^>]+>/g, " ").split(/\s+/).length;
+    const o = await open(at), s = headings(page(o, blocks, slug, l)), f = path.join(out, "seo", tag, (slug || "home") + ".html"), n = s.replace(/<[^>]+>/g, " ").split(/\s+/).length;
     if (n < 60) throw new Error(`${at}: слов всего ${n}`); if (l !== "ru" && /[А-Яа-яЁё]/.test(s)) list.push(`::warning::${at}: русские слова не на своём языке: ${/.{0,60}[А-Яа-яЁё].{0,60}/.exec(s)[0]}`);
-    const top = first(o, blocks, slug, l); if (!top) list.push(`::warning::${at}: первого экрана нет, до скриптов страница чёрная`); else if (l !== "ru" && /[А-Яа-яЁё]/.test(top)) throw new Error(`${at}: русские слова в первом экране`);
+    const top = first(o, blocks, slug, l); if (!top) list.push(`::warning::${at}: первого экрана нет, до скриптов страница чёрная`); else if (l !== "ru" && /[А-Яа-яЁё]/.test(top.replace(/<a [^>]*\blang="[^"]+"[^>]*>[^<]*<\/a>/g, ""))) throw new Error(`${at}: русские слова в первом экране`);
     fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); fs.writeFileSync(f.replace(/\.html$/, ".first.html"), top); list.push(`${at}: слов ${n}, КБ ${Math.round(s.length / 1024)}`);
   }
   console.log(list.join("\n"));

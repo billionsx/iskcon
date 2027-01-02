@@ -13,8 +13,8 @@ import { personaAt } from "../dhama/persons/address";
 import { sClassAt, bookAt } from "../dhama/book/address";
 import { disciplesAt } from "../dhama/disciples/address";
 import { chronoAt } from "../dhama/chrono/address";
-import { photosAt } from "../dhama/archive/photos/address";
-import { libraryAt, shelfAt } from "../library/server";
+import { libraryAt, placeAt, shelfAt } from "../library/server";
+import { pendingPart } from "./library-availability";
 import { worksAt } from "../library/acharya/works";
 import { split } from "./langs";
 import { dress } from "./dress";
@@ -31,9 +31,13 @@ export const OPEN = "index, follow, max-image-preview:large, max-snippet:-1, max
 export function isOpen(path: string): boolean {
   const { l, slug } = split(path); if (!openIn(l, slug)) return false;   // страницы на этом языке ещё нет: src/dhama/langs.ts
   if (!slug || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
-  if (dhamaPage(path) || personaAt(path)?.kind === "page" || sClassAt(path)?.page || bookAt(path)?.page || disciplesAt(path)?.page || chronoAt(path)?.page || photosAt(path)?.page) return true;
+  if (dhamaPage(path) || personaAt(path)?.kind === "page" || sClassAt(path)?.page || bookAt(path)?.page || disciplesAt(path)?.page || chronoAt(path)?.page) return true;
   const work = worksAt(path); if (work) return !!work.page?.open;
-  return !!shelfAt(path)?.page || !!libraryAt(path)?.page?.open;
+  if (shelfAt(path)?.page) return true;
+  const lib = libraryAt(path)?.page;
+  if (!lib?.open) return false;
+  const place = placeAt(path);
+  return !place?.book || !pendingPart(place.book.id, place.tail[0], place.side.ready[place.lang][place.book.id]);
 }
 /** Та же страница на всех языках, где она есть: тег языка → адрес. */
 export function twinsOf(path: string): Record<string, string> {

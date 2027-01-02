@@ -1,7 +1,7 @@
 {
  "ui": {
   "title": "Cronologia da paramparā",
-  "lead": "Oito séculos em uma só linha: quem viveu quando, quais vidas se encontraram e quem aprendeu com quem.",
+  "lead": "Quem viveu quando, quais vidas se encontraram e quem aprendeu com quem. A Paramparā descende de Śrī Kṛṣṇa; a escala de anos começa com Śrīla Madhvācārya, a partir de quem os anos são conhecidos.",
   "description": "Quem viveu quando na paramparā Brahma-Madhva-Gauḍīya, de Śrīla Madhvācārya a Śrīla Prabhupāda: anos, encontros, mestres e discípulos, com a fonte de cada vínculo.",
   "before": "Antes de Gaurāṅga Mahāprabhu",
   "first": "A primeira onda",
@@ -21,6 +21,8 @@
   "c14_15": "séculos XIV–XV",
   "c15": "século XV",
   "c16": "século XVI",
+  "c14": "século XIV",
+  "c15_16": "séculos XV–XVI",
   "none": "anos desconhecidos",
   "now": "até hoje",
   "beside": "Viveram na mesma época",
