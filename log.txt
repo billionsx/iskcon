@@ -1,0 +1,29 @@
+entities 926
+entity_names 3197
+entity_relations 3825
+entity_categories 1029
+entity_links 1081
+entity_profiles 926
+dhamas 3
+tirthas 660
+tirtha_persons 289
+centers 958
+content_items 166
+prayers 339
+recipes 100
+recipe_deities 156
+kirtan_artists 124
+kirtan_albums 50
+kirtan_tracks 1062
+katha_speakers 5
+katha_albums 327
+katha_tracks 6908
+feed_media 20
+quotes 182
+/home/runner/work/iskcon/iskcon/tools/graph/probe_fts.py:7: SyntaxWarning: invalid escape sequence '\_'
+  T = [r["name"] for r in d1.q("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'g\_%' ESCAPE '\\'")]
+точка возврата базы: {'bookmark': '00003bf5-00000000-00005154-9fe93521aa5372b2aaf234b6adf38e97'}
+[{'rowid': 2, 'r': -1.0239801317078183}, {'rowid': 1, 'r': -1.9447513812154696e-06}, {'rowid': 3, 'r': -9.513513513513513e-07}]
+[{'rowid': 2}, {'rowid': 3}]
+fts: можно
+таблиц до и после: 97 97
