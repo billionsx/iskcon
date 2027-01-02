@@ -10,6 +10,11 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { set } from "../persons/kit";
+import { HEADS } from "../persons/heads";
+import { pathOf } from "../persons/address";
+import { sitePage } from "../pages";
+import { isOpen } from "../langs";
+import originalExtras from "../../../../../docs/data/dhama/original-extras.json";
 import { ORIGIN } from "../../routes";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
 import { hotIn, typeset } from "../type";
@@ -20,7 +25,7 @@ import { profilesFor } from "./profiles";
 import { makeView } from "./view";
 
 type Words = Record<Lang, string>;
-interface More { e?: Record<string, { u: string[]; p?: number }>; day?: 1; q?: 1; b?: string; l?: string; s2?: [string, string]; s3?: [string, string, string, string] }
+interface More { dhama?: string; e?: Record<string, { u: string[]; p?: number }>; day?: 1; q?: 1; b?: string; l?: string; s2?: [string, string]; s3?: [string, string, string, string] }
 /** имя латиницей, имя по-русски, окончание: m — дас, f — деви даси, d — даси; дата; место; подробности */
 type Row = [en: string, ru: string, end: string, date: string, at: number, more: More];
 interface Data { places: [string, string, string, string][]; people: Row[] }
@@ -34,11 +39,13 @@ const LENS = I(`<circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/>`
 
 function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
   const bad: string[] = [], day = /^(19(53|6[6-9]|7[0-7])(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?)?$/;
+  const publicIds = new Set(originalExtras.roster.flatMap(g => g.items.flatMap(i => "id" in i && i.id ? [i.id] : []))), marked = new Set<string>();
   d.people.forEach((p, i) => {
     const say = (s: string) => bad.push(`ученик ${i + 1}, ${p[0]}: ${s}`), x = p[5];
     if (!p[0] || !p[1]) say("нет имени"); if (/[А-Яа-яЁё]/.test(p[0]) || /[A-Za-z]/.test(p[1])) say("имя не на своём языке"); if (!["m", "f", "d", ""].includes(p[2])) say("непонятное окончание");
     if (!day.test(p[3])) say(`дата «${p[3]}»`); if ((p[3].length === 10) !== !!x.day) say("день показан без обряда или обряд без дня"); if (p[4] >= d.places.length) say("нет такого места");
-    for (const k of Object.keys(x)) if (!["day", "q", "b", "l", "s2", "s3", "e"].includes(k)) say(`лишнее поле «${k}»: о человеке здесь только посвящения`);
+    for (const k of Object.keys(x)) if (!["day", "q", "b", "l", "s2", "s3", "e", "dhama"].includes(k)) say(`лишнее поле «${k}»: о человеке здесь только посвящения`);
+    if (x.dhama !== undefined) { if (!publicIds.has(x.dhama) || marked.has(x.dhama)) say("неподтверждённая или повторная связь с публичным составом Дхамы"); marked.add(x.dhama); }
     for (const [step,e] of Object.entries(x.e || {})) {
       if (!["1","2","3"].includes(step) || (step !== "1" && !x[step === "2" ? "s2" : "s3"])) say("источник неизвестной ступени");
       if (!e.u?.length || e.u.some(u => !/^https:\/\//.test(u))) say("неверная ссылка источника");
@@ -56,8 +63,9 @@ function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
 const pack = (d: Data, l: Lang, u: (k: string) => string) => {
   const ru = l === "ru", k = ru ? 1 : 0, name = (en: string, r: string) => (ru ? r : l === "en" ? en : own(en, l)), END: Record<string, number> = { "": 0, m: 1, f: 2, d: 3 };
   const p = d.people.map(([en, rus, end, date, place, x]) => { const y: More = { ...x }; delete y.b; if (x.s3) y.s3 = [x.s3[0], x.s3[1], name(x.s3[2], x.s3[3]), x.s3[3 - k]]; const other = ru || l !== "en" ? en : rus; return [name(en, rus), END[end], date, place, y, [other, x.b].filter(Boolean).join(" "), x.b ? other.length : 0]; });
-  const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next", "initiations", "stepFilter", "stepAll", "stepFirst", "stepSecond", "stepThird", "orderAll", "orderFirst", "orderSecond", "orderThird", "byLetter", "noEventYear", "byLetterOn", "letterTo", "stepExact", "allPlaces"].map((x) => [x, u(x)]));
-  return { l, w, profiles: profilesFor(d.people, l), at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
+  const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next", "initiations", "stepFilter", "stepAll", "stepFirst", "stepSecond", "stepThird", "orderAll", "orderFirst", "orderSecond", "orderThird", "byLetter", "noEventYear", "byLetterOn", "letterTo", "stepExact", "allPlaces", "stepDhama", "orderDhama", "manifested"].map((x) => [x, u(x)]));
+  const dhamaPages = Object.fromEntries(HEADS.filter(h => h.status === "live" && sitePage(h.slug) && isOpen(l, h.slug) && d.people.some(row => row[5].dhama === h.id)).map(h => [h.id, pathOf(h, l)]));
+  return { l, w, dhamaPages, profiles: profilesFor(d.people, l), at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
 };
 
 const quote = (w: Word, l: Lang) => {
@@ -91,7 +99,7 @@ ${globalBar(menu)}${localBar(menu)}
 ${quote(words[0], l)}
 <section id="years" data-mode="y"><h2 class="total" aria-live="polite">${V.num(n)} ${V.many(n)} ${a("orderAll")}</h2>
 <fieldset id="facet" aria-label="${a("how")}">${[["y", "years"], ["p", "places"]].map(([v, k], i) => `<label><input type="radio" name="facet" value="${v}"${i ? "" : " checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
-<fieldset id="step-filter" aria-label="${a("stepFilter")}">${["stepAll","stepFirst","stepSecond","stepThird"].map((k,i)=>`<label><input type="radio" name="initiation-step" value="${i}"${i?"":" checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
+<fieldset id="step-filter" aria-label="${a("stepFilter")}">${["stepAll","stepFirst","stepSecond","stepThird","stepDhama"].map((k,i)=>`<label><input type="radio" name="initiation-step" value="${i}"${i?"":" checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
 <div id="pick"><ul id="bars">${C.bars}</ul>
 <div id="at"><ul>${C.at}</ul><button type="button" class="pill" id="all-places"${V.byPlace.size<=24?" hidden":""}>${a("allPlaces")}</button></div></div>
 <p class="exact">${t("exact")}</p><p id="step-exact" class="exact" hidden>${t("stepExact")}</p></section>

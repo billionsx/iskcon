@@ -4,6 +4,7 @@
 
 /** D.p — ученики по порядку: [имя, окончание 0…3, дата, место, подробности]; D.at — места; D.l — язык; D.w — слова страницы. */
 export function makeView(D, selected = 0) {
+  const manifested = selected === 4; if (manifested) selected = 0;
   const W = D.w, L = D.l, ru = L === "ru", indic = L === "hi" || L === "bn", esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), nb = "\u00a0";
   const MON = L === "hi" ? ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"] : L === "bn" ? ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"] : ru ? ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"] : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const OF = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
@@ -24,7 +25,7 @@ export function makeView(D, selected = 0) {
     const [date, kind, title] = raw, at = n === 1 ? p[3] : e?.p ?? -1;
     return { date, kind, title, at, q: n === 1 && x.q, urls: e?.u || [], letter: n === 1 ? x.l : kind === "l" ? date : "", order: kind === "b" ? "" : date };
   };
-  const data = D.p.map(p => initiation(p, selected || 1));
+  const data = D.p.map(p => manifested && !p[4].dhama ? null : initiation(p, selected || 1));
   const ids = data.map((v,i) => v ? i : -1).filter(i => i >= 0);
   const where = (a) => a.at < 0 ? "" : D.at[a.at];
   const label = (a) => a.kind === "b" ? W.before + " " + say(a.date) : a.letter ? W.letter + " " + say(a.letter) : a.kind === "c" ? W.dayKnown : a.date.length === 7 ? W.monthKnown : a.date ? W.yearKnown : "";
@@ -37,7 +38,7 @@ export function makeView(D, selected = 0) {
   }
   const years = [...byYear.keys()].filter(Boolean).sort(), places = [...byPlace].sort((a,b) => (a[0] < 0) - (b[0] < 0) || b[1] - a[1] || a[0] - b[0]);
   const placeName = k => k < 0 ? W.noPlace : D.at[k];
-  const DEFAULT = selected < 2 ? "1966" : years[0] || "";
+  const DEFAULT = manifested ? (years.includes("1966") ? "1966" : years[0] || "") : selected < 2 ? "1966" : years[0] || "";
   const yearCaption = y => y || (selected === 3 ? W.noEventYear : W.undated);
   const railYears = [...years, ...(byYear.has("") ? [""] : [])];
   const controls = (now = DEFAULT, mode = "y") => {
@@ -49,7 +50,8 @@ export function makeView(D, selected = 0) {
     const rp = places.slice(0,24).map(([k]) => `<button type="button" data-p="${k}"${on("p",k)}>${esc(placeName(k))}</button>`).join("");
     return {bars, at, ry, rp};
   };
-  const name = (i) => { const p = D.p[i]; return `<li><button type="button" data-i="${i}">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</button></li>`; };
+  const dhamaMark = p => { const id=p[4].dhama; if(!id)return ""; const href=D.dhamaPages?.[id], text=esc(W.manifested); return href?`<a class="dhama-mark" href="${esc(href)}">${text}</a>`:`<span class="dhama-mark">${text}</span>`; };
+  const name = (i) => { const p = D.p[i]; return `<li><button type="button" data-i="${i}">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</button>${dhamaMark(p)}</li>`; };
   const cmp = new Intl.Collator(L, { sensitivity: "base" }).compare;
   const block = (head, side, ids, h) => `<div class="g"><div class="w">${head ? `<${h}>${esc(head)}</${h}>` : ""}${side ? `<span>${esc(side)}</span>` : ""}</div><ul>${ids.map(name).join("")}</ul></div>`;
   /** Месяцы внутри выбранных имён; внутри месяца сначала обряды по дням, за ними места по алфавиту. */
@@ -86,7 +88,7 @@ export function makeView(D, selected = 0) {
     return head(placeName(k),chosen.length)+ys.map(y=>`<section class="m" style="--h:300px"><h3>${esc(yearCaption(y))}</h3>${months(chosen.filter(i=>data[i].order.slice(0,4)===y),true,"place")}</section>`).join("");
   };
   const line = (p, i) => { const a=data[i] || initiation(p,selected||1); return a ? [summary(a),where(a)+(a.q?", "+W.unsure:""),selected>1 && a.kind==="l"?W.byLetter:""].filter(x=>x&&!x.startsWith(",")).join(" · ") : ""; };
-  const hit = i => `<li><button type="button" data-i="${i}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i],i))}</span></button></li>`;
+  const hit = i => `<li><button type="button" data-i="${i}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i],i))}</span></button>${dhamaMark(D.p[i])}</li>`;
   const contextPerson = (s) => { const pattern = L==="ru"? /Шрил(?:а|ы|е|у|ой) Прабхупад(?:а|ы|е|у|ой)(?![-‑])/u : L==="hi"? /श्रील प्रभुपाद(?![-‑])/u : L==="bn"? /শ্রীল প্রভুপাদ(?![-‑])/u : /Śrīla Prabhupāda(?![-‑])/u; const title = {en:"Śrīla Prabhupāda",ru:"Шрила Прабхупада",hi:"श्रील प्रभुपाद",bn:"শ্রীল প্রভুপাদ"}[L];return pattern.test(s)? '<a class="context-person" href="'+(L==="en"?"":"/"+L)+'/srila-prabhupada">'+title+'</a>':"";};
   const card = i => {
     const p=D.p[i], rows=[], sources=new Map();
@@ -100,7 +102,7 @@ export function makeView(D, selected = 0) {
     }).join("");
     for(const fact of D.profiles?.[i]||[]){rows.push([fact.label, fact.date?say(fact.date)+" · "+fact.value:fact.value]);sources.set(fact.url,fact.source);}
     const refs=[...sources].map(([url,title])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`).join("");
-    return `<h2 id="who-name">${esc(p[0])}${p[1]?` <i>${END[p[1]].replace(" ",nb)}</i>`:""}</h2><section aria-labelledby="init-title"><h3 id="init-title">${esc(W.initiations)}</h3><dl class="steps">${steps}</dl></section>${rows.length?`<dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}${contextPerson(b)}</dd></div>`).join("")}</dl>`:""}${refs}`;
+    return `<h2 id="who-name">${esc(p[0])}${p[1]?` <i>${END[p[1]].replace(" ",nb)}</i>`:""}</h2>${dhamaMark(p)}<section aria-labelledby="init-title"><h3 id="init-title">${esc(W.initiations)}</h3><dl class="steps">${steps}</dl></section>${rows.length?`<dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}${contextPerson(b)}</dd></div>`).join("")}</dl>`:""}${refs}`;
   };
   return {year,place,hit,card,num,many,full,line,YEARS,DEFAULT,ids,data,byYear,byPlace,controls,placeName};
 }

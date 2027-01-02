@@ -34,7 +34,7 @@
   const catalogueVersion=body.dataset.list;
   const focusKey = () => { const el=document.activeElement; if(!el)return ""; for(const k of ["y","p","i"])if(el.dataset[k]!==undefined)return '[data-'+k+'="'+el.dataset[k]+'"]'; if(el.name==="facet")return '#facet input[value="'+el.value+'"]'; if(el.name==="initiation-step")return '#step-filter input[value="'+el.value+'"]'; if(el.id)return '#'+el.id; return ""; };
   const step = (state, url) => { try { history.replaceState({ ...history.state, y: scrollY, focus: focusKey(), focusData:catalogueVersion, q: q.value }, ""); history.pushState(state, "", url); } catch(e) { /* address unavailable */ } };
-  const stageAt = () => { const n=new URL(location.href).searchParams.get("step"); return ["1","2","3"].includes(n)?+n:0; };
+  const stageAt = () => { const n=new URL(location.href).searchParams.get("step"); return ["1","2","3","4"].includes(n)?+n:0; };
   const urlOf = (n,m,v) => { const u=new URL(location.href); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step"); u.hash=m==="y"?(v||"undated"):"p"+v;return u.pathname+u.search+u.hash; };
   // The open picker is UI state, not a different year/place result or URL.
   const rememberPicker = (capture=false) => { try { history.replaceState({...history.state,placeBrowse:{version:catalogueVersion,step:selected,mode:stage.dataset.mode,expanded:$("#at").classList.contains("whole")},...(capture?{focus:focusKey(),focusData:catalogueVersion,y:scrollY}:{})},""); }catch{} };
@@ -43,8 +43,8 @@
   const renderControls = () => {
     const C=V.controls(now,mode); $("#bars").innerHTML=C.bars; $("#at ul").innerHTML=C.at; rail.querySelector(".r-y").innerHTML=C.ry; rail.querySelector(".r-p").innerHTML=C.rp;
     $("#at").classList.remove("whole"); $("#all-places").hidden=V.byPlace.size<=24;
-    $(".total").textContent=V.num(V.ids.length)+" "+V.many(V.ids.length)+" "+D.w[["orderAll","orderFirst","orderSecond","orderThird"][selected]];
-    $("#step-exact").hidden=selected<2;
+    $(".total").textContent=V.num(V.ids.length)+" "+V.many(V.ids.length)+" "+D.w[["orderAll","orderFirst","orderSecond","orderThird","orderDhama"][selected]];
+    $("#step-exact").hidden=selected<2||selected===4;
     document.querySelectorAll("#step-filter input").forEach(x=>{x.checked=+x.value===selected;});
   };
   const show = async (m,v,go,quiet,n=selected) => { if (!await ready) return;
