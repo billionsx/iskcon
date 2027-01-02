@@ -9,7 +9,8 @@ REF="adi.1.1"
 CH="adi.1"
 GROUP="adi"
 
-def run(mode="normal", comparator=compare):
+def run(mode="normal", comparator=compare, part=GROUP):
+    GROUP,CH,REF=part,part+".1",part+".1.1"
     title="Artificial chapter"
     v={"ref":REF,"division":"cc."+CH,"division_number":"1","label":"Text","devanagari":"ক","translit":"A","words":"W — G","translation":"Artificial meaning","blocks":[["h","Heading"],["p","Body"],["v","Closing"]],"tokens":[],"prev":None,"next":None}
     t={"edition_id":"cc-ru","translation":v["translation"],"purport":"HeadingBodyClosing"}
@@ -22,6 +23,13 @@ def run(mode="normal", comparator=compare):
         v["translation"]=t["translation"]="Перевод"
         v["translit"]=base["translit"]="Текст"
         v["words"]=" — ";base["tokens"]=[["",""]]
+    if mode=="punctuated_labels":
+        v["translation"]=t["translation"]="Перевод:"
+        v["translit"]=base["translit"]="Текст."
+        v["words"]="Синонимы: — ";base["tokens"]=[["Синонимы:",""]]
+        v["blocks"]=[["p","Комментарий:"]];t["purport"]="Комментарий:"
+    if mode=="colophon_only":
+        v["blocks"]=[["v","КОНЕЦ УСЛОВНОЙ ГЛАВЫ"]];t["purport"]="КОНЕЦ УСЛОВНОЙ ГЛАВЫ"
     if mode=="script":
         v["devanagari"]=base["devanagari"]="Artificial heading"
     if mode=="script_prefix":
@@ -44,6 +52,8 @@ def run(mode="normal", comparator=compare):
     terms={"artificial","meaning","heading","body","closing"}
     if mode=="empty_optional": terms={"artificial","meaning"}
     elif mode=="labels": terms={"перевод","текст","heading","body","closing"}
+    elif mode=="punctuated_labels": terms={"перевод","текст","синонимы","комментарий"}
+    elif mode=="colophon_only": terms={"artificial","meaning","конец","условной","главы"}
     elif mode=="heading": terms={"artificial","meaning","heading"}
     elif mode=="purport_label": terms={"artificial","meaning","комментарий"}
     elif mode=="label_only": terms={"artificial","meaning","комментарий","перевод"}
@@ -52,7 +62,7 @@ def run(mode="normal", comparator=compare):
         p=Path(d)
         for k,x in files.items():
             f=p/(k+".json");f.parent.mkdir(parents=True,exist_ok=True);f.write_text(json.dumps(x,ensure_ascii=False),encoding="utf8")
-        return comparator(data,p,expected=(("adi",1,1),))
+        return comparator(data,p,through=part,expected=((part,1,1),))
 
 class Test(unittest.TestCase):
     def assert_flag(self,r,k):
@@ -83,6 +93,19 @@ class Test(unittest.TestCase):
         for side in ("base","compiled"): self.assert_flag(r,side+"_commentary_without_body")
     def test_commentary_only_labels(self):
         self.assert_flag(run("label_only"),"compiled_commentary_without_body")
+    def test_madhya_punctuated_service_labels(self):
+        r=run("punctuated_labels",part="madhya")
+        self.assertEqual(r["parts"],["madhya"])
+        self.assertEqual(r["differences_without_spaces"],{})
+        for side in ("base","compiled"):
+            for field in ("translation","translit","words"):
+                self.assertEqual(r["structural"].get(side+"_empty_or_label_"+field,{}).get("keys"),["madhya.1.1"])
+            self.assertEqual(r["structural"].get(side+"_commentary_without_body",{}).get("keys"),["madhya.1.1"])
+    def test_madhya_colophon_only_is_not_heading(self):
+        r=run("colophon_only",part="madhya")
+        self.assertEqual(r["parts"],["madhya"])
+        self.assertEqual(r["structural"],{})
+        self.assertEqual(r["differences_without_spaces"],{})
     def test_duplicate_chapter_drops_format(self):
         r=run("chapter_kind")
         self.assertEqual(r["structural"]["chapter_content"]["keys"],["c/"+REF])
