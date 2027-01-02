@@ -55,8 +55,8 @@
      },
      "day": true,
      "src": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · biography",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · биография"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      },
      "edition": "jps-site"
     },
@@ -70,8 +70,8 @@
       "ru": "24 июля 1968 года в Монреале от Шрилы Прабхупады."
      },
      "src": {
-      "en": "Śrīla Prabhupāda · recording of the initiation of Jayapatākā · July 24, 1968",
-      "ru": "Шрила Прабхупада · запись посвящения Джаяпатаки · 24 июля 1968 года"
+      "en": "Bhaktivedanta VedaBase",
+      "ru": "Bhaktivedanta VedaBase"
      },
      "edition": "sp-records"
     },
@@ -85,8 +85,8 @@
       "ru": "1 мая 1969 года в Нью-Йорке."
      },
      "src": {
-      "en": "Jayapatākā Swami Archives · timeline 1968–1977",
-      "ru": "Архив Джаяпатаки Свами · летопись 1968–1977 годов"
+      "en": "Jayapatākā Swami Archives",
+      "ru": "Архив Джаяпатаки Свами"
      },
      "edition": "jps-archives"
     },
@@ -107,14 +107,14 @@
       "ru": "Посвящает учеников"
      },
      "text": {
-      "en": "Since March 1978. On January 27, 2020, the disciples became fifty thousand.",
-      "ru": "С марта 1978 года. 27 января 2020 года учеников стало пятьдесят тысяч."
+      "en": "Since March 1978. There are now more than 70,000 disciples.",
+      "ru": "С марта 1978 года. Сейчас учеников более 70 000."
      },
      "src": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · January 2020",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · январь 2020 года"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      },
-     "edition": "jps-site"
+     "edition": "jps-count"
     },
     {
      "label": {
@@ -126,8 +126,8 @@
       "ru": "Руководящий совет ИСККОН с 1977 года, министерство развития общин с 1995 года, Благотворительный фонд Бхактиведанты Свами с 1977 года."
      },
      "src": {
-      "en": "ISKCON GBC resolutions · 1977, 1995 and 2026",
-      "ru": "Постановления Джи-би-си ИСККОН · 1977, 1995 и 2026 годы"
+      "en": "GBC resolutions",
+      "ru": "Постановления Джи-би-си"
      },
      "edition": "gbc-res"
     },
@@ -141,8 +141,8 @@
       "ru": "Индия, с 1978 года."
      },
      "src": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · biography",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · биография"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      },
      "edition": "jps-site"
     },
@@ -160,12 +160,12 @@
    "tiles": [
     {
      "label": {
-      "en": "Disciples by January 27, 2020",
-      "ru": "Учеников к 27 января 2020 года"
+      "en": "Disciples, January 2027",
+      "ru": "Учеников, январь 2027 года"
      },
      "value": {
-      "en": "50,000",
-      "ru": "50 000"
+      "en": "70,000+",
+      "ru": "70 000+"
      },
      "href": "#disciples",
      "wide": true,
@@ -201,8 +201,8 @@
       "ru": "Городов и святых мест"
      },
      "value": {
-      "en": "228",
-      "ru": "228"
+      "en": "229",
+      "ru": "229"
      },
      "href": "#world",
      "num": true
@@ -273,8 +273,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · biography",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · биография"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      }
     },
     {
@@ -292,8 +292,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "Jayapatākā Swami Archives · address of October 17, 2008",
-      "ru": "Архив Джаяпатаки Свами · обращение 17 октября 2008 года"
+      "en": "Jayapatākā Swami Archives, October 17, 2008",
+      "ru": "Архив Джаяпатаки Свами, 17 октября 2008 года"
      }
     },
     {
@@ -311,8 +311,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "Jayapatākā Swami Archives · timeline",
-      "ru": "Архив Джаяпатаки Свами · летопись"
+      "en": "Jayapatākā Swami Archives",
+      "ru": "Архив Джаяпатаки Свами"
      }
     },
     {
@@ -331,8 +331,8 @@
      "read": "sources",
      "cite": "j-genuine",
      "ref": {
-      "en": "Recollections of Śrīla Prabhupāda · Montreal · 1968",
-      "ru": "Воспоминания о Шриле Прабхупаде · Монреаль · 1968 год"
+      "en": "Recollections of Śrīla Prabhupāda",
+      "ru": "Воспоминания о Шриле Прабхупаде"
      }
     },
     {
@@ -351,8 +351,8 @@
      "read": "sources",
      "cite": "r-init",
      "ref": {
-      "en": "Initiation of Jayapatākā dāsa · Montreal · July 24, 1968",
-      "ru": "Запись посвящения Джаяпатаки · Монреаль · 24 июля 1968 года"
+      "en": "Bhaktivedanta VedaBase",
+      "ru": "Bhaktivedanta VedaBase"
      }
     },
     {
@@ -371,8 +371,8 @@
      "read": "sources",
      "cite": "l-canada",
      "ref": {
-      "en": "Letter to Jayapatākā · Los Angeles · January 21, 1970",
-      "ru": "Письмо Джаяпатаке · Лос-Анджелес · 21 января 1970 года"
+      "en": "Letter to Jayapatākā, January 21, 1970",
+      "ru": "Письмо Джаяпатаке, 21 января 1970 года"
      }
     },
     {
@@ -391,8 +391,8 @@
      "read": "sources",
      "cite": "l-go",
      "ref": {
-      "en": "Letter to Acyutānanda · Los Angeles · June 14, 1970",
-      "ru": "Письмо Ачьютананде · Лос-Анджелес · 14 июня 1970 года"
+      "en": "Letter to Acyutānanda, June 14, 1970",
+      "ru": "Письмо Ачьютананде, 14 июня 1970 года"
      }
     }
    ],
@@ -441,8 +441,8 @@
      "read": "sources",
      "cite": "l-future",
      "ref": {
-      "en": "Letter to Jayapatākā · Tokyo · August 26, 1970",
-      "ru": "Письмо Джаяпатаке · Токио · 26 августа 1970 года"
+      "en": "Letter to Jayapatākā, August 26, 1970",
+      "ru": "Письмо Джаяпатаке, 26 августа 1970 года"
      }
     },
     {
@@ -461,8 +461,8 @@
      "read": "sources",
      "cite": "l-sannyasa",
      "ref": {
-      "en": "Letter to Bhavānanda · Calcutta · September 9, 1970",
-      "ru": "Письмо Бхавананде · Калькутта · 9 сентября 1970 года"
+      "en": "Letter of Śrīla Prabhupāda to Bhavānanda",
+      "ru": "Письмо Шрилы Прабхупады Бхавананде"
      }
     },
     {
@@ -481,8 +481,8 @@
      "read": "sources",
      "cite": "j-develop",
      "ref": {
-      "en": "Offering to Śrīla Prabhupāda, the words of Śrīla Prabhupāda · August 31, 2011",
-      "ru": "Подношение Шриле Прабхупаде, слова Шрилы Прабхупады · 31 августа 2011 года"
+      "en": "Offering of Jayapatākā Svāmī, 2011",
+      "ru": "Подношение Джаяпатаки Свами, 2011 год"
      },
      "media": "boat",
      "cap": {
@@ -506,8 +506,8 @@
      "read": "sources",
      "cite": "l-grand",
      "ref": {
-      "en": "Letter to Jayapatākā · Bombay · December 22, 1971",
-      "ru": "Письмо Джаяпатаке · Бомбей · 22 декабря 1971 года"
+      "en": "Letter to Jayapatākā, December 22, 1971",
+      "ru": "Письмо Джаяпатаке, 22 декабря 1971 года"
      }
     },
     {
@@ -526,8 +526,8 @@
      "read": "sources",
      "cite": "l-best",
      "ref": {
-      "en": "Letter to Jayapatākā · Vṛndāvana · October 22, 1972",
-      "ru": "Письмо Джаяпатаке · Вриндаван · 22 октября 1972 года"
+      "en": "Letter to Jayapatākā",
+      "ru": "Письмо Джаяпатаке"
      }
     },
     {
@@ -546,8 +546,8 @@
      "read": "sources",
      "cite": "l-living",
      "ref": {
-      "en": "Letter to Jayapatākā · Los Angeles · January 6, 1974",
-      "ru": "Письмо Джаяпатаке · Лос-Анджелес · 6 января 1974 года"
+      "en": "Letter to Jayapatākā, January 6, 1974",
+      "ru": "Письмо Джаяпатаке, 6 января 1974 года"
      }
     },
     {
@@ -565,8 +565,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · biography",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · биография"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      }
     },
     {
@@ -585,8 +585,8 @@
      "read": "sources",
      "cite": "l-vouch",
      "ref": {
-      "en": "Certificate for Jayapatākā Svāmī · Vṛndāvana · August 24, 1975",
-      "ru": "Удостоверение Джаяпатаки Свами · Вриндаван · 24 августа 1975 года"
+      "en": "Letters of Śrīla Prabhupāda",
+      "ru": "Письма Шрилы Прабхупады"
      }
     },
     {
@@ -605,8 +605,8 @@
      "read": "sources",
      "cite": "l-help",
      "ref": {
-      "en": "Letter to Jayapatākā · Bhaktivedanta Manor · July 26, 1976",
-      "ru": "Письмо Джаяпатаке · Бхактиведанта-мэнор · 26 июля 1976 года"
+      "en": "Letter to Jayapatākā, July 26, 1976",
+      "ru": "Письмо Джаяпатаке, 26 июля 1976 года"
      }
     },
     {
@@ -625,8 +625,8 @@
      "read": "sources",
      "cite": "r-india",
      "ref": {
-      "en": "Conversation · Vṛndāvana · July 7, 1977",
-      "ru": "Беседа · Вриндаван · 7 июля 1977 года"
+      "en": "Conversation, July 7, 1977",
+      "ru": "Беседа, 7 июля 1977 года"
      }
     },
     {
@@ -645,8 +645,8 @@
      "read": "sources",
      "cite": "j-family",
      "ref": {
-      "en": "Address · Dallas · April 9, 2023",
-      "ru": "Обращение · Даллас · 9 апреля 2023 года"
+      "en": "Jayapatākā Swami Archives, April 9, 2023",
+      "ru": "Архив Джаяпатаки Свами, 9 апреля 2023 года"
      }
     }
    ],
@@ -785,8 +785,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · January 2020",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · январь 2020 года"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      }
     },
     {
@@ -804,8 +804,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · timeline of service",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · летопись служения"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      }
     },
     {
@@ -823,8 +823,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · preaching achievements",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · достижения проповеди"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      }
     },
     {
@@ -842,8 +842,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · timeline of service",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · летопись служения"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      }
     },
     {
@@ -861,8 +861,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "ISKCON GBC resolutions · 1995 and 2026",
-      "ru": "Постановления Джи-би-си ИСККОН · 1995 и 2026 годы"
+      "en": "GBC resolutions",
+      "ru": "Постановления Джи-би-си"
      }
     },
     {
@@ -880,8 +880,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "Jayapatākā Swami Archives · address of August 8, 2022",
-      "ru": "Архив Джаяпатаки Свами · обращение 8 августа 2022 года"
+      "en": "Jayapatākā Swami Archives, August 8, 2022",
+      "ru": "Архив Джаяпатаки Свами, 8 августа 2022 года"
      }
     },
     {
@@ -899,8 +899,8 @@
      },
      "read": "sources",
      "ref": {
-      "en": "ISKCON Desire Tree · “Jayapataka Swami: 50 Years of Service”",
-      "ru": "ISKCON Desire Tree · «Джаяпатака Свами: 50 лет служения»"
+      "en": "ISKCON Desire Tree",
+      "ru": "ISKCON Desire Tree"
      }
     },
     {
@@ -919,8 +919,8 @@
      "read": "sources",
      "cite": "j-breath",
      "ref": {
-      "en": "Address on the 51st anniversary of sannyāsa · Māyāpur · September 14, 2021",
-      "ru": "Речь в 51-ю годовщину санньясы · Маяпур · 14 сентября 2021 года"
+      "en": "Jayapatākā Swami Archives, September 14, 2021",
+      "ru": "Архив Джаяпатаки Свами, 14 сентября 2021 года"
      }
     },
     {
@@ -939,8 +939,8 @@
      "read": "sources",
      "cite": "n-degree",
      "ref": {
-      "en": "ISKCON Desire Tree · March 9, 2026",
-      "ru": "ISKCON Desire Tree · 9 марта 2026 года"
+      "en": "ISKCON Desire Tree",
+      "ru": "ISKCON Desire Tree"
      }
     }
    ],
@@ -963,8 +963,8 @@
    "ru": "Путешествия Джаяпатаки Свами Махараджа по миру, 1949–2026 годы"
   },
   "text": {
-   "en": "55 countries, 228 cities and holy places. The larger the dot, the more frequent the visits. A place opens on tap.",
-   "ru": "55 стран, 228 городов и святых мест. Чем больше точка, тем чаще приезды. Место открывается по нажатию."
+   "en": "55 countries, 229 cities and holy places. The larger the dot, the more frequent the visits. A place opens on tap.",
+   "ru": "55 стран, 229 городов и святых мест. Чем больше точка, тем чаще приезды. Место открывается по нажатию."
   },
   "own": {
    "tab": {
@@ -1198,8 +1198,8 @@
      },
      "url": "https://jayapatakaswamiarchives.net/20200119.html",
      "s": {
-      "en": "Madras · January 19, 2020",
-      "ru": "Мадрас · 19 января 2020 года"
+      "en": "Jayapatākā Swami Archives, January 19, 2020",
+      "ru": "Архив Джаяпатаки Свами, 19 января 2020 года"
      }
     },
     {
@@ -1213,8 +1213,8 @@
      },
      "url": "https://tovp.org/meet-the-team/",
      "s": {
-      "en": "tovp.org · the team",
-      "ru": "tovp.org · команда храма"
+      "en": "TOVP",
+      "ru": "TOVP"
      }
     },
     {
@@ -1228,8 +1228,8 @@
      },
      "url": "https://www.jayapatakaswami.com/question/question-we-are-very-much-excited-about-the-opening-of-the-pujari-floor-in-the-tovp-and-we-know-that-you-have-taken-responsibility-of-the-west-wing-exhibits-of-vedic-planetarium-it-will-exhibit-the/",
      "s": {
-      "en": "The official site · answer about the museum",
-      "ru": "Официальный сайт · ответ о музее"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      }
     }
    ],
@@ -1369,8 +1369,8 @@
    "ru": "Ученики Джаяпатаки Свами Махараджа"
   },
   "text": {
-   "en": "Śrīla Prabhupāda asked for fifty thousand. The number was reached on January 27, 2020, in Thakurgaon, where 919 people were initiated in one day.",
-   "ru": "Шрила Прабхупада просил о пятидесяти тысячах. Это число исполнилось 27 января 2020 года в Тхакургаоне, где за день посвящение получили 919 человек."
+   "en": "Śrīla Prabhupāda asked for fifty thousand. By January 2027 there are more than 70,000 disciples.",
+   "ru": "Шрила Прабхупада просил о пятидесяти тысячах. К январю 2027 года учеников более 70 000."
   },
   "cites": [
    "j-50000",
@@ -1406,8 +1406,8 @@
     ],
     [
      {
-      "en": "January 27, 2020",
-      "ru": "27 января 2020"
+      "en": "January 27, 2020, Thakurgaon, 919 initiations in a day",
+      "ru": "27 января 2020, Тхакургаон, 919 посвящений за день"
      },
      {
       "en": "50,000",
@@ -1417,8 +1417,8 @@
     ],
     [
      {
-      "en": "December 2026",
-      "ru": "декабрь 2026"
+      "en": "January 2027",
+      "ru": "январь 2027"
      },
      {
       "en": "More than 70,000",
@@ -1427,6 +1427,10 @@
      1
     ]
    ],
+   "src": {
+    "en": "Jayapatākā Svāmī, official site",
+    "ru": "Джаяпатака Свами, официальный сайт"
+   },
    "inits": {
     "en": "Initiations by year in the record of the archive",
     "ru": "Посвящения по годам в летописи архива"
@@ -2200,8 +2204,8 @@
     },
     {
      "book": {
-      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja",
-      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа"
+      "en": "Jayapatākā Svāmī, official site",
+      "ru": "Джаяпатака Свами, официальный сайт"
      },
      "by": {
       "en": "The office of H.H. Jayapatākā Svāmī Mahārāja",
