@@ -14,7 +14,7 @@
  *
  * Только инлайн-SVG и токены приложения (без сторонних зависимостей).
  */
-import { tx, foreign, LIB } from "./i18n";
+import { tx, foreign, LIB, LANG } from "./i18n";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useFavorites, removeFavorite, repairFavoriteHref, type FavItem } from "./cardActions";
 import { useNotes, requestNote, requestOpenNote, bookNoteRef, bookNotesByRef, type Note } from "./notes";
@@ -235,6 +235,20 @@ function searchTextFor(it: FavItem): string {
 /* ── ведущая плитка строки ── */
 function Tile({ it, sref }: { it: FavItem; sref: ScriptureRef | null }) {
   const cat = catOf(it.type);
+  // §7 (2.01): neutral library tiles; N083 keeps the monogram, not the category color.
+  if (LIB) {
+    const work = it.id.split("/")[0], book = BOOKS[work];
+    // Only the same three canonical monograms already used in Russian; no invented initials.
+    const monogram = book && (sref || cat === "book")
+      ? LANG === "en" ? ({ bg: "BG", cc: "CC", sb: "SB" } as Record<string, string>)[work] ?? "" : sref?.abbr || book.abbr || ""
+      : "";
+    return (
+      <span style={{ flexShrink: 0, width: 46, height: 46, borderRadius: 12, display: "grid", placeItems: "center", color: INK, background: "rgba(255,255,255,.08)" }}>
+        {monogram ? <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1,
+          fontSize: monogram.length > 2 ? "var(--text-subhead)" : "var(--text-callout)", fontVariantNumeric: "tabular-nums" }}>{monogram}</span> : <CatIcon cat={cat} size={23} />}
+      </span>
+    );
+  }
   const accent = CAT_META[cat].accent;
   if (cat === "book") {
     const initial = (titleFor(it).trim()[0] || tx("К")).toUpperCase();
