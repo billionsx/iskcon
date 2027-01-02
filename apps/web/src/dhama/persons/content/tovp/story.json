@@ -288,7 +288,8 @@
         "en": "In Navadvīpa, at ten o’clock on a dark night, Śrīla Bhaktivinoda Ṭhākura saw from a roof a light on the other bank. There the place of the appearance of Gaurāṅga Mahāprabhu was found.",
         "ru": "В Навадвипе, в десять часов тёмной ночи, Шрила Бхактивинода Тхакур увидел с крыши свет на другом берегу. Там было найдено место явления Гауранги Махапрабху."
        },
-       "cite": "bvt1887"
+       "cite": "bvt1887",
+       "href": "/acharya-books/works/svalikhita-jivani"
       },
       {
        "year": "1891",
@@ -1581,10 +1582,6 @@
    "ru": "В храм, пока он строится, входят с проводником: с 10:00 до 12:30 и с 16:00 до 17:30."
   },
   "own": {
-   "tab": {
-    "en": "Place",
-    "ru": "Место"
-   },
    "ref": {
     "en": "ISKCON Mayapur · 24 September 2026",
     "ru": "ISKCON Mayapur · 24 сентября 2026 года"
@@ -1731,6 +1728,64 @@
     "ru": "TOVP · отделы строительства и планетария · 26 октября 2024 года"
    },
    "url": "https://tovp.org/meet-the-team/construction-department/"
+  }
+ },
+ {
+  "id": "archive",
+  "block": "pl-tv-archive",
+  "chapter": {
+   "en": "Archive",
+   "ru": "Архив"
+  },
+  "title": {
+   "en": "Films, the voice of Śrīla Prabhupāda, books and drawings",
+   "ru": "Съёмки, голос Шрилы Прабхупады, книги и чертежи"
+  },
+  "own": {
+   "tab": {
+    "en": "Archive",
+    "ru": "Архив"
+   },
+   "whole": {
+    "all": {
+     "en": "The whole archive",
+     "ru": "Весь архив"
+    },
+    "find": {
+     "en": "Search the archive",
+     "ru": "Найти в архиве"
+    },
+    "none": {
+     "en": "Not in the archive",
+     "ru": "В архиве этого нет"
+    },
+    "by": [
+     {
+      "en": "Films",
+      "ru": "Видео"
+     },
+     {
+      "en": "The voice of Śrīla Prabhupāda",
+      "ru": "Голос Шрилы Прабхупады"
+     },
+     {
+      "en": "Books and booklets",
+      "ru": "Книги и буклеты"
+     },
+     {
+      "en": "Drawings and plans",
+      "ru": "Рисунки и чертежи"
+     },
+     {
+      "en": "Reports and documents",
+      "ru": "Отчёты и документы"
+     },
+     {
+      "en": "Photo collections",
+      "ru": "Собрания снимков"
+     }
+    ]
+   }
   }
  },
  {
