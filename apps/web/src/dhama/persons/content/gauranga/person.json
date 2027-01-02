@@ -13,7 +13,39 @@
   ]
  },
  "Б8": {
-  "see": "Т1"
+  "items": [
+   {
+    "see": "Б1",
+    "src": [
+     "a1.5"
+    ]
+   },
+   {
+    "see": "Т1",
+    "src": [
+     "a1.4",
+     "a3.19"
+    ]
+   },
+   {
+    "see": "В3",
+    "src": [
+     "a1.6"
+    ]
+   },
+   {
+    "event": "gauranga-ramananda",
+    "src": [
+     "m8.282"
+    ]
+   },
+   {
+    "event": "gauranga-ratha",
+    "src": [
+     "m13.51-53"
+    ]
+   }
+  ]
  },
  "Ж5": {
   "see": "Т1"
@@ -292,7 +324,9 @@
   "src": [
    "a13.9",
    "tlc.76"
-  ]
+  ],
+  "status": "не найдено",
+  "detail": "В источнике год, не титхи."
  },
  "П1": {
   "v": {
@@ -340,7 +374,8 @@
   "v": "Изложения привязаны к ключам книги. Дхама — только открытая страница Шрилы Рамананды Рая."
  },
  "Д1": {
-  "v": "Страница самой личности"
+  "status": "не относится",
+  "v": "Сама личность страницы"
  },
  "К1": {
   "file": "sources.json"
@@ -383,13 +418,15 @@
   "file": "record.json"
  },
  "С3": {
-  "status": "awaiting-original"
+  "status": "не найдено",
+  "needs": "Подтверждение файла и прав владельца Дхамы"
  },
  "Н1": {
-  "status": "awaiting-original"
+  "status": "не найдено",
+  "needs": "Подтверждение файла и прав владельца Дхамы"
  },
  "Н2": {
-  "status": "not-applicable"
+  "status": "не относится"
  },
  "Н3": {
   "candidates": [
@@ -494,147 +531,147 @@
   ]
  },
  "А6": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Б5": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Б7": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "В4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "В5": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "В6": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "В7": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "В8": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "В9": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Д4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Д6": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Д9": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Д10": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Е1": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Е2": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Е5": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Ж4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "З1": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "З3": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "З4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "З6": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "З7": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "З8": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "И1": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "И2": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "И4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "И5": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "И6": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "К2": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "К3": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Л4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Л5": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Л7": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Л9": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "М3": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Н4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Н5": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Н6": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "Н7": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "О2": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "О3": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "О4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "О5": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "О6": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "П2": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "П4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "С4": {
-  "status": "not-verified"
+  "status": "не найдено"
  },
  "С5": {
-  "status": "not-verified"
+  "status": "не найдено"
  }
 }
