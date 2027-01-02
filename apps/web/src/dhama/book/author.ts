@@ -30,6 +30,15 @@ function authorWords(text: string, l: Lang): string {
   return out;
 }
 const channel = "https://t.me/anudasa";
+/** Ссылка у вайшнава названа тем, что откроется, а не одним годом (закон 16.4). */
+const MET: Record<Lang, string> = { en: "First meeting", ru: "Первая встреча", hi: "प्रथम भेंट", bn: "প্রথম সাক্ষাৎ" };
+const WHAT: Record<string, Record<Lang, string>> = {
+  guru: MET, ananda: { en: "Meeting at Rādhā Kuṇḍa", ru: "Встреча у Радха Кунды", hi: "राधा कुण्ड पर भेंट", bn: "রাধাকুণ্ডে সাক্ষাৎ" },
+  audarya: { en: "Lectures", ru: "Лекции", hi: "प्रवचन", bn: "প্রবচন" }, vraja: { en: "The course in Kyiv", ru: "Курс в Киеве", hi: "कीव में पाठ्यक्रम", bn: "কিয়েভে পাঠক্রম" },
+  jisnu: { en: "The instruction to write", ru: "Наставление писать", hi: "लिखने का निर्देश", bn: "লেখার নির্দেশ" }, pavana: { en: "The āśrama", ru: "Ашрам", hi: "आश्रम", bn: "আশ্রম" },
+  vamana: { en: "The Deity of Kṛṣṇa", ru: "Божество Кришны", hi: "कृष्ण का श्रीविग्रह", bn: "কৃষ্ণের শ্রীবিগ্রহ" }, sulocana: { en: "Years in Vṛndāvana", ru: "Годы Вриндавана", hi: "वृन्दावन के वर्ष", bn: "বৃন্দাবনের বছরগুলি" },
+  dhanurdhara: { en: "The account of Mahābhāva Dhāma", ru: "Рассказ о Махабхава Дхаме", hi: "महाभाव धाम का वृत्तान्त", bn: "মহাভাব ধামের বিবরণ" },
+};
 const visit = "https://wavesofdevotion.com/2025/03/31/monday-morning-greetings-2025-14-mahabhava-dhama/";
 export function authorPage(l: Lang, css: string, js: string) {
   const txt = (a: Record<Lang, string>) => esc(a[l]);
@@ -44,7 +53,7 @@ export function authorPage(l: Lang, css: string, js: string) {
   const people = data.people.map(x => {
     const story = data.company.find(c => c.id === x.id)!;
     const year = ({ guru: 2008, audarya: 2007, vraja: 2008, jisnu: 2008, pavana: 2010, vamana: 2014, sulocana: 2014, ananda: 2014, dhanurdhara: 2025 } as Record<string, number>)[x.id];
-    return `<li id="person-${x.id}"><h3 class="t-sub">${words(x.text)}</h3><p>${words(story.text)}</p>${link(x.id === "dhanurdhara" ? visit : "#y" + year, String(year))}</li>`;
+    return `<li id="person-${x.id}"><h3 class="t-sub">${words(x.text)}</h3><p>${words(story.text)}</p>${link(x.id === "dhanurdhara" ? visit : "#y" + year, esc(WHAT[x.id][l] + ", " + year))}</li>`;
   }).join("");
   const years = (data.years as { id: number | string; to?: number; label?: Record<Lang, string>; text: Record<Lang, string>; also?: Record<Lang, string>[] }[]).map(x => {
     const refs: Record<string, string> = { 2007: "#person-audarya", 2008: channel + "/678", 2009: "#person-guru", 2010: "#person-pavana", 2011: "#book-2011", 2014: "#book-2014", 2016: "#notes", 2017: channel + "/646", 2019: "#person-ananda", 2025: visit, 2026: channel + "/1027" };
