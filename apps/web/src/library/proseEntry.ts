@@ -4,10 +4,10 @@ import { libraryReadingNamespace, readingEdition } from "./readingScope";
 import { rememberNavState } from "../nav";
 
 type ProseEntry = { v: 2; scope: string; token: string; work: string; chapter: string; href: string; lang: string; rev: string; width: number; height: number; scrollHeight: number; top: number; frac: number; block: string | null; within: number };
-type EntryKind = "prose" | "chapter";
-const stateKey = (kind: EntryKind) => kind === "prose" ? "libProsePositionV2" : "libVerseChapterPositionV2";
-const selector = (kind: EntryKind) => kind === "prose" ? ".rd-prose .rd-blocks [data-b]" : "[data-vref]";
-const rowKey = (kind: EntryKind, row?: HTMLElement) => kind === "prose" ? row?.dataset.b : row?.dataset.vref;
+type EntryKind = "prose" | "chapter" | "verse";
+const stateKey = (kind: EntryKind) => kind === "prose" ? "libProsePositionV2" : kind === "chapter" ? "libVerseChapterPositionV2" : "libVersePositionV2";
+const selector = (kind: EntryKind) => kind === "prose" ? ".rd-prose .rd-blocks [data-b]" : kind === "chapter" ? "[data-vref]" : "#purport .rd-blocks [data-b]";
+const rowKey = (kind: EntryKind, row?: HTMLElement) => kind === "chapter" ? row?.dataset.vref : row?.dataset.b;
 const entries = new Map<string, ProseEntry>();
 let serial = 0;
 const lineOffset = 24;
@@ -19,11 +19,11 @@ function valid(value: unknown, work: string, chapter: string, href: string, rev:
   const a = value as ProseEntry | null;
   return !!a && a.v === 2 && a.scope === libraryReadingNamespace() && typeof a.token === "string" && !!a.token && a.work === work && a.chapter === chapter && a.href === href && a.lang === LANG && a.rev === rev &&
     finite(a.width) && a.width > 0 && finite(a.height) && a.height > 0 && finite(a.scrollHeight) && a.scrollHeight >= a.height && finite(a.top) && a.top >= 0 && finite(a.frac) && a.frac >= 0 && a.frac <= 1 &&
-    (a.block === null || typeof a.block === "string" && (kind === "prose" ? /^\d+$/.test(a.block) : !!a.block && a.block.length <= 128)) && finite(a.within) && a.within >= 0 && a.within <= 1;
+    (a.block === null || typeof a.block === "string" && (kind !== "chapter" ? /^\d+$/.test(a.block) : !!a.block && a.block.length <= 128)) && finite(a.within) && a.within >= 0 && a.within <= 1;
 }
 /** Browser Back/Forward is a particular entry, distinct from the book's overall last-read location. No text is retained. */
 function loadEntry(kind: EntryKind, work: string, chapter: string, href: string): ProseEntry | null {
-  if (!LIB || !current(href)) return null;
+  if (!LIB || !current(href) || (kind === "verse" && window.location.hash)) return null;
   const rev = readingEdition(work), stored = window.history.state?.[stateKey(kind)];
   if (!rev || !valid(stored, work, chapter, href, rev, kind)) return null;
   const newer = entries.get(stored.token);
@@ -58,7 +58,7 @@ function useEntryPosition(kind: EntryKind, o: EntryPositionOptions): void {
     if (!LIB || !ready || !box || !rev || !scope) return;
     let latest: ProseEntry | null = null, lastWrite = 0, timer = 0, lastSerialized = "", token: string | null = null, appIndex: number | null = null;
     const sample = () => {
-      if (scope !== libraryReadingNamespace() || !restored.current || !current(href) || (kind === "prose" ? box.dataset.proseChapter : box.dataset.verseChapter) !== chapter || (layoutReady.current && !layoutReady.current()) || !box.clientHeight || !box.clientWidth) return;
+      if (scope !== libraryReadingNamespace() || !restored.current || !current(href) || (kind === "prose" ? box.dataset.proseChapter : kind === "chapter" ? box.dataset.verseChapter : box.dataset.verseRef) !== chapter || (kind === "verse" && window.location.hash) || (layoutReady.current && !layoutReady.current()) || !box.clientHeight || !box.clientWidth) return;
       const stored = window.history.state?.[stateKey(kind)];
       appIndex = Number.isSafeInteger(window.history.state?.appIdx) ? window.history.state.appIdx : null;
       if (valid(stored, work, chapter, href, rev, kind)) token = stored.token;
@@ -70,7 +70,7 @@ function useEntryPosition(kind: EntryKind, o: EntryPositionOptions): void {
     };
     const flush = () => {
       window.clearTimeout(timer); timer = 0;
-      if (scope !== libraryReadingNamespace() || !latest || !current(href) || (appIndex !== null && window.history.state?.appIdx !== appIndex)) return;
+      if (scope !== libraryReadingNamespace() || !latest || !current(href) || (kind === "verse" && window.location.hash) || (appIndex !== null && window.history.state?.appIdx !== appIndex)) return;
       const stored = window.history.state?.[stateKey(kind)];
       if (valid(stored, work, chapter, href, rev, kind) && stored.token !== latest.token) return;
       const raw = JSON.stringify(latest);
@@ -94,3 +94,8 @@ export const useProseEntryPosition = (o: EntryPositionOptions) => useEntryPositi
 export const loadVerseChapterEntry = (work: string, chapter: string, href: string) => loadEntry("chapter", work, chapter, href);
 export const restoreVerseChapterEntry = (node: HTMLElement, saved: ProseEntry) => restoreEntry("chapter", node, saved);
 export const useVerseChapterEntryPosition = (o: EntryPositionOptions) => useEntryPosition("chapter", o);
+
+/** Verse history uses the same exact edition and active-entry guards as chapters. Explicit hash targets retain their existing behavior. */
+export const loadVerseEntry = (work: string, ref: string, href: string) => loadEntry("verse", work, ref, href);
+export const restoreVerseEntry = (node: HTMLElement, saved: ProseEntry) => restoreEntry("verse", node, saved);
+export const useVerseEntryPosition = (o: EntryPositionOptions) => useEntryPosition("verse", o);
