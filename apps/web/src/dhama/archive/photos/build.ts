@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { url as siteURL } from "../../../routes";
 import { at, twins } from "../../langs";
-import { globalBar, localBar, nextBar, footBar, type Menu } from "../../menu/menu";
+import { globalBar, localBar, footBar, type Menu } from "../../menu/menu";
 import { PHOTOS } from "./address";
 import { publishedCatalogue, validatePendingCT08, type Photo, type ArchiveGroup } from "./catalogue";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -35,7 +35,7 @@ export function render(l: "en" | "ru", css: string, js: string, theme: string, c
 <p id="ph-caption">${esc(first.place)} · ${first.date}</p>
 <p class="ph-credit"><a href="${esc(batch[0].source)}" target="_blank" rel="noopener" class="ph-source" title="${u.source}">${esc(first.author)} ↗︎</a> · <a href="https://yoga.krishna.com/sp/_index.pdf" target="_blank" rel="noopener" title="Archives Photo Scanning - LOG" class="ph-journal">${u.rights}</a></p>
 <p class="ph-counter" aria-live="polite" aria-atomic="true"><span></span> · <a href="/media/sp-archive/o/${batch[0].id}.jpg" target="_blank" rel="noopener" class="ph-original" title="${u.original}"></a></p>
-</div></dialog></main>${nextBar(menu)}${footBar(menu)}<script id="ph-data" type="application/json">${JSON.stringify({photos:batch,u,groups:localGroups,multi}).replace(/</g,"\\u003c")}</script><script src="${js}" defer></script></body></html>`;
+</div></dialog></main>${footBar(menu)}<script id="ph-data" type="application/json">${JSON.stringify({photos:batch,u,groups:localGroups,multi}).replace(/</g,"\\u003c")}</script><script src="${js}" defer></script></body></html>`;
 }
 export function build(root:string,out:string|null) {
  validatePendingCT08();publishedCatalogue();
