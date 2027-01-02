@@ -166,4 +166,4 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #bars button, #at ul button, .g li button { min-width: 44px; min-height: 46px; }
 #list nav a { min-width: 44px; min-height: 44px; justify-content: center; }
 /* Keep all thirteen year columns within the narrow iPad content width. */
-@media (min-width: 735px) and (max-width: 763px) { #bars { column-gap: var(--sp-1); } }
+@media (min-width: 735px) and (max-width: 833px) { #bars { column-gap: clamp(var(--sp-1), calc(14vw - 99px), var(--sp-2)); } }
