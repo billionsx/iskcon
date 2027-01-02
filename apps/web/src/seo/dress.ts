@@ -16,7 +16,7 @@ import { twinsOf, type Hint } from "./policy";
 import verification from "./verification.json";
 
 type Ld = Record<string, unknown>;
-interface Seen { title: string; about: string; image: string }
+interface Seen { title: string; about: string; image: string; heading: string }
 const abs = (p: string) => canonicalUrl(p.split("/").map((x) => encodeURIComponent(decodeURIComponent(x))).join("/"));
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const un = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -57,11 +57,11 @@ function subject(path: string, l: Lang, s: Seen): Ld | null {
     return { "@type": sitePage(h.slug)?.under === "lineage" ? "Person" : "Thing", name: h.name[hit.lang], alternateName: names, image: s.image, url: abs(path), description: s.about };
   }
   if (path === join(l, "/dasa")) return { "@type": "Person", name: "dāsa", url: abs(path), description: s.about };
-  if (path.startsWith(join(l, "/dasa/")) && bookAt(path)?.page) return { "@type": "Article", author: person("dāsa"), url: abs(path), description: s.about };
+  if (path.startsWith(join(l, "/dasa/")) && bookAt(path)?.page) return { "@type": "Article", author: person("dāsa", "dasa", l), url: abs(path), description: s.about };
   if (path === join(l, "/s-class")) return { "@type": "Book", name: "В рай на S-class’e", inLanguage: "ru", datePublished: "2016", isbn: "978-5-906871-32-9", image: s.image, url: abs(path), author: [person("Олег Калашников"), person("Евгений Иванов")], publisher: { "@type": "Organization", name: "Перо" } };
   const book = bookAt(path); if (book?.page) {
     const at = canonicalUrl(`${bookFiles(book.lang!)}/GAURANGA`);
-    return { "@type": "Book", "@id": abs(join(l, "/gauranga-book")) + "#book", name: BOOK_NAME[book.lang!], author: person("dāsa"), inLanguage: LANGS[l].tag, bookFormat: "https://schema.org/EBook", isAccessibleForFree: true, image: s.image, url: abs(join(l, "/gauranga-book")), encoding: [["epub", "application/epub+zip"], ["pdf", "application/pdf"]].map(([x, t]) => ({ "@type": "MediaObject", contentUrl: `${at}.${x}`, encodingFormat: t })) };
+    return { "@type": "Book", "@id": abs(join(l, "/gauranga-book")) + "#book", name: BOOK_NAME[book.lang!], author: person("dāsa", l === "en" || l === "ru" ? "dasa" : undefined, l), inLanguage: LANGS[l].tag, bookFormat: "https://schema.org/EBook", isAccessibleForFree: true, image: s.image, url: abs(join(l, "/gauranga-book")), encoding: [["epub", "application/epub+zip"], ["pdf", "application/pdf"]].map(([x, t]) => ({ "@type": "MediaObject", contentUrl: `${at}.${x}`, encodingFormat: t })) };
   }
   const w = worksAt(path)?.page, one = w?.id ? WORKS.find((x) => x.id === w.id) : undefined; if (one && w) {
     const own = w.lang, up = one.in ? WORKS.find((x) => x.id === one.in) : undefined, who = ACHARYAS[one.by], kind = KINDS.find((x) => x[0] === one.kind)!;
@@ -77,6 +77,7 @@ function graph(path: string, s: Seen, way0?: Hint["way"]): Ld {
   const page: Ld = { "@type": many ? "CollectionPage" : "WebPage", "@id": url + "#page", url, name, description: s.about, inLanguage: t.tag, isPartOf: { "@id": SITE }, ...(s.image ? { primaryImageOfPage: { "@type": "ImageObject", url: s.image } } : {}) };
   if (bare === "/") { page.about = { "@id": ORG }; list.push(site, org, page); return { "@context": "https://schema.org", "@graph": list }; }
   const way: [string, string][] = [[DHAMA_NAME, "/"], ...(way0 ?? road(bare, l, s.title))];
+  if (!way0 && bare.startsWith("/dasa/") && bookAt(path)?.page && s.heading) way[way.length - 1] = [s.heading, bare];
   page.breadcrumb = { "@id": url + "#way" }; if (what) page.mainEntity = what;
   list.push({ "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, url: SITE_URL }, page, { "@type": "BreadcrumbList", "@id": url + "#way", itemListElement: way.map(([n, b], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: abs(join(l, b)) })) });
   return { "@context": "https://schema.org", "@graph": list };
@@ -85,14 +86,14 @@ function graph(path: string, s: Seen, way0?: Hint["way"]): Ld {
 /** Ставит шапку на страницу по её адресу. hint — что о своём месте знает библиотека. */
 export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
   type Handler = Parameters<HTMLRewriter["on"]>[1];
-  const seen: Seen = { title: "", about: "", image: "" }, twins = hint.twins ?? twinsOf(path), first = twins.en ?? Object.values(twins)[0], drop: Handler = { element(el) { el.remove(); } };
+  const seen: Seen = { title: "", about: "", image: "", heading: "" }, twins = hint.twins ?? twinsOf(path), first = twins.en ?? Object.values(twins)[0], drop: Handler = { element(el) { el.remove(); } };
   // Сохраняем редакторское описание обложки на RU/EN странице книги.
   const keepImageAlt = path === "/s-class" || path === "/ru/s-class";
   let imageAltKept = false;
   const { t } = split(path), ogs = Object.keys(twins).map((x) => ALL_LANGS.map(tongueOf).find((y) => y.tag === x)!.og), take = (k: keyof Seen): Handler => ({ element(el) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
   if (path === "/") for (const name of checks) look.on(`meta[name="${name}"]`, drop);
   look.on("head > title", { text(x: { text: string }) { seen.title += x.text; } })
-    .on('meta[name="description"]', take("about")).on('meta[property="og:image"]', take("image"))
+    .on('meta[name="description"]', take("about")).on('meta[property="og:image"]', take("image")).on('meta[property="og:title"]', take("heading"))
     .on('link[rel="canonical"]', drop).on("link[hreflang]", drop).on('meta[property^="og:locale"]', drop).on('meta[property^="og:image:"]', { element(el) {
       if (keepImageAlt && !imageAltKept && el.getAttribute("property") === "og:image:alt" && el.getAttribute("content")?.trim()) { imageAltKept = true; return; }
       el.remove();
