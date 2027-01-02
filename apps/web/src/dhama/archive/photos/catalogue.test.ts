@@ -7,7 +7,7 @@ validatePendingCT08();
 const root=import.meta.dirname;
 const production=publishedCatalogue();
 assert.equal(production.photos.length,418);
-assert.equal(production.photos[0].id,"ct14-001");assert.equal(production.photos[215]?.id,"ct14-216");assert.equal(production.photos.at(-1)?.id,"ct08-208");
+assert.equal(production.photos[0].id,"ct14-001");assert.equal(production.photos[215]?.id,"ct14-216");assert.equal(production.photos[production.photos.length-1]?.id,"ct08-208");
 assert.equal(CT08_CATALOGUE.records.length,202);
 const ct08Fixture:ArchiveGroup=CT08;
 const multi=compileCatalogue([CT14,ct08Fixture]),legacy=compileCatalogue([CT14]);

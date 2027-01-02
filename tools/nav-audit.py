@@ -1208,7 +1208,7 @@ def check_n080():
             bad.append(("EventCard.tsx", "Н080: пропала единая точка перехода goEvent — тап события обязан идти через неё"))
         if "export function eventTarget(" not in ec:
             bad.append(("EventCard.tsx", "Н080: пропал eventTarget — без него goEvent не различит личность/экадаши"))
-        if ec.count("goEvent(e, onOpenEntity)") < 2:
+        if len(re.findall(r"goEvent\(e, onOpenEntity[,)]", ec)) < 2:   # третий довод (точный Экадаши из календаря) цель не меняет
             bad.append(("EventCard.tsx", "Н080: обе линзы карточки (list + feed) обязаны звать goEvent(e, onOpenEntity) по тапу — иначе одна линза откроет не то"))
     else:
         bad.append(("EventCard.tsx", "Н080: единый модуль события EventCard.tsx отсутствует"))
