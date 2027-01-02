@@ -6,7 +6,7 @@ import { readRolls, readCaptions, captionFact, type Caption } from "./catalogue"
 const root=import.meta.dirname,rolls=readRolls(root),original=JSON.parse(readFileSync(join(root,"captions.json"),"utf8")) as Caption[],temp=mkdtempSync(join(tmpdir(),"caption-check-"));
 try{
  const check=(rows:Caption[])=>{writeFileSync(join(temp,"captions.json"),JSON.stringify(rows));return readCaptions(temp,rolls);};
- assert.equal(Object.keys(check(original)).length,124);
+ assert.equal(Object.keys(check(original)).length,166);
  assert.throws(()=>check([...original,original[0]]),/Invalid caption/);
  assert.throws(()=>check([{...original[0],id:"ct01-999"}]),/Invalid caption/);
  assert.throws(()=>check([{...original[0],source:original[1].source}]),/Caption source mismatch/);
