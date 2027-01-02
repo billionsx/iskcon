@@ -275,8 +275,11 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
   .lf-days > li { display: grid; grid-template-columns: 180px 1fr; column-gap: var(--sp-5); } .lf-days p:first-child { margin-top: 0; }
   .lf-all section { display: grid; grid-template-columns: 180px 1fr; } .lf-all section { border-top: .5px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-5); } .lf-all li:last-child { border: 0; }
   .lf-next { text-align: center; }
-  .lf-months button { padding: 0 var(--sp-3); }
-  .lf-months { gap: var(--sp-1); margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; justify-content: center; }
+}
+/* MacBook: «Весь год» и двенадцать месяцев стоят одной строкой; на iPad и iPhone та же строка листается вбок. */
+@media (min-width: 1069px) {
+  .lf-months { gap: var(--sp-1); margin-inline: 0; padding-inline: 0; overflow: visible; justify-content: center; }
+  .lf-months button { padding: 0 var(--sp-2); }
 }
 
 /* Вход в фотоархив: три снимка в ряд, на iPhone один под другим; подпись под снимком, ниже вход на страницу архива. */
