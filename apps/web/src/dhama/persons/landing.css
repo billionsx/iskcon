@@ -675,7 +675,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 }
 
 /* ── Хронология (kit.ts: dates, datesShort) ── образец: вопросы apple.com/apple-music (строка периода), архив apple.com/newsroom (дата серым 14/18 600), таблица характеристик iPhone (две колонки с iPad) */
-.pl-dates { margin-top: var(--sp-content); }
+.pl-dates { margin-top: var(--sp-content); text-align: left; }
 .pl-dates > details:not(.pl-rest) { border-top: 1px solid var(--line); } .pl-dates > details:not(.pl-rest):last-child { border-bottom: 1px solid var(--line); }
 .pl-dates summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-4); padding: var(--sp-row) 0; } .pl-dates summary::-webkit-details-marker { display: none; }
 .pl-dates summary b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-variant-numeric: tabular-nums; }
@@ -880,7 +880,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 
 /* ── Карта мира и карта мест ── образца на apple.com нет: области выбираются капсулами, как в меню глав; точка открывает окно места, внизу ползунок лет */
 .pl-world { margin-top: var(--sp-content); } .pl-world > .pl-chips { flex-wrap: nowrap; margin-inline: 0; padding: 0 var(--side) var(--sp-5); }
-.pl-globe { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; touch-action: pan-y; } .pl-world.near .pl-globe { aspect-ratio: auto; max-height: 76svh; }
+.pl-globe { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; touch-action: pan-y; } .pl-world.near .pl-globe { aspect-ratio: auto; max-height: 76svh; margin-inline: auto; -webkit-mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 60%, transparent 100%); }
 .pl-spots circle { fill: var(--gold); fill-opacity: .82; stroke: #000; stroke-width: .5px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity .35s; } .pl-spots circle:hover { fill-opacity: 1; } .pl-spots circle.off { fill-opacity: 0; stroke-opacity: 0; pointer-events: none; }
 .pl-way { fill: none; stroke: var(--ink); stroke-opacity: .55; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .pl-spot-names text { font-family: var(--text); font-weight: 600; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); fill: var(--ink); text-anchor: start; paint-order: stroke; stroke: #000; stroke-width: 3px; stroke-opacity: .8; vector-effect: non-scaling-stroke; pointer-events: none; } .pl-spot-names text[hidden] { display: none; }
