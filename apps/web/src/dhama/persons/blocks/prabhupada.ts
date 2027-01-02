@@ -5,6 +5,7 @@
  * Вся жизнь по дням лежит в content/prabhupada/life/<год>.json, её собирает tools/dhama/life/build_life.py из общей хронологии.
  */
 import photoUI from "./photos-ui.json";
+import placesData from "../places.json";
 import catalog from "../../../library/catalog.json";
 import ready from "../../../library/ready.json";
 import { createHash } from "node:crypto";
@@ -16,7 +17,10 @@ import { sitePage } from "../../pages";
 import { typeset } from "../../type";
 import { at, cited, closed, indic, langsOf, MONTHS, near, opening } from "../../langs";
 
-interface Row { label?: Words; text: Words; n?: Words }
+interface Row { label?: Words; text: Words; n?: Words; /** place: запись места в ../places.json; название места в строке открывает её окно (В26, В71). */ place?: string }
+const PLACES = placesData as unknown as Record<string, { name: Words }>;
+/** Строка с местом: название места из записи становится ссылкой на окно места, остальное стоит как было. */
+const placed = (c: Ctx, r: Row) => { const t = w(c, r.label), n = r.place && PLACES[r.place]?.name[c.lang] ? set(PLACES[r.place].name[c.lang], c.lang) : ""; return n && t.includes(n) ? t.replace(n, `<a class="pl-nm pl-place" href="#${r.place}" data-place="${r.place}" aria-haspopup="dialog">${n}</a>`) : t; };
 const own = <T,>(o: Record<string, unknown> | undefined, k: string) => o?.[k] as T;
 /** Книга из каталога библиотеки сайта: открытая (id, slug, group) или та, что ждёт текста (life: вышла при Шриле Прабхупаде или после). */
 interface Tome { id?: string; slug?: string; group?: string; life?: boolean; title: Record<"en" | "ru", string>; year?: string | Record<"en" | "ru", string> }
@@ -68,7 +72,7 @@ export const blocks: Record<string, Block> = {
   /** Двенадцать лет спустя: каждое число во всю ширину, следующая строка мельче. */
   "sp-twelve": (c, s) => `<div class="sp-ledger"><h2 class="head">${w(c, s.title)}</h2><dl>${own<Row[]>(s.own, "rows").map((r) => `<div style="--n:${r.n![c.lang].length}"><dt>${set(r.n![c.lang], c.lang)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
   /** До корабля: счёт идёт его возрастом. */
-  "sp-ages": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-road">${own<Row[]>(s.own, "rows").map((r) => `<li><p class="sp-age"><b>${r.n![c.lang]}</b><span>${c.lang === "ru" && /[^1][2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}</span></p><div><h3>${w(c, r.label)}</h3><p>${w(c, r.text)}</p></div></li>`).join("")}</ol>${go(c, "movement", own<Words>(s.own, "go"))}`,
+  "sp-ages": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-road">${own<Row[]>(s.own, "rows").map((r) => `<li><p class="sp-age"><b>${r.n![c.lang]}</b><span>${c.lang === "ru" && /[^1][2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}</span></p><div><h3>${placed(c, r)}</h3><p>${w(c, r.text)}</p></div></li>`).join("")}</ol>${go(c, "movement", own<Words>(s.own, "go"))}`,
   /** Фильм: рассвет в океане стоит кадром и тихо движется, нажатие открывает проигрыватель. data-best берёт prabhupada.client.js, если экран и браузер его тянут. */
   "sp-film": (c, s) => {
     const f = own<Record<Lang, string>>(s.own, "files")[c.lang], play = own<Words>(s.own, "play"), m = c.p.media[s.clip!];
@@ -96,7 +100,7 @@ export const blocks: Record<string, Block> = {
       return `<li><b>${on ? `<a class="pl-nm" href="${at(on, `prabhupada-books/${b.slug}`)}"${on !== l ? ` hreflang="en"` : ""}>${t}</a>` : t}${on && on !== l ? ` <small>${w(c, only)}</small>` : ""}</b>${y ? `<span>${set(y, c.lang)}</span>` : ""}</li>`; };
     const groups = catalog.groups.map(({ id }, i) => { const mine = TOMES.filter((b) => (b.group ?? (b.life ? "life" : "later")) === id), rows = i < 2 ? mine : [...mine].sort((a, b) => first(a) - first(b));
       return `<details${i < 2 ? " open" : ""}><summary><h3>${w(c, names[id])}</h3><em>${rows.length}</em><i class="pl-plus" aria-hidden="true"></i></summary><ol class="sp-titles">${rows.map(row).join("")}</ol></details>`; }).join("");
-    return `<div class="sp-lib"><h2 class="head">${w(c, s.chapter)}</h2><p class="sp-hour" aria-hidden="true">${own<Words>(s.own, "clock")[c.lang]}</p>${verse(c, s.cites![0])}<div class="sp-lib-groups">${groups}</div>${verse(c, s.cites![1])}${go(c, "prabhupada-books", own<Words>(s.own, "go"))}</div>`;
+    return `<div class="sp-lib"><h2 class="head">${w(c, s.chapter)}</h2><p class="sp-hour" aria-hidden="true">${own<Words>(s.own, "clock")[c.lang]}</p>${verse(c, s.cites![0])}<div class="sp-lib-groups">${groups}</div>${s.cites![1] ? verse(c, s.cites![1]) : ""}${go(c, "prabhupada-books", own<Words>(s.own, "go"))}</div>`;
   },
   /** Святое имя: он поёт во весь экран, студия ложится углом на край. */
   "sp-name": (c, s) => { const n = own<Words[]>(s.own, "notes"); return `<div class="sp-sing"><figure class="sp-voice">${picture(c, s.media!, "(max-width: 734px) 100vw, 56vw")}<figcaption>${w(c, n[0])}</figcaption></figure><div class="sp-rec"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><figure>${picture(c, s.pics![0], "(max-width: 734px) 100vw, 52vw")}<figcaption>${w(c, n[1])}</figcaption></figure></div></div>`; },
@@ -108,7 +112,6 @@ export const blocks: Record<string, Block> = {
   "sp-next": (c, s) => `<div class="wrap narrow"><h2 class="sp-jewel">${w(c, s.title).replace(/Это(\u00a0|&nbsp;)/, "Это ")}</h2><div class="rise">${verse(c, s.cites![0])}</div></div><div class="wrap narrow sp-flow"><h2 class="head">${w(c, own<Words>(s.own, "on"))}</h2><div class="rise">${verse(c, s.cites![1])}</div></div>${go(c, "disciples", own<Words>(s.own, "go"))}`,
   /** Вся жизнь: волна лет, год, месяц, день и поиск. Без программы остаётся список главного. */
   "sp-life": (c, s) => {
-    const ph=photoUI[c.lang as keyof typeof photoUI];
     const u = own<Record<string, Words>>(s.own, "ui"), at = c.lang === "ru" ? 1 : 2, life = lives[c.lang]!, years = Object.keys(life).map(Number), top = Math.max(...years.map((y) => count(life[y]))), W = (TO - FROM + 1) * 10;
     const bars = years.map((y) => { const h = 5 + 95 * Math.sqrt(count(life[y]) / top); return `<rect data-y="${y}" x="${(y - FROM) * 10 + 1.5}" y="${(100 - h).toFixed(1)}" width="7" height="${h.toFixed(1)}" rx="1.5"/>`; }).join("");
     const main = years.map((y) => [y, life[y].flatMap((x) => (x.e ?? []).filter((f) => f[0] === 1).map((f) => `<li><i>${esc(part(x.d, c.lang))}</i><span>${set(f[at] as string, c.lang)}</span></li>`))] as const).filter((x) => x[1].length);
@@ -119,8 +122,11 @@ export const blocks: Record<string, Block> = {
 <div class="lf-pick"><div class="lf-wave"><svg viewBox="0 0 ${W} 100" preserveAspectRatio="none" aria-hidden="true">${bars}</svg><input type="range" min="${FROM}" max="${TO}" value="1965" step="1" aria-label="${esc(u.year[c.lang])}"></div><p class="lf-marks" aria-hidden="true">${[1896, 1922, 1944, 1965, 1977].map((y) => `<span style="left:${((y - FROM + .5) / (TO - FROM + 1) * 100).toFixed(2)}%">${y}</span>`).join("")}</p>
 <div class="lf-year" aria-live="polite"></div></div>
 <details class="lf-all"><summary><span class="pill quiet">${w(c, u.all)}</span></summary>${main.map(([y, x]) => `<section><h3>${y}</h3><ul>${x.join("")}</ul></section>`).join("")}</details>
-</div>
-<div id="photos" class="sp-photos" data-index="/${photoPath}" data-labels="${esc(JSON.stringify(ph))}">
+</div>`;
+  },
+  /** Фотоархив: своя сцена со своим пунктом в ленте глав, чтобы содержание страницы и лента совпадали (В40). Адрес #photos несёт сама сцена. */
+  "sp-photos": (c) => { const ph = photoUI[c.lang as keyof typeof photoUI];
+    return `<div class="sp-photos" data-index="/${photoPath}" data-labels="${esc(JSON.stringify(ph))}">
 <h2 class="head">${esc(ph[0])}</h2>
 <button type="button" class="pill quiet sp-enter" aria-expanded="false" aria-controls="sp-results">${esc(ph[1])}</button>
 <div id="sp-results" hidden></div>
