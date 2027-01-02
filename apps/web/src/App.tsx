@@ -47,6 +47,7 @@ import { AuthProvider } from "./account/store";
 import { Onboarding } from "./Onboarding";
 import { AUTH_REQUIRED_EVENT } from "./account/track";
 import { navInit, navSetIdxFromState, pushUrl, replaceUrl, canGoBack, applyRoute, setRouter, subscribeNav } from "./nav";
+import { searchPath, searchLang, isSearchPath } from "./searchLocale";
 import { COVER_FALLBACK } from "./ui/CoverFallback";
 import { HallTabs } from "./ui/nav4";
 import { api } from "./api";
@@ -1011,6 +1012,7 @@ const RESERVED: readonly string[] = [
     if (openCover) return ROUTES.presentation(...homeRouteArgs());
     if (openBhajan) return ROUTES.bhajan(openBhajan);
     if (openKirtanArtist) return "/kirtans/" + openKirtanArtist;
+    if (openSearch) return searchPath(searchLang(window.location.pathname));
     if (openFavorites) return "/favorites";
     if (openNoteId) return "/note/" + openNoteId;
     if (openNotes) return "/notes";
@@ -1100,7 +1102,7 @@ const RESERVED: readonly string[] = [
     setDonate(false);
     setOpenCover(false);
     setOpenBook(null); setBookTarget(null); setOpenBhajan(null); setOpenKirtanArtist(null); setOpenCatalog(false); setOpenContent(null); setOpenAdmin(false); setOpenEntity(null); setOpenCollection(null); setOpenFavorites(false); setOpenSearch(false); setOpenNotes(false); setOpenNoteId(null); setOpenCart(false); setOpenJapa(false); setOpenDiary(false); setOpenVow(false); setOpenDarshan(false); setOpenDailyVerse(false); setOpenPath(false); setOpenPuja(false); setOpenPrivacy(false); setOpenEkadashi(false); setOpenProgress(false); setPrasadamSection(null); setPrasadamRecipe(null); setOpenCookbook(false); setCookbookChapter(null); setOpenCenter(null); setOpenMyCenters(false); setOpenCenterNew(false); setOpenCenterEdit(null); setOpenCenterSchedule(null); setOpenCenterDeities(null); setOpenCenterEvents(null); setOpenCenterPhotos(null); setOpenModeration(false); setOpenDhama(null); setOpenTirtha(null); setOpenDownloader(false); setOpenStoriesTool(false); setOpenPost(null);
-    const seg0 = clean.split("/")[1] ?? "";
+    const seg0 = isSearchPath(clean) ? "search" : clean.split("/")[1] ?? "";
 
     /* ЗКН-Н029 — ОСНОВА СТАВИТСЯ ПЕРВОЙ, ДО РАЗБОРА ОВЕРЛЕЯ.
      *
@@ -1207,7 +1209,7 @@ const RESERVED: readonly string[] = [
     }
     if (clean === "/bhajans") { setTab("bogatstva"); return; }
     if (clean === "/favorites") { setOpenFavorites(true); return; }
-    if (clean === "/search") { setOpenSearch(true); return; }
+    if (isSearchPath(clean)) { setOpenSearch(true); return; }
     /* ЗКН-Н040 — ⚠️ ВТОРОЙ БЕЛЫЙ ЭКРАН: КАЛЕНДАРЬ.
      *
      * Здесь `/calendar` уводило в ИСККОН и просило подтаб «calendar».
@@ -1535,7 +1537,7 @@ const RESERVED: readonly string[] = [
     if (!next.startsWith("/")) return;
     if (window.location.pathname !== next) pushUrl(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [routeGen, tab, openBook, openBhajan, openKirtanArtist, openCatalog, openContent, openCover, openAdmin, openEntity, openCollection, openFavorites, openNotes, openNoteId, openCart, openJapa, openDiary, openVow, openDarshan, openDailyVerse, openEkadashi, openProgress, prasadamSection, prasadamRecipe, openCookbook, cookbookChapter, openCenter, openMyCenters, openCenterNew, openCenterEdit, openCenterSchedule, openCenterDeities, openCenterEvents, openCenterPhotos, openModeration, openDhama, openTirtha, openDownloader, openStoriesTool]);
+  }, [routeGen, tab, openBook, openBhajan, openKirtanArtist, openCatalog, openContent, openCover, openAdmin, openEntity, openCollection, openFavorites, openSearch, openNotes, openNoteId, openCart, openJapa, openDiary, openVow, openDarshan, openDailyVerse, openEkadashi, openProgress, prasadamSection, prasadamRecipe, openCookbook, cookbookChapter, openCenter, openMyCenters, openCenterNew, openCenterEdit, openCenterSchedule, openCenterDeities, openCenterEvents, openCenterPhotos, openModeration, openDhama, openTirtha, openDownloader, openStoriesTool]);
 
   // «Назад»: единый стек. Если под нами есть запись приложения — pop; иначе (прямой
   // вход/QR на корневой записи) уходим к логическому родителю (главная), НЕ покидая сайт.
@@ -1799,7 +1801,7 @@ const RESERVED: readonly string[] = [
           </main>
         ) : openSearch ? (
           <main style={{ position: "relative", height: "100dvh", overflowX: "hidden", overflowY: "auto", overscrollBehavior: "contain" }}>
-            <SearchScreen onBack={goBack} onOpenEntity={openEntityTarget} onOpenBook={(work) => navigate(bookPath(work))} onNavigate={navigate} />
+            <SearchScreen key={searchLang(window.location.pathname)} lang={searchLang(window.location.pathname)} onBack={goBack} onOpenEntity={openEntityTarget} onOpenBook={(work) => navigate(bookPath(work))} onNavigate={navigate} />
           </main>
         ) : openCart ? (
           <main style={{ position: "relative", height: "100dvh", overflow: "hidden" }}>
@@ -1881,7 +1883,7 @@ const RESERVED: readonly string[] = [
             onFavorites={() => navigate("/favorites")}
             onDonate={openDonate}
             onOpenPath={navigate}
-            onSearch={() => navigate("/search")} />
+            onSearch={() => navigate(searchPath("ru"))} />
         )}
         </Suspense>
         </CardActionsProvider>
