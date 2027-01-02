@@ -101,7 +101,7 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
 <body class="dhs" data-list="${list}">
 ${globalBar(menu)}${localBar(menu)}
 <main>
-<section class="hero"><h1>${esc(u("title")).replace(/(Śrīla|Шрилы) \S+$|^(?:श्रील प्रभुपाद|শ্রীল প্রভুপাদের)/, '<span class="sp">$&</span>')}</h1><p class="founder">${t("founder")}</p>
+<section class="hero"><h1>${esc(u("title")).replace(/(Śrīla|Шрилы) \S+$|^(?:श्रील प्रभुपाद|শ্রীল প্রভুপাদের)/, '<span class="sp">$&</span>')}</h1>
 <form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form>
 <div id="catalogue-state" hidden data-loading="${a("catalogueLoading")}" data-error="${a("catalogueError")}"><p id="catalogue-status" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="pill" id="catalogue-retry" hidden>${a("catalogueRetry")}</button></div><p id="card-address-status" class="sum" role="status" tabindex="-1" hidden></p></section>
 <div id="hits" hidden></div>
@@ -114,7 +114,7 @@ ${globalBar(menu)}${localBar(menu)}
 <div id="at"><ul>${C.at}</ul><button type="button" class="pill" id="all-places"${V.byPlace.size<=24?" hidden":""}>${a("allPlaces")}</button></div></div>
 <p class="exact">${t("exact")}</p><p id="step-exact" class="exact" hidden>${t("stepExact")}</p></details></section>
 <section id="list">${V.year("1966")}</section>
-<div id="words">${words.map((w) => quote(w, l)).join("\n")}</div>
+<div id="words"><p class="founder">${t("founder")}</p>${words.map((w) => quote(w, l)).join("\n")}</div>
 </main>
 <div id="rail" data-mode="y"><div class="r-y">${C.ry}</div><div class="r-p">${C.rp}</div></div>
 <dialog id="who" tabindex="-1" autofocus aria-labelledby="who-name"><div id="who-close"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button></div><div id="who-in"></div></dialog>

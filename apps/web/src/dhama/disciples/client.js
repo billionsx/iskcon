@@ -93,7 +93,7 @@
   /* ── полоска внизу: видна, пока человек идёт по списку ── */
   const seen = { list: false, bars: true }; const strip = () => rail.classList.toggle("on", seen.list && !seen.bars && !body.classList.contains("asking"));
   new IntersectionObserver((es) => { seen.list = es[es.length - 1].isIntersecting; strip(); }, { rootMargin: "-78% 0px -21% 0px" }).observe(list);
-  new IntersectionObserver((es) => { seen.bars = es[es.length - 1].isIntersecting; strip(); }).observe($("#pick"));
+  new IntersectionObserver((es) => { seen.bars = es[es.length - 1].isIntersecting; strip(); }).observe($("#browse-toggle"));
 
   /* ── поиск ── */
   const find = text => (search ??= makeSearch(D, V))(text);

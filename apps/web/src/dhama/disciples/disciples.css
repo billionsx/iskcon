@@ -180,7 +180,7 @@ a.dhama-mark { display: flex; align-items: center; min-height: 44px; text-decora
 
 /* Direct catalogue entry: keep the browse controls available without making their chart the first screen. */
 .hero { padding-top: var(--sp-8); }
-.founder { margin-top: var(--sp-3); }
+#words .founder { margin: var(--section) auto 0; padding: 0 var(--side); text-align: center; }
 #ask { margin-top: var(--sp-6); }
 #years { padding-top: var(--sp-6); }
 .total { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
