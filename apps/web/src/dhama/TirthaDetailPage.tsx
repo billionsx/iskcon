@@ -204,7 +204,6 @@ export default function TirthaDetailPage({ dhama: dhamaProp, tirthaId, onBack, o
           {/* источник: BBT-книга (курсивом, как цитата) либо подпись о традиции */}
           {t.source && (
             <div style={{ marginTop: "var(--space-4)", display: "flex", gap: "var(--space-2)", alignItems: "baseline", flexWrap: "wrap" }}>
-              <span style={{ flexShrink: 0, fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", fontWeight: "var(--weight-bold)", letterSpacing: "0.4px", textTransform: "uppercase", color: "var(--color-label-3)" }}>Источник</span>
               <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: "var(--leading-normal)", color: "var(--color-label-2)", fontStyle: t.source.startsWith("«") ? "italic" : "normal" }}>{t.source}</span>
             </div>
           )}
@@ -240,7 +239,7 @@ export default function TirthaDetailPage({ dhama: dhamaProp, tirthaId, onBack, o
                 </article>
               ))}
               <p style={{ margin: "12px 2px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", lineHeight: "var(--leading-normal)", color: "var(--color-label-3)" }}>
-                Источник: онлайн-энциклопедия Вриндавана «Шри Рупа Сева Кундж» (vrajapedia.com), публикуется с разрешения правообладателя.
+                Онлайн-энциклопедия Вриндавана «Шри Рупа Сева Кундж» (vrajapedia.com), публикуется с разрешения правообладателя.
               </p>
             </section>
           )}

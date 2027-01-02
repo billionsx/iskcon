@@ -50,11 +50,11 @@ const ties = (s: Soul) => s.ties.filter((t) => t.at && SOUL.has(t.to)).map((t) =
 const CROSS = `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
 /** Подробности: кто учил, кого застал, что сказано о годах и где. Стоят на странице сразу, показывает их окно. */
 function card(v: Voice, s: Soul): string {
-  const u = v.w.ui, pick = (id: string) => (SOUL.has(id) ? `<button type="button" data-open="${id}">${set(v, nameOf(v, id))}</button>` : `<span>${set(v, nameOf(v, id))}</span>`), row = (h: string, body: string) => `<div><dt>${set(v, h)}</dt><dd>${body}</dd></div>`;
+  const u = v.w.ui, pick = (id: string) => (SOUL.has(id) ? `<button type="button" data-open="${id}">${set(v, nameOf(v, id))}</button>` : `<span>${set(v, nameOf(v, id))}</span>`), row = (h: string, body: string, unseen = false) => `<div><dt${unseen ? ` class="unseen"` : ""}>${set(v, h)}</dt><dd>${body}</dd></div>`;
   const by = (k: Kind) => [...s.ties.filter((t) => t.kind === k).map((t) => pick(t.to)), ...(s.also ?? []).filter(([q]) => q === k).map(([, id]) => pick(id))], via = s.ties.find((t) => t.via)?.via ?? [], peers = beside(s), src = [...new Set([...s.src, ...s.ties.flatMap((t) => t.src)])];
   return `<article id="chr-${s.id}" hidden><h3 tabindex="-1">${set(v, nameOf(v, s.id))}</h3>${native(v) ? `<p class="chr-iast" lang="sa-Latn" dir="ltr">${esc(v.en.names[s.id])}</p>` : ""}<p class="chr-when">${set(v, when(v, s))}</p>${s.note ? `<p class="chr-note">${set(v, v.w.notes[s.note])}</p>` : ""}<dl>`
     + (["d", "s", "m", "n"] as Kind[]).map((k) => { const x = by(k); return x.length ? row(u[k], x.join("")) : ""; }).join("") + (via.length ? row(u.through, via.map(pick).join("")) : "") + (peers.length ? row(u.beside, peers.map(pick).join("")) : "")
-    + (src.length ? row(src.length > 1 ? u.sources : u.source, src.map((k) => `<span>${refOf(v, k)}</span>`).join("")) : "") + `</dl>${s.page ? `<a class="chr-page" href="${near(v.l, "/" + s.page)}">${set(v, u.open)}</a>` : ""}</article>`;
+    + (src.length ? row(src.length > 1 ? u.sources : u.source, src.map((k) => `<span>${refOf(v, k)}</span>`).join(""), true) : "") + `</dl>${s.page ? `<a class="chr-page" href="${near(v.l, "/" + s.page)}">${set(v, u.open)}</a>` : ""}</article>`;
 }
 
 /** График. tag — h1 на своей странице, h2 внутри «Парампары». full — ссылка на отдельную страницу с источниками. */
