@@ -95,7 +95,7 @@ const LANGS: Record<string, Words> = { bn: { en: "Bengali", ru: "бенгали"
 const UI = {
   all: { en: "All works", ru: "Все труды", hi: "सभी ग्रन्थ", bn: "সমস্ত রচনা" }, year: { en: "Year", ru: "Год", hi: "वर्ष", bn: "বছর" }, date: { en: "Date", ru: "Дата", hi: "तिथि", bn: "তারিখ" }, lang: { en: "Language", ru: "Язык", hi: "भाषा", bn: "ভাষা" }, source: { en: "Published in", ru: "Где напечатано", hi: "प्रकाशन", bn: "প্রকাশনা" }, known: { en: "Known from", ru: "Откуда известно", hi: "स्रोत", bn: "সূত্র" }, inside: { en: "Collection", ru: "Сборник", hi: "संग्रह", bn: "সংগ্রহ" }, ord: { en: "Number", ru: "Номер", hi: "क्रम", bn: "ক্রম" }, book: { en: "Book", ru: "Книга", hi: "ग्रन्थ", bn: "গ্রন্থ" }, chapter: { en: "Chapter", ru: "Глава", hi: "अध्याय", bn: "অধ্যায়" }, part: { en: "Section", ru: "Раздел", hi: "खण्ड", bn: "বিভাগ" },
   read: { en: "Read", ru: "Читать", hi: "पढ़ें", bn: "পড়ুন" }, soon: { en: "The text is being prepared.", ru: "Текст готовится.", hi: "पाठ तैयार हो रहा है।", bn: "পাঠ প্রস্তুত হচ্ছে।" }, prev: { en: "Previous", ru: "Предыдущий", hi: "पिछला", bn: "পূর্ববর্তী" }, next: { en: "Next", ru: "Следующий", hi: "अगला", bn: "পরবর্তী" }, find: { en: "Search the works", ru: "Поиск по трудам", hi: "ग्रन्थों में खोजें", bn: "রচনায় খুঁজুন" }, none: { en: "Nothing found", ru: "Ничего не нашлось", hi: "कुछ नहीं मिला", bn: "কিছু পাওয়া গেল না" }, en: { en: "English translation", ru: "Английский перевод", hi: "अंग्रेज़ी अनुवाद", bn: "ইংরেজি অনুবাদ" }, own: { en: "Original", ru: "Подлинник", hi: "मूल", bn: "মূল" },
-  about: { en: "Every book, bhajan, article, speech and letter of the acharyas, each on its own page.", ru: "Каждая книга, бхаджан, статья, речь и письмо ачарьев на своей странице.", hi: "आचार्यों का प्रत्येक ग्रन्थ, भजन, लेख, भाषण और पत्र, अपने-अपने पृष्ठ पर।", bn: "আচার্যদের প্রতিটি গ্রন্থ, ভজন, প্রবন্ধ, ভাষণ ও পত্র, নিজ নিজ পৃষ্ঠায়।" },
+  about: { en: "Works with material available to read are listed separately from catalogue records without a text.", ru: "Труды с доступными для чтения материалами отделены от сведений о трудах, тексты которых не размещены.", hi: "आचार्यों का प्रत्येक ग्रन्थ, भजन, लेख, भाषण और पत्र, अपने-अपने पृष्ठ पर।", bn: "আচার্যদের প্রতিটি গ্রন্থ, ভজন, প্রবন্ধ, ভাষণ ও পত্র, নিজ নিজ পৃষ্ঠায়।" },
 } satisfies Record<string, Words>;
 
 /** open: на странице есть что читать, свой текст или список частей с текстом. Страницу, где пока одно название и год, поисковику не показываем; появится текст, откроется сама. */
@@ -196,15 +196,31 @@ function one(w: Work, l: Lang, text: string): string {
     + (own.length ? `<ol class="list">${own.map((x) => row(l, x, x.ord ? String(x.ord) : "")).join("")}</ol>` : "")
     + ((prev || next) ? `<nav class="near">${step(prev, "prev")}${step(next, "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
 }
+/** Readable material, not necessarily the complete work. External reader links
+ * must belong to an actual ready edition of the selected language. */
+function indexReadable(w: Work, l: Lang): boolean {
+  if (w.text || PARENTS.has(w.id)) {
+    if (isOpen(l, page(w).slice(1))) return true;
+  }
+  if (!w.open || w.href === page(w)) return false;
+  const p = placeAt(nearest(l, w.href));
+  if (!p?.book || p.lang !== l) return false;
+  const r = p.side.ready[l][p.book.id] as { in?: string; chapters?: number } | undefined;
+  return !!r && !r.in && (!p.tail.length || (p.tail.length === 1 && /^[1-9]\d*$/.test(p.tail[0]) && Number(p.tail[0]) <= (r.chapters ?? 0)));
+}
 function index(l: Lang): string {
-  const group = (by: string, [kind, , many]: (typeof KINDS)[number]) => { const list = WORKS.filter((w) => w.by === by && w.kind === kind); if (!list.length) return ""; list.sort((a, b) => (a.year ?? "9").localeCompare(b.year ?? "9") || (a.in ?? "").localeCompare(b.in ?? "") || place(a) - place(b)); return `<details><summary>${many[l]}<span>${list.length}</span></summary><ol class="list">${list.map((w) => row(l, w)).join("")}</ol></details>`; };
+  const split = l === "en" || l === "ru";
+  const available = split ? new Set(WORKS.filter(w => w.kind !== "chapter" && indexReadable(w, l)).map(w => w.id)) : null;
+  const group = (label: string, list: Work[]) => { if (!list.length) return ""; list.sort((a, b) => (a.year ?? "9").localeCompare(b.year ?? "9") || (a.in ?? "").localeCompare(b.in ?? "") || place(a) - place(b)); return `<details><summary>${label}<span>${list.length}</span></summary><ol class="list">${list.map((w) => row(l, w)).join("")}</ol></details>`; };
+  const groups = (by: string) => KINDS.filter(k => k[0] !== "chapter").map(([kind, , many]) => group(many[l], WORKS.filter(w => w.by === by && w.kind === kind && (!available || available.has(w.id))))).join("")
+    + (available ? group(l === "ru" ? "Только сведения о трудах" : "Catalogue records without text", WORKS.filter(w => w.by === by && w.kind !== "chapter" && !available.has(w.id))) : "");
   const searchNames = (by: string): string => {
     if (l !== "ru" && l !== "en") return "";
     const h = HEADS.find(x => x.slug === ACHARYAS[by].slug);
     return h ? ` data-author-search="${esc([h.name.en, h.name.ru, h.slug, ...h.aliases].join(" "))}"` : "";
   };
   return `<div class="works"><h1>${UI.all[l]}</h1><p class="about">${glue(UI.about[l])}</p><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input type="search" placeholder="${UI.find[l]}" aria-label="${UI.find[l]}" autocomplete="off" enterkeyhint="search"></label>`
-    + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"${searchNames(by)}><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
+    + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"${searchNames(by)}><h2>${a.name[l]}</h2>${groups(by)}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
 /** Текст, который стоит на самой странице: подлинник латиницей (iast) или по-английски (own), старый английский перевод (en), примечания издания. */
 export interface Text { /** Индексы явно обозначенных припевов, от нуля (без предположений). */ refrain?: number[]; /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; /** То же кириллицей для пения, строфа в строфу: стоит на русской странице. */ cyr?: string[]; /** Номера строф, как они напечатаны в издании: когда счёт прерывается или начинается заново. */ num?: number[]; own?: string[]; /** То же по-русски: стоит на русской странице вместо английского. */ ownRu?: string[]; /** Русский текст: строфа в строфу с iast, абзац в абзац с prose, примечание к примечанию. */ ru?: string[]; proseRu?: string[]; notesRu?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания, **жирным** то, что жирно в издании. */ prose?: string[]; /** Звучание абзацев «= » и «~ » по порядку: латиницей и кириллицей. */ say?: string[]; sing?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; /** Перевод на другие языки, часть в часть с подлинником: v со строфами, prose с абзацами, notes с примечаниями. Русский стоит в ru, proseRu, notesRu. */ to?: Partial<Record<Lang, Said>>; source?: Pair }
