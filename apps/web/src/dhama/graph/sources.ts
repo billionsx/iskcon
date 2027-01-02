@@ -399,6 +399,8 @@ for (const [k, r, S] of later) {
 }
 
 /* ── проверка и выпуск ── */
+/* страница о храме собрана тем же набором, что страницы личностей, но храм — место: снимок, слова и связи страницы переходят к нему */
+for (const [from, to] of [["person:tovp", TOVP]]) { const a = nodes.get(from), b = nodes.get(real(to)); if (!a || !b || a === b) continue; b.names = [...new Set([...(b.names ?? []), a.ru, a.en, ...(a.names ?? [])])]; b.img ??= a.img; b.lineEn ??= a.lineEn; b.textEn ??= a.textEn; b.rank = Math.max(b.rank ?? 0, a.rank ?? 0); nodes.delete(from); alias.set(from, b.key); }
 for (const [k, e] of [...edges]) { const a = real(e.from), b = real(e.to); if (!nodes.has(a) || !nodes.has(b)) { edges.delete(k); miss(`связь без конца: ${e.rel} ${nodes.has(a) ? b : a}`); } else if (a !== e.from || b !== e.to) { edges.delete(k); if (a !== b) edges.set(`${a}|${e.rel}|${b}`, { ...e, from: a, to: b }); } }
 for (const x of nodes.values()) {
   for (const l of ["ru", "en"] as const) if (/[<>]/.test(x[l])) x[l] = x[l].replace(/<[^>]*>/g, "");
