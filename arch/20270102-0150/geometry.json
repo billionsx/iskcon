@@ -33,7 +33,7 @@
  },
  "player": {
   "__meta": {
-   "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/play?shot=player&book=bg&ch=1",
    "title": "Page not found · Mahābhāva Dhāma",
    "bodyLen": 299,
    "head": "Mahābhāva Dhāma · 404\n\nPage not found\nHome\nPage not found\nMahābhāva Dhāma\nParamparā\nPersonalities\nISKCON\nBooks\nInstagram\nTelegram\n\nThe International Society for Krishna Consciousness. Founder‑Ācārya H",
@@ -44,9 +44,7 @@
     "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
     "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
    ],
-   "errs": [
-    "Error: Minified React error #310; visit https://react.dev/errors/310 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
-   ]
+   "errs": []
   }
  },
  "mini": {
