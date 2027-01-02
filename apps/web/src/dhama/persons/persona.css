@@ -180,7 +180,7 @@ h1 span { display: block; white-space: nowrap; }
 @media (min-width: 735px) and (max-width: 1068px) { :is(.pair-row, .clip.tall, .clip.heard) h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 
 /* ── ночь ── */
-.clock { font-family: var(--display); font-weight: 600; font-size: var(--t-poster); line-height: var(--l-poster); letter-spacing: var(--k-poster); font-variant-numeric: tabular-nums; }
+.clock { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); font-variant-numeric: tabular-nums; }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .clock { animation: clock linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; } } }
 @keyframes clock { from { opacity: .1; transform: scale(.84); } }
 .night .lead { margin-top: 12px; }

@@ -213,12 +213,6 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 .voice-time { grid-column: 2; display: flex; justify-content: space-between; margin-top: calc(-1 * var(--sp-3)); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-variant-numeric: tabular-nums; color: var(--ink-2); }
 
 /* ── жизнь по годам ── */
-.bv-years { margin: var(--sp-8) 0 0; } details .bv-years { margin-top: 0; }
-.bv-years > div { display: grid; grid-template-columns: 76px 1fr; align-items: baseline; border-top: .5px solid var(--line); padding: var(--sp-4) 0 var(--sp-4); }
-.bv-years dt { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-variant-numeric: tabular-nums; }
-.bv-years dd { margin: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
-.b-bv-years summary { list-style: none; cursor: pointer; display: inline-block; margin-top: var(--sp-6); } .b-bv-years summary::-webkit-details-marker { display: none; } .b-bv-years details[open] summary { display: none; }
-@media (min-width: 735px) { .bv-years > div { grid-template-columns: 180px 1fr; padding: var(--sp-5) 0 var(--sp-6); } .bv-years dd { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } }
 
 /* ── уход ── */
 .bv-rite { overflow: hidden; }
@@ -314,6 +308,5 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
   .bv-page .bv-frame { max-width: none; }
   .b-bv-wife > .wrap, .b-bv-years > .wrap { max-width: 980px; margin-inline: auto; padding-inline: 0; }
   .b-bv-wife .twin { gap: var(--sp-16); }
-  .bv-years dd { max-width: 720px; }
   .bv-rite picture { width: 890px; }
 }

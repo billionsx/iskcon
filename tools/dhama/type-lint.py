@@ -15,8 +15,8 @@ FACE = r"(var\(--(text|display|font-text|font-display|font-scripture|face)\)|inh
 # размер → разрядка, при которой строка системным шрифтом той же ширины, что строка apple.com (замер на Mac, 02.01.2027)
 K = {12: -.12, 14: -.075, 17: .055, 19: -.3, 21: -.145, 24: -.11, 28: -.2, 32: -.29, 40: -.39, 48: -.52, 56: -.6, 64: -.82, 80: -1.24, 96: -1.48}
 # виды текста страницы личности: размер → вес, который ему разрешён
-KINDS = {"hero": {600}, "phrase": {600}, "giant": {600}, "poster": {600}, "figure": {600}, "number": {600}, "title": {600, 400}, "tile": {600}, "title2": {600, 400},
-         "sub": {600}, "sub2": {600, 400}, "body": {600, 400}, "sign": {600, 400}, "note": {600, 400}}
+KINDS = {"hero": {600}, "phrase": {600}, "giant": {600}, "number": {600}, "eyebrow": {600}, "title": {600, 400}, "tile": {600}, "title2": {600, 400},
+         "sub": {600}, "sub2": {600, 400}, "body": {600, 400}, "sign": {600, 400}, "note": {600, 400}, "card": {600, 400}}
 bad = []
 def read(f): return re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), f.read_text(), flags=re.S)
 for f in [ROOT / "show.css", *PERSONS]:
