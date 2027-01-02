@@ -1,0 +1,21 @@
+name: persona-media (снимки страницы TOVP в хранилище)
+on:
+  push:
+    branches: ['persona-media-tovp']
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3 pillow
+      - run: python put.py
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1, PYTHONUNBUFFERED: "1" }
+      - run: |
+          mkdir res && cp meta.json res/ && for n in hero look look-tall film-17 film-19 film-21 film-23 film-24 film-26 river stone-72 pit-72 samadhi; do cp files/$n-640.webp res/; done; cp files/share-ru.jpg res/
+          cd res && git init -q -b persona-media-tovp-out && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -q -m "Размеры снимков"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" persona-media-tovp-out
