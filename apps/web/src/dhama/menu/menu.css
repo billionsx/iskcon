@@ -26,6 +26,7 @@
 .gn.open .gn-bar { background: var(--m-open); transition-delay: 0s; }
 .gn-mark { flex: none; display: grid; place-items: center; height: 100%; padding: 0 8px; } .gn-mark i { display: block; width: 34px; height: 21px; background: rgb(210, 170, 27); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; }
 .gn-exit { flex: none; display: grid; place-items: center; width: 40px; height: 100%; margin-left: -6px; }
+.gn .gn-search { flex: none; display: grid; place-items: center; width: 48px; height: 100%; margin-left: auto; color: var(--m-link); transition: color 0.32s var(--go), opacity 0.24s 0.08s var(--go), visibility 0.24s step-start 0.08s; } .gn .gn-search + .gn-lang { margin-left: 0; } .gn-search[aria-current] { color: var(--m-hot); }
 .gn .gn-lang { flex: none; display: grid; place-items: center; width: 48px; height: 100%; margin-left: auto; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--m-link); transition: color 0.32s var(--go), opacity 0.24s 0.08s var(--go), visibility 0.24s step-start 0.08s; }
 .gn-burger { flex: none; position: relative; width: 48px; height: 48px; color: var(--m-hot); opacity: 0.8; transition: opacity 0.32s var(--go); } .gn-burger:hover { opacity: 1; }
 .gn-burger i { position: absolute; left: 16px; width: 16px; height: 1.2px; border-radius: 1px; background: currentColor; transition: transform 0.24s var(--go), top 0.24s var(--go); }
@@ -51,11 +52,11 @@
 
 /* iPhone и iPad уже 834: меню на весь экран. Остаётся один крестик; часть раскрывается своим листом, шеврон слева возвращает */
 @media (max-width: 833.98px) {
-  .gn.full { position: fixed; } .gn.full :is(.gn-mark, .gn-lang, .gn-exit) { opacity: 0; visibility: hidden; transition: opacity 0.24s var(--go), visibility 0.24s step-end; }
+  .gn.full { position: fixed; } .gn.full :is(.gn-mark, .gn-search, .gn-lang, .gn-exit) { opacity: 0; visibility: hidden; transition: opacity 0.24s var(--go), visibility 0.24s step-end; }
   .gn-mark { transition: opacity 0.24s 0.08s var(--go), visibility 0.24s step-start 0.08s; }
   .gn-nav { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 100svh; overflow: hidden; background: var(--m-open); visibility: hidden; clip-path: inset(0 0 calc(100% - var(--bar)) 0); transition: clip-path var(--rate) 0.08s var(--go), visibility 0s calc(var(--rate) + 0.08s); }
   .gn.full .gn-nav { visibility: visible; clip-path: inset(0); transition: clip-path var(--rate) var(--go), visibility 0s; }
-  .gn-bar { z-index: auto; } .gn-bar > :not(.gn-nav) { z-index: 3; } .gn-mark, .gn .gn-lang { position: relative; }
+  .gn-bar { z-index: auto; } .gn-bar > :not(.gn-nav) { z-index: 3; } .gn-mark, .gn .gn-search, .gn .gn-lang { position: relative; }
   .gn-back { visibility: hidden; opacity: 0; transform: translateX(4px); transition: opacity 0.24s var(--go), transform 0.24s var(--go), visibility 0.24s step-end; } .gn.sub .gn-back { visibility: visible; opacity: 1; transform: none; transition: opacity 0.24s 0.16s var(--go), transform 0.24s 0.16s var(--go), visibility 0.24s step-start 0.16s; }
   .gn-list { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + 50px) 0 84px; }
   .gn.sub .gn-list { overflow: hidden; }
@@ -77,9 +78,10 @@
   .gn-back, .gn-burger { display: none; } .gn-nav, .gn-list { display: contents; }
   .gn-item { display: flex; align-items: center; height: 100%; }
   /* язык стоит знаком, как поиск и сумка у Apple */
+  .gn .gn-search { width: auto; margin: 0; padding: 0 8px; } .gn-search svg { width: 15px; height: 15px; }
   .gn .gn-lang { display: none; } .gn-tongues .gn-top b { display: none; } .gn-tongues .gn-top svg { width: 15px; height: 15px; }
   .gn .gn-top { display: flex; align-items: center; height: 100%; padding: 0 8px; font-size: var(--t-link); line-height: 1; letter-spacing: var(--k-link); font-weight: 400; color: var(--m-link); transition: color 0.32s var(--go); } .gn-go { display: none; }
-  .gn :is(.gn-top, .gn-lang):hover, .gn .gn-item.on .gn-top { color: var(--m-hot); }
+  .gn :is(.gn-top, .gn-search, .gn-lang):hover, .gn .gn-item.on .gn-top { color: var(--m-hot); }
   /* клавиатура: рядом с пунктом стоит стрелка, видна только под фокусом, Enter раскрывает лист */
   .gn-more { display: grid; place-items: center; width: 22px; height: 100%; margin: 0 -7px 0 -15px; color: var(--m-link); opacity: 0; pointer-events: none; } .gn-more:focus-visible { opacity: 1; pointer-events: auto; } .gn-more[aria-expanded="true"] svg { transform: scaleY(-1); }
   .gn-sheet { position: absolute; z-index: 1; top: var(--bar); left: 0; right: 0; height: 0; background: var(--m-open); transition: height var(--rate) 0.12s var(--go); } .gn.open .gn-sheet { transition: height var(--rate) var(--go); } .gn[data-swap] .gn-sheet { transition: height 0.12s var(--go); }
@@ -165,7 +167,7 @@
 .gf .gf-up { flex: none; } .gf-up + svg { margin-left: 12px !important; } .gf-path svg { flex: none; margin: 0 12px 0 6px; color: var(--k48); } .gf .gf-path span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gf-map { display: flex; } .gf-map > div { flex: 0 0 20%; } .gf-map section + section { padding-top: 24px; } .gf h3 { color: var(--k88); } .gf h3 span { display: block; margin: 0 20px 9.6px 0; font-weight: 600; } .gf h3 button { display: none; }
 .gf-map ul { margin-right: 20px; } .gf-map li { --apart: calc((var(--l-link) - 0.72 * var(--t-link)) * 1.7); padding-bottom: var(--apart); } .gf-map li a { position: relative; display: inline-block; text-wrap: balance; } .gf-map li a::after { content: ""; position: absolute; inset: -4px -20px -4px 0; }
-.gf .gf-society { margin-top: 37px; padding-bottom: 19px; border-bottom: 1px solid var(--k16); } .gf-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 21px 0 19px; } .gf-end > p:first-child { white-space: nowrap; }
+.gf .gf-society { margin-top: 37px; padding-bottom: 19px; border-bottom: 1px solid var(--k16); } .gf-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 21px 0 19px; } .gf-end > p:first-child { white-space: nowrap; } .gf .gf-search { margin-left: auto; }
 .gf .gf-lang { display: flex; flex-wrap: wrap; row-gap: 8px; margin-left: -9px; clip-path: inset(0 0 0 9px); } .gf .gf-lang > * { display: block; margin-right: 7px; padding-left: 8px; border-left: 1px solid var(--k56); white-space: nowrap; color: var(--k72); }
 @media (max-width: 833.98px) {
   .gf-in { padding: 0 16px env(safe-area-inset-bottom, 0px); } .gf-path { height: 59px; border-bottom: 1px solid var(--k16); }
@@ -173,7 +175,7 @@
   .gf h3 span { display: none; } .gf h3 button { position: relative; z-index: 2; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 36px; margin: 0; padding: 10px 0; border: none; border-radius: 0; background: var(--floor); color: var(--k88); font-family: inherit; text-align: left; cursor: pointer; -webkit-user-select: none; user-select: none; }
   .gf h3 svg { flex: none; transition: transform 0.3s; } .gf section.on h3 svg { transform: scaleY(-1); }
   .gf-map ul { position: absolute; left: 0; right: 0; margin: 0; padding: 5px 0 16px; visibility: hidden; transform: translateY(-100px); } .gf-map section.on ul { position: static; visibility: visible; transform: none; transition: transform 0.3s; } .gf-map li { padding: 0; } .gf-map li a { display: block; padding: calc(var(--apart) / 2) 10px; } .gf-map li a::after { content: none; }
-  .gf .gf-society { margin: 0; padding: 17px 0 8px; border: none; } .gf-end { flex-direction: column-reverse; padding: 9px 0 17px; } .gf-end > p:first-child { padding-top: 17px; }
+  .gf .gf-society { margin: 0; padding: 17px 0 8px; border: none; } .gf-end { flex-direction: column-reverse; padding: 9px 0 17px; } .gf-end > p:first-child { padding-top: 17px; } .gf .gf-search { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .gf h3 svg, .gf-map section.on ul { transition: none; } }
 
