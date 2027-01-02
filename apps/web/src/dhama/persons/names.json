@@ -131,8 +131,8 @@
  },
  {
   "id": "place-vrindavan",
-  "ru": "Вриндаван[а-я]*",
-  "en": "Vṛndāvana"
+  "ru": "Вриндаван[а-я]*(?![а-я]|\\s+дас)",
+  "en": "Vṛndāvana(?!\\s+dāsa)"
  },
  {
   "id": "place-remuna",

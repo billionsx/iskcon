@@ -14,16 +14,18 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { nums, by, esc, whole, picture, PLAY, set, w, type Block, type Ctx, dates } from "../kit";
+import { go as toBook, signed, nums, by, esc, whole, picture, PLAY, set, w, type Block, type Ctx, dates } from "../kit";
 import { film, lines, loud, part, pics, pill, said, shot, small } from "./parts";
 import { sitePage } from "../../pages";
 import { typeset } from "../../type";
 import { at, cited, closed, indic, langsOf, MONTHS, near, opening } from "../../langs";
 
-interface Row { label?: Words; text: Words; n?: Words; /** place: запись места в ../places.json; название места в строке открывает её окно (В26, В71). */ place?: string }
+interface Row { label?: Words; text: Words; n?: Words; /** place: запись места в ../places.json; название места в строке открывает её окно (В26, В71). */ place?: string; /** src: том и глава «Шрила Прабхупада-лиламриты» либо строка источника словами. */ src?: [number, number] | Words }
 const PLACES = placesData as unknown as Record<string, { name: Words }>;
 /** Строка с местом: название места из записи становится ссылкой на окно места, остальное стоит как было. */
 const placed = (c: Ctx, r: Row) => { const t = w(c, r.label), n = r.place && PLACES[r.place]?.name[c.lang] ? set(PLACES[r.place].name[c.lang], c.lang) : ""; return n && t.includes(n) ? t.replace(n, `<a class="pl-nm pl-place" href="#${r.place}" data-place="${r.place}" aria-haspopup="dialog">${n}</a>`) : t; };
+/** Источник под событием жизни: та же строка и то же окно, что в «Основных сведениях». Только английский и русский: вид хинди и бенгали прежний (В69). */
+const sourceOf = (c: Ctx, r: Row) => { if (!r.src || indic(c.lang)) return ""; const s = Array.isArray(r.src) ? { en: `Śrīla Prabhupāda-līlāmṛta · Volume ${r.src[0]} · Chapter ${r.src[1]}`, ru: `«Шрила Прабхупада-лиламрита» · том ${r.src[0]} · глава ${r.src[1]}` } : r.src, ed = Array.isArray(r.src) ? "spl" : undefined; return `<p class="pl-ref">${signed(c, s.en, c.lang === "ru" ? s.ru : s.en, (x) => toBook(c, s.en, ed, x))}</p>`; };
 const own = <T,>(o: Record<string, unknown> | undefined, k: string) => o?.[k] as T;
 /** Книга из каталога библиотеки сайта: открытая (id, slug, group) или та, что ждёт текста (life: вышла при Шриле Прабхупаде или после). */
 interface Tome { id?: string; slug?: string; group?: string; life?: boolean; title: Record<"en" | "ru", string>; year?: string | Record<"en" | "ru", string> }
@@ -70,7 +72,7 @@ export const blocks: Record<string, Block> = {
   "sp-bench": (c, s) => part(c, s, { title: "", lead: "", body: `${loud(c, s.cite!)}${small(w(c, s.text))}` }),
   "sp-twelve": (c, s) => part(c, s, { body: nums(own<Row[]>(s.own, "rows").map((r) => ({ n: set(r.n![c.lang], c.lang), text: w(c, r.text) }))) }),
   /** До корабля: счёт идёт его возрастом. */
-  "sp-ages": (c, s) => part(c, s, { body: `${lines(own<Row[]>(s.own, "rows").map((r) => ({ label: `${r.n![c.lang]} ${c.lang === "ru" && /(^|[^1])[2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}`, text: `<p><b>${placed(c, r)}</b></p><p>${w(c, r.text)}</p>` })))}${go(c, "movement", own<Words>(s.own, "go"))}` }),
+  "sp-ages": (c, s) => part(c, s, { body: `${lines(own<Row[]>(s.own, "rows").map((r) => ({ label: `${r.n![c.lang]} ${c.lang === "ru" && /(^|[^1])[2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}`, text: `<p><b>${placed(c, r)}</b></p><p>${w(c, r.text)}</p>${sourceOf(c, r)}` })))}${go(c, "movement", own<Words>(s.own, "go"))}` }),
   /** Фильм. data-best берёт prabhupada.client.js, если экран и браузер его тянут. */
   "sp-film": (c, s) => {
     const f = own<Record<Lang, string>>(s.own, "files")[c.lang], play = own<Words>(s.own, "play"), m = c.p.media[s.clip!];
@@ -87,7 +89,7 @@ export const blocks: Record<string, Block> = {
   "sp-library": (c, s) => {
     const l = c.lang === "ru" ? "ru" : "en", names = own<Record<string, Words>>(s.own, "groups");
     const year = (b: Tome) => (typeof b.year === "string" ? b.year : b.year?.[l]) ?? "", first = (b: Tome) => Number(/\d{4}/.exec(year(b))?.[0] ?? 9999);
-    const row = (b: Tome) => { const t = set(b.title[l], c.lang); return { when: set(year(b), c.lang), text: b.id && b.slug && READY[l][b.id] ? `<a class="pl-nm" href="${at(l, `prabhupada-books/${b.slug}`)}">${t}</a>` : t }; };
+    const row = (b: Tome) => { const t = set(l === "ru" && /[А-Яа-я]/.test(b.title.ru) ? `«${b.title.ru}»` : b.title[l], c.lang); return { when: set(year(b), c.lang), text: b.id && b.slug && READY[l][b.id] ? `<a class="pl-nm" href="${at(l, `prabhupada-books/${b.slug}`)}">${t}</a>` : t }; };
     const groups = catalog.groups.map(({ id }, i) => { const mine = TOMES.filter((b) => (b.group ?? (b.life ? "life" : "later")) === id), rows = i < 2 ? mine : [...mine].sort((a, b) => first(a) - first(b)); return { years: w(c, names[id]), name: String(rows.length), rows: rows.map(row) }; });
     return part(c, s, { title: w(c, s.chapter), body: `${loud(c, s.cites![0])}${dates(groups)}${s.cites![1] ? said(c, s.cites![1]) : ""}${go(c, "prabhupada-books", own<Words>(s.own, "go"))}` });
   },

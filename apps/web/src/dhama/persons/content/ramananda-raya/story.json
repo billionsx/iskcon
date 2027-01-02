@@ -8,16 +8,16 @@
   },
   "media": "hero",
   "text": {
-   "en": "Governor of King Pratāparudra and a most intimate friend of Gaurāṅga Mahāprabhu. For ten nights Gaurāṅga Mahāprabhu listened to Śrīla Rāmānanda Rāya on the bank of the Godāvarī.",
-   "ru": "Наместник царя Пратапарудры и очень близкий друг Гауранги Махапрабху. Десять ночей Гауранга Махапрабху слушал Шрилу Рамананду Рая на берегу Годавари."
+   "en": "For ten nights on the bank of the Godāvarī Gaurāṅga Mahāprabhu listened to Śrīla Rāmānanda Rāya on the highest love for Kṛṣṇa. Śrīla Prabhupāda opened this conversation to the whole world in Teachings of Lord Caitanya.",
+   "ru": "Десять ночей на берегу Годавари Гауранга Махапрабху слушал Шрилу Рамананду Рая о высшей любви к Кришне. Эту беседу Шрила Прабхупада открыл всему миру в книге «Учение Шри Чайтаньи»."
   },
   "note": {
    "en": "Śrīla Rāmānanda Rāya in Mahābhāva Dhāma",
    "ru": "Шрила Рамананда Рай в Махабхава Дхаме"
   },
   "chapter": {
-   "en": "A hero of Gaurāṅga Līlā",
-   "ru": "Герой Гауранга Лилы"
+   "en": "Gaurāṅga Līlā · The first wave",
+   "ru": "Гауранга Лила · I волна"
   }
  },
  {
@@ -25,31 +25,29 @@
   "block": "pl-tabs"
  },
  {
-  "id": "who",
+  "id": "strong",
   "block": "pl-who",
   "chapter": {
-   "en": "Appearance and disappearance",
-   "ru": "Явление и уход"
+   "en": "The highlights of Śrīla Rāmānanda Rāya",
+   "ru": "Главное о Шриле Рамананде Рае"
   },
   "title": {
-   "en": "The main facts about Śrīla Rāmānanda Rāya",
-   "ru": "Основные сведения о Шриле Рамананде Рае"
+   "en": "The highlights of Śrīla Rāmānanda Rāya",
+   "ru": "Главное о Шриле Рамананде Рае"
   },
   "text": {
    "en": "At the request of Śrīla Sārvabhauma Bhaṭṭācārya, Gaurāṅga Mahāprabhu came to the Godāvarī and heard about Kṛṣṇa from Śrīla Rāmānanda Rāya. Then Śrīla Rāmānanda Rāya left the governor’s office and stayed beside Gaurāṅga Mahāprabhu in Jagannātha Purī.",
    "ru": "По просьбе Шрилы Сарвабхаумы Бхаттачарьи Гауранга Махапрабху пришёл на Годавари и слушал о Кришне от Шрилы Рамананды Рая. Потом Шрила Рамананда Рай оставил службу и жил рядом с Гаурангой Махапрабху в Джаганнатха Пури."
   },
   "cites": [
-   "m278",
    "a2_105",
-   "m762",
    "m8_292",
    "m277"
   ],
   "own": {
    "tab": {
-    "en": "Appearance and disappearance",
-    "ru": "Явление и уход"
+    "en": "Highlights",
+    "ru": "Главное"
    },
    "tiles": [
     {
@@ -94,8 +92,8 @@
      "cite": "a2_105",
      "num": true,
      "note": {
-      "en": "Śrīla Rāmānanda Rāya is one of the three; the half is the sister of Śikhi Māhiti.",
-      "ru": "Шрила Рамананда Рай один из троих; половина — сестра Шикхи Махити."
+      "en": "Śrīla Rāmānanda Rāya is one of the three. The half is the sister of Śikhi Māhiti.",
+      "ru": "Шрила Рамананда Рай один из троих. Половиной названа сестра Шикхи Махити."
      },
      "wide": true
     },
@@ -123,7 +121,28 @@
      "cite": "m277",
      "wide": true
     }
-   ],
+   ]
+  }
+ },
+ {
+  "id": "who",
+  "block": "pl-who",
+  "chapter": {
+   "en": "Appearance and disappearance",
+   "ru": "Явление и уход"
+  },
+  "title": {
+   "en": "The main facts about Śrīla Rāmānanda Rāya",
+   "ru": "Основные сведения о Шриле Рамананде Рае"
+  },
+  "cites": [
+   "m762"
+  ],
+  "own": {
+   "tab": {
+    "en": "Appearance and disappearance",
+    "ru": "Явление и уход"
+   },
    "facts": [
     {
      "label": {
@@ -214,8 +233,8 @@
       "ru": "Уход"
      },
      "text": {
-      "en": "In the 1530s, the decade in which Gaurāṅga Mahāprabhu left this world, at the age of about sixty. Śrīla Rāmānanda Rāya lived in the Jagannātha-vallabha garden in Jagannātha Purī.",
-      "ru": "В 1530‑х годах, в то же десятилетие, когда ушёл Гауранга Махапрабху, в возрасте около шестидесяти лет. Шрила Рамананда Рай жил в саду Джаганнатха-валлабха в Джаганнатха Пури."
+      "en": "In the 1530s, at the age of about sixty, in Jagannātha Purī.",
+      "ru": "В 1530‑х годах, в возрасте около шестидесяти лет, в Джаганнатха Пури."
      },
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
@@ -261,16 +280,16 @@
   "id": "act1",
   "block": "pl-chapter",
   "chapter": {
-   "en": "The life of Śrīla Rāmānanda Rāya",
-   "ru": "Жизнь Шрилы Рамананды Рая"
+   "en": "Before the meeting on the Godāvarī",
+   "ru": "Перед встречей на Годавари"
   },
   "title": {
-   "en": "Before Gaurāṅga Mahāprabhu leaves Jagannātha Purī for South India",
-   "ru": "Перед уходом Гауранги Махапрабху из Джаганнатха Пури в Южную Индию"
+   "en": "Śrīla Sārvabhauma Bhaṭṭācārya asks Gaurāṅga Mahāprabhu to meet Śrīla Rāmānanda Rāya",
+   "ru": "Шрила Сарвабхаума Бхаттачарья просит Гаурангу Махапрабху встретиться со Шрилой Раманандой Раем"
   },
   "text": {
-   "en": "On the road from Jagannātha Purī to Ālālanātha Śrīla Sārvabhauma Bhaṭṭācārya names Śrīla Rāmānanda Rāya, a government officer in Vidyānagara on the bank of the Godāvarī, and says no devotee equals Śrīla Rāmānanda Rāya in knowledge of the transcendental mellows. Gaurāṅga Mahāprabhu agrees to the meeting.",
-   "ru": "На дороге из Джаганнатха Пури в Алаланатху Шрила Сарвабхаума Бхаттачарья называет Шрилу Рамананду Рая, государственного чиновника в Видьянагаре на берегу Годавари, и говорит, что в знании трансцендентных взаимоотношений со Шрилой Раманандой Раем не сравнится ни один преданный. Гауранга Махапрабху соглашается на встречу."
+   "en": "Gaurāṅga Mahāprabhu is leaving Jagannātha Purī for South India. On the road to Ālālanātha Śrīla Sārvabhauma Bhaṭṭācārya speaks of the governor of Vidyānagara on the bank of the Godāvarī: no devotee equals Śrīla Rāmānanda Rāya in knowledge of the tastes of love for Kṛṣṇa. Gaurāṅga Mahāprabhu agrees to the meeting.",
+   "ru": "Гауранга Махапрабху уходит из Джаганнатха Пури в Южную Индию. На дороге в Алаланатху Шрила Сарвабхаума Бхаттачарья говорит о наместнике Видьянагара на берегу Годавари: в знании вкусов любви к Кришне со Шрилой Раманандой Раем не сравнится ни один преданный. Гауранга Махапрабху соглашается на встречу."
   },
   "own": {
    "tab": {
@@ -284,16 +303,16 @@
   "id": "act2",
   "block": "pl-lila",
   "chapter": {
-   "en": "The life of Śrīla Rāmānanda Rāya",
-   "ru": "Жизнь Шрилы Рамананды Рая"
+   "en": "Vidyānagara, about 1512",
+   "ru": "Видьянагар, около 1512 года"
   },
   "title": {
    "en": "Ten nights of talks with Gaurāṅga Mahāprabhu on the Godāvarī",
    "ru": "Десять ночей бесед с Гаурангой Махапрабху на Годавари"
   },
   "text": {
-   "en": "Vidyānagara",
-   "ru": "Видьянагар"
+   "en": "The meeting on the Godāvarī begins with tears and an embrace and goes on for ten nights. Gaurāṅga Mahāprabhu asks, Śrīla Rāmānanda Rāya answers, and the conversation rises to the love of Śrīmatī Rādhārāṇī for Kṛṣṇa. Before the parting Gaurāṅga Mahāprabhu reveals to Śrīla Rāmānanda Rāya Who He is: Kṛṣṇa, radiant with the love of Śrīmatī Rādhārāṇī.",
+   "ru": "Встреча на Годавари начинается слезами и объятием, а продолжается десять ночей. Гауранга Махапрабху спрашивает, Шрила Рамананда Рай отвечает, и разговор поднимается до любви Шримати Радхарани к Кришне. Перед прощанием Гауранга Махапрабху открывает Шриле Рамананде Раю, Кто Он: Кришна, сияющий любовью Шримати Радхарани."
   },
   "own": {
    "tab": {
@@ -336,8 +355,8 @@
       "ru": "Берег Годавари, Видьянагар"
      },
      "text": {
-      "en": "The brāhmaṇas who came with Śrīla Rāmānanda Rāya wonder why a sannyāsī cries while embracing a śūdra and why the governor behaves like a madman; seeing these outsiders, Gaurāṅga Mahāprabhu restrains the emotions.",
-      "ru": "Брахманы, пришедшие со Шрилой Раманандой Раем, недоумевают, почему санньяси плачет, обнимая шудру, а правитель ведет себя как безумец; заметив посторонних, Гауранга Махапрабху сдерживает Свои чувства."
+      "en": "The brāhmaṇas who came with Śrīla Rāmānanda Rāya wonder why a sannyāsī cries while embracing a śūdra and why the governor behaves like a madman. Seeing these outsiders, Gaurāṅga Mahāprabhu restrains the emotions.",
+      "ru": "Брахманы, пришедшие со Шрилой Раманандой Раем, недоумевают, почему санньяси плачет, обнимая шудру, а правитель ведёт себя как безумец. Заметив посторонних, Гауранга Махапрабху сдерживает Свои чувства."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 8",
@@ -356,8 +375,8 @@
       "ru": "Берег Годавари, Видьянагар"
      },
      "text": {
-      "en": "Gaurāṅga Mahāprabhu says that Śrīla Sārvabhauma Bhaṭṭācārya urged this meeting with Śrīla Rāmānanda Rāya and that the meeting is the reason for coming. Śrīla Rāmānanda Rāya calls himself a government servant and the lowest of the fourth caste and says about a thousand men came along; Gaurāṅga Mahāprabhu calls Śrīla Rāmānanda Rāya the best of the topmost devotees.",
-      "ru": "Гауранга Махапрабху говорит, что встретиться со Шрилой Раманандой Раем убедил Шрила Сарвабхаума Бхаттачарья и что ради этой встречи и пришел. Шрила Рамананда Рай называет себя чиновником и низшим из четвертого сословия и говорит, что следом пришло около тысячи человек; Гауранга Махапрабху называет Шрилу Рамананду Рая лучшим из самых возвышенных вайшнавов."
+      "en": "Gaurāṅga Mahāprabhu says that Śrīla Sārvabhauma Bhaṭṭācārya urged this meeting with Śrīla Rāmānanda Rāya and that the meeting is the reason for coming. Śrīla Rāmānanda Rāya calls himself a government servant and the lowest of the fourth caste and says about a thousand men came along. Gaurāṅga Mahāprabhu calls Śrīla Rāmānanda Rāya the best of the topmost devotees.",
+      "ru": "Гауранга Махапрабху говорит, что встретиться со Шрилой Раманандой Раем убедил Шрила Сарвабхаума Бхаттачарья и что только ради этой встречи и лежал путь сюда. Шрила Рамананда Рай называет себя чиновником и низшим из четвёртого сословия и говорит, что следом пришло около тысячи человек. Гауранга Махапрабху называет Шрилу Рамананду Рая лучшим из самых возвышенных вайшнавов."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 8",
@@ -373,11 +392,11 @@
      },
      "where": {
       "en": "Vidyānagara: the house of a Vaiṣṇava brāhmaṇa, then a secluded place",
-      "ru": "Видьянагар: дом брахмана-вайшнава, затем уединенное место"
+      "ru": "Видьянагар: дом брахмана-вайшнава, затем уединённое место"
      },
      "text": {
-      "en": "A brāhmaṇa Vaiṣṇava invites Gaurāṅga Mahāprabhu for lunch. Gaurāṅga Mahāprabhu wishes to hear about Kṛṣṇa from Śrīla Rāmānanda Rāya, and Śrīla Rāmānanda Rāya asks for a stay of five or seven days; in the evening Śrīla Rāmānanda Rāya comes with one servant, and the talk about Kṛṣṇa begins in a secluded place.",
-      "ru": "Брахман-вайшнав приглашает Гаурангу Махапрабху на обед. Гауранга Махапрабху говорит, что хочет услышать о Кришне от Шрилы Рамананды Рая, а Шрила Рамананда Рай просит остаться на пять или семь дней; вечером Шрила Рамананда Рай приходит с одним слугой, и в безлюдном месте начинается беседа о Кришне."
+      "en": "A brāhmaṇa Vaiṣṇava invites Gaurāṅga Mahāprabhu for lunch. Gaurāṅga Mahāprabhu wishes to hear about Kṛṣṇa from Śrīla Rāmānanda Rāya, and Śrīla Rāmānanda Rāya asks for a stay of five or seven days. In the evening Śrīla Rāmānanda Rāya comes with one servant, and the talk about Kṛṣṇa begins in a secluded place.",
+      "ru": "Брахман-вайшнав приглашает Гаурангу Махапрабху на обед. Гауранга Махапрабху говорит, что хочет услышать о Кришне от Шрилы Рамананды Рая, а Шрила Рамананда Рай просит остаться на пять или семь дней. Вечером Шрила Рамананда Рай приходит с одним слугой, и в безлюдном месте начинается беседа о Кришне."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 8",
@@ -396,8 +415,8 @@
       "ru": "Видьянагар, первый вечер"
      },
      "text": {
-      "en": "Gaurāṅga Mahāprabhu asks about the ultimate goal of life, and the answers rise step by step. The whole ascent is shown below.",
-      "ru": "Гауранга Махапрабху спрашивает о высшей цели жизни, и ответы поднимаются ступень за ступенью. Весь подъём показан ниже."
+      "en": "Gaurāṅga Mahāprabhu asks about the ultimate goal of life, and the answers rise step by step. From duty the conversation reaches the love of Śrīmatī Rādhārāṇī.",
+      "ru": "Гауранга Махапрабху спрашивает о высшей цели жизни, и ответы поднимаются ступень за ступенью. От долга разговор доходит до любви Шримати Радхарани."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 8",
@@ -416,15 +435,15 @@
       "ru": "Видьянагар, первый вечер"
      },
      "text": {
-      "en": "Śrīla Rāmānanda Rāya mentions one more topic, prema-vilāsa-vivarta, and begins to sing a self-composed song; Gaurāṅga Mahāprabhu covers the mouth of Śrīla Rāmānanda Rāya with a hand. The text of the song is given in 8.194.",
-      "ru": "Шрила Рамананда Рай упоминает еще одну тему, према-виласа-виварту, и начинает петь песню собственного сочинения; Гауранга Махапрабху закрывает Шриле Рамананде Раю рот рукой. Текст песни приведен в стихе 8.194."
+      "en": "Śrīla Rāmānanda Rāya mentions one more topic, prema-vilāsa-vivarta, and begins to sing a self-composed song. Gaurāṅga Mahāprabhu covers the mouth of Śrīla Rāmānanda Rāya with a hand. These are the words of Śrīmatī Rādhārāṇī about love for Kṛṣṇa:",
+      "ru": "Шрила Рамананда Рай упоминает ещё одну тему, према-виласа-виварту, и начинает петь песню собственного сочинения. Гауранга Махапрабху закрывает Шриле Рамананде Раю рот рукой. Это слова Шримати Радхарани о любви к Кришне:"
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 8",
       "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 8"
      },
      "read": "madhya/8",
-     "cite": "m8_192"
+     "cite": "m8_194"
     },
     {
      "title": {
@@ -436,8 +455,8 @@
       "ru": "Видьянагар, утро после первой ночи"
      },
      "text": {
-      "en": "The whole night passes in this way and in the morning Gaurāṅga Mahāprabhu and Śrīla Rāmānanda Rāya go to the duties of the day. Śrīla Rāmānanda Rāya asks Gaurāṅga Mahāprabhu to stay at least ten days; Gaurāṅga Mahāprabhu answers that giving up the company of Śrīla Rāmānanda Rāya is impossible for as long as life lasts and that the two will remain together at Jagannātha Purī. The meetings in a secluded place go on again and again.",
-      "ru": "Так проходит вся ночь, и утром Гауранга Махапрабху и Шрила Рамананда Рай возвращаются к своим обязанностям. Шрила Рамананда Рай просит Гаурангу Махапрабху остаться хотя бы на десять дней; Гауранга Махапрабху отвечает, что не сможет расстаться со Шрилой Раманандой Раем до конца жизни и что жить предстоит вместе, в Джаганнатха Пури. Встречи в уединенном месте повторяются снова и снова."
+      "en": "The whole night passes in this way and in the morning Gaurāṅga Mahāprabhu and Śrīla Rāmānanda Rāya go to the duties of the day. Śrīla Rāmānanda Rāya asks Gaurāṅga Mahāprabhu to stay at least ten days. Gaurāṅga Mahāprabhu answers that giving up the company of Śrīla Rāmānanda Rāya is impossible for as long as life lasts and that the two will remain together at Jagannātha Purī. The meetings in a secluded place go on again and again.",
+      "ru": "Так проходит вся ночь, и утром Гауранга Махапрабху и Шрила Рамананда Рай возвращаются к своим обязанностям. Шрила Рамананда Рай просит Гаурангу Махапрабху остаться хотя бы на десять дней. Гауранга Махапрабху отвечает, что не сможет расстаться со Шрилой Раманандой Раем до конца жизни и что жить предстоит вместе, в Джаганнатха Пури. Встречи в уединённом месте повторяются снова и снова."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 8",
@@ -457,7 +476,7 @@
      },
      "text": {
       "en": "Gaurāṅga Mahāprabhu asks questions and Śrīla Rāmānanda Rāya answers through the night: about education, glory, wealth, the most painful distress, the greatest liberated person, song, the best activity, remembrance, meditation, the place to live, the best topic, the chief object of worship and the destination of those who desire liberation or sense gratification. In the morning the two part and in the evening Śrīla Rāmānanda Rāya returns.",
-      "ru": "Гауранга Махапрабху задает вопросы, а Шрила Рамананда Рай отвечает всю ночь: об образовании, славе, богатстве, самом мучительном страдании, величайшем из освобожденных, песне, лучшем из благих поступков, памятовании, медитации, месте, где следует жить, лучшем из рассказов, главной святыне и участи тех, кто стремится к освобождению или чувственным наслаждениям. На рассвете собеседники расстаются, а вечером Шрила Рамананда Рай приходит снова."
+      "ru": "Гауранга Махапрабху задаёт вопросы, а Шрила Рамананда Рай отвечает всю ночь: об образовании, славе, богатстве, самом мучительном страдании, величайшем из освобождённых, песне, лучшем из благих поступков, памятовании, медитации, месте, где следует жить, лучшем из рассказов, главной святыне и участи тех, кто стремится к освобождению или чувственным наслаждениям. На рассвете собеседники расстаются, а вечером Шрила Рамананда Рай приходит снова."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 8",
@@ -468,16 +487,16 @@
     },
     {
      "title": {
-      "en": "Gaurāṅga Mahāprabhu reveals the real form to Śrīla Rāmānanda Rāya",
-      "ru": "Гауранга Махапрабху открывает Шриле Рамананде Раю Свой истинный образ"
+      "en": "Gaurāṅga Mahāprabhu reveals to Śrīla Rāmānanda Rāya Who He is",
+      "ru": "Гауранга Махапрабху открывает Шриле Рамананде Раю, Кто Он"
      },
      "where": {
       "en": "Vidyānagara",
       "ru": "Видьянагар"
      },
      "text": {
-      "en": "Śrīla Rāmānanda Rāya says that Gaurāṅga Mahāprabhu has manifested all these truths in the heart and that Gaurāṅga Mahāprabhu now appears as Śyāmasundara with a golden luster, and asks that the real form not be concealed. Śrīla Rāmānanda Rāya falls unconscious; Gaurāṅga Mahāprabhu touches and embraces Śrīla Rāmānanda Rāya and says that no one else has seen this form.",
-      "ru": "Шрила Рамананда Рай говорит, что все эти истины в сердце открыл Гауранга Махапрабху и что теперь Гауранга Махапрабху видится как Шьямасундара в золотистом сиянии, и просит не прятать истинный облик. Шрила Рамананда Рай падает без сознания; Гауранга Махапрабху дотрагивается до Шрилы Рамананды Рая, обнимает и говорит, что никто больше не видел этого образа."
+      "en": "Śrīla Rāmānanda Rāya says that Gaurāṅga Mahāprabhu has manifested all these truths in the heart and that Gaurāṅga Mahāprabhu now appears as Śyāmasundara with a golden luster, and asks that the real form not be concealed. Śrīla Rāmānanda Rāya falls unconscious. Gaurāṅga Mahāprabhu touches and embraces Śrīla Rāmānanda Rāya and says that no one else has seen this.",
+      "ru": "Шрила Рамананда Рай говорит, что все эти истины в сердце открыл Гауранга Махапрабху и что теперь Гауранга Махапрабху видится как Шьямасундара в золотистом сиянии, и просит не прятать истинный облик. Шрила Рамананда Рай падает без сознания. Гауранга Махапрабху дотрагивается до Шрилы Рамананды Рая, обнимает и говорит, что никто больше этого не видел."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 8",
@@ -488,7 +507,7 @@
      "media": "plate-mad3-p31",
      "cap": {
       "en": "Gaurāṅga Mahāprabhu reveals the real form to Śrīla Rāmānanda Rāya. A painting from Śrīla Prabhupāda’s Śrī Caitanya-caritāmṛta, Madhya-līlā, chapter 8; first edition of 1975, Volume Three. © 1975 Bhaktivedanta Book Trust.",
-      "ru": "Гауранга Махапрабху открывает Шриле Рамананде Раю Свой истинный образ. Картина из книги Шрилы Прабхупады «Шри Чайтанья-чаритамрита», Мадхья-лила, глава 8; первое издание 1975 года, том третий. © 1975 Bhaktivedanta Book Trust."
+      "ru": "Гауранга Махапрабху открывает Шриле Рамананде Раю Себя: Расарадж и Махабхава едины. Картина из книги Шрилы Прабхупады «Шри Чайтанья-чаритамрита», Мадхья-лила, глава 8; первое издание 1975 года, том третий. © 1975 Bhaktivedanta Book Trust."
      }
     },
     {
@@ -501,8 +520,8 @@
       "ru": "Видьянагар; местный храм Ханумана"
      },
      "text": {
-      "en": "Gaurāṅga Mahāprabhu asks Śrīla Rāmānanda Rāya to keep these talks secret. Ten nights were spent discussing the pastimes of Kṛṣṇa; the next day Gaurāṅga Mahāprabhu takes leave, embraces Śrīla Rāmānanda Rāya and sends the governor home, and the following morning visits the local temple of Hanumān and departs for South India.",
-      "ru": "Гауранга Махапрабху просит Шрилу Рамананду Рая держать эти беседы в тайне. Десять ночей шла беседа о лилах Кришны; на следующий день Гауранга Махапрабху прощается, обнимает Шрилу Рамананду Рая и отправляет домой, а наутро посещает местный храм Ханумана и уходит в Южную Индию."
+      "en": "Gaurāṅga Mahāprabhu asks Śrīla Rāmānanda Rāya to keep these talks secret. Ten nights were spent discussing the pastimes of Kṛṣṇa. The next day Gaurāṅga Mahāprabhu takes leave, embraces Śrīla Rāmānanda Rāya and sends the governor home, and the following morning visits the local temple of Hanumān and departs for South India.",
+      "ru": "Гауранга Махапрабху просит Шрилу Рамананду Рая держать эти беседы в тайне. Десять ночей шла беседа о лилах Кришны. На следующий день Гауранга Махапрабху прощается, обнимает Шрилу Рамананду Рая и отправляет домой, а наутро посещает местный храм Ханумана и уходит в Южную Индию."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 8",
@@ -628,8 +647,8 @@
   "id": "form",
   "block": "rr-form",
   "chapter": {
-   "en": "Gaurāṅga Mahāprabhu reveals the real form to Śrīla Rāmānanda Rāya",
-   "ru": "Гауранга Махапрабху открывает Шриле Рамананде Раю истинный образ"
+   "en": "Gaurāṅga Mahāprabhu reveals to Śrīla Rāmānanda Rāya Who He is",
+   "ru": "Гауранга Махапрабху открывает Шриле Рамананде Раю, Кто Он"
   },
   "cite": "m282",
   "cites": [
@@ -653,12 +672,12 @@
     "ru": "и Махабхава"
    },
    "c": {
-    "en": "in one form",
-    "ru": "в одном образе"
+    "en": "are one",
+    "ru": "едины"
    },
    "tab": {
-    "en": "The real form of Gaurāṅga Mahāprabhu",
-    "ru": "Истинный образ Гауранги Махапрабху"
+    "en": "Rasarāja and Mahābhāva",
+    "ru": "Расарадж и Махабхава"
    },
    "more": {
     "en": "What happened next",
@@ -670,16 +689,16 @@
   "id": "act3",
   "block": "pl-lila",
   "chapter": {
-   "en": "The life of Śrīla Rāmānanda Rāya",
-   "ru": "Жизнь Шрилы Рамананды Рая"
+   "en": "Vidyānagara, on the way back from the south",
+   "ru": "Видьянагар, на обратном пути с юга"
   },
   "title": {
    "en": "The second visit of Gaurāṅga Mahāprabhu to Vidyānagara",
    "ru": "Второй приход Гауранги Махапрабху в Видьянагар"
   },
   "text": {
-   "en": "Vidyānagara",
-   "ru": "Видьянагар"
+   "en": "Gaurāṅga Mahāprabhu has visited the holy places of South India and comes again to Śrīla Rāmānanda Rāya. Two books have been brought from the journey, and the talks about Kṛṣṇa go on. Here the further life of Śrīla Rāmānanda Rāya is decided: to leave Vidyānagara and live in Jagannātha Purī beside Gaurāṅga Mahāprabhu.",
+   "ru": "Гауранга Махапрабху обошёл святые места Южной Индии и снова приходит к Шриле Рамананде Раю. Из пути принесены две книги, и беседы о Кришне продолжаются. Здесь решается дальнейшая жизнь Шрилы Рамананды Рая: оставить Видьянагар и жить в Джаганнатха Пури рядом с Гаурангой Махапрабху."
   },
   "own": {
    "tab": {
@@ -697,8 +716,8 @@
       "ru": "Видьянагар, на обратном пути"
      },
      "text": {
-      "en": "After Sapta-godāvarī Gaurāṅga Mahāprabhu returns to Vidyānagara, tells Śrīla Rāmānanda Rāya about the travels and gives the two books Kṛṣṇa-karṇāmṛta and Brahma-saṁhitā, of which Śrīla Rāmānanda Rāya makes copies; the talk about Kṛṣṇa goes on for five to seven days.",
-      "ru": "После Сапта-Годавари Гауранга Махапрабху возвращается в Видьянагар, рассказывает Шриле Рамананде Раю о паломничестве и отдает две книги, «Кришна-карнамриту» и «Брахма-самхиту», с которых Шрила Рамананда Рай делает копии; несколько дней идет беседа о Кришне."
+      "en": "After Sapta-godāvarī Gaurāṅga Mahāprabhu returns to Vidyānagara, tells Śrīla Rāmānanda Rāya about the travels and gives the two books Kṛṣṇa-karṇāmṛta and Brahma-saṁhitā, of which Śrīla Rāmānanda Rāya makes copies. The talk about Kṛṣṇa goes on for five to seven days.",
+      "ru": "После Сапта-Годавари Гауранга Махапрабху возвращается в Видьянагар, рассказывает Шриле Рамананде Раю о паломничестве и отдаёт две книги, «Кришна-карнамриту» и «Брахма-самхиту», с которых Шрила Рамананда Рай делает копии. Несколько дней идёт беседа о Кришне."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 9",
@@ -738,16 +757,16 @@
   "id": "act4",
   "block": "pl-lila",
   "chapter": {
-   "en": "The life of Śrīla Rāmānanda Rāya",
-   "ru": "Жизнь Шрилы Рамананды Рая"
+   "en": "Jagannātha Purī, about 1512–1516",
+   "ru": "Джаганнатха Пури, около 1512–1516 годов"
   },
   "title": {
    "en": "Śrīla Rāmānanda Rāya comes to Jagannātha Purī and goes to Remuṇā",
    "ru": "Приезд Шрилы Рамананды Рая в Джаганнатха Пури и проводы до Ремуны"
   },
   "text": {
-   "en": "Jagannātha Purī, Kaṭaka, Remuṇā",
-   "ru": "Джаганнатха Пури, Каттак, Ремуна"
+   "en": "King Pratāparudra releases Śrīla Rāmānanda Rāya from service and keeps the salary. The former governor is now beside Gaurāṅga Mahāprabhu: pleads for the King, persuades Gaurāṅga Mahāprabhu to stay in Purī and goes along on the road to Vṛndāvana as far as Remuṇā.",
+   "ru": "Царь Пратапарудра освобождает Шрилу Рамананду Рая от службы и сохраняет жалованье. Бывший наместник теперь рядом с Гаурангой Махапрабху: просит за царя, уговорами удерживает Гаурангу Махапрабху в Пури и провожает на пути во Вриндаван до самой Ремуны."
   },
   "own": {
    "tab": {
@@ -785,8 +804,8 @@
       "ru": "Джаганнатха Пури"
      },
      "text": {
-      "en": "Śrīla Rāmānanda Rāya comes to Jagannātha Purī together with King Pratāparudra and goes straight to Gaurāṅga Mahāprabhu. Śrīla Rāmānanda Rāya reports that the King has granted release from service and a pension equal to the salary, and offers obeisances to the devotees present; Gaurāṅga Mahāprabhu sends Śrīla Rāmānanda Rāya to see Lord Jagannātha and then the family.",
-      "ru": "Шрила Рамананда Рай приходит в Джаганнатха Пури вместе с царем Пратапарудрой и сразу идет к Гауранге Махапрабху. Шрила Рамананда Рай сообщает, что царь освободил от службы и назначил пенсию в размере жалованья, кланяется присутствующим преданным, и Гауранга Махапрабху отправляет Шрилу Рамананду Рая в храм Господа Джаганнатхи, а затем к родным."
+      "en": "Śrīla Rāmānanda Rāya comes to Jagannātha Purī together with King Pratāparudra and goes straight to Gaurāṅga Mahāprabhu. Śrīla Rāmānanda Rāya reports that the King has granted release from service and a pension equal to the salary, and offers obeisances to the devotees present. Gaurāṅga Mahāprabhu sends Śrīla Rāmānanda Rāya to see Lord Jagannātha and then the family.",
+      "ru": "Шрила Рамананда Рай приходит в Джаганнатха Пури вместе с царём Пратапарудрой и сразу идёт к Гауранге Махапрабху. Шрила Рамананда Рай сообщает, что царь освободил от службы и назначил пенсию в размере жалованья, кланяется присутствующим преданным, и Гауранга Махапрабху отправляет Шрилу Рамананду Рая в храм Господа Джаганнатхи, а затем к родным."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 11",
@@ -805,8 +824,8 @@
       "ru": "Джаганнатха Пури"
      },
      "text": {
-      "en": "Śrīla Rāmānanda Rāya repeats the King’s words: the King considers himself unfit to see Gaurāṅga Mahāprabhu and hopes for an interview in a future birth. Gaurāṅga Mahāprabhu answers that because the King has shown such love for Śrīla Rāmānanda Rāya, Kṛṣṇa will accept the King; Śrīla Sārvabhauma Bhaṭṭācārya later tells the King that Gaurāṅga Mahāprabhu has had a change of mind because of the description given by Śrīla Rāmānanda Rāya.",
-      "ru": "Шрила Рамананда Рай передает слова царя: царь считает себя недостойным встречи и надеется встретиться в одной из будущих жизней. Гауранга Махапрабху отвечает, что за такую любовь к Шриле Рамананде Раю Кришна признает царя; позже Шрила Сарвабхаума Бхаттачарья говорит царю, что Гауранга Махапрабху изменил решение после рассказа Шрилы Рамананды Рая."
+      "en": "Śrīla Rāmānanda Rāya repeats the King’s words: the King considers himself unfit to see Gaurāṅga Mahāprabhu and hopes for an interview in a future birth. Gaurāṅga Mahāprabhu answers that because the King has shown such love for Śrīla Rāmānanda Rāya, Kṛṣṇa will accept the King. Śrīla Sārvabhauma Bhaṭṭācārya later tells the King that Gaurāṅga Mahāprabhu has had a change of mind because of the description given by Śrīla Rāmānanda Rāya.",
+      "ru": "Шрила Рамананда Рай передаёт слова царя: царь считает себя недостойным встречи и надеется встретиться в одной из будущих жизней. Гауранга Махапрабху отвечает, что за такую любовь к Шриле Рамананде Раю Кришна признает царя. Позже Шрила Сарвабхаума Бхаттачарья говорит царю, что Гауранга Махапрабху изменил решение после рассказа Шрилы Рамананды Рая."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 11",
@@ -825,15 +844,15 @@
       "ru": "Джаганнатха Пури"
      },
      "text": {
-      "en": "The King asks Śrīla Rāmānanda Rāya to arrange a meeting, and Śrīla Rāmānanda Rāya repeatedly tells Gaurāṅga Mahāprabhu about the King’s love and asks that the King be shown the lotus feet of Gaurāṅga Mahāprabhu at least once. Gaurāṅga Mahāprabhu refuses to meet a king but orders that the King’s son be brought; Śrīla Rāmānanda Rāya brings the prince and afterwards takes the prince back to the palace.",
-      "ru": "Царь просит Шрилу Рамананду Рая устроить встречу, и Шрила Рамананда Рай снова и снова рассказывает Гауранге Махапрабху о любви царя и просит позволить царю хотя бы раз увидеть лотосные стопы Гауранги Махапрабху. Гауранга Махапрабху отказывается встречаться с царем, но велит привести царского сына; Шрила Рамананда Рай приводит царевича и затем отводит обратно во дворец."
+      "en": "The King asks Śrīla Rāmānanda Rāya to arrange a meeting, and Śrīla Rāmānanda Rāya repeatedly tells Gaurāṅga Mahāprabhu about the King’s love and asks that the King be shown the lotus feet of Gaurāṅga Mahāprabhu at least once. Gaurāṅga Mahāprabhu refuses to meet a king but orders that the King’s son be brought.",
+      "ru": "Царь просит Шрилу Рамананду Рая устроить встречу, и Шрила Рамананда Рай снова и снова рассказывает Гауранге Махапрабху о любви царя и просит позволить царю хотя бы раз увидеть лотосные стопы Гауранги Махапрабху. Гауранга Махапрабху отказывается встречаться с царём, но велит привести царского сына."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 12",
       "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 12"
      },
      "read": "madhya/12",
-     "cite": "m12_39"
+     "cite": "m12_57"
     },
     {
      "title": {
@@ -845,8 +864,8 @@
       "ru": "Джаганнатха Пури, дни праздника"
      },
      "text": {
-      "en": "The King sends prasādam to Gaurāṅga Mahāprabhu through Śrīla Sārvabhauma Bhaṭṭācārya, Śrīla Rāmānanda Rāya and Vāṇīnātha Rāya. During the water sports Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya lose all gravity and play like children; Gaurāṅga Mahāprabhu smiles and asks Gopīnātha Ācārya to stop the learned men.",
-      "ru": "Царь передаёт Гауранге Махапрабху прасад через Шрилу Сарвабхауму Бхаттачарью, Шрилу Рамананду Рая и Ванинатху Рая. Во время игр в воде Шрила Сарвабхаума Бхаттачарья и Шрила Рамананда Рай забывают о степенности и резвятся, как дети; Гауранга Махапрабху с улыбкой просит Гопинатху Ачарью остановить учёных мужей."
+      "en": "The King sends prasādam to Gaurāṅga Mahāprabhu through Śrīla Sārvabhauma Bhaṭṭācārya, Śrīla Rāmānanda Rāya and Śrīla Vāṇīnātha Rāya. In the days of the festival Gaurāṅga Mahāprabhu smiles and asks Gopīnātha Ācārya to stop two learned men absorbed in the water sports.",
+      "ru": "Царь передаёт Гауранге Махапрабху прасад через Шрилу Сарвабхауму Бхаттачарью, Шрилу Рамананду Рая и Шрилу Ванинатху Рая. В дни праздника Гауранга Махапрабху с улыбкой просит Гопинатху Ачарью остановить двух учёных мужей, увлечённых игрой в воде."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 14",
@@ -865,15 +884,15 @@
       "ru": "Джаганнатха Пури"
      },
      "text": {
-      "en": "King Pratāparudra asks Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya to keep Gaurāṅga Mahāprabhu in Purī. When Gaurāṅga Mahāprabhu speaks of going to Vṛndāvana, Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya ask for a wait first until Ratha-yātrā and then until Dola-yātrā; for two years Gaurāṅga Mahāprabhu could not leave because of the tricks of Śrīla Rāmānanda Rāya.",
-      "ru": "Царь Пратапарудра просит Шрилу Сарвабхауму Бхаттачарью и Шрилу Рамананду Рая удержать Гаурангу Махапрабху в Пури. Когда Гауранга Махапрабху говорит, что пойдёт во Вриндаван, Шрила Сарвабхаума Бхаттачарья и Шрила Рамананда Рай просят дождаться сначала Ратха-ятры, затем Дола-ятры; два года Гауранга Махапрабху не мог уйти из-за уловок Шрилы Рамананды Рая."
+      "en": "King Pratāparudra asks Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya to keep Gaurāṅga Mahāprabhu in Purī. When Gaurāṅga Mahāprabhu speaks of going to Vṛndāvana, Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya ask for a wait first until Ratha-yātrā and then until Dola-yātrā.",
+      "ru": "Царь Пратапарудра просит Шрилу Сарвабхауму Бхаттачарью и Шрилу Рамананду Рая удержать Гаурангу Махапрабху в Пури. Когда Гауранга Махапрабху говорит, что пойдёт во Вриндаван, Шрила Сарвабхаума Бхаттачарья и Шрила Рамананда Рай просят дождаться сначала Ратха-ятры, затем Дола-ятры."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 16",
       "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 16"
      },
      "read": "madhya/16",
-     "cite": "m16_4"
+     "cite": "m16_85"
     },
     {
      "title": {
@@ -885,15 +904,15 @@
       "ru": "Джаганнатха Пури"
      },
      "text": {
-      "en": "In the fifth year Gaurāṅga Mahāprabhu embraces Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya and asks for permission to go. The answer is a request to wait until Vijayā-daśamī because of the rainy season, and on that day Gaurāṅga Mahāprabhu departs.",
-      "ru": "На пятый год Гауранга Махапрабху обнимает Шрилу Сарвабхауму Бхаттачарью и Шрилу Рамананду Рая и просит отпустить. В ответ звучит просьба подождать до Виджая-дашами из-за сезона дождей, и в этот день Гауранга Махапрабху отправляется в путь."
+      "en": "In the fifth year Gaurāṅga Mahāprabhu embraces Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya and asks for permission to go to Vṛndāvana. On the day of Vijayā-daśamī Gaurāṅga Mahāprabhu departs.",
+      "ru": "На пятый год Гауранга Махапрабху обнимает Шрилу Сарвабхауму Бхаттачарью и Шрилу Рамананду Рая и просит отпустить во Вриндаван. В день Виджая-дашами Гауранга Махапрабху отправляется в путь."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 16",
       "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 16"
      },
      "read": "madhya/16",
-     "cite": "m16_87"
+     "cite": "m16_93"
     },
     {
      "title": {
@@ -921,12 +940,12 @@
       "ru": "Гауранга Махапрабху прощается со Шрилой Раманандой Раем в Ремуне"
      },
      "where": {
-      "en": "Remuṇā (the purport: Bhadraka, then counted as part of Remuṇā)",
-      "ru": "Ремуна (комментарий: Бхадрак, в те времена входивший в Ремуну)"
+      "en": "Remuṇā",
+      "ru": "Ремуна"
      },
      "text": {
-      "en": "At Remuṇā Gaurāṅga Mahāprabhu bids farewell to Śrīla Rāmānanda Rāya. Śrīla Rāmānanda Rāya falls to the ground unconscious, and Gaurāṅga Mahāprabhu takes Śrīla Rāmānanda Rāya on the lap and cries.",
-      "ru": "В Ремуне Гауранга Махапрабху прощается со Шрилой Раманандой Раем. Шрила Рамананда Рай падает на землю без чувств, а Гауранга Махапрабху кладёт Шрилу Рамананду Рая к Себе на колени и плачет."
+      "en": "Śrīla Rāmānanda Rāya goes with Gaurāṅga Mahāprabhu as far as Remuṇā. Here the roads part.",
+      "ru": "Шрила Рамананда Рай провожает Гаурангу Махапрабху до Ремуны. Здесь дороги расходятся."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 16",
@@ -945,8 +964,8 @@
       "ru": "Джаганнатха Пури"
      },
      "text": {
-      "en": "When news spreads of the return of Gaurāṅga Mahāprabhu, Śrīla Sārvabhauma Bhaṭṭācārya, Śrīla Rāmānanda Rāya and Vāṇīnātha Rāya come for the meeting.",
-      "ru": "Когда разносится весть о возвращении Гауранги Махапрабху, на встречу приходят Шрила Сарвабхаума Бхаттачарья, Шрила Рамананда Рай и Ванинатха Рай."
+      "en": "Gaurāṅga Mahāprabhu returns from Vṛndāvana to Jagannātha Purī, never to leave the city again.",
+      "ru": "Гауранга Махапрабху возвращается из Вриндавана в Джаганнатха Пури, чтобы больше не покидать этот город."
      },
      "ref": {
       "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · chapter 25",
@@ -966,6 +985,369 @@
    }
   },
   "media": "puri-temple-c"
+ },
+ {
+  "id": "act5",
+  "block": "pl-lila",
+  "chapter": {
+   "en": "Jagannātha Purī, 1516–1534",
+   "ru": "Джаганнатха Пури, 1516–1534 годы"
+  },
+  "title": {
+   "en": "The years in Jagannātha Purī beside Gaurāṅga Mahāprabhu",
+   "ru": "Годы в Джаганнатха Пури рядом с Гаурангой Махапрабху"
+  },
+  "text": {
+   "en": "For the last eighteen years Gaurāṅga Mahāprabhu does not leave Jagannātha Purī. At night two are near: Śrīla Svarūpa Dāmodara Gosvāmī sings, and Śrīla Rāmānanda Rāya recites verses and speaks about Kṛṣṇa. In these same years Śrīla Rāmānanda Rāya hears the dramas of Śrīla Rūpa Gosvāmī and speaks about Kṛṣṇa to Śrīla Pradyumna Miśra.",
+   "ru": "Последние восемнадцать лет Гауранга Махапрабху не покидает Джаганнатха Пури. По ночам рядом двое: Шрила Сварупа Дамодара Госвами поёт, а Шрила Рамананда Рай читает стихи и говорит о Кришне. В эти же годы Шрила Рамананда Рай слушает пьесы Шрилы Рупы Госвами и рассказывает о Кришне Шриле Прадьюмне Мишре."
+  },
+  "own": {
+   "tab": {
+    "en": "Years in Purī",
+    "ru": "Годы в Пури"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Śrīla Rāmānanda Rāya hears the verses of Śrīla Rūpa Gosvāmī",
+      "ru": "Шрила Рамананда Рай слушает стихи Шрилы Рупы Госвами"
+     },
+     "where": {
+      "en": "Jagannātha Purī, the place of Haridāsa Ṭhākura",
+      "ru": "Джаганнатха Пури, жилище Харидаса Тхакура"
+     },
+     "text": {
+      "en": "Gaurāṅga Mahāprabhu brings Śrīla Sārvabhauma Bhaṭṭācārya, Śrīla Rāmānanda Rāya and Śrīla Svarūpa Dāmodara Gosvāmī to Śrīla Rūpa Gosvāmī. After hearing two verses of Śrīla Rūpa Gosvāmī, Śrīla Rāmānanda Rāya asks what drama is being written and asks to hear the introductory verse of Vidagdha-mādhava in order to examine that verse.",
+      "ru": "Гауранга Махапрабху приводит Шрилу Сарвабхауму Бхаттачарью, Шрилу Рамананду Рая и Шрилу Сварупу Дамодару Госвами к Шриле Рупе Госвами. Услышав два стиха Шрилы Рупы Госвами, Шрила Рамананда Рай спрашивает, что за пьеса пишется, и просит прочесть вступительный стих «Видагдха-мадхавы», чтобы проверить этот стих."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 1",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 1"
+     },
+     "read": "antya/1",
+     "cite": "a1_103-104"
+    },
+    {
+     "title": {
+      "en": "The judgment on the two dramas of Śrīla Rūpa Gosvāmī",
+      "ru": "Суждение Шрилы Рамананды Рая о двух пьесах Шрилы Рупы Госвами"
+     },
+     "where": {
+      "en": "Jagannātha Purī, the place of Haridāsa Ṭhākura",
+      "ru": "Джаганнатха Пури, жилище Харидаса Тхакура"
+     },
+     "text": {
+      "en": "Śrīla Rāmānanda Rāya questions Śrīla Rūpa Gosvāmī on the parts of Vidagdha-mādhava and Lalita-mādhava and answers the objection of Gaurāṅga Mahāprabhu to a verse about Gaurāṅga Mahāprabhu. Śrīla Rāmānanda Rāya then gives Gaurāṅga Mahāprabhu a judgment of the two plays and says that the truths Gaurāṅga Mahāprabhu spoke through the mouth of Śrīla Rāmānanda Rāya are all explained in the writings of Śrīla Rūpa Gosvāmī.",
+      "ru": "Шрила Рамананда Рай расспрашивает Шрилу Рупу Госвами о частях «Видагдха-мадхавы» и «Лалита-мадхавы» и отвечает на возражение Гауранги Махапрабху против стиха о Самом Гауранге Махапрабху. Затем Шрила Рамананда Рай высказывает Гауранге Махапрабху суждение о двух пьесах и говорит, что истины, которые Гауранга Махапрабху провозгласил устами Шрилы Рамананды Рая, изложены в произведениях Шрилы Рупы Госвами."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 1",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 1"
+     },
+     "read": "antya/1",
+     "cite": "a1_180"
+    },
+    {
+     "title": {
+      "en": "The closest devotees of Gaurāṅga Mahāprabhu",
+      "ru": "Самые близкие преданные Гауранги Махапрабху"
+     },
+     "where": {
+      "en": "Jagannātha Purī",
+      "ru": "Джаганнатха Пури"
+     },
+     "text": {
+      "en": "In the whole world there are three and a half such devotees.",
+      "ru": "Таких преданных во всём мире трое с половиной."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 2",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 2"
+     },
+     "read": "antya/2",
+     "cite": "a2_106"
+    },
+    {
+     "title": {
+      "en": "Śrīla Pradyumna Miśra comes to the home of Śrīla Rāmānanda Rāya",
+      "ru": "Шрила Прадьюмна Мишра приходит в дом Шрилы Рамананды Рая"
+     },
+     "where": {
+      "en": "Jagannātha Purī, the home and garden of Śrīla Rāmānanda Rāya",
+      "ru": "Джаганнатха Пури, дом и сад Шрилы Рамананды Рая"
+     },
+     "text": {
+      "en": "Gaurāṅga Mahāprabhu sends Śrīla Pradyumna Miśra to hear about Kṛṣṇa from Śrīla Rāmānanda Rāya. At that time Śrīla Rāmānanda Rāya is in the garden teaching two deva-dāsīs to dance to the songs of the drama written by Śrīla Rāmānanda Rāya, as was done every day. The deva-dāsīs performed what was taught before Lord Jagannātha.",
+      "ru": "Гауранга Махапрабху посылает Шрилу Прадьюмну Мишру послушать о Кришне от Шрилы Рамананды Рая. В это время Шрила Рамананда Рай в своём саду учит двух девадаси танцевать под песни своей пьесы, как делал каждый день. Выученное девадаси исполняли перед Господом Джаганнатхой."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 5",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 5"
+     },
+     "read": "antya/5",
+     "cite": "a5_8"
+    },
+    {
+     "title": {
+      "en": "Gaurāṅga Mahāprabhu on the spiritual body of Śrīla Rāmānanda Rāya",
+      "ru": "Слова Гауранги Махапрабху о духовном теле Шрилы Рамананды Рая"
+     },
+     "where": {
+      "en": "Jagannātha Purī",
+      "ru": "Джаганнатха Пури"
+     },
+     "text": {
+      "en": "Hearing what Śrīla Pradyumna Miśra saw, Gaurāṅga Mahāprabhu says that such acts are the prerogative of Śrīla Rāmānanda Rāya alone, that the body of Śrīla Rāmānanda Rāya is spiritual and that Śrīla Rāmānanda Rāya is on the path of spontaneous love. Gaurāṅga Mahāprabhu says that Gaurāṅga Mahāprabhu Himself hears about Kṛṣṇa from Śrīla Rāmānanda Rāya, and sends Śrīla Pradyumna Miśra back.",
+      "ru": "Услышав о том, что увидел Шрила Прадьюмна Мишра, Гауранга Махапрабху говорит, что так поступать вправе только Шрила Рамананда Рай, что тело Шрилы Рамананды Рая духовно и что это путь спонтанной любви. Гауранга Махапрабху говорит, что Сам слушает о Кришне от Шрилы Рамананды Рая, и снова посылает туда Шрилу Прадьюмну Мишру."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 5",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 5"
+     },
+     "read": "antya/5",
+     "cite": "a5_42"
+    },
+    {
+     "title": {
+      "en": "Speaking about Kṛṣṇa to Śrīla Pradyumna Miśra until the day ends",
+      "ru": "Рассказ о Кришне Шриле Прадьюмне Мишре до конца дня"
+     },
+     "where": {
+      "en": "Jagannātha Purī, the home of Śrīla Rāmānanda Rāya",
+      "ru": "Джаганнатха Пури, дом Шрилы Рамананды Рая"
+     },
+     "text": {
+      "en": "Śrīla Pradyumna Miśra asks to hear what Śrīla Rāmānanda Rāya spoke at Vidyānagara, and Śrīla Rāmānanda Rāya speaks until the day ends, asking the questions and giving the answers alike. Śrīla Rāmānanda Rāya says that whatever is spoken is spoken by Gaurāṅga Mahāprabhu. Gaurāṅga Mahāprabhu calls this the humility of Śrīla Rāmānanda Rāya.",
+      "ru": "Шрила Прадьюмна Мишра просит рассказать то, о чём Шрила Рамананда Рай говорил в Видьянагаре, и Шрила Рамананда Рай говорит до конца дня, сам задавая вопросы и сам отвечая. Шрила Рамананда Рай говорит, что всё сказанное говорит Гауранга Махапрабху. Гауранга Махапрабху называет это смирением Шрилы Рамананды Рая."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 5",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 5"
+     },
+     "read": "antya/5",
+     "cite": "a5_60"
+    },
+    {
+     "title": {
+      "en": "Consoling Gaurāṅga Mahāprabhu by speaking about Kṛṣṇa",
+      "ru": "Шрила Рамананда Рай утешает Гаурангу Махапрабху рассказами о Кришне"
+     },
+     "where": {
+      "en": "Jagannātha Purī",
+      "ru": "Джаганнатха Пури"
+     },
+     "text": {
+      "en": "When Gaurāṅga Mahāprabhu suffers in separation from Kṛṣṇa, Śrīla Rāmānanda Rāya speaks about Kṛṣṇa and Śrīla Svarūpa Dāmodara Gosvāmī sings.",
+      "ru": "Когда Гауранга Махапрабху страдает в разлуке с Кришной, Шрила Рамананда Рай рассказывает о Кришне, а Шрила Сварупа Дамодара Госвами поёт."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 6",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 6"
+     },
+     "read": "antya/6",
+     "cite": "a6_9"
+    },
+    {
+     "title": {
+      "en": "Gaurāṅga Mahāprabhu speaks of Śrīla Rāmānanda Rāya to Vallabha Bhaṭṭa",
+      "ru": "Слова Гауранги Махапрабху о Шриле Рамананде Рае Валлабхе Бхатте"
+     },
+     "where": {
+      "en": "Jagannātha Purī",
+      "ru": "Джаганнатха Пури"
+     },
+     "text": {
+      "en": "Gaurāṅga Mahāprabhu tells Vallabha Bhaṭṭa that Śrīla Rāmānanda Rāya is the greatest knower of the mellows of devotional service, that from Śrīla Rāmānanda Rāya Gaurāṅga Mahāprabhu understood ecstatic love for Kṛṣṇa to be the highest goal of life, and understood the unalloyed love of the residents of Vṛndāvana only by the mercy of Śrīla Rāmānanda Rāya.",
+      "ru": "Гауранга Махапрабху говорит Валлабхе Бхатте, что Шрила Рамананда Рай лучше всех знает расы преданного служения, что от Шрилы Рамананды Рая Гауранга Махапрабху узнал: экстатическая любовь к Кришне есть высшая цель жизни, и что только по милости Шрилы Рамананды Рая постиг беспримесную любовь обитателей Вриндавана."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 7",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 7"
+     },
+     "read": "antya/7",
+     "cite": "a7_23"
+    },
+    {
+     "title": {
+      "en": "King Pratāparudra forgives the debt of Śrīla Rāmānanda Rāya’s brother",
+      "ru": "Царь Пратапарудра прощает долг брату Шрилы Рамананды Рая"
+     },
+     "where": {
+      "en": "Jagannātha Purī",
+      "ru": "Джаганнатха Пури"
+     },
+     "text": {
+      "en": "Śrīla Gopīnātha Paṭṭanāyaka, a government treasurer and brother of Śrīla Rāmānanda Rāya, is raised on the cāṅga for a debt to the treasury and then released and forgiven by King Pratāparudra. Śrīla Bhavānanda Rāya comes to Gaurāṅga Mahāprabhu with five sons, Śrīla Rāmānanda Rāya among the five.",
+      "ru": "Брата Шрилы Рамананды Рая, царского казначея Шрилу Гопинатху Паттанаяку, возводят на чангу за долг казне, а затем царь Пратапарудра освобождает казначея и прощает долг. Шрила Бхавананда Рай приходит к Гауранге Махапрабху с пятью сыновьями, среди которых Шрила Рамананда Рай."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 9",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 9"
+     },
+     "read": "antya/9",
+     "cite": "a9_141"
+    },
+    {
+     "title": {
+      "en": "By night Gaurāṅga Mahāprabhu reveals feelings to two intimate friends",
+      "ru": "Гауранга Махапрабху по ночам открывает чувства двум близким друзьям"
+     },
+     "where": {
+      "en": "Jagannātha Purī, the room of Gaurāṅga Mahāprabhu",
+      "ru": "Джаганнатха Пури, комната Гауранги Махапрабху"
+     },
+     "text": {
+      "en": "Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya stay with Gaurāṅga Mahāprabhu day and night. At night Gaurāṅga Mahāprabhu reveals the feelings of the mind to Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya, after which Śrīla Rāmānanda Rāya returns home.",
+      "ru": "Шрила Сварупа Дамодара Госвами и Шрила Рамананда Рай остаются с Гаурангой Махапрабху днём и ночью. По ночам Гауранга Махапрабху открывает Свои чувства Шриле Сварупе Дамодаре Госвами и Шриле Рамананде Раю, после чего Шрила Рамананда Рай возвращается домой."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 9",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 9"
+     },
+     "read": "antya/9",
+     "cite": "a9_6"
+    },
+    {
+     "title": {
+      "en": "Reciting verses to Gaurāṅga Mahāprabhu in the Gambhīrā",
+      "ru": "Шрила Рамананда Рай читает Гауранге Махапрабху стихи в Гамбхире"
+     },
+     "where": {
+      "en": "Jagannātha Purī, the Gambhīrā",
+      "ru": "Джаганнатха Пури, Гамбхира"
+     },
+     "text": {
+      "en": "Night after night Gaurāṅga Mahāprabhu embraces Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya by the neck and asks where Kṛṣṇa is. Śrīla Rāmānanda Rāya recites verses from Śrīmad-Bhāgavatam, from the Gīta-govinda of Jayadeva Gosvāmī, from Vidyāpati and other poets. Śrīla Svarūpa Dāmodara Gosvāmī sings. Once Śrīla Rāmānanda Rāya seats Gaurāṅga Mahāprabhu and fans Gaurāṅga Mahāprabhu. When Gaurāṅga Mahāprabhu lies down to rest, Śrīla Rāmānanda Rāya returns home.",
+      "ru": "Ночь за ночью Гауранга Махапрабху обнимает за шею Шрилу Сварупу Дамодару Госвами и Шрилу Рамананду Рая и спрашивает, где Кришна. Шрила Рамананда Рай читает стихи из «Шримад-Бхагаватам» и «Гита-Говинды» Джаядевы Госвами, строки Видьяпати и других поэтов. Шрила Сварупа Дамодара Госвами поёт. Однажды Шрила Рамананда Рай усаживает Гаурангу Махапрабху и обмахивает опахалом. Когда Гауранга Махапрабху ложится отдыхать, Шрила Рамананда Рай возвращается домой."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapters 14–17",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · главы 14–17"
+     },
+     "read": "antya/14",
+     "cite": "a14_56"
+    },
+    {
+     "title": {
+      "en": "The dance until morning in the Jagannātha-vallabha garden",
+      "ru": "Гауранга Махапрабху танцует до утра в саду Джаганнатха-валлабха"
+     },
+     "where": {
+      "en": "Jagannātha-vallabha garden, Jagannātha Purī",
+      "ru": "Сад Джаганнатха-валлабха, Джаганнатха Пури"
+     },
+     "text": {
+      "en": "Gaurāṅga Mahāprabhu enters the Jagannātha-vallabha garden, one of the most beautiful gardens of Purī, together with the devotees.",
+      "ru": "Гауранга Махапрабху входит с преданными в сад Джаганнатха-валлабха, один из самых прекрасных садов Пури."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 19",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 19"
+     },
+     "read": "antya/19",
+     "cite": "a19_100",
+     "media": "plate-ant5-p31",
+     "cap": {
+      "en": "In the madness of separation Gaurāṅga Mahāprabhu holds Śrīla Rāmānanda Rāya by the neck and questions Śrīla Svarūpa Dāmodara Gosvāmī. A painting from Śrīla Prabhupāda’s Śrī Caitanya-caritāmṛta, Antya-līlā; first edition of 1975, Volume Five. © 1975 Bhaktivedanta Book Trust.",
+      "ru": "В безумии разлуки Гауранга Махапрабху держит Шрилу Рамананду Рая за шею и расспрашивает Шрилу Сварупу Дамодару Госвами. Картина из книги Шрилы Прабхупады «Шри Чайтанья-чаритамрита», Антья-лила; первое издание 1975 года, том пятый. © 1975 Bhaktivedanta Book Trust."
+     }
+    },
+    {
+     "title": {
+      "en": "The words of Gaurāṅga Mahāprabhu on the holy names in the Age of Kali",
+      "ru": "Слова Гауранги Махапрабху о святых именах в век Кали"
+     },
+     "where": {
+      "en": "Jagannātha Purī",
+      "ru": "Джаганнатха Пури"
+     },
+     "text": {
+      "en": "Days and nights pass in songs and verses with two friends. In great joy Gaurāṅga Mahāprabhu tells what brings deliverance in the Age of Kali.",
+      "ru": "Дни и ночи проходят в песнях и стихах с двумя друзьями. В великой радости Гауранга Махапрабху говорит, что ведёт к освобождению в век Кали."
+     },
+     "ref": {
+      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 20",
+      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 20"
+     },
+     "read": "antya/20",
+     "cite": "a20_8"
+    }
+   ],
+   "toScene": {
+    "en": "See the scene",
+    "ru": "К сцене"
+   },
+   "cap": {
+    "en": "The sea shore at Puri, Orissa, India, today",
+    "ru": "Берег моря в Пури, штат Орисса, Индия, сегодня"
+   }
+  },
+  "media": "puri-shore-c"
+ },
+ {
+  "id": "last",
+  "block": "pl-who",
+  "chapter": {
+   "en": "The 1530s",
+   "ru": "1530‑е годы"
+  },
+  "title": {
+   "en": "The last years and the disappearance of Śrīla Rāmānanda Rāya",
+   "ru": "Последние годы и уход Шрилы Рамананды Рая"
+  },
+  "own": {
+   "tab": {
+    "en": "The last years and the disappearance",
+    "ru": "Последние годы и уход"
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Home",
+      "ru": "Дом"
+     },
+     "text": {
+      "en": "The Jagannātha-vallabha garden in Jagannātha Purī.",
+      "ru": "Сад Джаганнатха-валлабха в Джаганнатха Пури."
+     },
+     "src": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
+     },
+     "edition": "rai-ramananda"
+    },
+    {
+     "label": {
+      "en": "The King",
+      "ru": "Царь"
+     },
+     "text": {
+      "en": "King Pratāparudra granted Śrīla Rāmānanda Rāya a pension for life.",
+      "ru": "Царь Пратапарудра назначил Шриле Рамананде Раю содержание до конца жизни."
+     },
+     "src": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
+     },
+     "edition": "rai-ramananda"
+    },
+    {
+     "label": {
+      "en": "Disappearance",
+      "ru": "Уход"
+     },
+     "text": {
+      "en": "In the same decade in which Gaurāṅga Mahāprabhu left this world.",
+      "ru": "В то же десятилетие, когда ушёл Гауранга Махапрабху."
+     },
+     "src": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
+     },
+     "edition": "rai-ramananda"
+    }
+   ]
+  }
  },
  {
   "id": "path",
@@ -1104,304 +1486,6 @@
   }
  },
  {
-  "id": "act5",
-  "block": "pl-lila",
-  "chapter": {
-   "en": "The life of Śrīla Rāmānanda Rāya",
-   "ru": "Жизнь Шрилы Рамананды Рая"
-  },
-  "title": {
-   "en": "The years in Jagannātha Purī beside Gaurāṅga Mahāprabhu",
-   "ru": "Годы в Джаганнатха Пури рядом с Гаурангой Махапрабху"
-  },
-  "text": {
-   "en": "Jagannātha Purī",
-   "ru": "Джаганнатха Пури"
-  },
-  "own": {
-   "tab": {
-    "en": "Years in Purī",
-    "ru": "Годы в Пури"
-   },
-   "items": [
-    {
-     "title": {
-      "en": "Śrīla Rāmānanda Rāya hears the verses of Śrīla Rūpa Gosvāmī",
-      "ru": "Шрила Рамананда Рай слушает стихи Шрилы Рупы Госвами"
-     },
-     "where": {
-      "en": "Jagannātha Purī, the place of Haridāsa Ṭhākura",
-      "ru": "Джаганнатха Пури, жилище Харидаса Тхакура"
-     },
-     "text": {
-      "en": "Gaurāṅga Mahāprabhu brings Śrīla Sārvabhauma Bhaṭṭācārya, Śrīla Rāmānanda Rāya and Śrīla Svarūpa Dāmodara Gosvāmī to Śrīla Rūpa Gosvāmī. After hearing two verses of Śrīla Rūpa Gosvāmī, Śrīla Rāmānanda Rāya asks what drama is being written and asks to hear the introductory verse of Vidagdha-mādhava in order to examine that verse.",
-      "ru": "Гауранга Махапрабху приводит Шрилу Сарвабхауму Бхаттачарью, Шрилу Рамананду Рая и Шрилу Сварупу Дамодару Госвами к Шриле Рупе Госвами. Услышав два стиха Шрилы Рупы Госвами, Шрила Рамананда Рай спрашивает, что за пьеса пишется, и просит прочесть вступительный стих «Видагдха-мадхавы», чтобы проверить этот стих."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 1",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 1"
-     },
-     "read": "antya/1",
-     "cite": "a1_103-104"
-    },
-    {
-     "title": {
-      "en": "The judgment on the two dramas of Śrīla Rūpa Gosvāmī",
-      "ru": "Суждение Шрилы Рамананды Рая о двух пьесах Шрилы Рупы Госвами"
-     },
-     "where": {
-      "en": "Jagannātha Purī, the place of Haridāsa Ṭhākura",
-      "ru": "Джаганнатха Пури, жилище Харидаса Тхакура"
-     },
-     "text": {
-      "en": "Śrīla Rāmānanda Rāya questions Śrīla Rūpa Gosvāmī on the parts of Vidagdha-mādhava and Lalita-mādhava and answers the objection of Gaurāṅga Mahāprabhu to a verse about Gaurāṅga Mahāprabhu. Śrīla Rāmānanda Rāya then gives Gaurāṅga Mahāprabhu a judgment of the two plays and says that the truths Gaurāṅga Mahāprabhu spoke through the mouth of Śrīla Rāmānanda Rāya are all explained in the writings of Śrīla Rūpa Gosvāmī.",
-      "ru": "Шрила Рамананда Рай расспрашивает Шрилу Рупу Госвами о частях «Видагдха-мадхавы» и «Лалита-мадхавы» и отвечает на возражение Гауранги Махапрабху против стиха о Самом Гауранге Махапрабху. Затем Шрила Рамананда Рай высказывает Гауранге Махапрабху суждение о двух пьесах и говорит, что истины, которые Гауранга Махапрабху провозгласил устами Шрилы Рамананды Рая, изложены в произведениях Шрилы Рупы Госвами."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 1",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 1"
-     },
-     "read": "antya/1",
-     "cite": "a1_180"
-    },
-    {
-     "title": {
-      "en": "The three and a half intimate devotees of Gaurāṅga Mahāprabhu",
-      "ru": "Трое с половиной ближайших преданных Гауранги Махапрабху"
-     },
-     "where": {
-      "en": "Jagannātha Purī",
-      "ru": "Джаганнатха Пури"
-     },
-     "text": {
-      "en": "The text counts three and a half intimate devotees of Gaurāṅga Mahāprabhu in the whole world: Śrīla Svarūpa Dāmodara Gosvāmī, Śrīla Rāmānanda Rāya, Śikhi Māhiti, and Śikhi Māhiti’s sister as the half.",
-      "ru": "В тексте названы трое с половиной ближайших преданных Гауранги Махапрабху во всём мире: Шрила Сварупа Дамодара Госвами, Шрила Рамананда Рай, Шикхи Махити и, как половина, сестра Шикхи Махити."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 2",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 2"
-     },
-     "read": "antya/2",
-     "cite": "a2_106"
-    },
-    {
-     "title": {
-      "en": "Śrīla Pradyumna Miśra comes to the home of Śrīla Rāmānanda Rāya",
-      "ru": "Шрила Прадьюмна Мишра приходит в дом Шрилы Рамананды Рая"
-     },
-     "where": {
-      "en": "Jagannātha Purī, the home and garden of Śrīla Rāmānanda Rāya",
-      "ru": "Джаганнатха Пури, дом и сад Шрилы Рамананды Рая"
-     },
-     "text": {
-      "en": "Gaurāṅga Mahāprabhu sends Śrīla Pradyumna Miśra to hear about Kṛṣṇa from Śrīla Rāmānanda Rāya. At that time Śrīla Rāmānanda Rāya is in the garden teaching two deva-dāsīs to dance to the songs of the drama written by Śrīla Rāmānanda Rāya, as was done every day; the deva-dāsīs performed what was taught before Lord Jagannātha.",
-      "ru": "Гауранга Махапрабху посылает Шрилу Прадьюмну Мишру послушать о Кришне от Шрилы Рамананды Рая. В это время Шрила Рамананда Рай в своём саду учит двух девадаси танцевать под песни своей пьесы, как делал каждый день; выученное девадаси исполняли перед Господом Джаганнатхой."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 5",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 5"
-     },
-     "read": "antya/5",
-     "cite": "a5_8"
-    },
-    {
-     "title": {
-      "en": "Gaurāṅga Mahāprabhu on the spiritual body of Śrīla Rāmānanda Rāya",
-      "ru": "Слова Гауранги Махапрабху о духовном теле Шрилы Рамананды Рая"
-     },
-     "where": {
-      "en": "Jagannātha Purī",
-      "ru": "Джаганнатха Пури"
-     },
-     "text": {
-      "en": "Hearing what Śrīla Pradyumna Miśra saw, Gaurāṅga Mahāprabhu says that such acts are the prerogative of Śrīla Rāmānanda Rāya alone, that the body of Śrīla Rāmānanda Rāya is spiritual and that Śrīla Rāmānanda Rāya is on the path of spontaneous love. Gaurāṅga Mahāprabhu says that Gaurāṅga Mahāprabhu Himself hears about Kṛṣṇa from Śrīla Rāmānanda Rāya, and sends Śrīla Pradyumna Miśra back.",
-      "ru": "Услышав о том, что увидел Шрила Прадьюмна Мишра, Гауранга Махапрабху говорит, что так поступать вправе только Шрила Рамананда Рай, что тело Шрилы Рамананды Рая духовно и что это путь спонтанной любви. Гауранга Махапрабху говорит, что Сам слушает о Кришне от Шрилы Рамананды Рая, и снова посылает туда Шрилу Прадьюмну Мишру."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 5",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 5"
-     },
-     "read": "antya/5",
-     "cite": "a5_42"
-    },
-    {
-     "title": {
-      "en": "Speaking about Kṛṣṇa to Śrīla Pradyumna Miśra until the day ends",
-      "ru": "Рассказ о Кришне Шриле Прадьюмне Мишре до конца дня"
-     },
-     "where": {
-      "en": "Jagannātha Purī, the home of Śrīla Rāmānanda Rāya",
-      "ru": "Джаганнатха Пури, дом Шрилы Рамананды Рая"
-     },
-     "text": {
-      "en": "Śrīla Pradyumna Miśra asks to hear what Śrīla Rāmānanda Rāya spoke at Vidyānagara, and Śrīla Rāmānanda Rāya speaks until the day ends, asking the questions and giving the answers alike. Śrīla Rāmānanda Rāya says that whatever is spoken is spoken by Gaurāṅga Mahāprabhu; Gaurāṅga Mahāprabhu calls this the humility of Śrīla Rāmānanda Rāya.",
-      "ru": "Шрила Прадьюмна Мишра просит рассказать то, о чём Шрила Рамананда Рай говорил в Видьянагаре, и Шрила Рамананда Рай говорит до конца дня, сам задавая вопросы и сам отвечая. Шрила Рамананда Рай говорит, что всё сказанное говорит Гауранга Махапрабху; Гауранга Махапрабху называет это смирением Шрилы Рамананды Рая."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 5",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 5"
-     },
-     "read": "antya/5",
-     "cite": "a5_60"
-    },
-    {
-     "title": {
-      "en": "Consoling Gaurāṅga Mahāprabhu by speaking about Kṛṣṇa",
-      "ru": "Шрила Рамананда Рай утешает Гаурангу Махапрабху рассказами о Кришне"
-     },
-     "where": {
-      "en": "Jagannātha Purī",
-      "ru": "Джаганнатха Пури"
-     },
-     "text": {
-      "en": "When Gaurāṅga Mahāprabhu suffers in separation from Kṛṣṇa, Śrīla Rāmānanda Rāya speaks about Kṛṣṇa and Śrīla Svarūpa Dāmodara Gosvāmī sings. The book compares this with Subala, who consoled Kṛṣṇa in separation from Śrīmatī Rādhārāṇī, and calls Śrīla Rāmānanda Rāya and Śrīla Svarūpa Dāmodara Gosvāmī very intimate friends of Gaurāṅga Mahāprabhu.",
-      "ru": "Когда Гауранга Махапрабху страдает в разлуке с Кришной, Шрила Рамананда Рай рассказывает о Кришне, а Шрила Сварупа Дамодара Госвами поёт. Книга сравнивает это с тем, как Субала утешал Кришну в разлуке со Шримати Радхарани, и называет Шрилу Рамананду Рая и Шрилу Сварупу Дамодару Госвами очень близкими друзьями Гауранги Махапрабху."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 6",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 6"
-     },
-     "read": "antya/6",
-     "cite": "a6_9"
-    },
-    {
-     "title": {
-      "en": "Gaurāṅga Mahāprabhu speaks of Śrīla Rāmānanda Rāya to Vallabha Bhaṭṭa",
-      "ru": "Слова Гауранги Махапрабху о Шриле Рамананде Рае Валлабхе Бхатте"
-     },
-     "where": {
-      "en": "Jagannātha Purī",
-      "ru": "Джаганнатха Пури"
-     },
-     "text": {
-      "en": "Gaurāṅga Mahāprabhu tells Vallabha Bhaṭṭa that Śrīla Rāmānanda Rāya is the greatest knower of the mellows of devotional service, that from Śrīla Rāmānanda Rāya Gaurāṅga Mahāprabhu understood ecstatic love for Kṛṣṇa to be the highest goal of life, and understood the unalloyed love of the residents of Vṛndāvana only by the mercy of Śrīla Rāmānanda Rāya.",
-      "ru": "Гауранга Махапрабху говорит Валлабхе Бхатте, что Шрила Рамананда Рай лучше всех знает расы преданного служения, что от Шрилы Рамананды Рая Гауранга Махапрабху узнал: экстатическая любовь к Кришне есть высшая цель жизни, и что только по милости Шрилы Рамананды Рая постиг беспримесную любовь обитателей Вриндавана."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 7",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 7"
-     },
-     "read": "antya/7",
-     "cite": "a7_23"
-    },
-    {
-     "title": {
-      "en": "King Pratāparudra forgives the debt of Śrīla Rāmānanda Rāya’s brother",
-      "ru": "Царь Пратапарудра прощает долг брату Шрилы Рамананды Рая"
-     },
-     "where": {
-      "en": "Jagannātha Purī",
-      "ru": "Джаганнатха Пури"
-     },
-     "text": {
-      "en": "Gopīnātha Paṭṭanāyaka, a government treasurer and brother of Śrīla Rāmānanda Rāya, is raised on the cāṅga for a debt to the treasury and then released and forgiven by King Pratāparudra. Śrīla Bhavānanda Rāya comes to Gaurāṅga Mahāprabhu with five sons, Śrīla Rāmānanda Rāya among the five, and Gaurāṅga Mahāprabhu calls the five brothers eternal servants of Gaurāṅga Mahāprabhu, birth after birth.",
-      "ru": "Брата Шрилы Рамананды Рая, царского казначея Гопинатху Паттанаяку, возводят на чангу за долг казне, а затем царь Пратапарудра освобождает казначея и прощает долг. Шрила Бхавананда Рай приходит к Гауранге Махапрабху с пятью сыновьями, среди которых Шрила Рамананда Рай, и Гауранга Махапрабху называет пятерых братьев Своими вечными слугами из жизни в жизнь."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 9",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 9"
-     },
-     "read": "antya/9",
-     "cite": "a9_17"
-    },
-    {
-     "title": {
-      "en": "By night Gaurāṅga Mahāprabhu reveals feelings to two intimate friends",
-      "ru": "Гауранга Махапрабху по ночам открывает чувства двум близким друзьям"
-     },
-     "where": {
-      "en": "Jagannātha Purī, the room of Gaurāṅga Mahāprabhu",
-      "ru": "Джаганнатха Пури, комната Гауранги Махапрабху"
-     },
-     "text": {
-      "en": "Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya stay with Gaurāṅga Mahāprabhu day and night. At night Gaurāṅga Mahāprabhu reveals the feelings of the mind to Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya, after which Śrīla Rāmānanda Rāya returns home.",
-      "ru": "Шрила Сварупа Дамодара Госвами и Шрила Рамананда Рай остаются с Гаурангой Махапрабху днём и ночью. По ночам Гауранга Махапрабху открывает Свои чувства Шриле Сварупе Дамодаре Госвами и Шриле Рамананде Раю, после чего Шрила Рамананда Рай возвращается домой."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 9",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 9"
-     },
-     "read": "antya/9",
-     "cite": "a9_6"
-    },
-    {
-     "title": {
-      "en": "Reciting verses to Gaurāṅga Mahāprabhu in the Gambhīrā",
-      "ru": "Шрила Рамананда Рай читает Гауранге Махапрабху стихи в Гамбхире"
-     },
-     "where": {
-      "en": "Jagannātha Purī, the Gambhīrā",
-      "ru": "Джаганнатха Пури, Гамбхира"
-     },
-     "text": {
-      "en": "Night after night Gaurāṅga Mahāprabhu embraces Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya by the neck and asks where Kṛṣṇa is. Śrīla Rāmānanda Rāya recites verses from Śrīmad-Bhāgavatam, from the Gīta-govinda of Jayadeva Gosvāmī, from Vidyāpati and other poets; Śrīla Svarūpa Dāmodara Gosvāmī sings. Once Śrīla Rāmānanda Rāya seats Gaurāṅga Mahāprabhu and fans Gaurāṅga Mahāprabhu. When Gaurāṅga Mahāprabhu lies down to rest, Śrīla Rāmānanda Rāya returns home.",
-      "ru": "Ночь за ночью Гауранга Махапрабху обнимает за шею Шрилу Сварупу Дамодару Госвами и Шрилу Рамананду Рая и спрашивает, где Кришна. Шрила Рамананда Рай читает стихи из «Шримад-Бхагаватам» и «Гита-Говинды» Джаядевы Госвами, строки Видьяпати и других поэтов; Шрила Сварупа Дамодара Госвами поёт. Однажды Шрила Рамананда Рай усаживает Гаурангу Махапрабху и обмахивает опахалом. Когда Гауранга Махапрабху ложится отдыхать, Шрила Рамананда Рай возвращается домой."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapters 14–17",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · главы 14–17"
-     },
-     "read": "antya/14",
-     "cite": "a14_56"
-    },
-    {
-     "title": {
-      "en": "The dance until morning in the Jagannātha-vallabha garden",
-      "ru": "Гауранга Махапрабху танцует до утра в саду Джаганнатха-валлабха"
-     },
-     "where": {
-      "en": "Jagannātha-vallabha garden, Jagannātha Purī",
-      "ru": "Сад Джаганнатха-Валлабха, Джаганнатха Пури"
-     },
-     "text": {
-      "en": "Gaurāṅga Mahāprabhu enters the Jagannātha-vallabha garden with the devotees. Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya sing while Gaurāṅga Mahāprabhu dances until morning, and then the singers bring Gaurāṅga Mahāprabhu back to external consciousness.",
-      "ru": "Гауранга Махапрабху входит с преданными в сад Джаганнатха-Валлабха. Шрила Сварупа Дамодара Госвами и Шрила Рамананда Рай поют, а Гауранга Махапрабху танцует до утра, после чего певцы возвращают Гаурангу Махапрабху во внешнее сознание."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 19",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 19"
-     },
-     "read": "antya/19",
-     "cite": "a19_79",
-     "media": "plate-ant5-p31",
-     "cap": {
-      "en": "In the madness of separation Gaurāṅga Mahāprabhu holds Śrīla Rāmānanda Rāya by the neck and questions Śrīla Svarūpa Dāmodara Gosvāmī. A painting from Śrīla Prabhupāda’s Śrī Caitanya-caritāmṛta, Antya-līlā; first edition of 1975, Volume Five. © 1975 Bhaktivedanta Book Trust.",
-      "ru": "В безумии разлуки Гауранга Махапрабху держит Шрилу Рамананду Рая за шею и расспрашивает Шрилу Сварупу Дамодару Госвами. Картина из книги Шрилы Прабхупады «Шри Чайтанья-чаритамрита», Антья-лила; первое издание 1975 года, том пятый. © 1975 Bhaktivedanta Book Trust."
-     }
-    },
-    {
-     "title": {
-      "en": "The words of Gaurāṅga Mahāprabhu on the holy names in the Age of Kali",
-      "ru": "Слова Гауранги Махапрабху о святых именах в век Кали"
-     },
-     "where": {
-      "en": "Jagannātha Purī",
-      "ru": "Джаганнатха Пури"
-     },
-     "text": {
-      "en": "Day and night Gaurāṅga Mahāprabhu tastes songs and verses with Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya. To Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya, Gaurāṅga Mahāprabhu says that chanting the holy names is the means of deliverance in the Age of Kali.",
-      "ru": "День и ночь Гауранга Махапрабху наслаждается песнями и стихами со Шрилой Сварупой Дамодарой Госвами и Шрилой Раманандой Раем. Шриле Сварупе Дамодаре Госвами и Шриле Рамананде Раю Гауранга Махапрабху говорит, что повторение святых имён — путь к освобождению в век Кали."
-     },
-     "ref": {
-      "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · chapter 20",
-      "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 20"
-     },
-     "read": "antya/20",
-     "cite": "a20_4"
-    }
-   ],
-   "toScene": {
-    "en": "See the scene",
-    "ru": "К сцене"
-   },
-   "cap": {
-    "en": "The sea shore at Puri, Orissa, India, today",
-    "ru": "Берег моря в Пури, штат Орисса, Индия, сегодня"
-   }
-  },
-  "media": "puri-shore-c"
- },
- {
   "id": "wave",
   "block": "pl-wave",
   "chapter": {
@@ -1425,8 +1509,8 @@
       "ru": "При жизни Шрилы Рамананды Рая"
      },
      "text": {
-      "en": "The conversation on the bank of the Godāvarī.",
-      "ru": "Беседа на берегу Годавари."
+      "en": "For the conversation on the bank of the Godāvarī Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī bows to Śrīla Rāmānanda Rāya.",
+      "ru": "За беседу на берегу Годавари Шрила Кришнадас Кавирадж Госвами кланяется Шриле Рамананде Раю."
      },
      "cite": "m311"
     },
@@ -1436,8 +1520,8 @@
       "ru": "Записано"
      },
      "text": {
-      "en": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī told the conversation in Śrī Caitanya-caritāmṛta.",
-      "ru": "Беседу рассказал Шрила Кришнадас Кавирадж Госвами в «Шри Чайтанья-чаритамрите»."
+      "en": "Śrīla Svarūpa Dāmodara Gosvāmī wrote the conversation down, and from these notes Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī told it in Śrī Caitanya-caritāmṛta.",
+      "ru": "Шрила Сварупа Дамодара Госвами записал беседу, и по этим записям беседу рассказал Шрила Кришнадас Кавирадж Госвами в «Шри Чайтанья-чаритамрите»."
      },
      "cite": "m312"
     },
@@ -1447,8 +1531,8 @@
       "ru": "Беспрецедентная волна"
      },
      "text": {
-      "en": "Śrīla Prabhupāda presented the conversation in Teachings of Lord Caitanya, first published in 1968, and translated Śrī Caitanya-caritāmṛta with purports; its Madhya-līlā came out in 1975.",
-      "ru": "Шрила Прабхупада изложил беседу в книге «Учение Шри Чайтаньи», впервые изданной в 1968 году, и перевёл «Шри Чайтанья-чаритамриту» со своими комментариями; Мадхья-лила этой книги вышла в 1975 году."
+      "en": "Śrīla Prabhupāda presented the conversation in Teachings of Lord Caitanya in 1968 and translated Śrī Caitanya-caritāmṛta with purports. The Madhya-līlā came out in 1975.",
+      "ru": "Шрила Прабхупада изложил беседу в книге «Учение Шри Чайтаньи» 1968 года и перевёл «Шри Чайтанья-чаритамриту» со своими комментариями. Мадхья-лила вышла в 1975 году."
      },
      "cite": "a134st",
      "editions": [
@@ -1462,8 +1546,8 @@
       "ru": "В Махабхава Дхаме"
      },
      "text": {
-      "en": "The names Rasarāja and Mahābhāva from this conversation entered the names of the Deities of Mahābhāva Dhāma: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu; Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā and Her beloved Rasika Śekhara Rasarāja Śyāmasundara.",
-      "ru": "Имена «Расарадж» и «Махабхава» из этой беседы вошли в имена Божеств Махабхава Дхамы: Нитай Махабхава Расарадж Гауранга Махапрабху; Махабхава Сварупини Гауранги Шри Радха и Её возлюбленный Расика Шекхар Расарадж Шьямасундара."
+      "en": "The names Rasarāja and Mahābhāva from this conversation entered the names of the Deities of Mahābhāva Dhāma: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu and Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā and Her beloved Rasika Śekhara Rasarāja Śyāmasundara.",
+      "ru": "Имена «Расарадж» и «Махабхава» из этой беседы вошли в имена Божеств Махабхава Дхамы: Нитай Махабхава Расарадж Гауранга Махапрабху и Махабхава Сварупини Гауранги Шри Радха и Её возлюбленный Расика Шекхар Расарадж Шьямасундара."
      }
     }
    ],
@@ -1539,8 +1623,8 @@
       ]
      ],
      "src": {
-      "en": "Library of Congress catalogue, record 68-29320; the imprint of the first edition. The print run and the binding are not stated there.",
-      "ru": "Каталог Библиотеки Конгресса США, запись 68-29320; выходные данные первого издания. Тираж и переплёт там не указаны."
+      "en": "Library of Congress catalogue, record 68-29320; the imprint of the first edition.",
+      "ru": "Каталог Библиотеки Конгресса США, запись 68-29320; выходные данные первого издания."
      }
     },
     {
@@ -1606,8 +1690,8 @@
       ]
      ],
      "src": {
-      "en": "Imprint pages of the first edition. The printer, the page counts and the binding are not stated there.",
-      "ru": "Выходные данные первого издания. Типография, число страниц и переплёт там не указаны."
+      "en": "Imprint pages of the first edition.",
+      "ru": "Выходные данные первого издания."
      }
     }
    ]
@@ -1775,8 +1859,8 @@
       "ru": "Шрила Рамананда Рай"
      },
      {
-      "en": "Śrīla Paṭṭanāyaka Gopīnātha",
-      "ru": "Шрила Паттанаяка Гопинатха"
+      "en": "Śrīla Gopīnātha Paṭṭanāyaka",
+      "ru": "Шрила Гопинатха Паттанаяка"
      },
      {
       "en": "Śrīla Kalānidhi",
@@ -1787,8 +1871,8 @@
       "ru": "Шрила Судханидхи"
      },
      {
-      "en": "Śrīla Nāyaka Vāṇīnātha",
-      "ru": "Шрила Наяка Ванинатха"
+      "en": "Śrīla Vāṇīnātha Rāya",
+      "ru": "Шрила Ванинатха Рай"
      }
     ],
     "cite": "a132",
@@ -1857,8 +1941,8 @@
       "ru": "Ади-кханда · глава 1 · текст 170 · комментарий"
      },
      "text": {
-      "en": "The verse lists the deliverance of Śrīla Rāmānanda Rāya among the pastimes of the Antya-khaṇḍa. The commentary calls Śrīla Rāmānanda Rāya the governor of Kaliṅga, the eldest of five brothers and the author of Jagannātha-vallabha-nāṭaka, and says that in all of South India there was no comparable unalloyed devotee of Kṛṣṇa on the path of rāga.",
-      "ru": "Стих называет освобождение Шрилы Рамананды Рая среди лил Антья-кханды. Комментарий называет Шрилу Рамананду Рая наместником Калинги, старшим из пяти братьев и автором «Джаганнатха-валлабха-натаки» и говорит, что во всей Южной Индии не было равного беспримесного преданного Кришны на пути раги."
+      "en": "The deliverance of Śrīla Rāmānanda Rāya is one of the pastimes of Gaurāṅga Mahāprabhu. Governor of Kaliṅga, the eldest of five brothers and the author of Jagannātha-vallabha-nāṭaka. In all South India there was no equal unalloyed devotee of Kṛṣṇa on the path of rāga.",
+      "ru": "Освобождение Шрилы Рамананды Рая есть одна из лил Гауранги Махапрабху. Наместник Калинги, старший из пяти братьев и автор «Джаганнатха-валлабха-натаки». Во всей Южной Индии не было равного беспримесного преданного Кришны на пути раги."
      },
      "edition": "cb"
     },
@@ -1914,8 +1998,8 @@
       "ru": "Стихи 120–124"
      },
      "text": {
-      "en": "Here Śrīla Rāmānanda Rāya is the two Arjunas together, the friend of Kṛṣṇa in Vraja and the Pāṇḍava, and also the gopī Arjunīyā; the verses add that some call Śrīla Rāmānanda Rāya Lalitā.",
-      "ru": "Здесь Шрила Рамананда Рай назван двумя Арджунами вместе, другом Кришны во Врадже и Пандавом, а также гопи Арджунией; стихи добавляют, что некоторые называют Шрилу Рамананду Рая Лалитой."
+      "en": "Śrīla Rāmānanda Rāya unites the two Arjunas, the friend of Kṛṣṇa in Vraja and the Pāṇḍava, and the gopī Arjunīyā. In the opinion of some, Śrīla Rāmānanda Rāya is Lalitā.",
+      "ru": "Шрила Рамананда Рай соединяет двух Арджун, друга Кришны во Врадже и Пандаву, и гопи Арджунию. По мнению некоторых, Шрила Рамананда Рай это Лалита."
      },
      "edition": "ggd"
     },
@@ -1952,8 +2036,8 @@
    "ru": "27 глав «Шри Чайтанья-чаритамриты» о Шриле Рамананде Рае"
   },
   "text": {
-   "en": "Each chapter opens here with every verse about Śrīla Rāmānanda Rāya; the whole chapter with the purports of Śrīla Prabhupāda is one tap further.",
-   "ru": "Каждая глава открывается здесь со всеми стихами о Шриле Рамананде Рае; вся глава с комментариями Шрилы Прабхупады в одном нажатии дальше."
+   "en": "From the family of Śrīla Rāmānanda Rāya to the last nights with Gaurāṅga Mahāprabhu in the Gambhīrā.",
+   "ru": "От семьи Шрилы Рамананды Рая до последних ночей с Гаурангой Махапрабху в Гамбхире."
   },
   "own": {
    "tab": {
@@ -2613,6 +2697,25 @@
   }
  },
  {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "cite": "m311",
+  "own": {
+   "mantras": [
+    {
+     "sa": [
+      "rāmānanda rāye mora koṭī namaskāra",
+      "yāṅra mukhe kaila prabhu rasera vistāra"
+     ]
+    }
+   ],
+   "tab": {
+    "en": "Prayer to Śrīla Rāmānanda Rāya",
+    "ru": "Молитва Шриле Рамананде Раю"
+   }
+  }
+ },
+ {
   "id": "dhama",
   "block": "pl-end",
   "chapter": {
@@ -2643,8 +2746,8 @@
     "ru": "Кришна Панчами, пятый день тёмной половины месяца"
    },
    "note": {
-    "en": "The date is computed for Māyāpur by the Vaiṣṇava calendar of the GBC; in other places it may differ by a day.",
-    "ru": "Дата вычислена для Маяпура по вайшнавскому календарю Руководящего совета ИСККОН; в других местах дата может отличаться на день."
+    "en": "By the Vaiṣṇava calendar, in Māyāpur",
+    "ru": "По вайшнавскому календарю, в Маяпуре"
    },
    "event": "Sri Ramananda Raya -- Disappearance"
   }
