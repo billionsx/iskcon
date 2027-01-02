@@ -163,6 +163,13 @@ class Page:
         else: self.intro = []
         self.verse = [e for e in self.verse if not any("av-" in " ".join(p.get("class", [])) for p in e.parents)]
 
+    def outside_av_text_count(self):
+        # Не угадываем роль неразмеченного текста: вернуть только счёт.
+        verse_ids = {id(e) for e in self.verse}
+        return sum(1 for s in self.box.find_all(string=True)
+                   if not isinstance(s, Comment) and s.strip()
+                   and not any(id(e) in verse_ids for e in s.parents))
+
     def verse_blocks(self, n):
         out, got = [["n", n]], set()
         for e in self.verse:
@@ -176,6 +183,8 @@ class Page:
                 # В обычной странице он может быть внутри дополнительной обёртки.
                 # Снимаем только первый отдельный заголовок, никогда не текст стиха.
                 if self.path.startswith("ru/cc/") and k == "d" and bb and bb[0][0] == "h" and bare(bb[0][1]).strip() == "Бенгальский":
+                    bb = bb[1:]
+                if self.path.startswith("ru/sb/") and name == "devanagari" and bb and bb[0][0] == "h" and bare(bb[0][1]).strip() == "Деванагари":
                     bb = bb[1:]
                 for b in bb:
                     s = b[1] if k == "w" else tidy(re.sub(r"</?i>", "", b[1])) if k in "ds" else b[1]
@@ -254,6 +263,8 @@ def compile_book(st, root, skip=(), kept=None):
     def verse(pg, label=""):
         n = pg.path.split("/")[-1]; bl, got = pg.verse_blocks(n)
         layers.update(got)
+        if root == "ru/sb" and pg.outside_av_text_count():
+            notes.append(f"{cid(pg.path)}: незачтённый блок вне av")
         if "r" not in got: notes.append(f"{cid(pg.path)}: нет перевода")
         return {"n": n, "l": label, "b": bl[1:]}
 
@@ -310,6 +321,9 @@ def compile_book(st, root, skip=(), kept=None):
         if errs:
             print(f"::warning::{root}: структура не принята ({len(errs)}): " + "; ".join(errs[:60]))
             return None
+    if root == "ru/sb" and any("незачтённый блок вне av" in x for x in notes):
+        print(f"::warning::{root}: содержимое вне слоёв: " + "; ".join([x for x in notes if "незачтённый блок вне av" in x][:60]))
+        return None
     # ── то, что берут экраны ──
     size = lambda bl: sum(len(bare(b[1]).replace("\n", "")) for b in bl); count = lambda bl: sum(len(bare(b[1]).split()) for b in bl)
     pre = lambda c, n: (c["id"] + "." if len(chapters) > 1 or groups else "") + n
@@ -320,7 +334,7 @@ def compile_book(st, root, skip=(), kept=None):
     def full(c, x):
         bl = x["b"]
         words = next((b[1] for b in bl if b[0] == "w"), None)
-        if root == "ru/cc":  # Не теряем последующие абзацы синонимов русского издания.
+        if root in ("ru/cc", "ru/sb"):  # Не теряем последующие абзацы синонимов русского издания.
             words = "<br>".join(b[1] for b in bl if b[0] == "w" and len(b) == 2) or None
         return {"ref": ref[id(x)], "label": x["l"], "devanagari": join(bl, "d"), "translit": join(bl, "s"), "tokens": [], "words": words,
                 "translation": join(bl, "r"), "purport": None, "blocks": [b[:2] for b in bl if len(b) > 2], "extra": [b for b in bl if len(b) == 2 and b[0] not in "dswr"] or None}
@@ -404,7 +418,7 @@ def main(a):
     f = Path(out) / "ready.json" if out else READY; f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(ready, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print("необычное в разметке:", dict(odd.most_common(40)))
-    return 1 if bad and (not out or "ru/cc" in books) else 0
+    return 1 if bad and (not out or "ru/cc" in books or "ru/sb" in books) else 0
 
 
 if __name__ == "__main__":
