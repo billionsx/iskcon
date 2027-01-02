@@ -86,16 +86,17 @@ function snip(text: string, want: Set<string>, starts: string[]): { x: string; x
   return { x, xm: marks(x, want, starts) };
 }
 
-export interface Ask { q: string; l: L; tab?: Tab; who?: string; at?: string; from?: number; to?: number; dhama?: boolean; skip?: number; n?: number; sort?: "date" }
+export interface Ask { q: string; l: L; tab?: Tab; who?: string; at?: string; from?: number; to?: number; dhama?: boolean; skip?: number; n?: number; sort?: "date"; /** Какими связями находка держится за место или личность: «who,about~event» (номера связей, после «~» вид). */ how?: string }
 const KI = Object.fromEntries((Object.keys(KINDS) as Kind[]).map((k) => [k, KINDS[k].tab])) as Record<Kind, Tab>;
 
 export async function find(x: Index, a: Ask) {
   const l = a.l, q = a.q.slice(0, 120).trim(), n = Math.min(60, a.n ?? (a.tab === "photo" ? 60 : 30)), skip = Math.min(20000, a.skip ?? 0), c = await x.base(), tabOf = c.kinds.map((k) => KI[k as Kind]); let list: Term[] = terms(q);
   const empty = { q, total: 0, tabs: {} as Partial<Record<Tab, number>>, hits: [] as Hit[] }, [who, at] = await Promise.all([x.id(a.who), x.id(a.at)]), limited = who !== -1 || at !== -1 || !!a.from || !!a.to || !!a.dhama;
   if ((!list.length && !limited && !a.tab) || who === -2 || at === -2) return empty;
+  const way = (who >= 0 || at >= 0) && a.how ? a.how.split("~") : null, rels = way ? new Set(way[0].split(",").map((v) => c.rels.indexOf(v)).filter((v) => v >= 0)) : null, kindOnly = way?.[1] ? c.kinds.indexOf(way[1]) : -1, fits = (e: number) => (!rels?.size || rels.has(c.rel[e])) && (kindOnly < 0 || c.kind[c.from[e]] === kindOnly);
   let keep: Uint8Array | null = null; const only = (f: (add: (i: number) => void) => void) => { const m = new Uint8Array(c.n); f((i) => { if (!keep || keep[i]) m[i] = 1; }); keep = m; };
-  if (who >= 0) only((add) => { for (let i = c.out[who]; i < c.out[who + 1]; i++) add(c.to[i]); for (let i = c.backAt[who]; i < c.backAt[who + 1]; i++) add(c.from[c.back[i]]); });
-  if (at >= 0) only((add) => { for (const p of inside(c, at)) for (let i = c.backAt[p]; i < c.backAt[p + 1]; i++) add(c.from[c.back[i]]); });
+  if (who >= 0) only((add) => { if (!rels) for (let i = c.out[who]; i < c.out[who + 1]; i++) add(c.to[i]); for (let i = c.backAt[who]; i < c.backAt[who + 1]; i++) if (fits(c.back[i])) add(c.from[c.back[i]]); });
+  if (at >= 0) only((add) => { for (const p of inside(c, at)) for (let i = c.backAt[p]; i < c.backAt[p + 1]; i++) if (fits(c.back[i])) add(c.from[c.back[i]]); });
   if (a.from || a.to) only((add) => { const lo = (a.from ?? 1) * 10000, hi = (a.to ?? 9998) * 10000 + 9999; for (let i = 0; i < c.n; i++) if (c.date[i] >= lo && c.date[i] <= hi) add(i); });
   if (a.dhama) { const ids: number[] = []; const p = c.kinds.indexOf("person"); for (let i = 0; i < c.n; i++) if (c.kind[i] === p) ids.push(i); const r = await x.rows(ids.filter((i) => c.rank[i] >= 55)); only((add) => { for (const v of r.values()) if (v.flags & 1) add(v.id); }); }
   const mask = keep as Uint8Array | null, run = async (t: Term[], any = false): Promise<Found> => { const f = await search(x, c, t, any); return mask ? { ids: f.ids.filter((i) => mask[i]), score: f.score } : f; };
@@ -127,7 +128,7 @@ export async function find(x: Index, a: Ask) {
     places = named(mp); people = named(mw); years = [...cy].sort((u, v) => u[0] - v[0]);
   }
   const fix = await x.rows([who, at].filter((i) => i >= 0)), nm = (i: number) => (i >= 0 ? hit(fix.get(i)!, l).t : undefined);
-  return { q, total, tabs, ...(a.tab ? { hits: shown.map((i) => hits.get(i)!) } : { groups: sections.map(([t, v]) => ({ tab: t, n: tabs[t]!, hits: v.map((i) => hits.get(i)!) })) }), ...(close ? { close: 1 } : {}), ...(any ? { any: 1 } : {}), places, people, years, ...(who >= 0 ? { who: nm(who) } : {}), ...(at >= 0 ? { at: nm(at) } : {}) };
+  return { q, total, tabs, ...(a.tab ? { hits: shown.map((i) => hits.get(i)!) } : { groups: sections.map(([t, v]) => ({ tab: t, n: tabs[t]!, hits: v.map((i) => hits.get(i)!) })) }), ...(close ? { close: 1 } : {}), ...(any ? { any: 1 } : {}), places, people, years, ...(who >= 0 ? { who: nm(who) } : {}), ...(at >= 0 ? { at: nm(at) } : {}), ...(rels?.size ? { how: kindOnly >= 0 && way![1] !== "person" ? KINDS[way![1] as Kind].many[l === "ru" ? 1 : 0] : ((v) => ("back" in v && v.back ? v.back : v.out)[l === "ru" ? 1 : 0])(RELS[c.rels[[...rels][0]] as Rel] as { out: readonly string[]; back?: readonly string[] }) } : {}) };
 }
 /** Лучшие k без полной сортировки: порог по выборке. */
 function best(ids: number[], s: Float32Array, k: number): number[] { const v = Float32Array.from(ids, (i) => s[i]).sort(), edge = v[Math.max(0, v.length - k)]; return ids.filter((i) => s[i] >= edge).slice(0, k * 4); }
@@ -148,22 +149,22 @@ async function mend(x: Index, list: Term[]): Promise<Term[] | null> {
 const BY_KIND = new Set<Rel>(["at", "shown", "who", "about", "made-by", "within", "was-at", "see", "near"]);
 export async function card(x: Index, key: string, l: L) {
   const id = await x.id(key); if (id < 0) return null; const c = await x.base(), r = (await x.rows([id])).get(id)!, place = r.kind === "place", order = Object.keys(RELS), i = l === "ru" ? 1 : 0;
-  interface G { rel: string; kind: Kind; t: string; n: number; tab?: Tab; ids: number[]; w: number; seen: Set<number> } const groups = new Map<string, G>(), note = new Map<number, string>();
+  interface G { how: Set<string>; rel: string; kind: Kind; t: string; n: number; tab?: Tab; ids: number[]; w: number; seen: Set<number> } const groups = new Map<string, G>(), note = new Map<number, string>();
   const say = (e: number, back: boolean) => {
-    const o = back ? c.from[e] : c.to[e]; if (o === id) return; const rel = c.rels[c.rel[e]] as Rel, info = RELS[rel], kind = c.kinds[c.kind[o]] as Kind, same = "same" in info, apart = BY_KIND.has(rel) && back && !same, g = `${rel}|${same || !back ? 0 : 1}|${apart ? kind : ""}`;
-    const v = groups.get(g) ?? groups.set(g, { rel, kind, t: apart && kind !== "person" ? KINDS[kind].many[i] : (back ? info.back : info.out)[i], n: 0, ids: [], w: order.indexOf(rel) * 2 + (back ? 1 : 0), seen: new Set(), ...(back && !same ? { tab: KINDS[kind].tab } : {}) }).get(g)!;
-    if (v.seen.has(o)) return; v.seen.add(o); v.ids.push(o); if (c.notes[e] && rel === "initiated-at") note.set(o, c.notes[e]);
+    const o = back ? c.from[e] : c.to[e]; if (o === id) return; const rel = c.rels[c.rel[e]] as Rel, info = RELS[rel], kind = c.kinds[c.kind[o]] as Kind, same = "same" in info, apart = BY_KIND.has(rel) && back && !same, title = (apart && kind !== "person" ? KINDS[kind].many : back ? info.back : info.out)[i], g = `${title}|${same || !back ? 0 : 1}|${apart ? kind : ""}`;
+    const v = groups.get(g) ?? groups.set(g, { how: new Set<string>(), rel, kind, t: title as string, n: 0, ids: [], w: order.indexOf(rel) * 2 + (back ? 1 : 0), seen: new Set(), ...(back && !same ? { tab: KINDS[kind].tab } : {}) }).get(g)!;
+    v.how.add(rel); if (v.seen.has(o)) return; v.seen.add(o); v.ids.push(o); if (c.notes[e] && rel === "initiated-at") note.set(o, c.notes[e]);
   };
   for (let e = c.out[id]; e < c.out[id + 1]; e++) say(e, false); const spots = place ? inside(c, id) : new Set([id]); for (const p of spots) for (let k = c.backAt[p]; k < c.backAt[p + 1]; k++) say(c.back[k], true);
   const best = (ids: number[], m: number) => ids.sort((a, b) => c.rank[b] - c.rank[a] || (c.date[a] || 99999999) - (c.date[b] || 99999999) || a - b).slice(0, m), out = [...groups.values()].sort((a, b) => a.w - b.w).map((g) => ({ ...g, n: g.ids.length, ids: best(g.ids, g.kind === "photo" ? 18 : 12) }));
-  const shown = new Set(out.flatMap((g) => g.ids)), extra = (ids: number[], rel: string, t: string, kind: Kind) => { const v = ids.filter((o) => o !== id && !shown.has(o)); if (v.length) out.push({ rel, kind, t, n: v.length, ids: best(v, 12), w: 999, seen: new Set() }); };
+  const shown = new Set(out.flatMap((g) => g.ids)), extra = (ids: number[], rel: string, t: string, kind: Kind) => { const v = ids.filter((o) => o !== id && !shown.has(o)); if (v.length) out.push({ rel, kind, t, n: v.length, ids: best(v, 12), w: 999, seen: new Set(), how: new Set<string>() }); };
   if (r.kind === "event" && c.date[id]) {
     const year = Math.floor(c.date[id] / 10000), AT = c.rels.indexOf("at"), IN = c.rels.indexOf("within"), ph = c.kinds.indexOf("photo"), ps = new Set<number>(); for (let e = c.out[id]; e < c.out[id + 1]; e++) if (c.rel[e] === AT) { ps.add(c.to[e]); for (let u = c.out[c.to[e]]; u < c.out[c.to[e] + 1]; u++) if (c.rel[u] === IN) ps.add(c.to[u]); }
     const v: number[] = []; for (const p of ps) for (let k = c.backAt[p]; k < c.backAt[p + 1]; k++) { const o = c.from[c.back[k]]; if (c.kind[o] === ph && Math.floor(c.date[o] / 10000) === year) v.push(o); } extra(v, "same-place", l === "ru" ? `Фотографии этого места, ${year} год` : `Photographs of this place, ${year}`, "photo");
     if (c.date[id] % 100) { const ev = c.kinds.indexOf("event"), d: number[] = []; for (let o = 0; o < c.n; o++) if (c.date[o] === c.date[id] && (c.kind[o] === ev || c.kind[o] === ph)) d.push(o); extra(d, "same-day", RELS["same-day"].out[i], "event"); }
   }
   const rows = await x.rows(out.flatMap((g) => g.ids)), text = (await x.text([id], l)).get(id);
-  return { ...hit(r, l), ...(r.to ? { to: r.to } : {}), ...(r.lat ? { lat: r.lat, lng: r.lng } : {}), ...(text ? { text: text.slice(0, 2400) } : {}), kindName: KINDS[r.kind].one[i], groups: out.map(({ rel, kind, t, n, tab, ids }) => ({ rel, kind, t, n, ...(tab ? { tab } : {}), hits: ids.map((o) => ({ ...hit(rows.get(o)!, l), ...(note.has(o) ? { note: note.get(o)! } : {}) })) })) };
+  return { ...hit(r, l), ...(r.to ? { to: r.to } : {}), ...(r.lat ? { lat: r.lat, lng: r.lng } : {}), ...(text ? { text: text.slice(0, 2400) } : {}), kindName: KINDS[r.kind].one[i], groups: out.map(({ rel, kind, t, n, tab, ids, how }) => ({ rel, kind, t, n, ...(tab ? { tab, how: [...how].join(",") + (BY_KIND.has(rel as Rel) ? `~${kind}` : "") } : {}), hits: ids.map((o) => ({ ...hit(rows.get(o)!, l), ...(note.has(o) ? { note: note.get(o)! } : {}) })) })) };
 }
 
 /** События дня во все годы: для календаря и для окна «В этот день». */
@@ -175,7 +176,7 @@ export async function onDay(x: Index, d: string, l: L) {
 /** Ветка воркера: адреса /api/find…; чужой адрес → null. */
 export async function findApi(url: URL, x: Index): Promise<unknown | null> {
   const g = (k: string) => url.searchParams.get(k) ?? "", l: L = g("l") === "ru" ? "ru" : "en", key = (k: string) => (/^[a-z]+:[A-Za-z0-9._\-]{1,110}$/.test(g(k)) ? g(k) : undefined), num = (k: string) => (/^\d{1,5}$/.test(g(k)) ? +g(k) : undefined);
-  if (url.pathname === "/api/find") return find(x, { q: g("q"), l, tab: TABS.find((t) => t.id === g("tab"))?.id, who: key("who"), at: key("at"), from: num("from"), to: num("to"), dhama: g("dhama") === "1", skip: num("skip"), ...(g("sort") === "date" ? { sort: "date" as const } : {}) });
+  if (url.pathname === "/api/find") return find(x, { q: g("q"), l, tab: TABS.find((t) => t.id === g("tab"))?.id, who: key("who"), at: key("at"), from: num("from"), to: num("to"), dhama: g("dhama") === "1", skip: num("skip"), ...(g("sort") === "date" ? { sort: "date" as const } : {}), ...(/^[a-z,-]{2,90}(~[a-z]{2,10})?$/.test(g("how")) ? { how: g("how") } : {}) });
   if (url.pathname === "/api/find/card") return key("k") ? ((await card(x, key("k")!, l)) ?? { missing: 1 }) : { missing: 1 };
   if (url.pathname === "/api/find/day") return /^\d\d-\d\d$/.test(g("d")) ? onDay(x, g("d"), l) : { hits: [] };
   return null;

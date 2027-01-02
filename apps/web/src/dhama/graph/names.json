@@ -9,7 +9,7 @@
   "work": {"one": {"en": "Work", "ru": "Труд"}, "many": {"en": "Works", "ru": "Труды"}},
   "song": {"one": {"en": "Prayer or song", "ru": "Молитва или песня"}, "many": {"en": "Prayers and songs", "ru": "Молитвы и песни"}},
   "text": {"one": {"en": "Text", "ru": "Текст"}, "many": {"en": "Texts", "ru": "Тексты"}},
-  "quote": {"one": {"en": "Words", "ru": "Слова"}, "many": {"en": "Words", "ru": "Слова"}},
+  "quote": {"one": {"en": "Quotation", "ru": "Цитата"}, "many": {"en": "Quotations", "ru": "Цитаты"}},
   "video": {"one": {"en": "Video", "ru": "Видео"}, "many": {"en": "Videos", "ru": "Видео"}},
   "audio": {"one": {"en": "Recording", "ru": "Запись"}, "many": {"en": "Recordings", "ru": "Записи"}},
   "page": {"one": {"en": "Page", "ru": "Страница"}, "many": {"en": "Pages", "ru": "Страницы"}},
