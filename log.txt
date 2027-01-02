@@ -1,0 +1,5 @@
+404 http://localhost:49176/manifest.webmanifest
+не пришло http://localhost:49176/manifest.webmanifest
+404 http://localhost:49176/iskcon.svg
+высота 21839
+шире экрана на 0

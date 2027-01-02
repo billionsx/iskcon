@@ -1,0 +1,57 @@
+== tovp
+-apple-system, Bli 400  17px 25px 0.055px | 654 | SPAN.pl-small=adbhuta mandira eka haibe  ; P.verse=«Да. По расчёту, восемь кр ; P.pl-ept=Журнал «Back to Godhead»,  ; A.pl-nm=«Шри Чайтанья-чаритамрита» ; P.pl-facts pl-io on=с пятницы по воскресенье. ; A.pl-nm pl-place=Гауранга Махапрабху ; P.pl-row pl-words=«У нас есть очень хороший 
+-apple-system, Bli 400  14px 18px -0.075px | 371 | A.pl-tabs=Фото ; A.pl-nm=Шрила Прабхупада ; SPAN.pl-src-go=комментарий ; A.pl-src-go pl-place=ISKCON Mayapur ; A.pl-src-go=mayapur.com ; FIGCAPTION.pl-io on=Закат с колоннады храма, 1 ; A.pl-nm pl-place=Маяпур,
+-apple-system, Bli 600  14px 18px -0.075px | 247 | SPAN.pl-eye=Справа ; DT.pl-facts pl-io on=В храм ; DT.pl-facts=26 июля 1976 ; P.pl-when=В Махабхава Дхаме ; A.pl-nm pl-place=Маяпура ; A.pl-src-go=14 июля 2024 ; A.pl-nm=Джаяпатака Свами Махарадж
+-apple-system, Bli 600  21px 25px -0.145px | 126 | P.pl-kick=Источник
+-apple-system, Bli 600  32px 36px -0.29px | 112 | H3.pl-sheet=Вишакхапатнам ; B.pl-bars pl-io on=55 м ; B.own=113 м ; H3.pl-sheet pl-person=Махараджа Пратапарудра
+-apple-system, Bli 600  24px 28px -0.11px | 30 | P.pl-hero-line=основал храм в беспрецеден ; A.pl-nm=Шрила Прабхупада ; P.pl-what=и вместе с Ними те, кто пр ; A.pl-nm pl-place=Гауранги Махапрабху ; B.pl-io on=Шри Шри Радха‑Мадхава ; B.pl-dates=2017–2026
+-apple-system, Bli 600  17px 25px 0.055px | 28 | B.=Западное крыло ; B.pl-look-row=Главный купол ; B.on=Вход ; B.pl-facts pl-io on=Голока ; A.pl-nm pl-place=Вриндавана ; B.pl-row pl-reel=2026
+-apple-system, Bli 600  21px 29px -0.145px | 23 | P.pl-lead=в 117 километрах. ; A.pl-nm pl-place=Калькутте, ; A.pl-nm=Шрилы Прабхупады.
+-apple-system, Bli 600  40px 44px -0.39px | 19 | H2.pl-head rise=С 1971 года до наших дней
+-apple-system, Bli 400  17px 21px 0.055px | 11 | P.=Крыло планетария: зал на 2 ; P.pl-look-row=54 метра в поперечнике и 3 ; P.on=Храм обращён на юг. К порт ; SPAN.pl-io on=колонн внутри храма ; SPAN.pl-nums one=дня до открытия
+-apple-system, Bli 400  24px 28px -0.11px | 10 | P.pl-pull long pl-io on=На берегу Ганги вновь появ ; A.pl-nm pl-place=Маяпуре ; EM.pl-pull long pl-io on=Явится один дивный храм, и
+-apple-system, Bli 400  32px 36px -0.29px | 4 | P.pl-pull pl-io on=«Эта модель (около 200 фут
+-apple-system, Bli 600  48px 48px -0.52px | 4 | B.pl-io on=108 ; B.pl-nums one=303
+-apple-system, Bli 600  64px 68px -0.82px | 2 | SPAN.pl-hero-in=Планетария
+
+== ramananda-raya
+-apple-system, Bli 400  17px 25px 0.055px | 1298 | P.pl-facts pl-io=на месте встречи со Шрилой ; A.pl-nm pl-place=Гауранга Махапрабху ; SPAN.pl-eye=по нашему календарю в 2027 ; A.pl-nm=Шрилы Бхактисиддханты Сара ; P.pl-ept=Журнал «Back to Godhead»,  ; P.pl-said=и Рамананды Рая. ; P.verse=(120 – 124⁠) говорится, чт
+-apple-system, Bli 400  14px 18px -0.075px | 786 | A.pl-tabs=В Махабхава Дхаме ; SPAN.pl-src-go pl-place=комментарий ; SPAN.pl-src-go=текст 60 ; P.pl-note=по вайшнавскому календарю  ; CITE.by=Шрила Кришнадас Кавирадж Г ; A.pl-nm pl-place=Маяпура ; FIGCAPTION.pl-lila-pic=штат Орисса, Индия, сегодн
+-apple-system, Bli 600  14px 18px -0.075px | 446 | DT.pl-facts pl-io=Память о встрече ; A.pl-nm pl-place=Ремуна ; SPAN.pl-eye=День ухода в 2027 году ; B.pl-pin=на ; SPAN.pl-geo=Бенгальский залив ; P.pl-when=В Махабхава Дхаме ; DT.pl-ed=На страницах
+-apple-system, Bli 600  32px 36px -0.29px | 110 | H3.pl-io=Слова Гауранги Махапрабху  ; H3.pl-sheet=Вишакхапатнам ; H3.pl-sheet pl-person=Шрила Прадьюмна Мишра
+-apple-system, Bli 600  21px 25px -0.145px | 91 | P.pl-kick=Источник
+-apple-system, Bli 600  24px 28px -0.11px | 44 | P.pl-hero-line=слушал Шрилу Рамананду Рая ; A.pl-nm pl-place=Шрила Бхавананда Рай ; B.pl-io wide=Очень близкий друг ; SPAN.pl-nm=«Гаура-ганоддеша-дипика» ; B.pl-dates=Любовь Шримати Радхарани ; P.pl-what=Махабхава Сварупини Гауран ; A.pl-nm=Шрила Прабхупада
+-apple-system, Bli 600  17px 25px 0.055px | 37 | B.pl-fday=25 мая ; A.pl-nm pl-place=Ремуна ; B.me=Шрила Рамананда Рай ; B.pl-sons=Шрила Наяка Ванинатха ; B.pl-read=Молитвы «Шикшаштака»
+-apple-system, Bli 600  21px 29px -0.145px | 33 | P.pl-lead=в одном нажатии дальше. ; A.pl-nm pl-place=Джаганнатха Пури ; A.pl-nm=Шрилы Прабхупады
+-apple-system, Bli 600  40px 44px -0.39px | 17 | H2.pl-head rise=27 глав «Шри Чайтанья-чари ; B.pl-io wide big=Первая волна ; H2.pl-head pl-lila-head=Годы в Джаганнатха Пури ря ; H2.pl-hide=Кто Шрила Рамананда Рай в  ; B.pl-a=Шрила Рамананда Рай ; B.rise wide big=25 мая
+-apple-system, Bli 400  32px 36px -0.29px | 6 | P.pl-pull rise=припал к Его лотосным стоп ; A.pl-nm pl-place=Сарвабхаума Бхаттачарья ; P.pl-pull pl-io=«Господь Шри Кришна — это  ; P.pl-pull=«Шрила Рамананда Рай был в
+-apple-system, Bli 600  64px 68px -0.82px | 3 | SPAN.pl-hero-in=Рамананда Рай ; B.pl-b=Вишакха
+-apple-system, Bli 600  48px 48px -0.52px | 2 | B.pl-io wide num=3,5
+
+== jagannatha-dasa-babaji
+-apple-system, Bli 400  17px 25px 0.055px | 1298 | P.pl-facts pl-io=на месте встречи со Шрилой ; A.pl-nm pl-place=Гауранга Махапрабху ; SPAN.pl-eye=по нашему календарю в 2027 ; A.pl-nm=Шрилы Бхактисиддханты Сара ; P.pl-ept=Журнал «Back to Godhead»,  ; P.pl-said=и Рамананды Рая. ; P.verse=(120 – 124⁠) говорится, чт
+-apple-system, Bli 400  14px 18px -0.075px | 786 | A.pl-tabs=В Махабхава Дхаме ; SPAN.pl-src-go pl-place=комментарий ; SPAN.pl-src-go=текст 60 ; P.pl-note=по вайшнавскому календарю  ; CITE.by=Шрила Кришнадас Кавирадж Г ; A.pl-nm pl-place=Маяпура ; FIGCAPTION.pl-lila-pic=штат Орисса, Индия, сегодн
+-apple-system, Bli 600  14px 18px -0.075px | 446 | DT.pl-facts pl-io=Память о встрече ; A.pl-nm pl-place=Ремуна ; SPAN.pl-eye=День ухода в 2027 году ; B.pl-pin=на ; SPAN.pl-geo=Бенгальский залив ; P.pl-when=В Махабхава Дхаме ; DT.pl-ed=На страницах
+-apple-system, Bli 600  32px 36px -0.29px | 110 | H3.pl-io=Слова Гауранги Махапрабху  ; H3.pl-sheet=Вишакхапатнам ; H3.pl-sheet pl-person=Шрила Прадьюмна Мишра
+-apple-system, Bli 600  21px 25px -0.145px | 91 | P.pl-kick=Источник
+-apple-system, Bli 600  24px 28px -0.11px | 44 | P.pl-hero-line=слушал Шрилу Рамананду Рая ; A.pl-nm pl-place=Шрила Бхавананда Рай ; B.pl-io wide=Очень близкий друг ; SPAN.pl-nm=«Гаура-ганоддеша-дипика» ; B.pl-dates=Любовь Шримати Радхарани ; P.pl-what=Махабхава Сварупини Гауран ; A.pl-nm=Шрила Прабхупада
+-apple-system, Bli 600  17px 25px 0.055px | 37 | B.pl-fday=25 мая ; A.pl-nm pl-place=Ремуна ; B.me=Шрила Рамананда Рай ; B.pl-sons=Шрила Наяка Ванинатха ; B.pl-read=Молитвы «Шикшаштака»
+-apple-system, Bli 600  21px 29px -0.145px | 33 | P.pl-lead=в одном нажатии дальше. ; A.pl-nm pl-place=Джаганнатха Пури ; A.pl-nm=Шрилы Прабхупады
+-apple-system, Bli 600  40px 44px -0.39px | 17 | H2.pl-head rise=27 глав «Шри Чайтанья-чари ; B.pl-io wide big=Первая волна ; H2.pl-head pl-lila-head=Годы в Джаганнатха Пури ря ; H2.pl-hide=Кто Шрила Рамананда Рай в  ; B.pl-a=Шрила Рамананда Рай ; B.rise wide big=25 мая
+-apple-system, Bli 400  32px 36px -0.29px | 6 | P.pl-pull rise=припал к Его лотосным стоп ; A.pl-nm pl-place=Сарвабхаума Бхаттачарья ; P.pl-pull pl-io=«Господь Шри Кришна — это  ; P.pl-pull=«Шрила Рамананда Рай был в
+-apple-system, Bli 600  64px 68px -0.82px | 3 | SPAN.pl-hero-in=Рамананда Рай ; B.pl-b=Вишакха
+-apple-system, Bli 600  48px 48px -0.52px | 2 | B.pl-io wide num=3,5
+
+== jayapataka-swami
+-apple-system, Bli 400  17px 25px 0.055px | 1298 | P.pl-facts pl-io=на месте встречи со Шрилой ; A.pl-nm pl-place=Гауранга Махапрабху ; SPAN.pl-eye=по нашему календарю в 2027 ; A.pl-nm=Шрилы Бхактисиддханты Сара ; P.pl-ept=Журнал «Back to Godhead»,  ; P.pl-said=и Рамананды Рая. ; P.verse=(120 – 124⁠) говорится, чт
+-apple-system, Bli 400  14px 18px -0.075px | 786 | A.pl-tabs=В Махабхава Дхаме ; SPAN.pl-src-go pl-place=комментарий ; SPAN.pl-src-go=текст 60 ; P.pl-note=по вайшнавскому календарю  ; CITE.by=Шрила Кришнадас Кавирадж Г ; A.pl-nm pl-place=Маяпура ; FIGCAPTION.pl-lila-pic=штат Орисса, Индия, сегодн
+-apple-system, Bli 600  14px 18px -0.075px | 446 | DT.pl-facts pl-io=Память о встрече ; A.pl-nm pl-place=Ремуна ; SPAN.pl-eye=День ухода в 2027 году ; B.pl-pin=на ; SPAN.pl-geo=Бенгальский залив ; P.pl-when=В Махабхава Дхаме ; DT.pl-ed=На страницах
+-apple-system, Bli 600  32px 36px -0.29px | 110 | H3.pl-io=Слова Гауранги Махапрабху  ; H3.pl-sheet=Вишакхапатнам ; H3.pl-sheet pl-person=Шрила Прадьюмна Мишра
+-apple-system, Bli 600  21px 25px -0.145px | 91 | P.pl-kick=Источник
+-apple-system, Bli 600  24px 28px -0.11px | 44 | P.pl-hero-line=слушал Шрилу Рамананду Рая ; A.pl-nm pl-place=Шрила Бхавананда Рай ; B.pl-io wide=Очень близкий друг ; SPAN.pl-nm=«Гаура-ганоддеша-дипика» ; B.pl-dates=Любовь Шримати Радхарани ; P.pl-what=Махабхава Сварупини Гауран ; A.pl-nm=Шрила Прабхупада
+-apple-system, Bli 600  17px 25px 0.055px | 37 | B.pl-fday=25 мая ; A.pl-nm pl-place=Ремуна ; B.me=Шрила Рамананда Рай ; B.pl-sons=Шрила Наяка Ванинатха ; B.pl-read=Молитвы «Шикшаштака»
+-apple-system, Bli 600  21px 29px -0.145px | 33 | P.pl-lead=в одном нажатии дальше. ; A.pl-nm pl-place=Джаганнатха Пури ; A.pl-nm=Шрилы Прабхупады
+-apple-system, Bli 600  40px 44px -0.39px | 17 | H2.pl-head rise=27 глав «Шри Чайтанья-чари ; B.pl-io wide big=Первая волна ; H2.pl-head pl-lila-head=Годы в Джаганнатха Пури ря ; H2.pl-hide=Кто Шрила Рамананда Рай в  ; B.pl-a=Шрила Рамананда Рай ; B.rise wide big=25 мая
+-apple-system, Bli 400  32px 36px -0.29px | 6 | P.pl-pull rise=припал к Его лотосным стоп ; A.pl-nm pl-place=Сарвабхаума Бхаттачарья ; P.pl-pull pl-io=«Господь Шри Кришна — это  ; P.pl-pull=«Шрила Рамананда Рай был в
+-apple-system, Bli 600  64px 68px -0.82px | 3 | SPAN.pl-hero-in=Рамананда Рай ; B.pl-b=Вишакха
+-apple-system, Bli 600  48px 48px -0.52px | 2 | B.pl-io wide num=3,5
