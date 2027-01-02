@@ -1,0 +1,13 @@
+  окно place-puri: 302…878 из 1180
+  окно ed-tlc: 311…869 из 1180
+
+══ /ru/ramananda-ray 820 · экранов 35.5 · находок 1 · 48 с
+  снимок мягкий: 1
+    /media/persona/ramananda-raya/hero-1440.webp ×1 | pl-hero-pic > IMG 0.82
+  окно place-puri: 276…904 из 1180
+
+══ /ru/bhaktivinoda 820 · экранов 30.0 · находок 2 · 39 с
+  предлог в конце строки: 1
+    b-bv-ages > P ×3 | в колледж в / Кришнанагаре.
+  снимок крупнее своей чёткости: 1
+    /media/persona/bhaktivinoda/portrait-915.webp ×1 | pl-hero-pic > IMG 596 на экране, чёткий до 586
