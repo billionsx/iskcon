@@ -72,6 +72,18 @@
 /* слово с промежутками между буквами: слово владельца 29.12.2026, «G A M E C H A N G E R S» */
 .mds.mds.mds .ab-trio .ab-over.wide { font-size: var(--t-wide); line-height: var(--l-wide); letter-spacing: var(--k-wide); font-weight: 400; color: var(--mds-gold, var(--ink-2)); }
 
+/* 3а. личности со своей страницей: тот же ряд портретов без заголовка; ссылкой стоит имя страницы, нажать можно на всю карточку */
+.mds.mds.mds .ab-persons .ab-row { margin-top: 0; } .mds.mds.mds .ab-persons h3 a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); } .mds.mds.mds .ab-persons h3 a::after { content: ""; position: absolute; z-index: 2; inset: 0; }
+.mds.mds.mds .ab-persons p { color: var(--ink-2); } .mds.mds.mds .ab-persons h3 a:focus-visible { outline: none; } .mds.mds.mds .ab-persons li:has(a:focus-visible) .pic { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) { .mds.mds.mds .ab-persons li:hover h3 a { text-decoration: underline; } }
+
+/* 3б. годы: вехи истории одной тонкой линией. На Маке все годы в ряд, на iPad ряд листается, на iPhone годы идут столбцом */
+.mds.mds.mds .ab-years .ab-row { gap: 0; margin-top: 0; } .mds.mds.mds .ab-years li { box-sizing: border-box; width: 260px; padding: 20px 20px 0 0; border-top: 1px solid var(--s-line); }
+.mds.mds.mds .ab-years b { display: block; font-family: var(--font-display); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+.mds.mds.mds .ab-years p { margin-top: 8px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: pretty; }
+@media (min-width: 1069px) { .mds.mds.mds .ab-years li { width: calc(min(var(--column), 100vw - 2 * var(--gutter)) / var(--n)); } .mds.mds.mds .ab-years p { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } }
+@media (max-width: 734px) { .mds.mds.mds .ab-years .ab-row { flex-direction: column; overflow: visible; scroll-snap-type: none; } .mds.mds.mds .ab-years li { width: auto; padding: 20px 0 28px; } .mds.mds.mds .ab-years li:last-child { padding-bottom: 0; } .mds.mds.mds .ab-years p { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } }
+
 /* 4. карточки причин */
 /* ширина карточки по длине стиха, короткий стих крупнее: у всех почти один рост, и пустоты внутри нет («Зачем такая пустота снизу?», владелец, 28.12.2026) */
 .mds.mds.mds .ab-quotes .ab-card { padding-bottom: 24px; }

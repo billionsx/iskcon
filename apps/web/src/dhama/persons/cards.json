@@ -1,0 +1,172 @@
+[
+ {
+  "slug": "praudha-maya",
+  "id": "praudha-maya",
+  "photo": {
+   "src": "/media/persona/praudha-maya/devi-close-960.webp",
+   "set": "/media/persona/praudha-maya/devi-close-640.webp 640w, /media/persona/praudha-maya/devi-close-960.webp 960w, /media/persona/praudha-maya/devi-close-1440.webp 1440w",
+   "ar": [
+    1440,
+    1545
+   ],
+   "at": "62% 92%"
+  },
+  "alt": {
+   "en": "Prauḍhā Māyā Devī in a golden crown, a parrot in Her hand",
+   "ru": "Праудха Майя Деви в золотой короне, в руке попугай",
+   "hi": "सोने के मुकुट में प्रौढ़ा माया देवी, उनके हाथ में शुक",
+   "bn": "সোনার মুকুটে প্রৌঢ়ামায়া দেবী, তাঁর হাতে শুকপাখি"
+  },
+  "line": {
+   "en": "The protectors of Māyāpur have returned, as Nityānanda Prabhu foretold.",
+   "ru": "Хранители Маяпура вернулись, как предсказал Нитьянанда Прабху.",
+   "hi": "मायापुर के रक्षक लौट आए हैं, जैसा नित्यानन्द प्रभु ने पहले ही कहा था।",
+   "bn": "মায়াপুরের রক্ষকেরা ফিরে এসেছেন, যেমন নিত্যানন্দ প্রভু আগেই বলেছিলেন।"
+  }
+ },
+ {
+  "slug": "bhaktivinoda",
+  "id": "bhaktivinoda",
+  "photo": {
+   "src": "/media/persona/bhaktivinoda/portrait-915.webp",
+   "set": "/media/persona/bhaktivinoda/portrait-640.webp 640w, /media/persona/bhaktivinoda/portrait-915.webp 915w",
+   "ar": [
+    915,
+    1202
+   ],
+   "at": "50% 20%"
+  },
+  "alt": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura, about 1910",
+   "ru": "Шрила Бхактивинода Тхакур, около 1910 года",
+   "hi": "श्रील भक्तिविनोद ठाकुर, लगभग 1910",
+   "bn": "শ্রীল ভক্তিবিনোদ ঠাকুর, প্রায় 1910"
+  },
+  "line": {
+   "en": "Found the place of the appearance of Gaurāṅga Mahāprabhu in Māyāpur. The father of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+   "ru": "Нашёл место явления Гауранги Махапрабху в Маяпуре. Отец Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады.",
+   "hi": "मायापुर में गौरांग महाप्रभु का आविर्भाव-स्थान खोजा। श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद के पिता।",
+   "bn": "মায়াপুরে গৌরাঙ্গ মহাপ্রভুর আবির্ভাবস্থান আবিষ্কার করেন। শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের পিতা।"
+  }
+ },
+ {
+  "slug": "bhaktisiddhanta",
+  "id": "bhaktisiddhanta",
+  "photo": {
+   "src": "/media/persona/bhaktisiddhanta/portrait-960.webp",
+   "set": "/media/persona/bhaktisiddhanta/portrait-640.webp 640w, /media/persona/bhaktisiddhanta/portrait-960.webp 960w, /media/persona/bhaktisiddhanta/portrait-1038.webp 1038w",
+   "ar": [
+    1038,
+    1592
+   ],
+   "at": "50% 30%"
+  },
+  "alt": {
+   "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада",
+   "hi": "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद",
+   "bn": "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ"
+  },
+  "line": {
+   "en": "The spiritual master of Śrīla Prabhupāda. Opened sixty-four maṭhas and sent disciples to Europe with the name of Gaurāṅga Mahāprabhu.",
+   "ru": "Духовный учитель Шрилы Прабхупады. Открыл шестьдесят четыре матха и отправил учеников в Европу с именем Гауранги Махапрабху.",
+   "hi": "श्रील प्रभुपाद के गुरु। चौंसठ मठ खोले और शिष्यों को गौरांग महाप्रभु के नाम के साथ यूरोप भेजा।",
+   "bn": "শ্রীল প্রভুপাদের গুরুদেব। চৌষট্টিটি মঠ খোলেন এবং গৌরাঙ্গ মহাপ্রভুর নাম নিয়ে শিষ্যদের ইউরোপে পাঠান।"
+  }
+ },
+ {
+  "slug": "jagannatha-das-babaji",
+  "id": "jagannatha-dasa-babaji",
+  "photo": {
+   "src": "/media/persona/jagannatha-dasa-babaji/portrait-601.webp",
+   "set": "/media/persona/jagannatha-dasa-babaji/portrait-601.webp 601w",
+   "ar": [
+    601,
+    862
+   ],
+   "at": "50% 40%"
+  },
+  "alt": {
+   "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja, seated and bowed low, an old photograph",
+   "ru": "Шрила Джаганнатха дас Бабаджи Махарадж сидит, низко склонившись, старый снимок",
+   "hi": "श्रील जगन्नाथ दास बाबाजी महाराज, बैठे और बहुत झुके हुए, पुराना चित्र",
+   "bn": "শ্রীল জগন্নাথ দাস বাবাজী মহারাজ, উপবিষ্ট ও অনেকখানি নত, পুরোনো আলোকচিত্র"
+  },
+  "line": {
+   "en": "Confirmed the place of the appearance of Gaurāṅga Mahāprabhu in Māyāpur.",
+   "ru": "Подтвердил место явления Гауранги Махапрабху в Маяпуре.",
+   "hi": "मायापुर में गौरांग महाप्रभु के आविर्भाव-स्थल की पुष्टि की।",
+   "bn": "মায়াপুরে গৌরাঙ্গ মহাপ্রভুর আবির্ভাবস্থান নিশ্চিত করেছিলেন।"
+  }
+ },
+ {
+  "slug": "gaurakishora-das-babaji",
+  "id": "gaurakishora-dasa-babaji",
+  "photo": {
+   "src": "/media/persona/gaurakishora-dasa-babaji/portrait-960.webp",
+   "set": "/media/persona/gaurakishora-dasa-babaji/portrait-640.webp 640w, /media/persona/gaurakishora-dasa-babaji/portrait-960.webp 960w, /media/persona/gaurakishora-dasa-babaji/portrait-1351.webp 1351w",
+   "ar": [
+    1351,
+    1523
+   ],
+   "at": "50% 30%"
+  },
+  "alt": {
+   "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja, seated with folded hands, an old photograph",
+   "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж сидит, сложив руки, старый снимок",
+   "hi": "श्रील गौरकिशोर दास बाबाजी महाराज, हाथ जोड़े बैठे हुए, पुराना चित्र",
+   "bn": "শ্রীল গৌরকিশোর দাস বাবাজী মহারাজ, করজোড়ে উপবিষ্ট, পুরোনো আলোকচিত্র"
+  },
+  "line": {
+   "en": "The spiritual master of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. Taught one thing: continuous hari-bhajana.",
+   "ru": "Духовный учитель Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады. Учил одному: непрерывной хари-бхаджане.",
+   "hi": "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद के गुरु। एक ही शिक्षा दी: निरन्तर हरिभजन।",
+   "bn": "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের গুরু। একটিই শিক্ষা দিয়েছেন: নিরন্তর হরিভজন।"
+  }
+ },
+ {
+  "slug": "srila-prabhupada",
+  "id": "prabhupada",
+  "photo": {
+   "src": "/media/persona/prabhupada/danda-960.webp",
+   "set": "/media/persona/prabhupada/danda-640.webp 640w, /media/persona/prabhupada/danda-960.webp 960w, /media/persona/prabhupada/danda-1320.webp 1320w",
+   "ar": [
+    1320,
+    1984
+   ],
+   "at": "50% 20%"
+  },
+  "alt": {
+   "en": "Śrīla Prabhupāda with his daṇḍa, Germany, June 1974",
+   "ru": "Шрила Прабхупада с дандой, Германия, июнь 1974 года",
+   "hi": "दण्ड धारण किए श्रील प्रभुपाद, जर्मनी, जून 1974",
+   "bn": "দণ্ডহাতে শ্রীল প্রভুপাদ, জার্মানি, জুন 1974"
+  },
+  "line": {
+   "en": "His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness",
+   "ru": "Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного общества сознания Кришны",
+   "hi": "कृष्णकृपामूर्ति अभय चरणारविन्द भक्तिवेदान्त स्वामी श्रील प्रभुपाद, अन्तर्राष्ट्रीय कृष्णभावनामृत संघ के संस्थापकाचार्य",
+   "bn": "কৃষ্ণকৃপাশ্রীমূর্তি অভয়চরণারবিন্দ ভক্তিবেদান্ত স্বামী শ্রীল প্রভুপাদ, আন্তর্জাতিক কৃষ্ণভাবনামৃত সংঘের প্রতিষ্ঠাতা-আচার্য"
+  }
+ },
+ {
+  "slug": "ramananda-ray",
+  "id": "ramananda-raya",
+  "photo": {
+   "src": "/media/persona/ramananda-raya/hero-960.webp",
+   "set": "/media/persona/ramananda-raya/hero-640.webp 640w, /media/persona/ramananda-raya/hero-960.webp 960w, /media/persona/ramananda-raya/hero-1440.webp 1440w, /media/persona/ramananda-raya/hero-1680.webp 1680w",
+   "ar": [
+    1680,
+    1013
+   ]
+  },
+  "alt": {
+   "en": "Śrīla Rāmānanda Rāya in Mahābhāva Dhāma, hands folded at the heart, among pink petals",
+   "ru": "Шрила Рамананда Рай в Махабхава Дхаме: руки сложены у сердца, вокруг розовые лепестки"
+  },
+  "line": {
+   "en": "A hero of Gaurāṅga Līlā",
+   "ru": "Герой Гауранга Лилы"
+  }
+ }
+]
