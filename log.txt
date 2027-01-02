@@ -1,0 +1,19 @@
+  окно place-puri: 239…867 из 1106
+
+══ /ru/jagannatha-das-babaji 820 · экранов 20.7 · находок 1 · 37 с
+  снимок крупнее своей чёткости: 1
+    /media/persona/jagannatha-dasa-babaji/kusum-439.webp ×1 | pl-lila-pic.pl-plate > IMG 820 на экране, чёткий до 439
+  окно place-puri: 265…841 из 1106
+  окно ed-tlc: 274…832 из 1106
+
+══ /ru/ramananda-ray 820 · экранов 40.9 · находок 1 · 57 с
+  снимок мягкий: 1
+    /media/persona/ramananda-raya/hero-1440.webp ×1 | pl-hero-pic > IMG 0.95
+  окно place-puri: 239…867 из 1106
+
+══ /ru/praudha-maya 820 · экранов 28.5 · находок 0 · 50 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-v2-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+
+══ /ru/companions 820 · экранов 34.6 · находок 1 · 60 с
+  пустота: 1
+    после «ab.ab-tiles > BUTTON» ×1 | 465 точек, дальше ««Просто вспоминая имена всех этих вайшнавов, м» [снизу FIGURE:40; сверху mds-scene:92; внутри mds-scene.mds-tight=284 mds-river=284 DIV=57 SPAN=44]
