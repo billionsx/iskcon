@@ -3,7 +3,7 @@
  * Лицо на снимках не дорисовано и не раскрашено: подлинные отпечатки, рукопись и титульный лист, движется только рамка.
  */
 import type { Words } from "../heads";
-import { by, date, esc, filled, picture, PLAY, quoted, set, sung, verse, w, type Block, type Ctx } from "../kit";
+import { by, date, datesShort, esc, filled, picture, PLAY, quoted, set, sung, verse, w, type Block, type Ctx } from "../kit";
 import { closed, near, opening } from "../../langs";
 import placesData from "../places.json";
 
@@ -68,7 +68,7 @@ export const blocks: Record<string, Block> = {
   /** Подлинная запись лекции: слушать здесь же, полоса ведётся пальцем. */
   "bv-voice": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><div class="voice bv-voice" data-audio="${esc(String(s.own!.audio))}" data-seconds="${Number(s.own!.seconds)}"><button type="button" class="voice-play" aria-label="${w(c, s.play)}">${PLAY}</button><div class="voice-line"><i class="over"></i><input type="range" min="0" max="${Number(s.own!.seconds)}" step="1" value="0" aria-label="${w(c, s.title)}"></div><span class="voice-time"><time class="voice-now">0:00</time><time>1:00:22</time></span></div></div>`,
   /** Жизнь по годам: строки одна под другой, первые видны сразу. */
-  "bv-years": (c, s) => { const all = rows(s.own), row = (r: Row) => `<div><dt>${w(c, r.label)}</dt><dd>${w(c, r.text)}</dd></div>`; return `<div class="wrap"><h2 class="head">${w(c, s.title)}</h2><dl class="bv-years">${all.slice(0, 6).map(row).join("")}</dl><details><summary><span class="pill quiet">${w(c, s.play)}</span></summary><dl class="bv-years">${all.slice(6).map(row).join("")}</dl></details></div>`; },
+  "bv-years": (c, s) => `<div class="wrap"><h2 class="head">${w(c, s.title)}</h2>${datesShort(rows(s.own).map((r) => ({ when: w(c, r.label), text: w(c, r.text) })), 6, w(c, s.play))}</div>`,
   /** Уход: снимок церемонии и его собственные строки. */
   "bv-close": (c, s) => `<div class="wrap narrow rise">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><figure class="bv-rite">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .9)}, 100vw`)}${note(c, s.note)}</figure><div class="wrap narrow bv-poem">${verse(c, s.cite!)}</div>`,
 };

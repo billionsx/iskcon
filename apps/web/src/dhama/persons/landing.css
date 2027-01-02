@@ -676,3 +676,17 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
   .then { max-width: min(980px, var(--sharp, 980px)); }
   .reel { max-width: min(860px, var(--sharp, 860px)); }
 }
+
+/* ── Хронология (kit.ts: dates, datesShort) ── образец: вопросы apple.com/apple-music (строка периода), архив apple.com/newsroom (дата серым 14/18 600), таблица характеристик iPhone (две колонки с iPad) */
+.pl-dates { margin-top: var(--sp-content); }
+.pl-dates > details:not(.pl-rest) { border-top: 1px solid var(--line); } .pl-dates > details:not(.pl-rest):last-child { border-bottom: 1px solid var(--line); }
+.pl-dates summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-4); padding: var(--sp-row) 0; } .pl-dates summary::-webkit-details-marker { display: none; }
+.pl-dates summary b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-variant-numeric: tabular-nums; }
+.pl-dates summary small { display: block; margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; }
+.pl-dates details[open] > summary .pl-plus { transform: rotate(45deg); }
+.pl-dates dl { margin: 0; padding-bottom: var(--sp-row); } .pl-dates dl > div { padding: var(--sp-3) 0; }
+.pl-dates dt { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pl-dates dd { margin: var(--sp-1) 0 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.pl-rest > summary { display: inline-block; padding: 0; } .pl-rest[open] > summary { display: none; } .pl-dates > dl:has(+ .pl-rest[open]) { padding-bottom: 0; }
+@media (min-width: 735px) { .pl-dates dl > div { display: grid; grid-template-columns: 152px minmax(0, 1fr); column-gap: var(--sp-8); align-items: baseline; } .pl-dates dd { margin: 0; max-width: 720px; } }
+@media (min-width: 1069px) { .pl-dates dl > div { grid-template-columns: 216px minmax(0, 1fr); column-gap: var(--sp-8); } }

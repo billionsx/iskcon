@@ -123,6 +123,14 @@ export const dasa = (l: Lang) => `<a class="dasa" href="${near(l, "/dasa")}" lan
 const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4z" fill="currentColor"/><path class="wave" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="cross" d="M15.4 9.6l5 5M20.4 9.6l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
 export const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.6v12.8c0 .7.8 1.1 1.4.7l9.6-6.4c.5-.3.5-1.1 0-1.4L9.4 4.9C8.8 4.5 8 4.9 8 5.6z" fill="currentColor"/><path class="hold" d="M8 5h2.8v14H8zM13.2 5H16v14h-2.8z" fill="currentColor"/></svg>`;
 
+/** Хронология: один блок на все страницы (каталог docs/dhama/bloki.md). Периоды раскрываются строкой, как вопросы apple.com/apple-music; внутри дата и событие, на iPad и MacBook в две колонки, как таблица характеристик iPhone. */
+export interface Dated { when: string; text: string }
+export interface Period { years: string; name?: string; rows: Dated[] }
+const datedRows = (rows: Dated[]): string => `<dl>${rows.map((x) => `<div><dt>${x.when}</dt><dd>${x.text}</dd></div>`).join("")}</dl>`;
+export const dates = (periods: Period[]): string => `<div class="pl-dates">${periods.map((p, i) => `<details${i ? "" : " open"}><summary><span><b>${p.years}</b>${p.name ? `<small>${p.name}</small>` : ""}</span><i class="pl-plus" aria-hidden="true"></i></summary>${datedRows(p.rows)}</details>`).join("")}</div>`;
+/** Те же строки без периодов: первые видны, остальные по нажатию. */
+export const datesShort = (rows: Dated[], shown: number, all: string): string => `<div class="pl-dates">${datedRows(rows.slice(0, shown))}${rows.length > shown ? `<details class="pl-rest"><summary><span class="pill quiet">${all}</span></summary>${datedRows(rows.slice(shown))}</details>` : ""}</div>`;
+
 export type Block = (c: Ctx, s: Scene) => string;
 export const BLOCKS: Record<string, Block> = {
   /** Первый экран: Личность во весь рост кадра, имя рядом, никогда не поверх. */

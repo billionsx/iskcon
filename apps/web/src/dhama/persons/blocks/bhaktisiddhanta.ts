@@ -4,7 +4,7 @@
  * Ученики, матхи и ветви лежат в content/bhaktisiddhanta: disciples.json, maths.json, branches.json. Поправить имя или дату можно там, код не трогая.
  */
 import type { Words } from "../heads";
-import { by, date, esc, go, picture, quoted, set, verse, w, type Block, type Ctx, type Scene } from "../kit";
+import { by, date, dates, esc, go, picture, quoted, set, verse, w, type Block, type Ctx, type Scene } from "../kit";
 import { closed, near, opening } from "../../langs";
 import people from "../content/bhaktisiddhanta/disciples.json";
 import maths from "../content/bhaktisiddhanta/maths.json";
@@ -78,7 +78,7 @@ export const blocks: Record<string, Block> = {
   /** Ветви: один поток идёт сверху вниз, от него отходят матхи учеников и их преемники до наших дней. Две цитаты стоят только на хинди и бенгали. */
   "bs-stream": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2>${two(c) ? "" : `<div class="rise">${verse(c, s.cites![0])}</div>`}</div><figure class="bs-matha">${picture(c, s.media!, "(max-width: 734px) 100vw, 1080px")}${credit(c, s)}</figure><ol class="bs-river">${branches.map((b) => `<li><p class="date">${[b.year, b.where && w(c, b.where)].filter(Boolean).join(". ")}</p><h3>${w(c, b.name)}</h3><p class="bs-from">${b.id === "caitanya" || b.id === "mission" || b.id === "iskcon" ? "" : `<small>${w(c, / and /.test(b.founder.en) ? SAY.founders : SAY.founder)}</small>`}${w(c, b.founder)}</p>${b.line.length ? `<div class="bs-line"><small>${w(c, b.id === "caitanya" || b.id === "mission" ? SAY.line : SAY.after)}</small><ul>${b.line.map((x) => `<li>${w(c, x.name)}${x.years ? ` <i>${w(c, x.years)}</i>` : ""}</li>`).join("")}</ul></div>` : ""}<p class="bs-now">${w(c, b.now)}</p></li>`).join("")}</ol>${two(c) ? "" : `<div class="wrap narrow rise">${verse(c, s.cites![1])}</div>`}`,
   /** Год за годом: четыре поры его жизни, каждая раскрывается. */
-  "bs-life": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><div class="bs-ages">${life.map((a, i) => `<details${i ? "" : " open"}><summary><span><b>${a.years}</b><i>${w(c, a.name)}</i></span>${PLUS}</summary><dl>${a.list.map((x) => `<div><dt>${w(c, x.when)}</dt><dd>${w(c, x.text)}</dd></div>`).join("")}</dl></details>`).join("")}</div>`,
+  "bs-life": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><div class="wrap narrow bs-life">${dates(life.map((a) => ({ years: a.years, name: w(c, a.name), rows: a.list.map((x) => ({ when: w(c, x.when), text: w(c, x.text) })) })))}</div>`,
   /** Уход: последние часы, слово и его самадхи. */
   "bs-close": (c, s) => `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><ol class="bs-hours">${rows(s.own).map((r) => `<li><b>${w(c, r.label)}</b><p>${w(c, r.text)}</p></li>`).join("")}</ol><div class="bs-flame rise">${verse(c, s.cite!)}</div></div><figure class="bs-samadhi">${picture(c, s.media!, "(max-width: 734px) 206vw, 100vw")}${credit(c, s)}</figure>`,
 };

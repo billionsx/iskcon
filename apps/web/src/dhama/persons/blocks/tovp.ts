@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { esc, picture, quoted, set, sourced, w, type Block, type Ctx, type Scene } from "../kit";
+import { dates, esc, picture, quoted, set, sourced, w, type Block, type Ctx, type Scene } from "../kit";
 import { near } from "../../langs";
 import photosData from "../content/tovp/photos.json";
 
@@ -125,7 +125,7 @@ const raw: Record<string, Block> = {
   /** Хронология: вехи по эпохам; вся летопись с годами и поиском приходит по нажатию. */
   "pl-tv-eras": (c, s) => {
     const o = s.own as { eras: { years: string; name: Words; rows: { date: Words; text: Words; url: string }[] }[]; all: Words; find: Words; none: Words };
-    return `<div class="wrap">${head(c, s)}<div class="tv-eras">${o.eras.map((e, i) => `<details${i ? "" : " open"}><summary><span>${e.years}</span><b>${w(c, e.name)}</b><i class="pl-plus" aria-hidden="true"></i></summary><ol>${e.rows.map((r) => `<li><p class="tv-day"><a class="pl-src-go" href="${esc(r.url)}" target="_blank" rel="noopener">${w(c, r.date)}</a></p><p>${w(c, r.text)}</p></li>`).join("")}</ol></details>`).join("")}</div>${whole(c, "years", fullPath[c.lang], fullCount, o, ui(c, "year"))}</div>`;
+    return `<div class="wrap">${head(c, s)}${dates(o.eras.map((e) => ({ years: e.years, name: w(c, e.name), rows: e.rows.map((r) => ({ when: `<a class="pl-src-go" href="${esc(r.url)}" target="_blank" rel="noopener">${w(c, r.date)}</a>`, text: w(c, r.text) })) })))}${whole(c, "years", fullPath[c.lang], fullCount, o, ui(c, "year"))}</div>`;
   },
 
   /** Архив: шесть собраний с числом; нажатие открывает список этого собрания, строка ведёт туда, где запись хранится. */
