@@ -15,6 +15,7 @@ import { SCRIPTURE_VOICE } from "./ui/voice";
 import { plural } from "./ui/primitives";
 import { validLibraryToc, publishLibraryToc } from "./library/tocState";
 import { loadProseEntry, restoreProseEntry, useProseEntryPosition } from "./library/proseEntry";
+import { journalCollection } from "./library/journal-links";
 import { loadChapterAnchor, restoreChapterAnchor, useChapterReadingAnchor, chapterLayoutReady, chapterProgressAllowed, type ChapterAnchor, type ChapterLayout } from "./library/chapterAnchor";
 import { splitInsets } from "./ui/verseInset";
 
@@ -1232,7 +1233,7 @@ function useChapterFlash(flashId: string | null | undefined, onConsume: (() => v
   return flashCh;
 }
 
-function Contents({ chapters, onOpenChapter, prose = false, tocError = false, onRetryToc, flashId, onConsumeFlash }: { chapters: ChapterRow[] | null; onOpenChapter: (ch: ChapterRow) => void; prose?: boolean; tocError?: boolean; onRetryToc?: () => void; flashId?: string | null; onConsumeFlash?: () => void }) {
+function Contents({ chapters, onOpenChapter, prose = false, tocError = false, onRetryToc, journalLink, flashId, onConsumeFlash }: { chapters: ChapterRow[] | null; onOpenChapter: (ch: ChapterRow) => void; prose?: boolean; tocError?: boolean; onRetryToc?: () => void; journalLink?: { href: string; label: string } | null; flashId?: string | null; onConsumeFlash?: () => void }) {
   const chCount = chapters ? chapters.filter((c) => { const n = Number(c.number); return n >= 1 && n <= 999; }).length : 0;
   const texts = LIB && !!chapters?.some((c) => isText(c.title_ru));
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -1267,6 +1268,7 @@ function Contents({ chapters, onOpenChapter, prose = false, tocError = false, on
           })}
         </ol>
       )}
+      {LIB && !!chapters?.length && journalLink && <div style={{ display: "flex", justifyContent: "center", marginTop: 16 }}><a className="rd-source-book" href={journalLink.href}>{journalLink.label}</a></div>}
     </div>
   );
 }
@@ -3661,7 +3663,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
         <div className="bk-tab">
           {tab === "contents" && (book.hierarchical
             ? <CcContents work={book.work} libraryToc={libraryToc} libraryError={tocError} onRetryToc={retryToc} onOpenChapter={setOpenChapter} flashId={contentsFlashId} onConsumeFlash={() => setContentsFlashId(null)} />
-            : <Contents chapters={chapters} tocError={tocError} onRetryToc={retryToc} onOpenChapter={setOpenChapter} prose={book.prose} flashId={contentsFlashId} onConsumeFlash={() => setContentsFlashId(null)} />)}
+            : <Contents chapters={chapters} tocError={tocError} onRetryToc={retryToc} journalLink={LIB ? journalCollection(book.work, LANG) : null} onOpenChapter={setOpenChapter} prose={book.prose} flashId={contentsFlashId} onConsumeFlash={() => setContentsFlashId(null)} />)}
           {tab === "overview" && (about ? about : book.work === "brs" ? <NodOverview book={book} /> : book.work === "sb" ? <SbOverview book={book} /> : book.work === "cc" ? <CcOverview book={book} /> : book.work === "bg" ? <Overview book={book} /> : book.noText ? <AudiobookOverview book={book} /> : <GenericOverview book={book} />)}
           {tab === "author" && (author ? author : book.work === "spl" ? <SplAuthor /> : <Author />)}
           {tab === "reviews" && REVIEWED_WORKS.has(book.work) && (book.work === "brs" ? <NodReviews /> : book.work === "sb" ? <SbReviews /> : book.work === "cc" ? <CcReviews /> : book.work === "seventh-goswami" ? <SeventhGoswamiReviews /> : BOOK_REVIEWS[book.work] ? <GenericReviews data={BOOK_REVIEWS[book.work]} /> : <Reviews />)}
