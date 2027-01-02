@@ -219,17 +219,17 @@ export function textHtml(t: Text, l: Lang): string {
       return x.startsWith("# ") ? `<h2>${esc(keepRuPrep(x.slice(2), ru ? l : t.lang ?? "en"))}</h2>` : `<p>${esc(keepRuPrep(x, ru ? l : t.lang ?? "en")).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`;
     }).join("") + "</div>").split(`${box}</div>`).join("");
   };
-  const pair = (bn: string[], la?: string[], cy?: string[], num?: number[], ru?: string[]) => {
+  const pair = (bn: string[], la?: string[], cy?: string[], num?: number[], ru?: string[], originalLang = "bn") => {
     let out = "", n = 0, open = false; const end = () => { if (open) out += "</ol>"; open = false; };
     const read = (i: number) => heard(sound(la?.[i], cy?.[i]));
     bn.forEach((x, i) => {
-      if (x.startsWith("## ")) { end(); out += `<h2 class="side${two}"><span lang="bn">${esc(x.slice(3))}</span>${read(i)}</h2>${ru ? `<p class="mean side" lang="${l}">${esc(keepRuPrep(ru[i]!, l))}</p>` : ""}`; return; }
+      if (x.startsWith("## ")) { end(); out += `<h2 class="side${two}"><span lang="${originalLang}">${esc(x.slice(3))}</span>${read(i)}</h2>${ru ? `<p class="mean side" lang="${l}">${esc(keepRuPrep(ru[i]!, l))}</p>` : ""}`; return; }
       if (!open) { out += `<ol class="verses"${n ? ` start="${n + 1}"` : ""}>`; open = true; } n++;
-      out += `<li${num?.[i] && num[i] !== n ? ` value="${n = num[i]!}"` : ""}><div class="${two.trim()}"><span class="bn" lang="bn">${esc(x)}</span>${read(i)}</div>${ru ? `<p class="mean" lang="${l}">${glue(keepRuPrep(ru[i]!, l))}</p>` : ""}</li>`;
+      out += `<li${num?.[i] && num[i] !== n ? ` value="${n = num[i]!}"` : ""}><div class="${two.trim()}"><span class="bn" lang="${originalLang}">${esc(x)}</span>${read(i)}</div>${ru ? `<p class="mean" lang="${l}">${glue(keepRuPrep(ru[i]!, l))}</p>` : ""}</li>`;
     }); end(); return out;
   };
   const to = saidIn(t, l), told = to.notes;
-  return (t.bn ? pair(t.bn, t.iast, l === "ru" ? t.cyr : undefined, t.num, to.v) : t.iast ? (indic(l) ? list(t.iast.map((x) => native(x, l)), l === "hi" ? "bn-Deva" : "bn") : list(t.iast, "bn-Latn")) : "") + (t.own ? (l === "ru" && t.ownRu ? list(t.ownRu, "ru") : list(t.own, "en")) : "") + (t.prose ? prose(t, l) + (to.prose ? `<details class="orig"><summary>${UI.own[l]}</summary>${prose({ ...t, proseRu: undefined, to: undefined }, l === "ru" ? "en" : l)}</details>` : "") : "") + (t.en && !(l === "ru" && t.ru) ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
+  return (t.bn ? pair(t.bn, t.iast, l === "ru" ? t.cyr : undefined, t.num, to.v) : t.iast ? (!indic(l) && to.v?.length === t.iast.length ? pair(t.iast, undefined, l === "ru" ? t.cyr : undefined, t.num, to.v, "bn-Latn") : indic(l) ? list(t.iast.map((x) => native(x, l)), l === "hi" ? "bn-Deva" : "bn") : list(t.iast, "bn-Latn")) : "") + (t.own ? (l === "ru" && t.ownRu ? list(t.ownRu, "ru") : list(t.own, "en")) : "") + (t.prose ? prose(t, l) + (to.prose ? `<details class="orig"><summary>${UI.own[l]}</summary>${prose({ ...t, proseRu: undefined, to: undefined }, l === "ru" ? "en" : l)}</details>` : "") : "") + (t.en && !(l === "ru" && t.ru) ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
     + (t.notes ? `<div class="notes" lang="${told ? l : t.lang ?? "en"}">${(told ?? t.notes).map((x) => `<p>${esc(keepRuPrep(x, told ? l : t.lang ?? "en"))}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(saidOf(t.source, l))}</p>` : "");
 }
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
