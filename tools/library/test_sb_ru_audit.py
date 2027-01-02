@@ -1,4 +1,4 @@
-from sb_ru_audit import BASE, NO_SCRIPT, REFERENCE, TOTALS, check
+from sb_ru_audit import BASE, NO_SCRIPT, REFERENCE, TOTALS, check, original_state, ORIGINAL_STATES
 
 
 def sample(canto):
@@ -24,12 +24,44 @@ def sample(canto):
         selected=marked|set(sorted(labels-marked)[:comments-len(marked)])
         for n in spans:
             ref=key+"."+n
-            verses.append({"id":ref,"division_id":key,"devanagari":"" if ref in NO_SCRIPT[canto] else "D",
+            verses.append({"id":ref,"division_id":key,"devanagari":"" if ref in NO_SCRIPT[canto] else "अ",
                            "translit":"T","tokens":[["a","b"]],"texts":[{"edition_id":"sb-ru","translation":"T","purport":"P" if ref in selected else ""}]})
     return {"work":"sb","verses":verses}
 
 
+def test_original_diagnostics():
+    cases = {
+        "empty": [None, "", "  "],
+        "heading_only": ["Деванагари", " Деванагари: ", "Бенгальский."],
+        "mixed_heading": ["Деванагари।", "Деванагари: अ", "अ Деванагари"],
+        "deva_without_letters": ["।", "१", "१ ॥"],
+        "nonempty_without_deva": ["Artificial heading", "123"],
+        "has_deva_letters": ["अ", "अ।"],
+    }
+    for state, values in cases.items():
+        for value in values:
+            assert original_state(value) == state, state
+            d = sample(1)
+            ref = d["verses"][0]["id"]
+            d["verses"][0]["devanagari"] = value
+            r = check(d, 1)
+            diag = r["original_diagnostics"]
+            assert set(diag) == set(ORIGINAL_STATES)
+            assert sum(x["count"] for x in diag.values()) == TOTALS[1][1]
+            assert ref in r["missing_script"] if state == "empty" else ref not in r["missing_script"]
+            if state == "has_deva_letters":
+                assert not r["errors"]
+                assert "keys" not in diag[state]
+            else:
+                assert ref in diag[state]["keys"]
+                assert r["errors"], state
+                if state != "empty":
+                    assert ref + " original " + state in r["errors"]
+    print("Original states: 16 synthetic cases; no original data")
+
+
 if __name__=="__main__":
+    test_original_diagnostics()
     for canto in BASE:
         data=sample(canto)
         result=check(data,canto)
@@ -53,7 +85,7 @@ if __name__=="__main__":
                 extra=numbers-pages if (ch,j)==(chapters,rows) else 0
                 no=f"{j}-{j+extra}" if extra else str(j)
                 data["verses"].append({"id":key+"."+no,"division_id":key,
-                    "translit":"T","devanagari":"D","tokens":[["w","m"]],
+                    "translit":"T","devanagari":"अ","tokens":[["w","m"]],
                     "texts":[{"edition_id":"sb-ru","translation":"T","purport":""}]})
         result=check(data,canto)
         assert result["total"][:2]==[pages,numbers]

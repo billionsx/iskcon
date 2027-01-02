@@ -26,6 +26,32 @@ NO_SCRIPT = {1: {"sb.1.16.25"}, 2: {"sb.2.8.8"}}
 REFERENCE = {1: {"sb.1.19.40"}, 2: {"sb.2.6.25", "sb.2.6.40-41", "sb.2.10.51"}}
 
 
+# A script-range character can be a digit, mark, or danda; it is not
+# evidence of an original letter. Preserve blank and contaminated layers
+# as distinct diagnostics rather than inventing or importing missing text.
+ORIGINAL_STATES = ("empty", "heading_only", "mixed_heading",
+                   "deva_without_letters", "nonempty_without_deva",
+                   "has_deva_letters")
+_SCRIPT_HEADS = ("деванагари", "бенгальский")
+
+
+def original_state(value):
+    s = (value or "").strip()
+    if not s:
+        return "empty"
+    compact = "".join(s.casefold().split())
+    if compact.rstrip(":：.。—–-") in _SCRIPT_HEADS:
+        return "heading_only"
+    if any(h in compact for h in _SCRIPT_HEADS):
+        return "mixed_heading"
+    in_deva = lambda c: "\u0900" <= c <= "\u097f"
+    if any(in_deva(c) and c.isalpha() for c in s):
+        return "has_deva_letters"
+    if any(in_deva(c) for c in s):
+        return "deva_without_letters"
+    return "nonempty_without_deva"
+
+
 def check(data, canto, edition="sb-ru"):
     if data["work"] != "sb":
         raise ValueError("work")
@@ -34,6 +60,8 @@ def check(data, canto, edition="sb-ru"):
         if verse["division_id"].startswith(f"sb.{canto}."):
             rows[verse["division_id"]].append(verse)
     bad, count, missing, marks = [], [], set(), {}
+    original_counts = dict.fromkeys(ORIGINAL_STATES, 0)
+    original_refs = defaultdict(list)
     chapters, pages, numbers = TOTALS[canto]
     exact = canto in BASE
     if set(rows) != {f"sb.{canto}.{n}" for n in range(1,chapters+1)}:
@@ -56,8 +84,13 @@ def check(data, canto, edition="sb-ru"):
                 bad.append(ref + " edition")
                 continue
             t = t[0]
-            if not v.get("devanagari") or not v["devanagari"].strip():
+            state = original_state(v.get("devanagari"))
+            original_counts[state] += 1
+            if state != "has_deva_letters": original_refs[state].append(ref)
+            if state == "empty":
                 missing.add(ref)
+            elif state != "has_deva_letters":
+                bad.append(ref + " original " + state)
             if not v.get("translit") or not v.get("tokens") or not (t.get("translation") or "").strip():
                 bad.append(ref + " missing field")
             p = t.get("purport") or ""
@@ -83,7 +116,10 @@ def check(data, canto, edition="sb-ru"):
             bad.append("missing script set not yet independently checked")
     return {"canto": canto, "counts": count, "total": total,
             "reference_granularity": "chapter" if exact else "canto",
-            "missing_script": sorted(missing), "control": marks, "errors": bad}
+            "missing_script": sorted(missing), "control": marks, "errors": bad,
+            "original_diagnostics": {s: {"count": original_counts[s],
+              **({"keys": sorted(original_refs[s])} if s != "has_deva_letters" else {})}
+              for s in ORIGINAL_STATES}}
 
 
 if __name__ == "__main__":
