@@ -56,6 +56,36 @@
   Нужны копии конкретных выпусков 18.1 и тома 19, перечень всех пяти
   статей от лендингов. Не утверждать, что все статьи найдены.
 
+### Дополнительная сверка Д9, 2 января 2027
+
+- [Gaudiya Mission Books: архивная карточка 1917](https://gaudiyamissionbooks.com/publications/%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%B8%E0%A6%9C%E0%A7%8D%E0%A6%9C%E0%A6%A8-%E0%A6%A4%E0%A7%8B%E0%A6%B7%E0%A6%A3%E0%A7%80-sri-sajjan-toshani/)
+  указывает бенгальский язык, Siddhanta Saraswati как редактора и
+  издателя. Номер тома и выпуска в карточке отсутствуют. Ещё две карточки
+  на [странице 25 архивного каталога](https://gaudiyamissionbooks.com/publication-archive/page/25/)
+  имеют только название и язык. Не назначать им том 18.1 или 19
+  автоматически. Само содержимое требует регистрации, не просматривалось.
+- [Индекс биографических статей BVI](https://bhaktivinodainstitute.org/biographical-articles/)
+  различает Sajjana Toṣaṇī, том 8 (1897, Nitya Sakha Mukhopadhyāya,
+  «The Avatāra Biṣakiṣen») и том 20 (1918, Vidyullatā Devī,
+  [A Final Darśana of the Ṭhākura](https://bhaktivinodainstitute.org/a-final-darsana-of-the-thakura/)).
+  Не приписывать эти статьи Бхактивиноде только по теме и не считать
+  их содержанием тома 19. Номера выпусков и страницы не установлены.
+- Тот же индекс относит воспоминания Paramānanda Vidyāratna к главам
+  19 и 21 Sarasvatī Jayaśrī (1935), Bhakti Pradīpa Tīrtha — к главам
+  25 и 26 этой книги. В текущем `works.json` запись
+  `sarasvati-jayasri-sri-parva` (1934, by:bst, open:false) не
+  доказывает идентичность конкретному тому 1935. 
+  [Gaudiya Mission Books, Saraswati-Jayashri](https://gaudiyamissionbooks.com/publications/%E0%A6%B8%E0%A6%B0%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A6%A4%E0%A7%80-%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%B6%E0%A7%80-saraswati-jayasri/)
+  не указывает дату и том; [официальный музейный каталог](https://www.chaitanyamuseum.org/products/sarasvati-jayashri-bengali-mzo002)
+  подтверждает другую версию: Gaudiya Mission, Bagbazar, Bengali,
+  2007, 430 страниц, ISBN 9788193579848, автор/редактор в
+  объединённом поле Sri Sundarananda Vidyabinod. Нельзя отождествлять
+  её с изданием 1934 или с главами 1935 до сверки титула и состава.
+- Ключ `bhaktivinoda/sources.json:jdb` указывает 21.12.1927,
+  Śrī Caitanya Maṭha. Индекс BVI подтверждает, что соответствующий
+  материал является опубликованным извлечением из выступления, а не
+  статьёй Sajjana Toṣaṇī. Не сливать его с журнальным выпуском.
+
 ## Д10. Уход Шрилы Бхактивиноды Тхакура
 
 - [Bhaktivinoda Institute: The Disappearance of Śrīla Bhaktivinoda Ṭhākura](https://bhaktivinodainstitute.org/the-disappearance-of-srila-bhaktivinoda-thakura/)
@@ -64,6 +94,16 @@
   Сверить с титулом книги авторство и переводчика, прежде чем открывать.
 - Это современный материал; разрешение у автора/правообладателя
   английского перевода и издателя. Писем не отправлено.
+
+### Дополнительная сверка Д10, 2 января 2027
+
+- Страница перевода BVI прямо в атрибуции под материалом именует
+  Harikṛpā Dāsa автором книги и называет главу 4; это независимо от
+  формулировки нашего лендинга подтверждает издательское описание
+  веб-фрагмента. [Индекс BVI](https://bhaktivinodainstitute.org/biographical-articles/)
+  отдельно показывает эту атрибуцию. Титул книги, дата, издательство,
+  ISBN и переводчик не найдены; авторство оригинального издания
+  пока не подтверждено первичным титулом.
 
 ## Д11. Back to Godhead, том 43, №2, 2009
 
