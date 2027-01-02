@@ -1,0 +1,13 @@
+import { webkit } from "playwright"; import fs from "node:fs"; fs.mkdirSync("out", { recursive: true });
+const b = await webkit.launch(), all = {}, shotsOf = { "ru/jayapataka-swami-maharaja": 1, "ru/ramananda-ray": 1, "ru/tovp": 1 };
+for (const [w, h] of [[390, 844], [820, 1180], [1440, 900]]) for (const path of ["ru/jayapataka-swami-maharaja", "jayapataka-swami-maharaja", "ru/ramananda-ray", "ru/praudha-maya", "ru/tovp"]) {
+  if (w !== 390 && path === "ru/praudha-maya") continue;
+  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1069, isMobile: w < 1069, deviceScaleFactor: w === 390 ? 2 : 1, serviceWorkers: "block" }), p = await c.newPage(); p.setDefaultTimeout(20000);
+  try { await p.goto("https://mahabhava.com/" + path, { waitUntil: "load" }); } catch (e) { console.log(path, w, e.message.split("\n")[0]); continue; }
+  const H = await p.evaluate(() => document.documentElement.scrollHeight); let n = 0;
+  for (let y = 0; y < H && n < 130; y += h - 110, n++) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(n ? 260 : 900); if (w === 390 && shotsOf[path]) await p.screenshot({ type: "jpeg", quality: 62, path: `out/${path.replace(/\//g, "-")}-${w}-${String(n).padStart(3, "0")}.jpg` }); }
+  all[`${w} /${path}`] = await p.evaluate(() => { const m = {}; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); for (let t; (t = tw.nextNode());) { const s = t.data.trim(), e = t.parentElement; if (!s || e.closest("script,style,template,noscript")) continue; const g = getComputedStyle(e); if (g.display === "none" || g.visibility === "hidden") continue; const own = e.closest("dialog"), vis = e.getClientRects().length > 0; if (!vis && !own) { const d = e.closest("details:not([open])"); if (!d) continue; }
+    const fam = /ui-serif|Georgia/.test(g.fontFamily.split(",")[0]) ? "SERIF" : g.fontFamily.split(",")[0].replace(/"/g, ""), key = [fam, g.fontStyle === "normal" ? "" : g.fontStyle, g.fontWeight, g.fontSize, g.lineHeight, g.letterSpacing, g.textTransform === "none" ? "" : g.textTransform].join(" "), sec = e.closest("section")?.className ?? (own ? "окно" : "меню"), at = e.tagName + (e.className && typeof e.className === "string" ? "." + e.className : "") + "<" + e.parentElement.tagName + "." + (typeof e.parentElement.className === "string" ? e.parentElement.className : ""); const o = (m[key] ??= { n: 0, where: {} }); o.n++; const k = sec + " | " + at; if (Object.keys(o.where).length < 60) o.where[k] ??= s.slice(0, 50); } return m; });
+  await c.close(); console.log(w, path, H);
+}
+await b.close(); fs.writeFileSync("out/fonts.json", JSON.stringify(all, null, 1));

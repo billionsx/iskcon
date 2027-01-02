@@ -1,0 +1,13 @@
+name: Взгляд на страницу Джаяпатаки Свами Махараджа
+on: { push: { branches: [jp-look] } }
+permissions: { contents: write }
+jobs:
+  look:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p /tmp/g && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null 2>&1; npx playwright install webkit > /tmp/pw.log 2>&1; cp "$GITHUB_WORKSPACE/look.mjs" /tmp/g/ && cd /tmp/g && node look.mjs
+      - if: always()
+        env: { TOKEN: "${{ github.token }}" }
+        run: cd /tmp/g/out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Взгляд [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/jp-look-out
