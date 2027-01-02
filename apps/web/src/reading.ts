@@ -18,9 +18,12 @@
  * вошедшего) живёт отдельно и не мешает этой полке.
  */
 
-import { OWN } from "./i18n";
+import { BASE, LIB, OWN } from "./i18n";
+import { editionRecordKey, libraryReadingNamespace, readingRefKey } from "./library/readingScope";
 
 const KEY = OWN + "iol:reading:v2";
+const storeKey = () => LIB ? libraryReadingNamespace() : KEY;
+const recordKey = (work: string) => LIB ? editionRecordKey(work) : work;
 
 /** Событие «прогресс изменился» — полки/карточки перечитывают состояние. */
 export const READING_CHANGED_EVENT = "iol:reading-changed";
@@ -50,6 +53,8 @@ export interface ReadingRec {
   totalWeight: number;
   /** Текущее смещение скролла в главе `ref` (0..1) — возобновление точно по месту. */
   posFrac: number;
+  /** LIB: last position of each confirmed ref in this exact edition. */
+  refPositions?: Record<string, number>;
   /** Метка последнего обновления, мс. */
   at: number;
 }
@@ -59,10 +64,11 @@ type Store = Record<string, ReadingRec>;
 function loadAll(): Store {
   if (typeof window === "undefined") return {};
   try {
-    const raw = window.localStorage.getItem(KEY);
+    const key = storeKey(); if (!key) return {};
+    const raw = window.localStorage.getItem(key);
     if (!raw) return {};
     const obj = JSON.parse(raw) as unknown;
-    return obj && typeof obj === "object" ? (obj as Store) : {};
+    return obj && typeof obj === "object" && (!LIB || !Array.isArray(obj)) ? (obj as Store) : {};
   } catch {
     return {};
   }
@@ -71,7 +77,8 @@ function loadAll(): Store {
 function saveAll(s: Store, silent = false): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(s));
+    const key = storeKey(); if (!key) return;
+    window.localStorage.setItem(key, JSON.stringify(s));
   } catch {
     /* приватный режим / квота — телеметрия не должна ломать чтение */
   }
@@ -113,9 +120,10 @@ export interface OpenInput {
  * снижает: существующий frac сохраняется.
  */
 export function noteOpen(i: OpenInput): void {
-  if (!i.work || !i.ref || !i.href) return;
+  if (!i.work || !i.ref || !i.href || (LIB && !i.href.startsWith(BASE + "/"))) return;
+  const key = recordKey(i.work); if (!key) return;
   const s = loadAll();
-  const prev = s[i.work];
+  const prev = s[key];
   const idx = posInt(i.idx);
   const weight = posInt(i.weight);
   const total = posInt(i.total);
@@ -126,8 +134,8 @@ export function noteOpen(i: OpenInput): void {
     chapters[idx] = { frac: ex?.frac ?? 0, w: weight > 0 ? weight : ex?.w ?? 0 };
   }
   // смещение скролла привязано к ref: возвращаемся в ту же главу — храним, в новую — с начала
-  const posFrac = prev && prev.ref === i.ref ? prev.posFrac ?? 0 : 0;
-  s[i.work] = {
+  const posFrac = LIB ? positionFor(prev,i.ref) ?? 0 : prev && prev.ref === i.ref ? prev.posFrac ?? 0 : 0;
+  s[key] = {
     work: i.work,
     ref: i.ref,
     label: i.label ?? prev?.label ?? i.ref,
@@ -137,6 +145,7 @@ export function noteOpen(i: OpenInput): void {
     total: total > 0 ? total : prev?.total ?? 0,
     totalWeight: totalWeight > 0 ? totalWeight : prev?.totalWeight ?? 0,
     posFrac,
+    ...(LIB ? {refPositions: {...prev?.refPositions}} : {}),
     at: Date.now(),
   };
   saveAll(s);
@@ -160,15 +169,16 @@ export interface ProgressInput {
 export function noteProgress(i: ProgressInput): void {
   if (!i.work || !(i.idx > 0)) return;
   const frac = Math.min(1, Math.max(0, i.frac));
-  if (frac <= 0) return;
+  if (frac <= 0 || (LIB && !Number.isFinite(frac))) return;
+  const key = recordKey(i.work); if (!key) return;
   const s = loadAll();
-  const prev = s[i.work];
+  const prev = s[key];
   if (!prev) return;
   const chapters: Record<string, ChapProgress> = { ...chaptersOf(prev) };
   const ex = chapters[i.idx];
   const weight = posInt(i.weight);
   chapters[i.idx] = { frac: Math.max(ex?.frac ?? 0, frac), w: weight > 0 ? weight : ex?.w ?? 0 };
-  s[i.work] = {
+  s[key] = {
     ...prev,
     chapters,
     total: posInt(i.total) > 0 ? posInt(i.total) : prev.total,
@@ -185,25 +195,37 @@ export function noteProgress(i: ProgressInput): void {
  */
 export function notePosition(i: { work: string; ref: string; frac: number }): void {
   if (!i.work || !i.ref) return;
+  const key = recordKey(i.work); if (!key) return;
   const s = loadAll();
-  const prev = s[i.work];
+  const prev = s[key];
   if (!prev || prev.ref !== i.ref) return;
   const frac = Math.min(1, Math.max(0, i.frac));
-  if (Math.abs((prev.posFrac ?? 0) - frac) < 0.005) return; // микродвижения не пишем
-  s[i.work] = { ...prev, posFrac: frac };
+  if (LIB && !Number.isFinite(frac)) return;
+  if (LIB ? prev.refPositions?.[readingRefKey(i.ref)] === frac : Math.abs((prev.posFrac ?? 0) - frac) < 0.005) return; // микродвижения не пишем
+  s[key] = { ...prev, posFrac: frac, ...(LIB ? {refPositions: {...prev.refPositions, [readingRefKey(i.ref)]: frac}} : {}) };
   saveAll(s, true);
 }
 
 /** Прогресс по конкретной книге (или null). */
 export function getReading(work: string): ReadingRec | null {
   if (!work) return null;
-  return loadAll()[work] ?? null;
+  const key = recordKey(work);
+  return key ? loadAll()[key] ?? null : null;
+}
+function positionFor(rec: ReadingRec | null | undefined, ref: string): number | null {
+  const value = LIB ? rec?.refPositions?.[readingRefKey(ref)] : rec?.ref === ref ? rec.posFrac : undefined;
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1 ? value : null;
+}
+/** Restore only the requested ref in this exact edition and language. Legacy v2 is not consulted for LIB. */
+export function getReadingPosition(work: string, ref: string): number | null {
+  return positionFor(getReading(work),ref);
 }
 
 /** Недавно читаемые книги, свежие сверху (для полки «Продолжить»). */
 export function recentReadings(limit = 4): ReadingRec[] {
-  return Object.values(loadAll())
-    .filter((r) => !!r.href)
+  return Object.entries(loadAll())
+    .filter(([key,r]) => !!r?.href && (!LIB || key === recordKey(r.work)))
+    .map(([,r]) => r)
     .sort((a, b) => b.at - a.at)
     .slice(0, Math.max(0, limit));
 }
@@ -235,9 +257,10 @@ export function pctOf(rec: ReadingRec | null | undefined): number | null {
 /** Забыть прогресс по книге (для будущего смахивания/«убрать с полки»). */
 export function forgetReading(work: string): void {
   if (!work) return;
+  const key = recordKey(work); if (!key) return;
   const s = loadAll();
-  if (s[work]) {
-    delete s[work];
+  if (s[key]) {
+    delete s[key];
     saveAll(s);
   }
 }
