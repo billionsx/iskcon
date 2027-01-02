@@ -437,7 +437,7 @@
 .b-pl-lila:has(> .pl-lila-pic) { padding-top: 0; }
 .b-pl-lila > .pl-lila-pic + .wrap { padding-top: var(--sp-10); }
 .pl-lila-head h2, .pl-chapter h2 { overflow-wrap: break-word; }
-.pl-lila-head h2 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
+.pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 .pl-lilas { position: relative; max-width: 860px; margin: var(--sp-content) auto 0; padding-left: calc(var(--sp-6) + 2px); text-align: left; }
 .pl-lilas::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 2px; border-radius: 1px; background: linear-gradient(to bottom, var(--gold) calc(var(--p, 0) * 130% - 15%), var(--line) calc(var(--p, 0) * 130% - 15%)); }
 .pl-lilas > li { position: relative; padding: 0 0 var(--sp-10); }
@@ -454,7 +454,7 @@
 @media (min-width: 735px) { .pl-lila-pic > div { aspect-ratio: 21 / 9; max-height: 620px; width: 100%; } .pl-lila-pic figcaption { text-align: center; } .pl-lilas .pl-lila-pic > div { aspect-ratio: 16 / 9; } .pl-lilas > li { padding-bottom: var(--sp-14); } }
 .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 @media (max-width: 734px) { .pl-lilas h3 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
-@media (min-width: 735px) { .pl-lila-head h2 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
+@media (min-width: 735px) { .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 
 /* ════ седьмая сборка: числа в широких строках, ссылки на стих, имена и места, другие книги ════ */
 .pl-bento .num > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-5); align-items: center; }
