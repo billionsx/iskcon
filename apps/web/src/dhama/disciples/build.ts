@@ -86,7 +86,7 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
   const u = (k: string) => ui[k][l], t = (k: string) => set(u(k), l), a = (k: string) => esc(u(k)), url = ORIGIN + at(l), P = pack(d, l, u), V = makeView(P), n = d.people.length;
   const C = V.controls();
   const menu: Menu = { l, here: SLUG, name: u("title"), title: u("title"), places: [{ label: u("yearsAndPlaces"), href: "#years" }, { label: u("words"), href: "#words" }] };
-  const notes = `<h2>${t("about")}</h2><p>${t("about1")}</p><p>${t("about2")}</p><p>${t("exact")}</p>`;
+  const notes = `<h2>${t("about")}</h2><p>${t("about1")}</p><p>${t("about2")}</p>`;
   return `<!doctype html>
 <html lang="${LANGS[l].tag}">
 <head>
@@ -102,6 +102,7 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
 ${globalBar(menu)}${localBar(menu)}
 <main>
 <section class="hero"><h1>${esc(u("title")).replace(/(Śrīla|Шрилы) \S+$|^(?:श्रील प्रभुपाद|শ্রীল প্রভুপাদের)/, '<span class="sp">$&</span>')}</h1>
+<p class="founder">${t("lead")}</p>
 <form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form>
 <div id="catalogue-state" hidden data-loading="${a("catalogueLoading")}" data-error="${a("catalogueError")}"><p id="catalogue-status" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="pill" id="catalogue-retry" hidden>${a("catalogueRetry")}</button></div><p id="card-address-status" class="sum" role="status" tabindex="-1" hidden></p></section>
 <div id="hits" hidden></div>
@@ -112,9 +113,9 @@ ${globalBar(menu)}${localBar(menu)}
 <fieldset id="facet" aria-label="${a("how")}">${[["y", "years"], ["p", "places"]].map(([v, k], i) => `<label><input type="radio" name="facet" value="${v}"${i ? "" : " checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
 <div id="pick"><ul id="bars">${C.bars}</ul>
 <div id="at"><ul>${C.at}</ul><button type="button" class="pill" id="all-places"${V.byPlace.size<=24?" hidden":""}>${a("allPlaces")}</button></div></div>
-<p class="exact">${t("exact")}</p><p id="step-exact" class="exact" hidden>${t("stepExact")}</p></details></section>
+<p id="step-exact" class="exact" hidden>${t("stepExact")}</p></details></section>
 <section id="list">${V.year("1966")}</section>
-<div id="words"><p class="founder">${t("founder")}</p>${words.map((w) => quote(w, l)).join("\n")}</div>
+<div id="words">${words.map((w) => quote(w, l)).join("\n")}</div>
 </main>
 <div id="rail" data-mode="y"><div class="r-y">${C.ry}</div><div class="r-p">${C.rp}</div></div>
 <dialog id="who" tabindex="-1" autofocus aria-labelledby="who-name"><div id="who-close"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button></div><div id="who-in"></div></dialog>
