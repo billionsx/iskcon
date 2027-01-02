@@ -146,7 +146,7 @@ export const HOME_CARD: { name: Pair; say: Pair } = {
   say: ["A small traveling temple where two oceans of divine love meet: the pastimes of Śrīmatī Rādhārāṇī and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.", "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Шримати Радхарани и Кришны и игры Гауранги Махапрабху."],
 };
 /** Строка о странице внутри презентации, которая не из семи частей. */
-export const MOVEMENT_SAY: Pair = ["Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.", "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы."];
+export const MOVEMENT_SAY: Pair = ["His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness, ISKCON, manifested the unprecedented wave of Gaurāṅga-līlā. Today ISKCON temples stand in nearly a hundred countries.", "Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного общества сознания Кришны, ИСККОН, проявил беспрецедентную волну Гауранга Лилы. Сегодня храмы ИСККОН стоят почти в ста странах."];
 /** Строка о странице ступеней: она стоит под заголовком и в карточке ссылки. */
 export const LEVELS_SAY: Pair = ["Mahābhāva is the highest expression of ecstatic love. Every stage of bhakti from śraddhā to mahābhāva, with the words of Śrī Caitanya-caritāmṛta.", "Махабхава — высшее проявление экстатической любви. Все ступени бхакти от шраддхи до махабхавы словами «Шри Чайтанья Чаритамриты»."];
 /** Строка о странице презентации по её адресу. */
