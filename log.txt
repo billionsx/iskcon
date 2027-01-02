@@ -1,0 +1,10 @@
+  окно place-puri: 151…749 из 900
+  просмотр снимка: снимок 1337×900, сведения 1080·64·1420·415
+
+══ /ru/tovp 1440 · экранов 24.0 · находок 3 · 50 с
+  снимок мягкий: 2
+    /media/persona/tovp/look-1440.webp ×1 | b-pl-tv-look > IMG 0.83
+    /media/persona/tovp/film-23-1440.webp ×1 | b-pl-tv-film > IMG 0.92
+  снимок не открылся: 1
+    /media/persona/tovp/g-nrs-1-960.webp ×1 | pl-io.on > IMG
+  помеха: картинок без снимка 3 (/media/persona/tovp/g-nrs-1-960.webp пусто, /media/persona/tovp/film-24-1152.webp грузится, /media/persona/tovp/river-1440.webp грузится); с сайта не пришло 1 (/media/persona/tovp/g-nrs-1-960.webp 404)
