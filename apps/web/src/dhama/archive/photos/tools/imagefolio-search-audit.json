@@ -1,0 +1,2218 @@
+{
+  "schema": 1,
+  "source": "https://yoga.krishna.com/cgi-bin/ImageFolio42/imageFolio.cgi?search=br%20ahmananda%20s%20atsvarupa%20g%20opal%20murali&cat=Prabhupada_Photos&bool=or",
+  "scope": "public-search-index-not-global-catalogue",
+  "pagesRead": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200,
+    220,
+    240,
+    260,
+    280,
+    300,
+    320,
+    340,
+    360,
+    380,
+    400,
+    420,
+    440,
+    460,
+    480,
+    500
+  ],
+  "declaredSearchResults": 511,
+  "counts": {
+    "checked": 333,
+    "previous": 46,
+    "outsidePublished": 120,
+    "hold": 12
+  },
+  "records": [
+    {
+      "id": "CT01-049",
+      "state": "checked"
+    },
+    {
+      "id": "CT01-085",
+      "state": "checked"
+    },
+    {
+      "id": "CT01-088",
+      "state": "previous"
+    },
+    {
+      "id": "CT02-034",
+      "state": "checked"
+    },
+    {
+      "id": "CT02-066",
+      "state": "previous"
+    },
+    {
+      "id": "CT02-081",
+      "state": "checked"
+    },
+    {
+      "id": "CT02-101",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-007",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-027",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-044",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT03-045",
+      "state": "previous"
+    },
+    {
+      "id": "CT03-062",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-069",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-076",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-089",
+      "state": "checked"
+    },
+    {
+      "id": "CT03-093",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-004",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-030",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-056",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-077",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-079",
+      "state": "previous"
+    },
+    {
+      "id": "CT04-101",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-117",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-119",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-125",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-128",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-143",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-173",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-182",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-186",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-193",
+      "state": "checked"
+    },
+    {
+      "id": "CT04-195",
+      "state": "previous"
+    },
+    {
+      "id": "CT05-001",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-029",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-032",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-033",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-046",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-054",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-056",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-062",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-070",
+      "state": "hold",
+      "reason": "headline/code conflict"
+    },
+    {
+      "id": "CT05-071",
+      "state": "hold",
+      "reason": "headline CT05-171 conflicts"
+    },
+    {
+      "id": "CT05-077",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-079",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-080",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-083",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-089",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-094",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-099",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-105",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-115",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-118",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-138",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-139",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-140",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-151",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-152",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-156",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-169",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-175",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-176",
+      "state": "previous"
+    },
+    {
+      "id": "CT05-179",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-180",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-182",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-186",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-187",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-188",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-189",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-194",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-195",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-196",
+      "state": "checked"
+    },
+    {
+      "id": "CT05-197",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-008",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-012",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-018",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-019",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-024",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-031",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-033",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-035",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-040",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-051",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-052",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-061",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-067",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-073",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-121",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-122",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-123",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-124",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-125",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-137",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-138",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-139",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-146",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-147",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-155",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-157",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-158",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-159",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-160",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-164",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-168",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-172",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-180",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-185",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-187",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-197",
+      "state": "checked"
+    },
+    {
+      "id": "CT06-217",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-027",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-055",
+      "state": "previous"
+    },
+    {
+      "id": "CT07-068",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-071",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-073",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-074",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-116",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-131",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-134",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-136",
+      "state": "previous"
+    },
+    {
+      "id": "CT07-147",
+      "state": "checked"
+    },
+    {
+      "id": "CT07-158",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-006",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-012",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-014",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-020",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-024",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-026",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-031",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-033",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-053",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-066",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-095",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-111",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-151",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-212",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-217",
+      "state": "previous"
+    },
+    {
+      "id": "CT08-222",
+      "state": "previous"
+    },
+    {
+      "id": "CT09-013",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-020",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-026",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-137",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-199",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-206",
+      "state": "hold",
+      "reason": "individual caption 1974 conflicts with journal 1975"
+    },
+    {
+      "id": "CT10-002",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-007",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-008",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-032",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-036",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-038",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-051",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-052",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-056",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-067",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-070",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-114",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-122",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-126",
+      "state": "checked"
+    },
+    {
+      "id": "CT10-165",
+      "state": "checked"
+    },
+    {
+      "id": "CT11-039",
+      "state": "previous"
+    },
+    {
+      "id": "CT11-050",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-028",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-029",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-035",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-040",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-058",
+      "state": "previous"
+    },
+    {
+      "id": "CT09-062",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-064",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-067",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-079",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-085",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-086",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-088",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-096",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-106",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-107",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-112",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-113",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-130",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-133",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-136",
+      "state": "hold",
+      "reason": "individual caption 1971 conflicts with journal 1972"
+    },
+    {
+      "id": "CT13-077",
+      "state": "hold",
+      "reason": "headline CT13-007 conflicts"
+    },
+    {
+      "id": "CT13-158",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-196",
+      "state": "hold",
+      "reason": "individual Gita Nagari conflicts with journal New York"
+    },
+    {
+      "id": "CT13-203",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-048",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-050",
+      "state": "hold",
+      "reason": "previous exact identity conflict; excluded"
+    },
+    {
+      "id": "CT14-055",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-058",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-059",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-074",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-087",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-091",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-094",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-096",
+      "state": "previous"
+    },
+    {
+      "id": "CT14-100",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-176",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-179",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-047",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-049",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-069",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-083",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-091",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-096",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-097",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-099",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-110",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-120",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-144",
+      "state": "previous"
+    },
+    {
+      "id": "CT15-146",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-200",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-207",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-214",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-001",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-012",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-022",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-028",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-066",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-078",
+      "state": "previous"
+    },
+    {
+      "id": "CT16-081",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-096",
+      "state": "checked"
+    },
+    {
+      "id": "CT11-054",
+      "state": "checked"
+    },
+    {
+      "id": "CT11-110",
+      "state": "checked"
+    },
+    {
+      "id": "CT11-202",
+      "state": "previous"
+    },
+    {
+      "id": "CT12-002",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-023",
+      "state": "previous"
+    },
+    {
+      "id": "CT12-041",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-087",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-144",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-192",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-195",
+      "state": "checked"
+    },
+    {
+      "id": "CT12-227",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-003",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-006",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-010",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-011",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-016",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-041",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-058",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-063",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-069",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-170",
+      "state": "checked"
+    },
+    {
+      "id": "CT16-187",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-006",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-012",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-017",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-063",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-120",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-126",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-128",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-141",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-150",
+      "state": "checked"
+    },
+    {
+      "id": "CT17-155",
+      "state": "checked"
+    },
+    {
+      "id": "CT18-033",
+      "state": "checked"
+    },
+    {
+      "id": "CT18-046",
+      "state": "checked"
+    },
+    {
+      "id": "CT18-112",
+      "state": "hold",
+      "reason": "individual Australia 1976 conflicts with journal Amsterdam 1972"
+    },
+    {
+      "id": "CT18-195",
+      "state": "checked"
+    },
+    {
+      "id": "CT18-197",
+      "state": "checked"
+    },
+    {
+      "id": "CT19-204",
+      "state": "checked"
+    },
+    {
+      "id": "CT19-214",
+      "state": "checked"
+    },
+    {
+      "id": "CT20-107",
+      "state": "hold",
+      "reason": "HTML lacked caption and headline; hold"
+    },
+    {
+      "id": "CT20-110",
+      "state": "hold",
+      "reason": "HTML returned without caption/headline; no exact fact"
+    },
+    {
+      "id": "CT20-114",
+      "state": "checked"
+    },
+    {
+      "id": "CT20-117",
+      "state": "checked"
+    },
+    {
+      "id": "CT20-124",
+      "state": "checked"
+    },
+    {
+      "id": "CT21-014",
+      "state": "checked"
+    },
+    {
+      "id": "CT21-020",
+      "state": "checked"
+    },
+    {
+      "id": "CT21-044",
+      "state": "previous"
+    },
+    {
+      "id": "CT21-045",
+      "state": "previous"
+    },
+    {
+      "id": "CT21-063",
+      "state": "previous"
+    },
+    {
+      "id": "CT21-097",
+      "state": "checked"
+    },
+    {
+      "id": "CT21-128",
+      "state": "checked"
+    },
+    {
+      "id": "CT21-132",
+      "state": "checked"
+    },
+    {
+      "id": "CT21-156",
+      "state": "checked"
+    },
+    {
+      "id": "CT21-170",
+      "state": "checked"
+    },
+    {
+      "id": "CT21-174",
+      "state": "checked"
+    },
+    {
+      "id": "CT21-182",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-103",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-121",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-135",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-161",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-172",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-175",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-182",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-183",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-184",
+      "state": "checked"
+    },
+    {
+      "id": "CT22-195",
+      "state": "checked"
+    },
+    {
+      "id": "CT23-022",
+      "state": "checked"
+    },
+    {
+      "id": "CT23-032",
+      "state": "checked"
+    },
+    {
+      "id": "CT23-036",
+      "state": "checked"
+    },
+    {
+      "id": "CT23-040",
+      "state": "checked"
+    },
+    {
+      "id": "CT23-083",
+      "state": "checked"
+    },
+    {
+      "id": "CT23-195",
+      "state": "checked"
+    },
+    {
+      "id": "CT23-201",
+      "state": "checked"
+    },
+    {
+      "id": "CT23-216",
+      "state": "checked"
+    },
+    {
+      "id": "CT24-004",
+      "state": "checked"
+    },
+    {
+      "id": "CT24-014",
+      "state": "checked"
+    },
+    {
+      "id": "CT24-016",
+      "state": "checked"
+    },
+    {
+      "id": "CT24-033",
+      "state": "checked"
+    },
+    {
+      "id": "CT24-035",
+      "state": "checked"
+    },
+    {
+      "id": "CT24-070",
+      "state": "checked"
+    },
+    {
+      "id": "CT24-100",
+      "state": "checked"
+    },
+    {
+      "id": "CT24-197",
+      "state": "checked"
+    },
+    {
+      "id": "CT24-214",
+      "state": "checked"
+    },
+    {
+      "id": "CT26-048",
+      "state": "checked"
+    },
+    {
+      "id": "CT27-001",
+      "state": "checked"
+    },
+    {
+      "id": "CT27-187",
+      "state": "checked"
+    },
+    {
+      "id": "CT28-004",
+      "state": "previous"
+    },
+    {
+      "id": "CT28-005",
+      "state": "previous"
+    },
+    {
+      "id": "CT28-218",
+      "state": "checked"
+    },
+    {
+      "id": "CT30-063",
+      "state": "checked"
+    },
+    {
+      "id": "CT30-065",
+      "state": "checked"
+    },
+    {
+      "id": "CT30-096",
+      "state": "checked"
+    },
+    {
+      "id": "CT31-160",
+      "state": "checked"
+    },
+    {
+      "id": "CT31-167",
+      "state": "checked"
+    },
+    {
+      "id": "CT32-087",
+      "state": "checked"
+    },
+    {
+      "id": "CT32-091",
+      "state": "checked"
+    },
+    {
+      "id": "CT32-093",
+      "state": "checked"
+    },
+    {
+      "id": "CT32-095",
+      "state": "checked"
+    },
+    {
+      "id": "CT33-201",
+      "state": "checked"
+    },
+    {
+      "id": "CT33-208",
+      "state": "checked"
+    },
+    {
+      "id": "CT35-210",
+      "state": "previous"
+    },
+    {
+      "id": "CT36-007",
+      "state": "checked"
+    },
+    {
+      "id": "CT36-019",
+      "state": "checked"
+    },
+    {
+      "id": "CT36-082",
+      "state": "hold",
+      "reason": "individual Amnabad 1975 confirms spelling, geographic identity unresolved; no place/credit overlay"
+    },
+    {
+      "id": "CT37-103",
+      "state": "previous"
+    },
+    {
+      "id": "CT37-115",
+      "state": "checked"
+    },
+    {
+      "id": "CT37-117",
+      "state": "checked"
+    },
+    {
+      "id": "CT37-128",
+      "state": "checked"
+    },
+    {
+      "id": "CT37-214",
+      "state": "checked"
+    },
+    {
+      "id": "CT39-010",
+      "state": "previous"
+    },
+    {
+      "id": "CT39-035",
+      "state": "previous"
+    },
+    {
+      "id": "CT39-120",
+      "state": "checked"
+    },
+    {
+      "id": "CT41-031",
+      "state": "checked"
+    },
+    {
+      "id": "CT41-063",
+      "state": "checked"
+    },
+    {
+      "id": "CT41-073",
+      "state": "checked"
+    },
+    {
+      "id": "CT41-090",
+      "state": "checked"
+    },
+    {
+      "id": "CT41-094",
+      "state": "checked"
+    },
+    {
+      "id": "CT41-098",
+      "state": "previous"
+    },
+    {
+      "id": "CT41-100",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-007",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-008",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-010",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-020",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-044",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-046",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-047",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-053",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-055",
+      "state": "previous"
+    },
+    {
+      "id": "CT42-057",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-060",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-078",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-090",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-091",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-095",
+      "state": "checked"
+    },
+    {
+      "id": "CT42-117",
+      "state": "checked"
+    },
+    {
+      "id": "CT43-087",
+      "state": "previous"
+    },
+    {
+      "id": "CT44-004",
+      "state": "checked"
+    },
+    {
+      "id": "CT44-086",
+      "state": "previous"
+    },
+    {
+      "id": "CT44-110",
+      "state": "checked"
+    },
+    {
+      "id": "CT44-152",
+      "state": "previous"
+    },
+    {
+      "id": "CT44-173",
+      "state": "checked"
+    },
+    {
+      "id": "CT44-186",
+      "state": "checked"
+    },
+    {
+      "id": "CT45-041",
+      "state": "checked"
+    },
+    {
+      "id": "CT45-052",
+      "state": "checked"
+    },
+    {
+      "id": "CT45-147",
+      "state": "checked"
+    },
+    {
+      "id": "CT46-022",
+      "state": "checked"
+    },
+    {
+      "id": "CT46-030",
+      "state": "checked"
+    },
+    {
+      "id": "CT46-097",
+      "state": "checked"
+    },
+    {
+      "id": "CT46-124",
+      "state": "checked"
+    },
+    {
+      "id": "CT46-178",
+      "state": "checked"
+    },
+    {
+      "id": "CT47-026",
+      "state": "checked"
+    },
+    {
+      "id": "CT47-180",
+      "state": "checked"
+    },
+    {
+      "id": "CT47-183",
+      "state": "checked"
+    },
+    {
+      "id": "CT47-185",
+      "state": "checked"
+    },
+    {
+      "id": "CT47-192",
+      "state": "checked"
+    },
+    {
+      "id": "CT47-194",
+      "state": "checked"
+    },
+    {
+      "id": "CT47-198",
+      "state": "checked"
+    },
+    {
+      "id": "CT48-201",
+      "state": "hold",
+      "reason": "individual Bombay vs journal Delhi 1972"
+    },
+    {
+      "id": "CT49-044",
+      "state": "checked"
+    },
+    {
+      "id": "CT50-015",
+      "state": "checked"
+    },
+    {
+      "id": "CT50-184",
+      "state": "checked"
+    },
+    {
+      "id": "CT51-054",
+      "state": "checked"
+    },
+    {
+      "id": "CT53-020",
+      "state": "checked"
+    },
+    {
+      "id": "CT55-150",
+      "state": "checked"
+    },
+    {
+      "id": "CT55-203",
+      "state": "checked"
+    },
+    {
+      "id": "CT56-039",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT56-094",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT56-120",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT56-124",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT56-125",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT56-139",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT56-193",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT57-169",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT57-179",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT60-020",
+      "state": "checked"
+    },
+    {
+      "id": "CT60-032",
+      "state": "checked"
+    },
+    {
+      "id": "CT60-033",
+      "state": "checked"
+    },
+    {
+      "id": "CT60-104",
+      "state": "checked"
+    },
+    {
+      "id": "CT60-110",
+      "state": "checked"
+    },
+    {
+      "id": "CT60-115",
+      "state": "checked"
+    },
+    {
+      "id": "CT60-142",
+      "state": "checked"
+    },
+    {
+      "id": "CT61-042",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT63-005",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT64-072",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT65-084",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT66-013",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT66-100",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT66-104",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT66-214",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT67-045",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT67-079",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT69-009",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT69-096",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT69-114",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT69-115",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT70-007",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT70-038",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT70-106",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT70-157",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT71-003",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT71-092",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT71-174",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT72-064",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT72-134",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT72-196",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT73-142",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT73-150",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT73-162",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT74-024",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT74-169",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT75-023",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT75-065",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT75-111",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT75-123",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT75-125",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT75-159",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT75-185",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT77-133",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT77-173",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT78-003",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT78-028",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT78-198",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT79-014",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT79-018",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT80-016",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT80-042",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT80-073",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT80-147",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT80-175",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT80-177",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT81-110",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT81-149",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT81-165",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT82-004",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT82-135",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT82-139",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT83-003",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT83-025",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT83-039",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT83-045",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT83-047",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT83-061",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT83-095",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT83-128",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT83-199",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT84-028",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT84-034",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT84-136",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT84-140",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT84-194",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT85-043",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT85-051",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT85-084",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT86-007",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT86-011",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT86-017",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT86-023",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT86-041",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT86-106",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT86-132",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT86-135",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT87-013",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT87-040",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT87-064",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT87-111",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT87-135",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT87-176",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT87-178",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-001",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-006",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-008",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-010",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-017",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-019",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-024",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-049",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-070",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-077",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT88-102",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT89-002",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT89-045",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT89-055",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT89-074",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT89-094",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT89-116",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT89-196",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT90-124",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT90-194",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT91-028",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT91-043",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    },
+    {
+      "id": "CT91-080",
+      "state": "outside-published",
+      "reason": "not in 11138 records"
+    }
+  ]
+}
