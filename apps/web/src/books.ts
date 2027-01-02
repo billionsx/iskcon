@@ -1141,12 +1141,36 @@ export const SLUG_TO_WORK: Record<string, string> = (() => {
   return out;
 })();
 
+/** Подтверждённые дубли КАТАЛОГА, не произвольное совпадение названия.
+ * Записи сущностей остаются на месте; нормализуем только вход к общей книге. */
+const CATALOG_BOOK_ALIASES: Readonly<Record<string, string>> = {
+  "prabhupada-lilamrita": "spl",
+  "manah-shiksha": "manah-siksa",
+  "harinama-chintamani": "harinama-cintamani",
+  "chaitanya-shikshamrita": "caitanya-siksamrta",
+  "shikshashtaka": "siksastaka",
+};
+export function canonicalCatalogWork(id: string): string {
+  return Object.prototype.hasOwnProperty.call(CATALOG_BOOK_ALIASES, id) ? CATALOG_BOOK_ALIASES[id] : id;
+}
+
+/** Прежний адрес карточки книги. Не переносит неподтверждённые главы и стихи. */
+export function catalogAliasPath(path: string): string | null {
+  const match = /^\/(?:(?:person|entity|books?)\/)?([a-z0-9-]+)\/?$/.exec(path);
+  if (!match) return null;
+  const work = canonicalCatalogWork(match[1]);
+  if (work === match[1]) return null;
+  const canonical = "/" + bookSlug(work);
+  return path === canonical ? null : canonical;
+}
+
 /** Слаг книги для адреса. Неизвестная книга → сам ключ (лучше, чем пусто). */
 export function bookSlug(work: string): string {
-  return WORK_TO_SLUG[work] ?? work;
+  return WORK_TO_SLUG[canonicalCatalogWork(work)] ?? work;
 }
 
 /** Ключ книги из слага в адресе. Неизвестный слаг → null. */
 export function bookWork(slug: string): string | null {
-  return SLUG_TO_WORK[slug] ?? (BOOKS[slug] ? slug : null);
+  const work = canonicalCatalogWork(slug);
+  return SLUG_TO_WORK[slug] ?? (BOOKS[work] ? work : null);
 }
