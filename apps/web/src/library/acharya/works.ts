@@ -176,6 +176,15 @@ function journalAvailability(w: Work, l: Lang, children: Work[]): string {
 const place = (w: Work) => (w.end ? 1e3 : w.ord ?? 0);
 const isPart = (w: Work) => w.kind === "chapter";
 
+/** Two obsolete editorial placeholders are not facts about a work. Keep
+ * all substantive notes and existing language fallback untouched. */
+function cardNotice(w: Work, l: Lang, own: Work[]): string | null {
+  if ((l === "ru" || l === "en") && w.note && (
+    (w.note.ru === "Текст не найден." && w.note.en === "The text has not been found.") ||
+    (w.note.ru === "Здесь собраны сведения об этом труде." && w.note.en === "Details of the work are gathered here.")
+  )) return null;
+  return journalAvailability(w, l, own) || (w.note ? saidOf(w.note, l) : UI.soon[l]);
+}
 function one(w: Work, l: Lang, text: string): string {
   const who = ACHARYAS[w.by], up = w.in ? BY_ID.get(w.in) : undefined, near = up ? kids(up.id) : [], i = near.indexOf(w), own = kids(w.id), kind = KINDS.find((k) => k[0] === w.kind)!;
   const facts: [Pair, string][] = [];
@@ -190,8 +199,9 @@ function one(w: Work, l: Lang, text: string): string {
   const prev = i < 0 ? undefined : openSteps ? near.slice(0, i).reverse().find(readable) : near[i - 1];
   const next = i < 0 ? undefined : openSteps ? near.slice(i + 1).find(readable) : near[i + 1];
   const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, openSteps ? x.href : page(x))}"><small>${UI[k][l]}</small>${esc(titleOf(x, l))}</a>` : "<span></span>");
+  const notice = !w.open && !w.text ? cardNotice(w, l, own) : "";
   return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${glue(titleOf(w, l))}</h1>${l === "ru" && w.kind !== "saying" ? `<p class="iast" lang="${secondTitleLang(w)}">${glue(w.title.en)}</p>` : ""}${aboutOf(w, l) ? `<p class="about">${glue(aboutOf(w, l)!)}</p>` : ""}<p class="by">${live(who.slug) ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
-    + (w.text || (w.open && own.length) ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${glue(journalAvailability(w, l, own) || (w.note ? saidOf(w.note, l) : UI.soon[l]))}</p>`)
+    + (w.text || (w.open && own.length) ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : notice !== null ? `<p class="soon">${glue(notice)}</p>` : "")
     + (facts.length ? `<dl>${facts.map(([k, v]) => (k === UI.source || (l === "ru" && k === UI.known)) ? `<div class="origin"><dt>${k[l]}</dt><dd>${v}</dd></div>` : `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") + text
     + (own.length ? `<ol class="list">${own.map((x) => row(l, x, x.ord ? String(x.ord) : "")).join("")}</ol>` : "")
     + ((prev || next) ? `<nav class="near">${step(prev, "prev")}${step(next, "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
