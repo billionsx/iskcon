@@ -75,7 +75,7 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 .jp-land { fill: rgb(44, 44, 47); }
 .jp-dots circle { fill: var(--gold); fill-opacity: .82; stroke: #000; stroke-width: .5px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity .35s; }
 .jp-dots circle:hover { fill-opacity: 1; }
-.jp-dots circle.off { fill-opacity: 0; pointer-events: none; }
+.jp-dots circle.off { fill-opacity: 0; stroke-opacity: 0; pointer-events: none; }
 .jp-way { fill: none; stroke: var(--ink); stroke-opacity: .55; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .jp-names text[hidden] { display: none; }
 .jp-names text { fill: var(--ink); font-family: var(--text); font-weight: 600; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); text-anchor: start; paint-order: stroke; stroke: #000; stroke-width: 3px; stroke-opacity: .8; vector-effect: non-scaling-stroke; pointer-events: none; }
