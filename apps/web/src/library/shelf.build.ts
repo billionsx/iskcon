@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { ORIGIN } from "../routes";
 import { LANGS, at, indic, langsOf, say, twins, type Lang } from "../dhama/langs";
-import { footBar, globalBar, localBar, nextBar, type Menu } from "../dhama/menu/menu";
+import { footBar, globalBar, localBar, type Menu } from "../dhama/menu/menu";
 import catalog from "./catalog.json";
 import ready from "./ready.json";
 import acharya from "./acharya/catalog.json";
@@ -73,7 +73,7 @@ ${globalBar(menu)}${localBar(menu)}
 <main id="top" class="shelf"><p class="eyebrow">${W.library[l]}</p><h1>${esc(name)}</h1>
 ${s.groups.map((g) => { const x = cards(s, g, l); return x && `<section><h2>${esc(head(g))}</h2><ul class="bks">${x}</ul></section>`; }).join("\n")}
 ${s.root === "acharya-books" ? `<p class="go"><a class="pill" href="${at(l, "acharya-books/works")}">${W.all[l]}</a></p>` : ""}</main>
-${nextBar(menu)}${footBar(menu)}
+${footBar(menu)}
 <script src="${js}" defer></script>
 </body>
 </html>

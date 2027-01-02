@@ -3,7 +3,7 @@
  * единого сайта mahabhava.com через удобную навигацию в точности apple.com». Разметка, вид и поведение — ../dhama/menu, здесь только место.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { footBar, globalBar, localBar, nextBar, type Menu } from "../dhama/menu/menu";
+import { footBar, globalBar, localBar, type Menu } from "../dhama/menu/menu";
 import { parseBookPath } from "../bookPath";
 import { wireFoot, wireMenu } from "../dhama/menu/menu.client";
 import "../dhama/menu/menu.css";
@@ -170,9 +170,9 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
   return <div ref={box} className="lib-site" data-pinned-menu="" />;
 }
 
-/** Низ страницы: переход к следующей (на полке и у книги) и указатель сайта. */
-export function SiteFoot({ place, next }: { place: Place; next?: boolean }) {
-  const box = useRef<HTMLDivElement>(null), light = useLight(), { here, other, name } = place, html = useMemo(() => { const m = menu(place, light); return (next ? nextBar(m) : "") + footBar(m); }, [here, other, name, light, next]);   // eslint-disable-line react-hooks/exhaustive-deps
+/** Единый подвал: указатель сайта. */
+export function SiteFoot({ place }: { place: Place; next?: boolean }) {
+  const box = useRef<HTMLDivElement>(null), light = useLight(), { here, other, name } = place, html = useMemo(() => { const m = menu(place, light); return footBar(m); }, [here, other, name, light]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => wireFoot(box.current!), [html]);
   return <div ref={box} className="lib-end" dangerouslySetInnerHTML={{ __html: html }} />;
 }
