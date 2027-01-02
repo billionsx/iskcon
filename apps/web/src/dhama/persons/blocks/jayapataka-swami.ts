@@ -37,7 +37,7 @@ export function files(root: string): [string, string][] {
     const s = JSON.stringify({
       places: keys.map((k) => (k.startsWith("c:") ? [k, nm(k, l), countries[k.slice(2)][1], countries[k.slice(2)][2], ""] : [k, nm(k, l), places[k][2], places[k][3], landOf(k, l)])),
       stays: stays.map((x) => [x[0], x[1] === x[0] ? "" : x[1], at.get(x[2])]),
-      events: events.map((e) => [e.d, e.to ?? "", e.k, e.p ? at.get(e.p) : -1, set(e[l], l), e.url, e.m ?? 0, e.from ? e.from[l] : ""]),
+      events: events.map((e) => [e.d, e.to ?? "", e.k, e.p ? at.get(e.p) : -1, set(e[l], l), e.url, e.m ?? 0, e.from ? set(e.from[l], l) : ""]),
       temples: temples.map((t) => [at.get(t.p), t.d, set(t.n[l], l), set(t.role[l], l)]),
     });
     const f = `assets/jp-${l}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.json`; urls[l] = "/" + f; return [f, s];
