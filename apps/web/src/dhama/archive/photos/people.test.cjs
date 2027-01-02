@@ -4,7 +4,7 @@ const {webkit}=require(process.env.PLAYWRIGHT_MODULE||"playwright"),fs=require("
 const dist=process.argv[2];if(!dist)throw Error("local built photo archive required");
 const html=fs.readFileSync(path.join(dist,"photo-pages/en.html"),"utf8"),boot=JSON.parse(html.match(/id="ph-data" type="application\/json">([^<]+)<\/script>/)[1]),index=JSON.parse(fs.readFileSync(path.join(dist,boot.indexUrl),"utf8"));
 const facts=new Map(),geometry=new Map();for(const f of index.films)for(const [n,w,h,g] of f.rows){const id=f.id+"-"+String(n).padStart(3,"0");facts.set(id,f.groups[g]);geometry.set(id,{w,h});}
-assert.equal(facts.size,11138);assert(!facts.has("ct42-213")&&!facts.has("ct42-214"));assert.equal(index.journalEvents.length,0);assert.equal(Object.keys(index.captions).length,289);assert.equal(index.people.length,1);
+assert.equal(facts.size,11138);assert(!facts.has("ct42-213")&&!facts.has("ct42-214"));assert.equal(index.journalEvents.length,0);assert.equal(Object.keys(index.captions).length,379);assert.equal(index.people.length,1);
 const row=index.people[0];assert.equal(row.frame,"ct14-094");assert.equal(row.person,"sp-f77f6b2cdd2e0c51cf598819");assert.equal(row.status,"accepted");assert.equal(facts.get(row.frame).journalRow,48);assert.equal(row.month,"07");assert.equal(row.date,undefined);assert.equal(row.day,undefined);
 function linkFor(lang,r,direction){return (lang==="ru"?"/ru":"")+(direction==="photo"?"/srila-prabhupada/photos#"+r.frame:"/disciples#"+r.person);}
 function profile(lang){let r=linkFor(lang,row,"photo");return '<!doctype html><html lang="'+lang+'"><title>Fixture</title><main><h1 id="'+row.person+'">'+(lang==="ru"?row.nameRu:row.name)+'</h1><a href="'+r+'">'+(lang==="ru"?"Фотография":"Photograph")+'</a></main></html>';}

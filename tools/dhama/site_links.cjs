@@ -23,13 +23,15 @@ for (const slug of ["", ...PG.DHAMA_SLUGS]) for (const l of LS.langsOf(slug)) pu
 persons.build(SRC + "dhama/persons", tmp); for (const h of HEADS.filter((x) => x.status === "live")) LS.langsOf(h.slug).forEach((l) => put(own(l, h.slug), fs.readFileSync(`${tmp}/persona/${h.id}/${l}.html`, "utf8"), "личность"));
 shelves.build(SRC + "library", tmp); book.build(SRC + "dhama/book", tmp, ROOT + "/apps/web/public/gauranga-book"); disciples.build(SRC + "dhama/disciples", tmp); photos.build(SRC + "dhama/archive/photos", tmp); chrono.build(SRC + "dhama/chrono", tmp); const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(d + "/" + x.name) : [d + "/" + x.name]));
 for (const f of walk(tmp)) { const s = f.endsWith(".html") && !f.includes("/persona/") && fs.readFileSync(f, "utf8"), at = s && /<link rel="canonical" href="https?:\/\/[^/"]+([^"]*)"/.exec(s)?.[1]; if (at) put(at, s, /-books$/.test(at) ? "полка" : at.endsWith("/read") ? "чтение" : /disciples$/.test(at) ? "ученики" : /photos$/.test(at) ? "фотоархив" : /parampara-chronology$/.test(at) ? "хронология" : "книга"); }
+/* поиск служебный: раздела у него нет (docs/dhama/site-map.md §8), поэтому он стоит не в pages.ts, а здесь. Ссылки самих находок собирает браузер */
+const SERVICE = ["search"]; require(SRC + "dhama/find/build.ts").build(SRC + "dhama/find", tmp, { nodes: new Map() }); for (const l of LS.langsOf("search")) put(own(l, "search"), fs.readFileSync(`${tmp}/search-pages/${l}.html`, "utf8"), "поиск");
 /* полка — приложение: меню и подвал она берёт из того же menu.ts. Поиск, избранное и заметки — её же экраны */
 const lib = walk(SRC + "library").filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
 for (const w of ["globalBar(", "localBar(", "footBar(", "wireMenu(", "wireFoot("]) if (!lib.includes(w)) bad.push(`полка книг не ставит общее меню: в src/library нет ${w}…)`);
 for (const slug of ["prabhupada-books", ...PG.SITE_PAGES.filter((x) => /^(prabhupada-books\/|acharya-books(\/|$))/.test(x.slug)).map((x) => x.slug)]) for (const l of LS.langsOf(slug)) { if (pages.has(own(l, slug))) continue; const m = { l, here: slug }, leaf = /favorites$|notes$/.test(slug); put(own(l, slug), leaf ? MENU.globalBar(m) + MENU.localBar(m) : shell(m, /-books$/.test(slug)), leaf ? "лист полки" : /-books$/.test(slug) ? "полка" : "экран полки"); }   // избранное и заметки: листы со своей прокруткой, на них только меню
 
 /* ── список страниц полон ── */
-const listed = new Set([...PG.SITE_ORDER.map((x) => x.slug), ...PG.SITE_PAGES.map((x) => x.slug), ""]);
+const listed = new Set([...SERVICE, ...PG.SITE_ORDER.map((x) => x.slug), ...PG.SITE_PAGES.map((x) => x.slug), ""]);
 for (const at of pages.keys()) { const slug = bare(at); if (!listed.has(slug)) bad.push(`${at}: страницы нет в src/dhama/pages.ts`); }
 for (const slug of listed) for (const l of LS.langsOf(slug)) if (!pages.has(own(l, slug))) bad.push(`${own(l, slug)}: стоит в списке, но такой страницы нет`);
 for (const p of PG.SITE_PAGES) { if (!PG.SECTIONS.some((s) => s.id === p.under)) bad.push(`${p.slug}: нет раздела «${p.under}»`); for (const n of p.near ?? []) if (!PG.SECTIONS.some((s) => s.id === n)) bad.push(`${p.slug}: нет раздела «${n}»`); }
@@ -53,7 +55,7 @@ for (const [from, html] of pages) {
   const mine = tongueOf(from), out = new Set(); roads.set(from, out);
   for (const { href, tongue } of linksOf(html)) {
     if (!href || /^(https?:|mailto:|tel:)/.test(href)) { const m = /^https?:\/\/(?:www\.)?mahabhava\.com(\/[^"]*)?$/.exec(href); if (m) bad.push(`${from}: ссылка на свой же сайт с полным адресом: ${href}`); if (!href) bad.push(`${from}: ссылка без адреса`); continue; }
-    const [p0, hash = ""] = href.split("#"), to = p0 || from; if (/^\/(media|gauranga-book)\/.*\.(epub|pdf|jpg|webp|mp4)$/.test(to)) continue;
+    const [p0, hash = ""] = href.split("#"), to = p0.replace(/(\/search)\?.*$/, "$1") || from; if (/^\/(media|gauranga-book)\/.*\.(epub|pdf|jpg|webp|mp4)$/.test(to)) continue;
     if (!pages.has(to) && !hash && shelfBook(to)) { if (tongueOf(to) !== mine && !elsewhere(mine, to)) bad.push(`${from}: ссылка меняет язык: ${href}`); continue; }
     if (!pages.has(to)) { const hit = personaAt(to); if (hit?.kind !== "page") bad.push(`${from}: ссылка в никуда: ${href}`); continue; }
     if (hash && !spot(to, hash)) bad.push(`${from}: на странице ${to} нет места #${hash}`);

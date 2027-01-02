@@ -163,6 +163,8 @@ async function wirePhotos() {
  const frame=$(".ph-frame"),track=$(".ph-track"),scrim=$(".ph-scrim"),panel=$(".ph-cap");
  const zoomButton=$(".ph-zoom"),infoButton=$(".ph-info"),preview=$(".ph-preview");
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ // A ring shows only for the keyboard: a tap opens the photo without it.
+ let keys=false;addEventListener("keydown",()=>{keys=true;dialog.classList.remove("ph-pointer");},true);addEventListener("pointerdown",()=>{keys=false;},true);
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
  const pointers=new Map();
  let scale=1,x=0,y=0,drag=null,dx=0,dy=0,closing=false,tapTimer,lastTap,notice;
@@ -288,7 +290,7 @@ async function wirePhotos() {
   scale=1;x=y=0;$(".ph-info-body").scrollTop=0;
   if(firstOpen){
    const saved=!push&&history.state?.photo===true?history.state:null;openerCode=saved?.openerPhoto||clicked?.dataset.photo||p.id;openerY=saved?.openerY??scrollY;openerW=saved?.openerW??innerWidth;openerH=saved?.openerH??innerHeight;ownHistory=!!saved;
-   dialog.showModal();document.documentElement.style.overflow="hidden";$(".ph-close").focus();
+   dialog.showModal();document.documentElement.style.overflow="hidden";dialog.classList.toggle("ph-pointer",!keys);$(".ph-close").focus();
   }
   if(push){if(firstOpen){history.pushState({...history.state,photo:true,openerPhoto:openerCode,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
   const g=facts(p);$("#ph-caption").textContent=[loc(g),p.caption?.date?dateLabel(p):g.year&&(p.personLink?.year===g.year?u.personMonth+" "+(l==="ru"?g.year+" года":g.year):l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");$("#ph-caption").hidden=!$("#ph-caption").textContent;dialog.dataset.current=p.id;
