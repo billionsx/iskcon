@@ -38,7 +38,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
   .bv-pile picture { height: 100%; } .bv-pile figure { height: 100%; min-height: 0; }
   .bv-pile li > div { align-self: center; padding: var(--sp-8); }
 }
-@media (min-width: 1069px) { .bv-pile li > div { padding: var(--sp-10) var(--sp-12); } .bv-pile p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); } }
+@media (min-width: 1069px) { .bv-pile li > div { padding: var(--sp-10) var(--sp-12); } .bv-pile p { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } }
 
 /* ── поворот ── */
 .bv-speech { padding: var(--pad) var(--side); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
@@ -52,7 +52,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 .bv-lead figure { margin: var(--sp-8) 0 var(--sp-10); }
 .bv-lead img { border-radius: var(--r); }
 .bv-sheet dl > div { border-top: .5px solid var(--line); padding: var(--sp-4) 0 var(--sp-5); }
-.bv-sheet dt { font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
+.bv-sheet dt { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 .bv-sheet dd { margin: var(--sp-2) 0 0; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
 .bv-sheet q { quotes: none; } .bv-sheet .dim { color: inherit; }
 @media (min-width: 735px) { .bv-lead figure { max-width: 640px; } }
@@ -79,7 +79,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 .bv-saint h2 span { display: inline; white-space: normal; }
 .bv-saint ol { list-style: none; padding: 0; margin: var(--sp-6) 0 0; display: grid; gap: var(--sp-6); }
 .bv-saint b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
-.bv-saint li p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); margin-top: var(--sp-1); max-width: 26em; }
+.bv-saint li p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-1); max-width: 26em; }
 @media (min-width: 735px) { .bv-saint { grid-template-columns: 5fr 6fr; gap: clamp(var(--sp-10), 6vw, var(--sp-24)); align-items: center; } }
 @media (min-width: 735px) and (max-width: 1068px) { .bv-saint { grid-template-columns: 4fr 6fr; gap: var(--sp-10); } .bv-saint h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 @media (min-width: 1069px) { .bv-saint figure { max-width: 500px; justify-self: end; } }
@@ -127,8 +127,8 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 /* ── страны ── */
 .bv-lands { list-style: none; padding: 0 var(--side); margin: 0; }
 .bv-lands li { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); padding: 0 0 var(--sp-6); }
-.bv-lands small { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: var(--sp-2); }
-.bv-came { padding: 0 var(--side) var(--sp-6); font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--gold); }
+.bv-lands small { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); margin-top: var(--sp-2); }
+.bv-came { padding: 0 var(--side) var(--sp-6); font-family: var(--text); font-weight: 600; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--gold); }
 @media (min-width: 735px) { .bv-lands, .bv-came { text-align: center; } .bv-lands li { padding-bottom: var(--sp-10); } }
 
 /* ── дорога служения ── */
@@ -147,7 +147,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 @media (min-width: 1069px) {
   .b-bv-road .bv-hold { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: var(--sp-20); padding: 0 var(--side); }
   .bv-land { order: 2; padding: 0; } .bv-land figure { width: min(100%, 82svh); max-width: none; margin: 0 0 0 auto; } .bv-way { padding: 0; }
-  .bv-way li p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
+  .bv-way li p { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 }
 
 /* ── махабхава ── */
@@ -191,11 +191,11 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 .bv-hour[data-hour="1"] { background: linear-gradient(rgb(74, 48, 98), rgb(156, 74, 92) 46%, rgb(176, 94, 62) 72%, rgb(112, 100, 122)); }
 .bv-hour[data-hour="2"] { background: linear-gradient(rgb(112, 100, 122), rgb(34, 100, 164) 34%, rgb(22, 92, 160) 74%, rgb(72, 84, 132)); }
 .bv-hour[data-hour="3"] { background: linear-gradient(rgb(72, 84, 132), rgb(160, 78, 58) 34%, rgb(92, 38, 72) 66%, rgb(14, 12, 34) 90%, #000); }
-.bv-sung { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); white-space: pre-line; text-wrap: balance; }
-.bv-sense { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); white-space: pre-line; text-wrap: balance; margin-top: var(--sp-6); max-width: 34em; }
-.bv-from { font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-top: var(--sp-5); }
+.bv-sung { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); white-space: pre-line; text-wrap: balance; }
+.bv-sense { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); white-space: pre-line; text-wrap: balance; margin-top: var(--sp-6); max-width: 34em; }
+.bv-from { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: var(--sp-5); }
 @media (min-width: 735px) { .bv-hour > div { width: min(100%, 980px); margin-inline: auto; } .bv-sky-head { text-align: center; } .bv-hour { min-height: 84svh; text-align: center; } .bv-sense { margin-inline: auto; } }
-@media (min-width: 1069px) { .bv-sung { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
+@media (min-width: 1069px) { .bv-sung { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 
 /* ── отзывы ── */
 .bv-letters { list-style: none; padding: 0; margin: var(--sp-8) 0 0; }
@@ -218,7 +218,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 .bv-years dt { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-variant-numeric: tabular-nums; }
 .bv-years dd { margin: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 .b-bv-years summary { list-style: none; cursor: pointer; display: inline-block; margin-top: var(--sp-6); } .b-bv-years summary::-webkit-details-marker { display: none; } .b-bv-years details[open] summary { display: none; }
-@media (min-width: 735px) { .bv-years > div { grid-template-columns: 180px 1fr; padding: var(--sp-5) 0 var(--sp-6); } .bv-years dd { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); } }
+@media (min-width: 735px) { .bv-years > div { grid-template-columns: 180px 1fr; padding: var(--sp-5) 0 var(--sp-6); } .bv-years dd { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } }
 
 /* ── уход ── */
 .bv-rite { overflow: hidden; }
