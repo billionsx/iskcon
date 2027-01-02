@@ -59,7 +59,7 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
 
 /* The virtual grid reserves the original image aspect ratio and one code line. */
 .ph-selects { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
-.ph-selects select { min-width: 44px; max-width: 100%; min-height: 44px; color: var(--ink); background: var(--ground-2); border: 0; border-radius: var(--radius-s); padding: 8px 16px; }
+.ph-selects select { flex: 1 1 140px; min-width: 44px; max-width: 100%; min-height: 44px; color: var(--ink); background: var(--ground-2); border: 0; border-radius: var(--radius-s); padding: 8px 16px; }
 .ph-films { margin: 0 0 20px; }
 .ph-films summary { min-height: 44px; display: list-item; cursor: pointer; padding: 10px 0; }
 .ph-films ul { list-style: none; padding: 0; margin: 0; }

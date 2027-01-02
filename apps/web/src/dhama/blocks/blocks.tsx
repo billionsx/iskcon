@@ -13,7 +13,9 @@ import { PlayGlyph, type GuestItem } from "../DhamaGuests";
 import { clock, ratioOf } from "../lite";
 import { leave } from "../course";
 import { homePath, pageNow, phrase, t, tongue } from "../lang";
-import { at } from "../langs";
+import { at, isOpen, say as word } from "../langs";
+import { DHAMA_PARTS, SITE_PAGES } from "../pages";
+import cards from "../persons/cards.json";
 import sayings from "./nityananda.json";
 import { calm } from "../stage";
 import { SCRIPTURE_VOICE } from "../../ui/voice";
@@ -22,7 +24,7 @@ import type { Life } from "../life";
 import "./blocks.css";
 
 /** Вид блока Apple, в котором стоит сцена на главной: записан рядом со сценой в original-extras.json (brief → as). */
-export type As = "tile" | "bento" | "trio" | "statement" | "head" | "shelf" | "highlights" | "split" | "intro" | "tiles" | "lineup" | "banner" | "wipe" | "call";
+export type As = "tile" | "bento" | "trio" | "statement" | "head" | "shelf" | "highlights" | "split" | "intro" | "tiles" | "lineup" | "banner" | "wipe" | "call" | "years";
 export interface Kit { brief: (text: string, hot?: string) => string; source: (x: string) => ReactNode; lit: (x: string, key?: string) => ReactNode }
 export interface Head { title: string; lead: string | null; ch?: string }
 interface Said { text: string; sign?: string; key?: string }
@@ -81,6 +83,38 @@ export function Trio({ s }: { s: Turn }) {
         <li key={x.name}><div className={x.dim ? "pic dim" : "pic"}><img src={x.img} alt={x.name} width={x.ar[0]} height={x.ar[1]} {...lazy} style={zoom(x)} /></div>
           <span className="ab-new">{x.verb}</span>{x.pre && <small>{typo(x.pre)}</small>}<h3>{typo(x.name)}</h3>{x.post && <small>{typo(x.post)}</small>}{x.note && <p>{typo(x.note)}</p>}{(x.from || x.credit) && <cite>{typo(x.from ?? x.credit ?? "")}</cite>}
           {x.page && <a className="ab-link" href={homePath(x.page.to)} onClick={leave} aria-label={`${typo(x.page.text)}: ${x.name}`}>{typo(x.page.text)}<Glyph d={NEXT} s={14} /></a>}</li>))}</ol>
+      <div className="ab-in"><Ways end={end} go={go} /></div>
+    </section>
+  );
+}
+
+/* ── Личности со своей страницей: портрет, имя страницы и строка её первого экрана. Ряд собирается из pages.ts (вид acharya и person) и
+      persons/cards.json, который пишет сборка страниц личностей: новая страница встаёт сюда сама. Ссылку называет страница, на которую она ведёт. ── */
+interface PersonCard { slug: string; photo?: { src: string; set: string; ar: number[]; at?: string }; alt?: Record<string, string>; line?: Record<string, string> }
+const CARDS: PersonCard[] = Array.isArray(cards) ? (cards as PersonCard[]) : [];
+export function Persons() {
+  const l = tongue(), { row, end, go } = useRow<HTMLOListElement>(l);
+  const list = SITE_PAGES.flatMap((p) => { const c = p.kind === "acharya" || p.kind === "person" ? CARDS.find((x) => x.slug === p.slug) : undefined; return c && isOpen(l, p.slug) ? [{ p, c }] : []; });
+  if (!list.length) return null;
+  return (
+    <section className="ab ab-white ab-trio ab-persons" data-tone="" aria-label={typo(word(l, DHAMA_PARTS.find((x) => x.id === "here")!.title))}>
+      <ol className="ab-row" ref={row} style={vars({ "--n": Math.min(list.length, 4) })}>{list.map(({ p, c }) => (
+        <li key={p.slug}>{c.photo && <div className="pic"><img src={c.photo.src} srcSet={c.photo.set} sizes="(min-width: 735px) 309px, 78vw" alt={c.alt?.[l] ?? ""} width={c.photo.ar[0]} height={c.photo.ar[1]} {...lazy} style={c.photo.at ? { objectPosition: c.photo.at } : undefined} /></div>}
+          <h3><a href={homePath(p.slug)} onClick={leave}>{typo(word(l, p.name))}</a></h3>{c.line?.[l] && <p>{typo(c.line[l])}</p>}</li>))}</ol>
+      <div className="ab-in"><Ways end={end} go={go} /></div>
+    </section>
+  );
+}
+
+/* ── Годы: вехи истории одной линией. Год крупно, под ним первая фраза вехи; целиком веха стоит на странице «История». На Маке все годы в ряд,
+      на iPad ряд листается, на iPhone годы идут столбцом. ── */
+/** Первая фраза вехи: точка после «Е.С.» фразу не заканчивает. */
+export const firstOf = (s: string): string => /^([\s\S]{20,220}?[а-яёa-zāīūṛṣṇṅñṭḍśṁ0-9»”)\u0900-\u09ff][.!?।])\s+[\s\S]+$/.exec(s)?.[1] ?? s;
+export function Years({ items }: { items: { year: string; text: string }[] }) {
+  const { row, end, go } = useRow<HTMLOListElement>(items.length);
+  return (
+    <section className="ab ab-white ab-years" data-tone="">
+      <ol className="ab-row" ref={row} style={vars({ "--n": Math.min(items.length, 6) })}>{items.map((x) => <li key={x.year}><b>{x.year}</b><p>{say(typo(firstOf(x.text)))}</p></li>)}</ol>
       <div className="ab-in"><Ways end={end} go={go} /></div>
     </section>
   );

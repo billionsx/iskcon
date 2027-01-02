@@ -104,12 +104,13 @@ function accepted(scenes) {
  *  ссылку называет страница, а не «Подробнее о…» («мы ни к кому не обращаемся», 01.01.2027); сцены о Гауранга Лиле вообще, Голоке и одном древе на главной не стоят;
  *  то, что владелец хвалил, на виду. */
 function short(a) {
-  const out = [], key = (s) => `${s.t}|${s.fx ?? ""}|${s.images?.[0] ?? s.src ?? s.title ?? s.text ?? s.parts?.[0]?.text ?? ""}`, whole = new Set(a.scenes.slice(0, a.book.reduce((x, y) => x + y, 0)).map(key)), own = new Set(["enter", "chronicle", "instagram", "beyond", "bridge", "sections"]);
+  const out = [], key = (s) => `${s.t}|${s.fx ?? ""}|${s.images?.[0] ?? s.src ?? s.title ?? s.text ?? s.parts?.[0]?.text ?? ""}`, whole = new Set(a.scenes.slice(0, a.book.reduce((x, y) => x + y, 0)).map(key)), own = new Set(["enter", "chronicle", "instagram", "beyond", "bridge", "sections", "persons", "miles"]);   // persons — ряд ссылок на страницы личностей, как sections; miles сверяется ниже по вехам
   const doors = new Set(a.home.flatMap((s) => (s.t === "sections" ? s.cards.map((c) => c.to) : [])));
   for (const x of PG.DHAMA_PARTS) if (!a.home.some((s) => s.t === "enter" && s.slug === x.slug) && !doors.has(x.id)) out.push(`с главной нет пути в /${x.slug}: ни ссылки, ни карточки раздела`);
   for (const id of doors) if (!PG.SECTIONS.some((x) => x.id === id)) out.push(`карточка главной ведёт в раздел «${id}», а такого в pages.ts нет`);
   if (!a.home.some((s) => s.t === "beyond")) out.push("на главной нет карточек о Шриле Прабхупаде и ИСККОН");
   for (const s of a.home) if (!own.has(s.t) && !whole.has(key(s))) out.push(`блок стоит только на главной: ${key(s).slice(0, 120)}`);
+  for (const s of a.home) if (s.t === "miles") for (const m of s.items) if (!whole.has(`mile||${m.text}`)) out.push(`год ${m.year} стоит только на главной: его вехи нет на странице части`);   // линия лет: каждая веха целиком стоит на «Истории»
   const ids = HM.HOME_CHAPTERS.map((x) => x.id), got = a.home.filter((s) => s.t === "bridge" && s.id).map((s) => s.id), free = new Set(["feed", "instagram"]);   // ленты и Instagram нет, пока в базе нет их блоков
   if (got.join() !== ids.filter((x) => got.includes(x)).join()) out.push(`главы главной стоят не по порядку home.ts: ${got.join(", ")}`);
   for (const id of ids) if (!got.includes(id) && !free.has(id)) out.push(`на главной нет главы «${id}» из home.ts`);

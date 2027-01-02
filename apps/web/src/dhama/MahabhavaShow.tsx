@@ -36,7 +36,7 @@ import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card, t
 import { unveil } from "./first"; import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path"; import { Levels } from "./levels";
 import { LIFE, LifeScene, type Life } from "./life";
-import { Banner, Drifts, Highlights, HomeTiles, Intro, Phrase, QuoteCards, Shelf, Strip, Trio, type As, type Head } from "./blocks/blocks";
+import { Banner, Drifts, Highlights, HomeTiles, Intro, Persons, Phrase, QuoteCards, Shelf, Strip, Trio, Years, type As, type Head } from "./blocks/blocks";
 
 // Выбор стабилен на протяжении жизни модуля: desktop сохраняет прежний useEffect.
 const useSceneMountEffect = typeof window !== "undefined" && (window.matchMedia?.("(pointer: coarse)").matches || window.innerWidth < 735) ? useLayoutEffect : useEffect;
@@ -75,6 +75,8 @@ type Scene = { proofs?: Proof[]; mark?: string; as?: As } & (   // as — вид
   | ({ t: "beyond" } & Beyond)   // карточки внизу главной: каждая ведёт на свою главу /movement
   | { t: "enter"; slug: string; text: string; hash?: string }   // вход в страницу части; без своих слов ссылку называет сама страница
   | { t: "sections"; cards: Door[] }   // выход к остальным разделам сайта: карточка называет раздел его именем и строкой из pages.ts
+  | { t: "persons" }   // личности со своей страницей: ряд собирается из pages.ts и persons/cards.json (blocks.tsx → Persons)
+  | { t: "miles"; items: { year: string; text: string }[] }   // годы истории одной линией: каждая веха целиком стоит на странице «История»
   | { t: "chrono" }   // хронология Парампары (chrono/Chrono.tsx)
   | { t: "more"; text: string });
 
@@ -357,6 +359,8 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
         if (k >= 0 || sitePage(q.link)) out.push({ t: "enter", slug: q.link, text: q.text ?? "", ...(n >= 0 ? { hash: String(n + 1) } : {}) });
       } else if (q.t === "sections") { if (Array.isArray(q.cards)) out.push({ t: "sections", cards: q.cards.filter((c) => c && SECTIONS.some((x) => x.id === c.to)) }); }
       else if (q.t === "beyond") out.push(...beyond());
+      else if (q.t === "persons") out.push({ t: "persons" });
+      else if (q.t === "mile" && q.as === "years") { const k = DHAMA_PARTS.findIndex((x) => x.id === q.part), items = (made[k] ?? []).flatMap((x) => (x.t === "mile" ? [{ year: x.year, text: x.text }] : [])); if (items.length) out.push({ t: "miles", items }); }   // все вехи части одним блоком
       else if (q.part === "after") out.push(...pick(tail, q));
       else { const k = DHAMA_PARTS.findIndex((x) => x.id === q.part); if (k >= 0) out.push(...(q.t === "bridge" ? [{ ...bridge(k, plot.parts[k].say), n: 0, as: q.as } as Scene] : pick(made[k], q))); }
       if (ch >= 0 && out.length > was) out.splice(was, 0, { t: "bridge", n: ch + 1, title: "", say: "", id: HOME_CHAPTERS[ch].id });
@@ -608,10 +612,10 @@ function Essay({ title, byline, text, link }: { title: string | null; byline: st
 }
 
 /** Первый кадр: телефону — вертикальный снимок алтаря целиком, широкому экрану — широкий. */
-/** Карточки разделов: имя и строка раздела стоят в pages.ts, здесь к ним только снимок. Раздел без снимка несёт свою строку крупно, как карточка со словом. */
+/** Карточки разделов: имя и строка раздела стоят в pages.ts, здесь к ним только снимок или обложки книг. Раздел без снимка несёт свою строку крупно, как карточка со словом. */
 const doors = (cards: Door[]): Card[] => cards.flatMap((c): Card[] => {
   const x = SECTIONS.find((y) => y.id === c.to), p = DHAMA_PARTS.find((y) => y.id === c.to); if (!x) return [];
-  const l = tongue(), name = word(l, x.name), line = word(l, p ? p.say : x.title); return [{ id: x.id, name, to: x.slug, away: !x.spa, ...(c.photo ? { text: line, photo: c.photo } : { quote: line }) }];
+  const l = tongue(), name = word(l, x.name), line = word(l, p ? p.say : x.title); return [{ id: x.id, name, to: x.slug, away: !x.spa, ...(c.photo ? { text: line, photo: c.photo } : Array.isArray(c.books) && c.books.length ? { text: line, books: c.books } : { quote: line }) }];
 });
 const HERO_TALL = "/media/site/725dd5451b3c0f1d2cda.jpeg";
 /** Один и тот же снимок лежит в базе дважды под разными именами файлов: на странице он стоит один раз. */
@@ -783,7 +787,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     if (s.mark && part) out.push(<div key={`${i}m`} className="mds-mark" data-ch={s.mark} />);
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "chrono" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "sections" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "chrono" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "sections" && s.t !== "persons" && s.t !== "miles" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs?.length ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
@@ -838,6 +842,8 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         break;
       case "beyond": out.push(<BeyondCards key={i} s={s} />); break;
       case "enter": { const to = DHAMA_PARTS.find((x) => x.slug === s.slug)?.title ?? sitePage(s.slug)?.name; out.push(<Enter key={i} slug={s.slug} hash={s.hash} text={s.text || (to ? word(tongue(), to) : "")} tone={was} />); break; }   /* ссылку называет страница, на которую она ведёт: «мы ни к кому не обращаемся» (владелец, 01.01.2027) */
+      case "persons": out.push(<Persons key={i} />); break;
+      case "miles": out.push(<Years key={i} items={s.items} />); break;
       case "sections": out.push(<BeyondCards key={i} s={{ title: word(tongue(), HOME_CHAPTERS.find((x) => x.id === "sections")!.name), say: "", cards: doors(s.cards) }} />); break;
       case "more": out.push(<Beside key={i} text={s.text} />); break;
       case "wave": out.push(<Wave key={i} s={s} />); break;
