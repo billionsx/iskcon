@@ -175,7 +175,7 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 /* ── связи ── */
 .jp-mid picture { display: block; } .jp-mid img { width: 100%; height: auto; display: block; }
 .jp-mid figcaption { padding-inline: var(--side); }
-@media (min-width: 735px) { .jp-mid { max-width: 980px; margin-inline: auto; } .jp-mid img { border-radius: var(--r); } }
+@media (min-width: 735px) { .jp-mid { max-width: min(980px, var(--sharp, 980px)); margin-inline: auto; } .jp-mid img { border-radius: var(--r); } }
 @media (min-width: 1069px) { .jp-mid figcaption { padding-inline: 0; } }
 @media (min-width: 735px) and (max-width: 1068px) { .jp-mid { padding-inline: var(--side); } .jp-mid figcaption { padding-inline: 0; } }
 .jp-bro { display: grid; gap: var(--sp-10); }
@@ -199,6 +199,8 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 .jp-reel img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .jp-reel figcaption { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--sp-4); align-items: center; margin: 0; padding: var(--sp-4) max(var(--side), env(safe-area-inset-left)) calc(var(--sp-5) + env(safe-area-inset-bottom)); }
 .jp-reel figcaption svg { width: 88px; height: 64px; border-radius: 12px; background: rgb(18, 18, 20); } .jp-reel figcaption circle { fill: var(--gold); }
+/* чёткость (В86): на большом экране снимок не шире своих настоящих подробностей */
+@media (min-width: 735px) { .jp-reel img { max-width: var(--sharp, none); margin-inline: auto; } }
 .jp-reel b { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); }
 .jp-reel span { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .jp-reel p { display: flex; gap: var(--sp-5); margin-top: var(--sp-1); } .jp-reel p a { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink); padding-block: var(--sp-2); }
