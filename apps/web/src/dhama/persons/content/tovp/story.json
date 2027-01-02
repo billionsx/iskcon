@@ -1734,6 +1734,64 @@
   }
  },
  {
+  "id": "archive",
+  "block": "pl-tv-archive",
+  "chapter": {
+   "en": "Archive",
+   "ru": "Архив"
+  },
+  "title": {
+   "en": "Films, the voice of Śrīla Prabhupāda, books and drawings",
+   "ru": "Съёмки, голос Шрилы Прабхупады, книги и чертежи"
+  },
+  "own": {
+   "tab": {
+    "en": "Archive",
+    "ru": "Архив"
+   },
+   "whole": {
+    "all": {
+     "en": "The whole archive",
+     "ru": "Весь архив"
+    },
+    "find": {
+     "en": "Search the archive",
+     "ru": "Найти в архиве"
+    },
+    "none": {
+     "en": "Not in the archive",
+     "ru": "В архиве этого нет"
+    },
+    "by": [
+     {
+      "en": "Films",
+      "ru": "Видео"
+     },
+     {
+      "en": "The voice of Śrīla Prabhupāda",
+      "ru": "Голос Шрилы Прабхупады"
+     },
+     {
+      "en": "Books and booklets",
+      "ru": "Книги и буклеты"
+     },
+     {
+      "en": "Drawings and plans",
+      "ru": "Рисунки и чертежи"
+     },
+     {
+      "en": "Reports and documents",
+      "ru": "Отчёты и документы"
+     },
+     {
+      "en": "Photo collections",
+      "ru": "Собрания снимков"
+     }
+    ]
+   }
+  }
+ },
+ {
   "id": "photos",
   "block": "pl-tv-photos",
   "chapter": {

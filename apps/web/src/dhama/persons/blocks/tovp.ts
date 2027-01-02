@@ -29,24 +29,26 @@ interface Shot { id: string; w: number; h: number; tone: string; date: string; r
 const SHOTS = photosData as Shot[];
 
 /** Вся хронология: файл на язык, приходит, когда человек её открыл. Строка: [дата, конец, текст, источник, адрес]. */
-let fullPath: Partial<Record<Lang, string>> = {}, fullCount = 0, wordsPath: Partial<Record<Lang, string>> = {}, wordsCount = 0;
+let fullPath: Partial<Record<Lang, string>> = {}, fullCount = 0, wordsPath: Partial<Record<Lang, string>> = {}, wordsCount = 0, archivePath: Partial<Record<Lang, string>> = {}, archiveCount: number[] = [];
 /** Летопись и все слова приходят отдельными файлами, когда их открывают. */
 export function files(root: string): [string, string][] {
   const read = <T,>(n: string): T[] => { const f = join(root, `content/tovp/${n}.json`); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) as T[] : []; };
   const put = (n: string, l: Lang, rows: unknown[]): [string, string] => { const s = JSON.stringify(rows); return [`assets/tovp-${n}-${l}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.json`, s]; };
   const all = read<{ d: string; to?: string; ru: string; en: string; src: string; url: string }>("chronicle"), said = read<{ who: number; d: string; ru: string; en: string; q: { ru: string; en: string }[]; url: string }>("words"), out: [string, string][] = [];
-  fullPath = {}; wordsPath = {}; fullCount = all.length; wordsCount = said.length;
+  const kept = read<{ k: number; d: string; ru: string; en: string; url: string }>("archive");
+  fullPath = {}; wordsPath = {}; archivePath = {}; archiveCount = [0, 1, 2, 3, 4, 5].map((k) => kept.filter((x) => x.k === k).length); fullCount = all.length; wordsCount = said.length;
   for (const l of ["en", "ru"] as const) {
     if (all.length) { const x = put("chronicle", l, all.map((e) => [e.d, e.to ?? "", e[l], e.src, e.url])); fullPath[l] = "/" + x[0]; out.push(x); }
     if (said.length) { const x = put("words", l, said.map((e) => [e.who, e.d, e[l], e.q.map((v) => v[l]), e.url.startsWith("/") ? near(l, e.url) : e.url])); wordsPath[l] = "/" + x[0]; out.push(x); }
+    if (kept.length) { const x = put("archive", l, kept.map((e) => [e.k, e.d, e[l], e.url.startsWith("/") ? near(l, e.url) : e.url])); archivePath[l] = "/" + x[0]; out.push(x); }
   }
   return out;
 }
 /** Длинное собрание внутри страницы: кнопка с числом, поиск, выбор и список. Строит tovp.client.js. */
-const whole = (c: Ctx, kind: string, src: string | undefined, n: number, o: { all: Words; find: Words; none: Words; by?: Words[] }, label: string) => src ? `<div class="tv-full" data-kind="${kind}" data-src="${src}" data-none="${esc(o.none[c.lang])}"${o.by ? ` data-by="${esc(JSON.stringify(o.by.map((x) => x[c.lang])))}"` : ""}><button type="button" class="pill quiet tv-open">${w(c, o.all)} · ${n}</button><div class="tv-full-in" hidden><label class="wk-find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="search" placeholder="${w(c, o.find)}" aria-label="${w(c, o.find)}" autocomplete="off" enterkeyhint="search"></label><div class="tv-chips" role="group" aria-label="${label}"></div><ol class="tv-list" aria-live="polite"></ol></div></div>` : "";
+const whole = (c: Ctx, kind: string, src: string | undefined, n: number, o: { all: Words; find: Words; none: Words; by?: Words[] }, label: string, kinds?: number[]) => src ? `<div class="tv-full" data-kind="${kind}" data-src="${src}" data-none="${esc(o.none[c.lang])}"${o.by ? ` data-by="${esc(JSON.stringify(o.by.map((x) => x[c.lang])))}"` : ""}>${kinds ? `<div class="tv-kinds">${kinds.map((x, i) => `<button type="button" class="tv-open" data-k="${i}"><b>${x}</b><span>${w(c, o.by![i])}</span></button>`).join("")}</div>` : `<button type="button" class="pill quiet tv-open">${w(c, o.all)} · ${n}</button>`}<div class="tv-full-in" hidden><label class="wk-find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="search" placeholder="${w(c, o.find)}" aria-label="${w(c, o.find)}" autocomplete="off" enterkeyhint="search"></label><div class="tv-chips" role="group" aria-label="${label}"></div><ol class="tv-list" aria-live="polite"></ol></div></div>` : "";
 
 const UI = {
-  who: { en: "Whose words", ru: "Чьи слова" },
+  what: { en: "Collection", ru: "Собрание" }, who: { en: "Whose words", ru: "Чьи слова" },
   close: { en: "Close", ru: "Закрыть" }, info: { en: "About the photograph", ru: "О снимке" }, next: { en: "Next", ru: "Следующий" }, prev: { en: "Previous", ru: "Предыдущий" },
   author: { en: "Photograph", ru: "Снимок" }, rights: { en: "Rights", ru: "Права" }, source: { en: "Source", ru: "Источник" }, date: { en: "Date", ru: "Дата" }, place: { en: "Place", ru: "Место" }, maps: { en: "Open in maps", ru: "Открыть на карте" }, year: { en: "Year", ru: "Год" }, day: { en: "day|days", ru: "день|дня|дней" }, level: { en: "Level", ru: "Уровень" },
 } as const;
@@ -113,6 +115,9 @@ export const blocks: Record<string, Block> = {
     const o = s.own as { eras: { years: string; name: Words; rows: { date: Words; text: Words; url: string }[] }[]; all: Words; find: Words; none: Words };
     return `<div class="wrap">${head(c, s)}<div class="tv-eras">${o.eras.map((e, i) => `<details${i ? "" : " open"}><summary><span>${e.years}</span><b>${w(c, e.name)}</b><i class="pl-plus" aria-hidden="true"></i></summary><ol>${e.rows.map((r) => `<li><p class="tv-day"><a class="pl-src-go" href="${esc(r.url)}" target="_blank" rel="noopener">${w(c, r.date)}</a></p><p>${w(c, r.text)}</p></li>`).join("")}</ol></details>`).join("")}</div>${whole(c, "years", fullPath[c.lang], fullCount, o, ui(c, "year"))}</div>`;
   },
+
+  /** Архив: шесть собраний с числом; нажатие открывает список этого собрания, строка ведёт туда, где запись хранится. */
+  "pl-tv-archive": (c, s) => `<div class="wrap">${head(c, s)}${whole(c, "archive", archivePath[c.lang], 0, own(s, "whole"), ui(c, "what"), archiveCount)}</div>`,
 
   /** Открытие: день, сколько осталось, и какие сроки называли раньше. */
   "pl-tv-open": (c, s) => {
