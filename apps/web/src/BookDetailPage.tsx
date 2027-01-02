@@ -13,6 +13,7 @@ import { createPortal, flushSync } from "react-dom";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { plural } from "./ui/primitives";
+import { validLibraryToc, publishLibraryToc } from "./library/tocState";
 import { loadChapterAnchor, restoreChapterAnchor, useChapterReadingAnchor, chapterLayoutReady, chapterProgressAllowed, type ChapterAnchor, type ChapterLayout } from "./library/chapterAnchor";
 import { splitInsets } from "./ui/verseInset";
 
@@ -1230,7 +1231,7 @@ function useChapterFlash(flashId: string | null | undefined, onConsume: (() => v
   return flashCh;
 }
 
-function Contents({ chapters, onOpenChapter, prose = false, flashId, onConsumeFlash }: { chapters: ChapterRow[] | null; onOpenChapter: (ch: ChapterRow) => void; prose?: boolean; flashId?: string | null; onConsumeFlash?: () => void }) {
+function Contents({ chapters, onOpenChapter, prose = false, tocError = false, onRetryToc, flashId, onConsumeFlash }: { chapters: ChapterRow[] | null; onOpenChapter: (ch: ChapterRow) => void; prose?: boolean; tocError?: boolean; onRetryToc?: () => void; flashId?: string | null; onConsumeFlash?: () => void }) {
   const chCount = chapters ? chapters.filter((c) => { const n = Number(c.number); return n >= 1 && n <= 999; }).length : 0;
   const texts = LIB && !!chapters?.some((c) => isText(c.title_ru));
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -1241,7 +1242,8 @@ function Contents({ chapters, onOpenChapter, prose = false, flashId, onConsumeFl
       {/* 27.12.2026: у книги из одних стихов («Нектар наставлений», «Шикшаштака») стояло «1 глава · 1 · Стихи» —
           глав в ней нет. Заголовок называет то, что внутри: число стихов. */}
       <SectionTitle>{chapters ? (prose ? `${chCount} ${texts ? plural(chCount, "текст", "текста", "текстов") : plural(chCount, "глава", "главы", "глав")}` : single ? `${chapters[0].verses} ${plural(chapters[0].verses, "стих", "стиха", "стихов")}` : `${LIB ? chCount : chapters.length} ${plural(LIB ? chCount : chapters.length, "глава", "главы", "глав")}`) : tx("Содержание")}</SectionTitle>
-      {!chapters && <div style={{ fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Загрузка оглавления…")}</div>}
+      {LIB && tocError && <LibraryLoadError message={tx("Не удалось загрузить оглавление.")} onRetry={onRetryToc} />}
+      {!chapters && !tocError && <div style={{ fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Загрузка оглавления…")}</div>}
       {chapters && (
         <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
           {chapters.map((c, i) => {
@@ -1270,9 +1272,10 @@ function Contents({ chapters, onOpenChapter, prose = false, flashId, onConsumeFl
 
 /* ───────── Содержание (иерархия: лила/песнь → глава) ───────── */
 interface CcToc { name: string; divisions: { id: string; slug: string; number: string; title_ru: string; chapters: { id: string; number: string; title_ru: string; verses: number; words?: number; prose?: number }[] }[] }
-function CcContents({ work, onOpenChapter, flashId, onConsumeFlash }: { work: string; onOpenChapter: (ch: ChapterRow) => void; flashId?: string | null; onConsumeFlash?: () => void }) {
-  const [toc, setToc] = useState<CcToc | null>(null);
-  const [err, setErr] = useState(false);
+function CcContents({ work, libraryToc = null, libraryError = false, onRetryToc, onOpenChapter, flashId, onConsumeFlash }: { work: string; libraryToc?: CcToc | null; libraryError?: boolean; onRetryToc?: () => void; onOpenChapter: (ch: ChapterRow) => void; flashId?: string | null; onConsumeFlash?: () => void }) {
+  const [localToc, setToc] = useState<CcToc | null>(null);
+  const [localErr, setErr] = useState(false);
+  const toc = LIB ? libraryToc : localToc, err = LIB ? libraryError : localErr;
   const [activeDiv, setActiveDiv] = useState<string>("");   // активная песнь/лила (id раздела)
   const [subTop, setSubTop] = useState(96);                  // sticky-офсет суб-табов = TopBar + Tier-1 табы
   const [flashCh, setFlashCh] = useState<string | null>(null);
@@ -1281,6 +1284,7 @@ function CcContents({ work, onOpenChapter, flashId, onConsumeFlash }: { work: st
   const subNavEl = useRef<HTMLElement | null>(null);
   const ready = useRef(false);                               // не сбрасывать прокрутку на первичной установке
   useEffect(() => {
+    if (LIB) return;
     let live = true;
     setToc(null); setErr(false); ready.current = false;
     readingFetch(api(`/books/${work}/toc`))
@@ -1289,6 +1293,7 @@ function CcContents({ work, onOpenChapter, flashId, onConsumeFlash }: { work: st
       .catch(() => { if (live) setErr(true); });
     return () => { live = false; };
   }, [work]);
+  useEffect(() => { if (LIB && toc) setActiveDiv(prev => toc.divisions.some(d => d.id === prev) ? prev : toc.divisions[0]?.id ?? ""); }, [toc]);
   // Замер: суб-табы липнут вплотную под Tier-1 табами (без шва, обе панели — одно стекло).
   useLayoutEffect(() => {
     const nav = document.querySelector('[data-book-tabs]') as HTMLElement | null;
@@ -1348,7 +1353,8 @@ function CcContents({ work, onOpenChapter, flashId, onConsumeFlash }: { work: st
         <SectionTitle>{toc ? `${toc.divisions.length} ${LIB ? (work === "sb" ? plural(toc.divisions.length, "песнь", "песни", "песней") : plural(toc.divisions.length, "часть", "части", "частей")) : partWord} · ${totalCh} ${plural(totalCh, "глава", "главы", "глав")}` : tx("Содержание")}</SectionTitle>
       </div>
       {!toc && !err && <div style={{ padding: "0 20px", fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Загрузка оглавления…")}</div>}
-      {err && <div style={{ padding: "0 20px", fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Не удалось загрузить оглавление.")}</div>}
+      {LIB && err && <LibraryLoadError message={tx("Не удалось загрузить оглавление.")} onRetry={onRetryToc} />}
+      {err && !LIB && <div style={{ padding: "0 20px", fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Не удалось загрузить оглавление.")}</div>}
       {toc && toc.divisions.length > 1 && (
         <SectionSubTabs
           items={toc.divisions.map((d) => ({ id: d.id, label: d.title_ru || tx("Часть {0}", d.number) }))}
@@ -1553,11 +1559,11 @@ function useReadProgress(o: {
 
 /* ───────── Глава ───────── */
 // Временный сбой не выдаётся за отсутствие текста. Только веб-библиотека.
-function LibraryLoadError({ message, onRetry, onChapter }: { message: string; onRetry?: () => void; onChapter?: () => void }) {
+function LibraryLoadError({ message, onRetry, onChapter, chapterLabel = tx("К главе") }: { message: string; onRetry?: () => void; onChapter?: () => void; chapterLabel?: string }) {
   return <div style={{ textAlign: "center", padding: "40px 0" }}>
     <p role="alert" style={{ fontSize: "var(--text-subhead)", color: INK2 }}>{message}</p>
     {onRetry && <button type="button" onClick={onRetry} style={{ minHeight: 44, minWidth: 44, marginTop: 8, padding: "0 18px", borderRadius: 22, border: "1px solid var(--rd-line)", background: FILL, color: INK, cursor: "pointer", fontSize: "var(--text-subhead)" }}>{tx("Повторить загрузку")}</button>}
-    {onChapter && <button type="button" onClick={onChapter} style={{ minHeight: 44, minWidth: 44, margin: "8px 4px 0", padding: "0 18px", borderRadius: 22, border: "1px solid var(--rd-line)", background: "transparent", color: INK, cursor: "pointer", fontSize: "var(--text-subhead)" }}>{tx("К главе")}</button>}
+    {onChapter && <button type="button" onClick={onChapter} style={{ minHeight: 44, minWidth: 44, margin: "8px 4px 0", padding: "0 18px", borderRadius: 22, border: "1px solid var(--rd-line)", background: "transparent", color: INK, cursor: "pointer", fontSize: "var(--text-subhead)" }}>{chapterLabel}</button>}
   </div>;
 }
 function retryReaderFocus(el: HTMLElement | null) {
@@ -2944,6 +2950,12 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     if (main.scrollTop > pinned) main.scrollTo({ top: pinned, behavior: "auto" });
   }, [tab]);
   const [chapters, setChapters] = useState<ChapterRow[] | null>(null);
+  const routeTargetRef = useRef(initialTarget ?? null);
+  const [tocTarget, setTocTarget] = useState(initialTarget ?? null);
+  const [libraryToc, setLibraryToc] = useState<CcToc | null>(null);
+  const [tocError, setTocError] = useState(false);
+  const [tocRetry, setTocRetry] = useState(0);
+  const usedTocRetry = useRef(0);
   const [hierOrder, setHierOrder] = useState<string[] | null>(null); // главы ЧЧ/ШБ в порядке чтения → процент прогресса
   const [hierWeights, setHierWeights] = useState<number[] | null>(null); // число стихов по главам ЧЧ/ШБ → вес для процента
   const [hierDivByCh, setHierDivByCh] = useState<Record<string, { num: string; title: string; slug: string }> | null>(null);
@@ -3126,35 +3138,40 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   }, [player.active, player.book, player.track, chapters, flatHierChapters, openChapter, readerRef, book.work, book.hierarchical]);
 
   useEffect(() => {
-    if (book.hierarchical) return; // иерархические книги (ЧЧ/ШБ) — оглавление через CcContents (/toc)
-    readingFetch(api(`/books/${book.work}/chapters`)).then((r) => r.json()).then((d) => setChapters(d.chapters ?? [])).catch(() => {});
-  }, [book.work, book.hierarchical]);
+    if (book.hierarchical) return;
+    let live = true;
+    const reload = LIB && tocRetry !== usedTocRetry.current; usedTocRetry.current = tocRetry;
+    if (LIB) { setChapters(null); setTocError(false); }
+    readingFetch(api(`/books/${book.work}/chapters`), reload ? { cache: "reload" } : undefined)
+      .then(r => { if (LIB && !r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(d => { if (!live) return; if (LIB && !validLibraryToc(d, book.work, false)) throw new Error("Invalid contents"); setChapters(d.chapters ?? []); if (LIB) publishLibraryToc(book.work, d); })
+      .catch(() => { if (LIB && live) setTocError(true); });
+    return () => { live = false; };
+  }, [book.work, book.hierarchical, tocRetry]);
 
-  // Для иерархических книг — плоский список id глав в порядке чтения (divisions.ordinal):
-  // даёт процент прогресса так же, как chapters.length у плоских книг. Грузим всегда
-  // (а не только при открытом «Содержании»), чтобы процент был и при прямом входе на стих.
+  // Иерархический список нужен и на прямом входе, и для содержания, и для прогресса.
   useEffect(() => {
     if (!book.hierarchical) { setHierOrder(null); setHierWeights(null); setHierDivByCh(null); setFlatHierChapters(null); return; }
     let live = true;
-    setHierOrder(null);
-    setHierWeights(null);
-    setHierDivByCh(null);
-    setFlatHierChapters(null);
-    readingFetch(api(`/books/${book.work}/toc`))
-      .then((r) => r.json())
-      .then((d: { divisions?: { id: string; slug: string; number: string; title_ru: string; chapters?: { id: string; number?: string; title_ru?: string; verses?: number }[] }[] }) => {
-        if (!live || !d?.divisions) return;
+    const reload = LIB && tocRetry !== usedTocRetry.current; usedTocRetry.current = tocRetry;
+    setHierOrder(null); setHierWeights(null); setHierDivByCh(null); setFlatHierChapters(null);
+    if (LIB) { setLibraryToc(null); setTocError(false); }
+    readingFetch(api(`/books/${book.work}/toc`), reload ? { cache: "reload" } : undefined)
+      .then(r => { if (LIB && !r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((d: CcToc) => {
+        if (!live) return;
+        if (LIB && !validLibraryToc(d, book.work, true)) throw new Error("Invalid contents");
+        if (!d?.divisions) return;
         const chs = d.divisions.flatMap((dv) => dv.chapters ?? []);
-        setHierOrder(chs.map((c) => c.id));
-        setHierWeights(chs.map((c) => Number(c.verses) || 0));
-        setFlatHierChapters(chs.map((c) => ({ ...c, id: c.id, number: c.number ?? "", title_ru: c.title_ru ?? "", title_en: "", source_url: "", verses: Number(c.verses) || 0 })));
+        setHierOrder(chs.map(c => c.id)); setHierWeights(chs.map(c => Number(c.verses) || 0));
+        setFlatHierChapters(chs.map(c => ({ ...c, id: c.id, number: c.number ?? "", title_ru: c.title_ru ?? "", title_en: "", source_url: "", verses: Number(c.verses) || 0 })));
         const map: Record<string, { num: string; title: string; slug: string }> = {};
-        for (const dv of d.divisions) for (const c of (dv.chapters ?? [])) map[c.id] = { num: dv.number, title: dv.title_ru, slug: dv.slug };
+        for (const dv of d.divisions) for (const c of dv.chapters ?? []) map[c.id] = { num: dv.number, title: dv.title_ru, slug: dv.slug };
         setHierDivByCh(map);
-      })
-      .catch(() => {});
+        if (LIB) { setLibraryToc(d); publishLibraryToc(book.work, d); }
+      }).catch(() => { if (LIB && live) setTocError(true); });
     return () => { live = false; };
-  }, [book.work, book.hierarchical]);
+  }, [book.work, book.hierarchical, tocRetry]);
 
   // Соседние главы (для нижней навигации читалки): плоский порядок чтения —
   // у иерархических книг через flatHierChapters, у плоских через chapters.
@@ -3185,6 +3202,14 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   };
   const openTarget = useRef<(div: string | null, chapter: string | null, verse: string | null, retry?: boolean) => void>(() => {});
   openTarget.current = (div, chapter, verse, retry = false) => {
+    if (LIB) {
+      const before = routeTargetRef.current;
+      if ((before?.div ?? null) !== div || (before?.chapter ?? null) !== chapter || (before?.verse ?? null) !== verse) {
+        const next = chapter ? { div, chapter, verse } : null;
+        routeTargetRef.current = next; setTocTarget(next);
+      }
+      if (chapter && !chapterOrder) { ++targetGeneration.current; goal.current = null; return; }
+    }
     if (LIB && !goal.current && shown.current === [bookPath(book.work), div, chapter, verse].filter(Boolean).join("/")) return;   // это место уже открыто
     const generation = ++targetGeneration.current;
     if (LIB) setDirectTarget(null);
@@ -3289,14 +3314,15 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
    */
   const lastTarget = useRef<string>("");
   useEffect(() => {
-    if (!initialTarget?.chapter) { lastTarget.current = ""; if (LIB) { ++targetGeneration.current; goal.current = null; setDirectTarget(null); } return; }
+    const requested = LIB ? routeTargetRef.current : initialTarget;
+    if (!requested?.chapter) { lastTarget.current = ""; if (LIB) { ++targetGeneration.current; goal.current = null; setDirectTarget(null); } return; }
     if (LIB && !chapterOrder) return;                 // вид главы (стихи или проза) знает оглавление
     // openTarget сам достраивает главу и тянет стихи — ждать загрузку оглавления
     // (chapters) не нужно: иначе БГ на холодном входе не открывался («через раз»).
-    const sig = [initialTarget.div ?? "", initialTarget.chapter, initialTarget.verse ?? ""].join("|");
+    const sig = [requested.div ?? "", requested.chapter, requested.verse ?? ""].join("|");
     if (sig === lastTarget.current) return;           // тот же адрес — не перезапускаем
     lastTarget.current = sig;
-    openTarget.current(initialTarget.div ?? null, initialTarget.chapter, initialTarget.verse);
+    openTarget.current(requested.div ?? null, requested.chapter, requested.verse);
   }, [chapters, flatHierChapters, initialTarget, book.hierarchical]);
 
   // Состояние → URL: уникальный адрес для каждой главы/стиха.
@@ -3308,7 +3334,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     if (book.hierarchical) {
       // На прямом входе дождаться оглавления: иначе push книги и replace главы
       // создают две одинаковые записи главы и «Назад» не выходит из неё.
-      if (darkLibrary && initialTarget?.chapter && !chapterOrder) return;
+      if (darkLibrary && tocTarget?.chapter && !chapterOrder) return;
       const base = bookPath(book.work);
       let path = base;
       /* ЗКН-Н079 + ЗКН-Н092: адрес строит ОДИН модуль по ключу раздела (id + number).
@@ -3370,6 +3396,13 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     setDirectTarget(null); setReaderRef(null);
     goal.current = chapterPath(book.work, { divisionId: openChapter.id, number: openChapter.number });
     setGoalTick(x => x + 1);
+  };
+  const retryToc = () => {
+    if (LIB && tocError) {
+      retryReaderFocus(bookContentRef.current);
+      if (tocTarget?.verse) readerNavigationFocus.current = -1;
+      setTocError(false); setTocRetry(x => x + 1);
+    }
   };
   const goBack = () => {
     if (typeof window === "undefined") return;
@@ -3597,6 +3630,10 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       </header>
 
       <div ref={bookContentRef} className="bk-body">
+        {LIB && tocTarget?.chapter && !chapterOrder ? <div style={{ maxWidth: 680, margin: "0 auto", padding: "24px 22px", textAlign: "center" }}>
+          <h1 tabIndex={-1} style={{ margin: "18px 0 12px", color: INK, fontSize: "var(--text-title2)" }}>{bookFullTitle(book)}</h1>
+          {tocError ? <LibraryLoadError message={tx("Не удалось загрузить оглавление.")} onRetry={retryToc} onChapter={() => replaceUrl(bookPath(book.work))} chapterLabel={tx("К книге")} /> : <p role="status" style={{ color: INK2, margin: "40px 0" }}>{tx("Загрузка оглавления…")}</p>}
+        </div> : <>
         {/* HERO — the SAME card module as the feed (ВКП); single source from books.ts */}
         <div className="bk-hero" style={{ padding: "2px 16px 6px" }}>
           <BookHeroCard book={book} topLeft={book.publisher === "bbt" ? <LogoMark src="/bbt.svg" label="The Bhaktivedanta Book Trust" height={26} color="#fff" /> : undefined} flash={flash} onMenuSelect={menuAction} canOrder={!!bookProduct(book.work)} onListen={AUDIO_WORKS[book.work] ? undefined : () => flash(tx("Аудиокнига — скоро"))} />
@@ -3606,12 +3643,12 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
 
         <div className="bk-tab">
           {tab === "contents" && (book.hierarchical
-            ? <CcContents work={book.work} onOpenChapter={setOpenChapter} flashId={contentsFlashId} onConsumeFlash={() => setContentsFlashId(null)} />
-            : <Contents chapters={chapters} onOpenChapter={setOpenChapter} prose={book.prose} flashId={contentsFlashId} onConsumeFlash={() => setContentsFlashId(null)} />)}
+            ? <CcContents work={book.work} libraryToc={libraryToc} libraryError={tocError} onRetryToc={retryToc} onOpenChapter={setOpenChapter} flashId={contentsFlashId} onConsumeFlash={() => setContentsFlashId(null)} />
+            : <Contents chapters={chapters} tocError={tocError} onRetryToc={retryToc} onOpenChapter={setOpenChapter} prose={book.prose} flashId={contentsFlashId} onConsumeFlash={() => setContentsFlashId(null)} />)}
           {tab === "overview" && (about ? about : book.work === "brs" ? <NodOverview book={book} /> : book.work === "sb" ? <SbOverview book={book} /> : book.work === "cc" ? <CcOverview book={book} /> : book.work === "bg" ? <Overview book={book} /> : book.noText ? <AudiobookOverview book={book} /> : <GenericOverview book={book} />)}
           {tab === "author" && (author ? author : book.work === "spl" ? <SplAuthor /> : <Author />)}
           {tab === "reviews" && REVIEWED_WORKS.has(book.work) && (book.work === "brs" ? <NodReviews /> : book.work === "sb" ? <SbReviews /> : book.work === "cc" ? <CcReviews /> : book.work === "seventh-goswami" ? <SeventhGoswamiReviews /> : BOOK_REVIEWS[book.work] ? <GenericReviews data={BOOK_REVIEWS[book.work]} /> : <Reviews />)}
-        </div>
+        </div></>}
       </div>
 
       <Toast msg={LIB && verseNavigationPending ? tx("Загрузка стиха…") : toast} />
