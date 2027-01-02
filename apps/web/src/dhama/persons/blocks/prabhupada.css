@@ -16,7 +16,7 @@
 .sp-hold { padding: var(--gap) var(--side); }
 .b-sp-bench blockquote { margin: 0; }
 .b-sp-bench blockquote > p { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); max-width: 22em; text-wrap: balance; }
-.sp-none { margin-top: var(--sp-10); font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); }
+.sp-none { margin-top: var(--sp-10); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); }
 @media (min-width: 735px) { .b-sp-bench { text-align: center; } .b-sp-bench blockquote > p { margin-inline: auto; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .b-sp-bench { view-timeline: --bench; height: 190svh; }
@@ -33,7 +33,7 @@
 .sp-ledger dl > div { padding: var(--sp-6) 0 var(--sp-6); border-top: .5px solid var(--line); }
 /* число здесь картина: оно занимает строку целиком, чем оно длиннее, тем мельче знак */
 .sp-ledger dt { font-family: var(--display); font-weight: 600; font-size: min(calc(132vw / var(--n)), var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: -.03em; }
-.sp-ledger dd { margin: var(--sp-3) 0 0; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
+.sp-ledger dd { margin: var(--sp-3) 0 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
 @media (min-width: 735px) {
   .sp-ledger .head { text-align: center; }
   .sp-ledger dl > div { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: clamp(var(--sp-8), 4vw, var(--sp-16)); padding: var(--sp-8) 0; }
@@ -51,10 +51,10 @@
 .sp-road li:first-child { border-top: 0; }
 .sp-age b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; }
 .sp-age span { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
-.sp-road h3 { font-family: var(--text); font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); padding-top: var(--sp-3); text-wrap: balance; }
+.sp-road h3 { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); padding-top: var(--sp-3); text-wrap: balance; }
 .sp-road div > p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); text-wrap: pretty; }
 @media (max-width: 734px) { .sp-road li { grid-template-columns: 92px minmax(0, 1fr); } }
-@media (min-width: 735px) { .sp-road li { grid-template-columns: 240px minmax(0, 1fr); padding: var(--sp-8) 0; } .sp-age { text-align: right; padding-right: var(--sp-8); } .sp-road div > p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); } }
+@media (min-width: 735px) { .sp-road li { grid-template-columns: 240px minmax(0, 1fr); padding: var(--sp-8) 0; } .sp-age { text-align: right; padding-right: var(--sp-8); } .sp-road div > p { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .sp-age b { animation: sp-lit linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
 } }
@@ -85,7 +85,7 @@ dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-rat
 .b-sp-letter { padding: var(--pad) var(--side) var(--gap); overflow: clip; }
 .sp-sheet { background: var(--plate); border-radius: var(--r); padding: var(--sp-8) var(--sp-6) var(--sp-8); max-width: 860px; margin-inline: auto; }
 .sp-sheet .verse p { text-wrap: pretty; }
-.sp-after { max-width: 860px; margin: var(--sp-6) auto 0; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); text-wrap: balance; }
+.sp-after { max-width: 860px; margin: var(--sp-6) auto 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: balance; }
 @media (min-width: 735px) { .sp-sheet { padding: var(--sp-16) clamp(var(--sp-12), 8vw, var(--sp-28)); } .sp-after { text-align: center; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .sp-sheet { animation: sp-near linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; transform-origin: 50% 0; } } }
 @keyframes sp-near { from { transform: perspective(1400px) rotateX(16deg) scale(.9); opacity: .4; } }
@@ -100,10 +100,10 @@ dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-rat
 .sp-aims > li:first-child { border-top: 0; padding-top: 0; }
 .sp-aims > li:last-child { padding-bottom: 0; }
 .sp-n { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); color: var(--gold); }
-.sp-aim { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); margin-top: var(--sp-kicker); text-wrap: pretty; max-width: 34em; }
+.sp-aim { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); margin-top: var(--sp-kicker); text-wrap: pretty; max-width: 34em; }
 .sp-aims .by { text-align: left; }   /* источник: под текстом целей, на его оси, с шагом --sp-source (вид строки дан в landing.css) */
 .sp-aims ul { margin-top: var(--sp-quote); display: grid; gap: var(--sp-row); }
-.sp-aims ul i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
+.sp-aims ul i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 .sp-aims ul span { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; margin-top: 2px; }
 @media (min-width: 735px) {
   .sp-aims > li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(var(--sp-8), 5vw, var(--sp-16)); padding: var(--sp-12) 0; }
@@ -173,7 +173,7 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 .sp-night .verse p, .sp-law .verse p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
 .sp-shelf { padding: 0 var(--side) !important; max-width: calc(980px + 2 * var(--side)); margin: var(--sp-3) auto 0; }
 .sp-shelf li { display: grid; gap: 2px; padding: var(--sp-row) 0; border-top: .5px solid var(--line); }
-.sp-shelf i { font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); font-variant-numeric: tabular-nums; }
+.sp-shelf i { font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); font-variant-numeric: tabular-nums; }
 .sp-shelf b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
 .b-sp-books { padding-bottom: var(--gap); overflow: clip; }
 @media (min-width: 735px) { .sp-night { text-align: center; } .sp-night .verse p { margin-inline: auto; } .sp-shelf li { grid-template-columns: 180px 1fr; align-items: baseline; } }
@@ -215,7 +215,7 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 /* ── вопрос и ответ ── */
 .sp-talk { padding: var(--pad) var(--side) var(--gap); max-width: calc(1180px + 2 * var(--side)); margin-inline: auto; }
 .sp-talk blockquote { margin: 0; }
-.sp-ask { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
+.sp-ask { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
 .sp-ask small { display: block; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); margin-bottom: var(--sp-2); }
 /* ответ здесь слоган его собственными словами */
 .sp-big { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); margin-top: var(--sp-8); text-wrap: balance; }
@@ -234,7 +234,7 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 .lf-ask input { appearance: none; -webkit-appearance: none; border: 0; background: none; color: inherit; width: 100%; height: 48px; outline: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .lf-ask input::placeholder { color: var(--ink-2); } .lf-ask input::-webkit-search-cancel-button { display: none; }
 .lf-ask:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
-.lf-ask button { font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); min-height: 44px; }
+.lf-ask button { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); min-height: 44px; }
 .lf-wave { position: relative; height: 132px; margin-top: var(--sp-8); }
 .lf-wave svg { width: 100%; height: 100%; display: block; overflow: visible; fill: var(--ink-2); }
 .lf-wave rect { transition: fill .2s; opacity: .7; } .lf-wave rect.on { fill: var(--gold); opacity: 1; }
@@ -247,10 +247,10 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 .lf-head h3 { text-align: center; font-family: var(--display); font-weight: 600; font-size: min(24vw, var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; }   /* год здесь картина */
 .lf-head button { width: 44px; height: 44px; border-radius: 50%; background: var(--plate); display: grid; place-items: center; } .lf-head button:disabled { opacity: .3; }
 .lf-head svg { width: 20px; }
-.lf-sum { text-align: center; font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-top: var(--sp-2); text-wrap: balance; }
+.lf-sum { text-align: center; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: var(--sp-2); text-wrap: balance; }
 .lf-main { margin-top: var(--sp-6); }
 .lf-main li { padding: var(--sp-row) 0; border-top: .5px solid var(--line); }
-.lf-main i, .lf-all i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); }
+.lf-main i, .lf-all i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); }
 .lf-main span { display: block; margin-top: var(--sp-1); font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
 .lf-months { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin: calc(-1 * var(--sp-5)) calc(-1 * var(--side)) 0; padding: var(--sp-16) var(--side) var(--sp-3); position: sticky; top: 0; z-index: 2; background: linear-gradient(var(--lf-bg) 92%, transparent); }
 .lf-months::-webkit-scrollbar { display: none; }
@@ -265,12 +265,12 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 .lf-days time small, .lf-days p small { display: block; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
 .lf-days p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); text-wrap: pretty; }
 .lf-days .big1 { font-weight: 600; }
-.lf-days .lf-rec { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
+.lf-days .lf-rec { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 .lf-next { margin-top: var(--sp-6); } .lf-next .pill, .lf-hits .pill, .lf-all summary .pill { background: var(--plate); }
 .lf-hits { margin-top: var(--sp-6); } .lf-hits[hidden] { display: none; }
-.lf-hits > p { font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-bottom: var(--sp-2); }
+.lf-hits > p { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-bottom: var(--sp-2); }
 .lf-hits li button { display: block; width: 100%; text-align: left; padding: var(--sp-4) 0; border-top: .5px solid var(--line); }
-.lf-hits i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); }
+.lf-hits i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); }
 .lf-hits span { display: block; margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 .lf-hits .more { margin-top: var(--sp-5); }
 .lf.asking .lf-pick, .lf.asking .lf-all { display: none; }

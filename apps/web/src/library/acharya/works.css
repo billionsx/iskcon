@@ -1,5 +1,5 @@
 /* Страницы трудов двух ачарьев. Размеры, краски и отступы только из ../../dhama/standard.css (сборка кладёт его первым). */
-:root { --line: rgba(255, 255, 255, .14); --gold: rgb(244, 214, 122); --side: max(var(--gutter), env(safe-area-inset-left, 0px)); --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+:root { --line: rgba(255, 255, 255, .14); --gold: rgb(244, 214, 122); --side: max(var(--gutter), env(safe-area-inset-left, 0px)); --display: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --text: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; }
 html { background: #000; color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
 body { background: #000; color: var(--ink); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); -webkit-font-smoothing: antialiased; overflow-x: clip; padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
