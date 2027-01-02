@@ -4,6 +4,7 @@
  * Слова живут в content/, вид — в persona.css, движение — в persona.client.js.
  */
 import type { Head, Lang, Words } from "./heads";
+import { brief, scripture } from "./podpis";
 import { typeset } from "../type";
 import { cited, near } from "../langs";
 import { native } from "../translit";
@@ -77,7 +78,16 @@ export const sourcedFree = (c: Ctx, en: string, inner: string, title = en, named
   return go(c, en, named && c.p.editions[named] ? named : eds.size === 1 && !en.includes(";") ? [...eds][0] : undefined, inner);
 };
 /** Источник пишется целиком: чьё слово, писание, под ним своей строкой часть, глава и стих, последней кто говорит в самом стихе. Строки источника ведут к стиху или открывают окно об издании. */
-export const by = (c: Ctx, k: string) => { const s = c.p.sources[k], head = (s.by ?? s.who)[c.lang], rows = s.ref[c.lang].split("\n").filter((x) => x !== head), body = rows.map((x) => `<i>${x.split(" · ").map((q) => `<span>${set(q, c.lang)}</span>`).join("")}</i>`).join(""); return `<footer class="by"><cite>${rows.length ? set(head, c.lang) : sourced(c, k, set(head, c.lang))}</cite>${rows.length ? sourced(c, k, body) : ""}${s.by ? `<small>${w(c, s.who)}</small>` : ""}</footer>`; };
+/** Подпись источника (В87): en и full — полная строка по-английски и на языке страницы, link ставит ссылку. Если строка сокращена, полная стоит в окне: у окна об издании своей строкой, без издания в общем окне src-line. */
+export const signed = (c: Ctx, en: string, full: string, link: (inner: string) => string, tail = ""): string => {
+  const spans = (t: string) => t.split(/\n| · /).map((x) => `<span>${set(x, c.lang)}</span>`).join("");
+  if (c.lang !== "ru" && c.lang !== "en") return link(spans(full));
+  const short = brief(en, full, c.lang), inner = spans(short), made = link(inner), all = full.replace(/\n/g, " · ") + (tail ? ` · ${tail}` : "");
+  if (short === full && !tail || scripture(en)) return made;
+  if (made === inner) return `<a class="pl-src-go pl-place" href="#src-line" data-place="src-line" data-ref="${esc(all)}" aria-haspopup="dialog">${inner}</a>`;
+  return made.includes('data-place="src-') ? made.replace('data-place="src-', `data-ref="${esc(all)}" data-place="src-`) : made;
+};
+export const by = (c: Ctx, k: string) => { const s = c.p.sources[k], head = (s.by ?? s.who)[c.lang], all = s.ref[c.lang].split("\n"), short = (c.lang === "ru" || c.lang === "en") && !scripture(s.ref.en), rows = short && all.includes(head) ? [] : all.filter((x) => x !== head), body = short ? `<i>${signed(c, s.ref.en, rows.join("\n"), (x) => sourced(c, k, x), s.by ? s.who[c.lang] : "")}</i>` : rows.map((x) => `<i>${x.split(" · ").map((q) => `<span>${set(q, c.lang)}</span>`).join("")}</i>`).join(""); return `<footer class="by"><cite>${rows.length ? set(head, c.lang) : sourced(c, k, set(head, c.lang))}</cite>${!rows.length ? "" : short ? body : sourced(c, k, body)}${s.by && !short ? `<small>${w(c, s.who)}</small>` : ""}</footer>`; };
 export const verse = (c: Ctx, k: string) => `<blockquote class="verse"><p>${quoted(c, k)}</p>${by(c, k)}</blockquote>`;
 /** Строка песни или санскрита рядом с переводом. На бенгали бенгальская строка уже стоит подлинником, поэтому здесь её нет; на хинди она стоит деванагари. exact: та же строка готовым письмом, когда латиница записана по слуху или слова в ней разделены. */
 export const sung = (c: Ctx, latin: string, tag = "p", cls = "", from: "bn" | "sa" = "bn", exact?: string): string => {
