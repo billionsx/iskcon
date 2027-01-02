@@ -35,7 +35,7 @@
   "instructed-by": {"out": {"en": "Instructing masters", "ru": "Наставляющие учителя"}, "back": {"en": "Received instructions", "ru": "Получили наставления"}},
   "follows": {"out": {"en": "Before in the paramparā", "ru": "Раньше в Парампаре"}, "back": {"en": "Next in the paramparā", "ru": "Дальше в Парампаре"}},
   "met": {"out": {"en": "Personal association", "ru": "Личное общение"}},
-  "is-in-krishna-lila": {"out": {"en": "In the pastimes of Rādhā and Kṛṣṇa", "ru": "В лиле Радхи и Кришны"}, "back": {"en": "In the pastimes of Gaurāṅga Mahāprabhu", "ru": "В лиле Гауранги Махапрабху"}},
+  "is-in-krishna-lila": {"out": {"en": "In the pastimes of Śrīmatī Rādhārāṇī and Kṛṣṇa", "ru": "В лиле Шримати Радхарани и Кришны"}, "back": {"en": "In the pastimes of Gaurāṅga Mahāprabhu", "ru": "В лиле Гауранги Махапрабху"}},
   "expansion-of": {"out": {"en": "Expansion of", "ru": "Экспансия"}, "back": {"en": "Expansions", "ru": "Экспансии"}},
   "avatar-of": {"out": {"en": "Avatāra of", "ru": "Аватара"}, "back": {"en": "Avatāras", "ru": "Аватары"}},
   "associate-of": {"out": {"en": "Companions", "ru": "Спутники"}},

@@ -110,6 +110,8 @@ const SAME: Record<string, string> = { gauranga: "chaitanya", svarupa: "svarupa-
 const ENT = db("entities"), NAMES = db("entity_names"), PROF = new Map(db("entity_profiles").map((x: any) => [x.entity_id, x])), IMG = new Map(db("content_items").filter((x: any) => x.type === "personality" && x.hero_image).map((x: any) => [x.slug, x.hero_image]));
 /** Тексты прежней базы перед показом: слова по закону сайта (docs/dhama/names.md). Предложение, где «Господь» стоит без имени или говорится об алтаре, не показывается, по нему только ищут. */
 const CASE: Record<string, string> = { я: "Гауранга", и: "Гауранги", е: "Гауранге", ю: "Гаурангу", ей: "Гаурангой" };
+/** Закон имён в строках о сущности: о Гауранге Махапрабху говорится этим именем. Слова внутри «ёлочек» (названия, цитаты) и собственные имена (Шри Чайтанья Матх, Чайтанья дас) не трогаются. */
+export const named = (t: string): string => t.replace(/(?<!«[^»]*)(?<!Байтхака )(?:Господ[ьауеом]+ )?(?:Шри )?(?:Кришн[аеыуой]+ )?Чайтань(ей|[иею])(?: Махапрабху)?(?![а-яё-])/g, (_m, c) => `${CASE[c]} Махапрабху`), namedEn = (t: string): string => t.replace(/(?:Lord )?Śrī (?:Kṛṣṇa )?Caitanya Mahāprabhu|Śrī Caitanya(?! M| S|-)/g, "Gaurāṅga Mahāprabhu");
 const law = (t?: string | null): string => (t ?? "").replace(/(?<!«)(?:Господ[ьауеом]+ )?(?:Шри )?(?:Кришн[аеыуой]+ )?Чайтань(ей|[яиею]) Махапрабху/g, (_m, c) => `${CASE[c]} Махапрабху`).replace(/Одиш(?=[аиеуой])/g, "Орисс").replace(/Ориссой/g, "Ориссой").replace(/Орисси/g, "Ориссы").split(/(?<=[.!?])\s+|\n/).filter((x) => !/Господ(?:ь|а|у|ом|е)(?! «?[А-ЯЁ])|алтар|Mah[āa]bh[āa]va Dh|Махабхава Дхам/.test(x)).join(" ").trim();
 const CATS = new Map<string, string[]>(); for (const c of db("entity_categories") as any[]) (CATS.get(c.entity_id) ?? CATS.set(c.entity_id, []).get(c.entity_id)!).push(c.category);
 const LILA: [string, string, string][] = [["lila-gauranga", "Гауранга Лила", "Gaurāṅga Līlā"], ["lila-krishna", "Кришна Лила", "Kṛṣṇa Līlā"], ["ramayana", "«Рамаяна»", "Rāmāyaṇa"], ["mahabharata", "«Махабхарата»", "Mahābhārata"], ["lila-bhagavatam", "«Шримад-Бхагаватам»", "Śrīmad-Bhāgavatam"]];
@@ -351,5 +353,6 @@ for (const x of nodes.values()) {
   if (x.kind === "person") { x.ru = x.ru.replace(/ Деви Даси(?= |$)/, " деви даси").replace(/ Дас(а?)(?= |$)/g, " дас$1"); x.en = x.en.replace(/ Dev[īi] Dās[īi](?= |$)/, " devī dāsī").replace(/ Dāsa(?= |$)/g, " dāsa"); }
   if ((x.lineRu ?? "").length < 12 && x.kind === "place" && x.type === "holy") x.lineRu = undefined;
 }
+for (const n of nodes.values()) if (["person", "place", "work", "book", "group"].includes(n.kind)) { if (n.lineRu) n.lineRu = named(n.lineRu); if (n.lineEn) n.lineEn = namedEn(n.lineEn); }
 return { nodes, edges, alias: new Map([...alias.keys()].map((k) => [k, real(k)] as [string, string]).filter(([a, b]) => a !== b && nodes.has(b))), lost: [...lost].sort((a, b) => b[1] - a[1]), merged, counts: { inDhama, life: lifeN, photos: photoN, records: recN } };
 }
