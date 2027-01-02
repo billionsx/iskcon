@@ -38,21 +38,34 @@ export function missingPage(path: string, head: boolean, styles: unknown = null)
   const ru = langAt(path)[0] === "ru", lang = ru ? "ru" : "en";
   const title = ru ? "Страница не найдена" : "Page not found";
   const home = ru ? "На главную" : "Home";
+  const search = ru ? "Поиск по сайту" : "Search the site";
+  const placeholder = ru ? "Имя, книга или место" : "Name, book or place";
+  const submit = ru ? "Найти" : "Search";
+  const resultLanguage = ru ? "" : "Search results currently open in Russian.";
   const menu: Menu = { l: lang, here: "404", name: title, tongues: { en: at("en"), ru: at("ru") } };
   const css = Array.isArray(styles) && styles.find(s => typeof s === "string" && /^assets\/standard-[a-zA-Z0-9_-]+\.css$/.test(s));
   const html = `<!doctype html><html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>${title} · Mahābhāva Dhāma</title>
 ${css ? `<link rel="stylesheet" href="/${css}">` : ""}
-<link rel="stylesheet" href="/seo/menu.css"><script type="module" src="/seo/menu.js"></script>
+<link rel="stylesheet" href="/seo/menu.css"><script type="module" src="/seo/menu.js"></script><script type="module" src="/seo/missing-search.js"></script>
 <style>html{color-scheme:dark;background:var(--ground,black);color:var(--ink,CanvasText);font-family:var(--font-text,system-ui)}
 body{margin:0}
 main{padding:var(--sp-24,96px) var(--side,24px);min-height:65svh;box-sizing:border-box;display:grid;align-content:center;justify-items:center;text-align:center}h1{font-family:var(--font-display,system-ui);text-wrap:balance}
-main a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent,inherit);text-underline-offset:.22em}</style></head>
-<body class="dhs">${globalBar(menu)}<main><p class="t-body">Mahābhāva Dhāma · 404</p><h1 class="t-title">${title}</h1><a class="t-body" href="${at(lang)}">${home}</a></main>${footBar(menu)}</body></html>`;
+main a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent,inherit);text-underline-offset:.22em}
+.missing-search{display:grid;gap:var(--sp-3,12px);width:min(100%,34em);margin-block:var(--sp-content,32px) var(--sp-4,16px);text-align:left}
+.missing-search label{font-weight:600}
+.missing-search .search-fields{display:flex;flex-wrap:wrap;gap:var(--sp-2,8px)}
+.missing-search input,.missing-search button{font:inherit;min-height:44px;box-sizing:border-box;border:0;letter-spacing:var(--k-body,normal)}
+.missing-search input{flex:1 1 12em;min-width:0;padding:0 var(--sp-4,16px);border-radius:var(--radius-s,18px);background:var(--ground-2,Canvas);color:var(--ink,CanvasText)}
+.missing-search input::placeholder{color:inherit;opacity:.72}
+.missing-search button{flex:0 0 auto;min-width:44px;padding:0 var(--sp-6,24px);border-radius:var(--radius-s,18px);background:var(--accent,CanvasText);color:var(--on-accent,Canvas);cursor:pointer}
+.missing-search :focus-visible{outline:2px solid var(--accent,CanvasText);outline-offset:var(--sp-1,4px)}
+.missing-search .search-language{margin:0;color:var(--ink-2,CanvasText)}</style></head>
+<body class="dhs">${globalBar(menu)}<main><p class="t-body">Mahābhāva Dhāma · 404</p><h1 class="t-title">${title}</h1><form class="missing-search t-body" action="/search" method="get" role="search"><label for="missing-query">${search}</label><div class="search-fields"><input id="missing-query" type="search" name="q" maxlength="120" required pattern=".*\\S.*" autocomplete="off" enterkeyhint="search" placeholder="${placeholder}"${resultLanguage ? ' aria-describedby="missing-search-language"' : ""}><button type="submit">${submit}</button></div>${resultLanguage ? '<p class="search-language t-card" id="missing-search-language">' + resultLanguage + "</p>" : ""}</form><a class="t-body" href="${at(lang)}">${home}</a></main>${footBar(menu)}</body></html>`;
   return new Response(head ? null : html, { status: 404, headers: {
     "Content-Type": "text/html; charset=utf-8", "Content-Language": lang,
     "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow",
-    "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; script-src 'self'; font-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; script-src 'self'; font-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   } });
 }
