@@ -35,7 +35,7 @@
     } catch { return null; } finally { clearTimeout(timer); }
   };
   const disableCatalogue = off => {
-    document.querySelectorAll("#q, #clear, #facet, #step-filter, button[data-i], button[data-y], button[data-p], #all-places").forEach(el => { el.disabled = off; });
+    document.querySelectorAll("#q, #clear, #facet, #step-filter, #dhama-filter, button[data-i], button[data-y], button[data-p], #all-places").forEach(el => { el.disabled = off; });
   };
   const message = failed => { notice.hidden = false; status.textContent = notice.dataset[failed ? "error" : "loading"]; retry.hidden = !failed && !retry.disabled; };
 
@@ -56,12 +56,14 @@
   const rememberPicker = (capture=false) => { try { history.replaceState({...history.state,placeBrowse:{version:catalogueVersion,step:selected,mode:stage.dataset.mode,expanded:$("#at").classList.contains("whole")},...(capture?{focus:focusKey(),focusData:catalogueVersion,y:scrollY}:{})},""); }catch{} };
   const restorePicker = () => { const s=history.state?.placeBrowse, valid=s?.version===catalogueVersion&&s.step===selected&&["y","p"].includes(s.mode), expanded=valid&&s.expanded===true;
     pick(valid?s.mode:mode); $("#at").classList.toggle("whole",expanded); $("#all-places").hidden=expanded||V.byPlace.size<=24; };
+  const dhamaFilter=$("#dhama-filter");
+  const syncStep=()=>{document.querySelectorAll("#step-filter input").forEach(x=>{x.checked=+x.value===selected;});dhamaFilter.setAttribute("aria-pressed",String(selected===4));};
   const renderControls = () => {
     const C=V.controls(now,mode); $("#bars").innerHTML=C.bars; $("#at ul").innerHTML=C.at; rail.querySelector(".r-y").innerHTML=C.ry; rail.querySelector(".r-p").innerHTML=C.rp;
     $("#at").classList.remove("whole"); $("#all-places").hidden=V.byPlace.size<=24;
     $(".total").textContent=V.num(V.ids.length)+" "+V.many(V.ids.length)+" "+D.w[["orderAll","orderFirst","orderSecond","orderThird","orderDhama"][selected]];
     $("#step-exact").hidden=selected<2||selected===4;
-    document.querySelectorAll("#step-filter input").forEach(x=>{x.checked=+x.value===selected;});
+    syncStep();
   };
   const show = async (m,v,go,quiet,n=selected) => { if (!await ready) return;
     const change=n!==selected; if(change){selected=n;V=makeView(D,n);search=null;}
@@ -82,6 +84,7 @@
   document.querySelectorAll("#step-filter input").forEach(x=>x.addEventListener("change",async()=>{if (!await ready) return;const n=+x.value;if(n===selected)return;const next=makeView(D,n);await show("y",next.DEFAULT,false,false,n);
     if(stepFilter.dataset.keyboard||x.matches(":focus-visible"))revealStep(x);
   }));
+  dhamaFilter.addEventListener("click",async()=>{if(!await ready)return;const n=selected===4?0:4,next=makeView(D,n);await show("y",next.DEFAULT,false,false,n);});
   const all=$("#all-places");if(all)all.addEventListener("click",e=>{const first=[...$("#at").querySelectorAll("button[data-p]")].find(x=>!x.getClientRects().length), move=e.detail===0||document.activeElement===all;$("#at").classList.add("whole");all.hidden=true;if(move&&first)revealControl(first);rememberPicker(true);});
 
   /* ── полоска внизу: видна, пока человек идёт по списку ── */
@@ -189,8 +192,8 @@
     void ready.then(async d => {
       clearTimeout(wait);
       if (!d) {
-        const oldFocus = document.activeElement, focusLost = oldFocus?.closest("#ask, #facet, #step-filter, #pick, #list, #rail");
-        disableCatalogue(true); facet(mode); document.querySelectorAll("#step-filter input").forEach(x => { x.checked = +x.value === selected; });
+        const oldFocus = document.activeElement, focusLost = oldFocus?.closest("#ask, #facet, #step-filter, #dhama-filter, #pick, #list, #rail");
+        disableCatalogue(true); facet(mode); syncStep();
         if (!q.value && typeof history.state?.q === "string") q.value = history.state.q;
         message(true); retry.disabled = false; loading = false;
         if (focusLost || retryFocus && (document.activeElement === document.body || document.activeElement === retry)) retry.focus();

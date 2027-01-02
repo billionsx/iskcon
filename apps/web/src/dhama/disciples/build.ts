@@ -108,7 +108,8 @@ ${globalBar(menu)}${localBar(menu)}
 ${quote(words[0], l)}
 <section id="years" data-mode="y"><h2 class="total" aria-live="polite">${V.num(n)} ${V.many(n)} ${a("orderAll")}</h2>
 <fieldset id="facet" aria-label="${a("how")}">${[["y", "years"], ["p", "places"]].map(([v, k], i) => `<label><input type="radio" name="facet" value="${v}"${i ? "" : " checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
-<fieldset id="step-filter" aria-label="${a("stepFilter")}">${["stepAll","stepFirst","stepSecond","stepThird","stepDhama"].map((k,i)=>`<label><input type="radio" name="initiation-step" value="${i}"${i?"":" checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
+<fieldset id="step-filter" aria-label="${a("stepFilter")}">${["stepAll","stepFirst","stepSecond","stepThird"].map((k,i)=>`<label><input type="radio" name="initiation-step" value="${i}"${i?"":" checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
+<button type="button" id="dhama-filter" aria-pressed="false">${a("stepDhama")}</button>
 <div id="pick"><ul id="bars">${C.bars}</ul>
 <div id="at"><ul>${C.at}</ul><button type="button" class="pill" id="all-places"${V.byPlace.size<=24?" hidden":""}>${a("allPlaces")}</button></div></div>
 <p class="exact">${t("exact")}</p><p id="step-exact" class="exact" hidden>${t("stepExact")}</p></section>
