@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { url as siteURL } from "../../../routes";
 import { at, twins } from "../../langs";
-import { globalBar, localBar, nextBar, footBar, type Menu } from "../../menu/menu";
+import { globalBar, localBar, footBar, type Menu } from "../../menu/menu";
 import { PHOTOS } from "./address";
 import { compileCatalogue, type Photo, type Roll } from "./catalogue";
 const esc=(s:string)=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
@@ -41,7 +41,7 @@ function render(l:"en"|"ru",css:string,js:string,theme:string,first:Photo[],film
 <div class="ph-image-stage" aria-busy="false"><img class="ph-large" alt="" hidden><p class="ph-loading t-body" role="status" hidden>${u.loading}</p><p class="ph-error t-body" role="status" hidden>${u.error}</p></div>
 <div class="ph-cap"><p id="ph-caption">${first[0].id.toUpperCase()}</p><p class="ph-credit"><a class="ph-source" href="${esc(first[0].source)}" target="_blank" rel="noopener" title="${u.source}" hidden></a><span class="ph-credit-separator" hidden> · </span><span>${u.rights}</span></p>
 <p class="ph-counter" aria-live="polite" aria-atomic="true"><span></span> · <a href="/media/sp-archive/o/${first[0].id}.jpg" target="_blank" rel="noopener" class="ph-original" title="${u.original}"></a></p>
-</div></dialog></main>${nextBar(menu)}${footBar(menu)}<script id="ph-data" type="application/json">${json({first,films:films.map(({id,count,path})=>({id,count,path})),total,indexUrl,u,l})}</script><script src="${js}" defer></script></body></html>`;
+</div></dialog></main>${footBar(menu)}<script id="ph-data" type="application/json">${json({first,films:films.map(({id,count,path})=>({id,count,path})),total,indexUrl,u,l})}</script><script src="${js}" defer></script></body></html>`;
 }
 export function build(root:string,out:string|null){
  const {rolls,total,first}=compileCatalogue(root);
