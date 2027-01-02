@@ -104,3 +104,22 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 /* «Все труды» на карточке: цель касания не ниже 44 точек, вид прежний. */
 .all a { position: relative; }
 .all a::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; min-height: 44px; transform: translateY(-50%); }
+
+/* Individual songs: one stanza, one reading column on all three screens. */
+.song-reading { margin: var(--sp-content) auto 0; max-width: 66ch; }
+.song-settings { margin-top: 0; margin-bottom: var(--sp-quote); }
+.song-settings[open] { padding-bottom: var(--sp-para); }
+.song-choices { display: grid; gap: var(--sp-1); }
+.song-choices label { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; cursor: pointer; }
+.song-choices input { appearance: auto; accent-color: var(--accent); }
+.song-stanzas { display: grid; gap: var(--sp-item); }
+.song-stanza { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
+.song-stanza-no { color: var(--ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); padding-top: calc((var(--l-body) - var(--l-card)) / 2); font-variant-numeric: tabular-nums; }
+.song-lines, .song-heading, .song-unmatched { display: grid; gap: var(--sp-2); min-width: 0; }
+.song-line { white-space: pre-line; overflow-wrap: anywhere; text-wrap: pretty; }
+.song-line[lang="bn"] { font-family: "Bangla Sangam MN", "Kohinoor Bangla", "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", serif; }
+.song-line[data-song-layer="latin"], .song-line[data-song-layer="pronunciation"][lang="bn-Latn"] { color: var(--ink-2); }
+.song-line[data-song-layer="translation"] { margin-top: var(--sp-1); }
+.song-heading, .song-refrain, .song-unmatched h2 { font-weight: 600; }
+.song-refrain { color: var(--accent); }
+.song-unmatched h2 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }

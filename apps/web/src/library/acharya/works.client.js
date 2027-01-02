@@ -103,3 +103,25 @@
   window.addEventListener("pageshow", e => { if (!e.persisted) restore(); else restoreFocus(history.state?.worksIndexSearch?.focus); returnLink = null; });
   restore();
 })();
+
+/* A single, local preference for the layers of the current language. No text, IDs or profile data. */
+(() => {
+  const root = document.querySelector("[data-song-reading]"); if (!root) return;
+  const settings = root.querySelector(".song-settings"), choices = [...root.querySelectorAll("[data-song-choice]")];
+  const key = "mdb:song-layers:v1:" + root.dataset.songLang;
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch {}
+  for (const box of choices) { const layer = box.dataset.songChoice; box.checked = typeof saved[layer] === "boolean" ? saved[layer] : layer !== "latin"; }
+  if (!choices.some(box => box.checked)) choices[0].checked = true;
+  function apply() {
+    const active = new Set(choices.filter(box=>box.checked).map(box=>box.dataset.songChoice));
+    for (const line of root.querySelectorAll("[data-song-layer]")) line.hidden = !active.has(line.dataset.songLayer);
+    for (const row of root.querySelectorAll("[data-song-row]")) row.hidden = !row.querySelector("[data-song-layer]:not([hidden])");
+    // The last available layer remains selected, but can immediately be replaced by another.
+    for (const box of choices) box.disabled = active.size === 1 && box.checked;
+  }
+  for (const box of choices) box.addEventListener("change", () => { if (!choices.some(x=>x.checked)) box.checked=true; apply(); try {
+    const values = {...saved}; for(const x of choices) values[x.dataset.songChoice] = x.checked;
+    localStorage.setItem(key,JSON.stringify(values)); saved=values;
+  } catch {} });
+  apply(); settings.hidden = choices.length < 2;
+})();
