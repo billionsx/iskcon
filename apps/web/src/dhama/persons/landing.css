@@ -798,3 +798,4 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 @media (min-width: 1069px) { .pl-life { max-width: 980px; padding-inline: 0; } }
 .lf-list h3, .lf-more h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; } .lf-list h3 { margin-top: var(--sp-8); }
 .lf-more { margin-top: var(--sp-8); border-block: .5px solid var(--line); } .lf-more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 64px; } .lf-more summary h3 { margin: 0; } .lf-more .pl-plus { flex: none; }
+.lf-days small button { position: relative; letter-spacing: var(--k-note); } .lf-days small button::after { content: ""; position: absolute; inset: -14px -8px; }
