@@ -45,7 +45,7 @@ function wirePhotos() {
  }
  function apply() {
   filtered=photos.filter(p=>matchesPhoto(p,form.elements.q.value,u));
-  count.textContent=filtered.length?filtered.length+" "+u.result:u.empty;
+  count.textContent=filtered.length?filtered.length+" "+(filtered.length===1?u.one:u.result):u.empty;
   reset.hidden=!form.elements.q.value;
   grid.replaceChildren();append(visible);
  }
