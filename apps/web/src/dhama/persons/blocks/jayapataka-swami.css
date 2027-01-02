@@ -56,7 +56,7 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 
 /* ── вечный спутник ── */
 .jp-eternal { display: grid; gap: var(--sp-item); margin-top: var(--sp-content); padding: var(--sp-card); border-radius: var(--r); background: linear-gradient(150deg, rgb(56, 42, 16), rgb(22, 22, 24) 78%); }
-.jp-eternal .big > p { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
+@media (min-width: 735px) { .jp-eternal .big > p { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
 .jp-mine { margin-top: var(--sp-card-gap); padding: var(--sp-card); border-radius: var(--r); background: var(--ground-2); }
 .jp-mine .jp-said { margin-top: var(--sp-kicker); }
 @media (min-width: 735px) { .jp-eternal .jp-said:not(.big), .jp-mine .jp-said { max-width: 720px; } }
@@ -151,6 +151,7 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 .jp-ledger { margin-top: var(--sp-content); border-bottom: 1px solid var(--line); }
 .jp-ledger > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--sp-3); padding-block: var(--sp-row); border-top: 1px solid var(--line); align-items: baseline; }
 .jp-ledger dt { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.jp-ledger dd a, .jp-more h3 a { position: relative; } .jp-ledger dd a::after, .jp-more h3 a::after { content: ""; position: absolute; inset: -12px 0; }
 .jp-ledger dd { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 @media (min-width: 735px) { .jp-ledger > div { grid-template-columns: 200px minmax(0, 1fr); } .jp-ledger dd { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
 
