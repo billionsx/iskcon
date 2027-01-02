@@ -35,7 +35,6 @@
   const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); if (e.target.classList.contains("num")) count(e.target); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".pl-io").forEach((x) => seen.observe(x));
   /* в лестнице открыта одна ступень */
-  document.querySelectorAll(".pl-ladder details").forEach((d) => d.addEventListener("toggle", () => { if (d.open) document.querySelectorAll(".pl-ladder details[open]").forEach((o) => { if (o !== d) o.open = false; }); }));
   /* день личности: ближайшая дата календаря от сегодняшнего дня */
   document.querySelectorAll("[data-days]").forEach((b) => { const t = new Date().toISOString().slice(0, 10), all = b.dataset.days.split(","), d = all.find((x) => x >= t) || all[all.length - 1], lab = b.previousElementSibling; b.textContent = new Intl.DateTimeFormat(b.dataset.lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")); if (lab && lab.dataset.dayLabel) lab.textContent = lab.dataset.dayLabel.replace("{y}", d.slice(0, 4)); });
   /* место, личность, издание: имя открывает своё окно (окно из окна встаёт поверх); нажатие мимо окна закрывает */
