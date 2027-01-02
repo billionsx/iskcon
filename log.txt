@@ -1,0 +1,26 @@
+
+── /ru 820: движок закрылся (page.evaluate: Target crashed ), меряю ещё раз
+
+══ /ru 820 · экранов 29.2 · находок 3 · 53 с
+  снимок мягкий: 3
+    /media/persona/praudha-maya/devi-close-640.webp ×1 | ab.ab-white > IMG 0.95
+    /media/persona/ramananda-raya/hero-640.webp ×1 | ab.ab-white > IMG 0.53
+    /media/persona/jayapataka-swami/hero-640.webp ×1 | ab.ab-white > IMG 0.88
+
+══ /ru/about 820 · экранов 16.7 · находок 0 · 30 с
+
+══ /ru/what-is-mahabhava 820 · экранов 9.5 · находок 4 · 15 с
+  страница шире экрана: 1
+     ×1 | 1070 при 820
+  за краем экрана: 1
+    mds-reveal.in > H2 ×1 | Шримати Радхарани
+  слово разорвано по дефису: 1
+    lv-row.mds-reveal > H3 ×1 | анартха- / нивритти
+  пустота: 1
+    после «Ади‑лила» ×1 | 302 точек, дальше «Махабхава в Махабхава Дхаме» [снизу lv-row.mds-reveal.in:64 lv-road:120; сверху lv-road:120; внутри ]
+
+══ /ru/history 820 · экранов 36.7 · находок 2 · 56 с
+  снимок мягкий, крупнее нет: 1
+    /vi/ie5VCrZEgUw/sddefault.jpg ×1 | mds-film.mds-reveal > IMG 0.89
+  пустота: 1
+    после «В 2009 году, после встречи с Е.С. Бхакти Вигья» ×1 | 471 точек, дальше ««Миссия Господа Чайтаньи — одарить всех любовь» [снизу mds-open:33; сверху mds-scene.mds-proofs:64 ab.ab-tone.ab-white:120; внутри LI=47 A=47 LI=47 A=47]
