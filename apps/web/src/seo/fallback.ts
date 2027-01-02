@@ -5,6 +5,7 @@ import { ROOTS, canonicalPath } from "../routes";
 import { bookWork } from "../books";
 import { isHome, dhamaPage, DHAMA_SLUGS } from "../dhama/pages";
 import { ALL_LANGS, langAt, at } from "../dhama/langs";
+import { SEARCH_WORDS, isSearchPath, searchPath } from "../searchLocale";
 
 const roots = new Set<string>(ROOTS);
 // Прямые входы App.applyPath, которых нет в ROOTS; это не записи в базе.
@@ -13,6 +14,8 @@ const screens = new Set(["bogatstva", "path", "puja", "privacy", "downloader", "
   "restaurant", "post", "lichnosti-collection", "index.html"]);
 
 export function appScreen(path: string): boolean {
+  if (isSearchPath(path)) return true;
+  if (/^\/(?:ru\/)?search\//.test(path)) return false;
   if (isHome(path) || dhamaPage(path) || path === "/mahabhava" || canonicalPath(path)) return true;
   const [, root, child] = path.split("/");
   if (!root) return path === "/";
@@ -38,10 +41,9 @@ export function missingPage(path: string, head: boolean, styles: unknown = null)
   const ru = langAt(path)[0] === "ru", lang = ru ? "ru" : "en";
   const title = ru ? "Страница не найдена" : "Page not found";
   const home = ru ? "На главную" : "Home";
-  const search = ru ? "Поиск по сайту" : "Search the site";
-  const placeholder = ru ? "Имя, книга или место" : "Name, book or place";
-  const submit = ru ? "Найти" : "Search";
-  const resultLanguage = ru ? "" : "Search results currently open in Russian.";
+  const words = SEARCH_WORDS[lang];
+  const search = words.title, placeholder = words.placeholder404, submit = words.submit;
+  const resultLanguage = words.sourceNote;
   const menu: Menu = { l: lang, here: "404", name: title, tongues: { en: at("en"), ru: at("ru") } };
   const css = Array.isArray(styles) && styles.find(s => typeof s === "string" && /^assets\/standard-[a-zA-Z0-9_-]+\.css$/.test(s));
   const html = `<!doctype html><html lang="${lang}"><head>
@@ -62,7 +64,7 @@ main a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent
 .missing-search button{flex:0 0 auto;min-width:44px;padding:0 var(--sp-6,24px);border-radius:var(--radius-s,18px);background:var(--accent,CanvasText);color:var(--on-accent,Canvas);cursor:pointer}
 .missing-search :focus-visible{outline:2px solid var(--accent,CanvasText);outline-offset:var(--sp-1,4px)}
 .missing-search .search-language{margin:0;color:var(--ink-2,CanvasText)}</style></head>
-<body class="dhs">${globalBar(menu)}<main><p class="t-body">Mahābhāva Dhāma · 404</p><h1 class="t-title">${title}</h1><form class="missing-search t-body" action="/search" method="get" role="search"><label for="missing-query">${search}</label><div class="search-fields"><input id="missing-query" type="search" name="q" maxlength="120" required pattern=".*\\S.*" autocomplete="off" enterkeyhint="search" placeholder="${placeholder}"${resultLanguage ? ' aria-describedby="missing-search-language"' : ""}><button type="submit">${submit}</button></div>${resultLanguage ? '<p class="search-language t-card" id="missing-search-language">' + resultLanguage + "</p>" : ""}</form><a class="t-body" href="${at(lang)}">${home}</a></main>${footBar(menu)}</body></html>`;
+<body class="dhs">${globalBar(menu)}<main><p class="t-body">Mahābhāva Dhāma · 404</p><h1 class="t-title">${title}</h1><form class="missing-search t-body" action="${searchPath(lang)}" method="get" role="search"><label for="missing-query">${search}</label><div class="search-fields"><input id="missing-query" type="search" name="q" maxlength="120" required pattern=".*\\S.*" autocomplete="off" enterkeyhint="search" placeholder="${placeholder}"${resultLanguage ? ' aria-describedby="missing-search-language"' : ""}><button type="submit">${submit}</button></div>${resultLanguage ? '<p class="search-language t-card" id="missing-search-language">' + resultLanguage + "</p>" : ""}</form><a class="t-body" href="${at(lang)}">${home}</a></main>${footBar(menu)}</body></html>`;
   return new Response(head ? null : html, { status: 404, headers: {
     "Content-Type": "text/html; charset=utf-8", "Content-Language": lang,
     "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow",
