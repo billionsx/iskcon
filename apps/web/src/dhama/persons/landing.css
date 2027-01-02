@@ -645,7 +645,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
   .b-works .wk-head .verse p, .b-works .wk-find { margin-inline: 0; }
   .b-works .wk-tabs { justify-content: flex-start; }
 }
-.pl-shelf h3 { font-family: var(--display); font-style: normal; font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: pretty; overflow-wrap: normal; }
+.pl-shelf h3 { font-family: var(--display); font-style: normal; font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: balance; overflow-wrap: normal; }
 .pl-shelf h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; }
 .pl-shelf h3 + .pl-where { margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 .pl-src summary { align-items: baseline; }
