@@ -43,6 +43,7 @@ export const CHAPTERS: readonly (readonly Chapter[])[] = [
 const UI = {
   menu: ["Menu", "Меню"], close: ["Close", "Закрыть"], back: ["Back", "Назад"], parts: ["Mahābhāva Dhāma", "Махабхава Дхама"], home: ["home", "на главную"], more: ["More pages", "Другие страницы"], open: ["Open the menu", "Открыть меню"],
   photos: ["Photo archive", "Фотоархив"], directory: ["All sections", "Все разделы"], related: ["Related pages", "Связанные страницы"],
+  search: ["Search", "Поиск"],
   explore: ["Contents", "Содержание"], next: ["Next", "Далее"], over: ["Overview", "На этой странице"], lang: ["Language", "Язык"], feed: ["Latest", "Новое"], stream: ["The Mahābhāva Dhāma feed", "Лента Махабхава Дхамы"], on: ["Next", "Дальше"],
 } satisfies Record<string, Pair>;
 
@@ -54,6 +55,7 @@ const glue = (s: string) => esc(s).replace(/(^|[\s«])([А-Яа-яёЁ]{1,2}|the
 const line = (d: string, w = 1.6) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const LEFT = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${line("M14.5 4.5L7 12l7.5 7.5", 1.5)}</svg>`, RIGHT = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${line("M9.5 4.5L17 12l-7.5 7.5", 1.5)}</svg>`;
 const GLOBE = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="8" cy="8" r="6.45"/><ellipse cx="8" cy="8" rx="2.9" ry="6.45"/><path d="M1.55 8h12.9M2.5 4.7h11M2.5 11.3h11"/></g></svg>`;
+const LENS = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><circle cx="6.9" cy="6.9" r="5.1"/><path d="M10.7 10.7l3.9 3.9"/></g></svg>`;
 const DOWN = `<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">${line("M1.5 3.2L5 6.7l3.5-3.5", 1.3)}</svg>`, CROSS = `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">${line("M2 2l10 10M12 2L2 12", 1.7)}</svg>`;
 
 export interface Menu {
@@ -126,7 +128,7 @@ export function globalBar(m: Menu): string {
   const directory = `<li class="gn-directory"><h3>${u("directory")}</h3><div>${gs.map(g => `<section><h4>${glue(say(l, g.name))}</h4><ul>${groupLinks(l, g.sections).map(x => `<li>${a(x)}</li>`).join("")}</ul></section>`).join("")}</div></li>`;
   return `<header class="gn${m.light ? " lit" : ""}"><div class="gn-bar">${m.back ? `<button type="button" class="gn-exit" aria-label="${u("back")}">${LEFT}</button>` : ""}<a class="gn-mark" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a><button type="button" class="gn-back" aria-label="${u("back")}">${LEFT}</button>`
     + `<nav class="gn-nav" aria-label="${u("parts")}"><ul class="gn-list">${gs.map(item).join("")}${tongue}${directory}</ul></nav>`
-    + `<button type="button" class="gn-lang" aria-label="${esc(`${u("lang")}: ${tongueOf(l).label}`)}">${GLOBE}</button><button type="button" class="gn-burger" aria-expanded="false" data-open="${u("menu")}" data-close="${u("close")}" aria-label="${u("menu")}"><i></i><i></i></button></div><div class="gn-sheet" aria-hidden="true"></div><div class="gn-veil" aria-hidden="true"></div></header>`;
+    + `<a class="gn-search" href="${nearest(l, "/search")}" aria-label="${u("search")}"${m.here === "search" ? ' aria-current="page"' : ""}>${LENS}</a><button type="button" class="gn-lang" aria-label="${esc(`${u("lang")}: ${tongueOf(l).label}`)}">${GLOBE}</button><button type="button" class="gn-burger" aria-expanded="false" data-open="${u("menu")}" data-close="${u("close")}" aria-label="${u("menu")}"><i></i><i></i></button></div><div class="gn-sheet" aria-hidden="true"></div><div class="gn-veil" aria-hidden="true"></div></header>`;
 }
 
 /** Куда ведёт «Далее»: на следующую страницу по порядку чтения, с последней — к началу. */
@@ -196,5 +198,5 @@ export function footBar(m: Menu, notes = ""): string {
   return `<footer class="gf${m.light ? " lit" : ""}"${m.light ? " data-light" : ""}><div class="gf-in">${notes ? `<div class="gf-notes">${notes}</div>` : ""}`
     + `<nav class="gf-path" aria-label="${esc(name)}"><a class="gf-home" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a>${STEP}${crumb}<span aria-current="page">${glue(name)}</span></nav>`
     + `<nav class="gf-map" aria-label="${u("parts")}">${map}</nav>`
-    + `<p class="gf-society">${esc(say(l, SOCIETY))}</p><div class="gf-end"><p>ISKCON ${DHAMA_NAME}</p><p class="gf-lang">${tongues(m).map(tongue).join("")}</p></div></div></footer>`;
+    + `<p class="gf-society">${esc(say(l, SOCIETY))}</p><div class="gf-end"><p>ISKCON ${DHAMA_NAME}</p><p class="gf-search">${m.here === "search" ? `<span aria-current="page">${u("search")}</span>` : `<a href="${nearest(l, "/search")}">${u("search")}</a>`}</p><p class="gf-lang">${tongues(m).map(tongue).join("")}</p></div></div></footer>`;
 }
