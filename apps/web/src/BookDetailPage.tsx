@@ -1203,6 +1203,14 @@ export interface ChapterRow { id: string; number: string; title_ru: string; titl
  * которой только что был (зеркало «К главе» из стиха). Находит ряд по data-chid,
  * прокручивает ближайший скролл-контейнер так, чтобы глава встала под шапку, и
  * коротко подсвечивает фон. flashId сбрасывается через onConsume после анимации. */
+function focusContentsReturn(row: HTMLElement): void {
+  if (!LIB || row.closest("[inert]") || document.querySelector(".lib-site .ln.open, .lib-site .gn.open")) return;
+  // Явное «К содержанию»: восстановить фокус только когда уходящий лист его потерял.
+  // Не перехватывать новый фокус, который посетитель уже поставил сам.
+  const active = document.activeElement;
+  if (!active || active === document.body || active === document.documentElement || !active.isConnected)
+    row.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+}
 function useChapterFlash(flashId: string | null | undefined, onConsume: (() => void) | undefined, listRef: React.RefObject<HTMLDivElement | null>): string | null {
   const [flashCh, setFlashCh] = useState<string | null>(null);
   useEffect(() => {
@@ -1222,6 +1230,7 @@ function useChapterFlash(flashId: string | null | undefined, onConsume: (() => v
           } else {
             el.scrollIntoView({ block: "center", behavior: "auto" });
           }
+          focusContentsReturn(el);
           setFlashCh(flashId);
           setTimeout(() => setFlashCh((c) => (c === flashId ? null : c)), 1300);
         }
@@ -1337,6 +1346,7 @@ function CcContents({ work, libraryToc = null, libraryError = false, onRetryToc,
             const top = sc.scrollTop + (el.getBoundingClientRect().top - sc.getBoundingClientRect().top) - (subTop + (subNavEl.current?.offsetHeight ?? 42) + 12);
             sc.scrollTo({ top: Math.max(0, top), behavior: "auto" });
           } else { el.scrollIntoView({ block: "center", behavior: "auto" }); }
+          focusContentsReturn(el);
           setFlashCh(flashId);
           setTimeout(() => setFlashCh((c) => (c === flashId ? null : c)), 1300);
         }
@@ -3062,7 +3072,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       let frame = 0, raf = 0, last: HTMLElement | null = null;
       const restore = () => {
         const now = bookContentRef.current?.parentElement;
-        if (!now) return;
+        if (!now?.querySelector(":scope > .rd-chapter")) return;
         const active = document.activeElement;
         if (active && active !== document.body && active !== last && active !== opener && !active.closest(".rd-verse")) return;
         const rows = now.querySelectorAll<HTMLElement>(".rd-chapter [data-vref]");
@@ -3078,7 +3088,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       raf = requestAnimationFrame(restore);
       return () => cancelAnimationFrame(raf);
     }
-  }, [darkLibrary, readerOpen]);
+  }, [darkLibrary, readerOpen, chapterOpen]);
   const bookPrintRef = useRef<HTMLDivElement>(null);
   const [bookPrint, setBookPrint] = useState<{ chapters: ChapterRow[]; versesByCh: Record<string, ChapterVerse[]> } | null>(null);
   const [bookPct, setBookPct] = useState(0);
