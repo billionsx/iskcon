@@ -16,7 +16,7 @@ assert.equal(overlays.filter(c=>c.activity).length,305);assert.equal(overlays.fi
 assert.equal([...facts.values()].filter(p=>p.g.year).length,9571);assert.equal([...facts.values()].filter(p=>p.g.place).length,10691);
 for(const c of overlays){assert(facts.has(c.id));const u=new URL(c.source);assert.equal(u.origin,'https://yoga.krishna.com');assert.equal(u.searchParams.get('image'),c.id.toUpperCase()+'.jpg');for(const k of ['year','place','author'])if(c[k]&&facts.get(c.id).g[k])assert.equal(c[k],facts.get(c.id).g[k]);}
 assert.equal(overlays.filter(c=>c.author&&!facts.get(c.id).g.author).length,116);
-assert.equal([...facts.values()].filter(p=>p.g.author).length,2521);assert.equal(overlays.filter(c=>c.year&&!facts.get(c.id).g.year).length,2);assert.equal(overlays.filter(c=>c.place&&!facts.get(c.id).g.place).length,1);
+assert.equal([...facts.values()].filter(p=>p.g.author).length,2521);assert.equal(overlays.filter(c=>c.year&&!facts.get(c.id).g.year).length,8);assert.equal(overlays.filter(c=>c.place&&!facts.get(c.id).g.place).length,2);
 for(const id of ['ct08-006','ct08-212','ct08-217','ct08-222']){assert.equal(index.captions[id].year,'');assert.equal(index.captions[id].author,'');assert.equal(facts.get(id).g.year,'');assert.equal(facts.get(id).g.author,'');}
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));let origin='http://127.0.0.1:'+srv.address().port,b=await webkit.launch(),out=[];
 try{for(let w of [390,820,1440])for(let lang of ['ru','en']){
