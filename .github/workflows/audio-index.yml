@@ -1,0 +1,14 @@
+name: Записи Шрилы Прабхупады · полный перечень
+# Читает открытый указатель prabhupadavani.org бережно, одним потоком, и кладёт строки в ветку audio-index. На сайт ничего не выкладывает.
+on:
+  push: { branches: [claude/zvuk-sbor], paths: [".github/workflows/audio-index.yml", "tools/audio/index_full.py"] }
+permissions: { contents: write }
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q beautifulsoup4 && python tools/audio/index_full.py
+      - env: { TOKEN: "${{ github.token }}" }
+        run: mkdir out && mv index.json out && cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Записи, полный перечень [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/audio-index
