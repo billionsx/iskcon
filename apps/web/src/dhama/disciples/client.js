@@ -203,6 +203,17 @@
   retry.addEventListener("click", () => begin(true)); begin(false);
 
   const closeForHistory = () => who.open ? new Promise(resolve => { who.addEventListener("close",resolve,{once:true});hide(); }) : Promise.resolve();
+  // A same-page card link uses native history, so remember its actual departure point,
+  // not the older scroll position saved when the search or filter was last changed.
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.hasAttribute("download")||(a.target&&a.target!=="_self")||!D||who.open)return;
+    let u,h;try{u=new URL(a.href,location.href);h=decodeURIComponent(u.hash.slice(1));}catch{return;}
+    if(u.origin!==location.origin||u.pathname!==location.pathname||u.search!==location.search||u.hash===location.hash)return;
+    const terms=h.split("~"),id=terms.length===1?h:terms.length===2&&contextOK(terms[0])?terms[1]:null;
+    if(!idOK(id)||!rowById.has(id))return;
+    try{history.replaceState({...history.state,y:scrollY,focus:focusKey(),focusData:catalogueVersion,q:q.value,resultPage:q.value.trim()?pageState():undefined},"");}catch{}
+  });
+
   let navigationRevision=0; addEventListener("popstate",async()=>{const navigation=++navigationRevision;if (!await ready||navigation!==navigationRevision) return;const state=safeState(),[m,v0]=place(),n=stageAt(),v=v0??makeView(D,n).DEFAULT;
     const changed=m!==mode||v!==now||n!==selected, closing=who.open, intent=userIntent, rev=queryRevision;
     if(closing)await closeForHistory();
