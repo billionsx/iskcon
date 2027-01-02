@@ -226,7 +226,7 @@ export default function NotesScreen({ onBack, onNavigate, initial, capture }: { 
         <div ref={scrollRef} style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
           <div style={{ padding: "12px 16px 8px" }}>
             {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
-            <SearchField inputRef={(el) => { searchRef.current = el; }} value={q} onChange={setQ} placeholder={tx("Поиск в заметках")} onClear={() => setQ("")} />
+            <SearchField inputRef={(el) => { searchRef.current = el; }} value={q} onChange={setQ} placeholder={tx("Поиск в заметках")} onClear={() => { setQ(""); if (LIB) searchRef.current?.focus(); }} />
           </div>
 
           <div style={{ padding: "4px 16px calc(96px + env(safe-area-inset-bottom,0px))" }}>

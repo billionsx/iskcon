@@ -22,6 +22,7 @@ import { hotIn, typeset } from "../type";
 import { LANGS, at as siteAt, cited, langsOf, type Lang } from "../langs";
 import { native } from "../translit";
 import marks from "./marks.json";
+import photoPeople from "../archive/photos/people.json";
 import { profilesFor } from "./profiles";
 import { makeView } from "./view";
 
@@ -70,7 +71,10 @@ const pack = (d: Data, l: Lang, u: (k: string) => string) => {
   const p = d.people.map(([en, rus, end, date, place, x]) => { const y: More = { ...x }; delete y.b; if (x.s3) y.s3 = [x.s3[0], x.s3[1], name(x.s3[2], x.s3[3]), x.s3[3 - k]]; const other = ru || l !== "en" ? en : rus; return [name(en, rus), END[end], date, place, y, [other, x.b].filter(Boolean).join(" "), x.b ? other.length : 0]; });
   const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next", "initiations", "stepFilter", "stepAll", "stepFirst", "stepSecond", "stepThird", "orderAll", "orderFirst", "orderSecond", "orderThird", "byLetter", "noEventYear", "byLetterOn", "letterTo", "stepExact", "allPlaces", "stepDhama", "orderDhama", "manifested", "manifestedF", "cardMissing", "cardOutside"].map((x) => [x, u(x)]));
   const dhamaPages = Object.fromEntries(HEADS.filter(h => h.status === "live" && sitePage(h.slug) && isOpen(l, h.slug) && d.people.some(row => row[5].dhama === h.id)).map(h => [h.id, pathOf(h, l)]));
-  return { l, w, dhamaPages, profiles: profilesFor(d.people, l), at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
+  const links=photoPeople.filter(row=>row.status==="accepted"&&row.relation==="pictured");
+  for(const row of links)if(!d.people.some(([en,rus,,,,x])=>x.id===row.person&&en===row.name&&rus===row.nameRu))throw Error("Photo person identity "+row.person);
+  const photoLinks=ru||l==="en"?links:[];
+  return { l, w, dhamaPages, photoLinks, profiles: profilesFor(d.people, l), at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
 };
 
 const quote = (w: Word, l: Lang) => {

@@ -134,11 +134,11 @@ function Pressable({ onClick, children, style, ariaLabel }: { onClick?: () => vo
 }
 
 /* ───────── nav circular control (graphite on white) ───────── */
-function NavBtn({ ariaLabel, onClick, active, children, size = 40 }: { ariaLabel: string; onClick: () => void; active?: boolean; children: ReactNode; size?: number }) {
+function NavBtn({ ariaLabel, onClick, active, togglePressed, children, size = 40 }: { ariaLabel: string; onClick: () => void; active?: boolean; togglePressed?: boolean; children: ReactNode; size?: number }) {
   const [pressed, setPressed] = useState(false);
   const off = () => setPressed(false);
   return (
-    <button type="button" aria-label={ariaLabel} onClick={onClick}
+    <button type="button" aria-label={ariaLabel} aria-pressed={togglePressed} onClick={onClick}
       onPointerDown={() => setPressed(true)} onPointerUp={off} onPointerLeave={off} onPointerCancel={off}
       style={{ display: "grid", height: size, width: size, placeItems: "center", borderRadius: "50%", border: "none", cursor: "pointer", color: INK, background: pressed || active ? FILL : "transparent", transition: "background .12s ease", WebkitTapHighlightColor: "transparent" }}>
       {children}
@@ -1863,7 +1863,7 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
             <div style={{ fontSize: "var(--text-caption2)", color: INK2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{chNo(chapter.number)}{divShort ? ` · ${divShort}` : ""} · {bookTitle}</div>
           </div>
         )}
-        {!directTarget && <><NavBtn ariaLabel={tx("В избранное")} onClick={() => toggleFav(flash)} size={36}><span style={{ display: "inline-flex", color: fav ? "#FF3B30" : INK }}><HeartIcon size={18} filled={fav} /></span></NavBtn>
+        {!directTarget && <><NavBtn ariaLabel={tx("В избранное")} onClick={() => toggleFav(flash)} togglePressed={LIB ? fav : undefined} size={36}><span style={{ display: "inline-flex", color: fav ? (LIB ? GOLDT : "#FF3B30") : INK }}><HeartIcon size={18} filled={fav} /></span></NavBtn>
         {(!LIB || AUDIO_WORKS[work]) && <NavBtn ariaLabel={tx("Слушать")} onClick={async () => {
           if (!AUDIO_WORKS[work]) { flash(tx("Аудиокнига — скоро")); return; }
           const div = hierarchical ? chapter.id.split(".")[1] : undefined;
@@ -2488,7 +2488,7 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
           <div style={{ fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.01em", color: INK, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", padding: "0 4px" }}>{renderTitle(chapter.title_ru)}</div>
           <div style={{ fontSize: "var(--text-caption2)", color: INK2 }}>{numbered && !isText(chapter.title_ru) ? chNo(chapter.number) + " · " : ""}{bookTitle}</div>
         </div>}
-        <NavBtn ariaLabel={tx("В избранное")} onClick={() => toggleFav(flash)} size={36}><span style={{ display: "inline-flex", color: fav ? "#FF3B30" : INK }}><HeartIcon size={18} filled={fav} /></span></NavBtn>
+        <NavBtn ariaLabel={tx("В избранное")} onClick={() => toggleFav(flash)} togglePressed={LIB ? fav : undefined} size={36}><span style={{ display: "inline-flex", color: fav ? (LIB ? GOLDT : "#FF3B30") : INK }}><HeartIcon size={18} filled={fav} /></span></NavBtn>
         {(!LIB || (AUDIO_WORKS[work] && numbered)) && <NavBtn ariaLabel={tx("Слушать")} onClick={() => { if (!AUDIO_WORKS[work]) { flash(tx("Аудиокнига — скоро")); return; } const n = Number(chapter.number); player.playChapter(work, Number.isFinite(n) && n >= 1 ? n : 1, "plain"); }} size={36}><HeadphonesIcon size={18} /></NavBtn>}
         <span ref={moreRef} style={{ display: "inline-flex" }}><NavBtn ariaLabel={tx("Ещё")} onClick={() => setMenu(true)} size={36}><MoreIcon size={16} /></NavBtn></span>
       </header>
@@ -2780,7 +2780,7 @@ function VerseReader({ captureVerse, navigationPending = false, verseBar, semant
         <VerseTitle style={verseBar ? undefined : { margin: 0, fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.01em", color: INK, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{verseBar ? <button type="button" onClick={() => { if (vScrollRef.current) vScrollRef.current.scrollTop = 0; }}>{data?.label ?? refStr}</button> : data?.label ?? refStr}</VerseTitle>
         {!verseBar && source}
       </div>
-      <NavBtn ariaLabel={tx("В избранное")} onClick={() => toggleFav(flash)} size={36}><span style={{ display: "inline-flex", color: fav ? "#FF3B30" : INK }}><HeartIcon size={18} filled={fav} /></span></NavBtn>
+      <NavBtn ariaLabel={tx("В избранное")} onClick={() => toggleFav(flash)} togglePressed={LIB ? fav : undefined} size={36}><span style={{ display: "inline-flex", color: fav ? (LIB ? GOLDT : "#FF3B30") : INK }}><HeartIcon size={18} filled={fav} /></span></NavBtn>
       {(!LIB || AUDIO_WORKS[work]) && <NavBtn ariaLabel={tx("Слушать")} onClick={async () => {
         if (!AUDIO_WORKS[work]) { flash(tx("Аудиокнига — скоро")); return; }
         if (work === "bg") { player.playChapter(work, Number(chapterNo) || 1, "commentary"); return; }

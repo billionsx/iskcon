@@ -86,6 +86,8 @@
 .pl-tabs ol { display: flex; gap: var(--sp-2); width: max-content; padding: var(--sp-2) var(--side); margin-inline: auto; }
 .pl-tabs a { display: flex; align-items: center; height: 36px; padding: 0 var(--sp-4); border-radius: 980px; text-decoration: none; white-space: nowrap; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); transition: background-color .3s var(--curve), color .3s var(--curve); }
 .pl-tabs a[aria-current] { background: var(--ink); color: #000; }
+/* Переход по ленте глав: заголовок любой главы открывается ниже двух строк шапки, с воздухом над ним. */
+:where(section[id]) { scroll-margin-top: var(--sp-10); }
 [class*="b-pl-"], [class*="b-rr-"] { scroll-margin-top: 104px; }
 
 /* ── ряд под пальцем: общая основа галереи, ступеней и связей ── */
