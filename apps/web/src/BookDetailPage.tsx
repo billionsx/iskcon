@@ -3390,6 +3390,8 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   // Прыжок стих↔стих → replace (чтобы «назад» от стиха вёл к ГЛАВЕ, не к соседнему стиху).
   useEffect(() => {
     if (navLock.current || typeof window === "undefined") return;
+    // A late chapter/contents response cannot write the old book into a shelf entry after Back.
+    if (LIB && parseBookPath(window.location.pathname)?.work !== book.work) return;
     if (book.hierarchical) {
       // На прямом входе дождаться оглавления: иначе push книги и replace главы
       // создают две одинаковые записи главы и «Назад» не выходит из неё.
