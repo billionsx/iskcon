@@ -167,21 +167,34 @@ function daysIn(y: number, m: number): number { return new Date(y, m, 0).getDate
  * перехода. Сетка месяца сама по себе — обещание («тут что-то есть»), и пустой
  * день без точки честнее, чем открытый пустой экран (ср. ЗКН-Пр007).
  */
-function DateSheet({ open, ym, day, maxYm, dots, loading, onPreview, onPick, onUpcoming, onClose }: {
+function focusArchiveControl(el: HTMLElement | null | undefined) {
+  if (!el) return;
+  el.focus({ preventScroll: true });
+  const r = el.getBoundingClientRect();
+  if (!el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+}
+function ArchiveRetry({ onRetry, onKeyboardFocus }: { onRetry: () => void; onKeyboardFocus: () => void }) {
+  return <button type="button" onClick={e => { if (e.detail === 0 && document.activeElement === e.currentTarget) onKeyboardFocus(); onRetry(); }} style={{ minHeight: 44, minWidth: 44, padding: "8px 16px", border: "none", borderRadius: 999, background: "var(--color-glass-regular)", color: "var(--color-label)", font: "inherit", cursor: "pointer" }}>Повторить архив</button>;
+}
+
+function DateSheet({ open, ym, day, maxYm, dots, archiveState, onRetryArchive, onPreview, onPick, onUpcoming, onClose }: {
   open: boolean; ym: string | null; day: string | null; maxYm: string;
-  dots: Set<string>; loading: boolean;
+  dots: Set<string>; archiveState: "idle" | "busy" | "err" | "ready"; onRetryArchive: () => void;
   onPreview: (ym: string) => void; onPick: (path: string) => void; onUpcoming: () => void; onClose: () => void;
 }) {
   const today = todayISO();
   const start = ym || ymOfToday();
   const [py, setPy] = useState(() => Number(start.slice(0, 4)));
   const [pm, setPm] = useState(() => Number(start.slice(5, 7)));
+  const archiveMonthGrid = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!open) return;
     const s = ym || ymOfToday();
     setPy(Number(s.slice(0, 4))); setPm(Number(s.slice(5, 7)));
   }, [open, ym]);
   const pym = `${py}-${p2(pm)}`;
+  const archivePending = pym < LIVE_FROM_YM && (archiveState === "idle" || archiveState === "busy");
+  const archiveUnavailable = pym < LIVE_FROM_YM && archiveState === "err";
   useEffect(() => { if (open) onPreview(pym); }, [open, pym, onPreview]);
 
   const minY = Number(MIN_YM.slice(0, 4)), maxY = Number(maxYm.slice(0, 4));
@@ -225,7 +238,7 @@ function DateSheet({ open, ym, day, maxYm, dots, loading, onPreview, onPick, onU
       </div>
 
       <div className="t-kicker2" style={{ margin: "18px 2px 8px", color: "var(--color-label-3)" }}>Месяц</div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 7 }}>
+      <div ref={archiveMonthGrid} style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 7 }}>
         {MONTH_SHORT.map((mn, i) => {
           const off = monthOff(i + 1);
           return (
@@ -236,8 +249,12 @@ function DateSheet({ open, ym, day, maxYm, dots, loading, onPreview, onPick, onU
 
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", margin: "18px 2px 8px" }}>
         <div className="t-kicker2" style={{ color: "var(--color-label-3)" }}>День</div>
-        {loading && <div style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", color: "var(--color-label-3)" }}>Загружаем архив…</div>}
+        {archivePending && <div role="status" style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", color: "var(--color-label-3)" }}>Загружаем архив…</div>}
       </div>
+      {archiveUnavailable && <div style={{ padding: "8px 0 12px", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)" }}>
+        <div role="status" style={{ marginBottom: 6 }}>Архив этого месяца сейчас недоступен.</div>
+        <ArchiveRetry onRetry={onRetryArchive} onKeyboardFocus={() => focusArchiveControl(archiveMonthGrid.current?.querySelectorAll("button")[pm - 1])} />
+      </div>}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 4 }}>
         {WD_HEAD.map((w) => (
           <div key={w} style={{ padding: "2px 0 6px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.4px", color: "var(--color-label-4)" }}>{w}</div>
@@ -407,6 +424,7 @@ function LocationSheet({ open, current, onPick, onClose }: { open: boolean; curr
 }
 
 export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; onOpenEntity?: (id: string, type: string | null) => void }) {
+  const calendarRoot = useRef<HTMLDivElement | null>(null);
   const [loc, setLoc] = useState<LocCity>(loadStoredLoc);
   const [initialReturn] = useState<CalendarReturn | null>(() => {
     const saved = typeof window === "undefined" ? null : history.state?.calendarFilterReturn;
@@ -436,7 +454,17 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
    * менял бы адрес, а экран продолжал показывать прежний месяц. */
   const [route, setRoute] = useState<CalRoute>(() =>
     typeof window === "undefined" ? { ym: null, day: null } : routeFromPath(window.location.pathname));
-  useEffect(() => subscribeNav(() => setRoute(routeFromPath(window.location.pathname))), []);
+  useEffect(() => {
+    let lastPath = window.location.pathname;
+    return subscribeNav(() => {
+      const nextPath = window.location.pathname;
+      if (nextPath !== lastPath) {
+        lastPath = nextPath;
+        setPickOpen(false); setDateOpen(false); setPreviewYm(null);
+      }
+      setRoute(routeFromPath(nextPath));
+    });
+  }, []);
   // ЗКН-Н001: история — только через nav.ts.
   const goto = (path: string) => { setRoute(routeFromPath(path)); pushUrl(path); };
   useEffect(() => {
@@ -502,6 +530,8 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
       .then((evs) => { if (gen.current === g) { setPast(evs); setPastState("idle"); } })
       .catch(() => { if (gen.current === g) setPastState("err"); });
   }, [needPast, past, pastState, loc]);
+
+  const retryArchive = () => setPastState(s => s === "err" ? "idle" : s);
 
   const today = todayISO();
   const all = useMemo(() => [...(past || []), ...(live || [])], [past, live]);
@@ -570,7 +600,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   }, [filtered]);
 
   const busy = !live && !err;
-  const monthBusy = !!route.ym && route.ym < LIVE_FROM_YM && !past && pastState === "busy";
+  const monthBusy = !!route.ym && route.ym < LIVE_FROM_YM && !past && pastState !== "err";
   const monthErr = !!route.ym && route.ym < LIVE_FROM_YM && pastState === "err";
   const todayYm = ymOfToday();
   const baseYm = route.ym || todayYm;              // опорный месяц для шага ‹ ›
@@ -633,7 +663,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   }, [route.day, busy, monthBusy, months, past, pastState, loc.key, q, filt]);
 
   return (
-    <div>
+    <div ref={calendarRoot}>
       <div style={{ padding: "20px 0 0" }}>
         <div className="t-kicker2" style={{ color: GOLD }}>Вайшнавский календарь</div>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 5 }}>
@@ -765,6 +795,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
             )}
           </div>
         )}
+        {monthBusy && <div role="status" style={{ margin: "18px 2px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)" }}>Загружаем архив за {navLabel.toLowerCase()} для города «{loc.ru}»…</div>}
         {(busy || monthBusy) && !err && (
           <div style={{ display: "grid", gap: 12, marginTop: 10 }}>
             {[0, 1, 2].map((i) => <div key={i} style={{ height: 76, borderRadius: 20, background: "var(--color-glass-thin)", opacity: 0.7 }} />)}
@@ -772,7 +803,8 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
         )}
         {monthErr && (
           <div style={{ padding: "30px 10px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", lineHeight: 1.55, color: "var(--color-label-3)" }}>
-            Архив за {navLabel.toLowerCase()} для города «{loc.ru}» сейчас недоступен.
+            <div role="status" style={{ marginBottom: 8 }}>Архив за {navLabel.toLowerCase()} для города «{loc.ru}» сейчас недоступен.</div>
+            <ArchiveRetry onRetry={retryArchive} onKeyboardFocus={() => focusArchiveControl(calendarRoot.current?.querySelector<HTMLElement>('nav[aria-label="Фильтр календаря"] [role="tab"][aria-selected="true"]'))} />
           </div>
         )}
         {!busy && !monthBusy && !monthErr && !err && filtered.length === 0 && (
@@ -817,7 +849,8 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
       <LocationSheet open={pickOpen} current={loc} onPick={setLoc} onClose={() => setPickOpen(false)} />
       <DateSheet
         open={dateOpen} ym={route.ym} day={route.day} maxYm={maxYm} dots={dots}
-        loading={pastState === "busy"}
+        archiveState={past ? "ready" : pastState}
+        onRetryArchive={retryArchive}
         onPreview={setPreviewYm}
         onPick={goto}
         onUpcoming={() => goto("/calendar")}
