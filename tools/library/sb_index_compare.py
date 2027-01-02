@@ -5,12 +5,15 @@ from pathlib import Path
 
 ROW=re.compile(r"^\| \[(\d+)\]\(https://vedabase\.io/ru/library/sb/(\d+)/(\d+)/\) \| (\d+) \| (\d+) \| (.*?) \|$")
 REF=re.compile(r"sb\.(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$")
-MAP_SHA256="2d3d849c65d5c1cba48217b451969c212c14ee672df4302c62f88c2978ad6f0f"
-EARLY_MAP_SHA256="45d83195b29f772eeb8d80fbeb24a15a90d8ae93a5edadcd67e924d9b1c9090d"
+MAP_SHA256="ad5cdc3b96dcf0f26b3f38ae8fcb07ff9a3628037ad80bcf419d68c91bc2f0e9"
+EARLY_MAP_SHA256="2e87623060bffce55a7203d1379a09d2c90f3d8bb8137f1da96b2efacd09c4c4"
 AUDIT_SHA256="d55ba1ce4ba9096dc0f3568ffc87a1b785f1df0f5061338a0871123ab3f1fbb2"
 AUDIT_SHA256_WITH_ORIGINAL_DIAGNOSTICS="a186d68badc052773df51d00e0b5b96e8565623d183a3b01352b33025db6adfa"
 # Pin the reviewed map. A new source map requires explicit review of the pin.
-PENDING={"sb.5.16.20-21":"RU anchor label 20–2; EN label 20–21; inspect RU href in existing snapshot"}
+# RU index 5.16: displayed 20–2, actual href /ru/library/sb/5/16/20-21/.
+# The evidence closes only the numbered-group uncertainty.
+PENDING={}
+VERIFIED_HREF={"sb.5.16.20-21":"https://vedabase.io/ru/library/sb/5/16/20-21/"}
 def load_audit(path):
     if hashlib.sha256(path.read_bytes()).hexdigest() not in {AUDIT_SHA256,AUDIT_SHA256_WITH_ORIGINAL_DIAGNOSTICS}: raise ValueError("unreviewed base audit hash")
     sys.dont_write_bytecode=True
@@ -45,7 +48,7 @@ def read_map(text,old,early):
     for c in range(1,13):
         values=[v for (n,h),v in expected.items() if n==c]
         if (len(values),sum(x[0] for x in values),sum(x[1] for x in values))!=old.TOTALS[c]:raise ValueError("map canto count")
-    if any(k not in expected[5,16][2] for k in PENDING):raise ValueError("pending map key")
+    if any(k not in expected[5,16][2] for k in PENDING.keys() | VERIFIED_HREF.keys()):raise ValueError("reviewed map key")
     for c in (1,2):
         for h,(p,n,_) in enumerate(old.BASE[c],1):
             if expected[c,h][:2]!=(p,n):raise ValueError("early chapter totals")
@@ -55,7 +58,7 @@ def read_map(text,old,early):
     return expected
 
 def known_refs(canto,old,expected):
-    """Exact numbered metadata; RU 5.16 remains conditional."""
+    """Exact numbered metadata, including the RU 5.16 href."""
     return {ch:row[2] for (n,ch),row in expected.items() if n==canto}
 
 def compare_compiled(root,selected,old,expected,base_refs):
@@ -155,7 +158,7 @@ if __name__=="__main__":
             result.append({"compiled_exact_index_errors":errors,
                            "unverified_grouped_chapters":[k for x in result for k in x["unverified_grouped_chapters"]],
                            "blocked":bool(errors or any(x["unverified_grouped_chapters"] or x["pending_RU_href"] for x in result)),
-                           "scope":"numeric TOC/filenames only, not #159 layers or search; unresolved group boundaries and pending RU href remain"})
+                           "scope":"numeric TOC/filenames only, not #159 layers, search or commentary completeness"})
     except (OSError,ValueError,KeyError,TypeError,AttributeError) as e: print(json.dumps({"error":type(e).__name__}));raise SystemExit(2)
     print(json.dumps(result,ensure_ascii=False,sort_keys=True))
     raise SystemExit(int(any(x["blocked"] for x in result)))
