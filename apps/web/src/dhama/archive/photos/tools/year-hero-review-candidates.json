@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "law": [
+    "8.1",
+    "8.4",
+    "3.7",
+    "20.14"
+  ],
+  "scope": "Shortlist for visual verification by authorized reviewer. No image read, face or slide-border assertion; no person recognition.",
+  "before": "No verified composition candidate",
+  "after": "Nine year-supported candidates for visual review only, no selected cover",
+  "groups": [
+    {
+      "year": 1965,
+      "totalYearRecords": 6,
+      "candidates": [
+        {
+          "id": "ct18-195",
+          "year": "1965",
+          "place": "Butler, PA",
+          "source": "https://yoga.krishna.com/cgi-bin/ImageFolio42/imageFolio.cgi?action=view&image=CT18-195.jpg&img=120&link=Prabhupada_Photos&tt=",
+          "journalRow": 72,
+          "derivativeDimensions": [
+            722,
+            475
+          ],
+          "compositionStatus": "unverified",
+          "reason": "Individual source verifies year/place, not facial composition"
+        },
+        {
+          "id": "ct18-197",
+          "year": "1965",
+          "place": "Butler, PA",
+          "source": "https://yoga.krishna.com/cgi-bin/ImageFolio42/imageFolio.cgi?action=view&image=CT18-197.jpg&img=120&link=Prabhupada_Photos&tt=",
+          "journalRow": 72,
+          "derivativeDimensions": [
+            542,
+            440
+          ],
+          "compositionStatus": "unverified",
+          "reason": "Individual source verifies year/place, not facial composition"
+        },
+        {
+          "id": "ct18-194",
+          "year": "1965",
+          "place": "Butler, PA",
+          "source": "https://yoga.krishna.com/sp/_index.pdf",
+          "journalRow": 72,
+          "derivativeDimensions": [
+            722,
+            477
+          ],
+          "compositionStatus": "unverified",
+          "reason": "Year/place from journal range only; dimensions not sufficient"
+        }
+      ]
+    },
+    {
+      "year": 1968,
+      "totalYearRecords": 8,
+      "candidates": [
+        {
+          "id": "ct54-001",
+          "year": "1968",
+          "place": "San Francisco",
+          "source": "https://yoga.krishna.com/sp/_index.pdf",
+          "journalRow": 263,
+          "derivativeDimensions": [
+            471,
+            718
+          ],
+          "compositionStatus": "unverified",
+          "reason": "Year/place from journal range only; dimensions not sufficient"
+        },
+        {
+          "id": "ct54-002",
+          "year": "1968",
+          "place": "San Francisco",
+          "source": "https://yoga.krishna.com/sp/_index.pdf",
+          "journalRow": 263,
+          "derivativeDimensions": [
+            471,
+            643
+          ],
+          "compositionStatus": "unverified",
+          "reason": "Year/place from journal range only; dimensions not sufficient"
+        },
+        {
+          "id": "ct51-001",
+          "year": "1968",
+          "place": "San Francisco",
+          "source": "https://yoga.krishna.com/sp/_index.pdf",
+          "journalRow": 244,
+          "derivativeDimensions": [
+            603,
+            418
+          ],
+          "compositionStatus": "unverified",
+          "reason": "Year/place from journal range only; dimensions not sufficient"
+        }
+      ]
+    },
+    {
+      "year": 1969,
+      "totalYearRecords": 35,
+      "candidates": [
+        {
+          "id": "ct18-122",
+          "year": "1969",
+          "place": "Boston",
+          "source": "https://yoga.krishna.com/sp/_index.pdf",
+          "journalRow": 70,
+          "derivativeDimensions": [
+            723,
+            486
+          ],
+          "compositionStatus": "unverified",
+          "reason": "Year/place from journal range only; dimensions not sufficient"
+        },
+        {
+          "id": "ct18-128",
+          "year": "1969",
+          "place": "Boston",
+          "source": "https://yoga.krishna.com/sp/_index.pdf",
+          "journalRow": 70,
+          "derivativeDimensions": [
+            723,
+            483
+          ],
+          "compositionStatus": "unverified",
+          "reason": "Year/place from journal range only; dimensions not sufficient"
+        },
+        {
+          "id": "ct54-004",
+          "year": "1969",
+          "place": "San Francisco",
+          "source": "https://yoga.krishna.com/sp/_index.pdf",
+          "journalRow": 264,
+          "derivativeDimensions": [
+            473,
+            729
+          ],
+          "compositionStatus": "unverified",
+          "reason": "Year/place from journal range only; dimensions not sufficient"
+        }
+      ]
+    }
+  ],
+  "missingYearRecords": [
+    {
+      "year": 1966,
+      "exactGroupRecords": 0
+    },
+    {
+      "year": 1967,
+      "exactGroupRecords": 0
+    },
+    {
+      "year": 1970,
+      "exactGroupRecords": 0
+    }
+  ],
+  "status": "not integrated; require reviewer with permitted media view"
+}
