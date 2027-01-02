@@ -50,6 +50,7 @@
   "initiated-at": {"out": {"en": "Place of initiation", "ru": "Место посвящения"}, "back": {"en": "Initiated here", "ru": "Здесь приняли посвящение"}},
   "was-at": {"out": {"en": "Places", "ru": "Места"}, "back": {"en": "Who was here", "ru": "Кто здесь был"}},
   "author-of": {"out": {"en": "Books and works", "ru": "Книги и труды"}, "back": {"en": "Author", "ru": "Автор"}},
+  "said": {"out": {"en": "Words", "ru": "Слова"}, "back": {"en": "Whose words", "ru": "Чьи слова"}},
   "speaker-of": {"out": {"en": "Spoken", "ru": "Лекции и рассказы"}, "back": {"en": "Speaker", "ru": "Рассказчик"}},
   "hearer-of": {"out": {"en": "Heard", "ru": "Что услышано"}, "back": {"en": "Hearers", "ru": "Слушатели"}},
   "appears-in": {"out": {"en": "Told of in", "ru": "Где рассказано"}, "back": {"en": "Who is in it", "ru": "О ком здесь"}},

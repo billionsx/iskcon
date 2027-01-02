@@ -11,7 +11,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { KINDS, RELS, type Kind, type Rel } from "./model";
-import { collect, type Graph } from "./sources";
+import { collect, siteTexts, type Graph } from "./sources";
 import { core, index, near } from "./words";
 import { bucket, CHUNK, TEXTS, SHARDS, type Head } from "./shape";
 
@@ -63,6 +63,6 @@ export function pack(g: Graph, out: string): string[] {
 }
 
 if ((import.meta as unknown as { main?: boolean }).main) {
-  const g = collect(join(import.meta.dirname, "../../..")), out = process.argv[2]; console.log(JSON.stringify(stats(g), null, 1)); console.log("не разобрано:", g.lost.length); if (process.argv.includes("--lost")) for (const [k, v] of g.lost) console.log(v, k);
+  const g = collect(join(import.meta.dirname, "../../..")), out = process.argv[2], seo = process.argv.find((x) => x.startsWith("--seo=")); if (seo) console.log("тексты презентации:", siteTexts(g, seo.slice(6))); console.log(JSON.stringify(stats(g), null, 1)); console.log("не разобрано:", g.lost.length); if (process.argv.includes("--lost")) for (const [k, v] of g.lost) console.log(v, k);
   if (process.argv.includes("--merged")) console.log(g.merged.join("\n")); if (out && !out.startsWith("--")) console.log(pack(g, out).join("\n"));
 }

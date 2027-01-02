@@ -66,6 +66,7 @@ const REL = {
   "initiated-at": 0,
   "was-at": 0,
   "author-of": 0,
+  "said": 0,
   "speaker-of": 0,
   "hearer-of": 0,
   "appears-in": 0,
