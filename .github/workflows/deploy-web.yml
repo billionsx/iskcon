@@ -108,6 +108,8 @@ jobs:
         run: python3 tools/dhama/space-lint.py
       - name: Каждое число standard.css совпадает с меркой живой apple.com, своё не вносится молча (слово владельца 02.01.2027)
         run: python3 tools/dhama/apple-lint.py
+      - name: Страница собрана из общих блоков, своей вёрстки не прибавилось (слово владельца 02.01.2027)
+        run: python3 tools/dhama/kit-lint.py
       - name: Одна гарнитура, вид текста и разрядка только из таблицы apple.com (слово владельца 02.01.2027)
         run: python3 tools/dhama/type-lint.py
       - name: Перед источником ничего не пишется, русские кавычки «ёлочки» (слово владельца 02.01.2027)
