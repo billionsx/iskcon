@@ -30,7 +30,9 @@
     return `<li><a class="go" href="${go ? esc(h.href) : "#" + esc(h.k)}"><span class="tx"><b>${lit(h.t, h.tm)}</b>${sub ? `<span>${sub}</span>` : ""}${h.x ? `<span class="x">${lit(h.x, h.xm)}</span>` : ""}</span>${h.img ? `<img src="${esc(h.img)}" alt="" loading="lazy" decoding="async">` : ""}</a>${go ? `<a class="ties" href="#${esc(h.k)}" aria-label="${esc(U.ties + ": " + h.t)}">${W.icon.ties}</a>` : ""}</li>`;
   };
   const shot = (h) => `<li><a href="#${esc(h.k)}" aria-label="${esc([h.t, h.s].filter(Boolean).join(". "))}"><img src="${esc(h.img)}" alt="" loading="lazy" decoding="async"></a></li>`;
-  const spot = (h) => `<li><a class="go" href="${esc(h.href)}"><span class="tx"><b>${esc(h.t)}</b>${h.s ? `<span>${esc(h.s)}</span>` : ""}<span class="x">${lit(h.x, h.xm)}</span></span></a></li>`;
+  /* строка не рвётся внутри «Ади-лила» и между словом и числом: пробел перед числом неразрывный, у дефиса стоит соединитель. Длина отметок поиска меняется, поэтому только для заголовков без отметок */
+  const whole = (t) => t.replace(/ (?=\d)/g, "\u00a0").replace(/([^\s-]{1,12})-(?=[^\s-]{1,8}(?:\s|,|$))/g, "$1\u2060-\u2060");
+  const spot = (h) => `<li><a class="go" href="${esc(h.href)}"><span class="tx"><b>${esc(whole(h.t))}</b>${h.s ? `<span>${esc(whole(h.s))}</span>` : ""}<span class="x">${lit(h.x, h.xm)}</span></span></a></li>`;
   const MIXED = new Set(["text", "more", "book", "place"]);
   const list = (tab, hits) => (tab === "photo" ? `<ul class="shots">${hits.map(shot).join("")}</ul>` : `<ul class="rows">${hits.map(tab === "verse" ? spot : (h) => row(h, MIXED.has(tab))).join("")}</ul>`);
   const nameOf = (tab) => W.tabs.find(([t]) => t === tab)?.[1] ?? "";
