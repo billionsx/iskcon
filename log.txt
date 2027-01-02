@@ -1,0 +1,4 @@
+
+── / 1440: движок закрылся (page.evaluate: Target crashed ), меряю ещё раз
+
+══ / 1440 НЕ ОТКРЫЛАСЬ: page.evaluate: Target page, context or browser has been closed
