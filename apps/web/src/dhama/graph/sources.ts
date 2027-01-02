@@ -346,6 +346,8 @@ const dated = (t: string): string | undefined => {
 const verseId = (en: string) => { const m = /(Ādi|Madhya|Antya)-līlā · Chapter (\d+) · Texts? (\d+)(?:–\d+)?$/.exec(en); return m ? `v-${m[1].toLowerCase().replace("ā", "a")}-${m[2]}-${m[3]}` : ""; };
 const VOICE = new Map<string, string | undefined>(), voice = (en: string) => { if (!VOICE.has(en)) { const a = (byCore.get(core(en)) ?? []).filter((k) => nodes.get(k)?.type !== "disciple"); VOICE.set(en, /^Śrīla Prabhupāda$/.test(en) ? PRABHUPADA : /^Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura/.test(en) ? "person:bhaktisiddhanta" : a.length === 1 ? a[0] : undefined); } return VOICE.get(en); };
 const WHOSE = (json<any[]>(path(D, "persons/names.json")) as { id: string; en: string }[]).filter((x) => !/^(book|place)-/.test(x.id)).map((x) => ({ k: [x.id, SAME[x.id], `${x.id}-raya`, `${x.id}-dasa-babaji`, x.id.replace("-babaji", "-dasa-babaji")].filter(Boolean).map((i) => personKey(i!)).find((k) => nodes.has(k)), en: new RegExp(x.en) })).filter((x) => x.k);
+/** Короткая запись стиха, какой её набирают: «ЧЧ Мадхья 8.282», «CC Madhya 8.282». */
+const short = (en: string): string[] | undefined => { const m = /(Ādi|Madhya|Antya)-līlā · Chapter (\d+) · Texts? (\d+)/.exec(en); return m ? [`ЧЧ ${{ Ādi: "Ади", Madhya: "Мадхья", Antya: "Антья" }[m[1]]} ${m[2]}.${m[3]}`, `CC ${m[1]} ${m[2]}.${m[3]}`] : undefined; };
 const SCRIPT: [RegExp, string][] = [[/^Śrī Caitanya-caritāmṛta/, "cc"], [/^Śrīmad-Bhāgavatam/, "sb"], [/^Bhagavad-gītā/, "bg"]];
 for (const h of HEADS as any[]) {
   if (h.status !== "live") continue; const dir = path(D, "persons/content", h.id), per = real(`person:${h.id}`), S = `persons/${h.id}`, story = json<any[]>(path(dir, "story.json"));
@@ -353,7 +355,7 @@ for (const h of HEADS as any[]) {
   let src: Record<string, any> = {}; try { src = json(path(dir, "sources.json")); } catch { /* страница без источников */ }
   for (const [id, q] of Object.entries(src)) {
     if (!q.text?.ru || !q.ref?.ru) continue; const line = (l: "en" | "ru") => q.ref[l].replace(/\n| · /g, ", ").replace(/, (Глава|Текст|Часть|Песнь|Стих)(?= )/g, (_: string, w: string) => ", " + w.toLowerCase()), v = verseId(q.ref.en), inside = (t: string) => t.replace(/\n/g, " ").replace(/^«([^»]*)»$/, "$1");
-    const k = put({ key: `quote:${h.id}-${id}`, kind: "quote", ru: `«${cut(inside(q.text.ru), 150)}»`, en: `“${cut(inside(q.text.en).replace(/“/g, "‘").replace(/”/g, "’"), 150)}”`, lineRu: line("ru"), lineEn: line("en"), textRu: q.text.ru.length > 150 ? q.text.ru : undefined, textEn: q.text.en.length > 150 ? q.text.en : undefined, href: `/${h.slug}${v && read.has(id) ? "#" + v : used.has(id) ? "#" + used.get(id) : ""}`, rank: 30, src: S });
+    const k = put({ key: `quote:${h.id}-${id}`, kind: "quote", ru: `«${cut(inside(q.text.ru), 150)}»`, en: `“${cut(inside(q.text.en).replace(/“/g, "‘").replace(/”/g, "’"), 150)}”`, lineRu: line("ru"), lineEn: line("en"), textRu: q.text.ru.length > 150 ? q.text.ru : undefined, textEn: q.text.en.length > 150 ? q.text.en : undefined, href: `/${h.slug}${v && read.has(id) ? "#" + v : used.has(id) ? "#" + used.get(id) : ""}`, rank: 30, names: short(q.ref.en), src: S });
     tie(k, "about", per, S, { sure: "primary" }); const w = voice(q.who?.en ?? ""); if (w) tie(w, "said", k, S, { sure: "primary" });
     for (const [re, b] of SCRIPT) if (re.test(q.ref.en) && bookBy.has(b)) tie(k, "cites", bookBy.get(b), S, { sure: "primary", note: line("ru") });
     for (const n of WHOSE) if (n.k !== per && n.en.test(q.text.en)) tie(k, "about", n.k, S, { sure: "primary" });
@@ -401,6 +403,9 @@ for (const x of nodes.values()) {
   if (x.kind === "person") { x.ru = x.ru.replace(/ Деви Даси(?= |$)/, " деви даси").replace(/ Дас(а?)(?= |$)/g, " дас$1"); x.en = x.en.replace(/ Dev[īi] Dās[īi](?= |$)/, " devī dāsī").replace(/ Dāsa(?= |$)/g, " dāsa"); }
   if ((x.lineRu ?? "").length < 12 && x.kind === "place" && x.type === "holy") x.lineRu = undefined;
 }
+/* как имя говорят вслух и пишут коротко: источник такого написания не даёт, а ищут так */
+const SPOKEN: Record<string, { names: string[]; en?: string }> = { "person:jayapataka-swami": { names: ["Джай Патака", "Джай Патака Свами"] }, "place:navadvipa-tovp": { names: ["TOVP", "ТОВП", "Temple of the Vedic Planetarium", "Адбхута Мандир"], en: "Temple of the Vedic Planetarium, ISKCON" } };
+for (const [k, v] of Object.entries(SPOKEN)) { const n = nodes.get(real(k)); if (!n) { miss(`написание без личности: ${k}`); continue; } n.names = [...new Set([...(n.names ?? []), ...v.names])]; if (v.en) n.en = v.en; }
 /* личность, у которой в источнике есть только русское имя: простая запись латиницей, без диакритики, которой источник не даёт */
 const LATIN: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "yo", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "ph", х: "h", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
 const latin = (t: string) => t.replace(/Дж/g, "J").replace(/дж/g, "j").replace(/Свами/g, "Swami").replace(/[А-Яа-яЁё]/g, (c) => { const v = LATIN[c.toLowerCase()]; return c === c.toLowerCase() ? v : v.charAt(0).toUpperCase() + v.slice(1); });
