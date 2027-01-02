@@ -78,7 +78,7 @@ for (const [en, ru, c] of [["India", "Индия", "IN"], ["USA", "США", "US"
 for (const [id, p] of Object.entries(json<Record<string, { name: P2; where: P2; about: P2; google: string; who?: string[] }>>(path(D, "persons/places.json")))) {
   const key = `place:${id.replace(/^place-/, "")}`, same = placeBy.get(nameKey(p.name.en)) ?? placeBy.get(nameKey(p.name.ru)), at = /query=(-?[\d.]+)(?:%2C|,)(-?[\d.]+)/.exec(p.google);
   if (same && same !== key) alias.set(key, same);
-  const k = put({ key, kind: "place", type: "holy", ru: p.name.ru, en: p.name.en, lineRu: p.where.ru, lineEn: p.where.en, textRu: p.about.ru, textEn: p.about.en, lat: at ? +at[1] : undefined, lng: at ? +at[2] : undefined, rank: 60, src: "persons/places.json" });
+  const k = put({ key, kind: "place", type: (p as { photo?: unknown }).photo ? "city" : "holy", ru: p.name.ru, en: p.name.en, lineRu: p.where.ru, lineEn: p.where.en, ...((p as { photo?: unknown }).photo ? {} /* строка фотоархива: город известен, слова о нём сказаны о снимке, а не о месте */ : { textRu: p.about.ru, textEn: p.about.en }), lat: at ? +at[1] : undefined, lng: at ? +at[2] : undefined, rank: (p as { photo?: unknown }).photo ? 40 : 60, src: "persons/places.json" });
   for (const n of [p.name.ru, p.name.en]) know(n, k);
   if (/India|Индия/.test(p.where.en)) tie(k, "within", country("IN"), "persons/places.json");
   for (const w of p.who ?? []) tie(personKey(w), "was-at", k, "persons/places.json", { sure: "primary" });
