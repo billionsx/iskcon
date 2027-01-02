@@ -1,0 +1,10 @@
+  окно place-puri: 296…884 из 1180
+
+══ /ru/srila-prabhupada 820 · экранов 18.0 · находок 3 · 29 с
+  снимок растянут: 1
+    /media/persona/prabhupada/studio-640.webp ×1 | pl-io.on > IMG 339x1474 из 377x248
+  снимок мягкий: 1
+    /media/persona/prabhupada/studio-640.webp ×1 | pl-io.on > IMG 0.17
+  снимок крупнее своей чёткости: 1
+    /media/persona/prabhupada/studio-640.webp ×1 | pl-io.on > IMG 2240 на экране, чёткий до 897
+  помеха: картинок без снимка 3 (/media/sp-archive/small/ct60-106.webp грузится, /media/sp-archive/small/ct05-182.webp грузится, /media/sp-archive/small/ct14-003.webp грузится); с сайта не пришло 0 ()
