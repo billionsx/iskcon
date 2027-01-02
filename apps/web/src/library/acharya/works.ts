@@ -190,8 +190,13 @@ function one(w: Work, l: Lang, text: string): string {
 }
 function index(l: Lang): string {
   const group = (by: string, [kind, , many]: (typeof KINDS)[number]) => { const list = WORKS.filter((w) => w.by === by && w.kind === kind); if (!list.length) return ""; list.sort((a, b) => (a.year ?? "9").localeCompare(b.year ?? "9") || (a.in ?? "").localeCompare(b.in ?? "") || place(a) - place(b)); return `<details><summary>${many[l]}<span>${list.length}</span></summary><ol class="list">${list.map((w) => row(l, w)).join("")}</ol></details>`; };
+  const searchNames = (by: string): string => {
+    if (l !== "ru" && l !== "en") return "";
+    const h = HEADS.find(x => x.slug === ACHARYAS[by].slug);
+    return h ? ` data-author-search="${esc([h.name.en, h.name.ru, h.slug, ...h.aliases].join(" "))}"` : "";
+  };
   return `<div class="works"><h1>${UI.all[l]}</h1><p class="about">${glue(UI.about[l])}</p><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input type="search" placeholder="${UI.find[l]}" aria-label="${UI.find[l]}" autocomplete="off" enterkeyhint="search"></label>`
-    + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
+    + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"${searchNames(by)}><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
 /** Текст, который стоит на самой странице: подлинник латиницей (iast) или по-английски (own), старый английский перевод (en), примечания издания. */
 export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; /** То же кириллицей для пения, строфа в строфу: стоит на русской странице. */ cyr?: string[]; /** Номера строф, как они напечатаны в издании: когда счёт прерывается или начинается заново. */ num?: number[]; own?: string[]; /** То же по-русски: стоит на русской странице вместо английского. */ ownRu?: string[]; /** Русский текст: строфа в строфу с iast, абзац в абзац с prose, примечание к примечанию. */ ru?: string[]; proseRu?: string[]; notesRu?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания, **жирным** то, что жирно в издании. */ prose?: string[]; /** Звучание абзацев «= » и «~ » по порядку: латиницей и кириллицей. */ say?: string[]; sing?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; /** Перевод на другие языки, часть в часть с подлинником: v со строфами, prose с абзацами, notes с примечаниями. Русский стоит в ru, proseRu, notesRu. */ to?: Partial<Record<Lang, Said>>; source?: Pair }

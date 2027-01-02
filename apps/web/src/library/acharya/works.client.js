@@ -31,12 +31,16 @@
     return;
   }
   const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f\u093c\u09bc]/g, "").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9\u0900-\u09ff]+/g, " ").trim();
-  const rows = [...document.querySelectorAll(".works .list li")].map((el) => [el, plain(el.textContent)]), groups = [...document.querySelectorAll(".works details")], none = document.querySelector(".works .none");
+  const language = document.documentElement.lang;
+  const authorNames = new Map();
+  if (language === "ru" || language === "en") for (const section of document.querySelectorAll(".works section")) {
+    authorNames.set(section, (section.querySelector("h2")?.textContent ?? "") + " " + (section.dataset.authorSearch ?? "") + " ");
+  }
+  const rows = [...document.querySelectorAll(".works .list li")].map((el) => [el, plain((authorNames.get(el.closest("section")) ?? "") + el.textContent)]), groups = [...document.querySelectorAll(".works details")], none = document.querySelector(".works .none");
   const key = (g) => (g.closest("section")?.id ?? "") + "/" + (g.querySelector("summary")?.firstChild?.textContent?.trim() ?? "");
   const opened = () => groups.filter(g => g.open).map(key);
   const list = x => Array.isArray(x) && x.every(k => typeof k === "string");
   let before = null;
-  const language = document.documentElement.lang;
   const spoken = language === "ru" || language === "en" ? document.createElement("p") : null;
   if (spoken) { spoken.className = "works-status"; spoken.setAttribute("role", "status"); spoken.setAttribute("aria-live", "polite"); spoken.setAttribute("aria-atomic", "true"); field.closest(".find").after(spoken); }
   let clearButton = null;
