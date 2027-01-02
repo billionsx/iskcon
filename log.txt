@@ -1,0 +1,10 @@
+  окно place-puri: 300…880 из 1180
+
+══ /ru/praudha-maya 820 · экранов 21.6 · находок 5 · 40 с
+  снимок крупнее своей чёткости: 5
+    /media/persona/praudha-maya/devi-parrot-v2-800.webp ×1 | card.rise > IMG 723 на экране, чёткий до 611
+    /media/persona/praudha-maya/banyan-v2-788.webp ×1 | pl-lila-pic > IMG 690 на экране, чёткий до 687
+    /media/persona/praudha-maya/jananivasa-v2-1440.webp ×1 | pl-lila-pic > IMG 699 на экране, чёткий до 576
+    /media/persona/praudha-maya/navadvipa-3360.webp ×1 | b-map > IMG 3205 на экране, чёткий до 3055
+    /media/persona/praudha-maya/mohana-today-v2-1150.webp ×1 | b-pair > IMG 718 на экране, чёткий до 585
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-v2-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
