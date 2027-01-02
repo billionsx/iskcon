@@ -178,11 +178,11 @@ const isPart = (w: Work) => w.kind === "chapter";
 
 function one(w: Work, l: Lang, text: string): string {
   const who = ACHARYAS[w.by], up = w.in ? BY_ID.get(w.in) : undefined, near = up ? kids(up.id) : [], i = near.indexOf(w), own = kids(w.id), kind = KINDS.find((k) => k[0] === w.kind)!;
-  const facts: [Pair, string][] = [];
+  const facts: [Pair, string, boolean?][] = [];
   if (up && !w.source) facts.push([isPart(w) ? UI.book : UI.inside, `<a href="${go(l, page(up))}">${esc(titleOf(up, l))}</a>`]);
   if (w.part) facts.push([UI.part, esc(saidOf(w.part, l))]); if (w.ord) facts.push([isPart(w) ? UI.chapter : UI.ord, String(w.ord)]);
   if (w.date && w.date[l] !== w.year) facts.push([UI.date, esc(saidOf(w.date, l))]); else if (w.year) facts.push([UI.year, esc(w.year.replace("-", "–"))]);
-  if (w.lang?.length) facts.push([UI.lang, w.lang.map((x) => LANGS[x][l]).join(", ")]); if (w.source) facts.push([w.kind === "saying" ? UI.known : UI.source, up ? `<a href="${go(l, page(up))}">${esc(saidOf(w.source, l))}</a>` : esc(saidOf(w.source, l))]);
+  if (w.lang?.length) facts.push([UI.lang, w.lang.map((x) => LANGS[x][l]).join(", ")]); if (w.source) facts.push([w.kind === "saying" ? UI.known : UI.source, up ? `<a href="${go(l, page(up))}">${esc(saidOf(w.source, l))}</a>` : esc(saidOf(w.source, l)), l === "ru"]);
   const readable = (x: Work): boolean => x.open && (x.href === page(x)
     ? !!worksAt(nearest(l, x.href))?.page?.open
     : !!harmonistChapter(x, l));
@@ -192,7 +192,7 @@ function one(w: Work, l: Lang, text: string): string {
   const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, openSteps ? x.href : page(x))}"><small>${UI[k][l]}</small>${esc(titleOf(x, l))}</a>` : "<span></span>");
   return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${glue(titleOf(w, l))}</h1>${l === "ru" && w.kind !== "saying" ? `<p class="iast" lang="${secondTitleLang(w)}">${glue(w.title.en)}</p>` : ""}${aboutOf(w, l) ? `<p class="about">${glue(aboutOf(w, l)!)}</p>` : ""}<p class="by">${live(who.slug) ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
     + (w.text || (w.open && own.length) ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${glue(journalAvailability(w, l, own) || (w.note ? saidOf(w.note, l) : UI.soon[l]))}</p>`)
-    + (facts.length ? `<dl>${facts.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") + text
+    + (facts.length ? `<dl>${facts.map(([k, v, noLabel]) => `<div><dt${noLabel ? " hidden" : ""}>${k[l]}</dt><dd${noLabel ? ' style="grid-column:1/-1"' : ""}>${v}</dd></div>`).join("")}</dl>` : "") + text
     + (own.length ? `<ol class="list">${own.map((x) => row(l, x, x.ord ? String(x.ord) : "")).join("")}</ol>` : "")
     + ((prev || next) ? `<nav class="near">${step(prev, "prev")}${step(next, "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
 }
@@ -277,6 +277,18 @@ function snippet(s: string): string {
   return words.length < 160 ? words + "…" : "";
 }
 
+/** A source title may contain nested Russian guillemets; keep the complete title, without rewriting it. */
+function sourceLead(s: string): string {
+  if (s.startsWith("«")) {
+    let depth = 0;
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === "«") depth++;
+      else if (s[i] === "»" && --depth === 0) return s.slice(0, i + 1);
+    }
+  }
+  return s.split(",")[0];
+}
+
 export function workDescription(p: WorkPage, text: Text | null): string {
   const l = p.lang, w = BY_ID.get(p.id);
   if (!w) return worksIntro[l];
@@ -298,7 +310,7 @@ export function workDescription(p: WorkPage, text: Text | null): string {
   const parts = editorial ? [about, includeTitle, about.includes(author) ? "" : author] : [includeTitle, about, about.includes(author) ? "" : author];
   const language = w.lang?.map(k => LANGS[k][l]).join(", ");
   if (w.part) parts.push(UI.part[l] + ": " + saidOf(w.part, l));
-  if (w.source) parts.push((w.kind === "saying" ? UI.known : UI.source)[l] + ": " + saidOf(w.source, l));
+  if (w.source) parts.push((l === "ru" ? "" : (w.kind === "saying" ? UI.known : UI.source)[l] + ": ") + saidOf(w.source, l));
   const children = kids(w.id);
   if (children.length) {
     const open = readableChildren(children, l);
@@ -313,8 +325,8 @@ export function workDescription(p: WorkPage, text: Text | null): string {
   }
   if (language) parts.push(UI.lang[l] + ": " + language);
   if (text?.source && (l === "ru" || l === "en")) {
-    const source = text.source[l].match(/^«[^»]+»/)?.[0] ?? text.source[l].split(",")[0];
-    parts.push((l === "ru" ? "Источник: " : "Source: ") + source);
+    const source = l === "ru" ? sourceLead(text.source.ru) : text.source[l].match(/^«[^»]+»/)?.[0] ?? text.source[l].split(",")[0];
+    parts.push((l === "ru" ? "" : "Source: ") + source);
   }
   if (text?.prose) {
     const n = text.prose.filter(x => !x.startsWith("#")).length;
