@@ -1,0 +1,10 @@
+
+══ /ru/companions 1440 · экранов 37.0 · находок 1 · 67 с
+  пустота: 1
+    после «ab.ab-tiles > BUTTON» ×1 | 545 точек, дальше ««Просто вспоминая имена всех этих вайшнавов, м» [снизу FIGURE:32; сверху mds-scene:116; внутри mds-scene.mds-tight=337 mds-river=337 DIV=67 SPAN=52]
+
+── /ru/goloka 1440: движок закрылся (page.evaluate: Target page, context or browser has been closed), меряю ещё раз
+
+══ /ru/goloka 1440 · экранов 36.3 · находок 1 · 57 с
+  пустота: 1
+    после «Комментарий Шрилы Прабхупады» ×1 | 649 точек, дальше ««Слова, дела и отличительные черты того, кто о» [снизу ab.ab-tone.ab-white:144; сверху mds-reveal.in:112; внутри DIV=93 mds-words=93 mds-head=44 SPAN=49]
