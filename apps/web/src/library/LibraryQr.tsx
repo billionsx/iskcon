@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import QRCode from "qrcode";
+import { rememberLibraryDialogOrigin } from "./dialogOrigin";
 import { tx } from "../i18n";
 import type { QrData } from "../QrSheet";
 
@@ -11,7 +12,7 @@ export function LibraryQrScope({ children }: { children: ReactNode }) {
   useEffect(() => {
     const remember = (event: MouseEvent) => {
       const button = event.target instanceof Element ? event.target.closest("button") : null;
-      if (button?.closest(".lib, .lib-verse-bar") && !button.closest(".bms-scrim, dialog, [role=menu]")) origin.current = button;
+      if (button?.closest(".lib, .lib-verse-bar") && !button.closest(".bms-scrim, dialog, [role=menu]")) { origin.current = button; rememberLibraryDialogOrigin(button); }
     };
     document.addEventListener("click", remember, true);
     return () => document.removeEventListener("click", remember, true);

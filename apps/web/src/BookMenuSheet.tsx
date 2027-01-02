@@ -12,12 +12,13 @@
  * Items: [Поделиться · Скачать PDF · QR-код]  [Задонатить · Сообщить об ошибке].
  * Glyphs mirror SF Symbols. "Задонатить" is a gift — never a heart.
  *
- * (anchorRef is accepted for call-site compatibility but unused — the sheet is
- *  bottom-anchored, not popover-anchored.)
+ * В приложении остаётся нижний лист; только в библиотеке iPad/Mac меню
+ * привязано к anchorRef, а телефон сохраняет нижний лист.
  */
 import { tx, LIB } from "./i18n";
-import type { ReactNode, RefObject } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
+import { useLibraryDialog, libraryDialogKeyboard, libraryDialogOutside } from "./library/dialogNavigation";
 
 const S = 26;
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -211,9 +212,22 @@ const SHEET_CSS = `
 @media (prefers-reduced-motion: reduce) { .bms-scrim, .bms-sheet { animation: none !important; } }
 `;
 
+function LibraryBookMenu({ onClose, anchorRef, children }: { onClose: () => void; anchorRef?: RefObject<HTMLElement | null>; children: ReactNode }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useLibraryDialog(dialog, true, anchorRef, true);
+  return createPortal(<dialog ref={dialog} className="lib-bms" aria-label={tx("Ещё")}
+    onCancel={e => { e.preventDefault(); onClose(); }}
+    onClick={e => { e.stopPropagation(); if (libraryDialogOutside(e)) onClose(); }}
+    onKeyDown={e => libraryDialogKeyboard(e, true)}>
+    <style>{SHEET_CSS}</style>
+    <div className="lib-bms-grab" aria-hidden="true" />
+    <div role="menu" aria-label={tx("Ещё")}>{children}</div>
+  </dialog>, document.body);
+}
+
 export { NoteGlyph };
 
-export function BookMenuSheet({ open, onClose, onSelect, variant = "book", isChapter = false, canOrder = false, withNote = false, noPdf = false, noTelegram = false, notePinned = false, noteHasSource = false, centerCanManage = false, centerHasMaps = false }: {
+export function BookMenuSheet({ open, onClose, onSelect, anchorRef, variant = "book", isChapter = false, canOrder = false, withNote = false, noPdf = false, noTelegram = false, notePinned = false, noteHasSource = false, centerCanManage = false, centerHasMaps = false }: {
   open: boolean; onClose: () => void; onSelect: (id: string) => void;
   anchorRef?: RefObject<HTMLElement | null>;
   variant?: "book" | "player" | "kirtan" | "bhajan" | "note" | "center" | "post"; isChapter?: boolean; canOrder?: boolean; withNote?: boolean; noPdf?: boolean; noTelegram?: boolean;
@@ -236,6 +250,33 @@ export function BookMenuSheet({ open, onClose, onSelect, variant = "book", isCha
   if (withNote) data.unshift({ items: [{ id: "note", label: tx("В заметки"), Icon: NoteGlyph }] });
   if (LIB) for (const g of data) g.items = g.items.filter((it) => it.id !== "donate" && it.id !== "order");
   const onPick = (id: string) => { onClose(); onSelect(id); };
+  const rows = (
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {data.map((group, gi) => (
+            <div key={gi}>
+              {group.title && <div style={{ padding: "0 16px 6px", fontSize: "var(--text-footnote)", fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: "rgba(60,60,67,0.55)" }}>{group.title}</div>}
+              <div style={{ borderRadius: LIB ? 18 : 16, overflow: "hidden", background: "var(--sheet-card, rgba(252,252,254,0.94))" }}>
+              {group.items.map((it) => {
+                const color = it.danger ? "var(--color-red, #FF3B30)" : "var(--color-label, rgba(0,0,0,0.92))";
+                return (
+                  <button key={it.id} role="menuitem" type="button" className="bms-row"
+                    onClick={() => onPick(it.id)}
+                    style={{
+                      display: "flex", width: "100%", alignItems: "center",
+                      height: ROW_H, paddingLeft: PAD_L, paddingRight: 16, gap: GAP,
+                      background: "none", border: "none", cursor: "pointer", textAlign: "left",
+                    }}>
+                    <span style={{ width: ICON_BOX, height: ICON_BOX, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color }}>{it.Icon()}</span>
+                    <span style={{ fontFamily: "var(--font-text)", fontSize: LIB ? "var(--t-body)" : "var(--text-body)", lineHeight: LIB ? "var(--l-body)" : undefined, letterSpacing: LIB ? "var(--k-body)" : "-0.01em", color, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{it.label}</span>
+                  </button>
+                );
+              })}
+              </div>
+            </div>
+          ))}
+        </div>
+  );
+  if (LIB) return <LibraryBookMenu onClose={onClose} anchorRef={anchorRef}>{rows}</LibraryBookMenu>;
   return createPortal(
     <div className="bms-scrim" onClick={(e) => { e.stopPropagation(); onClose(); }}
       style={{ position: "fixed", inset: 0, zIndex: 2000, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "rgba(0,0,0,0.32)" }}>
@@ -252,30 +293,7 @@ export function BookMenuSheet({ open, onClose, onSelect, variant = "book", isCha
           display: "flex", flexDirection: "column",
         }}>
         <div style={{ height: 5, width: 36, borderRadius: 999, background: "var(--sheet-grab, rgba(60,60,67,0.3))", margin: "8px auto 12px" }} />
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {data.map((group, gi) => (
-            <div key={gi}>
-              {group.title && <div style={{ padding: "0 16px 6px", fontSize: "var(--text-footnote)", fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: "rgba(60,60,67,0.55)" }}>{group.title}</div>}
-              <div style={{ borderRadius: 16, overflow: "hidden", background: "var(--sheet-card, rgba(252,252,254,0.94))" }}>
-              {group.items.map((it) => {
-                const color = it.danger ? "var(--color-red, #FF3B30)" : "var(--color-label, rgba(0,0,0,0.92))";
-                return (
-                  <button key={it.id} role="menuitem" type="button" className="bms-row"
-                    onClick={() => onPick(it.id)}
-                    style={{
-                      display: "flex", width: "100%", alignItems: "center",
-                      height: ROW_H, paddingLeft: PAD_L, paddingRight: 16, gap: GAP,
-                      background: "none", border: "none", cursor: "pointer", textAlign: "left",
-                    }}>
-                    <span style={{ width: ICON_BOX, height: ICON_BOX, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color }}>{it.Icon()}</span>
-                    <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-body)", letterSpacing: "-0.01em", color, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{it.label}</span>
-                  </button>
-                );
-              })}
-              </div>
-            </div>
-          ))}
-        </div>
+        {rows}
       </div>
     </div>,
     document.body
