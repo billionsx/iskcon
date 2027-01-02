@@ -1,0 +1,49 @@
+дыра в строке | words | “About our temple contemplation, / it will be almost / a skyscraper building.”
+за полем | words | “I have named this temple Sri / Mayapur Candrodaya Mandir, / the Rising Moon of Mayapur.”
+за полем | words | Letter to Rāmeśvara Prabhu
+за полем | words | “It is not only a temple, but / a planetarium according to / Bhāgavatam, where which / planet is situated…”
+за полем | words | Morning walk
+за полем | words | “That is our plan, to make / a very big temple and to show / all the planetary system within / that from Śrīmad‑Bhāgavatam.”
+за полем | words | Lecture on Śrīmad‑Bhāgavatam
+за полем | words | “And we have asked government / to give us 350 acres of land / in Māyāpur to construct Vedic / planetarium, 350 feet high.”
+за полем | words | Morning walk
+за полем | words | “Now our Ph.D’s must collaborate / and study the 5th Canto to / make a model for building / the Vedic Planetarium.”
+за полем | words | Letter to Svarūpa Dāmodara Prabhu
+за полем | words | “My idea is to attract people of / the whole world to Māyāpur.”
+за полем | words | Conversation in Detroit
+за полем | words | “It is a scientific presentation / of spiritual life.”
+за полем | words | Letter to Jayapatākā Swami Mahārāja
+за полем | words | “Planetarium name, actually / it will be temple.”
+за полем | words | Conversation in Washington
+за полем | words | “The construction will be like your / Washington Capitol, like that.”
+за полем | words | Conversation with George Harrison
+за полем | words | “We have got very good scheme / so that people from the world / will come to see the Vedic / idea of planetary system.”
+за полем | words | Conversation with a Vedic astronomer
+за полем | look | The kalaśa
+за полем | look | 23 metres high and 19 metres wide at / the base. Its parts were made in Russia.
+за полем | look | TOVP
+за полем | look | The main dome
+за полем | look | 54 metres across and 35 metres high. / A steel frame of nine rings, clad in / blue tile with golden ribs and stars.
+за полем | look | TOVP
+за полем | look | The chatri towers
+за полем | look | Four towers at the corners of the main / building and four on the wings. The kalaśa / of each is 3.5 metres high.
+за полем | look | TOVP
+за полем | look | The east wing
+за полем | look | The wing of Śrī Śrī Prahlāda-Nṛsiṁhadeva: / a hall of five storeys, with 432 gilded / coffers under the dome. Opened on / 29 February 2024.
+за полем | look | TOVP
+за полем | look | The west wing
+за полем | look | The planetarium wing: a theatre of / 200 seats with a full‑dome screen, / a science centre and exhibits below.
+за полем | look | TOVP
+за полем | look | The entrance
+за полем | look | The temple faces south. A broad stairway / rises to the portico.
+за полем | look | Material Religions
+за полем | years | 2019 Cakras stand on all three domes, / and blue tile climbs the main one.
+за полем | years | 2019
+за полем | years | 2023 The south façade: the lower / tier awaits its cladding.
+за полем | years | 2023
+за полем | years | 2024 The Nṛsiṁhadeva wing is open. / On the left, the Puṣpa‑samādhi / of Śrīla Prabhupāda.
+за полем | years | 2024
+за полем | years | 2026 The building stands at its full / height. Inside, under the main dome, / the work goes on around the clock.
+за полем | years | 2026
+ведёт прокрутка: true
+шрифты: -apple-system, BlinkMacSystemFont, system-ui, sans-serif · -apple-system, BlinkMacSystemFont, system-ui, sans-serif

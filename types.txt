@@ -1,0 +1,59 @@
+== tovp
+-apple-system, Bli 400  17px 25px 0.055px | 642 | SPAN.pl-small=adbhuta mandira eka haibe  ; P.verse=“Yes. Estimated eight cror ; P.pl-ept=, the Bhaktivedanta Book T ; A.pl-nm=Śrī Caitanya-caritāmṛta ; P.pl-facts pl-io on=From Kolkata, Friday to Su ; A.pl-nm pl-place=Gaurāṅga Mahāprabhu ; P.pl-row pl-words=“We have got very good sch
+-apple-system, Bli 600  14px 18px -0.075px | 249 | SPAN.pl-eye=Right ; DT.pl-facts pl-io on=Into the temple ; DT.pl-facts=26 July 1976 ; P.pl-when=In Mahābhāva Dhāma ; A.pl-nm pl-place=Māyāpur ; A.pl-src-go=14 July 2024 ; A.pl-nm=Jayapatākā Swami Mahārāja
+-apple-system, Bli 400  12px 16px -0.12px | 216 | A.pl-nm=Śrīla Prabhupāda ; SPAN.pl-src-go=Text 18 ; A.pl-src-go pl-place=ISKCON Mayapur ; A.pl-src-go=mayapur.com ; FIGCAPTION.pl-io on=Sunset from the colonnade  ; A.pl-nm pl-place=Māyāpur, ; P.pl-ref=Photo collections
+-apple-system, Bli 400  14px 18px -0.075px | 168 | A.pl-tabs=Photos ; BUTTON.pl-chips=Photo collections ; P.=The planetarium wing: a th ; P.pl-look-row=54 metres across and 35 me ; P.on=The temple faces south. A  ; SPAN.pl-io on=columns inside the temple ; SPAN.pl-nums one=days until the opening
+-apple-system, Bli 600  21px 25px -0.145px | 156 | P.pl-kick=Source ; P.pl-hero-line=founded it in the unpreced ; A.pl-nm=Śrīla Prabhupāda ; P.pl-what=are manifest again, and to ; A.pl-nm pl-place=Gaurāṅga Mahāprabhu ; B.pl-io on=Śrī Śrī Rādhā‑Mādhava ; B.pl-dates=2017–2026
+-apple-system, Bli 600  28px 32px -0.2px | 112 | H3.pl-sheet=Visakhapatnam ; B.pl-bars pl-io on=55 m ; B.own=113 m ; H3.pl-sheet pl-person=Mahārāja Pratāparudra
+-apple-system, Bli 600  17px 25px 0.055px | 28 | B.=The west wing ; B.pl-look-row=The main dome ; B.on=The entrance ; B.pl-facts pl-io on=Goloka ; A.pl-nm pl-place=Vṛndāvana ; B.pl-row pl-reel=2026
+-apple-system, Bli 600  19px 27px -0.3px | 21 | P.pl-lead=Nadia district, West Benga ; A.pl-nm pl-place=Māyāpur, ; A.pl-nm=Śrīla Prabhupāda.
+-apple-system, Bli 600  32px 36px -0.29px | 19 | H2.pl-head rise=From 1971 to the present d
+-apple-system, Bli 400  21px 25px -0.145px | 10 | P.pl-pull long pl-io on=All these ghāṭas on the ba ; A.pl-nm pl-place=Māyāpur ; EM.pl-pull long pl-io on=One wonderful temple will 
+-apple-system, Bli 400  28px 32px -0.2px | 4 | P.pl-pull pl-io on=“This model (approximately
+-apple-system, Bli 600  48px 48px -0.52px | 4 | B.pl-io on=108 ; B.pl-nums one=303
+-apple-system, Bli 600  40px 44px -0.39px | 2 | SPAN.pl-hero-in=Vedic Planetarium
+
+== ramananda-raya
+-apple-system, Bli 400  17px 25px 0.055px | 1329 | P.pl-facts pl-io=at the place of the meetin ; A.pl-nm pl-place=Gaurāṅga Mahāprabhu ; SPAN.pl-eye=by our calendar in 2027 ; A.pl-nm=Śrī Caitanya-caritāmṛta ; P.pl-ept=, the Bhaktivedanta Book T ; P.pl-said=and Rāmānanda Rāya. ; P.verse=“The Gaura-gaṇoddeśa-dīpik
+-apple-system, Bli 400  12px 16px -0.12px | 606 | SPAN.pl-src-go pl-place=purport ; SPAN.pl-src-go=Text 60 ; P.pl-note=by the Vaiṣṇava calendar o ; CITE.by=Śrīla Kṛṣṇadāsa Kavirāja G ; FIGCAPTION.pl-lila-pic=The sea shore at Puri, Ori ; A.pl-nm pl-place=Māyāpur ; P.pl-where=Jagannātha-vallabha garden
+-apple-system, Bli 600  12px 16px -0.12px | 277 | SPAN.pl-geo=Bay of Bengal ; SPAN.pl-verses=Text 110 ; SPAN.pl-nm=Jagannātha-vallabha-nāṭaka
+-apple-system, Bli 600  21px 25px -0.145px | 172 | P.pl-kick=Source ; P.pl-hero-line=listened to Śrīla Rāmānand ; A.pl-nm pl-place=Bhavānanda Rāya ; B.pl-io wide=A most intimate friend ; SPAN.pl-nm=Śrī Gaura-gaṇoddeśa-dīpikā ; H3.pl-io=Śrī Caitanya‑maṅgala ; B.pl-dates=The love of Śrīmatī Rādhār
+-apple-system, Bli 400  14px 18px -0.075px | 172 | A.pl-tabs=In Mahābhāva Dhāma ; A.pl-links=The whole chapter with pur ; P.rise=bade farewell to Śrīla Rām ; A.pl-nm pl-place=Vṛndāvana ; P.pl-now=Today: Remuna near Balasor ; A.pl-ed-go pl-place=About the edition: Śrī Cai ; SPAN.pl-a=Gaurāṅga Līlā
+-apple-system, Bli 600  14px 18px -0.075px | 171 | DT.pl-facts pl-io=Memorial of the meeting ; A.pl-nm pl-place=Remuṇā ; SPAN.pl-eye=Day of disappearance in 20 ; B.pl-pin=on the ; P.pl-when=In Mahābhāva Dhāma ; DT.pl-ed=On the pages ; P.pl-eye=Open in maps
+-apple-system, Bli 600  28px 32px -0.2px | 75 | H3.pl-sheet=Visakhapatnam ; H3.pl-sheet pl-person=Śrīla Pradyumna Miśra
+-apple-system, Bli 600  17px 25px 0.055px | 37 | B.pl-fday=May 25 ; A.pl-nm pl-place=Remuṇā ; B.me=Śrīla Rāmānanda Rāya ; B.pl-sons=Śrīla Nāyaka Vāṇīnātha ; B.pl-read=The Śikṣāṣṭaka prayers
+-apple-system, Bli 600  19px 27px -0.3px | 33 | P.pl-lead=is one tap further. ; A.pl-nm pl-place=Jagannātha Purī ; A.pl-nm=Śrīla Prabhupāda
+-apple-system, Bli 600  32px 36px -0.29px | 16 | H2.pl-head rise=27 chapters of Śrī Caitany ; B.pl-io wide big=The first wave ; H2.pl-head pl-lila-head=The years in Jagannātha Pu ; H2.pl-hide=Who Śrīla Rāmānanda Rāya i ; B.rise wide big=May 25
+-apple-system, Bli 400  28px 32px -0.2px | 6 | P.pl-pull rise=submitted the following at ; A.pl-nm pl-place=Sārvabhauma Bhaṭṭācārya ; P.pl-pull pl-io=“Lord Śrī Kṛṣṇa is the res ; P.pl-pull=“Śrīla Rāmānanda Rāya was 
+-apple-system, Bli 600  40px 44px -0.39px | 3 | SPAN.pl-hero-in=Rāmānanda Rāya ; B.pl-b=Viśākhā
+-apple-system, Bli 600  48px 48px -0.52px | 2 | B.pl-io wide num=3.5
+
+== jagannatha-dasa-babaji
+-apple-system, Bli 400  17px 25px 0.055px | 1329 | P.pl-facts pl-io=at the place of the meetin ; A.pl-nm pl-place=Gaurāṅga Mahāprabhu ; SPAN.pl-eye=by our calendar in 2027 ; A.pl-nm=Śrī Caitanya-caritāmṛta ; P.pl-ept=, the Bhaktivedanta Book T ; P.pl-said=and Rāmānanda Rāya. ; P.verse=“The Gaura-gaṇoddeśa-dīpik
+-apple-system, Bli 400  12px 16px -0.12px | 606 | SPAN.pl-src-go pl-place=purport ; SPAN.pl-src-go=Text 60 ; P.pl-note=by the Vaiṣṇava calendar o ; CITE.by=Śrīla Kṛṣṇadāsa Kavirāja G ; FIGCAPTION.pl-lila-pic=The sea shore at Puri, Ori ; A.pl-nm pl-place=Māyāpur ; P.pl-where=Jagannātha-vallabha garden
+-apple-system, Bli 600  12px 16px -0.12px | 277 | SPAN.pl-geo=Bay of Bengal ; SPAN.pl-verses=Text 110 ; SPAN.pl-nm=Jagannātha-vallabha-nāṭaka
+-apple-system, Bli 600  21px 25px -0.145px | 172 | P.pl-kick=Source ; P.pl-hero-line=listened to Śrīla Rāmānand ; A.pl-nm pl-place=Bhavānanda Rāya ; B.pl-io wide=A most intimate friend ; SPAN.pl-nm=Śrī Gaura-gaṇoddeśa-dīpikā ; H3.pl-io=Śrī Caitanya‑maṅgala ; B.pl-dates=The love of Śrīmatī Rādhār
+-apple-system, Bli 400  14px 18px -0.075px | 172 | A.pl-tabs=In Mahābhāva Dhāma ; A.pl-links=The whole chapter with pur ; P.rise=bade farewell to Śrīla Rām ; A.pl-nm pl-place=Vṛndāvana ; P.pl-now=Today: Remuna near Balasor ; A.pl-ed-go pl-place=About the edition: Śrī Cai ; SPAN.pl-a=Gaurāṅga Līlā
+-apple-system, Bli 600  14px 18px -0.075px | 171 | DT.pl-facts pl-io=Memorial of the meeting ; A.pl-nm pl-place=Remuṇā ; SPAN.pl-eye=Day of disappearance in 20 ; B.pl-pin=on the ; P.pl-when=In Mahābhāva Dhāma ; DT.pl-ed=On the pages ; P.pl-eye=Open in maps
+-apple-system, Bli 600  28px 32px -0.2px | 75 | H3.pl-sheet=Visakhapatnam ; H3.pl-sheet pl-person=Śrīla Pradyumna Miśra
+-apple-system, Bli 600  17px 25px 0.055px | 37 | B.pl-fday=May 25 ; A.pl-nm pl-place=Remuṇā ; B.me=Śrīla Rāmānanda Rāya ; B.pl-sons=Śrīla Nāyaka Vāṇīnātha ; B.pl-read=The Śikṣāṣṭaka prayers
+-apple-system, Bli 600  19px 27px -0.3px | 33 | P.pl-lead=is one tap further. ; A.pl-nm pl-place=Jagannātha Purī ; A.pl-nm=Śrīla Prabhupāda
+-apple-system, Bli 600  32px 36px -0.29px | 16 | H2.pl-head rise=27 chapters of Śrī Caitany ; B.pl-io wide big=The first wave ; H2.pl-head pl-lila-head=The years in Jagannātha Pu ; H2.pl-hide=Who Śrīla Rāmānanda Rāya i ; B.rise wide big=May 25
+-apple-system, Bli 400  28px 32px -0.2px | 6 | P.pl-pull rise=submitted the following at ; A.pl-nm pl-place=Sārvabhauma Bhaṭṭācārya ; P.pl-pull pl-io=“Lord Śrī Kṛṣṇa is the res ; P.pl-pull=“Śrīla Rāmānanda Rāya was 
+-apple-system, Bli 600  40px 44px -0.39px | 3 | SPAN.pl-hero-in=Rāmānanda Rāya ; B.pl-b=Viśākhā
+-apple-system, Bli 600  48px 48px -0.52px | 2 | B.pl-io wide num=3.5
+
+== jayapataka-swami
+-apple-system, Bli 400  17px 25px 0.055px | 1329 | P.pl-facts pl-io=at the place of the meetin ; A.pl-nm pl-place=Gaurāṅga Mahāprabhu ; SPAN.pl-eye=by our calendar in 2027 ; A.pl-nm=Śrī Caitanya-caritāmṛta ; P.pl-ept=, the Bhaktivedanta Book T ; P.pl-said=and Rāmānanda Rāya. ; P.verse=“The Gaura-gaṇoddeśa-dīpik
+-apple-system, Bli 400  12px 16px -0.12px | 606 | SPAN.pl-src-go pl-place=purport ; SPAN.pl-src-go=Text 60 ; P.pl-note=by the Vaiṣṇava calendar o ; CITE.by=Śrīla Kṛṣṇadāsa Kavirāja G ; FIGCAPTION.pl-lila-pic=The sea shore at Puri, Ori ; A.pl-nm pl-place=Māyāpur ; P.pl-where=Jagannātha-vallabha garden
+-apple-system, Bli 600  12px 16px -0.12px | 277 | SPAN.pl-geo=Bay of Bengal ; SPAN.pl-verses=Text 110 ; SPAN.pl-nm=Jagannātha-vallabha-nāṭaka
+-apple-system, Bli 600  21px 25px -0.145px | 172 | P.pl-kick=Source ; P.pl-hero-line=listened to Śrīla Rāmānand ; A.pl-nm pl-place=Bhavānanda Rāya ; B.pl-io wide=A most intimate friend ; SPAN.pl-nm=Śrī Gaura-gaṇoddeśa-dīpikā ; H3.pl-io=Śrī Caitanya‑maṅgala ; B.pl-dates=The love of Śrīmatī Rādhār
+-apple-system, Bli 400  14px 18px -0.075px | 172 | A.pl-tabs=In Mahābhāva Dhāma ; A.pl-links=The whole chapter with pur ; P.rise=bade farewell to Śrīla Rām ; A.pl-nm pl-place=Vṛndāvana ; P.pl-now=Today: Remuna near Balasor ; A.pl-ed-go pl-place=About the edition: Śrī Cai ; SPAN.pl-a=Gaurāṅga Līlā
+-apple-system, Bli 600  14px 18px -0.075px | 171 | DT.pl-facts pl-io=Memorial of the meeting ; A.pl-nm pl-place=Remuṇā ; SPAN.pl-eye=Day of disappearance in 20 ; B.pl-pin=on the ; P.pl-when=In Mahābhāva Dhāma ; DT.pl-ed=On the pages ; P.pl-eye=Open in maps
+-apple-system, Bli 600  28px 32px -0.2px | 75 | H3.pl-sheet=Visakhapatnam ; H3.pl-sheet pl-person=Śrīla Pradyumna Miśra
+-apple-system, Bli 600  17px 25px 0.055px | 37 | B.pl-fday=May 25 ; A.pl-nm pl-place=Remuṇā ; B.me=Śrīla Rāmānanda Rāya ; B.pl-sons=Śrīla Nāyaka Vāṇīnātha ; B.pl-read=The Śikṣāṣṭaka prayers
+-apple-system, Bli 600  19px 27px -0.3px | 33 | P.pl-lead=is one tap further. ; A.pl-nm pl-place=Jagannātha Purī ; A.pl-nm=Śrīla Prabhupāda
+-apple-system, Bli 600  32px 36px -0.29px | 16 | H2.pl-head rise=27 chapters of Śrī Caitany ; B.pl-io wide big=The first wave ; H2.pl-head pl-lila-head=The years in Jagannātha Pu ; H2.pl-hide=Who Śrīla Rāmānanda Rāya i ; B.rise wide big=May 25
+-apple-system, Bli 400  28px 32px -0.2px | 6 | P.pl-pull rise=submitted the following at ; A.pl-nm pl-place=Sārvabhauma Bhaṭṭācārya ; P.pl-pull pl-io=“Lord Śrī Kṛṣṇa is the res ; P.pl-pull=“Śrīla Rāmānanda Rāya was 
+-apple-system, Bli 600  40px 44px -0.39px | 3 | SPAN.pl-hero-in=Rāmānanda Rāya ; B.pl-b=Viśākhā
+-apple-system, Bli 600  48px 48px -0.52px | 2 | B.pl-io wide num=3.5
