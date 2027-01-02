@@ -54,6 +54,59 @@ def select(rows, generation):
 def claim(value, scope, source, **extra):
     return {"value":value, "scope":scope, "source":source, **extra}
 
+def project_disputed_fields(meta, rows, group_claims, source_dict, row_facts, holds):
+    """Build a detached safe projection. Holds are field-specific, keyed by exact code.
+    Raw claims stay in conflict evidence; only active values enter the compact index.
+    """
+    import copy
+    meta, rows, group_claims, source_dict, row_facts = copy.deepcopy(
+        (meta, rows, group_claims, source_dict, row_facts))
+    if not isinstance(holds, dict):
+        raise ValueError("invalid holds")
+    by_code = {r["code"]: i for i, r in enumerate(row_facts)}
+    if len(by_code) != len(row_facts) or set(holds) - set(by_code):
+        raise ValueError("unknown or duplicate hold code")
+    for code, fields in holds.items():
+        if not isinstance(fields, dict) or not fields or set(fields) - {"place", "date"}:
+            raise ValueError("unknown held field")
+        i = by_code[code]
+        fact = row_facts[i]
+        bits = rows[i].split(" ")
+        if bits[0] != code:
+            raise ValueError("hold code mismatch")
+        group = copy.deepcopy(group_claims[fact["group"]])
+        for field, ref in sorted(fields.items()):
+            slot, dictionary = (1, "places") if field == "place" else (2, "dates")
+            active = group[field]
+            evidence = source_dict.get(ref)
+            if (not active or active["value"] != meta[dictionary][int(bits[slot])]
+                    or not evidence or evidence.get("kind") != "field-conflict"
+                    or evidence.get("code") != code or evidence.get("field") != field
+                    or evidence.get("raw_claim") != active
+                    or not isinstance(evidence.get("label"), str) or not evidence["label"]
+                    or not isinstance(evidence.get("label_ru"), str) or not evidence["label_ru"]
+                    or active["source"] not in fact["source_refs"] or ref in fact["source_refs"]):
+                raise ValueError("missing or inconsistent hold evidence")
+            fact["source_refs"].append(ref)
+            group[field] = None
+            bits[slot] = "0"
+        fact["field_holds"] = dict(fields)
+        fact["group"] = len(group_claims)
+        group_claims.append(group)
+        rows[i] = " ".join(bits)
+    # Remove orphan dictionary values and unused claim groups; facets must be active-only.
+    for slot, dictionary in ((1, 'places'), (2, 'dates')):
+        used = {0} | {int(r.split(' ')[slot]) for r in rows}
+        old = meta[dictionary]
+        ids = {j: i for i, j in enumerate(sorted(used))}
+        meta[dictionary] = [old[j] for j in sorted(used)]
+        for i, row in enumerate(rows):
+            bits = row.split(' '); bits[slot] = str(ids[int(bits[slot])]); rows[i] = ' '.join(bits)
+    ids = {j: i for i, j in enumerate(sorted({f['group'] for f in row_facts}))}
+    group_claims = [group_claims[j] for j in ids]
+    for f in row_facts: f['group'] = ids[f['group']]
+    return meta, rows, group_claims, source_dict, row_facts
+
 def build_facts(meta, rows, group_claims, source_dict, row_facts, generation):
     index, shards = make_index(meta, rows)
     verify(meta, rows, index, shards)
@@ -79,12 +132,23 @@ def build_facts(meta, rows, group_claims, source_dict, row_facts, generation):
             raise ValueError("unknown/duplicate source")
         for field in ("place","date","group_photographer","individual_photographer"):
             c = group_claims[group].get(field)
-            if c is not None and c["source"] not in refs:
+            if c is not None and (c["source"] not in refs or "status" in c):
                 raise ValueError("field claim has no source")
+        holds = fact.get("field_holds", {})
+        if not isinstance(holds, dict) or set(holds) - {"place", "date"}:
+            raise ValueError("invalid hold fields")
+        for field, ref in holds.items():
+            evidence = source_dict.get(ref)
+            if (group_claims[group][field] is not None or ref not in refs or not evidence
+                    or evidence.get("kind") != "field-conflict" or evidence.get("field") != field
+                    or evidence.get("code") != code or not isinstance(evidence.get("raw_claim"), dict)
+                    or evidence["raw_claim"].get("source") not in refs):
+                raise ValueError("active or invalid held field")
         ord_groups.append(group); ord_geometry.append(geo)
         aligned.append({k:v for k,v in fact.items() if k!="geometry"} | {"geometry":geo})
     facts = {"schema":1,"generation":generation,"groups":group_claims,"sources":source_dict,
              "groupByOrdinal":ord_groups,"geometryProfiles":profiles,"geometryByOrdinal":ord_geometry,
+             "holdsByOrdinal":[f.get("field_holds", {}) for f in row_facts],
              "availability":"unverified","permission":"unverified"}
     new_version = digest({"base":index["version"],"facts":facts,"aligned":aligned})
     index["version"]=new_version; index["archiveFacts"]=facts

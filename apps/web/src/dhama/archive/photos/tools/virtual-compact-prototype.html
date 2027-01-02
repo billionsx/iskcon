@@ -16,7 +16,16 @@ const add=(code,gid,ordinal)=>{if(typeof code!=='string'||!Number.isInteger(gid)
 for(let [p,l,h,g,o] of I.spans){if(typeof p!=='string'||![l,h,g,o].every(Number.isInteger)||l<0||h<l||h-l>=I.count)throw Error('invalid span');for(let n=l;n<=h;n++)add(p+'-'+String(n).padStart(3,'0'),g,o+n-l)}
 for(let [c,g,o] of I.opaque)add(c,g,o);
 if(byCode.size!==I.count||all.some(x=>!x))throw Error('invalid coverage');
-if(F)for(let x of all){let g=F.groups[F.groupByOrdinal[x.ordinal]],p=F.geometryProfiles[F.geometryByOrdinal[x.ordinal]];if(!g||!Array.isArray(p)||p.length!==4||p.some(n=>!Number.isInteger(n)||n<=0))throw Error('invalid facts coverage')}
+if(F){
+ if(F.holdsByOrdinal!==undefined&&(!Array.isArray(F.holdsByOrdinal)||F.holdsByOrdinal.length!==I.count))throw Error('invalid holds coverage');
+ for(let x of all){
+  let g=F.groups[F.groupByOrdinal[x.ordinal]],p=F.geometryProfiles[F.geometryByOrdinal[x.ordinal]],base=I.groups[x.gid],holds=F.holdsByOrdinal?.[x.ordinal]||{};
+  if(!g||!Array.isArray(p)||p.length!==4||p.some(n=>!Number.isInteger(n)||n<=0))throw Error('invalid facts coverage');
+  for(let [field,slot] of [['place',0],['date',1]])if((g[field]?.value||'')!==base[slot]||g[field]&&Object.hasOwn(g[field],'status'))throw Error('invalid active field');
+  if(typeof holds!=='object'||Array.isArray(holds)||Object.keys(holds).some(field=>!['place','date'].includes(field)))throw Error('invalid holds');
+  for(let [field,ref] of Object.entries(holds)){let evidence=F.sources[ref];if(g[field]!==null||!evidence||evidence.kind!=='field-conflict'||evidence.code!==x.code||evidence.field!==field||!evidence.raw_claim?.value||!evidence.label||!evidence.label_ru)throw Error('invalid held field')}
+ }
+}
 
 return {I,S,WINDOW,byCode,all,F};
 }
@@ -52,7 +61,7 @@ function shard(n,valid){
 }
 function validClaim(c,refs,kind,code){
  if(c===null)return true;
- if(!c||typeof c.value!=='string'||!c.value||!['series-range','individual'].includes(c.scope)||!refs.includes(c.source))return false;
+ if(!c||Object.hasOwn(c,'status')||typeof c.value!=='string'||!c.value||!['series-range','individual'].includes(c.scope)||!refs.includes(c.source))return false;
  const source=F.sources[c.source];if(!source)return false;
  if(c.scope==='series-range'&&source.kind!=='synthetic'){let range=source.range;if(!Array.isArray(range)||range.length!==2||range[0].slice(0,4)!==code.slice(0,4)||range[1].slice(0,4)!==code.slice(0,4)||code<range[0]||code>range[1])return false}
  if(c.scope==='individual'&&source.kind!=='synthetic'&&(source.kind!=='individual-caption'||source.code!==code))return false;
@@ -72,6 +81,9 @@ function readFacts(x,s,g){
  if(!r||r.code!==x.code||r.group!==gid||r.geometry!==geo||!claims||!profile||typeof r.identity_hold!=='boolean')throw Error('fact identity mismatch');
  let refs=r.source_refs;if(!Array.isArray(refs)||new Set(refs).size!==refs.length||refs.some(id=>!F.sources[id]))throw Error('fact sources mismatch');
  for(let k of ['place','date','group_photographer','individual_photographer'])if(!validClaim(claims[k],refs,k,x.code))throw Error('invalid fact claim');
+ let expected=F.holdsByOrdinal?.[x.ordinal]||{},held=r.field_holds||{};
+ if(JSON.stringify(Object.entries(held).sort())!==JSON.stringify(Object.entries(expected).sort()))throw Error('hold mismatch');
+ for(let [field,ref] of Object.entries(held)){let evidence=F.sources[ref];if(!refs.includes(ref)||!refs.includes(evidence.raw_claim.source)||claims[field]!==null)throw Error('invalid held evidence')}
  if((claims.place?.value||'')!==g[0]||(claims.date?.value||'')!==g[1])throw Error('fact/base discrepancy');
  if(r.identity_hold&&claims.individual_photographer!==null)throw Error('identity hold cannot establish individual photographer');
  if(r.master_card&&(!refs.includes(r.master_card.source)||r.master_card.bytes_exact!==null||r.master_card.availability!=='unverified'||r.master_card.permission!=='unverified'||F.sources[r.master_card.source]?.kind!=='master-card'||!Number.isInteger(r.master_card.width)||!Number.isInteger(r.master_card.height)||r.master_card.width<=0||r.master_card.height<=0))throw Error('unverified card mislabeled');
@@ -152,7 +164,7 @@ function showFacts(f){
  let c=f.claims;factPanel.dataset.code=f.record.code;
  for(let key of ['place','date','group_photographer','individual_photographer']){let claim=c[key];factPanel.append(factLine(key,claim&&(key==='place'?placeLabel(claim.value):claim.value),claim?.scope,claim?.precision))}
  if(f.record.identity_hold){let p=document.createElement('p');p.dataset.hold='true';p.textContent=tr('Identity conflict; no individual attribution','Конфликт идентификатора; индивидуальная атрибуция не установлена');factPanel.append(p)}
- for(let source of f.sources){let e=document.createElement('small');e.dataset.sourceRef=source.id;e.dataset.kind=source.kind;e.dataset.sourceUrl=source.url;e.textContent=source.label;factPanel.append(e)}
+ for(let source of f.sources){let e=document.createElement('small');e.dataset.sourceRef=source.id;e.dataset.kind=source.kind;e.dataset.sourceUrl=source.url;e.textContent=tr(source.label,source.label_ru||source.label);factPanel.append(e)}
  if(f.record.master_card){let m=f.record.master_card,e=document.createElement('small');e.dataset.master='claim';e.textContent=tr('Master-card dimensions (claim only): ','Габариты в карточке master (только утверждение): ')+m.width+' × '+m.height;factPanel.append(e)}
  let meta=document.createElement('small');meta.dataset.generation=F.generation;meta.textContent=tr('Geometry from manifest: ','Габариты по метаописи: ')+F.generation+' · '+tr('file availability and permission not verified','файлы и право не подтверждены');factPanel.append(meta)
 }
