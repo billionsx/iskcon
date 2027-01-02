@@ -35,6 +35,7 @@
 /* надзаголовок и число */
 .mds.mds :is(.mds-eyebrow, .mds-heard li > div:first-child > small, .mds-kin li > div > small) { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); font-weight: 600; }
 .mds.mds :is(.mds-num b, .mds-world-say > b, .mds-facts dt) { font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-weight: 600; }
+@media (max-width: 734px) { .mds.mds :is(.mds-world-say > b, .mds-facts dt) { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }   /* число со словом («620 миллионов») стоит одной строкой внутри поля */
 
 /* слова рядом с заголовком: вес задаёт роль, а не соседство */
 .mds.mds :is(.mds-full-say p, .mds-aims li p, .mds-aims li strong, .mds-world-more, .mds-honor, .mds-vision-note, .mds-aside-note) { font-weight: 400; }
