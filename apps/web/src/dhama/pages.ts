@@ -39,7 +39,7 @@ const INDEX: Record<string, Pair> = { lineage: ["The paramparā and the waves", 
 export const SECTIONS: readonly Section[] = [
   ...DHAMA_PARTS.map((x) => ({ id: x.id, slug: x.slug, name: x.name, title: x.title, spa: true, index: INDEX[x.id] })),
   // Полный титул: docs/dhama/names.md.
-  { id: "prabhupada", slug: "srila-prabhupada", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], title: ["His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of ISKCON", "Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель ИСККОН"], spa: false },
+  { id: "prabhupada", slug: "srila-prabhupada", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], title: ["Śrīla Prabhupāda", "Шрила Прабхупада"], spa: false },
   { id: "books", slug: "prabhupada-books", name: ["Books", "Книги"], title: ["Books by Śrīla Prabhupāda", "Книги Шрилы Прабхупады"], spa: false, near: ["prabhupada"] },
 ];
 /**
