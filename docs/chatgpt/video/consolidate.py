@@ -40,6 +40,22 @@ def date(s):
     assert re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", s), s
     dt.date.fromisoformat(s + {4:"-01-01",7:"-01",10:""}[len(s)])
 
+# Single named scopes, not two-ended intervals. Preserve the raw source claims.
+DARSHAN_SINGLE_SCOPE = {
+    ("Darshan 2 Summer 1970", "1970"): "year",
+    ("Darshan 8 Aug 1973", "1973-08"): "month",
+    ("Darshan 13 March 1975", "1975-03"): "month",
+    ("Darshan 14 May 1975", "1975-05"): "month",
+    ("Darshan 16 July 1975", "1975-07"): "month",
+    ("Darshan 17 March 1976", "1976-03"): "month",
+    ("Darshan 18 July 1976", "1976-07"): "month",
+}
+
+def date_precision(record):
+    if record["precision"] == "period" and not record["date_to"]:
+        return DARSHAN_SINGLE_SCOPE.get((record["title"], record["date"]), "period")
+    return record["precision"]
+
 def uniq(values):
     return sorted(set(filter(None, values)))
 
@@ -207,6 +223,7 @@ def consolidate(rights_path=None):
         rec["place"]="" if discrepancy else agree(values("place"))
         rec["precision"]=agree(values("precision")) if rec["date"] else "unknown"
         if not rec["precision"]: rec["precision"]="unknown"
+        rec["precision"]=date_precision(rec)
         rec["kind"]=agree(values("kind")) or "other"
         rec["author"]=agree(values("author"))
         evidence=rights.get(k)
@@ -218,6 +235,44 @@ def consolidate(rights_path=None):
         rec["other_urls"]="; ".join(u for u in alternate if u!=rec["url"])
         for f in ("duration","quality","color","sound","license"):
             rec[f]=agree(values(f))
+        # Normalize the spelling only; the original source rows remain verbatim.
+        if rec["color"] == "colour":
+            rec["color"] = "color"
+        # A cross-listed YouTube title/duration are not evidence for the unavailable Vimeo cut.
+        unresolved_introduction = (
+            k == "vimeo-14569538"
+            and set(values("url")) == {
+                "https://vimeo.com/14569538",
+                "https://www.youtube.com/watch?v=L5scQGExkvs",
+            }
+            and rec["date"] == "1972-05-29"
+            and rec["precision"] == "unknown"
+            and rec["duration"] == "26:30"
+            and [(r["url"], r["duration"]) for _, r in entries if r.get("duration")]
+                == [("https://www.youtube.com/watch?v=L5scQGExkvs", "26:30")]
+            and any(r["url"] == "https://vimeo.com/14569538"
+                    and "duration never seen" in r.get("notes", "")
+                    for _, r in entries)
+        )
+        if unresolved_introduction:
+            rec["date"] = ""
+            rec["date_to"] = ""
+            rec["duration"] = ""
+        # Claude's reviewed event date for row 75; retain original titles in provenance.
+        reviewed_sb126 = (
+            k == "vimeo-14571748"
+            and set(values("url")) == {
+                "https://vimeo.com/14571748",
+                "https://www.youtube.com/watch?v=qqOswMpELO0",
+            }
+            and rec["title"] == "Lecture on SB 1.2.6 -- New Vrindaban, September 5, 1972 (B/W)"
+            and rec["date"] == "1972-09-05"
+            and rec["precision"] == "day"
+            and rec["place"] == "New Vrindaban, USA"
+        )
+        if reviewed_sb126:
+            rec["date"] = "1972-09-04"
+            rec["title"] = "Lecture on SB 1.2.6 -- New Vrindaban, September 4, 1972 (B/W)"
         rec["open_for_public"]=agree(values("open_for_public")) or "unknown"  # source visibility, NOT permission
         explicit_speaker=any(re.search(r"\bSrila Prabhupada(?:'s|’s)? (?:Arrival |Ratha-yatra |Srimad Bhagavatam )?Lecture\b",t,re.I) for t in values("title"))
         if explicit_speaker: rec["speaker"]="Śrīla Prabhupāda"
@@ -228,6 +283,16 @@ def consolidate(rights_path=None):
         rec["notes"]="; ".join(uniq(values("notes")))
         if conflicts or discrepancy:
             rec["notes"] += ("; " if rec["notes"] else "") + "Unresolved source discrepancy; see provenance."
+        if unresolved_introduction:
+            rec["notes"] += ("; YouTube variant L5scQGExkvs claims the date 1972-05-29, "
+                             "place Los Angeles and duration 26:30 in D-archives-yt.psv:7. "
+                             "Date unresolved (see sample-2027-01-01.md); Vimeo duration unverified. "
+                             "Do not transfer date or duration between variants.")
+        if reviewed_sb126:
+            rec["notes"] += ("; Reviewed event date 1972-09-04 (Vedabase transcript "
+                             "https://vedabase.io/en/library/transcripts/720904sbnv/; "
+                             "Claude acceptance #26 comment 8294856557). Source titles say 1972-09-05; "
+                             "retained in provenance. Film edition and media availability not verified.")
         if rec["url"]==BOX:
             rec["notes"] += ("; " if rec["notes"] else "") + "Shared DVD set listing, not a direct individual film."
         assert all("|" not in v and "\n" not in v for v in rec.values()), (k,rec)
