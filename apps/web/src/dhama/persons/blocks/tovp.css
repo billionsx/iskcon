@@ -205,6 +205,7 @@
 .tv-kinds b { font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; } .tv-kinds span { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); transition: color .3s var(--curve); }
 @media (hover: hover) { .tv-kinds button:hover span { color: var(--ink); } }
 @media (min-width: 735px) { .tv-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); } }
+@media (max-width: 734px) { .tv-kinds button { min-height: 128px; } .tv-kinds span { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 .tv-full:has(.tv-kinds) { margin-top: 0; }
 .tv-list { margin-top: var(--sp-5); min-height: 50svh; }
 .tv-line > div { display: grid; gap: var(--sp-2); } .tv-line blockquote { display: grid; gap: var(--sp-2); margin: 0; } .tv-line .pl-ref { margin: 0; } .tv-line blockquote p { font-family: var(--text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); text-wrap: pretty; } .tv-by-who { color: var(--ink-2); }
