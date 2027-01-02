@@ -167,6 +167,7 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
 @media(min-width:1069px) { .ph-overview { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 
 .ph-page .ph-main [hidden] { display: none; }
+.ph-map-controls button, .ph-map-retry, .ph-map-missing button, .ph-city-list button, .ph-show-map { color: var(--ink); font: inherit; border: 0; background: var(--ground-2); border-radius: 980px; min-height: 44px; min-width: 44px; padding: 0 var(--sp-4); cursor: pointer; }
 .ph-map-section { color: var(--ink); }
 .ph-map-wrap { position: relative; overflow: hidden; height: clamp(280px, 68vw, 720px); background: var(--ground); touch-action: none; cursor: grab; }
 .ph-map-wrap:active { cursor: grabbing; }

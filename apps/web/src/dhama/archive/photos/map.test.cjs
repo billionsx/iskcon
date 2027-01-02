@@ -23,8 +23,8 @@ assert.equal(counts.get("place-washington-dc"),154);
 const countText=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+srv.address().port,b=await webkit.launch(),out=[];
 try{for(const w of [390,820,1440])for(const lang of ['ru','en']){
- const h=w===390?844:w===820?1180:900,c=await b.newContext({viewport:{width:w,height:h},reducedMotion:"reduce",serviceWorkers:"block",hasTouch:w<1069}),p=await c.newPage(),errs=[],external=[],requests=[];let failMap=false;
- p.setDefaultTimeout(15000);p.on('pageerror',e=>errs.push(e.message));await p.route('**/*',r=>{const url=r.request().url();if(!url.startsWith(origin+'/')){external.push(url);return r.abort()}requests.push(url);if(failMap&&url.includes("/assets/photos-map-")){failMap=false;return r.fulfill({status:503,body:'temporary'});}return r.continue();});
+ const h=w===390?844:w===820?1180:900,c=await b.newContext({viewport:{width:w,height:h},reducedMotion:"reduce",serviceWorkers:"block",hasTouch:w<1069}),p=await c.newPage(),errs=[],external=[],requests=[];let failMap=false,failPlace=false;
+ p.setDefaultTimeout(15000);p.on('pageerror',e=>errs.push(e.message));await p.route('**/*',r=>{const url=r.request().url();if(!url.startsWith(origin+'/')){external.push(url);return r.abort()}requests.push(url);if(failPlace&&url.includes("/assets/photos-places-")){failPlace=false;return r.fulfill({status:503,body:"temporary"});}if(failMap&&url.includes("/assets/photos-map-")){failMap=false;return r.fulfill({status:503,body:'temporary'});}return r.continue();});
  const route=(lang==='ru'?'/ru':'')+'/srila-prabhupada/photos';
  const map=p.locator('.ph-map-section'),grid=p.locator('.ph-grid'),bar=p.locator('.ph-view-bar'),summary=p.locator('#ph-count');
  const waitCount=n=>p.waitForFunction(n=>document.querySelector('#ph-count').textContent.startsWith(n+" "),countText(n));
@@ -60,7 +60,7 @@ try{for(const w of [390,820,1440])for(const lang of ['ru','en']){
  // Exact photo → source-backed city → common place sheet → map → Back to same photo.
  await p.goto(origin+route+'#ct05-099');await p.waitForFunction(()=>document.querySelector('.ph-dialog').open&&document.querySelector('.ph-large').naturalWidth>0);await p.locator('.ph-info').click();await p.locator('.ph-photo-place-open svg').waitFor({state:'visible'});
  assert.equal(await p.locator('.ph-photo-place-name').textContent(),lang==='ru'?'Париж':'Paris');
- await p.locator('.ph-photo-place-open').click();const sheet=p.locator('dialog.pl-sheet#place-paris');await sheet.waitFor({state:'visible'});assert.equal(await sheet.locator('.pl-maps a').count(),2);
+ failPlace=true;await p.locator('.ph-photo-place-open').click();await p.locator('.ph-place-error').waitFor({state:'visible'});await p.locator('.ph-photo-place-open').click();const sheet=p.locator('dialog.pl-sheet#place-paris');await sheet.waitFor({state:'visible'});assert.equal(await sheet.locator('.pl-maps a').count(),2);
  if(process.env.MAP_EVIDENCE&&lang==='ru')await p.screenshot({path:"place-sheet-"+w+".png"});
  const links=await sheet.locator('.pl-maps a').evaluateAll(a=>a.map(x=>x.href));assert(links[0].includes('google.')&&links[1].includes('maps.apple.'));
  await p.keyboard.press('Escape');await sheet.waitFor({state:'hidden'});assert(await p.locator('.ph-dialog').evaluate(el=>el.open));assert(await p.locator('.ph-photo-place-open').evaluate(el=>el===document.activeElement));

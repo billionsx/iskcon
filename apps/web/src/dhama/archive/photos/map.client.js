@@ -129,7 +129,7 @@ function wirePhotoMap({cities,mapUrl,placeCssUrl,u,l,photoURL,facts,localFetch,o
   return cssPromise;
  }
  let activeSheet=null;
- async function openPlace(id,from){const d=document.getElementById(id);if(!d?.matches("dialog.pl-sheet"))return;await placeCss().catch(()=>{});if(!document.querySelector(".ph-dialog").open&&id===miniCity?.id)return;if(d.open)return;activeSheet=d;d.showModal();d.addEventListener("close",()=>{if(activeSheet===d)activeSheet=null;if(from?.isConnected&&from.getClientRects().length)from.focus({preventScroll:true});},{once:true});}
+ async function openPlace(id,from){const d=document.getElementById(id);if(!d?.matches("dialog.pl-sheet"))return;$(".ph-place-error").hidden=true;try{await placeCss();}catch{$(".ph-place-error").hidden=false;return;}if(!document.querySelector(".ph-dialog").open&&id===miniCity?.id)return;if(d.open)return;activeSheet=d;d.showModal();d.addEventListener("close",()=>{if(activeSheet===d)activeSheet=null;if(from?.isConnected&&from.getClientRects().length)from.focus({preventScroll:true});},{once:true});}
  function closeSheets(){for(const d of document.querySelectorAll("dialog.pl-sheet[open]"))d.close();}
  document.addEventListener("click",e=>{if(e.target.matches("dialog.pl-sheet")){e.target.close();return;}const a=e.target.closest("dialog.pl-sheet .pl-place[data-place]");if(!a)return;const d=document.getElementById(a.dataset.place);if(!d?.matches("dialog.pl-sheet"))return;e.preventDefault();openPlace(a.dataset.place,a);});
  function renderMini(){
@@ -141,7 +141,7 @@ function wirePhotoMap({cities,mapUrl,placeCssUrl,u,l,photoURL,facts,localFetch,o
   },()=>{miniSVG.hidden=true;});
  }
  function photo(p,shown){
-  miniCity=p?cityFor(p):null;miniWanted=shown;mini.hidden=!miniCity;miniSVG.hidden=true;
+  miniCity=p?cityFor(p):null;miniWanted=shown;mini.hidden=!miniCity;miniSVG.hidden=true;$(".ph-place-error").hidden=true;
   if(!miniCity)return;$(".ph-photo-place-name").textContent=miniCity.name[l];miniBtn.setAttribute("aria-label",miniCity.name[l]+", "+u.knownCity);if(shown)renderMini();
  }
  function info(shown){miniWanted=shown;if(shown)renderMini();}
