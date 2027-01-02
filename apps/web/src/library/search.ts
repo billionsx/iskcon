@@ -165,10 +165,14 @@ function cut(text: string, q: string[]): string | null {
 }
 
 /** Отрывок вокруг найденного и адрес места внутри книги. */
-export async function open(h: Hit, q: string[], signal?: AbortSignal, phrase = false): Promise<Found> {
+export async function open(h: Hit, q: string[], signal?: AbortSignal, phrase = false, reload = false): Promise<Found> {
   const excerpt = (s: string) => phrase ? phraseCut(strip(s),q,plain) : cut(strip(s),q);
   const at = store(h.work)!, f = (s: string) => encodeURIComponent(s);
-  const load = <T,>(url: string): Promise<T> => signal ? indexJson<T>(url, signal) : json<T>(url);
+  const load = <T,>(url: string): Promise<T> => {
+    // Retry this passage only, including a successfully parsed but unusable response.
+    if (reload) { if (signal) indexCache.delete(url); else cache.delete(url); }
+    return signal ? indexJson<T>(url, signal) : json<T>(url);
+  };
   const mismatch = (url: string): never => { if (signal) indexCache.delete(url); else cache.delete(url); throw new Error("Phrase excerpt mismatch"); };
   if (h.unit[0] === "@") {
     const id = h.unit.slice(1), url = `${at}l/${f(id)}.json`, d = await load<{ title: string; kick?: string; blocks?: [string, string][]; intro?: [string, string][] }>(url);
