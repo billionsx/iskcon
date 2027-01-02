@@ -24,14 +24,15 @@ import { meter } from "./meter"; import { turns, type Turns } from "./turns"; im
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Foot } from "./course";
 import { CHAPTERS } from "./menu/menu";
-import { DHAMA_PARTS, LEVELS, LEVELS_SAY, sitePage } from "./pages";
+import { DHAMA_PARTS, LEVELS, LEVELS_SAY, SECTIONS, sitePage } from "./pages";
+import { HOME_CHAPTERS } from "./home";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, pageNow, phrase, setLang, t, tongue, tr, useLang, usePage, inRussian, type Lang, type Page } from "./lang";
 import { LANGS, say as word } from "./langs";
 /** Каким письмом стоит подлинник на странице каждого языка. */
 const LETTERS = { en: "bn-Latn", ru: "bn-Cyrl", hi: "bn-Deva", bn: "bn" } as const;
-import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card } from "./beyond";
+import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card, type Door } from "./beyond";
 import { unveil } from "./first"; import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path"; import { Levels } from "./levels";
 import { LIFE, LifeScene, type Life } from "./life";
@@ -66,13 +67,14 @@ type Scene = { proofs?: Proof[]; mark?: string; as?: As } & (   // as — вид
   | { t: "road"; title: string; stops: Stop[] }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
   | { t: "guests"; guests: Guest[] }
-  | { t: "bridge"; n: number; title: string; say: string; fx?: VisionFx; more?: VisionPart[] }   // связка: чем часть вытекает из прежней
+  | { t: "bridge"; n: number; title: string; say: string; fx?: VisionFx; more?: VisionPart[]; id?: string }   // связка: чем часть вытекает из прежней; id — глава главной (home.ts)
   | { t: "nums" }
   | { t: "verses"; items: Proof[] }   // несколько цитат об одном — одним блоком
   | { t: "chronicle"; months: Guest[] }
   | { t: "instagram"; feed: Guest[] }
   | ({ t: "beyond" } & Beyond)   // карточки внизу главной: каждая ведёт на свою главу /movement
-  | { t: "enter"; slug: string; text: string }   // вход в страницу части
+  | { t: "enter"; slug: string; text: string; hash?: string }   // вход в страницу части; без своих слов ссылку называет сама страница
+  | { t: "sections"; cards: Door[] }   // выход к остальным разделам сайта: карточка называет раздел его именем и строкой из pages.ts
   | { t: "chrono" }   // хронология Парампары (chrono/Chrono.tsx)
   | { t: "more"; text: string });
 
@@ -88,7 +90,10 @@ interface Anchor { t: Scene["t"] | "end"; has?: string }
 interface Pick { t: Scene["t"]; has?: string; look?: LookName; as?: As }
 /** Блок короткой главной: first — сколько первых мыслей сцены, bare — без цитат под блоком. Целиком он стоит на странице части. */
 interface Brief extends Pick { first?: number; bare?: boolean; as?: As }
-interface Plot { parts: { ch: string; say: string; as?: As; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; as?: As; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
+/** Блок главной: part — часть, из которой он взят (id из pages.ts; after — лента и Instagram), id — с него начинается глава главной (home.ts).
+ *  link — ссылка на страницу: её называет сама страница, text — слова владельца, at — вид главы этой страницы, к которой ссылка ведёт. */
+type HomeItem = (Brief & { part?: string; id?: string; cards?: Door[] }) | { link: string; text?: string; at?: Scene["t"]; id?: string };
+interface Plot { home?: HomeItem[]; parts: { ch: string; say: string; as?: As; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; as?: As; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
   /** Рассказ о Шриле Прабхупаде и ИСККОН: главы страницы /movement. link — тихая ссылка и блок, после которого она стоит на главной. */
   beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { id?: string; card?: Card; ch: string; of: Pick[] }[] } }
 
@@ -334,12 +339,32 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
   if (page === "movement") return { scenes: aside, book }; if (page === LEVELS) return { scenes: made.flat().filter((x) => x.t === "path"), book };
   const own1 = DHAMA_PARTS.findIndex((x) => x.slug === page); const bridge = (k: number, say: string): Scene => { const p = plot.parts[k]; return { t: "bridge", n: k + 1, title: p.ch, say, fx: p.fx, more: p.more }; };
   if (own1 >= 0) return { scenes: [bridge(own1, ""), ...made[own1]], book };   // строка о части стоит вверху её страницы
-  const out = plot.parts.flatMap((p, k): Scene[] => [{ ...bridge(k, p.say), as: p.as }, ...p.brief.flatMap((q): Scene[] => {
-    const s = made[k].find((x) => fits(x, q)); if (!s) return []; const { proofs, ...bare } = s; const x = { ...(q.bare || !proofs ? bare : s), as: q.as } as Scene;
+  /* блок главной: сцена части, какой она стоит на её странице, в виде и в мере, записанных рядом с ней */
+  const pick = (from: Scene[], q: Brief): Scene[] => {
+    const s = from.find((x) => fits(x, q)); if (!s) return []; const { proofs, ...bare } = s; const x = { ...(q.bare || !proofs ? bare : s), as: q.as } as Scene;
     if (x.t === "vision" && q.first) return [{ ...x, parts: x.parts.slice(0, q.first), of: x.parts.length }]; return [x];
-  }), { t: "enter", slug: DHAMA_PARTS[k].slug, text: p.enter }]);
-  if (near) tail.push({ t: "beyond", title: near.title, say: near.say, cards: near.parts.flatMap((p) => p.card ?? []) });
-  return { scenes: [...out, ...tail], book };
+  };
+  const beyond = (): Scene[] => (near ? [{ t: "beyond", title: near.title, say: near.say, cards: near.parts.flatMap((p) => p.card ?? []) }] : []);
+  /* Главная о самой Махабхава Дхаме (слово владельца 02.01.2027): блоки идут своим порядком, каждый берётся из любой части. Пока в базе прежние
+     данные без plot.home, главная собирается по-старому, ниже. Блок, которого этот код не знает или не нашёл, пропускается. */
+  if (Array.isArray(plot.home)) {
+    const out: Scene[] = [];
+    for (const q of plot.home) {
+      if (!q || typeof q !== "object") continue;
+      const ch = q.id ? HOME_CHAPTERS.findIndex((x) => x.id === q.id) : -1, was = out.length;
+      if ("link" in q) {
+        const k = DHAMA_PARTS.findIndex((x) => x.slug === q.link), n = k >= 0 && q.at ? CHAPTERS[k].findIndex((c) => c.t === q.at) : -1;
+        if (k >= 0 || sitePage(q.link)) out.push({ t: "enter", slug: q.link, text: q.text ?? "", ...(n >= 0 ? { hash: String(n + 1) } : {}) });
+      } else if (q.t === "sections") { if (Array.isArray(q.cards)) out.push({ t: "sections", cards: q.cards.filter((c) => c && SECTIONS.some((x) => x.id === c.to)) }); }
+      else if (q.t === "beyond") out.push(...beyond());
+      else if (q.part === "after") out.push(...pick(tail, q));
+      else { const k = DHAMA_PARTS.findIndex((x) => x.id === q.part); if (k >= 0) out.push(...(q.t === "bridge" ? [{ ...bridge(k, plot.parts[k].say), n: 0, as: q.as } as Scene] : pick(made[k], q))); }
+      if (ch >= 0 && out.length > was) out.splice(was, 0, { t: "bridge", n: ch + 1, title: "", say: "", id: HOME_CHAPTERS[ch].id });
+    }
+    return { scenes: out, book };
+  }
+  const out = plot.parts.flatMap((p, k): Scene[] => [{ ...bridge(k, p.say), as: p.as }, ...p.brief.flatMap((q) => pick(made[k], q)), { t: "enter", slug: DHAMA_PARTS[k].slug, text: p.enter }]);
+  return { scenes: [...out, ...tail, ...beyond()], book };
 }
 
 function Chevron({ dir }: { dir: "left" | "right" | "down" }) {
@@ -583,6 +608,11 @@ function Essay({ title, byline, text, link }: { title: string | null; byline: st
 }
 
 /** Первый кадр: телефону — вертикальный снимок алтаря целиком, широкому экрану — широкий. */
+/** Карточки разделов: имя и строка раздела стоят в pages.ts, здесь к ним только снимок. Раздел без снимка несёт свою строку крупно, как карточка со словом. */
+const doors = (cards: Door[]): Card[] => cards.flatMap((c): Card[] => {
+  const x = SECTIONS.find((y) => y.id === c.to), p = DHAMA_PARTS.find((y) => y.id === c.to); if (!x) return [];
+  const l = tongue(), name = word(l, x.name), line = word(l, p ? p.say : x.title); return [{ id: x.id, name, to: x.slug, away: !x.spa, ...(c.photo ? { text: line, photo: c.photo } : { quote: line }) }];
+});
 const HERO_TALL = "/media/site/725dd5451b3c0f1d2cda.jpeg";
 /** Один и тот же снимок лежит в базе дважды под разными именами файлов: на странице он стоит один раз. */
 const TWIN = "/media/site/1db683a9399f618d6622.jpg";
@@ -753,7 +783,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     if (s.mark && part) out.push(<div key={`${i}m`} className="mds-mark" data-ch={s.mark} />);
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "chrono" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "chrono" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "sections" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs?.length ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
@@ -771,7 +801,8 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(nums(`${i}n`)); }
         break;
-      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n} parts={[...(s.say ? [{ text: s.say, own: true }] : []), ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } if (!s.say) { out.push(<div key={i} className="mds-mark" data-ch={typo(s.title)} data-part={s.n} />); break; }   /* вступление части снято словом владельца 28.12.2026: в меню часть остаётся и ведёт к первому блоку */ out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
+      case "bridge": if (s.id) { const c = HOME_CHAPTERS.find((x) => x.id === s.id); if (c) out.push(<section key={i} className="mds-mark" id={c.id} data-ch={word(tongue(), c.name)} data-part={s.n} />); break; }   /* глава главной: имя и адрес из home.ts */
+        if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n || undefined} parts={[...(s.say ? [{ text: s.say, own: true }] : []), ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } if (!s.say) { out.push(<div key={i} className="mds-mark" data-ch={typo(s.title)} data-part={s.n} />); break; }   /* вступление части снято словом владельца 28.12.2026: в меню часть остаётся и ведёт к первому блоку */ out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
       case "nums": out.push(nums(`${i}n`)); break;
       case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":
@@ -806,7 +837,8 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         </figure></section>);
         break;
       case "beyond": out.push(<BeyondCards key={i} s={s} />); break;
-      case "enter": out.push(<Enter key={i} slug={s.slug} text={s.text} tone={was} />); break;
+      case "enter": { const to = DHAMA_PARTS.find((x) => x.slug === s.slug)?.title ?? sitePage(s.slug)?.name; out.push(<Enter key={i} slug={s.slug} hash={s.hash} text={s.text || (to ? word(tongue(), to) : "")} tone={was} />); break; }   /* ссылку называет страница, на которую она ведёт: «мы ни к кому не обращаемся» (владелец, 01.01.2027) */
+      case "sections": out.push(<BeyondCards key={i} s={{ title: word(tongue(), HOME_CHAPTERS.find((x) => x.id === "sections")!.name), say: "", cards: doors(s.cards) }} />); break;
       case "more": out.push(<Beside key={i} text={s.text} />); break;
       case "wave": out.push(<Wave key={i} s={s} />); break;
       case "travels": out.push(<TravelsScene key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
@@ -851,7 +883,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
 
   return (
     <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
-      <Course root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} part={part} parts={near?.parts.map((x) => [x.card?.id ?? x.id ?? "", x.ch] as const)} />
+      <Course root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} part={part} parts={near?.parts.map((x) => [x.card?.id ?? x.id ?? "", x.ch] as const)} chapters={!sub && scenes.some((s) => s.t === "bridge" && !!s.id)} />
       {levels ? <Opening title={lang === "wait" ? "" : word(tongue(), sitePage(LEVELS)!.name)} say={lang === "wait" ? "" : word(tongue(), LEVELS_SAY)} /> : sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}

@@ -13,7 +13,7 @@ const ts = ((c) => { for (const p of c) { try { return require(p); } catch { /* 
 /* исходники сайта читаются как есть */
 const find = Module._resolveFilename; Module._resolveFilename = function (id, from, ...r) { if (id.startsWith(".") && from) { const at = path.resolve(path.dirname(from.filename), id); for (const e of [".ts", ".tsx", "/index.ts"]) if (!path.extname(at) && fs.existsSync(at + e)) return at + e; } return find.call(this, id, from, ...r); };
 for (const e of [".ts", ".tsx"]) require.extensions[e] = (m, f) => m._compile(ts.transpileModule(fs.readFileSync(f, "utf8").replace(/import\.meta/g, "({})"), { compilerOptions: { jsx: 2, module: 1, target: 9, esModuleInterop: true } }).outputText, f);
-const LS = require(SRC + "dhama/langs.ts"), PG = require(SRC + "dhama/pages.ts"), MENU = require(SRC + "dhama/menu/menu.ts"), { HEADS } = require(SRC + "dhama/persons/heads.ts"), { personaAt } = require(SRC + "dhama/persons/address.ts"), persons = require(SRC + "dhama/persons/build.ts"), book = require(SRC + "dhama/book/build.ts"), disciples = require(SRC + "dhama/disciples/build.ts"), photos = require(SRC + "dhama/archive/photos/build.ts"), chrono = require(SRC + "dhama/chrono/build.ts"), shelves = require(SRC + "library/shelf.build.ts");
+const LS = require(SRC + "dhama/langs.ts"), PG = require(SRC + "dhama/pages.ts"), { HOME_CHAPTERS } = require(SRC + "dhama/home.ts"), MENU = require(SRC + "dhama/menu/menu.ts"), { HEADS } = require(SRC + "dhama/persons/heads.ts"), { personaAt } = require(SRC + "dhama/persons/address.ts"), persons = require(SRC + "dhama/persons/build.ts"), book = require(SRC + "dhama/book/build.ts"), disciples = require(SRC + "dhama/disciples/build.ts"), photos = require(SRC + "dhama/archive/photos/build.ts"), chrono = require(SRC + "dhama/chrono/build.ts"), shelves = require(SRC + "library/shelf.build.ts");
 const bad = [], own = LS.at, tongueOf = (to) => LS.langAt(to)[0], bare = (to) => LS.langAt(to)[1], tmp = fs.mkdtempSync(path.join(os.tmpdir(), "links-"));
 
 /* ── страницы: адрес → разметка ── */
@@ -33,10 +33,15 @@ const listed = new Set([...PG.SITE_ORDER.map((x) => x.slug), ...PG.SITE_PAGES.ma
 for (const at of pages.keys()) { const slug = bare(at); if (!listed.has(slug)) bad.push(`${at}: страницы нет в src/dhama/pages.ts`); }
 for (const slug of listed) for (const l of LS.langsOf(slug)) if (!pages.has(own(l, slug))) bad.push(`${own(l, slug)}: стоит в списке, но такой страницы нет`);
 for (const p of PG.SITE_PAGES) { if (!PG.SECTIONS.some((s) => s.id === p.under)) bad.push(`${p.slug}: нет раздела «${p.under}»`); for (const n of p.near ?? []) if (!PG.SECTIONS.some((s) => s.id === n)) bad.push(`${p.slug}: нет раздела «${n}»`); }
+/* закон карты сайта (docs/dhama/site-map.md): у каждой страницы есть вид, адрес стоит в списке один раз, каждый раздел стоит ровно в одном пункте меню */
+for (const p of PG.SITE_PAGES) { if (!p.kind) bad.push(`${p.slug}: у страницы нет вида (kind)`); if (PG.SITE_PAGES.filter((x) => x.slug === p.slug).length > 1) bad.push(`${p.slug}: адрес стоит в списке дважды`); }
+for (const s of PG.SECTIONS) { const n = PG.MENU_GROUPS.filter((g) => g.sections.includes(s.id)).length; if (n !== 1) bad.push(`раздел «${s.id}» стоит в ${n} пунктах меню, а должен в одном`); for (const x of s.near ?? []) if (!PG.SECTIONS.some((y) => y.id === x)) bad.push(`${s.slug}: нет раздела «${x}»`); }
+for (const g of PG.MENU_GROUPS) for (const id of g.sections) if (!PG.SECTIONS.some((s) => s.id === id)) bad.push(`пункт меню «${g.id}»: нет раздела «${id}»`);
 
 /* ── ссылки ── */
 const linksOf = (html) => [...html.matchAll(/<a\b([^>]*)>/g)].map((m) => ({ href: (/\bhref="([^"]*)"/.exec(m[1])?.[1] ?? "").replace(/&amp;/g, "&"), tongue: /\bhreflang=/.test(m[1]) })), at = (l, slug) => pages.get(own(l, slug));
-const HOME = new Set([...PG.DHAMA_PARTS.map((x) => x.id), "feed", "instagram"]), CH = Object.fromEntries(PG.DHAMA_PARTS.map((x, k) => [x.slug, MENU.CHAPTERS[k].length]));
+/* места главной — главы src/dhama/home.ts; прежние семь адресов (/#now и другие) остаются верными: course.tsx приводит их к ближайшей главе (HOME_WAS) */
+const HOME = new Set([...HOME_CHAPTERS.map((x) => x.id), ...PG.DHAMA_PARTS.map((x) => x.id), "feed", "instagram"]), CH = Object.fromEntries(PG.DHAMA_PARTS.map((x, k) => [x.slug, MENU.CHAPTERS[k].length]));
 const block = JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")), story = new Set(JSON.stringify(block).match(/"id":"[a-z0-9-]+"/g)?.map((x) => x.slice(6, -1)) ?? []);
 const spot = (to, hash) => { const slug = bare(to); if (slug === "") return HOME.has(hash); if (slug in CH) return +hash >= 1 && +hash <= CH[slug]; if (slug === "movement") return story.has(hash); if (/^gauranga-book\/read$/.test(slug)) return /^(c\d+|p\d+|cover)$/.test(hash); return pages.get(to).includes(`id="${hash}"`); };
 /* книга на полке: такой адрес есть в списке полки, и текст для этого языка готов. Страница труда ачарьи: адрес есть в общем списке, а сами страницы проверяет tools/library/works-pages.ts */

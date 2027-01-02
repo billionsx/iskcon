@@ -239,3 +239,8 @@
   .gf-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 24px 0; }
   .gf-map > section + section { padding-top: 0; }
 }
+/* Путь к странице в подвале (docs/dhama/site-map.md): главная, раздел, страница. Длинное имя переносится на iPhone, строка не режется и не прокручивается. */
+.gf-path { flex-wrap: wrap; height: auto; min-height: 58px; padding: 8px 0; row-gap: 4px; border-bottom: 1px solid var(--k16); }
+.gf .gf-path span { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 833.98px) { .gf-path { height: auto; min-height: 59px; } }
+@media (min-width: 834px) { .gf-map { padding-top: 20px; } }
