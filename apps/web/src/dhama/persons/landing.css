@@ -660,3 +660,6 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 @media (max-width: 734px) { .pl-bow > p { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); overflow-wrap: anywhere; } }
 @keyframes pl-bow-in { from { opacity: .16; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .pl-bow > p span { animation: pl-bow-in linear both; animation-timeline: view(); animation-range: entry 40% cover 40%; } } }
+
+/* Слово для чтения с экрана: его слышно, на странице его нет. */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

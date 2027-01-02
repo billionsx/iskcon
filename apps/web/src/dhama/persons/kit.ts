@@ -104,7 +104,8 @@ export function picture(c: Ctx, id: string, sizes: string, o: { eager?: boolean;
 }
 const film = (c: Ctx, id: string, o: { sound?: boolean; once?: boolean } = {}) => { const m = c.p.media[id]; return `<video data-src="${c.base}/${id}.mp4" poster="${c.base}/${id}.webp" width="${m.w}" height="${m.h}" muted${o.once ? "" : " loop"} playsinline preload="none"${o.sound ? " data-sound" : ""}></video>`; };
 
-const dasa = (l: Lang) => `<a class="dasa" href="${near(l, "/dasa")}" lang="sa-Latn">dāsa</a>`;
+/** dāsa как источник: одно слово, ссылкой на его страницу (В85). */
+export const dasa = (l: Lang) => `<a class="dasa" href="${near(l, "/dasa")}" lang="sa-Latn">dāsa</a>`;
 const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4z" fill="currentColor"/><path class="wave" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="cross" d="M15.4 9.6l5 5M20.4 9.6l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
 export const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.6v12.8c0 .7.8 1.1 1.4.7l9.6-6.4c.5-.3.5-1.1 0-1.4L9.4 4.9C8.8 4.5 8 4.9 8 5.6z" fill="currentColor"/><path class="hold" d="M8 5h2.8v14H8zM13.2 5H16v14h-2.8z" fill="currentColor"/></svg>`;
 
