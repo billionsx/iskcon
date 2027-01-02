@@ -599,7 +599,7 @@ a.pl-nm, .pl-ref a { text-decoration-line: underline; text-decoration-style: sol
 a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotted; text-decoration-thickness: 1px; }
 /* В21, В51, В53: строка источника — ссылка цветом текста. К стиху или книге ведёт тонкая сплошная линия, окно об издании открывает тонкий пунктир.
    Части строки стоят блоками (.pl-ref span, .by i span), а линия ссылки в блок не переходит, поэтому она задана и самим частям. */
-.pl-full { font-family: var(--display, var(--text)); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); margin-top: var(--sp-para); text-wrap: pretty; }
+.pl-full { font-family: var(--display); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); margin-top: var(--sp-para); text-wrap: pretty; }
 .pl-full:empty { display: none; }
 .pl-full + .pl-ept { color: var(--ink-2); }
 
@@ -662,7 +662,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-bow { text-align: center; }
 .pl-bow > p { font-family: var(--text); font-weight: 400; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--ink); margin-bottom: var(--sp-8); }
 .pl-bow > p span { display: block; }
-@media (max-width: 734px) { .pl-bow > p { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); overflow-wrap: anywhere; } }
+@media (max-width: 734px) { .pl-bow > p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); overflow-wrap: anywhere; } }
 @keyframes pl-bow-in { from { opacity: .16; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .pl-bow > p span { animation: pl-bow-in linear both; animation-timeline: view(); animation-range: entry 40% cover 40%; } } }
 
