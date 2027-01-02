@@ -21,10 +21,10 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 .mini-player { --color-menu-glass: var(--color-card); }     /* текст под плеером не просвечивает, даже если браузер не умеет размывать */
 :root:not([data-theme="light"]) .mini-player { --color-menu-glass: var(--color-bg-3); }
 /* подвал сайта стоит в поле рядом с колонкой: до 1068 пять столбцов в него не помещаются, встают по три */
-@media (min-width: 834px) and (max-width: 1068px) { .lib-end .gf-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; } .lib-end .gf-map > div { width: auto; max-width: none; min-width: 0; } }
+@media (min-width: 834px) and (max-width: 1068px) { .lib-end .gf-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-5); } .lib-end .gf-map > div { width: auto; max-width: none; min-width: 0; } }
 .lib-main { position: relative; height: 100%; overflow: hidden auto; overscroll-behavior: contain; }
 
-.lib-foot { display: flex; align-items: center; gap: 8px; }
+.lib-foot { display: flex; align-items: center; gap: var(--sp-2); }
 .lib-theme { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--color-label); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: 0; font-weight: 600; text-decoration: none; cursor: pointer; }
 @media (hover: hover) { .lib-theme:hover, .lib-row:hover, .lib-ch:hover, .lib-name:hover { background: var(--color-fill-1); } }
 
@@ -33,34 +33,34 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 :root[data-theme='dark'] .gtab .gtab-bg { background: rgba(28, 28, 30, 0.86); }
 .lib-shelf nav[aria-label] button[aria-selected='false'] { color: var(--color-label-2) !important; }
 
-.lib-shelf > .lib-more + section:not(.lib-more) { margin-bottom: 28px; }
+.lib-shelf > .lib-more + section:not(.lib-more) { margin-bottom: var(--sp-8); }
 
 /* полка и поиск */
 /* Одна колонка со строкой страницы (.ln-strip), включая безопасные поля. */
-.lib-shelf { position: relative; padding-block: 20px 32px; padding-inline: max(22px, env(safe-area-inset-left, 0px), calc((100vw - 1024px) / 2 + 20px)) max(16px, env(safe-area-inset-right, 0px), calc((100vw - 1024px) / 2 + 20px)); }
+.lib-shelf { position: relative; padding-block: var(--sp-5) var(--sp-8); padding-inline: max(var(--sp-6), env(safe-area-inset-left, 0px), calc((100vw - 1024px) / 2 + var(--sp-5))) max(var(--sp-4), env(safe-area-inset-right, 0px), calc((100vw - 1024px) / 2 + var(--sp-5))); }
 .lib-tools { position: absolute; top: 12px; right: 8px; z-index: 2; }
-.lib-grid { display: grid; gap: 16px; margin-top: 16px; }
+.lib-grid { display: grid; gap: var(--sp-4); margin-top: var(--sp-4); }
 .lib-today { display: grid; gap: 0; }
 /* Обложка издания занимает всё место над названием и никогда не заходит под него; поле карточки — её же цвета. Размытие считается на четверти размера. */
-.lib-jacket { position: relative; z-index: 5; flex: 1 1 0; min-height: 0; display: flex; justify-content: center; padding-top: 20px; pointer-events: none; }
+.lib-jacket { position: relative; z-index: 5; flex: 1 1 0; min-height: 0; display: flex; justify-content: center; padding-top: var(--sp-5); pointer-events: none; }
 .lib-jacket img { height: 100%; width: auto; border-radius: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
 .lib-jacket-back { position: absolute; left: -10%; top: -10%; width: 30%; height: 30%; object-fit: cover; transform-origin: 0 0; transform: scale(4); filter: blur(10px) brightness(0.6); }
-.lib-more { margin-top: 28px; border-top: 1px solid var(--color-hairline); }
+.lib-more { margin-top: var(--sp-8); border-top: 1px solid var(--color-hairline); }
 .lib-more + .lib-more { margin-top: 0; }
 .lib-more > button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; padding: 0; border: 0; background: none; color: var(--color-label); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-align: left; cursor: pointer; }
-.lib-more small { margin-left: 8px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--color-label-2); }
+.lib-more small { margin-left: var(--sp-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--color-label-2); }
 .lib-more svg { color: var(--color-label-2); transition: transform var(--move-open) var(--apple-ease); }
 .lib-more [aria-expanded='true'] svg { transform: rotate(180deg); }
-.lib-more ul { margin: 0 0 16px; padding: 0; list-style: none; }
-.lib-more li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--color-hairline); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lib-more ul { margin: 0 0 var(--sp-4); padding: 0; list-style: none; }
+.lib-more li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--color-hairline); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .lib-more li small { flex: none; margin: 0; }
 .lib-more a { color: var(--color-gold-deep); text-decoration: none; }
 :root[data-theme='dark'] .lib-more a { color: var(--color-gold-400); }
-.lib-hits { margin-top: 28px; }
-.lib-hits h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; color: var(--color-label); }
+.lib-hits { margin-top: var(--sp-8); }
+.lib-hits h2 { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); margin: 0 0 var(--sp-3); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; color: var(--color-label); }
 .lib-hits small { flex: none; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--color-label-2); }
 .lib-card { overflow: hidden; border-radius: var(--radius-s); border: 1px solid var(--color-hairline); background: var(--color-bg-2); }
-.lib-hit { display: block; width: 100%; padding: 12px 16px; border: 0; background: none; color: var(--color-label); text-align: left; cursor: pointer; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lib-hit { display: block; width: 100%; padding: var(--sp-3) var(--sp-4); border: 0; background: none; color: var(--color-label); text-align: left; cursor: pointer; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .lib-hit + .lib-hit { border-top: 1px solid var(--color-hairline); }
 .lib-hit b { display: block; font-weight: 600; }
 .lib-hit span { display: block; color: var(--color-label-2); min-height: 50px; }
@@ -74,29 +74,29 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 .lib-none { color: var(--color-label-2); text-align: center; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 
 /* «О книге» и «Автор» */
-.lib-about { padding: 26px 20px 12px; color: var(--color-label); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
-.lib-about p { margin: 0 0 14px; color: var(--color-label-2); }
+.lib-about { padding: var(--sp-6) var(--sp-5) var(--sp-3); color: var(--color-label); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lib-about p { margin: 0 0 var(--sp-para); color: var(--color-label-2); }
 .lib-about .lib-lead { color: var(--color-label); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-wrap: balance; }
-.lib-about dl { margin: 28px 0 0; }
-.lib-kv { display: grid; grid-template-columns: 116px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--color-hairline); }
+.lib-about dl { margin: var(--sp-8) 0 0; }
+.lib-kv { display: grid; grid-template-columns: 116px 1fr; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--color-hairline); }
 .lib-kv dt { color: var(--color-label-2); }
 .lib-kv dd { margin: 0; }
 
 /* сообщения и ход печати */
-.lib-toast, .lib-pdf { position: absolute; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 96; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); width: max-content; padding: 12px 20px; border-radius: 999px; background: #1d1d1f; color: #fff; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+.lib-toast, .lib-pdf { position: absolute; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 96; display: flex; align-items: center; gap: var(--sp-3); max-width: calc(100% - 32px); width: max-content; padding: var(--sp-3) var(--sp-5); border-radius: 999px; background: #1d1d1f; color: #fff; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 .lib-pdf span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lib-pdf button { border: 0; background: none; color: #d9b935; font: inherit; cursor: pointer; padding: 0; }
 
 /* З · Прогресс PDF в библиотеке: то же тёмное окно, без белой карточки приложения. */
-.lib-pdf-dialog { position: fixed; inset: 0; margin: auto; width: min(380px, 100% - 32px); box-sizing: border-box; max-height: calc(100dvh - 40px); overflow: auto; padding: 24px; border: 0; border-radius: 28px; background: var(--color-bg-2); color: var(--color-label); text-align: center; }
+.lib-pdf-dialog { position: fixed; inset: 0; margin: auto; width: min(380px, 100% - 32px); box-sizing: border-box; max-height: calc(100dvh - 40px); overflow: auto; padding: var(--sp-6); border: 0; border-radius: 28px; background: var(--color-bg-2); color: var(--color-label); text-align: center; }
 .lib-pdf-dialog::backdrop { background: rgb(0 0 0 / 70%); }
-.lib-pdf-dialog h2 { margin: 32px 0 0; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-wrap: balance; }
-.lib-pdf-dialog p { color: var(--color-label-2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); margin: 8px 0; }
-.lib-pdf-dialog progress { width: 100%; accent-color: var(--accent); margin: 12px 0; }
+.lib-pdf-dialog h2 { margin: var(--sp-8) 0 0; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-wrap: balance; }
+.lib-pdf-dialog p { color: var(--color-label-2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); margin: var(--sp-2) 0; }
+.lib-pdf-dialog progress { width: 100%; accent-color: var(--accent); margin: var(--sp-3) 0; }
 .lib-pdf-dialog > span { display: block; color: var(--accent); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .lib-pdf-dialog button { cursor: pointer; min-width: 44px; min-height: 44px; border: 0; font: inherit; color: var(--color-label); background: var(--color-fill-1); }
 .lib-pdf-cancel { position: absolute; top: 8px; right: 8px; border-radius: 50%; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
-.lib-pdf-hide { width: 100%; border-radius: 980px; margin-top: 12px; }
+.lib-pdf-hide { width: 100%; border-radius: 980px; margin-top: var(--sp-3); }
 .lib .lib-pdf-resume { min-height: 44px; }
 .lib-pdf button { min-height: 44px; min-width: 44px; }
 
@@ -117,15 +117,15 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   :root { --side: 264px; --sheet-max: 100%; --read-max: 100%; --note-max: 760px; }
   .app-viewport.lib { justify-content: flex-start; }
   .lib .lib-pane { flex: 1; min-width: 0; width: auto; max-width: none; transform: translateZ(0); }       /* листы чтения стоят внутри поля, а не поверх всего окна */
-  .lib-shelf { padding-block: 40px 56px; }
+  .lib-shelf { padding-block: var(--sp-10) var(--sp-14); }
   .lib-site:has(+ .lib .lib-long) .ln-strip .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-name); line-height: var(--l-name); letter-spacing: var(--k-name); }
-  .lib-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: 20px; margin-top: 24px; }
+  .lib-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: var(--sp-5); margin-top: var(--sp-6); }
   .lib-grid article h3 { font-size: var(--t-sub) !important; line-height: var(--l-sub) !important; letter-spacing: var(--k-sub) !important; font-weight: 600 !important; }
-  .lib-grid .lib-jacket { justify-content: flex-start; padding-left: 60px; } .lib-grid .lib-jacket img { max-height: 104px; } .bk-hero .lib-jacket img { max-height: 124px; }      /* между знаком и кнопками, не заходя под них */
+  .lib-grid .lib-jacket { justify-content: flex-start; padding-left: var(--sp-16); } .lib-grid .lib-jacket img { max-height: 104px; } .bk-hero .lib-jacket img { max-height: 124px; }      /* между знаком и кнопками, не заходя под них */
   .lib-grid article:has(.lib-jacket) .hero-about { display: none; }      /* настоящей обложке нужно место: пояснение стоит на странице книги */
   .lib-grid .hero-author { display: none; }      /* имя автора уже стоит в заголовке полки */
   .bk > header > button { visibility: hidden; }     /* назад ведёт «Все книги» слева */
-  .lib-today { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
+  .lib-today { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--sp-5); align-items: start; }
 
   /* избранное и заметки: колонка по центру поля, стрелка «Назад» не нужна, разделы стоят слева */
   .rd-tab > div:not([class]) { width: 100%; max-width: 760px; margin-inline: auto; }
@@ -134,10 +134,10 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 
   /* страница книги: карточка слева, вкладки и текст справа */
   .bk { min-height: 100%; }
-  .bk-body { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 28px; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  .bk-hero { grid-row: 1 / 3; position: sticky; top: 60px; align-self: start; padding: 2px 0 24px !important; }
+  .bk-body { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--sp-8); max-width: 1080px; margin: 0 auto; padding: 0 var(--sp-6); }
+  .bk-hero { grid-row: 1 / 3; position: sticky; top: 60px; align-self: start; padding: 2px 0 var(--sp-6) !important; }
   .bk-hero article :is(h1, h3) { font-size: var(--t-sub) !important; line-height: var(--l-sub) !important; letter-spacing: var(--k-sub) !important; font-weight: 600 !important; white-space: normal !important; }
-  .bk-tab { min-width: 0; padding-bottom: 40px; }
+  .bk-tab { min-width: 0; padding-bottom: var(--sp-10); }
 
   /* чтение: мера строки, крупнее текст */
   .rd-page > div { width: 100%; }
@@ -148,7 +148,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 
   /* меню и листы — карточкой посреди окна */
   .bms-scrim { align-items: center !important; }
-  .bms-sheet { max-width: 380px !important; border-radius: 18px !important; padding-bottom: 12px !important; animation-name: lib-pop !important; }
+  .bms-sheet { max-width: 380px !important; border-radius: 18px !important; padding-bottom: var(--sp-3) !important; animation-name: lib-pop !important; }
   .bms-sheet > div:first-child { visibility: hidden; margin: 0 !important; height: 10px !important; }
   .np-sheet { inset: auto auto 24px 50% !important; max-width: 460px !important; height: min(860px, calc(100dvh - 48px)); border-radius: 28px !important; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4); }
   .np-sheet:not([data-open]) { transform: translateX(-50%) translateY(calc(100% + 60px)) !important; box-shadow: none; }
@@ -156,7 +156,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .mini-player ~ :is(.lib-toast, .lib-pdf) { bottom: 92px; }
 }
 @media screen {
-  .rd-chapter-source { flex: 1; min-width: 0; padding-left: 4px; text-align: left; white-space: nowrap; display: grid; grid-template-columns: minmax(0, max-content) minmax(44px, auto); column-gap: 8px; align-items: center; justify-content: start; }
+  .rd-chapter-source { flex: 1; min-width: 0; padding-left: var(--sp-1); text-align: left; white-space: nowrap; display: grid; grid-template-columns: minmax(0, max-content) minmax(44px, auto); column-gap: var(--sp-2); align-items: center; justify-content: start; }
   .rd-chapter-source > :first-child:not(:last-child) { grid-column: 1; grid-row: 1; align-self: end; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
   .rd-chapter-source > div:last-child { display: contents; }
   .rd-chapter-source > div:last-child > span { grid-column: 1; grid-row: 2; align-self: start; overflow: hidden; text-overflow: ellipsis; }
@@ -179,15 +179,15 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   :root[data-theme='dark'] .lib-pane .rd-page > :is(header, nav) button { min-width: 44px; min-height: 44px; flex-shrink: 0; }
   /* Между 44px целью и заголовком — 8px: четыре в главе и один в стихе
      уже даёт gap шапки. Остальное — отступ только блока названия. */
-  :root[data-theme='dark'] .lib-pane .rd-chapter > header > button:first-child + div { padding-inline-start: 4px !important; }
-  :root[data-theme='dark'] .lib-pane .rd-verse > header > button:first-child + div { padding-inline-start: 7px !important; }
+  :root[data-theme='dark'] .lib-pane .rd-chapter > header > button:first-child + div { padding-inline-start: var(--sp-1) !important; }
+  :root[data-theme='dark'] .lib-pane .rd-verse > header > button:first-child + div { padding-inline-start: var(--sp-2) !important; }
 }
 :root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-chapter { visibility: hidden; }
 
 /* iPad стоя: поле уже 700, страница книги в одну колонку */
 @media (min-width: 735px) and (max-width: 1068px) {
   .bk-body { display: block; padding: 0; }
-  .bk-hero { position: static; max-width: 392px; margin: 0 auto; padding: 2px 16px 6px !important; }
+  .bk-hero { position: static; max-width: 392px; margin: 0 auto; padding: 2px var(--sp-4) var(--sp-2) !important; }
 }
 
 @media (min-width: 1069px) {
@@ -252,7 +252,7 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 :root[data-theme='dark'] .lib-cc-cover > div:has([data-pdf-no-print]) {
   position: static !important;
   grid-area: 1 / 1;
-  padding: 8px 16px;
+  padding: var(--sp-2) var(--sp-4);
 }
 :root[data-theme='dark'] .lib-cc-cover [data-pdf-no-print] button {
   width: 44px !important;
@@ -288,11 +288,11 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
   .lib-verse-bar h1 { margin: 0; font-size: var(--t-strip); line-height: var(--l-strip); letter-spacing: var(--k-strip); font-weight: 600; }
   .lib-verse-bar h1 button { display: block; background: none; border: 0; padding: 0; text-align: start; color: inherit; font: inherit; letter-spacing: inherit; max-width: 100%; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; cursor: pointer; }
   @media (max-width: 374px) {
-    .lib-site .ln-strip:has(.lib-verse-bar:not(:empty)) { padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px)); }
+    .lib-site .ln-strip:has(.lib-verse-bar:not(:empty)) { padding-inline: max(var(--sp-2), env(safe-area-inset-left, 0px)) max(var(--sp-2), env(safe-area-inset-right, 0px)); }
     .lib-verse-bar h1 { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
     .lib-verse-bar h1 button { white-space: normal; }
   }
-  .rd-verse .rd-source-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 12px; white-space: normal !important; font-size: var(--t-sign) !important; line-height: var(--l-sign) !important; letter-spacing: var(--k-sign) !important; margin-bottom: 16px; }
+  .rd-verse .rd-source-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: var(--sp-3); white-space: normal !important; font-size: var(--t-sign) !important; line-height: var(--l-sign) !important; letter-spacing: var(--k-sign) !important; margin-bottom: var(--sp-4); }
   .rd-source-book { order: -1; display: flex; align-items: center; min-height: 44px; min-width: 44px; text-align: center; color: var(--rd-ink); text-decoration: underline solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
   .rd-source-book:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 }
@@ -300,9 +300,9 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 .lib-site .ln.on { transition: none; }
 .lib-site .ln-strip { margin-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); height: 52px; padding-top: 0; }
 .lib-site .ln.open { z-index: 2000; }
-.lib .rd-next { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); }
+.lib .rd-next { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: var(--sp-6) 0 calc(var(--sp-6) + env(safe-area-inset-bottom)); }
 .lib .rd-next button { min-height: 44px; min-width: 44px; }
-.lib-pane:has(.mini-player) .rd-next { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.lib-pane:has(.mini-player) .rd-next { padding-bottom: calc(var(--sp-24) + env(safe-area-inset-bottom)); }
 @media (max-width: 734px) {
   .lib .lib-pane { transform: translateZ(0); }
 }
@@ -312,14 +312,14 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 /* Окно кода в библиотеке. Поле в четыре модуля входит в само изображение. */
 .lib-qr { position: fixed; margin: auto; inset: 0; width: min(380px, 100% - 32px); max-height: calc(100dvh - 40px); overflow: auto; overscroll-behavior: contain; padding: 0; border: 0; border-radius: 24px; background: var(--color-bg-2); color: var(--color-label); }
 .lib-qr::backdrop { background: rgb(0 0 0 / 70%); }
-.lib-qr-inner { position: relative; padding: 24px; text-align: center; overflow-wrap: anywhere; }
-.lib-qr h2 { margin: 12px 0 0; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-wrap: balance; }
-.lib-qr :is(p, .lib-qr-address) { display: block; margin: 8px 0 0; color: var(--color-label-2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.lib-qr-inner { position: relative; padding: var(--sp-6); text-align: center; overflow-wrap: anywhere; }
+.lib-qr h2 { margin: var(--sp-3) 0 0; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-wrap: balance; }
+.lib-qr :is(p, .lib-qr-address) { display: block; margin: var(--sp-2) 0 0; color: var(--color-label-2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .lib-qr p:empty { margin: 0; }
-.lib-qr .lib-qr-address { padding-block: 13px; min-height: 44px; user-select: text; }
-.lib-qr-code { display: block; width: min(100%, 224px); height: auto; margin: 20px auto 0; image-rendering: pixelated; }
-.lib-qr-cover { max-width: 96px; max-height: 144px; margin-top: 16px; }
-.lib-qr blockquote { margin: 20px 0 0; text-align: start; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lib-qr .lib-qr-address { padding-block: var(--sp-3); min-height: 44px; user-select: text; }
+.lib-qr-code { display: block; width: min(100%, 224px); height: auto; margin: var(--sp-5) auto 0; image-rendering: pixelated; }
+.lib-qr-cover { max-width: 96px; max-height: 144px; margin-top: var(--sp-4); }
+.lib-qr blockquote { margin: var(--sp-5) 0 0; text-align: start; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .lib-qr button { cursor: pointer; border: 0; min-height: 44px; min-width: 44px; font: inherit; }
 .lib-qr-close { position: absolute; right: 8px; top: 8px; display: grid; place-items: center; background: transparent; color: var(--color-label); }
 .lib-qr-close::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--color-fill-1); }
@@ -327,7 +327,7 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 /* Шапка страницы уже в SiteBar. Сохраняем один семантический заголовок
    экрана, не повторяя видимое название под строкой сайта. */
 .lib-hidden-heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.lib-list-tools { display: flex; justify-content: flex-end; padding: 0 16px; }
+.lib-list-tools { display: flex; justify-content: flex-end; padding: 0 var(--sp-4); }
 .lib-fav-filters [aria-selected="false"], .lib-fav-filters sup { color: var(--color-label-2) !important; }
 
 /* Полоса главы в том же слоте сайта, что и полоса стиха; полное имя — в тексте. */
@@ -342,16 +342,16 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 /* Только библиотека: системная модальность, меню у источника на широком экране. */
 .lib-bms, .lib-report { position: fixed; border: 0; color: var(--color-label); background: var(--color-bg-2); overflow: auto; overscroll-behavior: contain; }
 .lib-bms::backdrop, .lib-report::backdrop { background: rgb(0 0 0 / 32%); }
-.lib-bms { inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: calc(100dvh - 24px); padding: 0 10px max(16px, env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--sheet-bg, var(--color-bg-2)); }
-.lib-bms-grab { height: 5px; width: 36px; border-radius: 999px; background: var(--sheet-grab, var(--color-label-2)); margin: 8px auto 12px; }
+.lib-bms { inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: calc(100dvh - 24px); padding: 0 var(--sp-3) max(var(--sp-4), env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--sheet-bg, var(--color-bg-2)); }
+.lib-bms-grab { height: 5px; width: 36px; border-radius: 999px; background: var(--sheet-grab, var(--color-label-2)); margin: var(--sp-2) auto var(--sp-3); }
 .lib-bms [role="menuitem"]:focus-visible, .lib-report :is(button, input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .lib-report { inset: auto 0 0; margin: 0; width: 100%; max-width: none; max-height: calc(100dvh - 24px); border-radius: 28px 28px 0 0; padding: 0; }
-.lib-report-inner { padding: 24px 20px max(24px, env(safe-area-inset-bottom)); }
+.lib-report-inner { padding: var(--sp-6) var(--sp-5) max(var(--sp-6), env(safe-area-inset-bottom)); }
 @media (min-width: 735px) {
-  .lib-bms { inset: auto; width: min(380px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 12px 10px; border-radius: 18px; }
+  .lib-bms { inset: auto; width: min(380px, 100% - 32px); max-height: calc(100dvh - 32px); padding: var(--sp-3) var(--sp-3); border-radius: 18px; }
   .lib-bms-grab { display: none; }
   .lib-report { inset: 0; margin: auto; width: min(440px, 100% - 32px); max-height: calc(100dvh - 32px); border-radius: 28px; }
-  .lib-report-inner { padding: 24px; }
+  .lib-report-inner { padding: var(--sp-6); }
 }
 
 /* Круг More остаётся 36×36; прозрачная область на 4px по краям даёт 44×44, не меняя ряд. У Чаритамриты кнопка уже 44. */
@@ -382,3 +382,8 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
     box-sizing: border-box;
   }
 }
+/* Труд без снимка обложки: графитовая карточка с подлинным названием, ростом по словам (закон 15.3, 15.6). Образец: карточки apple.com/iphone */
+.wk-card { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 200px; padding: var(--sp-card-s); border-radius: 28px; background: var(--ground-2); color: var(--ink); }
+.wk-own { font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); color: var(--ink-2); text-wrap: balance; overflow-wrap: break-word; margin-bottom: var(--sp-5); }
+.wk-card h3 { margin: auto 0 0; font-family: var(--font-display, inherit); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; overflow-wrap: break-word; }
+.wk-chips { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-kicker); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }

@@ -15,7 +15,7 @@
 .mds.mds .mds-head { display: block; margin: 0; max-width: none; font-family: var(--font-display); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
 .mds.mds .mds-rest { display: block; margin: 0; max-width: 34em; font-family: var(--font-text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink); text-wrap: balance; }
 .mds.mds .mds-pin .mds-rest { text-wrap: balance; }   /* имя Гауранга Махапрабху не рвётся, поэтому строки сцен делятся поровну */
-.mds.mds .mds-head + .mds-rest { margin-top: 20px; } .mds.mds .mds-rest + .mds-head { margin-top: 32px; }
+.mds.mds .mds-head + .mds-rest { margin-top: var(--sp-5); } .mds.mds .mds-rest + .mds-head { margin-top: var(--sp-8); }
 /* «Комментарий…» под стихом всегда одна мелкая серая строка, на двух языках */
 .mds.mds .mds-src small { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: rgb(134, 134, 139); }
 /* где слова стоят по центру, продолжение стоит по той же середине */
@@ -46,6 +46,6 @@
 
 /* Вступление к волнам после ряда имён: единая группа над горизонтом. */
 @media (max-width: 734px) and (orientation: portrait) {
-  .mds:not(.mds-calm) .mds-tide .beat.roll + .beat > p:only-child { padding-top: clamp(24px, 11svh, 104px); }
-  .mds:not(.mds-calm) .mds-tide .beat.roll + .beat > p:only-child .mds-head + .mds-rest { max-width: 15em; margin: 12px 0 0; }
+  .mds:not(.mds-calm) .mds-tide .beat.roll + .beat > p:only-child { padding-top: clamp(var(--sp-6), 11svh, var(--sp-28)); }
+  .mds:not(.mds-calm) .mds-tide .beat.roll + .beat > p:only-child .mds-head + .mds-rest { max-width: 15em; margin: var(--sp-3) 0 0; }
 }
