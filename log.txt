@@ -1,0 +1,21 @@
+  окно place-puri: 93…664 из 664
+
+══ /ru/jagannatha-das-babaji 390 · экранов 34.4 · находок 1 · 41 с
+  снимок крупнее своей чёткости: 1
+    /media/persona/jagannatha-dasa-babaji/kusum-439.webp ×1 | pl-lila-pic.pl-plate > IMG 389 на экране, чёткий до 314
+  окно place-puri: 93…664 из 664
+  окно ed-tlc: 93…664 из 664
+
+══ /ru/ramananda-ray 390 · экранов 77.0 · находок 0 · 80 с
+  окно place-puri: 93…664 из 664
+
+══ /ru/praudha-maya 390 · экранов 43.8 · находок 2 · 52 с
+  нет поля у края: 1
+    b-pl-two > B ×1 | Паурнамаси Деви
+  снимок крупнее своей чёткости: 1
+    /media/persona/praudha-maya/devi-found-v3-640.webp ×1 | pl-lila-pic.pl-plate > IMG 326 на экране, чёткий до 243
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-v2-640.webp грузится, /media/persona/praudha-maya/devi-side-v2-640.webp грузится, /media/persona/praudha-maya/shila-v2-640.webp грузится, /media/persona/praudha-maya/devi-front-v2-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+
+══ /ru/companions 390 · экранов 53.4 · находок 1 · 61 с
+  пустота: 1
+    после «ab.ab-tiles > BUTTON» ×1 | 403 точек, дальше ««Просто вспоминая имена всех этих вайшнавов, м» [снизу FIGURE:48; сверху mds-scene:84; внутри mds-scene.mds-tight=231 mds-river=231 DIV=46 SPAN=36]
