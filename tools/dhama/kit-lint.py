@@ -16,7 +16,7 @@ B = ROOT / "apps/web/src/dhama/persons/blocks"
 BASE, DATA, DOC = ROOT / "tools/dhama/kit-baseline.json", json.loads((ROOT / "tools/dhama/bloki.json").read_text()), ROOT / "docs/dhama/bloki.md"
 WHAT = {"шрифт": r"font(?:-size|-weight|-family|-style)?|line-height|letter-spacing|text-transform", "отступы": r"(?:margin|padding)(?:-[a-z]+)*|gap|row-gap|column-gap", "краски": r"color|background(?:-color|-image)?|border-radius|box-shadow"}
 SHARED = {"landing", "index", "babajis", "parts"}   # общие блоки и общие части
-OWN = re.compile(r'class="[^"]*(?<![-\w])(?:bs|bv|gk|jd|jp|lf|rr|sp|tv)-[a-z]')   # своя разметка страницы
+OWN = re.compile(r'class="[^"]*(?<![-\w])(?:bs|bv|gk|jd|jp|rr|sp|tv)-[a-z]')   # своя разметка страницы
 now = {}
 for f in sorted(B.glob("*.css")):
     s = re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S)
