@@ -1,0 +1,130 @@
+{
+ "http": 200,
+ "url": "https://www.apple.com/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/",
+ "rows": {
+  "rows": [
+   {
+    "n": 1,
+    "t": "a",
+    "s": "Newsroom",
+    "f": "19/24.000042/0.228/600",
+    "c": "rgb(245, 245, 247)",
+    "x": 16,
+    "y": 60,
+    "w": 93,
+    "h": 24
+   },
+   {
+    "n": 1,
+    "t": "button",
+    "s": "Search Newsroom",
+    "f": "12/16.000479/normal/400",
+    "c": "rgb(245, 245, 247)",
+    "x": 309,
+    "y": 64,
+    "w": 53,
+    "h": 16
+   },
+   {
+    "n": 1,
+    "t": "span",
+    "s": "PRESS RELEASE",
+    "f": "12/16.000479/-0.12/700",
+    "c": "rgb(134, 134, 139)",
+    "x": 24,
+    "y": 128,
+    "w": 341,
+    "h": 16
+   },
+   {
+    "n": 1,
+    "t": "span",
+    "s": "September 9, 2024",
+    "f": "14/18.000839/-0.224/600",
+    "c": "rgb(134, 134, 139)",
+    "x": 24,
+    "y": 148,
+    "w": 341,
+    "h": 18
+   },
+   {
+    "n": 1,
+    "t": "h1",
+    "s": "Apple debuts iPhone 16 Pro and iPhone 16",
+    "f": "32/36/0.128/700",
+    "c": "rgb(245, 245, 247)",
+    "x": 24,
+    "y": 186,
+    "w": 341,
+    "h": 108
+   },
+   {
+    "n": 1,
+    "t": "div",
+    "s": "Powered by the A18 Pro chip and built fo",
+    "f": "21/25/0.231/500",
+    "c": "rgb(245, 245, 247)",
+    "x": 24,
+    "y": 310,
+    "w": 341,
+    "h": 150
+   },
+   {
+    "n": 1,
+    "t": "div",
+    "s": "Powered by the A18 Pro chip and built fo",
+    "f": "12/16.000479/-0.12/600",
+    "c": "rgb(134, 134, 139)",
+    "x": 24,
+    "y": 1112,
+    "w": 293,
+    "h": 80
+   },
+   {
+    "n": 1,
+    "t": "div",
+    "s": "CUPERTINO, CALIFORNIA Apple today introd",
+    "f": "17/25/-0.374/400",
+    "c": "rgb(245, 245, 247)",
+    "x": 24,
+    "y": 1224,
+    "w": 341,
+    "h": 768
+   },
+   {
+    "n": 1,
+    "t": "span",
+    "s": "CUPERTINO, CALIFORNIA",
+    "f": "14/20.00028/-0.224/700",
+    "c": "rgb(245, 245, 247)",
+    "x": 24,
+    "y": 1229,
+    "w": 191,
+    "h": 16
+   },
+   {
+    "n": 1,
+    "t": "a",
+    "s": "iPhone 16 Pro and iPhone 16 Pro Max",
+    "f": "17/25/-0.374/400",
+    "c": "rgb(41, 151, 255)",
+    "x": 24,
+    "y": 1250,
+    "w": 305,
+    "h": 44
+   }
+  ],
+  "btn": {
+   "BUTTON|48|0px|rgba(0, 0, 0, 0)": "Menu",
+   "BUTTON|30|0px|rgba(0, 0, 0, 0)": "Open Newsroom navigation",
+   "BUTTON|16|0px|rgba(0, 0, 0, 0)": "Search",
+   "BUTTON|36|0px|rgba(0, 0, 0, 0)": "Share this article via F",
+   "INPUT|20|0px|rgba(0, 0, 0, 0)": ""
+  },
+  "img": [
+   "0,554,390,546,0px"
+  ],
+  "bg": "rgb(0, 0, 0)",
+  "tall": 26
+ }
+}

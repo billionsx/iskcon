@@ -1,0 +1,202 @@
+{
+ "http": 200,
+ "url": "https://music.apple.com/us/album/abbey-road-remastered/1441164426",
+ "rows": {
+  "rows": [
+   {
+    "n": 1,
+    "t": "span",
+    "s": "Sign In",
+    "f": "14/17.230768/normal/400",
+    "c": "rgb(0, 0, 0)",
+    "x": 313,
+    "y": 18,
+    "w": 45,
+    "h": 17
+   },
+   {
+    "n": 4,
+    "t": "span",
+    "s": "Search",
+    "f": "16/22/normal/400",
+    "c": "rgba(255, 255, 255, 0.92)",
+    "x": 54,
+    "y": 75,
+    "w": 320,
+    "h": 30
+   },
+   {
+    "n": 1,
+    "t": "span",
+    "s": "New",
+    "f": "16/22/normal/600",
+    "c": "rgba(255, 255, 255, 0.92)",
+    "x": 54,
+    "y": 171,
+    "w": 320,
+    "h": 30
+   },
+   {
+    "n": 1,
+    "t": "span",
+    "s": "Abbey Road (Remastered)",
+    "f": "22/26/normal/700",
+    "c": "rgba(255, 255, 255, 0.92)",
+    "x": 53,
+    "y": 552,
+    "w": 281,
+    "h": 26
+   },
+   {
+    "n": 1,
+    "t": "a",
+    "s": "The Beatles",
+    "f": "20/23.636362/normal/400",
+    "c": "rgba(255, 255, 255, 0.92)",
+    "x": 139,
+    "y": 581,
+    "w": 112,
+    "h": 24
+   },
+   {
+    "n": 1,
+    "t": "div",
+    "s": "Rock · 1969",
+    "f": "12/15/normal/600",
+    "c": "rgb(161, 161, 166)",
+    "x": 163,
+    "y": 609,
+    "w": 65,
+    "h": 15
+   },
+   {
+    "n": 1,
+    "t": "p",
+    "s": "Abbey Road uses a \"less is more\" approac",
+    "f": "13/17.999998/normal/400",
+    "c": "rgb(161, 161, 166)",
+    "x": 25,
+    "y": 692,
+    "w": 340,
+    "h": 51
+   },
+   {
+    "n": 1,
+    "t": "i",
+    "s": "Abbey Road",
+    "f": "13/17.999998/normal/400",
+    "c": "rgb(161, 161, 166)",
+    "x": 25,
+    "y": 692,
+    "w": 75,
+    "h": 16
+   },
+   {
+    "n": 1,
+    "t": "button",
+    "s": "MORE",
+    "f": "11/14/normal/600",
+    "c": "rgba(255, 255, 255, 0.92)",
+    "x": 328,
+    "y": 728,
+    "w": 37,
+    "h": 14
+   },
+   {
+    "n": 18,
+    "t": "div",
+    "s": "1",
+    "f": "13/17.999998/normal/400",
+    "c": "rgb(183, 183, 190)",
+    "x": 25,
+    "y": 791,
+    "w": 40,
+    "h": 17
+   },
+   {
+    "n": 18,
+    "t": "div",
+    "s": "Come Together",
+    "f": "13/16/normal/400",
+    "c": "rgba(255, 255, 255, 0.92)",
+    "x": 65,
+    "y": 791,
+    "w": 95,
+    "h": 16
+   },
+   {
+    "n": 1,
+    "t": "p",
+    "s": "September 26, 1969 18 songs, 51 minutes ",
+    "f": "13/17.999998/normal/400",
+    "c": "rgb(183, 183, 190)",
+    "x": 37,
+    "y": 1648,
+    "w": 328,
+    "h": 68
+   },
+   {
+    "n": 1,
+    "t": "button",
+    "s": "Also available in the iTunes Store",
+    "f": "13/16/normal/400",
+    "c": "rgba(255, 255, 255, 0.92)",
+    "x": 37,
+    "y": 1726,
+    "w": 216,
+    "h": 15
+   },
+   {
+    "n": 1,
+    "t": "span",
+    "s": "Other Versions",
+    "f": "17/22/normal/700",
+    "c": "rgba(255, 255, 255, 0.92)",
+    "x": 25,
+    "y": 1824,
+    "w": 124,
+    "h": 20
+   },
+   {
+    "n": 1,
+    "t": "p",
+    "s": "Explore 100 million songs. All ad-free.",
+    "f": "14/17.92/normal/600",
+    "c": "rgba(0, 0, 0, 0.88)",
+    "x": 30,
+    "y": 64,
+    "w": 330,
+    "h": 17
+   },
+   {
+    "n": 1,
+    "t": "p",
+    "s": "Plus your entire music library on all yo",
+    "f": "11/13.53/normal/500",
+    "c": "rgba(0, 0, 0, 0.56)",
+    "x": 30,
+    "y": 89,
+    "w": 330,
+    "h": 26
+   }
+  ],
+  "btn": {
+   "BUTTON|44|0px|rgba(0, 0, 0, 0)": "Open navigation",
+   "BUTTON|36|1000px|rgb(255, 255, 255)": "Sign In",
+   "BUTTON|32|0px|rgba(0, 0, 0, 0)": "PLAY",
+   "BUTTON|35|0px|rgba(0, 0, 0, 0)": "NEXT",
+   "BUTTON|14|0px|rgba(0, 0, 0, 0)": "MORE",
+   "BUTTON|36|24px|rgb(255, 255, 255)": "Preview",
+   "BUTTON|30|50%|rgba(0, 0, 0, 0)": "more",
+   "BUTTON|17|0px|rgba(0, 0, 0, 0)": "Play Come Together by Th",
+   "BUTTON|28|50%|rgba(0, 0, 0, 0)": "more",
+   "BUTTON|15|3px|rgba(0, 0, 0, 0)": "Also available in the iT",
+   "BUTTON|30|0px|rgba(0, 0, 0, 0)": "Close"
+  },
+  "img": [
+   "0,127,390,520,0px"
+  ],
+  "bg": "rgb(31, 31, 31)",
+  "tall": 1
+ }
+}
