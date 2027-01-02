@@ -119,6 +119,7 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 .jp-roles p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-para); text-wrap: pretty; }
 .jp-roles .pl-ref { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); margin-top: auto; padding-top: var(--sp-4); }
 @media (min-width: 735px) { .jp-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 735px) and (max-width: 1068px) { .jp-roles b { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } }
 .jp-roles + .jp-said { margin-top: var(--sp-content); }
 .jp-steps > ol { align-items: start; }
 .jp-steps li { position: relative; width: min(66vw, 240px); padding-top: var(--sp-6); border-top: 2px solid var(--line); }
