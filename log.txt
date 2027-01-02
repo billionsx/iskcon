@@ -1,0 +1,23 @@
+
+══ /ru/prabhupada-books/search 820 · экранов 1.0 · находок 0 · 8 с
+
+══ /ru/srila-prabhupada/photos 820 · экранов 1.8 · находок 2 · 7 с
+  нет поля у края: 2
+    ph-library > B ×4 | 1965
+    ph-library > SMALL ×4 | Батлер, Пенсильвания
+  помеха: картинок без снимка 13 (/media/sp-archive/small/ct18-196.webp грузится, /media/sp-archive/small/ct18-197.webp грузится, /media/sp-archive/small/ct18-198.webp грузится, /media/sp-archive/small/ct18-199.webp грузится, /media/sp-archive/small/ct51-002.webp грузится); с сайта не пришло 0 ()
+
+══ /ru/acharya-books 820 · экранов 7.7 · находок 12 · 12 с
+  пустота: 12
+    после « > IMG» ×1 | 406 точек, дальше «Строфы у самадхи Харидаса Тхакура» [снизу lib-shelf.lib-long:56; сверху H3:308 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «1863» ×1 | 457 точек, дальше «Сараграхи‑вайшнав» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:331 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «1871» ×1 | 432 точек, дальше «Шри Кришна‑самхита» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:306 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «на санскрите и бенгали» ×2 | 432 точек, дальше «Шри Амная‑сутра» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:306 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «10 глав» ×1 | 409 точек, дальше «Шри Навадвипа-дхама-махатмья, Прамана‑кханда» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:283 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «18 глав» ×1 | 457 точек, дальше «Шри Харинама» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:331 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «1892» ×1 | 432 точек, дальше «Таттва‑вивека» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:306 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «50 бхаджанов» ×1 | 457 точек, дальше «Гитамала» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:331 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «39 бхаджанов» ×1 | 432 точек, дальше «Таттва‑сутра» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:306 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «1893» ×1 | 457 точек, дальше «Таттва‑муктавали» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:331 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «1894» ×1 | 457 точек, дальше «Шри Навадвипа-бхава-таранга» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:331 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
+    после «1899» ×1 | 432 точек, дальше «Шри Бхаджана‑рахасья» [снизу wk-card:28 lib-shelf.lib-long:56; сверху H3:306 wk-card:28 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри wk-own=29 wk-own=29]
