@@ -8,7 +8,8 @@ import { closed, near, opening } from "../../langs";
 
 interface Stop { at: [number, number]; year: Words; name: Words; text: Words }
 interface Hour { label: Words; translit: string; deva?: string; text: Words; ref: Words }
-interface Row { label: Words; text?: Words; cite?: string }
+/** old: строка только для хинди и бенгали; на русском и английском эти слова стоят в другом блоке страницы (В5). */
+interface Row { label: Words; text?: Words; cite?: string; old?: boolean }
 const rows = (o: Record<string, unknown> | undefined, k = "rows") => (o?.[k] ?? []) as Row[];
 const title = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
 const note = (c: Ctx, t?: Words) => (t ? `<figcaption>${w(c, t)}</figcaption>` : "");
@@ -24,7 +25,7 @@ export const blocks: Record<string, Block> = {
   /** Поворот: одна речь, свет идёт по словам вслед за чтением. */
   "bv-turn": (c, s) => `<div class="bv-hold"><div class="bv-speech">${date(c, s)}${(s.cites ?? []).map((k, i) => `<p class="bv-loud"><em style="--a:${8 + i * 36}%;--b:${44 + i * 40}%">${set(`${i ? "" : opening(c.lang)}${i === s.cites!.length - 1 ? closed(c.p.sources[k].text[c.lang], c.lang) : c.p.sources[k].text[c.lang]}`, c.lang)}</em></p>`).join("")}${by(c, s.cites![0])}</div></div>`,
   /** Пури: лист фактов, строка за строкой. */
-  "bv-facts": (c, s) => `<div class="bv-sheet"><div class="bv-lead"><h2 class="head">${w(c, s.title)}</h2><figure>${picture(c, s.media!, "(max-width: 1068px) 92vw, 560px")}${note(c, s.note)}</figure></div><dl>${rows(s.own).map((r) => `<div><dt>${w(c, r.label)}</dt><dd>${r.cite ? `<q>${quoted(c, r.cite)}</q>` : w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
+  "bv-facts": (c, s) => `<div class="bv-sheet"><div class="bv-lead"><h2 class="head">${w(c, s.title)}</h2><figure>${picture(c, s.media!, "(max-width: 1068px) 92vw, 560px")}${note(c, s.note)}</figure></div><dl>${rows(s.own).filter((r) => !r.old || (c.lang !== "ru" && c.lang !== "en")).map((r) => `<div><dt>${w(c, r.label)}</dt><dd>${r.cite ? `<q>${quoted(c, r.cite)}</q>` : w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
   /** Семейный снимок: взгляд подходит к сыну. */
   "bv-family": (c, s) => `<div class="wrap narrow rise">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><div class="bv-walk"><figure class="bv-near"><div class="bv-frame">${picture(c, s.media!, "(max-width: 734px) 240vw, 150vw")}</div>${note(c, s.note)}</figure></div>`,
   /** Встречи: снимок святого и годы. */

@@ -55,8 +55,8 @@
     "ru": "Лила-киртана"
    },
    "about": {
-    "en": "A song of the Lord's pastimes",
-    "ru": "Песнь об играх Господа"
+    "en": "A song of pastimes",
+    "ru": "Песнь о лилах"
    },
    "lang": [
     "bn"
@@ -1555,7 +1555,7 @@
     "ru": "Шри Чайтанья Махапрабху: Его жизнь и наставления"
    },
    "about": {
-    "en": "His life and precepts",
+    "en": "Life and precepts",
     "ru": "Жизнь и наставления"
    },
    "lang": [
@@ -2047,8 +2047,8 @@
     "ru": "Шри Вишнуприя-патрика"
    },
    "about": {
-    "en": "A journal that he edited",
-    "ru": "Журнал, который он редактировал"
+    "en": "A journal edited by Śrīla Bhaktivinoda Ṭhākura",
+    "ru": "Журнал под редакцией Шрилы Бхактивиноды Тхакура"
    },
    "lang": [
     "bn"
@@ -2085,7 +2085,7 @@
    "kind": "book",
    "title": {
     "en": "Vedānta-sūtra, notes",
-    "ru": "«Веданта-сутра» с его примечаниями"
+    "ru": "«Веданта-сутра», примечания"
    },
    "about": {
     "en": "With the Govinda-bhāṣya, edited by Śyāmalāla Gosvāmī",
@@ -2165,8 +2165,8 @@
     "ru": "Шри Бхактивинода-вани-вайбхава"
    },
    "about": {
-    "en": "Questions and answers from his works",
-    "ru": "Вопросы и ответы из его трудов"
+    "en": "Questions and answers from the works of Śrīla Bhaktivinoda Ṭhākura",
+    "ru": "Вопросы и ответы из трудов Шрилы Бхактивиноды Тхакура"
    },
    "lang": [
     "bn"
@@ -2637,8 +2637,8 @@
     "ru": "Шри Саджджана-тошани, 18-24 годы"
    },
    "about": {
-    "en": "The journal under his editorship",
-    "ru": "Журнал под его редакцией"
+    "en": "The journal under the editorship of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+    "ru": "Журнал под редакцией Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
    },
    "lang": [
     "bn"
@@ -3496,8 +3496,8 @@
     "ru": "Сарасвати-джаяшри"
    },
    "about": {
-    "en": "A collection about him",
-    "ru": "Сборник о нём"
+    "en": "A collection about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+    "ru": "Сборник о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
    },
    "lang": [
     "bn"
@@ -7415,8 +7415,8 @@
     "ru": "Гитара Джанма-рахасья"
    },
    "about": {
-    "en": "The secret of the Lord’s birth according to the Gītā",
-    "ru": "Тайна явления Господа по «Гите»"
+    "en": "The secret of Kṛṣṇa’s birth according to the Gītā",
+    "ru": "Тайна явления Кришны по «Гите»"
    },
    "lang": [
     "bn"
@@ -17622,8 +17622,8 @@
     "ru": "Письмо, сентябрь 1927 года"
    },
    "about": {
-    "en": "To a father, after the passing away of his son",
-    "ru": "Отцу после ухода его сына"
+    "en": "To a father, after the passing away of a son",
+    "ru": "Отцу после ухода сына"
    },
    "year": "1927",
    "date": {
@@ -17704,8 +17704,8 @@
     "ru": "Котхая го премамайи Радхе Радхе"
    },
    "about": {
-    "en": "He sang this song, and a disciple wrote it down",
-    "ru": "Он пел эту песню, ученик её записал"
+    "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja sang this song, and a disciple wrote it down",
+    "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж пел эту песню, ученик записал"
    },
    "year": "1898",
    "lang": [
@@ -17726,16 +17726,16 @@
    },
    "year": "1892",
    "about": {
-    "en": "Lines of the kīrtana that he sang at the opening of the Prapannāśrama",
-    "ru": "Строки киртана, который он пел на открытии Прапаннашрама"
+    "en": "Lines of the kīrtana sung by Śrīla Jagannātha dāsa Bābājī Mahārāja at the opening of the Prapannāśrama",
+    "ru": "Строки киртана, который Шрила Джаганнатха дас Бабаджи Махарадж пел на открытии Прапаннашрама"
    },
    "source": {
     "en": "Sajjana-toṣaṇī, volume 4, issue 2, written down by Śrīla Bhaktivinoda Ṭhākura",
     "ru": "«Саджджана-тошани», том 4, номер 2, записал Шрила Бхактивинода Тхакур"
    },
    "note": {
-    "en": "He left no books. What has come down to us was written down by others.",
-    "ru": "Книг он не оставил. До нас дошло то, что записали другие."
+    "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja left no books. What has come down to us was written down by others.",
+    "ru": "Шрила Джаганнатха дас Бабаджи Махарадж книг не оставил. До нас дошло то, что записали другие."
    },
    "lang": [
     "bn"
@@ -17754,16 +17754,16 @@
    },
    "year": "1893",
    "about": {
-    "en": "His words at the festival of the Lord's appearance at the birthplace",
-    "ru": "Его слова в праздник явления Господа на месте Его рождения"
+    "en": "Words spoken at the birthplace of Gaurāṅga Mahāprabhu on the festival of the appearance",
+    "ru": "Слова, сказанные на месте явления Гауранги Махапрабху в праздник явления"
    },
    "source": {
     "en": "Sajjana-toṣaṇī, volume 4, issue 12, written down by Śrīla Bhaktivinoda Ṭhākura",
     "ru": "«Саджджана-тошани», том 4, номер 12, записал Шрила Бхактивинода Тхакур"
    },
    "note": {
-    "en": "He left no books. What has come down to us was written down by others.",
-    "ru": "Книг он не оставил. До нас дошло то, что записали другие."
+    "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja left no books. What has come down to us was written down by others.",
+    "ru": "Шрила Джаганнатха дас Бабаджи Махарадж книг не оставил. До нас дошло то, что записали другие."
    },
    "lang": [
     "bn"
@@ -17781,16 +17781,16 @@
     "ru": "О служении в огороде"
    },
    "about": {
-    "en": "Words to two disciples, spoken at his request by Śrīla Bhaktivinoda Ṭhākura",
-    "ru": "Слова двум ученикам: по его просьбе их сказал Шрила Бхактивинода Тхакур"
+    "en": "Words to two disciples, spoken by Śrīla Bhaktivinoda Ṭhākura at the request of Śrīla Jagannātha dāsa Bābājī Mahārāja",
+    "ru": "Слова двум ученикам, сказанные Шрилой Бхактивинодой Тхакуром по просьбе Шрилы Джаганнатхи даса Бабаджи Махараджа"
    },
    "source": {
     "en": "Told by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda on 21 December 1927",
     "ru": "Рассказал Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада 21 декабря 1927 года"
    },
    "note": {
-    "en": "He left no books. What has come down to us was written down by others.",
-    "ru": "Книг он не оставил. До нас дошло то, что записали другие."
+    "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja left no books. What has come down to us was written down by others.",
+    "ru": "Шрила Джаганнатха дас Бабаджи Махарадж книг не оставил. До нас дошло то, что записали другие."
    },
    "lang": [
     "bn"
@@ -18559,8 +18559,8 @@
     "ru": "Сварупа-пракаранам"
    },
    "about": {
-    "en": "The own form of the Lord",
-    "ru": "Собственная природа Господа"
+    "en": "The threefold essential nature",
+    "ru": "Троякая собственная сущность"
    },
    "lang": [
     "sa",
@@ -18950,8 +18950,8 @@
     "ru": "Бхагавач-чхакти-варнанам"
    },
    "about": {
-    "en": "The energies of the Lord",
-    "ru": "Энергии Господа"
+    "en": "The energies of Bhagavān",
+    "ru": "Энергии Бхагавана"
    },
    "lang": [
     "sa",
@@ -19475,8 +19475,8 @@
     "ru": "Прамеянтаргата шакти-вичара"
    },
    "about": {
-    "en": "Sambandha, abhidheya, prayojana: the energy of the Lord",
-    "ru": "Самбандха, абхидхея, прайоджана: об энергии Господа"
+    "en": "Sambandha, abhidheya, prayojana: consideration of śakti",
+    "ru": "Самбандха, абхидхея, прайоджана: рассмотрение энергии"
    },
    "lang": [
     "sa",
@@ -19871,8 +19871,8 @@
     "ru": "Мадхура-раса-вичара"
    },
    "about": {
-    "en": "Madhura-rasa: the hero, and those dear to Him",
-    "ru": "О мадхура-расе: герой и Его возлюбленные"
+    "en": "Madhura-rasa: the hero, and those dear to the hero",
+    "ru": "О мадхура-расе: герой и возлюбленные героя"
    },
    "lang": [
     "sa",
@@ -20341,8 +20341,8 @@
     "ru": "Джива джара самаста-и Кришна хайте югапат бхеда абхеда"
    },
    "about": {
-    "en": "The soul and matter are at once one with Kṛṣṇa and different from Him",
-    "ru": "Душа и материя едины с Кришной и отличны от Него"
+    "en": "The soul and matter are at once one with Kṛṣṇa and different from Kṛṣṇa",
+    "ru": "Душа и материя едины с Кришной и отличны от Кришны"
    },
    "in": "sriman-mahaprabhura-siksa",
    "ord": 9,
@@ -20677,8 +20677,8 @@
     "ru": "Шри Дживера агамана"
    },
    "about": {
-    "en": "Śrī Jīva Gosvāmī arrives, and Śrī Nityānanda Prabhu tells him the truth about Navadvīpa",
-    "ru": "Приход Шри Дживы Госвами: Шри Нитьянанда Прабху открывает ему истину о Навадвипе"
+    "en": "Śrī Jīva Gosvāmī arrives and hears from Śrī Nityānanda Prabhu the truth about Navadvīpa",
+    "ru": "Приход Шри Дживы Госвами: Шри Нитьянанда Прабху открывает истину о Навадвипе"
    },
    "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
    "ord": 4,
@@ -20971,8 +20971,8 @@
     "ru": "Шри Джива Госвамира самшая-чхеда о Шри Вриндавана-ятра"
    },
    "about": {
-    "en": "The doubts of Śrī Jīva Gosvāmī are cut, and he leaves for Vṛndāvana",
-    "ru": "Сомнения Шри Дживы Госвами рассечены, он уходит во Вриндаван"
+    "en": "The doubts of Śrī Jīva Gosvāmī are cut; the journey to Vṛndāvana",
+    "ru": "Сомнения Шри Дживы Госвами рассечены; уход во Вриндаван"
    },
    "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
    "ord": 18,
