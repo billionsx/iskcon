@@ -53,10 +53,10 @@
 
 | Страница | Своих блоков | Шрифт | Отступы | Краски |
 |---|---|---|---|---|
-| bhaktisiddhanta | 21 | 178 | 216 | 41 |
+| bhaktisiddhanta | 21 | 175 | 216 | 41 |
 | bhaktivinoda | 22 | 154 | 126 | 48 |
-| gaurakishora-dasa-babaji | 13 | 100 | 96 | 27 |
-| jagannatha-dasa-babaji | 9 | 75 | 61 | 13 |
+| gaurakishora-dasa-babaji | 13 | 97 | 96 | 27 |
+| jagannatha-dasa-babaji | 9 | 72 | 61 | 13 |
 | jayapataka-swami | 13 | 57 | 139 | 84 |
 | prabhupada | 15 | 258 | 201 | 69 |
 | ramananda-raya | 2 | 10 | 2 | 5 |

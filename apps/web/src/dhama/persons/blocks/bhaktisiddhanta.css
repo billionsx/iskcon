@@ -253,7 +253,6 @@
 .b-bs-stream .narrow .head + .rise { margin-top: var(--sp-6); }
 .b-bs-stream .narrow:first-child { padding-bottom: var(--sp-8); }
 /* имя в полосе целиком, в две строки: титул в конце не обрезается */
-@media (max-width: 734px) { .ln .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 @media (min-width: 735px) and (max-width: 1068px) { .bs-first .head { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 
 /* ── подпись под сегодняшним снимком ── */

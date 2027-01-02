@@ -3,7 +3,6 @@
 .ln { --m-strip: rgb(18, 18, 18); } :root:not([data-theme="dark"]) .ln.lit { --m-strip: rgb(255, 255, 255); }
 .ln-strip { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* имя в полосе целиком, в две строки: титул в конце не обрезается */
-@media (max-width: 734px) { .ln .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 [class*="b-gk-"] { --plate: var(--s-2, var(--ground-2)); overflow: clip; }
 .b-gk-river { overflow: visible; }
 [class*="b-gk-"] figure { margin: 0; }

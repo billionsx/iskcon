@@ -691,3 +691,5 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-rest > summary { display: inline-block; padding: 0; } .pl-rest[open] > summary { display: none; } .pl-dates > dl:has(+ .pl-rest[open]) { padding-bottom: 0; }
 @media (min-width: 735px) { .pl-dates dl > div { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: var(--sp-8); align-items: baseline; } .pl-dates dd { margin: 0; max-width: 720px; } }
 @media (min-width: 1069px) { .pl-dates dl > div { grid-template-columns: 216px minmax(0, 1fr); column-gap: var(--sp-8); } }
+/* Длинное имя в строке страницы на iPhone стоит целиком, в две строки: одно правило на все страницы */
+@media (max-width: 734px) { .ln .ln-strip.full .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
