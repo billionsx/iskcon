@@ -2,13 +2,16 @@
  * Поиск по текстам книг. Указатель слов лежит рядом с книгой (tools/library/compile.py): x.json — с какого слова начинается каждая часть
  * и какие места в книге есть, x/<часть>.json — слово и номера мест. Читатель качает только те части, где стоит его слово.
  */
-import { store } from "./shell";
+import { ready, store } from "./shell";
+import { phraseCursor, parsePhrase, phraseMarks, phraseCut } from "./phraseSearch";
 
 export interface Hit { work: string; unit: string; exact: boolean }
 export interface Found { path: string[]; label: string; title: string; text: string; block: number | null }
 
 /** Слово без знаков и диакритики, как в указателе: «Кṛṣṇа» и «krsna» — одно; «й» остаётся «й». */
 export const plain = (s: string): string => s.normalize("NFC").toLowerCase().replace(/ё/g, "е").replace(/й/g, "\u0001").normalize("NFD").replace(/\p{M}/gu, "").replace(/\u0001/g, "й");
+export const quoted = (q: string) => parsePhrase(q, plain);
+export const phraseAvailable = (work: string) => ready(work)?.phrase === 1;
 export const words = (q: string): string[] => [...new Set(plain(q).match(/[\p{L}\p{N}]+/gu) ?? [])].filter((w) => w.length > 1).slice(0, 6);
 
 const cache = new Map<string, Promise<unknown>>();
@@ -128,6 +131,19 @@ export async function beginSearch(work: string, query: string[], signal: AbortSi
   }
   return { snapshot, next };
 }
+/** The marker belongs to one immutable edition; older editions require no probe or corpus reads. */
+export async function beginExactPhrase(work: string, q: string[], signal: AbortSignal): Promise<SearchCursor> {
+  const at = store(work);
+  if (!at || !phraseAvailable(work)) throw new Error("Phrase index unavailable");
+  const metaUrl = at + "x/p.json", shardUrl = (i: number) => at + "x/p-" + i + ".json";
+  const meta = await indexJson<unknown>(metaUrl, signal);
+  let cursor: ReturnType<typeof phraseCursor>;
+  try { cursor = phraseCursor(meta, q, (i, s) => indexJson<unknown>(shardUrl(i),s), signal, i => { indexCache.delete(shardUrl(i)); }); }
+  catch (e) { indexCache.delete(metaUrl); throw e; }
+  const hits = (batch: { units: string[]; complete: boolean }): SearchBatch => ({ hits: batch.units.map(unit => ({ work, unit, exact: true })), complete: batch.complete });
+  return { snapshot: () => hits(cursor.snapshot()), next: async () => hits(await cursor.next()) };
+}
+
 export async function find(work: string, q: string[]): Promise<Hit[]> {
   const cursor = await beginSearch(work, q, new AbortController().signal);
   let batch = cursor.snapshot();
@@ -137,7 +153,8 @@ export async function find(work: string, q: string[]): Promise<Hit[]> {
 
 const strip = (h: string) => h.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 /** Слова запроса в строке: куски с пометкой «совпало». Сравнение идёт по словам, поэтому диакритика не мешает. */
-export function marks(text: string, q: string[]): { t: string; on: boolean }[] {
+export function marks(text: string, q: string[], phrase = false): { t: string; on: boolean }[] {
+  if (phrase) return phraseMarks(text,q,plain).chunks;
   return (text.match(/[\p{L}\p{N}\p{M}]+|[^\p{L}\p{N}\p{M}]+/gu) ?? []).map((t) => { const p = plain(t); return { t, on: q.some((w) => p === w || (w.length > 2 && p.startsWith(w))) }; });
 }
 function cut(text: string, q: string[]): string | null {
@@ -148,17 +165,23 @@ function cut(text: string, q: string[]): string | null {
 }
 
 /** Отрывок вокруг найденного и адрес места внутри книги. */
-export async function open(h: Hit, q: string[], signal?: AbortSignal): Promise<Found> {
+export async function open(h: Hit, q: string[], signal?: AbortSignal, phrase = false): Promise<Found> {
+  const excerpt = (s: string) => phrase ? phraseCut(strip(s),q,plain) : cut(strip(s),q);
   const at = store(h.work)!, f = (s: string) => encodeURIComponent(s);
   const load = <T,>(url: string): Promise<T> => signal ? indexJson<T>(url, signal) : json<T>(url);
+  const mismatch = (url: string): never => { if (signal) indexCache.delete(url); else cache.delete(url); throw new Error("Phrase excerpt mismatch"); };
   if (h.unit[0] === "@") {
-    const id = h.unit.slice(1), d = await load<{ title: string; kick?: string; blocks?: [string, string][]; intro?: [string, string][] }>(`${at}l/${f(id)}.json`);
+    const id = h.unit.slice(1), url = `${at}l/${f(id)}.json`, d = await load<{ title: string; kick?: string; blocks?: [string, string][]; intro?: [string, string][] }>(url);
+    if (phrase && (!d || typeof d.title !== "string")) mismatch(url);
     const bl = d.blocks ?? d.intro ?? []; let text = "", block: number | null = null;
-    for (let i = 0; i < bl.length; i++) { const c = cut(strip(bl[i][1]), q); if (c) { text = c; block = i; break; } }
+    for (let i = 0; i < bl.length; i++) { const c = excerpt(bl[i][1]); if (c) { text = c; block = i; break; } }
+    if (phrase && block === null) mismatch(url);
     return { path: id.split("."), label: d.title, title: d.kick ?? "", text, block };
   }
-  const v = await load<{ ref: string; label: string; division: string; translit?: string | null; words?: string | null; translation?: string | null; blocks?: [string, string][]; extra?: [string, string][] }>(`${at}v/${f(h.unit)}.json`);
+  const url = `${at}v/${f(h.unit)}.json`, v = await load<{ ref: string; label: string; division: string; translit?: string | null; words?: string | null; translation?: string | null; blocks?: [string, string][]; extra?: [string, string][] }>(url);
+  if (phrase && (!v || v.ref !== h.unit || typeof v.division !== "string")) mismatch(url);
   let text = "";
-  for (const s of [v.translation, ...(v.blocks ?? []).map((b) => b[1]), v.words, v.translit, ...(v.extra ?? []).map((b) => b[1])]) { const c = s && cut(strip(s), q); if (c) { text = c; break; } }
+  for (const s of [v.translation, ...(v.blocks ?? []).map((b) => b[1]), v.words, v.translit, ...(v.extra ?? []).map((b) => b[1])]) { const c = s && excerpt(s); if (c) { text = c; break; } }
+  if (phrase && !text) mismatch(url);
   return { path: [...v.division.split(".").slice(1), v.ref.split(".").pop()!], label: v.label, title: "", text: text || strip(v.translation ?? ""), block: null };
 }
