@@ -18,7 +18,7 @@ export interface Hit { k: string; kind: Kind; type?: string; t: string; s?: stri
 
 /** Адрес находки на языке читателя. Страница только на русском английскому читателю не предлагается. */
 const link = (r: Row, l: L) => (!r.href ? undefined : r.flags & 2 ? (l === "ru" ? r.href : undefined) : l === "ru" && r.href.startsWith("/") ? (r.href === "/" ? "/ru" : "/ru" + r.href) : r.href);
-function hit(r: Row, l: L): Hit { const s = l === "ru" ? r.lineRu : r.lineEn, h = link(r, l); return { k: r.key, kind: r.kind, ...(r.type ? { type: r.type } : {}), t: (l === "ru" ? r.ru : r.en) || r.en || r.ru, ...(s ? { s } : {}), ...(h ? { href: h } : {}), ...(r.img ? { img: r.img } : {}), ...(r.date ? { d: r.date } : {}), ...(r.flags & 1 ? { dhama: 1 as const } : {}) }; }
+function hit(r: Row, l: L): Hit { const s = l === "ru" ? r.lineRu : r.lineEn, h = link(r, l); return { k: r.key, kind: r.kind, ...(r.type ? { type: r.type } : {}), t: (l === "ru" ? r.ru : r.en) || r.en || r.ru, ...(s ? { s } : {}), ...(h ? { href: h } : {}), ...(r.img ? { img: r.img.replace("/*/", `/${l}/`) } : {}), ...(r.date ? { d: r.date } : {}), ...(r.flags & 1 ? { dhama: 1 as const } : {}) }; }
 
 /* ── указатель в памяти ── */
 interface Core extends Head { date: Uint32Array; from: Uint32Array; to: Uint32Array; len: Uint16Array; kind: Uint8Array; rank: Uint8Array; rel: Uint8Array; /** Связи каждой сущности: out — от неё, back — к ней (номера связей). */ out: Uint32Array; backAt: Uint32Array; back: Uint32Array }
@@ -90,7 +90,7 @@ export interface Ask { q: string; l: L; tab?: Tab; who?: string; at?: string; fr
 const KI = Object.fromEntries((Object.keys(KINDS) as Kind[]).map((k) => [k, KINDS[k].tab])) as Record<Kind, Tab>;
 
 export async function find(x: Index, a: Ask) {
-  const l = a.l, q = a.q.slice(0, 120).trim(), n = Math.min(60, a.n ?? 30), skip = Math.min(20000, a.skip ?? 0), c = await x.base(), tabOf = c.kinds.map((k) => KI[k as Kind]); let list: Term[] = terms(q);
+  const l = a.l, q = a.q.slice(0, 120).trim(), n = Math.min(60, a.n ?? (a.tab === "photo" ? 60 : 30)), skip = Math.min(20000, a.skip ?? 0), c = await x.base(), tabOf = c.kinds.map((k) => KI[k as Kind]); let list: Term[] = terms(q);
   const empty = { q, total: 0, tabs: {} as Partial<Record<Tab, number>>, hits: [] as Hit[] }, [who, at] = await Promise.all([x.id(a.who), x.id(a.at)]), limited = who !== -1 || at !== -1 || !!a.from || !!a.to || !!a.dhama;
   if ((!list.length && !limited && !a.tab) || who === -2 || at === -2) return empty;
   let keep: Uint8Array | null = null; const only = (f: (add: (i: number) => void) => void) => { const m = new Uint8Array(c.n); f((i) => { if (!keep || keep[i]) m[i] = 1; }); keep = m; };
@@ -112,7 +112,7 @@ export async function find(x: Index, a: Ask) {
   const rows = await x.rows(ids);
   /* Имя, равное запросу, стоит первым; затем имена, которые с него начинаются. Титулы не мешают: «Рупа» находит Шрилу Рупу Госвами. */
   if (list.length && !byDate && !skip) { const name = coreName(list.map((t) => t.raw).join(" ")), fixed = close ? list.map((t) => t.forms[0]).join(" ") : name; for (const i of ids) { const r = rows.get(i)!, v = [coreName(r.ru), coreName(r.en)]; s[i] += v.includes(name) || v.includes(fixed) ? 14 : v.some((w) => w.startsWith(name + " ")) ? 3 : 0; } ids.sort(cmp); for (const v of groups.values()) v.sort(cmp); }
-  const MOST: Partial<Record<Tab, number>> = { photo: 12, person: 5, event: 5, place: 4, book: 5, text: 4 }, sections = a.tab ? [] : [...groups].sort((p, r) => s[r[1][0]] - s[p[1][0]]).map(([t, v]) => [t, v.slice(0, MOST[t] ?? 3)] as const), shown = a.tab ? ids.slice(0, n) : sections.flatMap(([, v]) => v), hits = new Map(shown.map((i) => [i, hit(rows.get(i)!, l)]));
+  const MOST: Partial<Record<Tab, number>> = { photo: 12, person: 5, event: 5, place: 4, book: 5, text: 4 }, order = (v: [Tab, number[]][]) => { const i = v.findIndex(([t, x]) => t === "photo" && x.length > 5); if (i > 2) v.splice(2, 0, ...v.splice(i, 1)); return v; }, sections = a.tab ? [] : order( [...groups].sort((p, r) => s[r[1][0]] - s[p[1][0]])).map(([t, v]) => [t, v.slice(0, MOST[t] ?? 3)] as const), shown = a.tab ? ids.slice(0, n) : sections.flatMap(([, v]) => v), hits = new Map(shown.map((i) => [i, hit(rows.get(i)!, l)]));
   const want = new Set(list.flatMap((t) => t.forms)), starts = list.length ? list[list.length - 1].forms : [];
   if (want.size) {
     const text = await x.text(shown.filter((i) => rows.get(i)!.flags & 4), l);

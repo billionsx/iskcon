@@ -190,7 +190,7 @@ for (const b of cat.books) {
   const key = `book:${b.id}`, twin = [b.id, ...[...entKind].filter(([, k]) => k.startsWith("work:") && nodes.has(k) && [b.title.ru, b.title.en].some((t) => core(t) === core(nodes.get(k)!.ru) || core(t) === core(nodes.get(k)!.en)) && b.id !== "nod").map(([i]) => i)].find((i) => entKind.get(i)?.startsWith("work:")), ent = twin && entKind.get(twin); if (ent?.startsWith("work:")) alias.set(ent, key);
   const was = ent && nodes.get(ent); if (was && ent !== key) { nodes.delete(ent!); nodes.set(key, { ...was, key, kind: "book" }); }
   const k = put({ key, kind: "book", ru: b.title.ru, en: b.title.en, lineRu: b.about?.ru, lineEn: b.about?.en, date: /\d{4}/.exec(b.year?.en ?? "")?.[0], href: `/prabhupada-books/${b.slug}`, rank: 85, names: [b.slug.replace(/-/g, " ")], textRu: [b.about?.ru, b.edition?.ru, b.note?.ru].filter(Boolean).join("\n"), textEn: [b.about?.en, b.edition?.en, b.note?.en].filter(Boolean).join("\n"), src: "library/catalog.json" }), n = nodes.get(k)!;
-  Object.assign(n, { kind: "book", ru: b.title.ru, en: b.title.en, lineRu: b.about?.ru, lineEn: b.about?.en, href: `/prabhupada-books/${b.slug}`, img: `/media/library/covers/${b.id}.webp` });
+  Object.assign(n, { kind: "book", ru: b.title.ru, en: b.title.en, lineRu: b.about?.ru, lineEn: b.about?.en, href: `/prabhupada-books/${b.slug}`, img: `/media/library/covers/${ready.ru[b.id] ? "*" : "en"}/${b.id}.jpg` });
   bookBy.set(b.id, k); tie(PRABHUPADA, "author-of", k, "library/catalog.json", { sure: "primary" });
 }
 for (const [f, t] of edges) { const a = real(t.from), b = real(t.to); if (a !== t.from || b !== t.to) { edges.delete(f); if (a !== b) edges.set(`${a}|${t.rel}|${b}`, { ...t, from: a, to: b }); } }
