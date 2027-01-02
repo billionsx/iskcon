@@ -6,8 +6,9 @@ type Row = [number,number,number,number,number,string,number];
 export type Roll = {film:string;groups:Fact[];rows:Row[]};
 export type Caption = {id:string;source:string;year:string;place:string;placeRu:string;author:string;authorRu:string;activity:string;activityRu:string;event:string;eventRu:string};
 export type Photo = {id:string;film:string;width:number;height:number;sourceWidth:number;sourceHeight:number;source:string;fact:Fact};
-const counts:Record<string,number> = {"ct01":100,"ct02":102,"ct03":99,"ct04":189,"ct05":197,"ct06":217,"ct07":170,"ct08":222,"ct09":216,"ct10":210,"ct11":216,"ct12":225,"ct13":211,"ct14":216,"ct15":215,"ct16":202,"ct17":201,"ct18":200,"ct19":216,"ct20":219,"ct21":213,"ct22":212,"ct23":216,"ct24":218,"ct25":219,"ct26":203,"ct27":201,"ct28":218,"ct29":216,"ct30":216,"ct31":193,"ct32":213,"ct33":219,"ct34":216,"ct35":222,"ct36":200,"ct37":220,"ct38":213,"ct39":213,"ct40":63,"ct41":216,"ct42":214,"ct43":205,"ct44":191,"ct45":195,"ct46":209,"ct47":205,"ct48":216,"ct49":216,"ct50":207,"ct51":157,"ct52":191,"ct53":202,"ct54":147,"ct55":213,"ct60":209};
-const exclude = new Set(["ct03-044","ct04-036","ct04-037","ct04-038","ct04-039","ct04-147"]);
+const counts:Record<string,number> = {"ct01":100,"ct02":102,"ct03":99,"ct04":189,"ct05":197,"ct06":217,"ct07":170,"ct08":222,"ct09":216,"ct10":210,"ct11":216,"ct12":225,"ct13":211,"ct14":216,"ct15":215,"ct16":202,"ct17":201,"ct18":200,"ct19":216,"ct20":219,"ct21":213,"ct22":212,"ct23":216,"ct24":218,"ct25":219,"ct26":203,"ct27":201,"ct28":218,"ct29":216,"ct30":216,"ct31":193,"ct32":213,"ct33":219,"ct34":216,"ct35":222,"ct36":200,"ct37":220,"ct38":213,"ct39":213,"ct40":63,"ct41":216,"ct42":212,"ct43":205,"ct44":191,"ct45":195,"ct46":209,"ct47":205,"ct48":216,"ct49":216,"ct50":207,"ct51":157,"ct52":191,"ct53":202,"ct54":147,"ct55":213,"ct60":209};
+/** ct42-213, ct42-214: в журнале BBT, строка 192, «all rights reserved, Jehangir Gazdar». Не показываем, пока право на них не подтверждено. */
+const exclude = new Set(["ct42-213","ct42-214","ct03-044","ct04-036","ct04-037","ct04-038","ct04-039","ct04-147"]);
 export const code=(film:string,n:number)=>film+"-"+String(n).padStart(3,"0");
 export function photoOf(roll:Roll,row:Row):Photo{
  const [n,width,height,sourceWidth,sourceHeight,source,gid]=row;
@@ -32,7 +33,7 @@ export function readRolls(root:string):Roll[]{
   }
   rolls.push(roll);
  }
- if(ids.size!==11140||!ids.has("ct33-015"))throw Error("Wrong archive total");
+ if(ids.size!==11138||!ids.has("ct33-015"))throw Error("Wrong archive total");
  const first=rolls.find(r=>r.film==="ct14")!;
  for(let i=0;i<ct14.length;i++){
   const p=photoOf(first,first.rows[i]),old=ct14[i];

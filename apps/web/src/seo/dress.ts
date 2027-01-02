@@ -10,6 +10,7 @@ import { personaAt } from "../dhama/persons/address";
 import { BOOK_NAME, bookAt, bookFiles } from "../dhama/book/address";
 import { ACHARYAS, KINDS, WORKS, worksAt } from "../library/acharya/works";
 import { titleOf } from "../library/acharya/native";
+import { libraryRoad } from "../library/seo";
 import { ALL_LANGS, LANGS, LANG_LIST, isOpen as openIn, say, tongueOf, type Lang } from "../dhama/langs";
 import { join, split } from "./langs";
 import { twinsOf, type Hint } from "./policy";
@@ -46,7 +47,7 @@ function road(bare: string, l: Lang, title: string): [name: string, bare: string
     const all = sitePage("acharya-books/works")!, up = one?.in ? WORKS.find((x) => x.id === one.in) : undefined;
     return [[say(l, books.name), "/" + books.slug], [say(l, all.name), "/" + all.slug], ...(up ? [[titleOf(up, l), `/acharya-books/works/${up.id}`] as [string, string]] : []), ...(one ? [[titleOf(one, l), bare] as [string, string]] : [])];
   }
-  const slug = bare.slice(1), sec = sectionOf(slug), page = sitePage(slug); if (!sec) return [[short(title), bare]];
+  const slug = bare.slice(1), sec = sectionOf(slug), page = sitePage(slug); if (!sec) return libraryRoad(join(l, bare)) ?? [[short(title), bare]];
   const own: [string, string] = [page ? say(l, page.name) : say(l, sec.name), bare], head = slug.includes("/") ? sitePage(slug.split("/")[0]) : undefined, up = head?.slug === sec.slug ? undefined : head;
   return sec.slug === slug ? [own] : [[say(l, sec.name), "/" + sec.slug], ...(up ? [[say(l, up.name), "/" + up.slug] as [string, string]] : []), own];
 }
