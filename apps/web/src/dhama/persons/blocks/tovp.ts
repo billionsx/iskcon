@@ -13,7 +13,7 @@ import photosData from "../content/tovp/photos.json";
 
 const own = <T,>(s: Scene, k: string) => s.own?.[k] as T;
 /** Длинное имя в узкой карточке переносится по словам. */
-const loose = (x: string) => x.replace(/\u00a0/g, " ");
+const loose = (x: string) => x.replace(/(\p{L}{3,})\u00a0/gu, "$1 ");
 const head = (c: Ctx, s: Scene) => `<div class="pl-head rise">${s.chapter ? `<p class="pl-kick">${w(c, s.chapter)}</p>` : ""}<h2>${w(c, s.title)}</h2>${s.text ? `<p class="pl-lead">${w(c, s.text)}</p>` : ""}</div>`;
 const spans = (c: Ctx, v: Words) => v[c.lang].split(" · ").map((x) => `<span>${set(x, c.lang)}</span>`).join("");
 /** Источник сведений о стройке: сплошная линия, открывает страницу источника. */
