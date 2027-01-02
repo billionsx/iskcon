@@ -64,7 +64,7 @@ const whole = (c: Ctx, kind: string, src: string | undefined, n: number, o: { al
 const UI = {
   what: { en: "Collection", ru: "Собрание" }, who: { en: "Whose words", ru: "Чьи слова" },
   close: { en: "Close", ru: "Закрыть" }, info: { en: "About the photograph", ru: "О снимке" }, next: { en: "Next", ru: "Следующий" }, prev: { en: "Previous", ru: "Предыдущий" },
-  author: { en: "Photograph", ru: "Снимок" }, rights: { en: "Rights", ru: "Права" }, source: { en: "Source", ru: "Источник" }, shelf: { en: "Open in the library", ru: "Открыть в библиотеке" }, date: { en: "Date", ru: "Дата" }, place: { en: "Place", ru: "Место" }, maps: { en: "Open in maps", ru: "Открыть на карте" }, year: { en: "Year", ru: "Год" }, day: { en: "day|days", ru: "день|дня|дней" }, level: { en: "Level", ru: "Уровень" },
+  author: { en: "Photograph", ru: "Снимок" }, rights: { en: "Rights", ru: "Права" }, source: { en: "Source", ru: "Источник" }, shelf: { en: "Open in the library", ru: "Открыть в библиотеке" }, date: { en: "Date", ru: "Дата" }, place: { en: "Place", ru: "Место" }, google: { en: "Google Maps", ru: "Google Карты" }, apple: { en: "Apple Maps", ru: "Apple Карты" }, year: { en: "Year", ru: "Год" }, day: { en: "day|days", ru: "день|дня|дней" }, level: { en: "Level", ru: "Уровень" },
 } as const;
 const ui = (c: Ctx, k: keyof typeof UI) => UI[k][c.lang === "ru" ? "ru" : "en"];
 
@@ -72,11 +72,11 @@ const raw: Record<string, Block> = {
   /** Осмотр: часть храма выбрана, кадр подходит к ней. */
   "pl-tv-look": (c, s) => `<div class="wrap pl-part">${top(w(c, s.chapter), w(c, s.title))}</div>${look(picture(c, s.media!, "(max-width: 734px) 380vw, (max-width: 1068px) 200vw, 100vw"), own<Part[]>(s, "parts").map((p) => ({ id: p.id, img: picture(c, p.media, "760px"), name: w(c, p.name), text: `<p>${w(c, p.text)}</p>${from(c, p.ref, p.url)}` })), esc(s.title![c.lang]))}`,
 
-  /** Предсказание: стихи подряд, последний светлее. Ниже те, кто связал его с храмами. */
+  /** Предсказание: стихи подряд, последний светлее. Ниже слова Джаяпатаки Свами Махараджа о предсказанном храме. */
   "pl-tv-word": (c, s) => {
-    const o = s.own as { verses: Words[]; bn: string; iast: string; href: string; said: Words; when: Words[] }, [L, R] = c.lang === "ru" ? ["«", "»."] : ["“", ".”"];
+    const o = s.own as { verses: Words[]; bn: string; iast: string; href: string; said: Words; saidText: Words; when: Words[] }, [L, R] = c.lang === "ru" ? ["«", "»."] : ["“", ".”"];
     return part(c, s, { body: `<blockquote class="pl-pull long pl-io">${o.verses.map((v, i) => `<p>${i ? "" : L}${w(c, v)}</p>`).join("")}<p><em>${set(c.p.sources[s.cite!].key![c.lang].replace(/\.$/, ""), c.lang)}${R}</em></p><footer class="by"><cite>${w(c, c.p.sources[s.cite!].by)}</cite><i>${cite(c, s.cite!, o.href)}</i></footer></blockquote>${small(`<span lang="bn">${esc(o.bn)}</span><br><span lang="bn-Latn">${esc(o.iast.replace(/\n/g, " "))}</span>`)}` })
-      + `<div class="wrap pl-part">${top("", w(c, o.said))}${cards((s.cites ?? []).map((k, i) => ({ label: w(c, o.when[i]), text: said(c, k) })))}</div>`;
+      + `<div class="wrap pl-part">${top("", w(c, o.said), w(c, o.saidText))}${cards((s.cites ?? []).map((k, i) => ({ label: w(c, o.when[i]), text: said(c, k) })))}</div>`;
   },
 
   /** Желания ачарьев: портрет, рядом год, что произошло и подлинные слова. */
@@ -102,7 +102,7 @@ const raw: Record<string, Block> = {
   "pl-tv-deities": (c, s) => {
     const o = s.own as Record<string, Words> & { three: { side: Words; name: Words; text: Words }[]; sizeUrl: string; wingUrl: string };
     return part(c, s, { shots: [], body: `${cards(o.three.map((x) => ({ label: w(c, x.side), text: `<b>${loose(w(c, x.name))}</b><p>${w(c, x.text)}</p>` })))}${small(w(c, o.size))}${from(c, o.sizeRef, o.sizeUrl as unknown as string)}` })
-      + part(c, s, { kick: { en: " ", ru: " " } as Words, title: w(c, o.wing), lead: w(c, o.wingText), shots: [{ id: s.media!, cap: w(c, o.wingCap), crop: "4 / 5", at: "50% 34%" }], body: from(c, o.wingRef, o.wingUrl as unknown as string) });
+      + part(c, s, { kick: { en: " ", ru: " " } as Words, title: w(c, o.wing), lead: w(c, o.wingText), shots: [], body: from(c, o.wingRef, o.wingUrl as unknown as string) });
   },
 
   /** Размеры: высоты в одном масштабе и шесть чисел. */
@@ -126,16 +126,16 @@ const raw: Record<string, Block> = {
   /** Архив: шесть собраний с числом; нажатие открывает список этого собрания, строка ведёт туда, где запись хранится. */
   "pl-tv-archive": (c, s) => part(c, s, { body: whole(c, "archive", archivePath[c.lang], 0, own(s, "whole"), ui(c, "what"), archiveCount) }),
 
-  /** Открытие: день, сколько осталось, и какие сроки называли раньше. */
+  /** Открытие: день и сколько осталось. */
   "pl-tv-open": (c, s) => {
-    const o = s.own as { left: Words; day: string; ref: Words; url: string; was: Words; rows: { said: Words; for: Words; url: string }[] };
-    return part(c, s, { body: `${from(c, o.ref, o.url)}<ul class="pl-nums one" data-until="${o.day}" data-words="${ui(c, "day")}" hidden><li><b></b><span data-rest="${esc(o.left[c.lang])}"></span></li></ul>${dates([{ years: w(c, o.was), rows: o.rows.map((r) => ({ when: `<a class="pl-src-go" href="${esc(r.url)}" target="_blank" rel="noopener">${w(c, r.said)}</a>`, text: w(c, r.for) })) }], true)}` });
+    const o = s.own as { left: Words; day: string; ref: Words; url: string };
+    return part(c, s, { body: `${from(c, o.ref, o.url)}<ul class="pl-nums one" data-until="${o.day}" data-words="${ui(c, "day")}" hidden><li><b></b><span data-rest="${esc(o.left[c.lang])}"></span></li></ul>` });
   },
 
-  /** Место: закат с колоннады храма, часы для посетителей, карты. */
+  /** Место: закат с колоннады храма, дорога, часы для посетителей, карты. */
   "pl-tv-place": (c, s) => {
-    const o = s.own as Record<string, Words> & { url: string; google: string; apple: string }, go = (u: unknown, n: string) => `<a class="pill quiet" href="${esc(u as string)}" target="_blank" rel="noopener">${n}</a>`;
-    return part(c, s, { shots: [{ id: s.media!, cap: w(c, o.cap), crop: "4 / 5", at: "50% 62%" }], body: `${from(c, o.ref, o.url as unknown as string)}<p class="pl-on">${go(o.google, "Google Maps")} ${go(o.apple, "Apple Maps")}</p>` });
+    const o = s.own as Record<string, Words> & { wayUrl: string; google: string; apple: string; ways: { name: Words; text: Words; url?: string }[] }, go = (u: unknown, n: string) => `<a class="pill quiet" href="${esc(u as string)}" target="_blank" rel="noopener">${n}</a>`;
+    return part(c, s, { shots: [{ id: s.media!, cap: w(c, o.cap), crop: "4 / 5", at: "50% 62%" }], body: `${lines((o.ways as unknown as { name: Words; text: Words; url?: string }[]).map((x) => ({ label: w(c, x.name), text: x.url ? `<a class="pl-src-go" href="${esc(x.url)}" target="_blank" rel="noopener">${w(c, x.text)}</a>` : w(c, x.text) })))}${from(c, o.wayRef, o.wayUrl as unknown as string)}<p class="pl-on">${go(o.google, ui(c, "google"))} ${go(o.apple, ui(c, "apple"))}</p>` });
   },
 
   "pl-tv-people": (c, s) => part(c, s, { body: `${lines(own<{ name: Words; text: Words }[]>(s, "rows").map((r) => ({ label: loose(w(c, r.name)), text: w(c, r.text) })))}${from(c, own<Words>(s, "ref"), own<string>(s, "url"))}` }),
