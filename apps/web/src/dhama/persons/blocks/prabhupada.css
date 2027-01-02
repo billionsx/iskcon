@@ -134,7 +134,7 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
   .sp-deck picture { width: min(980px, calc(100% - 2 * var(--side)), var(--sharp, 980px)); aspect-ratio: var(--ar); margin-inline: auto; border-radius: var(--r); }
   .sp-deck img { animation: none !important; }
 }
-@media (max-width: 734px) { .sp-deck figure { height: min(calc(100svh - var(--deck-top)), calc(var(--sharp, 9999px) * .62 + 96px)); } }
+@media (max-width: 734px) { .sp-deck figure { height: min(calc(100svh - var(--deck-top)), calc(var(--sharp, 9999px) * .74 / var(--ar) + 72px)); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .sp-deck img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
 } }
