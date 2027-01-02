@@ -7,6 +7,8 @@
  * исключаются; данные BBT-корректны, без выдумок.
  */
 import { accountClient } from "./account/api";
+import { loadCalendarLocations } from "./calendarLocations";
+import { parseEkadashiSearch, civilDayInZone, civilDayDifference, selectExactEkadashi } from "./exactEkadashi";
 
 const OBS_KEY = "iol:ekadashi:v1";
 const ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -14,7 +16,8 @@ const ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).p
 export interface EkadashiInfo {
   date: string;         // дата Экадаши (YYYY-MM-DD)
   name: string;         // «Йогини», «Паванэ» …
-  daysUntil: number;    // 0 — сегодня
+  daysUntil: number | null;    // 0 — сегодня, null — местный день не установлен
+  exact?: boolean;
   paranStart: string | null; // «06:12»
   paranEnd: string | null;   // «10:34»
   paranDate: string | null;  // день параны (следующее утро)
@@ -61,6 +64,34 @@ export async function getEkadashiInfo(): Promise<EkadashiInfo | null> {
   } catch { return null; }
 }
 
+/** Explicit calendar event. Do not consult or overwrite the saved city, and never fall back to the next fast. */
+export async function getExactEkadashiInfo(search: string): Promise<EkadashiInfo | null> {
+  try {
+    const cities = (await loadCalendarLocations()).flatMap(g => g.cities);
+    const route = parseEkadashiSearch(search, cities);
+    if (route.kind !== "exact") return null;
+    const city = cities.find(c => c.key === route.city)!;
+    const params = new URLSearchParams({loc: route.city});
+    if (route.date < "2026-01-01") params.set("past","1");
+    const r = await fetch("/api/calendar?" + params.toString());
+    if (!r.ok) return null;
+    const j = (await r.json()) as { loc?: string; events?: CalEvent[] };
+    if (j.loc !== route.city || !Array.isArray(j.events)) return null;
+    const result = selectExactEkadashi(j.events, route.date);
+    if (!result) return null;
+    const localDay = civilDayInZone(city.tz, new Date());
+    const daysUntil = localDay ? civilDayDifference(route.date, localDay) : null;
+    const name = result.event.title.replace(/\s*[—-]\s*пост.*$/i, "").replace(/-экадаши.*$/i, "").trim() || "Экадаши";
+    let paranStart: string | null = null, paranEnd: string | null = null;
+    if (result.parana) {
+      const m = result.parana.title.match(/(\d{1,2}:\d{2})\s*[–—-]\s*(\d{1,2}:\d{2})/);
+      if (m) { paranStart=m[1]; paranEnd=m[2]; }
+      else { const t=result.parana.title.match(/(\d{1,2}:\d{2})/); if (t) paranStart=t[1]; }
+    }
+    return { date: route.date, name, daysUntil, paranStart, paranEnd, paranDate: result.parana?.date ?? null, city: city.ru, exact:true };
+  } catch { return null; }
+}
+
 /* ─────────────────── соблюдение ─────────────────── */
 
 function readObs(): Record<string, boolean> {
@@ -79,3 +110,4 @@ export function markEkadashiObserved(date: string, on: boolean): void {
   // Зеркало на сервер — фоново; гостю вернётся 401 и молча проигнорируется.
   void accountClient.sadhana.save({ today: ymd(), day: date, ekadashi: on }).catch(() => {});
 }
+

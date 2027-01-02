@@ -28,9 +28,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HomeSheet } from "./HomeSheet";
 import { api } from "./api";
+import { exactEkadashiPath } from "./exactEkadashi";
 import { loadCalendarLocations } from "./calendarLocations";
 import { pushUrl, subscribeNav, rememberNavState } from "./nav";
-import { EventCard, TypeIcon, TYPE_WORD, HERO_TYPES, fmtDay, goEvent, eventTarget, type EventBrief } from "./EventCard";
+import { EventCard, TypeIcon, TYPE_WORD, HERO_TYPES, fmtDay, goEvent, eventTarget, type EventBrief, type EventLike } from "./EventCard";
 import { FilterChips as NavFilterChips } from "./ui/nav4";
 import { SearchField } from "./ui/ios";
 
@@ -445,6 +446,20 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   const [dateOpen, setDateOpen] = useState(false);
   const [briefMap, setBriefMap] = useState<Map<string, EventBrief> | null>(null);
   const gen = useRef(0);
+  const exactRequest = useRef(0);
+  const exactContext = useRef({ key: loc.key, path: location.pathname });
+  exactContext.current = { key: loc.key, path: location.pathname };
+  const [exactError, setExactError] = useState<string | null>(null);
+  useEffect(() => { exactRequest.current++; setExactError(null); return () => { exactRequest.current++; }; }, [loc.key]);
+  const openExactEk = (e: EventLike) => {
+    const id = ++exactRequest.current, { key, path } = exactContext.current;
+    setExactError(null);
+    void loadLocs().then(groups => {
+      if (id !== exactRequest.current || exactContext.current.key !== key || location.pathname !== path) return;
+      const href = exactEkadashiPath(e.date, key, groups.flatMap(g => g.cities));
+      if (href) pushUrl(href); else setExactError("Для ссылки на выбранный Экадаши выберите город из справочника.");
+    }).catch(() => { if (id === exactRequest.current && location.pathname === path) setExactError("Не удалось проверить город. Повторите попытку."); });
+  };
   // Ссылка на строку выбранного дня — чтобы подвести её к центру экрана (п.1).
   const pickedRef = useRef<HTMLElement | null>(null);
   const setPicked = (el: HTMLElement | null) => { pickedRef.current = el; };
@@ -728,6 +743,19 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
               {heroIsToday ? "Сегодня" : "Ближайшее"} · {loc.ru}
             </div>
             {single ? (
+              heroEvents[0].type === "ekadasi" ? (
+                <button type="button" ref={(node) => { const k = calendarRefKey(heroEvents[0], "hero"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); }}
+                  onClick={() => { rememberEvent(heroEvents[0], "hero"); openExactEk(heroEvents[0]); }}
+                  style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 14, border: "none", background: "none", padding: 0, textAlign: "left", cursor: "pointer", width: "100%", minHeight: 44 }}>
+                <TypeIcon type={heroEvents[0].type} date={heroEvents[0].date} title={heroEvents[0].title} size={48} today />
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title2)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.15, color: "var(--color-label)" }}>{heroTitle(heroEvents[0])}</div>
+                  <div style={{ marginTop: 4, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 500, color: "var(--color-label-2)" }}>
+                    {(() => { const f = fmtDay(heroEvents[0].date); return `${f.wd}, ${f.d} ${f.m} ${f.y}`; })()} · {TYPE_WORD[heroEvents[0].type]}
+                  </div>
+                </div>
+                </button>
+              ) : (
               <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 14 }}>
                 <TypeIcon type={heroEvents[0].type} date={heroEvents[0].date} title={heroEvents[0].title} size={48} today />
                 <div style={{ minWidth: 0, flex: 1 }}>
@@ -737,6 +765,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
                   </div>
                 </div>
               </div>
+              )
             ) : (
               <div style={{ marginTop: 12, display: "grid" }}>
                 {heroEvents.map((e, i) => {
@@ -756,7 +785,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
                   );
                   const heroRow: React.CSSProperties = { display: "flex", alignItems: "center", gap: 12, padding: "10px 0", borderTop: i ? "0.5px solid var(--color-hairline)" : "none" };
                   return canTap ? (
-                    <button key={e.date + e.orig + i} type="button" ref={(node) => { const k = calendarRefKey(e, "hero"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); }} onClick={() => { rememberEvent(e, "hero"); goEvent(e, onOpenEntity); }}
+                    <button key={e.date + e.orig + i} type="button" ref={(node) => { const k = calendarRefKey(e, "hero"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); }} onClick={() => { rememberEvent(e, "hero"); goEvent(e, onOpenEntity, openExactEk); }}
                       style={{ ...heroRow, border: "none", borderTop: heroRow.borderTop, background: "none", textAlign: "left", cursor: "pointer", WebkitTapHighlightColor: "transparent", width: "100%" }}>
                       {rowInner}
                     </button>
@@ -831,7 +860,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
                       brief={e.entityId && briefMap ? (briefMap.get(e.entityId) || null) : null}
                       parana={e.type === "ekadasi" ? paranaShortFor(e) : null}
                       first={i === 0} today={e.date === today} picked={isPicked}
-                      onOpenEntity={onOpenEntity}
+                      onOpenEntity={onOpenEntity} onOpenEkadashi={openExactEk}
                       innerRef={(node) => { const k = calendarRefKey(e, "list"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); if (isPicked) setPicked(node); }} />
                   );
                 })}
@@ -846,6 +875,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
         )}
       </div>
 
+      {exactError && <p role="status" className="t-body">{exactError}</p>}
       <LocationSheet open={pickOpen} current={loc} onPick={setLoc} onClose={() => setPickOpen(false)} />
       <DateSheet
         open={dateOpen} ym={route.ym} day={route.day} maxYm={maxYm} dots={dots}
@@ -858,3 +888,4 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
     </div>
   );
 }
+

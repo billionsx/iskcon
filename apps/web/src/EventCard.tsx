@@ -162,23 +162,24 @@ export function eventTarget(e: EventLike): "entity" | "ekadashi" | null {
  *  «Календаря», и карточкой ленты, и hero-строками шапки. В «Календаре» есть
  *  onOpenEntity (openEntityTarget — мгновенный рендер + адрес); в ленте Даршана
  *  его нет — тогда ведём по адресу /<slug>, роутер откроет ту же карточку. */
-export function goEvent(e: EventLike, onOpenEntity?: (id: string, type: string | null) => void): void {
+export function goEvent(e: EventLike, onOpenEntity?: (id: string, type: string | null) => void, onOpenEkadashi?: (e: EventLike) => void): void {
   const t = eventTarget(e);
   if (t === "entity" && e.entityId) {
     if (onOpenEntity) onOpenEntity(e.entityId, "personality");
     else pushUrl(ROUTES.entity(e.entityId));
   } else if (t === "ekadashi") {
-    pushUrl(ROUTES.ekadashi());
+    if (onOpenEkadashi) onOpenEkadashi(e); else pushUrl(ROUTES.ekadashi());
   }
 }
 
 /* ── Строка списка (variant="list") ─────────────────────────────────────────
  * Тот же визуал, что и раньше в HomeCalendar, но: (1) для экадаши добавлена
  * строка выхода из поста; (2) нажатие ведёт напрямую, без всплывающего листа. */
-function EventRow({ e, brief, parana, first, today, picked, onOpenEntity, innerRef }: {
+function EventRow({ e, brief, parana, first, today, picked, onOpenEntity, onOpenEkadashi, innerRef }: {
   e: EventLike; brief?: EventBrief | null; parana?: string | null;
   first: boolean; today: boolean; picked: boolean;
   onOpenEntity?: (id: string, type: string | null) => void;
+  onOpenEkadashi?: (e: EventLike) => void;
   innerRef?: (el: HTMLElement | null) => void;
 }) {
   const target = eventTarget(e);
@@ -186,7 +187,7 @@ function EventRow({ e, brief, parana, first, today, picked, onOpenEntity, innerR
   const tappable = linked || target === "ekadashi";
   const accent = today || picked;
   const f = fmtDay(e.date);
-  const tap = () => goEvent(e, onOpenEntity);
+  const tap = () => goEvent(e, onOpenEntity, onOpenEkadashi);
   // Формат строки (правка основателя): в ИМЕНИ нет «Уход/Явление» — оно строкой ниже.
   // Явление/Уход → имя личности, а под ним «{Тип} › {Лила}»; праздник/экадаши/событие → сам тип.
   const isBirth = e.type === "appearance" || e.type === "disappearance";
@@ -317,6 +318,7 @@ export function EventCard(props: {
   today?: boolean;
   picked?: boolean;
   onOpenEntity?: (id: string, type: string | null) => void;
+  onOpenEkadashi?: (e: EventLike) => void;
   innerRef?: (el: HTMLElement | null) => void;
 }) {
   if (props.variant === "feed") {
@@ -325,6 +327,7 @@ export function EventCard(props: {
   return (
     <EventRow e={props.event} brief={props.brief} parana={props.parana}
       first={!!props.first} today={!!props.today} picked={!!props.picked}
-      onOpenEntity={props.onOpenEntity} innerRef={props.innerRef} />
+      onOpenEntity={props.onOpenEntity} onOpenEkadashi={props.onOpenEkadashi} innerRef={props.innerRef} />
   );
 }
+

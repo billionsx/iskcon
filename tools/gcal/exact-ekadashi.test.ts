@@ -1,0 +1,33 @@
+// Pure, synthetic only. Run: node --experimental-strip-types tools/gcal/exact-ekadashi.test.ts
+import assert from 'node:assert/strict';
+import * as x from '../../apps/web/src/exactEkadashi.ts';
+let n=0;
+const cities=[{key:'East [Fixture]',ru:'East',tz:'Pacific/Kiritimati'},{key:'West [Fixture]',ru:'West',tz:'America/Los_Angeles'},{key:'@1,2',ru:'bad'},{key:'Dup [Fixture]',ru:'a'},{key:'Dup [Fixture]',ru:'b'}];
+const href=x.exactEkadashiPath('2027-12-31','East [Fixture]',cities);
+assert(href&&!href.includes('@'));
+n++;
+assert.equal(x.parseEkadashiSearch(href.split('?')[1],cities).kind,'exact');
+n++;
+for(const [d,k] of [['2027-02-29','East [Fixture]'],['2027-12-31','@1,2'],['2027-12-31','Unknown [Fixture]'],['2027-12-31','Dup [Fixture]']]){assert.equal(x.exactEkadashiPath(d,k,cities),null);
+n++}for(const q of ['?date=2027-12-31','?city=East+%5BFixture%5D','?date=2027-12-31&city=%401%2C2','?date=2027-12-31&date=2028-01-01&city=East+%5BFixture%5D','?date=2027-02-29&city=East+%5BFixture%5D','?date=2027-12-31&city=Dup+%5BFixture%5D']){assert.equal(x.parseEkadashiSearch(q,cities).kind,'invalid');
+n++}assert.equal(x.parseEkadashiSearch('',cities).kind,'next');
+n++;
+const now=new Date('2028-01-01T05:00:00Z');
+assert.equal(x.civilDayInZone('Pacific/Kiritimati',now),'2028-01-01');
+assert.equal(x.civilDayInZone('America/Los_Angeles',now),'2027-12-31');
+assert.equal(x.civilDayInZone(null,now),null);
+assert.equal(x.civilDayInZone('UTC+7',now),null);
+n+=4;
+assert.equal(x.civilDayDifference('2028-01-01','2027-12-31'),1);
+assert.equal(x.civilDayDifference('2028-02-29','2028-02-28'),1);
+assert.equal(x.civilDayDifference('2027-02-29','2027-02-28'),null);
+n+=3;
+const target={type:'ekadasi',date:'2027-12-31',title:'Dec31'},p={type:'parana',date:'2028-01-01',title:'08:01–09:01'},later={type:'ekadasi',date:'2028-01-14',title:'Jan14'},latep={type:'parana',date:'2028-01-15',title:'08:14–09:14'};
+assert.equal(x.selectExactEkadashi([later,latep,target,p],'2027-12-31').event.title,'Dec31');
+assert.equal(x.selectExactEkadashi([later,latep,target,p],'2027-12-31').parana.title,'08:01–09:01');
+assert.equal(x.selectExactEkadashi([later,latep],'2027-12-31'),null);
+assert.equal(x.selectExactEkadashi([target,target,p],'2027-12-31'),null);
+assert.equal(x.selectExactEkadashi([target,latep],'2027-12-31').parana,null);
+assert.equal(x.selectExactEkadashi([target,p,{...p,date:'2028-01-02'}],'2027-12-31').parana,null);
+n+=6;
+console.log('exact event helper',n,'passed')
