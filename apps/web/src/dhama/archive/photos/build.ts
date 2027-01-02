@@ -49,7 +49,7 @@ function render(l:"en"|"ru",css:string,js:string,theme:string,first:Photo[],film
 <div class="ph-tools">
 <button class="ph-close ph-icon" aria-label="${u.close}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
 <button class="ph-share ph-icon" aria-label="${u.share}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg></button>
-<p class="ph-share-status t-note" role="status"></p></div>
+<p class="ph-title"><b></b><span></span></p><p class="ph-share-status t-note" role="status"></p></div>
 <div class="ph-image-stage" aria-busy="false"><div class="ph-track"><img class="ph-before" alt="" draggable="false" hidden><div class="ph-frame"><img class="ph-preview" alt="" hidden draggable="false"><img class="ph-large" alt="" draggable="false" hidden></div><img class="ph-after" alt="" draggable="false" hidden></div><p class="ph-loading t-body" role="status" hidden>${u.loading}</p><p class="ph-error t-body" role="status" hidden>${u.error}</p></div>
 <div class="ph-actions">
 <button class="ph-prev ph-icon" aria-label="${u.previous}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button>

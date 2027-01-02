@@ -108,7 +108,9 @@ const SHELVES = ["prabhupada-books", "acharya-books"];
 const PERSONS_2 = ["ramananda-ray", "gauranga"] as const;
 /** Фотоархив Шрилы Прабхупады: английский и русский. */
 const PHOTOS_2 = ["srila-prabhupada/photos"] as const;
-const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: [...LATER, ...PERSONS_2, ...PHOTOS_2], bn: [...LATER, ...PERSONS_2, ...PHOTOS_2] };
+/** Поиск по сайту: английский и русский. */
+const SEARCH_2 = ["search"] as const;
+const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: [...LATER, ...PERSONS_2, ...PHOTOS_2, ...SEARCH_2], bn: [...LATER, ...PERSONS_2, ...PHOTOS_2, ...SEARCH_2] };
 /** Открыта ли страница на языке. slug — адрес без языка и без первой черты, «» — главная. */
 export const isOpen = (l: AnyLang, slug: string): boolean => slug.startsWith("dasa/") ? l === "ru" : isMore(l) ? EARLY.includes(slug) : SHELVES.includes(slug) || READY.some((x) => (slug + "/").startsWith(x + "/")) || !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));
 /** Языки, на которых страница открыта. */

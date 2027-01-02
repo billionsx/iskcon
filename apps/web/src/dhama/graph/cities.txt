@@ -1,0 +1,202 @@
+# Города и края, где проходят события сайта: ключ | по-английски | по-русски | страна | широта, долгота | другие написания.
+# Координаты города, не здания. Имена так, как пишет сайт. Новое место: строка здесь. Строка с «~» вместо страны: край или море внутри страны, указанной после «~».
+los-angeles|Los Angeles|Лос-Анджелес|US|34.05,-118.24|New Dvārakā
+vrindavan|Vṛndāvana|Вриндаван|IN|27.565,77.659|Vrindavan;Vrndavana
+bombay|Bombay|Бомбей|IN|19.076,72.878|Mumbai;Мумбаи
+new-york|New York|Нью-Йорк|US|40.714,-74.006|New York City;Brooklyn
+calcutta|Calcutta|Калькутта|IN|22.573,88.364|Kolkata;Howrah;Колката
+mayapur|Māyāpur|Маяпур|IN|23.425,88.388|Mayapur;Sridham Mayapur
+navadvipa|Navadvīpa|Навадвипа|IN|23.408,88.366|Nabadwip;Navadvip
+delhi|Delhi|Дели|IN|28.652,77.231|New Delhi;Нью-Дели
+san-francisco|San Francisco|Сан-Франциско|US|37.775,-122.419|
+london|London|Лондон|GB|51.508,-0.126|
+letchmore-heath|Letchmore Heath|Летчмор-Хит|GB|51.667,-0.334|Bhaktivedanta Manor;Hertfordshire
+tittenhurst|Tittenhurst|Титтенхёрст|GB|51.407,-0.648|
+oxford|Oxford|Оксфорд|GB|51.752,-1.256|
+esher|Esher|Эшер|GB|51.369,-0.365|
+friar-park|Friar Park|Фрайар-парк|GB|51.538,-0.911|
+runnymede|Runnymede|Раннимид|GB|51.444,-0.565|
+cambridge|Cambridge|Кембридж|US|42.374,-71.106|
+honolulu|Honolulu|Гонолулу|US|21.307,-157.858|
+new-vrindaban|New Vrindaban|Нью-Вриндаван|US|39.964,-80.603|New Vrindavan
+allahabad|Allahabad|Аллахабад|IN|25.45,81.85|Prayagraj;Prayāga
+boston|Boston|Бостон|US|42.358,-71.06|
+montreal|Montreal|Монреаль|CA|45.509,-73.588|
+melbourne|Melbourne|Мельбурн|AU|-37.814,144.963|
+hyderabad|Hyderabad|Хайдарабад|IN|17.384,78.456|
+nairobi|Nairobi|Найроби|KE|-1.283,36.817|
+mombasa|Mombasa|Момбаса|KE|-4.05,39.667|
+tokyo|Tokyo|Токио|JP|35.69,139.692|
+kobe|Kobe|Кобе|JP|34.683,135.167|
+new-mayapur|New Māyāpur|Новый Маяпур|FR|46.95,1.42|New Mayapur;Lucay-le-Male
+paris|Paris|Париж|FR|48.853,2.349|
+sydney|Sydney|Сидней|AU|-33.868,151.207|
+jhansi|Jhansi|Джханси|IN|25.433,78.583|Chirgaon
+seattle|Seattle|Сиэтл|US|47.606,-122.332|
+madras|Madras|Мадрас|IN|13.083,80.271|Chennai;Ченнаи
+bhubaneswar|Bhubaneswar|Бхубанешвар|IN|20.296,85.825|
+cuttack|Cuttack|Каттак|IN|20.465,85.879|Kaṭaka
+surat|Surat|Сурат|IN|21.167,72.833|
+bardoli|Bardoli|Бардоли|IN|21.123,73.112|
+gorakhpur|Gorakhpur|Горакхпур|IN|26.755,83.374|
+hamburg|Hamburg|Гамбург|DE|53.55,10.0|
+frankfurt|Frankfurt|Франкфурт|DE|50.116,8.684|
+berlin|Berlin|Берлин|DE|52.524,13.41|East Berlin;Восточный Берлин
+heidelberg|Heidelberg|Гейдельберг|DE|49.408,8.691|
+munich|Munich|Мюнхен|DE|48.137,11.575|
+nellore|Nellore|Неллуру|IN|14.433,79.967|Неллор
+detroit|Detroit|Детройт|US|42.331,-83.046|
+dallas|Dallas|Даллас|US|32.783,-96.807|
+mexico-city|Mexico City|Мехико|MX|19.429,-99.128|
+cuernavaca|Cuernavaca|Куэрнавака|MX|18.924,-99.222|
+puerto-vallarta|Puerto Vallarta|Пуэрто-Вальярта|MX|20.653,-105.225|
+hrishikesh|Hrishikesh|Ришикеш|IN|30.087,78.268|Rishikesh
+haridwar|Haridwar|Харидвар|IN|29.946,78.164|Haridvar
+saharanpur|Saharanpur|Сахаранпур|IN|29.968,77.546|
+indore|Indore|Индор|IN|22.718,75.833|
+butler|Butler|Батлер|US|40.861,-79.895|Butler, PA;Herman
+slippery-rock|Slippery Rock|Слиппери-Рок|US|41.064,-80.056|
+auckland|Auckland|Окленд|NZ|-36.849,174.764|
+ahmedabad|Ahmedabad|Ахмадабад|IN|23.023,72.571|
+sanand|Sanand|Сананд|IN|22.992,72.381|
+bavla|Bavla|Бавала|IN|22.831,72.364|
+amritsar|Amritsar|Амритсар|IN|31.633,74.866|
+tehran|Tehran|Тегеран|IR|35.694,51.422|
+philadelphia|Philadelphia|Филадельфия|US|39.952,-75.164|
+jaipur|Jaipur|Джайпур|IN|26.917,75.817|
+chandigarh|Chandigarh|Чандигарх|IN|30.737,76.787|
+stinson-beach|Stinson Beach|Стинсон-Бич|US|37.901,-122.644|
+hong-kong|Hong Kong|Гонконг|HK|22.278,114.175|
+toronto|Toronto|Торонто|CA|43.706,-79.399|
+ottawa|Ottawa|Оттава|CA|45.421,-75.69|
+vancouver|Vancouver|Ванкувер|CA|49.25,-123.119|
+victoria|Victoria|Виктория|CA|48.428,-123.365|
+edmonton|Edmonton|Эдмонтон|CA|53.55,-113.469|
+regina|Regina|Реджайна|CA|50.445,-104.619|
+winnipeg|Winnipeg|Виннипег|CA|49.884,-97.147|
+durban|Durban|Дурбан|ZA|-29.858,31.029|Chatsworth;Чатсуорт
+johannesburg|Johannesburg|Йоханнесбург|ZA|-26.202,28.044|
+puri|Jagannātha Purī|Джаганнатха Пури|IN|19.805,85.818|Puri;Purī;Джаганнатха-Пури
+remuna|Remuṇā|Ремуна|IN|21.529,86.872|
+columbus|Columbus|Колумбус|US|39.961,-82.999|
+aligarh|Aligarh|Алигарх|IN|27.883,78.083|
+caracas|Caracas|Каракас|VE|10.488,-66.879|
+perth|Perth|Перт|AU|-31.952,115.861|
+adelaide|Adelaide|Аделаида|AU|-34.929,138.599|
+brisbane|Brisbane|Брисбен|AU|-27.468,153.028|
+yarra-glen|Yarra Glen|Ярра-Глен|AU|-37.656,145.374|
+chicago|Chicago|Чикаго|US|41.85,-87.65|
+evanston|Evanston|Эванстон|US|42.041,-87.69|
+geneva|Geneva|Женева|CH|46.204,6.143|
+zurich|Zurich|Цюрих|CH|47.367,8.55|
+st-moritz|St. Moritz|Санкт-Мориц|CH|46.498,9.839|
+denver|Denver|Денвер|US|39.739,-104.985|
+boulder|Boulder|Боулдер|US|40.015,-105.271|
+monroe|Monroe|Монро|US|41.331,-74.187|Ananda Ashram
+potomac|Potomac|Потомак|US|39.018,-77.209|
+washington|Washington, D.C.|Вашингтон|US|38.895,-77.036|Washington, DC;Washington
+berkeley|Berkeley|Беркли|US|37.872,-122.273|
+palo-alto|Palo Alto|Пало-Алто|US|37.442,-122.143|
+stanford|Stanford|Стэнфорд|US|37.424,-122.166|
+buffalo|Buffalo|Буффало|US|42.886,-78.878|
+long-branch|Long Branch|Лонг-Бранч|US|40.304,-73.992|
+atlanta|Atlanta|Атланта|US|33.749,-84.388|
+mathura|Mathurā|Матхура|IN|27.5,77.683|Mathura
+varsana|Varṣāṇā|Варшана|IN|27.65,77.373|Varsana;Barsana;Барсана
+nandagrama|Nandagrāma|Нандаграм|IN|27.712,77.385|
+gokula|Gokula|Гокула|IN|27.441,77.72|
+radha-kunda|Rādhā-kuṇḍa|Радха-кунда|IN|27.524,77.491|Radha-kunda
+govardhana|Govardhana|Говардхан|IN|27.497,77.463|
+kosi|Kosi|Коси|IN|27.795,77.437|
+rome|Rome|Рим|IT|41.892,12.511|
+moscow|Moscow|Москва|RU|55.752,37.616|
+leningrad|Leningrad|Ленинград|RU|59.939,30.314|Saint Petersburg;Санкт-Петербург
+san-diego|San Diego|Сан-Диего|US|32.716,-117.165|
+visakhapatnam|Visakhapatnam|Вишакхапатнам|IN|17.687,83.218|Simhachalam;Симхачалам
+lucknow|Lucknow|Лакнау|IN|26.839,80.923|
+kanpur|Kanpur|Канпур|IN|26.467,80.35|
+amsterdam|Amsterdam|Амстердам|NL|52.374,4.89|
+kaaawa|Kaaawa|Каава|US|21.557,-157.855|
+santa-fe|Santa Fe|Санта-Фе|US|35.687,-105.938|
+tirupati|Tirupati|Тирупати|IN|13.65,79.417|
+laguna-beach|Laguna Beach|Лагуна-Бич|US|33.542,-117.783|
+santa-monica|Santa Monica|Санта-Моника|US|34.019,-118.491|
+kurukshetra|Kurukṣetra|Курукшетра|IN|29.97,76.878|Kurukshetra
+varanasi|Vārāṇasī|Варанаси|IN|25.317,82.974|Benares;Бенарес
+birnagar|Birnagar|Бирнагар|IN|23.248,88.559|
+shantipura|Śāntipura|Шантипур|IN|23.25,88.43|
+jhargram|Jhargram|Джхарграм|IN|22.453,86.997|
+haridaspur|Haridaspur|Харидаспур|IN|23.032,88.83|
+ranaghat|Ranaghat|Ранагхат|IN|23.174,88.56|
+diamond-harbour|Diamond Harbour|Даймонд-Харбор|IN|22.192,88.19|
+wardha|Wardha|Вардха|IN|20.739,78.597|
+kuala-lumpur|Kuala Lumpur|Куала-Лумпур|MY|3.141,101.687|
+colombo|Colombo|Коломбо|LK|6.935,79.847|
+lautoka|Lautoka|Лаутока|FJ|-17.617,177.45|
+nadi|Nadi|Нанди|FJ|-17.803,177.416|
+jakarta|Jakarta|Джакарта|ID|-6.215,106.845|
+carriere|Carriere|Карриер|US|30.617,-89.653|New Talavan;Нью-Талаван
+manila|Manila|Манила|PH|14.604,120.982|
+gainesville|Gainesville|Гейнсвилл|US|29.652,-82.325|
+jacksonville|Jacksonville|Джексонвилл|US|30.332,-81.656|
+modinagar|Modinagar|Модинагар|IN|28.834,77.58|Modi Nagar;Моди-Нагар
+stockholm|Stockholm|Стокгольм|SE|59.329,18.069|
+miami|Miami|Майами|US|25.774,-80.194|
+portland|Portland|Портленд|US|45.523,-122.676|
+edinburgh|Edinburgh|Эдинбург|GB|55.95,-3.2|
+glasgow|Glasgow|Глазго|GB|55.833,-4.25|
+bristol|Bristol|Бристоль|GB|51.45,-2.583|
+pittsburgh|Pittsburgh|Питтсбург|US|40.441,-79.996|
+cochin|Cochin|Кочин|IN|9.967,76.233|Kochi;Ernakulam
+baltimore|Baltimore|Балтимор|US|39.29,-76.612|
+gita-nagari|Gītā-nāgarī|Гита-нагари|US|40.53,-77.41|Gita-nagari;Gita Nagari;Port Royal
+new-orleans|New Orleans|Новый Орлеан|US|29.955,-90.075|
+altamont|Altamont|Алтамонт|US|37.744,-121.56|
+ann-arbor|Ann Arbor|Энн-Арбор|US|42.281,-83.743|Анн-Арбор
+chapel-hill|Chapel Hill|Чапел-Хилл|US|35.913,-79.056|
+stony-brook|Stony Brook|Стоуни-Брук|US|40.926,-73.141|
+houston|Houston|Хьюстон|US|29.763,-95.363|
+austin|Austin|Остин|US|30.267,-97.743|
+st-louis|St. Louis|Сент-Луис|US|38.627,-90.199|
+cleveland|Cleveland|Кливленд|US|41.499,-81.695|
+san-antonio|San Antonio|Сан-Антонио|US|29.424,-98.494|
+phoenix|Phoenix|Финикс|US|33.448,-112.074|
+minneapolis|Minneapolis|Миннеаполис|US|44.98,-93.264|
+charlotte|Charlotte|Шарлотт|US|35.227,-80.843|
+madison|Madison|Мадисон|US|43.073,-89.401|
+wilmington|Wilmington|Уилмингтон|US||
+arlington|Arlington|Арлингтон|US||
+san-juan|San Juan|Сан-Хуан|PR|18.466,-66.106|
+santo-domingo|Santo Domingo|Санто-Доминго|DO|18.472,-69.892|
+buenos-aires|Buenos Aires|Буэнос-Айрес|AR|-34.613,-58.377|
+bogota|Bogotá|Богота|CO|4.61,-74.082|
+lima|Lima|Лима|PE|-12.043,-77.028|
+budapest|Budapest|Будапешт|HU|47.498,19.04|
+wroclaw|Wrocław|Вроцлав|PL|51.1,17.033|
+singapore|Singapore|Сингапур|SG|1.29,103.85|
+dacca|Dacca|Дакка|BD|23.71,90.407|Dhaka
+karachi|Karachi|Карачи|PK|24.861,67.01|
+madurai|Madurai|Мадурай|IN|9.919,78.12|
+poona|Poona|Пуна|IN|18.52,73.855|Pune
+port-said|Port Said|Порт-Саид|EG|31.257,32.284|
+hawaii|Hawaii|Гавайи|~US|20.8,-156.5|Oahu;Оаху
+florida|Florida|Флорида|~US|28.0,-82.5|
+mississippi|Mississippi|Миссисипи|~US|32.7,-89.7|
+california|California|Калифорния|~US|37.2,-119.5|
+pennsylvania|Pennsylvania|Пенсильвания|~US|40.9,-77.8|
+new-jersey|New Jersey|Нью-Джерси|~US|40.1,-74.6|
+oregon|Oregon|Орегон|~US|44.0,-120.5|
+new-england|New England|Новая Англия|~US|43.8,-71.5|
+bengal|Bengal|Бенгалия|~IN|23.0,87.9|West Bengal;Западная Бенгалия
+orissa|Orissa|Орисса|~IN|20.5,84.4|Odisha;Одиша
+bihar|Bihar|Бихар|~IN|25.7,85.8|
+gujarat|Gujarat|Гуджарат|~IN|22.7,71.6|
+maharashtra|Maharashtra|Махараштра|~IN|19.4,76.0|
+uttar-pradesh|Uttar Pradesh|Уттар-Прадеш|~IN|27.1,80.9|
+atlantic-ocean|Atlantic Ocean|Атлантический океан|-|30.0,-40.0|
+mediterranean-sea|Mediterranean Sea|Средиземное море|-|35.0,18.0|
+red-sea|Red Sea|Красное море|-|20.3,38.5|
+arabian-sea|Arabian Sea|Аравийское море|-|14.0,65.0|
+bay-of-bengal|Bay of Bengal|Бенгальский залив|-|15.0,88.0|
+suez-canal|Suez Canal|Суэцкий канал|-|30.6,32.33|
+strait-of-gibraltar|Strait of Gibraltar|Гибралтарский пролив|-|35.97,-5.5|

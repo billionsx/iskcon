@@ -259,6 +259,8 @@ async function wirePhotos() {
  grid.addEventListener("keydown",e=>{if(e.key!=="Tab"||!ready||dialog.open)return;const p=document.activeElement?.dataset?.photo||focusCode,idx=position.get(p),next=idx+(e.shiftKey?-1:1);if(idx!==undefined&&next>=0&&next<filtered.length&&(document.activeElement===grid||!grid.querySelector('[data-photo="'+filtered[next].id+'"]'))){e.preventDefault();focusIndex(next);}});
  grid.addEventListener("focusin",e=>{if(e.target.dataset.photo)focusCode=e.target.dataset.photo;});
  // The tile, not the scroll offset of the first photo, anchors the return.
+ // A ring shows only for the keyboard: a tap opens the photo without it.
+ let keys=false;addEventListener("keydown",()=>{keys=true;dialog.classList.remove("ph-pointer");},true);addEventListener("pointerdown",()=>{keys=false;},true);
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
  const frame=$(".ph-frame"),track=$(".ph-track"),scrim=$(".ph-scrim"),panel=$(".ph-cap");
  const zoomButton=$(".ph-zoom"),infoButton=$(".ph-info"),preview=$(".ph-preview");
@@ -388,11 +390,11 @@ async function wirePhotos() {
   scale=1;x=y=0;$(".ph-info-body").scrollTop=0;
   if(firstOpen){
    const saved=!push&&history.state?.photo===true?history.state:null;openerCode=saved?.openerPhoto||clicked?.dataset.photo||p.id;openerY=saved?.openerY??scrollY;openerW=saved?.openerW??innerWidth;openerH=saved?.openerH??innerHeight;ownHistory=!!saved;
-   dialog.showModal();document.documentElement.style.overflow="hidden";$(".ph-close").focus();
+   dialog.showModal();document.documentElement.style.overflow="hidden";dialog.classList.toggle("ph-pointer",!keys);$(".ph-close").focus();
   }
   if(push){if(firstOpen){history.pushState({...history.state,photo:true,openerPhoto:openerCode,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
   const g=facts(p);$("#ph-caption").textContent=[loc(g),p.caption?.date?dateLabel(p):g.year&&(p.personLink?.year===g.year?u.personMonth+" "+(l==="ru"?g.year+" года":g.year):l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");$("#ph-caption").hidden=!$("#ph-caption").textContent;dialog.dataset.current=p.id;
-  const activity=$(".ph-activity"),evidence=$(".ph-caption-source");activity.textContent=description(p);activity.hidden=!activity.textContent;evidence.hidden=!p.caption;if(p.caption)evidence.href=p.caption.source;else evidence.removeAttribute("href");
+  const activity=$(".ph-activity"),evidence=$(".ph-caption-source");activity.textContent=description(p);activity.hidden=!activity.textContent;$(".ph-title b").textContent=$("#ph-caption").textContent;$(".ph-title span").textContent=[activity.textContent,p.personLink?(l==="ru"?p.personLink.nameRu+" дас":p.personLink.name+" dāsa"):""].filter(Boolean).join(" · ");evidence.hidden=!p.caption;if(p.caption)evidence.href=p.caption.source;else evidence.removeAttribute("href");
   const group=p.journalEvent,context=$(".ph-journal-context");context.hidden=!group||!!p.caption?.event&&p.caption.event===group.event;context.textContent=group?u.journalContext+": "+(l==="ru"?group.eventRu:group.event):"";
   for(const [cls,url] of [["journal",group?.source],["event",p.caption?.eventSource||group?.corroboration],["date",p.caption?.dateSource===(p.caption?.eventSource||group?.corroboration)?null:p.caption?.dateSource]]){const a=$(".ph-"+cls+"-source");a.hidden=!url;if(url)a.href=url;else a.removeAttribute("href");}
   const person=p.personLink,personRow=$(".ph-people");personRow.replaceChildren();personRow.hidden=!person;

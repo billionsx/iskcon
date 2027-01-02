@@ -51,7 +51,14 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
 .ph-actions { justify-content: center; }
 .ph-prev { margin-right: auto; }
 .ph-next { margin-left: auto; }
-.ph-share-status { order: 1; margin: 0; overflow-wrap: anywhere; text-align: center; }
+.ph-pointer :focus-visible { outline: none; }
+.ph-title { order: 1; flex: 1; min-width: 0; margin: 0; text-align: center; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink); }
+.ph-title b, .ph-title span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+.ph-title b { font-weight: 600; }
+.ph-title span { -webkit-line-clamp: 2; color: var(--ink-2); text-wrap: balance; }
+.ph-title:has(+ .ph-share-status:not(:empty)) { display: none; }
+.ph-share-status:empty { display: none; }
+.ph-share-status { flex: 1; order: 1; margin: 0; overflow-wrap: anywhere; text-align: center; }
 .ph-share { order: 2; }
 .ph-dialog .ph-icon {
  display: grid; place-items: center; flex: none; width: 44px; height: 44px;

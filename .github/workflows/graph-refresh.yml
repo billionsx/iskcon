@@ -1,0 +1,22 @@
+name: graph-refresh (обновить снимок базы для связей и поиска, только чтение)
+# Ручной запуск. Читает открытые таблицы базы и кладёт свежие base.*.json.gz в ветку graph-refresh; в main их сливает тот, кто выпускает. Базу не меняет.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Снимок
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 tools/graph/snapshot.py apps/web/src/dhama/graph
+      - name: Ветка graph-refresh
+        run: |
+          git config user.name Claude && git config user.email noreply@anthropic.com
+          git add apps/web/src/dhama/graph/base.*.json.gz
+          git diff --cached --quiet && { echo "::notice::снимок не изменился"; exit 0; }
+          git commit -qm "Снимок базы для связей и поиска [skip pdf]" && git push -qf origin HEAD:graph-refresh
