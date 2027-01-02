@@ -38,17 +38,6 @@
   const size = () => { run++; moving = false; draw(fit(boxOf())); label(); }; let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); } }); size(); document.fonts && document.fonts.ready.then(size);
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); load().catch(() => {}); } }, { rootMargin: "600px" }).observe(map);
 
-  /* ── фотографии ── */
-  /* окно снимков встаёт на страницу из заготовки: до нажатия его снимков нет в разметке */
-  const grid = [...document.querySelectorAll(".jp-grid button")], view2 = document.querySelector(".jp-film").content.cloneNode(true).firstElementChild, reel = view2.querySelector(".jp-reel"), figs = [...reel.children]; addEventListener("load", () => document.body.append(view2)); let i = 0;
-  const src = (n) => { const m = figs[n] && figs[n].querySelector("img"); if (m && !m.src) m.src = innerWidth < 735 ? m.dataset.small : m.dataset.src; };
-  const to = (n, soft) => { i = Math.max(0, Math.min(figs.length - 1, n)); [i, i + 1, i - 1].forEach(src); reel.scrollTo({ left: i * reel.clientWidth, behavior: soft && !calm ? "smooth" : "auto" }); };
-  grid.forEach((b, n) => b.addEventListener("click", () => { if (!view2.isConnected) document.body.append(view2); view2.showModal(); to(n); }));
-  reel.addEventListener("scroll", () => { const n = Math.round(reel.scrollLeft / reel.clientWidth); if (n !== i) { i = n; [i, i + 1, i - 1].forEach(src); } }, { passive: true });
-  view2.querySelector(".jp-x").addEventListener("click", () => view2.close()); view2.querySelector(".jp-prev").addEventListener("click", () => to(i - 1, true)); view2.querySelector(".jp-next").addEventListener("click", () => to(i + 1, true));
-  view2.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); to(i + 1, true); } if (e.key === "ArrowLeft") { e.preventDefault(); to(i - 1, true); } });
-  view2.addEventListener("close", () => grid[i] && grid[i].focus({ preventScroll: true })); addEventListener("resize", () => { if (view2.open) to(i); });
-
   /* ── летопись ── */
   const list = life.querySelector(".jp-list"), pick = life.querySelector(".jp-wave input"), bars = [...life.querySelectorAll(".jp-wave rect")], ask = life.querySelector(".jp-ask"), field = ask.querySelector("input"), clear = ask.querySelector("button"), main = life.querySelector(".jp-main"); let Y = 1970, kind = "all", many = 40, years = [];
   const row = (e, full) => `<li class="${e[6] ? "m" : ""}"><time datetime="${e[0]}">${esc([when(e[0], e[1]), full ? e[0].slice(0, 4) : ""].filter(Boolean).join(ru || !full ? " " : ", ") || e[0])}</time><div><p>${out(e[5], e[4])}</p>${e[3] >= 0 || e[7] ? `<small>${e[7] ? `${say.post}, ${esc(e[7])}` : pl(e[3])}</small>` : ""}</div></li>`;

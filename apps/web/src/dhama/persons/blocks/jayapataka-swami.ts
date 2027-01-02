@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Words } from "../heads";
-import { cover, esc, filled, picture, quoted, set, sharp, sourcedFree, w, widthsOf, type Block, type Ctx, type Scene } from "../kit";
+import { gallery, cover, esc, filled, picture, quoted, set, sharp, sourcedFree, w, widthsOf, type Block, type Ctx, type Scene } from "../kit";
 import { near } from "../../langs";
 import { sitePage } from "../../pages";
 
@@ -58,7 +58,6 @@ const head = (c: Ctx, s: Scene) => `<div class="pl-head jp-head rise"><p class="
 const said = (c: Ctx, k: string, cls = "", who = true, from = true) => { const q = c.p.sources[k] as (typeof c.p.sources)[string] & { url?: string }, rows = q.ref[c.lang].split("\n").flatMap((x) => x.split(" · ")).map((x) => `<span>${set(x, c.lang)}</span>`).join(""); return `<blockquote class="jp-said${cls ? " " + cls : ""}"><p>${quoted(c, k)}</p><footer>${who ? `<cite>${w(c, q.who)}</cite>` : ""}${from ? `<p class="pl-ref">${q.url ? out(q.url, rows) : rows}</p>` : ""}</footer></blockquote>`; };
 const figure = (c: Ctx, id: string, cap: Words | undefined, sizes: string, cls: string) => `<figure class="${cls}" style="${sharp(c.p.media[id])}">${picture(c, id, sizes)}${cap ? `<figcaption>${w(c, cap)}</figcaption>` : ""}</figure>`;
 /** Широкие снимки сетки. */
-const WIDE = new Set(["tovp-air", "mayapur-far"]);
 /* ln-none: в именах людей и названиях книг слово не становится ссылкой на место */
 const isSpot = (k: string) => !k.startsWith("c:");
 /** Сколько разных лет отмечены приездами: это число решает величину точки. */
@@ -122,9 +121,8 @@ export const blocks: Record<string, Block> = {
 
   /** Фотографии: сетка квадратов, снимок открывается во весь экран; у снимка день, место, точка на карте и дорога в карты. */
   "jp-photos": (c, s) => {
-    const l = lang(c), ui = own<Record<string, Words>>(s, "ui");
-    return `<div class="wrap">${head(c, s)}</div><ul class="jp-grid">${shots.map((x, i) => `<li${WIDE.has(x.id) ? ' class="wide"' : ""}><button type="button" data-i="${i}" aria-label="${esc(`${c.p.media[x.id].alt![c.lang]}, ${day(x.d, l)}`)}">${picture(c, x.id, i && !WIDE.has(x.id) ? `(max-width: 734px) ${filled(c.p.media[x.id], 34, 1)}, ${filled(c.p.media[x.id], 246, 1, "px")}` : `(max-width: 734px) ${filled(c.p.media[x.id], 67, i ? 2 : 1)}, (max-width: 1068px) ${filled(c.p.media[x.id], 50, i ? 2 : 1)}, ${filled(c.p.media[x.id], 490, i ? 2 : 1, "px")}`)}</button></li>`).join("")}</ul>
-<template class="jp-film"><dialog class="jp-view" aria-label="${esc(s.title![c.lang])}"><div class="jp-reel">${shots.map((x) => { const m = c.p.media[x.id], ws = widthsOf(m), [px, py] = XY(x.at[0], x.at[1]), q = `${x.at[0]},${x.at[1]}`, name = nm(x.p, l); return `<figure style="${sharp(m)}"><img data-src="${c.base}/${x.id}-${ws[ws.length - 1]}.webp" data-small="${c.base}/${x.id}-${ws[Math.min(2, ws.length - 1)]}.webp" width="${m.w}" height="${m.h}" alt="${esc(m.alt![c.lang])}"><figcaption><svg viewBox="${(px - 22).toFixed(1)} ${(py - 16).toFixed(1)} 44 32" aria-hidden="true"><use href="#jp-land" class="jp-land"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="1.3"/></svg><div><b>${set(name, l)}, ${set(landOf(x.p, l), l)}</b><span>${set(day(x.d, l), l)}</span><p>${out(`https://www.google.com/maps/search/?api=1&query=${q}`, "Google Maps")}${out(`https://maps.apple.com/?ll=${q}&q=${encodeURIComponent(name)}`, "Apple Maps")}</p></div></figcaption></figure>`; }).join("")}</div><button type="button" class="jp-x" aria-label="${esc(ui.close[c.lang])}"></button><button type="button" class="jp-prev" aria-label="${esc(ui.prev[c.lang])}"></button><button type="button" class="jp-next" aria-label="${esc(ui.next[c.lang])}"></button></dialog></template>`;
+    const l = lang(c), T = l === "ru" ? ["Место", "На карте"] : ["Place", "On the map"];
+    return `<div class="wrap">${head(c, s)}</div>${gallery(c, s.title![c.lang], shots.map((x) => { const m = c.p.media[x.id], ws = widthsOf(m), [px, py] = XY(x.at[0], x.at[1]), q = `${x.at[0]},${x.at[1]}`, name = nm(x.p, l), at = (n: number) => `${c.base}/${x.id}-${n}.webp`; return { w: m.w!, h: m.h!, real: Math.floor((m.real ?? m.w!) / 1.04), text: m.alt![c.lang], place: name, date: day(x.d, l), thumb: at(ws[0]), low: at(ws[0]), set: ws.map((n) => `${at(n)} ${n}w`).join(", "), map: `<svg viewBox="${(px - 22).toFixed(1)} ${(py - 11).toFixed(1)} 44 22" aria-hidden="true"><use href="#jp-land" class="jp-land"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r=".9"/></svg>`, rows: [[T[0], [[`${name}, ${landOf(x.p, l)}`]]], [T[1], [["Google Maps", `https://www.google.com/maps/search/?api=1&query=${q}`], ["Apple Maps", `https://maps.apple.com/?ll=${q}&q=${encodeURIComponent(name)}`]]]] }; }))}`;
   },
 
   /** Летопись: волна лет, год, вид события и поиск. Без программы остаётся список главных событий. */

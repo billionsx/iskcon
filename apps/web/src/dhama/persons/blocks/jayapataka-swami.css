@@ -16,7 +16,7 @@
 /* всё, что читают подряд: цитаты, письма, события, списки, описания */
 .jp-said:not(.big) > p, .jp-post li p, .jp-days li p, .jp-tlists li p:not(.pl-ref, .jp-at), .jp-roles p:not(.pl-ref), .jp-steps p, .jp-names-of li, .jp-ledger dd, .jp-books li > p, .jp-more p, .jp-none, .jp-ask input, .jp-now span, .jp-post summary em, .jp-tlists summary em, #jp-place li { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 /* имя в строке: храм, город, место снимка, название на обложке */
-.jp-tlists h4, .jp-often .jp-pl, .jp-reel b, .jp-cover b { font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.jp-tlists h4, .jp-often .jp-pl, .jp-cover b { font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 /* заголовок внутри раздела: тип .pl-what */
 [class*="b-jp-"] .wrap h3, .jp-post summary b, .jp-often em, .jp-roles b, .jp-rise b, .dhs .jp-hist > figcaption { font-family: var(--display); font-style: normal; font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 /* год под пальцем: один вид у карты и у летописи */
@@ -24,7 +24,7 @@
 /* дата над текстом: тип .pl-when */
 .jp-steps span { font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 /* дата слева от текста, место под именем, кнопки выбора */
-.jp-post time, .jp-days time, .jp-tlists time, .jp-rise span, .jp-ledger dt, .jp-books li > small, .jp-tlists .jp-at, .jp-post small, .jp-days small, .jp-often small, #jp-place li small, .jp-days li.stay button, .jp-seg button, .jp-kinds button, .jp-ask button, .jp-reel span, .jp-reel p a { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.jp-post time, .jp-days time, .jp-tlists time, .jp-rise span, .jp-ledger dt, .jp-books li > small, .jp-tlists .jp-at, .jp-post small, .jp-days small, .jp-often small, #jp-place li small, .jp-days li.stay button, .jp-seg button, .jp-kinds button, .jp-ask button { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 /* подпись под снимком, кто сказал, шкала: тип .pl-note */
 [class*="b-jp-"] figcaption, .jp-said cite, .jp-cover small, .jp-slide p, .jp-hist p, .jp-wave p { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
 /* имена на карте: на полутон плотнее, чтобы читались поверх суши */
@@ -93,7 +93,7 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 @media (min-width: 735px) { .jp-globe { aspect-ratio: 21 / 10; } }
 .jp-tmap circle[data-k] { cursor: pointer; }
 /* обводка нужна клавиатуре; после пальца и мыши её нет */
-.jp-touch :is(.jp-pl, .jp-grid button, .jp-view button, #jp-place .pl-x):focus-visible { outline: none; }
+.jp-touch :is(.jp-pl, #jp-place .pl-x):focus-visible { outline: none; }
 .jp-land { fill: rgb(44, 44, 47); }
 .jp-dots circle { fill: var(--gold); fill-opacity: .82; stroke: #000; stroke-width: .5px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity .35s; }
 .jp-dots circle:hover { fill-opacity: 1; }
@@ -202,36 +202,6 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 .jp-bro { display: grid; gap: var(--sp-10); }
 @media (min-width: 735px) { .jp-bro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12) var(--sp-16); } .jp-bro > :first-child { grid-column: 1 / -1; } }
 
-/* ── фотографии ── */
-.jp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 2px; }
-/* два широких снимка закрывают сетку до края и в три колонки, и в четыре */
-.jp-grid .wide { position: relative; grid-column: span 2; } .jp-grid .wide button { position: absolute; inset: 0; aspect-ratio: auto; }
-.jp-grid li:first-child { grid-column: span 2; grid-row: span 2; }
-.jp-grid button { display: block; width: 100%; height: 100%; aspect-ratio: 1; overflow: hidden; }
-.jp-grid picture { display: block; height: 100%; } .jp-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--soft); }
-@media (hover: hover) { .jp-grid button:hover img { transform: scale(1.04); } }
-@media (min-width: 735px) { .jp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1069px) { .jp-grid { max-width: 980px; margin-inline: auto; } }
-.jp-view { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--ink); overflow: hidden; }
-.jp-view::backdrop { background: #000; }
-.jp-view[open] { animation: jp-in .35s var(--soft) both; } @keyframes jp-in { from { opacity: 0; transform: scale(.96); } }
-.jp-reel { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; } .jp-reel::-webkit-scrollbar { display: none; }
-.jp-reel figure { flex: none; width: 100vw; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; scroll-snap-align: center; scroll-snap-stop: always; }
-.jp-reel img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
-.jp-reel figcaption { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--sp-4); align-items: center; margin: 0; padding: var(--sp-4) max(var(--side), env(safe-area-inset-left)) calc(var(--sp-5) + env(safe-area-inset-bottom)); }
-.jp-reel figcaption svg { width: 88px; height: 64px; border-radius: 12px; background: rgb(18, 18, 20); } .jp-reel figcaption circle { fill: var(--gold); }
-/* чёткость (В86): на большом экране снимок не шире своих настоящих подробностей */
-@media (min-width: 735px) { .jp-reel img { max-width: var(--sharp, none); margin-inline: auto; } }
-.jp-reel b { display: block; color: var(--ink); }
-
-.jp-reel p { display: flex; gap: var(--sp-5); margin-top: var(--sp-1); } .jp-reel p a { color: var(--ink); padding-block: var(--sp-2); }
-@media (min-width: 735px) { .jp-reel figcaption { justify-content: center; grid-template-columns: 88px auto; } }
-.jp-x, .jp-prev, .jp-next { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: rgba(60, 60, 64, .72) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.jp-x { top: calc(var(--sp-3) + env(safe-area-inset-top)); right: var(--sp-4); }
-.jp-x::before, .jp-x::after { content: ""; position: absolute; left: 13px; top: 21px; width: 18px; height: 2px; border-radius: 1px; background: var(--ink); transform: rotate(45deg); } .jp-x::after { transform: rotate(-45deg); }
-.jp-prev { left: var(--sp-4); top: calc(50% - 44px); } .jp-next { right: var(--sp-4); top: calc(50% - 44px); }
-.jp-prev::before, .jp-next::before { content: ""; position: absolute; left: 18px; top: 16px; width: 11px; height: 11px; border: solid var(--ink); border-width: 0 0 2px 2px; transform: rotate(45deg); } .jp-next::before { left: 14px; transform: rotate(225deg); }
-@media (max-width: 734px) { .jp-prev, .jp-next { display: none; } }
 
 /* ── летопись ── */
 .jp-life.wrap { padding-top: 0; }

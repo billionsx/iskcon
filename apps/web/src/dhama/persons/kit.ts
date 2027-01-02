@@ -134,6 +134,11 @@ export const datesShort = (rows: Dated[], shown: number, all: string): string =>
 /** Числа с подписью: один блок на все страницы. Образец: apple.com/iphone-18-pro, раздел #battery: число 48/48, под ним подпись серым. Короткие числа стоят на iPhone по два в ряд. */
 export const nums = (items: { n: string; text: string; url?: string }[]): string => `<ul class="pl-nums${items.every((x) => x.n.length < 7) ? " pair" : ""}">${items.map((x) => `<li class="pl-io">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">` : ""}<b>${x.n}</b><span>${x.text}</span>${x.url ? "</a>" : ""}</li>`).join("")}</ul>`;
 
+/** Фотографии страницы: сетка квадратов и просмотр. Образец: приложение «Фото» Apple, закон docs/dhama/galereya.md; движение в gallery.client.js. Один блок на все страницы. */
+export interface Photo { w: number; h: number; text: string; /** место и дата стоят вверху просмотра, как в «Фото» */ place?: string; date?: string; thumb: string; set: string; low: string; tone?: string; /** шире этого снимок не показывается (В86) */ real?: number; map?: string; rows?: [string, [string, string?][]][] }
+const GALLERY = { close: { en: "Close", ru: "Закрыть" }, info: { en: "About the photograph", ru: "О снимке" }, next: { en: "Next photograph", ru: "Следующий снимок" }, prev: { en: "Previous photograph", ru: "Предыдущий снимок" } };
+export const gallery = (c: Ctx, title: string, items: Photo[]): string => { const l = c.lang === "ru" ? "ru" : "en"; return `<div class="pl-photos" role="group" aria-label="${esc(title)}" data-ui="${esc(JSON.stringify(Object.fromEntries(Object.entries(GALLERY).map(([k, v]) => [k, v[l]]))))}">${items.map((p, i) => `<button type="button" data-i="${i}" aria-label="${esc([p.text, p.date].filter(Boolean).join(", "))}"${p.tone ? ` style="background-color:${p.tone}"` : ""}><img src="${p.thumb}" width="320" height="320" alt="" loading="lazy" decoding="async"></button>`).join("")}</div><script type="application/json" class="pl-photos-data">${JSON.stringify(items).replace(/</g, "\\u003c")}</script>`; };
+
 export type Block = (c: Ctx, s: Scene) => string;
 export const BLOCKS: Record<string, Block> = {
   /** Первый экран: Личность во весь рост кадра, имя рядом, никогда не поверх. */

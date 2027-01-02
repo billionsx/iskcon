@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { nums, dates, esc, picture, quoted, set, sourced, w, type Block, type Ctx, type Scene } from "../kit";
+import { gallery, nums, dates, esc, picture, quoted, set, sourced, w, type Block, type Ctx, type Scene } from "../kit";
 import { near } from "../../langs";
 import photosData from "../content/tovp/photos.json";
 
@@ -147,8 +147,8 @@ const raw: Record<string, Block> = {
 
   /** Фотографии: сетка без подписей, просмотр вырастает из снимка (docs/dhama/galereya.md). */
   "pl-tv-photos": (c, s) => {
-    const l = c.lang === "ru" ? "ru" : "en", data = SHOTS.map((p) => ({ id: p.id, w: p.w, h: p.h, c: p[l], d: p.date, a: p.author, r: p.license, u: p.licenseUrl, s: p.page }));
-    return `<div class="wrap tv-photos-head">${head(c, s)}</div><div class="tv-grid" data-base="${c.base}" data-ui="${esc(JSON.stringify({ close: ui(c, "close"), info: ui(c, "info"), next: ui(c, "next"), prev: ui(c, "prev"), author: ui(c, "author"), rights: ui(c, "rights"), source: ui(c, "source") }))}">${SHOTS.map((p, i) => `<button type="button" data-i="${i}" aria-label="${esc(p[l])}" style="background-color:${p.tone}"><img src="${c.base}/${p.id}-sq.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></button>`).join("")}</div><script type="application/json" class="tv-shots">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+    const l = c.lang === "ru" ? "ru" : "en", when = (d: string) => (d ? new Intl.DateTimeFormat(l === "ru" ? "ru" : "en-GB", { timeZone: "UTC", year: "numeric", ...(d.length > 4 ? { month: "long" } : {}), ...(d.length > 7 ? { day: "numeric" } : {}) }).format(new Date(d.length > 7 ? d : d.length > 4 ? `${d}-01` : `${d}-01-01`)).replace(/\s?г\.$/, "") : "");
+    return `<div class="wrap">${head(c, s)}</div>${gallery(c, s.title![c.lang], SHOTS.map((p) => ({ w: p.w, h: p.h, text: p[l], date: when(p.date), tone: p.tone, thumb: `${c.base}/${p.id}-sq.webp`, low: `${c.base}/${p.id}-640.webp`, set: [...new Set([640, 1440, p.w])].filter((x) => x <= p.w).map((x) => `${c.base}/${p.id}-${x}.webp ${x}w`).join(", "), rows: ([[ui(c, "author"), [[p.author]]], [ui(c, "rights"), [[p.license, p.licenseUrl]]], [ui(c, "source"), [[new URL(p.page).hostname.replace(/^www\./, ""), p.page]]]] as [string, [string, string?][]][]).filter((r) => r[1][0][0]) })))}`;
   },
 };
 /** Окна источников блока ложатся сразу за ним. */

@@ -701,3 +701,36 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-nums span { display: block; max-width: 24em; margin-top: var(--sp-2); font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: pretty; }
 @media (min-width: 735px) { .pl-nums, .pl-nums.pair { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-12) var(--sp-8); } }
 @media (min-width: 735px) and (max-width: 1068px) { .pl-nums:not(.pair) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── Фотографии страницы (kit.ts: gallery) ── образец: приложение «Фото» Apple, docs/dhama/galereya.md: плотная сетка квадратов без подписей, просмотр вырастает из своей плитки */
+.pl-photos { margin-top: var(--sp-content); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding-bottom: var(--pad); }
+.pl-photos button { position: relative; aspect-ratio: 1; overflow: hidden; } .pl-photos img { width: 100%; height: 100%; object-fit: cover; }
+.pl-photos button:focus-visible { outline-offset: -4px; border-radius: 0; }
+@media (min-width: 735px) { .pl-photos { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1069px) { .pl-photos { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 980px; margin-inline: auto; } }
+/* просмотр */
+.pl-view { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; background: #000; color: var(--ink); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pl-view[open] { display: block; } .pl-view::backdrop { background: none; }
+.pl-view .vw-track { position: absolute; inset: 0; }
+.pl-view .vw-slide { position: absolute; inset: 0; display: grid; place-items: center; }
+.pl-view .vw-slide img { position: absolute; left: 50%; top: 50%; max-width: none; transform-origin: 50% 50%; background-size: cover; }
+.pl-view :is(.vw-top, .vw-strip, .vw-side) { transition: opacity .25s; } .pl-view.bare :is(.vw-top, .vw-strip, .vw-side) { opacity: 0; pointer-events: none; }
+.pl-view .vw-top { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: calc(var(--sp-3) + env(safe-area-inset-top, 0px)) var(--sp-4) var(--sp-3); }
+.pl-view .vw-top p { padding: var(--sp-2) var(--sp-4); border-radius: 980px; background: rgba(40, 40, 43, .78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); text-align: center; font-variant-numeric: tabular-nums; }
+.pl-view button { position: static; width: 44px; height: 44px; flex: none; border-radius: 50%; background: rgba(40, 40, 43, .78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); display: grid; place-items: center; } .pl-view button svg { width: 20px; height: 20px; }
+.pl-view .vw-side { position: absolute; z-index: 3; top: 50%; margin-top: calc(-1 * var(--sp-6)); display: none; } .pl-view .vw-prev { left: var(--sp-5); } .pl-view .vw-next { right: var(--sp-5); }
+@media (hover: hover) and (min-width: 735px) { .pl-view .vw-side { display: grid; } }
+.pl-view .vw-strip { position: absolute; z-index: 3; inset: auto 0 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: var(--sp-3) 50vw calc(var(--sp-4) + env(safe-area-inset-bottom, 0px)); touch-action: pan-x; } .pl-view .vw-strip::-webkit-scrollbar { display: none; }
+.pl-view .vw-strip button { width: 30px; height: 44px; border-radius: 3px; overflow: hidden; background: none; transition: width .25s var(--soft), margin .25s var(--soft); } .pl-view .vw-strip button[aria-current] { width: 44px; margin-inline: var(--sp-2); } .pl-view .vw-strip img { width: 100%; height: 100%; object-fit: cover; }
+.pl-view .vw-info { position: absolute; z-index: 4; inset: auto 0 0; padding: var(--sp-6) var(--side) calc(var(--sp-8) + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; background: var(--ground-2); transform: translate3d(0, 102%, 0); visibility: hidden; transition: transform .45s var(--soft), visibility 0s .45s; touch-action: auto; }
+.pl-view.told .vw-info { transform: none; visibility: visible; transition: transform .45s var(--soft); }
+.pl-view .vw-info h3 { text-wrap: pretty; }
+.pl-view .vw-info dl { margin: var(--sp-5) 0 0; display: grid; gap: var(--sp-3); } .pl-view .vw-info dt { color: var(--ink-2); } .pl-view .vw-info dd { margin: 0; }
+@media (min-width: 735px) { .pl-view .vw-info { inset: var(--sp-16) var(--sp-5) auto auto; width: 340px; border-radius: 28px; padding: var(--sp-6); transform: translate3d(0, -16px, 0); opacity: 0; transition: opacity .25s, transform .25s, visibility 0s .25s; } .pl-view.told .vw-info { opacity: 1; transition: opacity .25s, transform .25s; } }
+@media (prefers-reduced-motion: reduce) { .pl-view * { transition: none !important; } }
+.pl-view .vw-info h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.pl-view .vw-top p { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.pl-view .vw-info dd { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.pl-view .vw-info dt { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
+.pl-view .vw-top p span { display: block; } .pl-view .vw-top p span:nth-child(2) { font-weight: 400; color: var(--ink-2); }
+.pl-view .vw-info svg { display: block; width: 100%; height: auto; margin-bottom: var(--sp-4); border-radius: 12px; background: var(--ground); } .pl-view .vw-info circle { fill: var(--gold); }

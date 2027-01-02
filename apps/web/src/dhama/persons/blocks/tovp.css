@@ -5,16 +5,16 @@
    Единственное место страницы, где текст получает шрифт. Типы те же, что у общих блоков (landing.css): имя на первом экране и строка под ним как .pl-hero,
    имя пункта, текст, метка, подпись, источник; цитата одним письмом 400 (В66) и в размере текста. Один тип на роль, на всех трёх экранах. */
 .tv-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
-.tv-said h3, .tv-three h3, .tv-wing h3, .tv-bars b, .tv-view .vw-info h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.tv-said h3, .tv-three h3, .tv-wing h3, .tv-bars b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 .tv-levels h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
 .tv-year, .tv-film-year, .tv-kinds b { font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); }
 .tv-left b { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); }
-.tv-when, .tv-no, .tv-view .vw-top p { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.tv-when, .tv-no { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .tv-parts b, .tv-was summary b, .tv-people dt { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .tv-big p, .tv-name p, .tv-verses > p, .tv-will blockquote p, .tv-say blockquote p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); text-wrap: pretty; }
-.tv-tell, .tv-said-who, .tv-said blockquote p, .tv-line blockquote p, .tv-parts details > div, .tv-levels h3 + p, .tv-three h3 + p, .tv-list li, .tv-people dd, .tv-was summary, .tv-was li b, .tv-left span, .tv-view .vw-info dd { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.tv-tell, .tv-said-who, .tv-said blockquote p, .tv-line blockquote p, .tv-parts details > div, .tv-levels h3 + p, .tv-three h3 + p, .tv-list li, .tv-people dd, .tv-was summary, .tv-was li b, .tv-left span { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .tv-by-who, .tv-bars span, .tv-kinds span, .tv-film-date, .tv-day, .tv-chips button, .tv-was li a { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
-.tv-by, .tv-verses > p.tv-whose, [class*="b-pl-tv-"] figure figcaption, .tv-view .vw-info dt { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
+.tv-by, .tv-verses > p.tv-whose, [class*="b-pl-tv-"] figure figcaption { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
 @media (min-width: 735px) { .tv-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); } }
 @media (min-width: 1069px) { .tv-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-tile); line-height: var(--l-tile); letter-spacing: var(--k-tile); } }
 
@@ -229,29 +229,3 @@
 @media (min-width: 735px) { .tv-people > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-10); align-items: baseline; } .tv-people dd { margin: 0; } }
 
 /* ── фотографии: сетка без подписей, как в приложении «Фото» ── */
-.tv-photos-head { padding-bottom: var(--sp-content); }
-.tv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding-bottom: var(--pad); }
-.tv-grid button { position: relative; aspect-ratio: 1; overflow: hidden; } .tv-grid img { width: 100%; height: 100%; object-fit: cover; }
-.tv-grid button:focus-visible { outline-offset: -4px; border-radius: 0; }
-@media (min-width: 735px) { .tv-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-@media (min-width: 1069px) { .tv-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 980px; margin-inline: auto; } }
-/* просмотр */
-.tv-view { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; background: #000; color: var(--ink); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
-.tv-view[open] { display: block; } .tv-view::backdrop { background: none; }
-.tv-view .vw-track { position: absolute; inset: 0; }
-.tv-view .vw-slide { position: absolute; inset: 0; display: grid; place-items: center; }
-.tv-view .vw-slide img { position: absolute; left: 50%; top: 50%; max-width: none; transform-origin: 50% 50%; background-size: cover; }
-.tv-view :is(.vw-top, .vw-strip, .vw-side) { transition: opacity .25s; } .tv-view.bare :is(.vw-top, .vw-strip, .vw-side) { opacity: 0; pointer-events: none; }
-.tv-view .vw-top { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: calc(var(--sp-3) + env(safe-area-inset-top, 0px)) var(--sp-4) var(--sp-3); }
-.tv-view .vw-top p { padding: var(--sp-2) var(--sp-4); border-radius: 980px; background: rgba(40, 40, 43, .78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); text-align: center; font-variant-numeric: tabular-nums; }
-.tv-view button { position: static; width: 44px; height: 44px; flex: none; border-radius: 50%; background: rgba(40, 40, 43, .78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); display: grid; place-items: center; } .tv-view button svg { width: 20px; height: 20px; }
-.tv-view .vw-side { position: absolute; z-index: 3; top: 50%; margin-top: calc(-1 * var(--sp-6)); display: none; } .tv-view .vw-prev { left: var(--sp-5); } .tv-view .vw-next { right: var(--sp-5); }
-@media (hover: hover) and (min-width: 735px) { .tv-view .vw-side { display: grid; } }
-.tv-view .vw-strip { position: absolute; z-index: 3; inset: auto 0 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: var(--sp-3) 50vw calc(var(--sp-4) + env(safe-area-inset-bottom, 0px)); touch-action: pan-x; } .tv-view .vw-strip::-webkit-scrollbar { display: none; }
-.tv-view .vw-strip button { width: 30px; height: 44px; border-radius: 3px; overflow: hidden; background: none; transition: width .25s var(--soft), margin .25s var(--soft); } .tv-view .vw-strip button[aria-current] { width: 44px; margin-inline: var(--sp-2); } .tv-view .vw-strip img { width: 100%; height: 100%; object-fit: cover; }
-.tv-view .vw-info { position: absolute; z-index: 4; inset: auto 0 0; padding: var(--sp-6) var(--side) calc(var(--sp-8) + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; background: var(--ground-2); transform: translate3d(0, 102%, 0); visibility: hidden; transition: transform .45s var(--soft), visibility 0s .45s; touch-action: auto; }
-.tv-view.told .vw-info { transform: none; visibility: visible; transition: transform .45s var(--soft); }
-.tv-view .vw-info h3 { text-wrap: pretty; }
-.tv-view .vw-info dl { margin: var(--sp-5) 0 0; display: grid; gap: var(--sp-3); } .tv-view .vw-info dt { color: var(--ink-2); } .tv-view .vw-info dd { margin: 0; }
-@media (min-width: 735px) { .tv-view .vw-info { inset: var(--sp-16) var(--sp-5) auto auto; width: 340px; border-radius: 28px; padding: var(--sp-6); transform: translate3d(0, -16px, 0); opacity: 0; transition: opacity .25s, transform .25s, visibility 0s .25s; } .tv-view.told .vw-info { opacity: 1; transition: opacity .25s, transform .25s; } }
-@media (prefers-reduced-motion: reduce) { .tv-view * { transition: none !important; } }
