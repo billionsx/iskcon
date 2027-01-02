@@ -21,7 +21,7 @@ let sheets: string[] = [], scene = "";
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 const brief = (c: Ctx, name: string, title: string, more: string, about = "", url = ""): string => {
   const id = `src-tv-${scene}-${sheets.length}`, row = (x: string) => x && `<p class="pl-ept">${set(x, c.lang)}</p>`;
-  sheets.push(`<dialog class="pl-sheet" id="${id}" aria-label="${esc(title)}"><form method="dialog"><button class="pl-x" aria-label="${ui(c, "close")}"></button></form><p class="pl-kick">${ui(c, "source")}</p><h3>${set(title, c.lang)}</h3>${row(more.replace(/^\p{Ll}/u, (x) => x.toUpperCase()))}${row(about)}${url ? `<p class="pl-ref"><a class="pl-src-go" href="${esc(near(c.lang, url))}"${url.startsWith("/") ? "" : ' target="_blank" rel="noopener"'}>${url.startsWith("/") ? ui(c, "shelf") : host(url)}</a></p>` : ""}</dialog>`);
+  sheets.push(`<dialog class="pl-sheet" id="${id}" aria-label="${esc(title)}"><form method="dialog"><button class="pl-x" aria-label="${ui(c, "close")}"></button></form><p class="pl-kick">${ui(c, "source")}</p><h3>${set(title, c.lang).replace(/\u2011/g, "-")}</h3>${row(more.replace(/^\p{Ll}/u, (x) => x.toUpperCase()))}${row(about)}${url ? `<p class="pl-ref"><a class="pl-src-go" href="${esc(near(c.lang, url))}"${url.startsWith("/") ? "" : ' target="_blank" rel="noopener"'}>${url.startsWith("/") ? ui(c, "shelf") : host(url)}</a></p>` : ""}</dialog>`);
   return `<a class="pl-src-go pl-place" href="#${id}" data-place="${id}" aria-haspopup="dialog">${set(name, c.lang)}</a>`;
 };
 /** Источник сведений о стройке: имя, остальное в окне. */
