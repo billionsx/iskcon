@@ -1089,6 +1089,189 @@
     }
   },
   {
+    "id": "path",
+    "block": "pl-path",
+    "two": true,
+    "chapter": {
+      "en": "Places on the map",
+      "ru": "Места на карте"
+    },
+    "title": {
+      "en": "The path of Śrīla Jagannātha dāsa Bābājī Mahārāja: from Vraja to Calcutta, Navadvīpa and Māyāpur",
+      "ru": "Путь Шрилы Джаганнатхи даса Бабаджи Махараджа: от Враджа до Калькутты, Навадвипы и Маяпура"
+    },
+    "text": {
+      "en": "Six places in the order of the years.",
+      "ru": "Шесть мест по порядку лет."
+    },
+    "cites": [
+      "vraja",
+      "lion",
+      "lustre"
+    ],
+    "own": {
+      "tab": {
+        "en": "Places on the map",
+        "ru": "Места на карте"
+      },
+      "stops": [
+        {
+          "name": {
+            "en": "Sūrya-kuṇḍa, Vraja",
+            "ru": "Сурья-кунда, Врадж"
+          },
+          "text": {
+            "en": "The bhajana of Śrīla Jagannātha dāsa Bābājī Mahārāja.",
+            "ru": "Бхаджана Шрилы Джаганнатхи даса Бабаджи Махараджа."
+          },
+          "cite": "vraja"
+        },
+        {
+          "name": {
+            "en": "Vṛndāvana",
+            "ru": "Вриндаван"
+          },
+          "year": {
+            "en": "1881",
+            "ru": "1881 год"
+          },
+          "at": [
+            77.7,
+            27.58
+          ],
+          "place": "place-vrindavan",
+          "text": {
+            "en": "Śrīla Bhaktivinoda Ṭhākura comes on pilgrimage and sees Śrīla Jagannātha dāsa Bābājī Mahārāja for the first time.",
+            "ru": "Шрила Бхактивинода Тхакур приходит в паломничестве и впервые видит Шрилу Джаганнатху даса Бабаджи Махараджа."
+          },
+          "now": {
+            "en": "Today: Vrindavan, Uttar Pradesh, India",
+            "ru": "Сегодня: город Вриндаван, штат Уттар-Прадеш, Индия"
+          },
+          "map": "https://www.google.com/maps/search/?api=1&query=27.58,77.7",
+          "ref": {
+            "en": "the autobiography of Śrīla Bhaktivinoda Ṭhākura",
+            "ru": "автобиография Шрилы Бхактивиноды Тхакура"
+          },
+          "read": "sources"
+        },
+        {
+          "name": {
+            "en": "Calcutta",
+            "ru": "Калькутта"
+          },
+          "year": {
+            "en": "The house was bought in 1882",
+            "ru": "Дом куплен в 1882 году"
+          },
+          "at": [
+            88.36,
+            22.57
+          ],
+          "text": {
+            "en": "The servant Śrī Bihārī dāsa carries Śrīla Jagannātha dāsa Bābājī Mahārāja on the shoulders into the house Bhakti Bhavan.",
+            "ru": "В дом Бхакти Бхаван Шрилу Джаганнатху даса Бабаджи Махараджа приносит на плечах слуга, Шри Бихари дас."
+          },
+          "map": "https://www.google.com/maps/search/?api=1&query=22.57,88.36",
+          "ref": {
+            "en": "the autobiography of Śrīla Bhaktivinoda Ṭhākura",
+            "ru": "автобиография Шрилы Бхактивиноды Тхакура"
+          },
+          "read": "sources"
+        },
+        {
+          "name": {
+            "en": "Kuliyā, Navadvīpa",
+            "ru": "Кулия, Навадвипа"
+          },
+          "year": {
+            "en": "May 1890",
+            "ru": "Май 1890 года"
+          },
+          "at": [
+            88.368,
+            23.409
+          ],
+          "text": {
+            "en": "A paved veranda is built at the bhajana-kuṭīra for Śrīla Jagannātha dāsa Bābājī Mahārāja.",
+            "ru": "У бхаджана-кутира строят каменную веранду для Шрилы Джаганнатхи даса Бабаджи Махараджа."
+          },
+          "map": "https://www.google.com/maps/search/?api=1&query=23.409,88.368",
+          "ref": {
+            "en": "the autobiography of Śrīla Bhaktivinoda Ṭhākura",
+            "ru": "автобиография Шрилы Бхактивиноды Тхакура"
+          },
+          "read": "sources"
+        },
+        {
+          "name": {
+            "en": "Āmalājoḍā",
+            "ru": "Амаладжора"
+          },
+          "year": {
+            "en": "March 1892",
+            "ru": "Март 1892 года"
+          },
+          "text": {
+            "en": "The night of Ekādaśī without sleep, the opening of the prapanna-āśrama and kīrtana at eight in the morning.",
+            "ru": "Ночь Экадаши без сна, открытие прапанна-ашрама и киртан в восемь утра."
+          },
+          "cite": "lion"
+        },
+        {
+          "name": {
+            "en": "Māyāpur",
+            "ru": "Маяпур"
+          },
+          "year": {
+            "en": "March 2, 1893",
+            "ru": "2 марта 1893 года"
+          },
+          "at": [
+            88.388,
+            23.4242
+          ],
+          "text": {
+            "en": "The appearance festival of Gaurāṅga Mahāprabhu: the crossing of the Gaṅgā from Navadvīpa and the dance at the place of the appearance.",
+            "ru": "Праздник явления Гауранги Махапрабху: переправа через Гангу из Навадвипы и танец на месте явления."
+          },
+          "now": {
+            "en": "Today: West Bengal, India",
+            "ru": "Сегодня: штат Западная Бенгалия, Индия"
+          },
+          "map": "https://www.google.com/maps/search/?api=1&query=23.4242,88.388",
+          "cite": "lustre"
+        }
+      ],
+      "labels": [
+        {
+          "name": {
+            "en": "India",
+            "ru": "Индия"
+          },
+          "x": 36,
+          "y": 62
+        },
+        {
+          "name": {
+            "en": "Bay of Bengal",
+            "ru": "Бенгальский залив"
+          },
+          "x": 80,
+          "y": 95
+        }
+      ],
+      "mapLabel": {
+        "en": "Open in Google Maps",
+        "ru": "Открыть на Google Картах"
+      },
+      "versesLabel": {
+        "en": "Where it is told",
+        "ru": "Где сказано"
+      }
+    }
+  },
+  {
     "id": "wave",
     "block": "pl-wave",
     "two": true,
