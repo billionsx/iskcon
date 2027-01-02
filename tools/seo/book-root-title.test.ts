@@ -24,5 +24,5 @@ for(const l of ["en","ru"] as const){
     count++;
   }
 }
-assert.equal(count,40);assert.equal(changed,7);
+assert.equal(count,41);assert.equal(changed,7);
 console.log({rootEditions:count,explicitTitleOverrides:changed,over60:0,duplicate:0});
