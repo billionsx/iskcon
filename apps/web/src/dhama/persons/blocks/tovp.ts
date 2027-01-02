@@ -68,7 +68,7 @@ const ui = (c: Ctx, k: keyof typeof UI) => UI[k][c.lang === "ru" ? "ru" : "en"];
 
 const raw: Record<string, Block> = {
   /** Первый экран: купол во весь кадр, имя под ним, рядом вход к осмотру храма. */
-  "pl-tv-hero": (c, s) => `<div class="tv-hero"><figure class="tv-hero-pic">${picture(c, s.media!, "(max-width: 734px) 100vw, 62vw", { eager: true })}</figure><div class="tv-hero-in"><p class="pl-kick">${w(c, s.chapter)}</p><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><p class="tv-hero-line">${w(c, s.text)}</p><p class="tv-go"><a class="pill" href="${own<string>(s, "to")}">${w(c, own<Words>(s, "go"))}</a></p></div></div>`,
+  "pl-tv-hero": (c, s) => `<div class="tv-hero"><figure class="tv-hero-pic">${picture(c, s.media!, "(max-width: 734px) 100vw, 62vw", { eager: true })}</figure><div class="tv-hero-in"><p class="pl-kick">${w(c, s.chapter)}</p><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><p class="pl-hero-line tv-hero-line">${w(c, s.text)}</p><p class="tv-go"><a class="pill" href="${own<string>(s, "to")}">${w(c, own<Words>(s, "go"))}</a></p></div></div>`,
 
   /** Осмотр: часть храма выбрана в списке, кадр подходит к ней. */
   "pl-tv-look": (c, s) => {
@@ -80,7 +80,7 @@ const raw: Record<string, Block> = {
   "pl-tv-word": (c, s) => {
     const o = s.own as { verses: Words[]; bn: string; iast: string; href: string; said: Words; when: Words[] };
     const [L, R] = c.lang === "ru" ? ["«", "»."] : ["“", ".”"];
-    return `<div class="tv-mist">${picture(c, s.media!, "(max-width: 734px) 200vw, 1440px")}</div><div class="wrap tv-word">${head(c, s)}<blockquote class="tv-verses">${o.verses.map((v, i) => `<p>${i ? "" : L}${w(c, v)}</p>`).join("")}<p class="tv-last">${set(c.p.sources[s.cite!].key![c.lang].replace(/\.$/, ""), c.lang)}${R}</p><p class="tv-orig" lang="bn">${esc(o.bn)}</p><p class="tv-orig" lang="bn-Latn">${o.iast.split("\n").map((x) => `<span>${esc(x)}</span>`).join(" ")}</p><p class="tv-whose">${w(c, c.p.sources[s.cite!].by)}</p>${book(c, s.cite!, o.href)}</blockquote><div class="tv-said"><h3>${w(c, o.said)}</h3><ol>${(s.cites ?? []).map((k, i) => `<li class="pl-io"><p class="tv-said-who">${w(c, o.when[i])}</p><blockquote><p>${quoted(c, k)}</p>${book(c, k)}</blockquote></li>`).join("")}</ol></div></div>`;
+    return `<div class="tv-mist">${picture(c, s.media!, "(max-width: 734px) 200vw, 1440px")}</div><div class="wrap tv-word">${head(c, s)}<blockquote class="tv-verses">${o.verses.map((v, i) => `<p>${i ? "" : L}${w(c, v)}</p>`).join("")}<p class="tv-last">${set(c.p.sources[s.cite!].key![c.lang].replace(/\.$/, ""), c.lang)}${R}</p><p class="tv-orig" lang="bn">${esc(o.bn)}</p><p class="tv-orig" lang="bn-Latn">${o.iast.split("\n").map((x) => `<span>${esc(x)}</span>`).join(" ")}</p><p class="pl-ref tv-whose">${w(c, c.p.sources[s.cite!].by)}</p>${book(c, s.cite!, o.href)}</blockquote><div class="tv-said"><h3>${w(c, o.said)}</h3><ol>${(s.cites ?? []).map((k, i) => `<li class="pl-io"><p class="tv-said-who">${w(c, o.when[i])}</p><blockquote><p>${quoted(c, k)}</p>${book(c, k)}</blockquote></li>`).join("")}</ol></div></div>`;
   },
 
   /** Желания ачарьев: год, что произошло, подлинные слова. */
@@ -93,7 +93,7 @@ const raw: Record<string, Block> = {
   },
 
   /** Имя храма: одни слова, во всю ширину. */
-  "pl-tv-name": (c, s) => `<div class="wrap tv-name"><blockquote><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div>`,
+  "pl-tv-name": (c, s) => `<div class="wrap tv-name">${head(c, s)}<blockquote><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div>`,
 
   /** Слова Шрилы Прабхупады по дням: ряд под пальцем; последние слова стоят отдельно. */
   "pl-tv-say": (c, s) => `<div class="wrap tv-say-head"><div class="pl-head rise"><h2>${w(c, s.title)}</h2></div></div><div class="pl-row tv-say" tabindex="0" role="region" aria-label="${esc(s.title![c.lang])}"><ol>${(s.cites ?? []).map((k) => { const day = c.p.sources[k].ref[c.lang].split(" · ").pop()!; return `<li><p class="tv-when">${set(day, c.lang)}</p><blockquote><p>${quoted(c, k)}</p></blockquote><p class="pl-ref">${cite(c, k)}</p></li>`; }).join("")}</ol></div><div class="wrap tv-do"><p class="tv-tell">${w(c, own<Words>(s, "last"))}</p><blockquote class="tv-big"><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div><div class="wrap">${whole(c, "words", wordsPath[c.lang], wordsCount, own(s, "whole"), ui(c, "who"))}</div>`,
