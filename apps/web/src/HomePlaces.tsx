@@ -159,7 +159,7 @@ function InfoRow({ k, v, last }: { k: string; v: string; last?: boolean }) {
   );
 }
 
-function PlaceSheet({ p, onClose, flash }: { p: PlaceItem | null; onClose: () => void; flash?: (m: string) => void }) {
+function PlaceSheet({ p, onClose, onOpenCenter, flash }: { p: PlaceItem | null; onClose: () => void; onOpenCenter: (p: PlaceItem) => void; flash?: (m: string) => void }) {
   const { openCardMenu } = useCardActions();
   if (!p) return null;
   const site = p.website && /^https?:\/\//.test(p.website) ? p.website : p.website ? `http://${p.website}` : "";
@@ -208,7 +208,7 @@ function PlaceSheet({ p, onClose, flash }: { p: PlaceItem | null; onClose: () =>
       {/* 27.12.2026: у центра есть своя страница (расписание, Божества, события) и адрес, которым можно поделиться —
           из листа каталога к ней не было хода. */}
       {p.kind === "centre" && (
-        <button type="button" onClick={() => { onClose(); const to = "/iskcon/centers/" + encodeURIComponent(p.id); pushUrl(to); }}
+        <button type="button" onClick={() => onOpenCenter(p)}
           style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", marginTop: 14, padding: "14px 16px", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-callout)", fontWeight: 600, color: GOLD, WebkitTapHighlightColor: "transparent", ...fill }}>
           <span>Открыть страницу центра</span><span aria-hidden>›</span>
         </button>
@@ -244,6 +244,15 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
     if (direct && !p) directCloseFocus.current = true;
     const base = kind === "restaurant" ? "/iskcon/restaurants" : "/iskcon/centers";
     replaceUrl(p ? base + "/" + encodeURIComponent(p.id) : base);
+  };
+  const openCenterPage = (p: PlaceItem) => {
+    // A direct sheet already has its own history entry. Do not traverse Back
+    // and push a different page in the same gesture: popstate cancels that push.
+    if (window.location.pathname.startsWith("/place/")) {
+      setOpenRaw(null);
+      setDirectError(null);
+    } else setOpen(null);
+    pushUrl("/iskcon/centers/" + encodeURIComponent(p.id));
   };
   const [loadingMore, setLoadingMore] = useState(false);
   const [moreError, setMoreError] = useState(false);
@@ -535,7 +544,8 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
       </div>
 
       {directError && <HomeSheet open label="Место" onClose={() => setOpen(null)}><p role="status">{directError === "missing" ? "Место не найдено" : "Не удалось загрузить место"}</p>{directError === "temporary" && <button type="button" onClick={() => setDirectRetry(x => x + 1)}>Повторить</button>}</HomeSheet>}
-      <PlaceSheet flash={flash} p={open} onClose={() => setOpen(null)} />
+      <PlaceSheet flash={flash} p={open} onClose={() => setOpen(null)} onOpenCenter={openCenterPage} />
     </div>
   );
 }
+
