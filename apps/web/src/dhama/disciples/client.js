@@ -63,7 +63,7 @@
   const renderControls = () => {
     const C=V.controls(now,mode); $("#bars").innerHTML=C.bars; $("#at ul").innerHTML=C.at; rail.querySelector(".r-y").innerHTML=C.ry; rail.querySelector(".r-p").innerHTML=C.rp;
     $("#at").classList.remove("whole"); $("#all-places").hidden=V.byPlace.size<=24;
-    $(".total").textContent=V.num(V.ids.length)+" "+V.many(V.ids.length)+" "+D.w[["orderAll","orderFirst","orderSecond","orderThird","orderDhama"][selected]];
+    $(".total").textContent=V.num(V.ids.length)+" "+V.many(V.ids.length)+" "+D.w[["orderAll","orderFirst","orderSecond","orderThird","orderDhama"][selected]].replace(" ","\u00a0");
     $("#step-exact").hidden=selected<2||selected===4;
     syncStep();
   };

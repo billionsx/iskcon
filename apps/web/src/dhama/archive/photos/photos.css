@@ -163,7 +163,7 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
  .ph-view-bar.ph-nav-away { visibility: hidden; }
  .ph-filter-dialog { position: fixed; inset: auto 0 0; margin: 0; width: 100%; max-width: none; border-radius: 28px 28px 0 0; padding-bottom: calc(var(--sp-card) + env(safe-area-inset-bottom)); }
 }
-@media(min-width:735px) { .ph-overview { grid-template-columns: repeat(3,minmax(0,1fr)); } .ph-view-bar { flex: 0 1 auto; max-width: 50%; } .ph-view-bar button { font-size: var(--t-note); line-height: var(--l-note); } }
+@media(min-width:735px) { .ph-overview { grid-template-columns: repeat(3,minmax(0,1fr)); } .ph-view-bar { flex: 0 1 auto; max-width: 50%; } .ph-view-bar button { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } }
 @media(min-width:1069px) { .ph-overview { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 
 .ph-page .ph-main [hidden] { display: none; }
