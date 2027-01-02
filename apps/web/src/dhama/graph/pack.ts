@@ -57,7 +57,7 @@ export function pack(g: Graph, out: string): string[] {
 
   const sorted = edges.map((e) => [id.get(e.from)!, rels.indexOf(e.rel), id.get(e.to)!, e.note ?? "", e.sure === "disputed" ? 1 : 0] as const).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]), from = new Uint32Array(sorted.length), to = new Uint32Array(sorted.length), rel = new Uint8Array(sorted.length), notes: Record<number, string> = {};
   sorted.forEach((e, i) => { from[i] = e[0]; rel[i] = e[1]; to[i] = e[2]; if (e[3]) notes[i] = e[3]; });
-  const head: Head = { n, e: sorted.length, avg: len.reduce((a, b) => a + b, 0) / n, kinds, rels, notes }, h = Buffer.from(JSON.stringify(head)), pad = Buffer.alloc((4 - ((h.length + 4) % 4)) % 4, 32), size = Buffer.alloc(4); size.writeUInt32LE(h.length + pad.length);
+  const head: Head = { n, e: sorted.length, avg: len.reduce((a, b) => a + b, 0) / n, kinds, rels, notes, ru: delta(list.flatMap((x, i) => (/[А-Яа-яЁё]/.test(x.en) ? [i] : []))) }, h = Buffer.from(JSON.stringify(head)), pad = Buffer.alloc((4 - ((h.length + 4) % 4)) % 4, 32), size = Buffer.alloc(4); size.writeUInt32LE(h.length + pad.length);
   writeFileSync(join(dir, "core.bin"), Buffer.concat([size, h, pad, ...[date, from, to, len, kind, rank, rel].map((a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength))]));
   return [`find: ${n} сущностей, ${sorted.length} связей, ${vocab.size} имён`];
 }

@@ -21,7 +21,7 @@ const link = (r: Row, l: L) => (!r.href ? undefined : r.flags & 2 ? (l === "ru" 
 function hit(r: Row, l: L): Hit { const s = l === "ru" ? r.lineRu : r.lineEn, h = link(r, l); return { k: r.key, kind: r.kind, ...(r.type ? { type: r.type } : {}), t: (l === "ru" ? r.ru : r.en) || r.en || r.ru, ...(s ? { s } : {}), ...(h ? { href: h } : {}), ...(r.img ? { img: r.img.replace("/*/", `/${l}/`) } : {}), ...(r.date ? { d: r.date } : {}), ...(r.flags & 1 ? { dhama: 1 as const } : {}) }; }
 
 /* ── указатель в памяти ── */
-interface Core extends Head { date: Uint32Array; from: Uint32Array; to: Uint32Array; len: Uint16Array; kind: Uint8Array; rank: Uint8Array; rel: Uint8Array; /** Связи каждой сущности: out — от неё, back — к ней (номера связей). */ out: Uint32Array; backAt: Uint32Array; back: Uint32Array }
+interface Core extends Head { /** 1: имя только по-русски, в английском поиске не показывается. */ hide: Uint8Array; date: Uint32Array; from: Uint32Array; to: Uint32Array; len: Uint16Array; kind: Uint8Array; rank: Uint8Array; rel: Uint8Array; /** Связи каждой сущности: out — от неё, back — к ней (номера связей). */ out: Uint32Array; backAt: Uint32Array; back: Uint32Array }
 export class Index {
   private core?: Promise<Core>; private files = new Map<string, Promise<any>>();
   constructor(private load: Load) {}
@@ -36,7 +36,8 @@ export class Index {
       const u32 = (n: number) => { const a = new Uint32Array(b, at, n); at += n * 4; return a; }, u8 = (n: number) => { const a = new Uint8Array(b, at, n); at += n; return a; };
       const date = u32(h.n), from = u32(h.e), to = u32(h.e), len = new Uint16Array(b, at, h.n); at += h.n * 2; const kind = u8(h.n), rank = u8(h.n), rel = u8(h.e);
       const out = new Uint32Array(h.n + 1), backAt = new Uint32Array(h.n + 1), back = new Uint32Array(h.e); for (let i = 0; i < h.e; i++) { out[from[i] + 1]++; backAt[to[i] + 1]++; } for (let i = 0; i < h.n; i++) { out[i + 1] += out[i]; backAt[i + 1] += backAt[i]; } const fill = backAt.slice(); for (let i = 0; i < h.e; i++) back[fill[to[i]]++] = i;
-      return { ...h, date, from, to, len, kind, rank, rel, out, backAt, back };
+      const hide = new Uint8Array(h.n); let p = 0; for (const v of h.ru ?? []) hide[(p += v)] = 1;
+      return { ...h, hide, date, from, to, len, kind, rank, rel, out, backAt, back };
     }).catch((e) => { this.core = undefined; throw e; }));
   }
   async rows(ids: number[]): Promise<Map<number, Row>> {
@@ -99,6 +100,7 @@ export async function find(x: Index, a: Ask) {
   if (at >= 0) only((add) => { for (const p of inside(c, at)) for (let i = c.backAt[p]; i < c.backAt[p + 1]; i++) if (fits(c.back[i])) add(c.from[c.back[i]]); });
   if (a.from || a.to) only((add) => { const lo = (a.from ?? 1) * 10000, hi = (a.to ?? 9998) * 10000 + 9999; for (let i = 0; i < c.n; i++) if (c.date[i] >= lo && c.date[i] <= hi) add(i); });
   if (a.dhama) { const ids: number[] = []; const p = c.kinds.indexOf("person"); for (let i = 0; i < c.n; i++) if (c.kind[i] === p) ids.push(i); const r = await x.rows(ids.filter((i) => c.rank[i] >= 55)); only((add) => { for (const v of r.values()) if (v.flags & 1) add(v.id); }); }
+  if (l === "en") only((add) => { for (let i = 0; i < c.n; i++) if (!c.hide[i]) add(i); });
   const mask = keep as Uint8Array | null, run = async (t: Term[], any = false): Promise<Found> => { const f = await search(x, c, t, any); return mask ? { ids: f.ids.filter((i) => mask[i]), score: f.score } : f; };
   let f: Found, close = false, any = false;
   if (list.length) { f = await run(list); if (!f.ids.length) { const better = await mend(x, list); if (better) { const g = await run(better); if (g.ids.length) { f = g; list = better; close = true; } } } if (!f.ids.length && list.length > 1) { f = await run(list, true); any = f.ids.length > 0; } }
@@ -112,7 +114,7 @@ export async function find(x: Index, a: Ask) {
   if (a.tab) ids = top(pool.slice(), skip + Math.max(n, 60)).slice(skip); else { for (const i of pool) { const t = tabOf[c.kind[i]]; (groups.get(t) ?? groups.set(t, []).get(t)!).push(i); } for (const [t, v] of groups) groups.set(t, top(v, SEE)); ids = [...groups.values()].flat(); }
   const rows = await x.rows(ids);
   /* Имя, равное запросу, стоит первым; затем имена, которые с него начинаются. Титулы не мешают: «Рупа» находит Шрилу Рупу Госвами. */
-  if (list.length && !byDate && !skip) { const name = coreName(list.map((t) => t.raw).join(" ")), fixed = close ? list.map((t) => t.forms[0]).join(" ") : name; for (const i of ids) { const r = rows.get(i)!, v = [coreName(r.ru), coreName(r.en)]; s[i] += v.includes(name) || v.includes(fixed) ? (r.kind === "person" || r.kind === "place" ? 17 : 14) : r.names?.includes(name) || r.names?.includes(fixed) ? (c.rank[i] > 60 ? 19 : 12) : v.some((w) => w.startsWith(name + " ")) ? 3 : 0; } ids.sort(cmp); for (const v of groups.values()) v.sort(cmp); }
+  if (list.length && !byDate && !skip) { const name = coreName(list.map((t) => t.raw).join(" ")), fixed = close ? list.map((t) => t.forms[0]).join(" ") : name; for (const i of ids) { const r = rows.get(i)!, v = [coreName(r.ru), coreName(r.en)]; s[i] += v.includes(name) || v.includes(fixed) ? (r.kind === "person" || r.kind === "place" ? 27 : 14) : r.names?.includes(name) || r.names?.includes(fixed) ? (c.rank[i] > 60 ? 19 : 12) : v.some((w) => w.startsWith(name + " ")) ? 3 : 0; } ids.sort(cmp); for (const v of groups.values()) v.sort(cmp); }
   const MOST: Partial<Record<Tab, number>> = { photo: 12, person: 5, event: 5, place: 4, book: 5, text: 4 }, order = (v: [Tab, number[]][]) => { const i = v.findIndex(([t, x]) => t === "photo" && x.length > 5); if (i > 2) v.splice(2, 0, ...v.splice(i, 1)); return v; }, sections = a.tab ? [] : order( [...groups].sort((p, r) => s[r[1][0]] - s[p[1][0]])).map(([t, v]) => [t, v.slice(0, MOST[t] ?? 3)] as const), shown = a.tab ? ids.slice(0, n) : sections.flatMap(([, v]) => v), hits = new Map(shown.map((i) => [i, hit(rows.get(i)!, l)]));
   const want = new Set(list.flatMap((t) => t.forms)), starts = list.length ? list[list.length - 1].forms : [];
   if (want.size) {
@@ -123,7 +125,7 @@ export async function find(x: Index, a: Ask) {
   let places: [string, string, number][] = [], people: [string, string, number][] = [], years: [number, number][] = [];
   if (!skip) {
     const P = new Set(["at", "within", "initiated-at", "was-at"].map((r) => c.rels.indexOf(r))), W = new Set(["who", "shown", "made-by", "disciple-of", "about", "appears-in"].map((r) => c.rels.indexOf(r))), kp = c.kinds.indexOf("place"), kw = c.kinds.indexOf("person"), cp = new Map<number, number>(), cw = new Map<number, number>(), cy = new Map<number, number>();
-    for (const i of pool) { const y = Math.floor(c.date[i] / 10000); if (y) cy.set(y, (cy.get(y) ?? 0) + 1); let p1 = -1, p2 = -1; for (let e = c.out[i]; e < c.out[i + 1]; e++) { const t = c.to[e], k = c.kind[t]; if (k === kp && P.has(c.rel[e]) && t !== p1) { p1 = t; cp.set(t, (cp.get(t) ?? 0) + 1); } else if (k === kw && W.has(c.rel[e]) && t !== p2) { p2 = t; cw.set(t, (cw.get(t) ?? 0) + 1); } } }
+    for (const i of pool) { const y = Math.floor(c.date[i] / 10000); if (y) cy.set(y, (cy.get(y) ?? 0) + 1); let p1 = -1, p2 = -1; for (let e = c.out[i]; e < c.out[i + 1]; e++) { const t = c.to[e], k = c.kind[t]; if (l === "en" && c.hide[t]) continue; if (k === kp && P.has(c.rel[e]) && t !== p1) { p1 = t; cp.set(t, (cp.get(t) ?? 0) + 1); } else if (k === kw && W.has(c.rel[e]) && t !== p2) { p2 = t; cw.set(t, (cw.get(t) ?? 0) + 1); } } }
     const most = (m: Map<number, number>, not: number) => [...m].filter(([i]) => i !== not).sort((u, v) => v[1] - u[1] || c.rank[v[0]] - c.rank[u[0]]).slice(0, 12), mp = most(cp, at), mw = most(cw, who), r = await x.rows([...mp, ...mw].map((v) => v[0])), named = (v: [number, number][]) => v.map(([i, k]) => [r.get(i)!.key, hit(r.get(i)!, l).t, k] as [string, string, number]);
     places = named(mp); people = named(mw); years = [...cy].sort((u, v) => u[0] - v[0]);
   }
@@ -151,7 +153,7 @@ export async function card(x: Index, key: string, l: L) {
   const id = await x.id(key); if (id < 0) return null; const c = await x.base(), r = (await x.rows([id])).get(id)!, place = r.kind === "place", order = Object.keys(RELS), i = l === "ru" ? 1 : 0;
   interface G { how: Set<string>; rel: string; kind: Kind; t: string; n: number; tab?: Tab; ids: number[]; w: number; seen: Set<number> } const groups = new Map<string, G>(), note = new Map<number, string>();
   const say = (e: number, back: boolean) => {
-    const o = back ? c.from[e] : c.to[e]; if (o === id) return; const rel = c.rels[c.rel[e]] as Rel, info = RELS[rel], kind = c.kinds[c.kind[o]] as Kind, same = "same" in info, apart = BY_KIND.has(rel) && back && !same, title = (apart && kind !== "person" ? KINDS[kind].many : back ? info.back : info.out)[i], g = `${title}|${same || !back ? 0 : 1}|${apart ? kind : ""}`;
+    const o = back ? c.from[e] : c.to[e]; if (o === id || (l === "en" && c.hide[o])) return; const rel = c.rels[c.rel[e]] as Rel, info = RELS[rel], kind = c.kinds[c.kind[o]] as Kind, same = "same" in info, apart = BY_KIND.has(rel) && back && !same, title = (apart && kind !== "person" ? KINDS[kind].many : back ? info.back : info.out)[i], g = `${title}|${same || !back ? 0 : 1}|${apart ? kind : ""}`;
     const v = groups.get(g) ?? groups.set(g, { how: new Set<string>(), rel, kind, t: title as string, n: 0, ids: [], w: order.indexOf(rel) * 2 + (back ? 1 : 0), seen: new Set(), ...(back && !same ? { tab: KINDS[kind].tab } : {}) }).get(g)!;
     v.how.add(rel); if (v.seen.has(o)) return; v.seen.add(o); v.ids.push(o); if (c.notes[e] && rel === "initiated-at") note.set(o, c.notes[e]);
   };
@@ -169,7 +171,7 @@ export async function card(x: Index, key: string, l: L) {
 
 /** События дня во все годы: для календаря и для окна «В этот день». */
 export async function onDay(x: Index, d: string, l: L) {
-  const c = await x.base(), want = +d.slice(0, 2) * 100 + +d.slice(3), ev = c.kinds.indexOf("event"), ids: number[] = []; for (let i = 0; i < c.n; i++) if (c.kind[i] === ev && c.rank[i] >= 15 && c.date[i] % 10000 === want) ids.push(i);
+  const c = await x.base(), want = +d.slice(0, 2) * 100 + +d.slice(3), ev = c.kinds.indexOf("event"), ids: number[] = []; for (let i = 0; i < c.n; i++) if (c.kind[i] === ev && c.rank[i] >= 15 && c.date[i] % 10000 === want && !(l === "en" && c.hide[i])) ids.push(i);
   const rows = await x.rows(ids.sort((a, b) => c.date[a] - c.date[b]).slice(0, 200)); return { d, hits: [...rows.values()].filter((r) => !/-day$|festival/.test(r.type ?? "") || !r.key.startsWith("event:day-")).map((r) => hit(r, l)) };
 }
 

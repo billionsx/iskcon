@@ -112,7 +112,7 @@ const ENT = db("entities"), NAMES = db("entity_names"), PROF = new Map(db("entit
 /** Тексты прежней базы перед показом: слова по закону сайта (docs/dhama/names.md). Предложение, где «Господь» стоит без имени или говорится об алтаре, не показывается, по нему только ищут. */
 const CASE: Record<string, string> = { я: "Гауранга", и: "Гауранги", е: "Гауранге", ю: "Гаурангу", ей: "Гаурангой" };
 /** Закон имён в строках о сущности: о Гауранге Махапрабху говорится этим именем. Слова внутри «ёлочек» (названия, цитаты) и собственные имена (Шри Чайтанья Матх, Чайтанья дас) не трогаются. */
-const named = (t: string): string => t.replace(/(?<!«[^»]*)(?<!Байтхака )(?:Господ[ьауеом]+ )?(?:Шри )?(?:Кришн[аеыуой]+ )?Чайтань(ей|[иею])(?: Махапрабху)?(?![а-яё-])/g, (_m, c) => `${CASE[c]} Махапрабху`), namedEn = (t: string): string => t.replace(/(?:Lord )?Śrī (?:Kṛṣṇa )?Caitanya Mahāprabhu|Śrī Caitanya(?! M| S|-)/g, "Gaurāṅga Mahāprabhu");
+const named = (t: string): string => t.replace(/(?<!«[^»]*)(?<!Байтхака )(?:Господ[ьауеом]+ )?(?:Шри )?(?:Кришн[аеыуой]+ )?Чайтань(ей|[иею])(?: Махапрабху)?(?![а-яё-])/g, (_m, c) => `${CASE[c]} Махапрабху`).replace(/(?<!«[^»]*)(?:Господь )?(?:Шри )?(?:Кришна )?Чайтанья Махапрабху/g, "Гауранга Махапрабху"), namedEn = (t: string): string => t.replace(/(?:Lord )?Śrī (?:Kṛṣṇa )?Caitanya Mahāprabhu|Śrī Caitanya(?! M| S|-)/g, "Gaurāṅga Mahāprabhu");
 const law = (t?: string | null): string => (t ?? "").replace(/(?<!«)(?:Господ[ьауеом]+ )?(?:Шри )?(?:Кришн[аеыуой]+ )?Чайтань(ей|[яиею]) Махапрабху/g, (_m, c) => `${CASE[c]} Махапрабху`).replace(/Одиш(?=[аиеуой])/g, "Орисс").replace(/Ориссой/g, "Ориссой").replace(/Орисси/g, "Ориссы").split(/(?<=[.!?])\s+|\n/).filter((x) => !/Господ(?:ь|а|у|ом|е)(?! «?[А-ЯЁ])|алтар|Mah[āa]bh[āa]va Dh|Махабхава Дхам/.test(x)).join(" ").trim();
 const CATS = new Map<string, string[]>(); for (const c of db("entity_categories") as any[]) (CATS.get(c.entity_id) ?? CATS.set(c.entity_id, []).get(c.entity_id)!).push(c.category);
 const LILA: [string, string, string][] = [["lila-gauranga", "Гауранга Лила", "Gaurāṅga Līlā"], ["lila-krishna", "Кришна Лила", "Kṛṣṇa Līlā"], ["ramayana", "«Рамаяна»", "Rāmāyaṇa"], ["mahabharata", "«Махабхарата»", "Mahābhārata"], ["lila-bhagavatam", "«Шримад-Бхагаватам»", "Śrīmad-Bhāgavatam"]];
@@ -400,7 +400,11 @@ for (const x of nodes.values()) {
   if (x.kind === "person") { x.ru = x.ru.replace(/ Деви Даси(?= |$)/, " деви даси").replace(/ Дас(а?)(?= |$)/g, " дас$1"); x.en = x.en.replace(/ Dev[īi] Dās[īi](?= |$)/, " devī dāsī").replace(/ Dāsa(?= |$)/g, " dāsa"); }
   if ((x.lineRu ?? "").length < 12 && x.kind === "place" && x.type === "holy") x.lineRu = undefined;
 }
-for (const n of nodes.values()) if (["person", "place", "work", "book", "group"].includes(n.kind)) { if (n.lineRu) n.lineRu = named(n.lineRu); if (n.lineEn) n.lineEn = namedEn(n.lineEn); }
+/* личность, у которой в источнике есть только русское имя: простая запись латиницей, без диакритики, которой источник не даёт */
+const LATIN: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "yo", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "ph", х: "h", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
+const latin = (t: string) => t.replace(/Дж/g, "J").replace(/дж/g, "j").replace(/Свами/g, "Swami").replace(/[А-Яа-яЁё]/g, (c) => { const v = LATIN[c.toLowerCase()]; return c === c.toLowerCase() ? v : v.charAt(0).toUpperCase() + v.slice(1); });
+for (const n of nodes.values()) if (n.kind === "person" && /[А-Яа-яЁё]/.test(n.en)) n.en = latin(n.en);
+for (const n of nodes.values()) if (["person", "place", "work", "book", "group", "song", "audio"].includes(n.kind)) { if (n.lineRu) n.lineRu = named(n.lineRu); if (n.lineEn) n.lineEn = namedEn(n.lineEn); }
 return { nodes, edges, alias: new Map([...alias.keys()].map((k) => [k, real(k)] as [string, string]).filter(([a, b]) => a !== b && nodes.has(b))), lost: [...lost].sort((a, b) => b[1] - a[1]), merged, counts: { inDhama, life: lifeN, photos: photoN, records: recN } };
 }
 
