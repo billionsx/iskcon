@@ -16,7 +16,7 @@
     sheet.setAttribute("aria-label", p[1]);
     sheet.lastElementChild.innerHTML = `<p class="pl-kick">${esc(p[4])}</p><h3>${esc(p[1])}</h3>${y.length ? `<p class="pl-ept">${say.at}: ${y.length > 1 ? `${y[0]}–${y[y.length - 1]}, ${y.length} ${word(y.length, say.yr)}` : y[0]}</p>` : ""}${tm.length ? `<p class="pl-eye">${say.temples}</p><ul>${tm.map((t) => `<li>${esc(t[2])}<small>${[yr(t[1] || ""), esc(t[3])].filter(Boolean).join(" · ")}</small></li>`).join("")}</ul>` : ""}${big.length ? `<p class="pl-eye">${say.ev}</p><ul>${big.map((e) => `<li>${esc(e[4])}<small>${yr(e[0])}</small></li>`).join("")}</ul>` : ""}<p class="pl-eye">${say.maps}</p><p class="pl-maps"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps</a><a href="https://maps.apple.com/?ll=${q}&q=${encodeURIComponent(p[1])}" target="_blank" rel="noopener">Apple Maps</a></p>`;
     sheet.scrollTop = 0; if (!sheet.open) sheet.showModal(); }).catch(() => {});
-  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".jp-pl, .jp-dots circle"); if (b) open(b.dataset.k); });
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".jp-pl"); if (b) { open(b.dataset.k); return; } const m = e.target.closest && e.target.closest(".jp-globe, .jp-tmap svg"); if (!m) return; let best = null, far = 24; m.querySelectorAll("circle[data-k]:not(.off)").forEach((c) => { const r = c.getBoundingClientRect(), x = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY) - r.width / 2; if (x < far) { far = x; best = c; } }); if (best) open(best.dataset.k); });   // палец берёт ближайшую точку
 
   /* ── карта ── */
   const map = document.querySelector(".jp-map"), svg = map.querySelector(".jp-globe"), dots = [...svg.querySelectorAll("circle")], names = [...svg.querySelectorAll("text")], way = svg.querySelector(".jp-way"), chips = [...map.querySelectorAll(".jp-seg button")], range = map.querySelector("input"), now = map.querySelector(".jp-now"), first = range.min;
@@ -36,10 +36,11 @@
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); load().catch(() => {}); } }, { rootMargin: "600px" }).observe(map);
 
   /* ── фотографии ── */
-  const view2 = document.querySelector(".jp-view"), reel = view2.querySelector(".jp-reel"), figs = [...reel.children], grid = [...document.querySelectorAll(".jp-grid button")]; document.body.append(view2); let i = 0;
+  /* окно снимков встаёт на страницу из заготовки: до нажатия его снимков нет в разметке */
+  const grid = [...document.querySelectorAll(".jp-grid button")], view2 = document.querySelector(".jp-film").content.cloneNode(true).firstElementChild, reel = view2.querySelector(".jp-reel"), figs = [...reel.children]; addEventListener("load", () => document.body.append(view2)); let i = 0;
   const src = (n) => { const m = figs[n] && figs[n].querySelector("img"); if (m && !m.src) m.src = innerWidth < 735 ? m.dataset.small : m.dataset.src; };
   const to = (n, soft) => { i = Math.max(0, Math.min(figs.length - 1, n)); [i, i + 1, i - 1].forEach(src); reel.scrollTo({ left: i * reel.clientWidth, behavior: soft && !calm ? "smooth" : "auto" }); };
-  grid.forEach((b, n) => b.addEventListener("click", () => { view2.showModal(); to(n); }));
+  grid.forEach((b, n) => b.addEventListener("click", () => { if (!view2.isConnected) document.body.append(view2); view2.showModal(); to(n); }));
   reel.addEventListener("scroll", () => { const n = Math.round(reel.scrollLeft / reel.clientWidth); if (n !== i) { i = n; [i, i + 1, i - 1].forEach(src); } }, { passive: true });
   view2.querySelector(".jp-x").addEventListener("click", () => view2.close()); view2.querySelector(".jp-prev").addEventListener("click", () => to(i - 1, true)); view2.querySelector(".jp-next").addEventListener("click", () => to(i + 1, true));
   view2.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); to(i + 1, true); } if (e.key === "ArrowLeft") { e.preventDefault(); to(i - 1, true); } });
