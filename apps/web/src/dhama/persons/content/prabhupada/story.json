@@ -1541,6 +1541,7 @@
    "wish"
   ],
   "own": {
+   "line": {"me": "prabhupada", "names": {"disciples": {"en": "The disciples of Śrīla Prabhupāda", "ru": "Ученики Шрилы Прабхупады"}}},
    "tab": {
     "en": "Ties",
     "ru": "Связи"

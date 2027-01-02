@@ -517,6 +517,24 @@ a.pl-place { cursor: pointer; }
 .pl-rel { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); text-wrap: pretty; }
 .pl-kin blockquote { padding-top: 0; }
 
+/* линия Парампары над связями: двое до, личность, двое после. На iPhone линия идёт сверху вниз, на iPad и MacBook слева направо; края растворяются: ряд идёт дальше */
+.pl-chain { margin-top: var(--sp-content); }
+.pl-chain > ol { position: relative; display: grid; gap: var(--sp-6); margin-top: var(--sp-4); padding-left: var(--sp-6); }
+.pl-chain > ol::before { content: ""; position: absolute; left: 0; top: calc(-1 * var(--sp-4)); bottom: calc(-1 * var(--sp-4)); width: 1px; background: linear-gradient(to bottom, transparent, var(--line) var(--sp-6), var(--line) calc(100% - var(--sp-6)), transparent); }
+.pl-chain li { position: relative; display: grid; gap: var(--sp-kicker); min-width: 0; color: var(--ink-2); }
+.pl-chain li.me { color: var(--ink); }
+.pl-chain li.me::before { content: ""; position: absolute; left: calc(-1 * var(--sp-6)); top: 0; bottom: 0; width: 1px; background: var(--ink); }
+.pl-chain b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); overflow-wrap: anywhere; text-wrap: pretty; }
+.pl-chain small { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+@media (min-width: 735px) {
+  .pl-chain > ol { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; gap: var(--sp-5); padding: var(--sp-5) 0 0; }
+  .pl-chain > ol::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; background: linear-gradient(to right, transparent, var(--line) var(--sp-6), var(--line) calc(100% - var(--sp-6)), transparent); }
+  .pl-chain li.me::before { left: 0; right: 0; top: calc(-1 * var(--sp-5)); bottom: auto; width: auto; height: 1px; }
+  .pl-chain li { grid-template-rows: var(--l-sign) auto auto; }   /* у первого звена слова о связи нет: имена всё равно стоят на одной строке */
+  .pl-chain li > b { grid-row: 2; } .pl-chain li > small { grid-row: 3; }
+}
+@media (min-width: 735px) and (max-width: 1068px) { .pl-chain b { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+
 /* чтение: главы строками на чёрном, стихи открываются тут же без рамки в рамке */
 .pl-read { margin-top: var(--sp-content); background: none; border-radius: 0; overflow: visible; border-block: 1px solid var(--line); }
 .pl-read summary { padding: var(--sp-4) var(--sp-10) var(--sp-4) 0; gap: var(--sp-3); }
