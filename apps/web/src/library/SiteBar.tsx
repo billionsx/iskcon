@@ -10,6 +10,7 @@ import "../dhama/menu/menu.css";
 import { BASE, LANG, tx } from "../i18n";
 import { useLibraryLinks } from "./useLibraryLinks";
 import { SHELF_NAME } from "./shell";
+import { rememberChapterLanguage } from "./chapterLanguage";
 
 /** here — адрес из ../dhama/pages.ts: полка, её поиск, избранное, заметки; у книги адрес полки и своё имя. */
 export interface Place { here: string; other: string; name?: string }
@@ -121,6 +122,7 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
       last = scroller;
       wired = wireMenu(el, {
         scroller,
+        onLang: rememberChapterLanguage,
         onTop: () => { scroller.scrollTop = 0; },
         onGo: (url: string) => {
           if (url !== BASE && !url.startsWith(BASE + "/")) return false;
@@ -173,7 +175,7 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
 /** Низ страницы: переход к следующей (на полке и у книги) и указатель сайта. */
 export function SiteFoot({ place, next }: { place: Place; next?: boolean }) {
   const box = useRef<HTMLDivElement>(null), light = useLight(), { here, other, name } = place, html = useMemo(() => { const m = menu(place, light); return (next ? nextBar(m) : "") + footBar(m); }, [here, other, name, light, next]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => wireFoot(box.current!), [html]);
+  useEffect(() => wireFoot(box.current!, {onLang: rememberChapterLanguage}), [html]);
   return <div ref={box} className="lib-end" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
