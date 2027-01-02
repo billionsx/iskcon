@@ -41,5 +41,16 @@
   "vaniquotes": {"en": "Vaniquotes, letters and conversations of Śrīla Prabhupāda.", "ru": "Vaniquotes, письма и беседы Шрилы Прабхупады.", "hi": "Vaniquotes, श्रील प्रभुपाद के पत्र और वार्तालाप।", "bn": "Vaniquotes, শ্রীল প্রভুপাদের পত্র ও কথোপকথন।"},
   "vnn2001": {"en": "Vaishnava News Network, 2001.", "ru": "Vaishnava News Network, 2001 год.", "hi": "Vaishnava News Network, 2001।", "bn": "Vaishnava News Network, 2001।"},
   "btg": {"en": "Back to Godhead, the magazine of the Hare Krishna movement.", "ru": "Журнал «Back to Godhead».", "hi": "Back to Godhead पत्रिका।", "bn": "Back to Godhead পত্রিকা।"},
-  "harmonist1934": {"en": "The Harmonist (Shree Sajjanatoshani), journal, 1927–1936; the issue of September 4, 1934.", "ru": "Журнал The Harmonist (Shree Sajjanatoshani), 1927–1936 годы; выпуск от 4 сентября 1934 года.", "hi": "The Harmonist, 4 सितंबर 1934।", "bn": "The Harmonist, 4 সেপ্টেম্বর 1934।"}
+  "harmonist1934": {"en": "The Harmonist (Shree Sajjanatoshani), journal, 1927–1936; the issue of September 4, 1934.", "ru": "Журнал The Harmonist (Shree Sajjanatoshani), 1927–1936 годы; выпуск от 4 сентября 1934 года.", "hi": "The Harmonist, 4 सितंबर 1934।", "bn": "The Harmonist, 4 সেপ্টেম্বর 1934।"},
+  "harmonist": {"en": "The Harmonist (Shree Sajjanatoshani), journal, 1927–1936.", "ru": "Журнал The Harmonist (Shree Sajjanatoshani), 1927–1936 годы."},
+  "harikripa": {"en": "Harikṛpā Dāsa, The Disappearance of Śrīla Bhaktivinoda Ṭhākura, chapter 4 of the book about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.", "ru": "Харикрипа дас, «Уход Шрилы Бхактивиноды Тхакура», глава 4 книги о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде."},
+  "st18": {"en": "Paramānanda Dāsa Brahmacārī, “Samādhi Observance”, Sajjana-toṣaṇī, volume 18, issue 1, 1915.", "ru": "Парамананда дас Брахмачари, «Церемония самадхи», «Саджджана-тошани», том 18, выпуск 1, 1915 год."},
+  "md-account": {"en": "The account of Kartik Chandra Prabhu and Ramanuja Prabhu, Mahābhāva Dhāma, December 20, 2026.", "ru": "Рассказ Картик Чандры Прабху и Рамануджи Прабху, Махабхава Дхама, 20 декабря 2026 года."},
+  "bvv33": {"en": "Bhaktivinoda-vāṇī-vaibhava, chapter 33, as cited at srimayapurdhama.com.", "ru": "«Бхактивинода-вани-вайбхава», глава 33, по srimayapurdhama.com."},
+  "rai-ramananda": {"en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, Rai Ramananda.", "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада, «Рай Рамананда»."},
+  "gcal": {"en": "The Vaiṣṇava calendar of the GBC, computed for Māyāpur.", "ru": "Вайшнавский календарь Руководящего совета ИСККОН, расчёт для Маяпура."},
+  "btg2009": {"en": "Back to Godhead, Volume 43, Number 2, 2009; the article of Bhakti Vikāśa Swami on the South India tour of 1930.", "ru": "Журнал «Бэк ту Годхед», том 43, номер 2, 2009 год; статья Бхакти Викаши Свами о поездке по Южной Индии в 1930 году."},
+  "cb": {"en": "Śrīla Vṛndāvana dāsa Ṭhākura, Śrī Caitanya-bhāgavata, with the commentary of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.", "ru": "Шрила Вриндаван дас Тхакур, «Шри Чайтанья-бхагавата», с комментарием Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады."},
+  "ggd": {"en": "Śrīla Kavi-karṇapūra, Śrī Gaura-gaṇoddeśa-dīpikā.", "ru": "Шрила Кави Карнапура, «Гаура-ганоддеша-дипика»."},
+  "vsg": {"en": "“Vṛddha Śiva Ghāṭa (Prauḍhā Māyā)”, srimayapurdhama.com, citing Viṣṇupriyā Pallī.", "ru": "«Вриддха Шива Гхат (Праудха Майя)», srimayapurdhama.com, со ссылкой на «Вишнуприя-палли»."}
 }

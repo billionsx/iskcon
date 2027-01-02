@@ -1168,6 +1168,7 @@
             88.36,
             22.57
           ],
+          "place": "place-calcutta",
           "text": {
             "en": "The servant Śrī Bihārī dāsa carries Śrīla Jagannātha dāsa Bābājī Mahārāja on the shoulders into the house Bhakti Bhavan.",
             "ru": "В дом Бхакти Бхаван Шрилу Джаганнатху даса Бабаджи Махараджа приносит на плечах слуга, Шри Бихари дас."
@@ -1192,6 +1193,7 @@
             88.368,
             23.409
           ],
+          "place": "place-kuliya",
           "text": {
             "en": "A paved veranda is built at the bhajana-kuṭīra for Śrīla Jagannātha dāsa Bābājī Mahārāja.",
             "ru": "У бхаджана-кутира строят каменную веранду для Шрилы Джаганнатхи даса Бабаджи Махараджа."
@@ -1231,6 +1233,7 @@
             88.388,
             23.4242
           ],
+          "place": "place-mayapur",
           "text": {
             "en": "The appearance festival of Gaurāṅga Mahāprabhu: the crossing of the Gaṅgā from Navadvīpa and the dance at the place of the appearance.",
             "ru": "Праздник явления Гауранги Махапрабху: переправа через Гангу из Навадвипы и танец на месте явления."
@@ -1345,7 +1348,9 @@
       "vraja"
     ],
     "own": {
-      "line": {"me": "jagannatha"},
+      "line": {
+        "me": "jagannatha"
+      },
       "tab": {
         "en": "Ties",
         "ru": "Связи"
@@ -1491,7 +1496,8 @@
           "ref": {
             "en": "paragraphs 307 to 309, 315, 366, 367 and 375",
             "ru": "абзацы 307–309, 315, 366, 367 и 375"
-          }
+          },
+          "edition": "auto"
         },
         {
           "book": {

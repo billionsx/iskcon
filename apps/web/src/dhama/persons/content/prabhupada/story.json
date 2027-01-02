@@ -1541,7 +1541,15 @@
    "wish"
   ],
   "own": {
-   "line": {"me": "prabhupada", "names": {"disciples": {"en": "The disciples of Śrīla Prabhupāda", "ru": "Ученики Шрилы Прабхупады"}}},
+   "line": {
+    "me": "prabhupada",
+    "names": {
+     "disciples": {
+      "en": "The disciples of Śrīla Prabhupāda",
+      "ru": "Ученики Шрилы Прабхупады"
+     }
+    }
+   },
    "tab": {
     "en": "Ties",
     "ru": "Связи"
@@ -1784,7 +1792,8 @@
      "ref": {
       "en": "New Delhi · December 2, 1975",
       "ru": "Нью-Дели · 2 декабря 1975 года"
-     }
+     },
+     "edition": "sp-letters"
     },
     {
      "book": {

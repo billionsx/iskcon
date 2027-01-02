@@ -105,7 +105,8 @@
      "src": {
       "en": "Harikṛpā Dāsa · The Disappearance of Śrīla Bhaktivinoda Ṭhākura, chapter 4 of the book about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
       "ru": "Харикрипа дас · «Уход Шрилы Бхактивиноды Тхакура», глава 4 книги о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
-     }
+     },
+     "edition": "harikripa"
     },
     {
      "label": {
@@ -119,7 +120,8 @@
      "src": {
       "en": "Paramānanda Dāsa Brahmacārī · Samādhi Observance · Sajjana-toṣaṇī, volume 18, issue 1, 1915",
       "ru": "Парамананда дас Брахмачари · «Церемония самадхи» · «Саджджана-тошани», том 18, выпуск 1, 1915 год"
-     }
+     },
+     "edition": "st18"
     }
    ]
   },
@@ -1956,7 +1958,9 @@
    "any-stage"
   ],
   "own": {
-   "line": {"me": "bhaktivinoda"},
+   "line": {
+    "me": "bhaktivinoda"
+   },
    "tab": {
     "en": "Connections with personalities",
     "ru": "Связи с личностями"
@@ -2553,7 +2557,8 @@
      "ref": {
       "en": "Purī · 1871",
       "ru": "Пури · 1871 год"
-     }
+     },
+     "edition": "bio1916"
     },
     {
      "book": {
@@ -2589,7 +2594,8 @@
      "ref": {
       "en": "Śrī Nagara-kīrtana · Song 1",
       "ru": "Шри Нагара-киртана · песня 1"
-     }
+     },
+     "edition": "songs"
     },
     {
      "book": {
@@ -2607,7 +2613,8 @@
      "ref": {
       "en": "volume 4 · issue 3",
       "ru": "том 4 · выпуск 3"
-     }
+     },
+     "edition": "bvi"
     },
     {
      "book": {
@@ -2679,7 +2686,8 @@
      "ref": {
       "en": "London · 1898 · pages 349–351",
       "ru": "Лондон · 1898 год · страницы 349–351"
-     }
+     },
+     "edition": "bio1916"
     },
     {
      "book": {
@@ -2769,7 +2777,8 @@
      "ref": {
       "en": "chapter 4 of the book about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
       "ru": "глава 4 книги о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
-     }
+     },
+     "edition": "harikripa"
     },
     {
      "book": {
@@ -2787,7 +2796,8 @@
      "ref": {
       "en": "volume 18 · issue 1 · 1915",
       "ru": "том 18 · выпуск 1 · 1915 год"
-     }
+     },
+     "edition": "st18"
     },
     {
      "book": {
@@ -2805,7 +2815,8 @@
      "ref": {
       "en": "volume 1, chapters 20, 30 and 34 · volume 2, chapter 62",
       "ru": "том 1, главы 20, 30 и 34 · том 2, глава 62"
-     }
+     },
+     "edition": "lilamrta"
     }
    ]
   }
