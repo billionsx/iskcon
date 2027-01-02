@@ -228,7 +228,7 @@ function DateSheet({ open, ym, day, maxYm, dots, archiveState, onRetryArchive, o
       <div className="t-kicker2" style={{ color: GOLD }}>Календарь ИСККОН</div>
       <h2 style={{ margin: "5px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title2)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.12, color: "var(--color-label)" }}>Выберите дату</h2>
       <p style={{ margin: "7px 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: 1.5, color: "var(--color-label-2)" }}>
-        Навигация: {MIN_YM.slice(0, 4)}–{maxYm.slice(0, 4)} годы. Точки отмечают загруженные события; отсутствие точки само по себе не подтверждает отсутствие событий.
+        Доступны {MIN_YM.slice(0, 4)}–{maxYm.slice(0, 4)} годы. Дни с событиями отмечены точкой.
       </p>
 
       <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
@@ -851,15 +851,15 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
             <ArchiveRetry onRetry={retryArchive} onKeyboardFocus={() => focusArchiveControl(calendarRoot.current?.querySelector<HTMLElement>('nav[aria-label="Фильтр календаря"] [role="tab"][aria-selected="true"]'))} />
           </div>
         )}
-        {!busy && !monthBusy && !monthErr && !err && coverageReady && !completePeriod && (
+        {!busy && !monthBusy && !monthErr && !err && coverageReady && confirmed && !completePeriod && (
           <p role="status" style={{ margin: "18px 2px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: 1.5, color: "var(--color-label-2)" }}>
-            {chosenCovered ? "Данные выбранного дня подтверждены, полнота месяца — нет." : "Нет подтверждённых данных о полноте календаря за этот период."}
-            {filtered.length > 0 && " Ниже — имеющиеся записи."}
+            {chosenCovered ? "Выбранный день рассчитан, месяц пока рассчитан не целиком." : "Этот период пока рассчитан не целиком."}
+            {filtered.length > 0 && " Ниже то, что уже есть."}
           </p>
         )}
         {!busy && !monthBusy && !monthErr && !err && coverageReady && filtered.length === 0 && (
           <div style={{ padding: "26px 8px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", color: "var(--color-label-3)" }}>
-            {q.trim() || filt !== "all" ? "В имеющихся записях ничего не найдено." : completePeriod ? (route.ym ? "В этом месяце событий нет." : "В подтверждённом периоде предстоящих событий нет.") : "За этот период пока нет записей."}
+            {q.trim() || filt !== "all" ? "Ничего не найдено." : completePeriod ? (route.ym ? "В этом месяце событий нет." : "В подтверждённом периоде предстоящих событий нет.") : "За этот период пока нет записей."}
           </div>
         )}
         {!busy && !monthBusy && months.map(([key, evs]) => {
@@ -891,8 +891,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
         })}
         {live && (
           <p style={{ margin: "18px 2px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", lineHeight: 1.55, color: "var(--color-label-3)" }}>
-            Время параны указано по местному времени города «{loc.ru}». Расчёты — GCal (Гаурабда), официальный движок Календарного комитета GBC. Навигация: {MIN_YM.slice(0, 4)}–{maxYm.slice(0, 4)} годы.
-            {confirmed && ` Подтверждённый период: ${confirmed.from} — ${confirmed.to}.`}
+            Время параны указано по местному времени города «{loc.ru}». Расчёты — GCal (Гаурабда), официальный движок Календарного комитета GBC. Доступны {MIN_YM.slice(0, 4)}–{maxYm.slice(0, 4)} годы.
           </p>
         )}
       </div>

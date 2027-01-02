@@ -61,12 +61,27 @@ export interface ReadingRec {
 
 type Store = Record<string, ReadingRec>;
 
+/** Первый заход после разделения по языкам: прежнее место этого же устройства продолжает работать.
+ *  Старая запись не стирается и профилю не приписывается; берутся только места этой полки на этом языке. */
+function deviceSeed(): Store {
+  const out: Store = {};
+  try {
+    const old = JSON.parse(window.localStorage.getItem(KEY) || "{}") as unknown;
+    if (!old || typeof old !== "object" || Array.isArray(old)) return out;
+    for (const r of Object.values(old as Store)) {
+      const key = r && typeof r.work === "string" && typeof r.href === "string" && r.href.startsWith(BASE + "/") ? recordKey(r.work) : null;
+      if (key) out[key] = { ...r, refPositions: { [readingRefKey(r.ref)]: r.posFrac || 0 } };
+    }
+  } catch { /* прежняя запись нечитаема: начинаем с чистого места */ }
+  return out;
+}
+
 function loadAll(): Store {
   if (typeof window === "undefined") return {};
   try {
     const key = storeKey(); if (!key) return {};
     const raw = window.localStorage.getItem(key);
-    if (!raw) return {};
+    if (!raw) return LIB ? deviceSeed() : {};
     const obj = JSON.parse(raw) as unknown;
     return obj && typeof obj === "object" && (!LIB || !Array.isArray(obj)) ? (obj as Store) : {};
   } catch {

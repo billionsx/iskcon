@@ -4,13 +4,14 @@ import {WORKS,worksAt,worksHtml,workDescription,type Text} from "../../apps/web/
 import explanations from "../../apps/web/src/library/acharya/explanations.ru-en.json";
 
 const expected=WORKS.filter(w=>!w.about?.en||!w.about?.ru), keys=Object.keys(explanations), rows=explanations as Record<string,{en:string;ru:string;scope:string;sources:string[]}>;
-assert.equal(expected.length,303);assert.equal(keys.length,303);assert.deepEqual(new Set(keys),new Set(expected.map(w=>w.id)));
+// 246 песен сборников стоят без пояснения: «песня № 19 в оглавлении» читателю ничего не говорит. Своё пояснение появится по тексту песни.
+const songs=expected.filter(w=>!explanations[w.id as keyof typeof explanations]);assert.equal(expected.length,303);assert.equal(keys.length,57);assert.equal(songs.length,246);assert(keys.every(k=>expected.some(w=>w.id===k)));
 const kinds=new Map<string,number>();for(const id of keys){const x=rows[id];
   assert(x.en.trim()&&x.ru.trim()&&!/[А-Яа-яЁё]/.test(x.en)&&/[А-Яа-яЁё]/.test(x.ru),id);
   assert(x.sources.length>0&&x.sources.every(s=>s.length>0),id);
   kinds.set(x.scope,(kinds.get(x.scope)??0)+1);
 }
-assert.equal(kinds.get("collection"),246);assert.equal(kinds.get("title-and-scripture"),26);
+assert.equal(kinds.get("collection"),undefined);assert.equal(kinds.get("title-and-scripture"),26);
 assert.equal(kinds.get("source"),9);assert.equal(kinds.get("bibliographic"),22);
 const neutral:Text[]=[{prose:["Neutral fixture."],source:{en:"Neutral source",ru:"Нейтральный источник"}},{bn:["Neutral text"],iast:["Neutral reading"],ru:["Нейтральный перевод"],to:{en:{v:["Neutral translation"]}}}];
 let pages=0,checks=0,localeControls=0;
@@ -38,5 +39,5 @@ for(const l of ["hi","bn"] as const)for(const w of expected){
   assert(!worksHtml(p).includes('<p class="about">'),w.id+" unexpected RU/EN note on "+l);
   localeControls++;
 }
-assert.equal(pages,606);assert.equal(checks,1818);assert.equal(localeControls,606);
+assert.equal(pages,114);assert.equal(checks,342);assert.equal(localeControls,606);
 console.log({pages,checks,localeControls});

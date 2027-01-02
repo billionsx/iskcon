@@ -112,8 +112,8 @@ function wirePhotos() {
   if(push){if(first){history.pushState({...history.state,photo:true,openerPhoto:opener?.dataset.photo||p.id,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
   loadMedia(p);
   const g=group(p);$("#ph-caption").textContent=g.place+" · "+g.date;
-  $(".ph-source").href=p.source;$(".ph-source").textContent=g.author+(multi?" · "+u.groupCredit:"")+" ↗︎";
-  $(".ph-journal").textContent=g.showExistingRightsCredit?u.rights:u.journal+" · "+g.indexLine;
+  $(".ph-source").href=p.source;$(".ph-source").textContent=g.author+" ↗︎";
+  $(".ph-journal").textContent=u.rights;
   const original=$(".ph-original");
   original.href="/media/sp-archive/o/"+p.id+".jpg";
   original.textContent=p.id.toUpperCase();

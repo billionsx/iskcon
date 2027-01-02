@@ -24,7 +24,7 @@ async function detail(p,id,place,author,rights){
   let c=await b.newContext({viewport:{width:w,height:844},reducedMotion:'reduce',serviceWorkers:'block'}),p=await c.newPage(),errs=[],external=[],requests=[],release,gate;
   p.on('pageerror',e=>errs.push(e.message));await p.route('**/*',async r=>{let u=r.request().url();if(!u.startsWith(origin)){external.push(u);return r.abort()}requests.push(u);if(gate&&/\/assets\/photos-.*\.js$/.test(u))await gate;return r.continue()});
   const route=(lang==='ru'?'/ru':'')+'/srila-prabhupada/photos';
-  const ny=lang==='ru'?'Нью‑Йорк':'New York',vis=lang==='ru'?'Вишакха':'Visakha',par=lang==='ru'?'Париж':'Paris',mur=lang==='ru'?'Мурали Вадана':'Murali Vadana',journal=lang==='ru'?'Журнал архива · 21':'Scanning journal · 21';
+  const ny=lang==='ru'?'Нью‑Йорк':'New York',vis=lang==='ru'?'Вишакха':'Visakha',par=lang==='ru'?'Париж':'Paris',mur=lang==='ru'?'Мурали Вадана':'Murali Vadana',journal='BBT';
   await p.goto(origin+'/fixture'+route+'#ct08-007');
   await p.waitForFunction(()=>document.querySelector('#ph-address-status').textContent.includes('CT08-007'));assert(!(await p.locator('.ph-dialog').evaluate(x=>x.open)));assert(!requests.some(u=>u.includes('/media/sp-archive/')&&u.includes('ct08-')));
   const input=p.locator('.ph-filter input'),count=p.locator('#ph-count');
