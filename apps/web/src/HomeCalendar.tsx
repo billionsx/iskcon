@@ -29,6 +29,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { HomeSheet } from "./HomeSheet";
 import { api } from "./api";
 import { loadCalendarLocations } from "./calendarLocations";
+import { coverageContains, isCalendarDate, monthCoverageInterval, parseCalendarCoverage, type CalendarCoverage } from "./calendarCoverage";
 import { pushUrl, subscribeNav, rememberNavState } from "./nav";
 import { EventCard, TypeIcon, TYPE_WORD, HERO_TYPES, fmtDay, goEvent, eventTarget, type EventBrief } from "./EventCard";
 import { FilterChips as NavFilterChips } from "./ui/nav4";
@@ -40,8 +41,8 @@ const CAL_CLIENT_VER = "4";
 // волосяная граница + мягкая многослойная тень (карточка парит над белым холстом).
 const fill: React.CSSProperties = { background: "var(--color-bg-2)", borderRadius: 22, border: "0.5px solid var(--color-hairline)", boxShadow: "0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.04)" };
 
-/** Границы данных: архив начинается с 2016-01 (scripts/gcal/generate_past_archive.py),
- *  живой фид кончается в 2028-02 (generate_all_cities.py). Стык без дыры. */
+/** Границы навигации по архиву и живому фиду. Не доказательство покрытия: оно
+ *  приходит независимо от span в поле coverage подтверждённого ряда. */
 const MIN_YM = "2016-01";
 const FALLBACK_MAX_YM = "2028-02";
 const LIVE_FROM_YM = "2026-01";
@@ -82,8 +83,11 @@ function calParams(loc: LocCity): URLSearchParams {
   return params;
 }
 
-const calCache = new Map<string, { events: CalEvent[]; maxYm: string }>();
-async function loadCal(loc: LocCity): Promise<{ events: CalEvent[]; maxYm: string }> {
+type CalendarSlice = { events: CalEvent[]; coverage: CalendarCoverage | null };
+type LiveCalendarSlice = CalendarSlice & { maxYm: string };
+type ScopedCoverage = { key: string; range: CalendarCoverage | null };
+const calCache = new Map<string, LiveCalendarSlice>();
+async function loadCal(loc: LocCity): Promise<LiveCalendarSlice> {
   const hit = calCache.get(loc.key);
   if (hit) return hit;
   try {
@@ -94,7 +98,7 @@ async function loadCal(loc: LocCity): Promise<{ events: CalEvent[]; maxYm: strin
       const j = await r.json();
       const evs = (j.events || []) as CalEvent[];
       if (evs.length > 50) {
-        const out = { events: evs, maxYm: (j.span?.to || "").slice(0, 7) || FALLBACK_MAX_YM };
+        const out = { events: evs, maxYm: (j.span?.to || "").slice(0, 7) || FALLBACK_MAX_YM, coverage: parseCalendarCoverage(j.coverage) };
         calCache.set(loc.key, out);
         return out;
       }
@@ -106,8 +110,8 @@ async function loadCal(loc: LocCity): Promise<{ events: CalEvent[]; maxYm: strin
 /* Архив прошлого — отдельный ленивый запрос: 10 лет это ~2300 событий, и платить
  * за них на КАЖДОМ открытии календаря (где нужен всего лишь ближайший экадаши)
  * незачем. Тянем ровно тогда, когда человек ушёл в месяц до 2026-го. */
-const pastCache = new Map<string, CalEvent[]>();
-async function loadPast(loc: LocCity): Promise<CalEvent[]> {
+const pastCache = new Map<string, CalendarSlice>();
+async function loadPast(loc: LocCity): Promise<CalendarSlice> {
   const hit = pastCache.get(loc.key);
   if (hit) return hit;
   const r = await fetch("/api/calendar?past=1&cv=" + CAL_CLIENT_VER + "&" + calParams(loc).toString(), { cache: "no-store" });
@@ -115,8 +119,9 @@ async function loadPast(loc: LocCity): Promise<CalEvent[]> {
   const j = await r.json();
   const evs = (j.events || []) as CalEvent[];
   if (evs.length < 50) throw new Error("archive empty");
-  pastCache.set(loc.key, evs);
-  return evs;
+  const out = { events: evs, coverage: parseCalendarCoverage(j.coverage) };
+  pastCache.set(loc.key, out);
+  return out;
 }
 
 
@@ -209,7 +214,7 @@ function DateSheet({ open, ym, day, maxYm, dots, loading, onPreview, onPick, onU
       <div className="t-kicker2" style={{ color: GOLD }}>Календарь ИСККОН</div>
       <h2 style={{ margin: "5px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title2)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.12, color: "var(--color-label)" }}>Выберите дату</h2>
       <p style={{ margin: "7px 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: 1.5, color: "var(--color-label-2)" }}>
-        Доступны {MIN_YM.slice(0, 4)}–{maxYm.slice(0, 4)} годы. Дни с событиями отмечены точкой.
+        Навигация: {MIN_YM.slice(0, 4)}–{maxYm.slice(0, 4)} годы. Точки отмечают загруженные события; отсутствие точки само по себе не подтверждает отсутствие событий.
       </p>
 
       <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
@@ -417,6 +422,8 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   const restoredPath = useRef(initialReturn?.path ?? null);
   const eventRefs = useRef(new Map<string, HTMLElement>());
   const [live, setLive] = useState<CalEvent[] | null>(null);
+  const [liveCoverage, setLiveCoverage] = useState<ScopedCoverage | null>(null);
+  const [pastCoverage, setPastCoverage] = useState<ScopedCoverage | null>(null);
   const [maxYm, setMaxYm] = useState<string>(FALLBACK_MAX_YM);
   const [err, setErr] = useState(false);
   const [past, setPast] = useState<CalEvent[] | null>(null);
@@ -472,7 +479,8 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   useEffect(() => {
     const g = ++gen.current;
     setLive(null); setErr(false); setPast(null); setPastState("idle");
-    loadCal(loc).then((d) => { if (gen.current === g) { setLive(d.events); setMaxYm(d.maxYm); } })
+    setLiveCoverage(null); setPastCoverage(null);
+    loadCal(loc).then((d) => { if (gen.current === g) { setLive(d.events); setMaxYm(d.maxYm); setLiveCoverage({ key: loc.key, range: d.coverage }); } })
       .catch(() => { if (gen.current === g) setErr(true); });
     try { localStorage.setItem(LS_KEY, JSON.stringify(loc)); } catch { /* noop */ }
   }, [loc]);
@@ -499,11 +507,18 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
     const g = gen.current;
     setPastState("busy");
     loadPast(loc)
-      .then((evs) => { if (gen.current === g) { setPast(evs); setPastState("idle"); } })
+      .then((d) => { if (gen.current === g) { setPast(d.events); setPastCoverage({ key: loc.key, range: d.coverage }); setPastState("idle"); } })
       .catch(() => { if (gen.current === g) setPastState("err"); });
   }, [needPast, past, pastState, loc]);
 
   const today = todayISO();
+  // Coverage is tied to the returned city/slice, not to the old state during a switch.
+  const selectedScope = route.ym && route.ym < LIVE_FROM_YM ? pastCoverage : liveCoverage;
+  const confirmed = selectedScope?.key === loc.key ? selectedScope.range : null;
+  const period = route.ym ? monthCoverageInterval(route.ym) : confirmed && { from: today, to: confirmed.to };
+  const coverageReady = !route.ym || route.ym >= LIVE_FROM_YM || !!past;
+  const completePeriod = coverageContains(confirmed, period) && (!route.day || isCalendarDate(route.day));
+  const chosenCovered = isCalendarDate(route.day) && coverageContains(confirmed, { from: route.day, to: route.day });
   const all = useMemo(() => [...(past || []), ...(live || [])], [past, live]);
 
   const upcoming = useMemo(() => (live || []).filter((e) => e.date >= today), [live, today]);
@@ -775,9 +790,15 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
             Архив за {navLabel.toLowerCase()} для города «{loc.ru}» сейчас недоступен.
           </div>
         )}
-        {!busy && !monthBusy && !monthErr && !err && filtered.length === 0 && (
+        {!busy && !monthBusy && !monthErr && !err && coverageReady && !completePeriod && (
+          <p role="status" style={{ margin: "18px 2px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: 1.5, color: "var(--color-label-2)" }}>
+            {chosenCovered ? "Данные выбранного дня подтверждены, полнота месяца — нет." : "Нет подтверждённых данных о полноте календаря за этот период."}
+            {filtered.length > 0 && " Ниже — имеющиеся записи."}
+          </p>
+        )}
+        {!busy && !monthBusy && !monthErr && !err && coverageReady && filtered.length === 0 && (
           <div style={{ padding: "26px 8px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", color: "var(--color-label-3)" }}>
-            {q.trim() ? "Ничего не найдено." : "В этом месяце событий нет."}
+            {q.trim() || filt !== "all" ? "В имеющихся записях ничего не найдено." : completePeriod ? (route.ym ? "В этом месяце событий нет." : "В подтверждённом периоде предстоящих событий нет.") : "За этот период пока нет записей."}
           </div>
         )}
         {!busy && !monthBusy && months.map(([key, evs]) => {
@@ -809,7 +830,8 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
         })}
         {live && (
           <p style={{ margin: "18px 2px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", lineHeight: 1.55, color: "var(--color-label-3)" }}>
-            Время параны указано по местному времени города «{loc.ru}». Расчёты — GCal (Гаурабда), официальный движок Календарного комитета GBC. Доступны {MIN_YM.slice(0, 4)}–{maxYm.slice(0, 4)} годы.
+            Время параны указано по местному времени города «{loc.ru}». Расчёты — GCal (Гаурабда), официальный движок Календарного комитета GBC. Навигация: {MIN_YM.slice(0, 4)}–{maxYm.slice(0, 4)} годы.
+            {confirmed && ` Подтверждённый период: ${confirmed.from} — ${confirmed.to}.`}
           </p>
         )}
       </div>
