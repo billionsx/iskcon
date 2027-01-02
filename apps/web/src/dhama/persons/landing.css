@@ -151,10 +151,10 @@
 .pl-river { fill: none; stroke: rgb(86, 124, 168); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .pl-route { fill: none; stroke: var(--gold); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; }
 :is(.pl-map, .pl-chart) circle { fill: var(--ink); }
-.pl-pin { position: absolute; transform: translate(var(--pin-x, 14px), var(--pin-y, -50%)); width: max-content; max-width: 9em; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-shadow: 0 1px 10px #000; }
+.pl-pin { position: absolute; transform: translate(var(--pin-x, 14px), var(--pin-y, -50%)); width: max-content; max-width: 9em; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-shadow: 0 0 2px #000, 0 0 3px #000, 0 0 4px #000, 0 0 10px #000; }   /* имя места читается поверх реки и пути: обводка цветом карты, как на картах Apple */
 .pl-pin.left { --pin-x: calc(-100% - 14px); text-align: right; }
 .pl-pin.up { --pin-y: -100%; } .pl-pin.down { --pin-y: 0%; }   /* две точки рядом (Навадвипа и Калькутта на карте страны): подпись северной стоит выше точки, южной ниже */
-@media (min-width: 735px) { .pl-map { aspect-ratio: var(--ar); max-width: 1260px; margin: var(--sp-content) auto 0; } .pl-pin { width: auto; white-space: nowrap; } .pl-map svg { -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); } }
+@media (min-width: 735px) { .pl-map { aspect-ratio: var(--ar); max-width: 1260px; margin: var(--sp-content) auto 0; } .pl-pin { max-width: none; white-space: nowrap; } .pl-map svg { -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .pl-map { view-timeline: --pl-map; }
   .pl-map .pl-route { animation: pl-draw linear both; animation-timeline: --pl-map; animation-range: entry 70% cover 55%; }
