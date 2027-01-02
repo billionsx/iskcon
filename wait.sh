@@ -1,0 +1,1 @@
+S=$(gh api 'repos/billionsx/iskcon/actions/runs?branch=claude/tovp-look&per_page=1' --jq '.workflow_runs[0]|.id,.status'|xargs); N=$(gh api repos/billionsx/iskcon/actions/runs/${S%% *}/jobs --jq '[.jobs[]|select(.status=="completed")]|length'); echo "$S готово $N"; [ "$N" -ge 4 ] && /home/claude/look/get.sh 2>&1 | grep -E "^[0-3] |шире|НАЖ|ОШИБ"
