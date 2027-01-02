@@ -1,7 +1,7 @@
 /**
  * Сводка связей всего сайта: что есть на сайте и как одно связано с другим. Закон: docs/dhama/svyazi.md.
  *
- * Читает то, что уже есть (файлы сайта и снимок открытых таблиц базы, base.json.gz), и приводит сущности и связи к одному виду. Источники не меняет.
+ * Читает то, что уже есть (файлы сайта и снимок открытых таблиц базы, base.*.json.gz), и приводит сущности и связи к одному виду. Источники не меняет.
  * Одна сущность из нескольких источников сходится к одному ключу. Закрытое не входит: о составе Махабхава Дхамы говорит только открытый список
  * original-extras.json, личностей, чьё место ещё готовится, нет уже в снимке. Указатель для поиска из сводки делает pack.ts.
  */
@@ -24,7 +24,7 @@ type P2 = { en: string; ru: string };
 /** web — папка apps/web. */
 export function collect(web: string): Graph {
 const ROOT = path(web, "../.."), WEB = web, D = path(WEB, "src/dhama"), HERE = path(D, "graph");
-const json = <T = any>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T, BASE = JSON.parse(gunzipSync(readFileSync(path(HERE, "base.json.gz"))).toString("utf8")) as Record<string, any[]>, db = <T = any>(t: string): T[] => BASE[t] as T[];
+const json = <T = any>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T, BASE = Object.assign({}, ...["registry", "places", "media"].map((n) => JSON.parse(gunzipSync(readFileSync(path(HERE, `base.${n}.json.gz`))).toString("utf8")))) as Record<string, any[]>, db = <T = any>(t: string): T[] => BASE[t] as T[];
 
 const nodes = new Map<string, Entry>(), edges = new Map<string, Edge>(), alias = new Map<string, string>(), lost = new Map<string, number>();
 const real = (k: string): string => { let n = 0; while (alias.has(k) && n++ < 5) k = alias.get(k)!; return k; };
@@ -307,7 +307,7 @@ for (const h of HEADS as any[]) {
   for (const b of story) {
     if (!b.id || b.id === "hero" || b.id === "tabs" || b.hidden) continue;
     const words = (l: "en" | "ru") => [...strings(b, l), ...(b.source && src[b.source] ? strings(src[b.source], l) : [])].map((x) => x.replace(/\n/g, " ").trim()).filter((x) => !/^(Где сказано|Where it is said|Источники?|Sources?|Читать( дальше)?|Read( more)?|Подробнее|Learn more)\.?$/i.test(x)), ru = words("ru"), en = words("en"); if (ru.join(" ").length < 60) continue;
-    const t = b.chapter ?? b.title, title = (l: "en" | "ru") => cut((t?.[l] ?? (l === "ru" ? ru : en)[0] ?? "").replace(/\n/g, " "), 110);
+    const t = b.title ?? b.chapter, title = (l: "en" | "ru") => cut((t?.[l] ?? (l === "ru" ? ru : en)[0] ?? "").replace(/\n/g, " "), 110);
     const k = put({ key: `text:${h.id}-${b.id}`, kind: "text", type: "chapter", ru: title("ru"), en: title("en"), lineRu: h.short?.ru ?? h.name.ru, lineEn: h.short?.en ?? h.name.en, textRu: [...new Set(ru)].map(dot).join(" "), textEn: [...new Set(en)].map(dot).join(" "), href: `/${h.slug}#${b.id}`, rank: 48, src: `persons/${h.id}` });
     tie(k, "about", per, `persons/${h.id}`, { sure: "primary" });
   }

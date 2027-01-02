@@ -1,5 +1,5 @@
 name: search-check
-# Поиск и связи (src/dhama/graph, src/dhama/search): гейты, типы, сборка, ответы воркера, снимки в движке Safari на iPhone, iPad и MacBook. Ничего не публикует и в базу не ходит.
+# Поиск и связи (src/dhama/graph, src/dhama/find): гейты, типы, сборка, ответы воркера, снимки в движке Safari на iPhone, iPad и MacBook. Ничего не публикует и в базу не ходит.
 on:
   workflow_dispatch:
   push: { branches: ['claude/svyazi-**'] }
@@ -19,7 +19,7 @@ jobs:
         run: |
           { for f in laws-lint dhama/standard-lint dhama/space-lint surface-lint css-vars-lint voice-lint conflict-lint tsc-gate; do python3 tools/$f.py > /tmp/o.txt 2>&1; c=$?; echo "== $f: $c"; [ $c = 0 ] || tail -25 /tmp/o.txt; done
             for f in tools/dhama/site_links.cjs tools/dhama/two_langs.cjs tools/seo/text.test.cjs; do node $f > /tmp/o.txt 2>&1; c=$?; echo "== $f: $c"; tail -3 /tmp/o.txt; done
-            cd apps/web; bunx tsc --noEmit -p . 2>/dev/null | grep -E "dhama/graph|dhama/search|worker.ts|vite.config" | grep -v "TS2591\|ImportMeta" | head -30; } 2>&1 | tee /tmp/r/gates.txt
+            cd apps/web; bunx tsc --noEmit -p . 2>/dev/null | grep -E "dhama/graph|dhama/find|dhama/search|worker.ts|vite.config" | grep -v "TS2591\|ImportMeta" | head -30; } 2>&1 | tee /tmp/r/gates.txt
       - name: Сборка и воркер
         run: |
           cd apps/web; { set -o pipefail; bun run build 2>&1 | tail -12 || exit 1; du -sh dist/find; mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)

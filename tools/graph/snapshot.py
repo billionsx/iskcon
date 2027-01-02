@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Снимок открытых таблиц базы для сводки связей: python3 tools/graph/snapshot.py apps/web/src/dhama/graph/base.json.gz. Базу только читает.
+"""Снимок открытых таблиц базы для сводки связей: python3 tools/graph/snapshot.py apps/web/src/dhama/graph. Базу только читает.
 
 Сборка сайта берёт личности, святые места, центры, молитвы, записи и рецепты прежней базы из этого файла (sources.ts). Обновляет его graph-probe.yml."""
 import gzip, json, sys
@@ -37,5 +37,8 @@ def one(t):
 with ThreadPoolExecutor(6) as p:
     for line in p.map(one, TABLES):
         print(line)
-out.write_bytes(gzip.compress(json.dumps({k: snap[k] for k in sorted(snap)}, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
-print(out, out.stat().st_size // 1024, "КБ")
+PARTS = {"registry": ("entit",), "places": ("tirtha", "dhamas", "centers", "recipe", "content"), "media": ("kirtan", "katha", "prayers")}
+for name, starts in PARTS.items():
+    f = out / f"base.{name}.json.gz"
+    f.write_bytes(gzip.compress(json.dumps({k: snap[k] for k in sorted(snap) if k.startswith(starts)}, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
+    print(f, f.stat().st_size // 1024, "КБ")

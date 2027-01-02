@@ -38,7 +38,7 @@ import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
 import { sClassAt, bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
-import { searchAt } from "./src/dhama/search/address";
+import { searchAt } from "./src/dhama/find/address";
 import { findApi, Index } from "./src/dhama/graph/find";
 import { findBooks } from "./src/dhama/graph/books";
 import { photosAt } from "./src/dhama/archive/photos/address";
@@ -4032,7 +4032,7 @@ export default {
     /* УЧЕНИКИ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/disciples): /disciples и /ru/disciples, готовая страница на языке адреса. */
     /* ХРОНОЛОГИЯ ПАРАМПАРЫ (src/dhama/chrono): /parampara-chronology на 14 вариантах языков, так же готовой страницей. */
     /* ФОТОАРХИВ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/archive/photos): /srila-prabhupada/photos, так же готовой страницей. */
-    /* ПОИСК ПО ВСЕМУ САЙТУ (src/dhama/search): /search и /ru/search, так же готовой страницей. Данные: /api/find…, указатель вышел вместе с сайтом. */
+    /* ПОИСК ПО ВСЕМУ САЙТУ (src/dhama/find): /search и /ru/search, так же готовой страницей. Данные: /api/find…, указатель вышел вместе с сайтом. */
     const dl = disciplesAt(url.pathname) ?? searchAt(url.pathname) ?? chronoAt(url.pathname) ?? photosAt(url.pathname);
     if (dl?.move) return Response.redirect(url.origin + dl.move + url.search, dl.temp ? 302 : 301);
     if (dl?.page) {

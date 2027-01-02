@@ -24,9 +24,10 @@
 
   /* ── находка ── */
   const lit = (t, m) => { if (!m?.length) return esc(t); let o = "", p = 0; for (const [a, b] of m) { if (a < p) continue; o += esc(t.slice(p, a)) + "<mark>" + esc(t.slice(a, b)) + "</mark>"; p = b; } return o + esc(t.slice(p)); };
+  const date = (d) => { const [y, m, k] = d.split("-").map(Number); return m ? new Date(Date.UTC(y, m - 1, k || 1)).toLocaleDateString(ru ? "ru-RU" : "en-US", { timeZone: "UTC", year: "numeric", month: "long", ...(k ? { day: "numeric" } : {}) }).replace(/ г\.$/, " года") : String(y); };
   const row = (h, kind) => {
-    const go = h.href && DIRECT.has(h.kind), sub = [kind && W.kinds[h.kind], h.note, h.s].filter(Boolean).join(" · ");
-    return `<li><a class="go" href="${go ? esc(h.href) : "#" + esc(h.k)}"><span class="tx"><b>${lit(h.t, h.tm)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}${h.x ? `<span class="x">${lit(h.x, h.xm)}</span>` : ""}</span>${h.img ? `<img src="${esc(h.img)}" alt="" loading="lazy" decoding="async">` : ""}</a>${go ? `<a class="ties" href="#${esc(h.k)}" aria-label="${esc(U.ties + ": " + h.t)}">${W.icon.ties}</a>` : ""}</li>`;
+    const go = h.href && DIRECT.has(h.kind), sub = [kind && esc(W.kinds[h.kind]), h.note && esc(/^\d{4}(-\d\d){0,2}$/.test(h.note) ? date(h.note) : h.note), h.s && lit(h.s, h.sm)].filter(Boolean).join(" · ");
+    return `<li><a class="go" href="${go ? esc(h.href) : "#" + esc(h.k)}"><span class="tx"><b>${lit(h.t, h.tm)}</b>${sub ? `<span>${sub}</span>` : ""}${h.x ? `<span class="x">${lit(h.x, h.xm)}</span>` : ""}</span>${h.img ? `<img src="${esc(h.img)}" alt="" loading="lazy" decoding="async">` : ""}</a>${go ? `<a class="ties" href="#${esc(h.k)}" aria-label="${esc(U.ties + ": " + h.t)}">${W.icon.ties}</a>` : ""}</li>`;
   };
   const shot = (h) => `<li><a href="#${esc(h.k)}" aria-label="${esc([h.t, h.s].filter(Boolean).join(". "))}"><img src="${esc(h.img)}" alt="" loading="lazy" decoding="async"></a></li>`;
   const spot = (h) => `<li><a class="go" href="${esc(h.href)}"><span class="tx"><b>${esc(h.t)}</b>${h.s ? `<span>${esc(h.s)}</span>` : ""}<span class="x">${lit(h.x, h.xm)}</span></span></a></li>`;
@@ -50,7 +51,7 @@
 
   /* ── находки ── */
   let last = null, lastBooks = null;
-  const best = (h) => `<article class="best" data-best="${esc(h.k)}"><a class="best-go" href="${h.href && DIRECT.has(h.kind) ? esc(h.href) : "#" + esc(h.k)}">${h.img ? `<img src="${esc(h.img)}" alt="">` : ""}<span class="tx"><i>${esc(W.kinds[h.kind])}</i><b>${esc(h.t)}</b>${h.s ? `<span>${esc(h.s)}</span>` : ""}</span></a><ul class="links"></ul></article>`;
+  const best = (h) => `<article class="best" data-best="${esc(h.k)}"><a class="best-go" href="${h.href && DIRECT.has(h.kind) ? esc(h.href) : "#" + esc(h.k)}">${h.img ? `<img src="${esc(h.img)}" alt="">` : ""}<span class="tx"><i>${esc(W.kinds[h.kind])}</i><b>${esc(h.t)}</b></span>${h.s ? `<span>${esc(h.s)}</span>` : ""}</a><ul class="links"></ul></article>`;
   const filterLink = (k, kind, g) => urlOf({ [kind === "place" ? "at" : "who"]: k, tab: g.tab });
   const ties = async (h) => { const at = out.querySelector(".best .links"); try { const c = await load("/card", { k: h.k }); if (!at?.isConnected || c.missing) return; at.innerHTML = c.groups.filter((g) => g.tab && g.n > 1).sort((a, b) => b.n - a.n).slice(0, 7).map((g) => `<li><a href="${esc(filterLink(h.k, h.kind, g))}">${esc(g.t)} <span>${num(g.n)}</span></a></li>`).join("") + `<li><a href="#${esc(h.k)}">${esc(U.ties)}</a></li>`; } catch { /* карточка остаётся без ссылок */ } };
   const section = (tab, n, hits, skipFirst) => { const v = skipFirst ? hits.slice(1) : hits; return v.length ? `<section data-s="${tab}"><header><h2>${esc(nameOf(tab))}</h2>${n > hits.length ? `<a href="${esc(urlOf({ ...S, tab, sort: "" }))}">${esc(U.seeAll)} ${num(n)}</a>` : ""}</header>${list(tab, v)}</section>` : ""; };

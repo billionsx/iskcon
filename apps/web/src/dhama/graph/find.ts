@@ -14,7 +14,7 @@ export type L = "en" | "ru";
 export type Load = (file: string) => Promise<ArrayBuffer | null>;
 interface Row { id: number; key: string; kind: Kind; type?: string; ru: string; en: string; lineRu?: string; lineEn?: string; href?: string; img?: string; date?: string; to?: string; lat?: number; lng?: number; flags: number; sure?: string; /** Другие имена без титулов. */ names?: string[] }
 type Mark = [number, number];
-export interface Hit { k: string; kind: Kind; type?: string; t: string; s?: string; x?: string; tm?: Mark[]; xm?: Mark[]; href?: string; img?: string; d?: string; dhama?: 1; note?: string }
+export interface Hit { k: string; kind: Kind; type?: string; t: string; s?: string; x?: string; tm?: Mark[]; xm?: Mark[]; sm?: Mark[]; href?: string; img?: string; d?: string; dhama?: 1; note?: string }
 
 /** Адрес находки на языке читателя. Страница только на русском английскому читателю не предлагается. */
 const link = (r: Row, l: L) => (!r.href ? undefined : r.flags & 2 ? (l === "ru" ? r.href : undefined) : l === "ru" && r.href.startsWith("/") ? (r.href === "/" ? "/ru" : "/ru" + r.href) : r.href);
@@ -116,7 +116,7 @@ export async function find(x: Index, a: Ask) {
   const want = new Set(list.flatMap((t) => t.forms)), starts = list.length ? list[list.length - 1].forms : [];
   if (want.size) {
     const text = await x.text(shown.filter((i) => rows.get(i)!.flags & 4), l);
-    for (const [i, h] of hits) { const tm = marks(h.t, want, starts); if (tm.length) h.tm = tm; const t = text.get(i), v = t && snip(t, want, starts); if (v && (!tm.length || tm.length < list.length) && (h.kind !== "person" || !tm.length)) { h.x = v.x; h.xm = v.xm; } }
+    for (const [i, h] of hits) { const tm = marks(h.t, want, starts); if (tm.length) h.tm = tm; const t = text.get(i), v = t && snip(t, want, starts); if (h.s && !tm.length) { const sm = marks(h.s, want, starts); if (sm.length) { h.sm = sm; continue; } } if (v && (!tm.length || tm.length < list.length) && (h.kind !== "person" || !tm.length)) { h.x = v.x; h.xm = v.xm; } }
   }
   /* Уточнения: какие места, личности и годы стоят у найденного. */
   let places: [string, string, number][] = [], people: [string, string, number][] = [], years: [number, number][] = [];
