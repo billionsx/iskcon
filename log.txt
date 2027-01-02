@@ -1,0 +1,19 @@
+  окно place-puri: 93…664 из 664
+  просмотр снимка: снимок 390×329, сведения 0·232·390·664
+
+══ /jayapataka-swami-maharaja 390 · экранов 74.9 · находок 13 · 91 с
+  слова на словах: 11
+    b-pl-end > pl-eye ×1 | In Mahābhāva Dhāma + July 1968
+    b-pl-end > B ×2 | Jayapatākā Svāmī Mahārāja is manifested in Mah + Montreal
+    b-jp-years > A ×10 | First initiation from Śrīla Prabhupāda, the na + The day of appearance in 2027
+    b-pl-end > pl-note ×1 | Kāmadā Ekādaśī, the eleventh day of the bright + New York
+    b-pl-books > H2 ×2 | Sources + September 9, 1970
+    b-pl-books > pl-ept ×5 | The day‑by‑day timeline since 1949, lectures,  + Śrī Māyāpur
+    b-jp-years > TIME ×3 | February 29, 1972 + Letters of
+    b-pl-books > H3 ×2 | Conversations and recordings of + Letter of Śrīla Prabhupāda: the responsibility
+    b-pl-books > SPAN ×2 | Bhaktivedanta VedaBase, transcripts + Navadvīpa
+    b-pl-books > pl-nm ×1 | Śrīla Prabhupāda, + Śrīla Prabhupāda gives Jayapatākā Mahārāja all
+    b-jp-years > jp-pl ×1 | Vṛndāvana + tovp.org
+  мала для пальца: 2
+    b-pl-pranama > pl-src-go.pl-place ×1 | 341x16 Vyāsa‑pūjā book, 2025
+    b-jp-years > jp-pl ×12 | 71x25 Montreal
