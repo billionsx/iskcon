@@ -72,36 +72,106 @@
     if (clearButton) clearButton.hidden = !field.value;
     return [n, q.length > 0];
   };
-  // Состояние только у текущей записи истории: не меняем URL, не создаём запись и не храним запросы глобально.
-  let returnLink = null;
-  document.querySelector(".works").addEventListener("click", e => {
-    const a = e.target.closest(".list li a");
-    returnLink = a && e.detail === 0 && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey
-      && a.origin === location.origin && (!a.target || a.target === "_self") && !a.hasAttribute("download")
-      ? a : null;
-  });
-  const restoreFocus = marker => {
-    if (!marker || typeof marker.href !== "string" || typeof marker.group !== "string") return;
-    if (document.activeElement !== document.body && document.activeElement !== document.documentElement) return;
+  // History state stays authoritative; the cold cross-document reader Back can lose it in WebKit.
+  const earlyReturn = language === "ru" || language === "en";
+  let returnLink = null, returnRow = null, clickedSaved = false;
+  const rowMarker = a => a ? { group: key(a.closest("details")), href: a.getAttribute("href") } : null;
+  const resolveRow = marker => {
+    if (!marker || typeof marker.href !== "string" || typeof marker.group !== "string") return null;
     const g = groups.find(g => key(g) === marker.group && g.open && !g.hidden);
-    const a = g && [...g.querySelectorAll("li:not([hidden]) a")].find(a => a.getAttribute("href") === marker.href);
-    a?.focus({ preventScroll: true });
+    const hits = g && [...g.querySelectorAll("li:not([hidden]) a")].filter(a => a.getAttribute("href") === marker.href);
+    return hits?.length === 1 ? hits[0] : null;
+  };
+  const restoreFocus = marker => {
+    if (document.activeElement !== document.body && document.activeElement !== document.documentElement) return;
+    resolveRow(marker)?.focus({ preventScroll: true });
+  };
+  const snapshot = () => {
+    const marker = rowMarker(returnRow);
+    const place = !earlyReturn ? undefined : marker ? { ...marker, top: returnRow.getBoundingClientRect().top, y: window.scrollY } : { y: window.scrollY };
+    return { value: field.value, open: opened(), before, place, focus: returnLink === document.activeElement ? rowMarker(returnLink) : null };
   };
   const save = () => { try {
-    const s = history.state; if (s !== null && (typeof s !== "object" || Array.isArray(s))) return;
-    history.replaceState({ ...s, worksIndexSearch: { value: field.value, open: opened(), before, focus: returnLink === document.activeElement && returnLink ? { group: key(returnLink.closest("details")), href: returnLink.getAttribute("href") } : null } }, "");
-  } catch {} };
-  const restore = () => {
-    const s = history.state?.worksIndexSearch;
-    if (s && typeof s.value === "string" && list(s.open) && (s.before === null || list(s.before))) {
+    const s = history.state; if (s !== null && (typeof s !== "object" || Array.isArray(s))) return false;
+    history.replaceState({ ...s, worksIndexSearch: snapshot() }, "");
+    return true;
+  } catch { return false; } };
+  // A real native jump into the reading app loses the outgoing history state on cold Back.
+  // The one-shot reserve is scoped to this tab, this exact index and one forward entry.
+  // No URL change, localStorage, shared storage or query persistence on ordinary entry.
+  const reserveKey = "mah:works-reader-return:v1", source = () => location.pathname + location.search + location.hash;
+  const discardReserve = () => { try { sessionStorage.removeItem(reserveKey); } catch {} };
+  const isReader = p => /^\/(?:ru\/)?acharya-books\/(?!works(?:\/|$))[^/?#]+\/\d+(?:\/\d+)?$/.test(p)
+    && p.startsWith(language === "ru" ? "/ru/acharya-books/" : "/acharya-books/");
+  const validState = s => !!s && typeof s.value === "string" && list(s.open) && (s.before === null || list(s.before));
+  let resumed = null;
+  const prepareReserve = a => {
+    discardReserve();
+    if (!earlyReturn || !/^\/(?:ru\/)?acharya-books\/works$/.test(location.pathname) || !isReader(a.pathname)
+      || a.search || a.hash || !field.value.trim() || field.value.length > 256 || !plain(field.value)) return;
+    const reserve={version:1,source:source(),language,destination:a.pathname,expected:history.length+1,expires:Date.now()+30*60*1000,memory:snapshot()};
+    try {sessionStorage.setItem(reserveKey,JSON.stringify(reserve));}catch{}
+  };
+  const takeReserve = back => {
+    try {
+      const raw=sessionStorage.getItem(reserveKey);sessionStorage.removeItem(reserveKey);
+      if(!back || !raw || raw.length>32000) return null;
+      const r=JSON.parse(raw),m=r?.memory;
+      if(r?.version!==1||r.source!==source()||r.language!==language||r.expected!==history.length||
+        !Number.isFinite(r.expires)||r.expires<Date.now()||r.expires>Date.now()+30*60*1000||!isReader(r.destination)||
+        !validState(m)||!m.value.trim()||m.value.length>256||(field.value&&field.value!==m.value)||
+        m.place?.href!==r.destination||typeof m.place?.group!=="string"||!Number.isFinite(m.place.y)||!Number.isFinite(m.place.top)) return null;
+      const keys=new Set(groups.map(key));if(!m.open.every(k=>keys.has(k))||m.before!==null&&!m.before.every(k=>keys.has(k)))return null;
+      const owner=groups.find(g=>key(g)===m.place.group),hits=owner&&[...owner.querySelectorAll("li a")].filter(a=>a.getAttribute("href")===r.destination);
+      if(hits?.length!==1||!m.open.includes(m.place.group))return null;
+      const indexed=rows.find(([el])=>el.contains(hits[0]))?.[1];
+      if(!indexed||!plain(m.value).split(" ").filter(Boolean).every(word=>indexed.includes(word)))return null;
+      if(m.focus&&(m.focus.href!==m.place.href||m.focus.group!==m.place.group))return null;
+      return m;
+    } catch {return null;}
+  };
+  document.querySelector(".works").addEventListener("click", e => {
+    const a = e.target.closest(".list li a");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey
+      || a.origin !== location.origin || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    returnRow = a;
+    returnLink = e.detail === 0 && a === document.activeElement ? a : null;
+    // Safari may deny history writes in pagehide when crossing to the library shell.
+    // Commit to the *outgoing* history entry while its link still has the user gesture.
+    if (earlyReturn) { clickedSaved = save(); prepareReserve(a); }
+  });
+  let restoredPlace = false;
+  const restorePlace = marker => {
+    if (restoredPlace || !marker || !Number.isFinite(marker.y)) return;
+    restoredPlace = true;
+    let cancelled = false;
+    const cancel = () => { cancelled = true; };
+    const types = ["wheel", "touchstart", "pointerdown", "keydown"];
+    for (const t of types) window.addEventListener(t, cancel, { capture: true, once: true });
+    requestAnimationFrame(() => {
+      for (const t of types) window.removeEventListener(t, cancel, true);
+      if (cancelled) return;
+      const row = resolveRow(marker);
+      const y = row && Number.isFinite(marker.top) ? window.scrollY + row.getBoundingClientRect().top - marker.top : marker.y;
+      if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+    });
+  };
+  const restore = back => {
+    let s = history.state?.worksIndexSearch;
+    if(validState(s)) { if(earlyReturn) discardReserve(); }
+    else if(earlyReturn) { s=resumed??takeReserve(back); if(s) {resumed=s;try {history.replaceState({...history.state,worksIndexSearch:s},"");}catch{}} }
+    if (validState(s)) {
       field.value = s.value; before = s.before; run(s.open);
-      if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") restoreFocus(s.focus);
+      if (back) { restoreFocus(s.focus); if (earlyReturn) restorePlace(s.place); }
     } else if (field.value) run();
   };
-  field.addEventListener("input", () => announce(...run()));
-  window.addEventListener("pagehide", () => { clearTimeout(announceTimer); save(); });
-  window.addEventListener("pageshow", e => { if (!e.persisted) restore(); else restoreFocus(history.state?.worksIndexSearch?.focus); returnLink = null; });
-  restore();
+  field.addEventListener("input", () => { returnLink = returnRow = null; clickedSaved = false; resumed=null; if(earlyReturn)discardReserve();announce(...run()); });
+  window.addEventListener("pagehide", () => { clearTimeout(announceTimer); if (!clickedSaved) save(); restoredPlace = false; });
+  window.addEventListener("pageshow", e => {
+    const back = e.persisted || performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+    restore(back); returnLink = returnRow = null; clickedSaved = false; reserve=resumed=null;
+  });
+  restore(performance.getEntriesByType("navigation")[0]?.type === "back_forward");
 })();
 
 /* A single, local preference for the layers of the current language. No text, IDs or profile data. */
