@@ -1,1 +1,256 @@
-[]
+[
+  {
+    "factId": "lf-5783f3e438db7b6d6cd929c8",
+    "eventId": "ev-init-4ab658880b698a06aa019e74",
+    "iso": "1968-07-24",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/680724in-montreal/"
+    ],
+    "basis": {
+      "ru": "В заглавии датированной записи посвящения прямо назван Джаяпатака.",
+      "en": "The dated initiation recording explicitly names Jayapatākā in its title."
+    }
+  },
+  {
+    "factId": "lf-137543c433357685edec3a71",
+    "eventId": "ev-init-a51852c444646500722001dc",
+    "iso": "1968-07-29",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/680729in-montreal/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Бали Мардана.",
+      "en": "The dated source names participants in the same ceremony: Bali Mardana."
+    }
+  },
+  {
+    "factId": "lf-b427a1cb76d963132cbe5c30",
+    "eventId": "ev-init-20bce4e99172123347caa95e",
+    "iso": "1968-08-15",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/680815in-montreal/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Рукмини.",
+      "en": "The dated source names participants in the same ceremony: Rukmiṇī."
+    }
+  },
+  {
+    "factId": "lf-6cca928d5d882f2bfcd25518",
+    "eventId": "ev-init-1f537ae767e33950ca389ceb",
+    "iso": "1970-07-20",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/700720in-los-angeles/",
+      "https://srilaprabhupadalila.org/read/8774",
+      "https://srilaprabhupadalila.org/read/13949"
+    ],
+    "basis": {
+      "ru": "Датированная стенограмма и свидетельства подтверждают санньясу четырёх участников.",
+      "en": "The dated transcript and recollections document the sannyāsa ceremony for the four participants."
+    }
+  },
+  {
+    "factId": "lf-5235b4905f359b951a0aed1f",
+    "eventId": "ev-init-5ca6a2f230a857e233bc7be8",
+    "iso": "1971-07-05",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710705in-los-angeles/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Рама-ранджана.",
+      "en": "The dated source names participants in the same ceremony: Rāma-rañjana."
+    }
+  },
+  {
+    "factId": "lf-e650d991c5a41919e9363a9b",
+    "eventId": "ev-init-9d4b46fe5643a63aed3391f5",
+    "iso": "1971-07-13",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710713in-los-angeles/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Рамананда и Гунамайи.",
+      "en": "The dated source names participants in the same ceremony: Rāmānanda, Guṇamayī."
+    }
+  },
+  {
+    "factId": "lf-0b36551523a5c1a3e3a1cd50",
+    "eventId": "ev-init-4e769246c3abe7a322ef6ea4",
+    "iso": "1971-07-17",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710717in-detroit/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Прияврата, Сурешвара, Ядавананда и Кави.",
+      "en": "The dated source names participants in the same ceremony: Priyavrata, Sureśvara, Yādavānanda, Kavi."
+    }
+  },
+  {
+    "factId": "lf-90e9596d08cc00d56e97e1e3",
+    "eventId": "ev-init-c4b230450abadfa58044fa62",
+    "iso": "1971-07-18",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710718in-detroit/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Хираньягарбха, Вишвакарма, Динешвара и Махайоги.",
+      "en": "The dated source names participants in the same ceremony: Hiraṇyagarbha, Viśvakarmā, Dineśvara, Mahāyogī."
+    }
+  },
+  {
+    "factId": "lf-1022b97e485f82948b7549b1",
+    "eventId": "ev-init-fe5e2e0895886a6192998aaa",
+    "iso": "1971-07-21",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710721in-new-york/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Канка, Раштра-палика, Чедираджа и Кушакратха.",
+      "en": "The dated source names participants in the same ceremony: Kaṅkā, Rāṣṭrapālikā, Cedirāja, Kuśakratha."
+    }
+  },
+  {
+    "factId": "lf-6c958e055d651679d6d07a0b",
+    "eventId": "ev-init-a1a6a765b0ce2904ecc3e8c6",
+    "iso": "1971-07-22",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710722in-new-york/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Шрутакирти, Харикеша и Мадира.",
+      "en": "The dated source names participants in the same ceremony: Śrutakīrti, Harikeśa, Madirā."
+    }
+  },
+  {
+    "factId": "lf-e68be33fe73c5e5f056efb63",
+    "eventId": "ev-init-a30fc59e5502eded727c9147",
+    "iso": "1971-07-23",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710723in-new-york/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Хайхая, Джамадагни, Нармада и Бхаргава.",
+      "en": "The dated source names participants in the same ceremony: Haihaya, Jamadagni, Narmadā, Bhārgava."
+    }
+  },
+  {
+    "factId": "lf-c48925d995eecf222e2205f9",
+    "eventId": "ev-init-9545c0782c2640b697b01d51",
+    "iso": "1971-07-24",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710724in-new-york/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Адипати, Пуру, Бимала, Мандалешвара и Хришикеша.",
+      "en": "The dated source names participants in the same ceremony: Ādi-pati, Puru, Bimalā, Maṇḍaleśvara, Hṛṣīkeśa."
+    }
+  },
+  {
+    "factId": "lf-60c2e63050bfa2c932877943",
+    "eventId": "ev-init-666bf9c7cdab50aae44bc14d",
+    "iso": "1971-07-25",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710725in-new-york/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Панчаратна, Аштаратха, Дашаратха, Махамайя и Хемалата.",
+      "en": "The dated source names participants in the same ceremony: Pañcaratna, Aṣṭaratha, Daśaratha, Mahāmāyā, Hemalatā."
+    }
+  },
+  {
+    "factId": "lf-72ac6e788ad6ae3288ffc835",
+    "eventId": "ev-init-7245184758c8a203c64d9452",
+    "iso": "1971-07-26",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710726in-new-york/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Йогамайя, Чаядеви, Гандхарвика и Сурендра.",
+      "en": "The dated source names participants in the same ceremony: Yogamāyā, Chāyadevī, Gandharvikā, Surendra."
+    }
+  },
+  {
+    "factId": "lf-7b32779be9f9908248523463",
+    "eventId": "ev-init-251f4afdbc7d5d5c2496613a",
+    "iso": "1971-07-28",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/710728in-new-york/"
+    ],
+    "basis": {
+      "ru": "Несмотря на заглавие «Лекция», в записи есть вручение имён: Маяпура-шаши и Джаганнатха-сута.",
+      "en": "Despite the title ‘Lecture’, the recording includes the naming of Māyāpura-śaśi and Jagannātha-sūta."
+    }
+  },
+  {
+    "factId": "lf-d75f4ba427fc67d20d351361",
+    "eventId": "ev-init-0ea029e35793fee6e13e939a",
+    "iso": "1972-09-01",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/720901innv/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Атулананда, Пьяри-чарана, Джаярама и Радха-кунда.",
+      "en": "The dated source names participants in the same ceremony: Atulānanda, Pyāri-caraṇa, Jayarāma, Rādhā-kuṇḍa."
+    }
+  },
+  {
+    "factId": "lf-a1f3ee1da0fe1def9901b2c6",
+    "eventId": "ev-init-6c9af770c6527529a663658d",
+    "iso": "1973-01-26",
+    "sourceUrls": [
+      "https://prabhupadabooks.com/classes/initiations/sannyasa_initiation_lecture/calcutta/january/26/1973"
+    ],
+    "basis": {
+      "ru": "Датированная запись санньясы прямо называет Бхавананду; место в реестре не дополнено.",
+      "en": "The dated sannyāsa recording names Bhavānanda; no place is added to the register."
+    }
+  },
+  {
+    "factId": "lf-9f96293d059f0d8ccdbded0b",
+    "eventId": "ev-init-64cc664f689e9f4c5efd61a1",
+    "iso": "1973-12-05",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/731205inla/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Читрака, Прашасья, Пуджана, Партха и Натха.",
+      "en": "The dated source names participants in the same ceremony: Citraka, Praśasya, Pūjana, Pārtha, Nātha."
+    }
+  },
+  {
+    "factId": "lf-2b0887cceed0dd04fed8aa26",
+    "eventId": "ev-init-a0ff8b6c99ad64c65f46bacb",
+    "iso": "1973-12-10",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/731210inla/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Амеятма, Махавирья и Сурананда.",
+      "en": "The dated source names Ameyātmā, Mahāvīrya and Surānanda during the same ceremony."
+    }
+  },
+  {
+    "factId": "lf-bb803197ec6b521564ef0c57",
+    "eventId": "ev-init-cf6846ee0d49bf112146fd55",
+    "iso": "1973-12-25",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/731225inla/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Вираха, Вирабаху, Хави, Прамана и Кусумика.",
+      "en": "The dated source names participants in the same ceremony: Virāha, Virabāhu, Havi, Pramāṇa, Kusumikā."
+    }
+  },
+  {
+    "factId": "lf-b86a3e9d91f142522801b4c7",
+    "eventId": "ev-init-3450eca0e5c76e15ebdb8d63",
+    "iso": "1974-07-01",
+    "sourceUrls": [
+      "https://vedabase.io/en/library/transcripts/740701inmel/"
+    ],
+    "basis": {
+      "ru": "Датированный источник называет участников того же обряда: Пурначандра, Шубха-лакшми, Раджа-лакшми, Мохини-шакти и Гунавати.",
+      "en": "The dated source names participants in the same ceremony: Pūrṇacandra, Śubha-lakṣmī, Rāja-lakṣmī, Mohinī-śakti, Guṇavatī."
+    }
+  }
+]
