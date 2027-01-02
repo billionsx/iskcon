@@ -71,7 +71,7 @@ function seat(units: string[], unit: string): string | null {
 
 export async function findBooks(get: Get, q: string, ui: L, work = "", skip = 0) {
   q = q.slice(0, 120).trim(); const l: L = /[а-яё]/i.test(q) ? "ru" : /[a-z]/i.test(q) ? "en" : ui, all = books(l), name = new Map(all.map((b) => [b.id, b.title])), empty = { q, total: 0, books: [] as [string, string, number][], hits: [] as Spot[] }, ref = reference(q);
-  if (ref) { const b = all.find((v) => v.id === ref.book), x = b && (await read<{ units: string[] }>(get, b.dir + "x.json")), u = x && seat(x.units, ref.unit), s = b && u ? await spot(get, b, u, []) : null; if (s) { const { w: _w, ...h } = s; return { q, total: 1, books: [], hits: [{ ...h, exact: 1 as const }] }; } }
+  if (ref) { const b = all.find((v) => v.id === ref.book) ?? books(l === "ru" ? "en" : "ru").find((v) => v.id === ref.book), x = b && (await read<{ units: string[] }>(get, b.dir + "x.json")), u = x && seat(x.units, ref.unit), s = b && u ? await spot(get, b, u, []) : null; if (s) { const { w: _w, ...h } = s; return { q, total: 1, books: [], hits: [{ ...h, exact: 1 as const }] }; } }
   const ws = words(q); if (!ws.length || (ws.length === 1 && ws[0].w.length < 3)) return empty;
   const got = (await Promise.all(all.filter((b) => !work || b.id === work).map(async (b) => { const r = await inBook(get, b, ws).catch(() => null); return r?.hits.length ? { b, ...r } : null; }))).filter((v) => !!v);
   const total = got.reduce((n, g) => n + g.hits.length, 0); if (!total) return empty;
