@@ -118,6 +118,9 @@ const sboy = async (l, size) => {
   });
   if (p.errs.length) res["ошибки"] = p.errs; say(`сбой ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
 };
+if (!process.env.NOARCH) { const ids = Array.from({ length: 216 }, (_, i) => "ct14-" + String(i + 1).padStart(3, "0")), bad = []; let sum = 0;
+  for (const [k, e] of [["small", "webp"], ["full", "webp"], ["o", "jpg"]]) for (let i = 0; i < ids.length; i += 12) await Promise.all(ids.slice(i, i + 12).map(async (id) => { try { const r = await fetch(`${LIVE}/media/sp-archive/${k}/${id}.${e}`), a = await r.arrayBuffer(); if (!r.ok || !/^image/.test(r.headers.get("content-type") || "") || a.byteLength < 2000) bad.push(k + "/" + id + ":" + r.status); sum += a.byteLength; } catch (x) { bad.push(k + "/" + id + ":" + x); } }));
+  say(`архив: проверено 648, плохих ${bad.length} ${bad.slice(0, 20).join(" ")}, всего ${Math.round(sum / 1e6)} МБ`); }
 const ALL = [[390, 844], [820, 1180], [1440, 900]];
 for (const s of ALL) await Promise.all([reader("ru", s), reader("", s), prilozhenie(s), spisok("ru", s), spisok("", s), trudy("ru", s), shest("ru", s), shest("", s), foto("ru", s), foto("", s), vozvrat(s), sboy("ru", s), sboy("", s)]);
 fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close();
