@@ -37,7 +37,7 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
 .ph-cap { width: min(816px,100% - 48px); margin-inline: auto; padding: var(--sp-5, 20px) 0 calc(var(--sp-6, 24px) + env(safe-area-inset-bottom)); text-align: center; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
 .ph-cap p { margin: 0; }
 #ph-caption { font-weight: 600; }
-.ph-activity, .ph-journal-context { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink); }
+.ph-activity, .ph-journal-context, .ph-people { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink); }
 .ph-credit, .ph-counter { color: var(--ink-2); }
 .ph-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--sp-5, 20px); color: var(--ink-2); }
 .ph-links a[hidden] { display: none; }
@@ -78,3 +78,5 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
 .ph-grid { overflow-anchor: none; }
 .ph-grid article > p { white-space: nowrap; }
 .ph-cap { overflow-wrap: anywhere; }
+
+.ph-cap .ph-person, .ph-cap .ph-person-source { text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }

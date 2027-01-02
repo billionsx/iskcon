@@ -90,6 +90,13 @@ export function makeView(D, selected = 0) {
   const line = (p, i) => { const a=data[i] || initiation(p,selected||1); return a ? [summary(a),where(a)+(a.q?", "+W.unsure:""),selected>1 && a.kind==="l"?W.byLetter:""].filter(x=>x&&!x.startsWith(",")).join(" · ") : ""; };
   const hit = i => `<li><button type="button" data-i="${i}" data-sp="${esc(D.p[i][4].id || "")}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i],i))}</span></button>${dhamaMark(D.p[i])}</li>`;
   const contextPerson = (s) => { const pattern = L==="ru"? /Шрил(?:а|ы|е|у|ой) Прабхупад(?:а|ы|е|у|ой)(?![-‑])/u : L==="hi"? /श्रील प्रभुपाद(?![-‑])/u : L==="bn"? /শ্রীল প্রভুপাদ(?![-‑])/u : /Śrīla Prabhupāda(?![-‑])/u; const title = {en:"Śrīla Prabhupāda",ru:"Шрила Прабхупада",hi:"श्रील प्रभुपाद",bn:"শ্রীল প্রভুপাদ"}[L];return pattern.test(s)? '<a class="context-person" href="'+(L==="en"?"":"/"+L)+'/srila-prabhupada">'+title+'</a>':"";};
+  // Photo relations are supplied only by an approved shared index. No candidate is imported here.
+  // Attribution/portrait/mentioned are not the physical presence relation; do not turn them into photo links.
+  const photoLinks = p => {
+    if (L !== "en" && L !== "ru" || !Array.isArray(D.photoLinks)) return "";
+    const frames = new Set(D.photoLinks.filter(x => x && x.person === p[4].id && x.relation === "pictured" && x.status === "accepted" && typeof x.frame === "string" && /^ct\d{2}-\d{3}$/.test(x.frame) && typeof x.source === "string" && /^https:\/\//.test(x.source)).map(x => x.frame));
+    return [...frames].sort().map(id => '<a class="context-photo" href="'+(ru?"/ru":"")+'/srila-prabhupada/photos#'+id+'">'+(ru?"Фотография ":"Photograph ")+id.toUpperCase()+'</a>').join("");
+  };
   const card = (i, outside = false) => {
     const p=D.p[i], rows=[], sources=new Map();
     const steps=[1,2,3].map(n=>{ const a=initiation(p,n); if(!a)return "";
@@ -102,7 +109,7 @@ export function makeView(D, selected = 0) {
     }).join("");
     for(const fact of D.profiles?.[i]||[]){rows.push([fact.label, fact.date?say(fact.date)+" · "+fact.value:fact.value]);sources.set(fact.url,fact.source);}
     const refs=[...sources].map(([url,title])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`).join("");
-    return `<h2 id="who-name">${esc(p[0])}${p[1]?` <i>${END[p[1]].replace(" ",nb)}</i>`:""}</h2>${dhamaMark(p)}${outside ? `<p class="card-context-note">${esc(W.cardOutside)}</p>` : ""}<section aria-labelledby="init-title"><h3 id="init-title">${esc(W.initiations)}</h3><dl class="steps">${steps}</dl></section>${rows.length?`<dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}${contextPerson(b)}</dd></div>`).join("")}</dl>`:""}${refs}`;
+    return `<h2 id="who-name">${esc(p[0])}${p[1]?` <i>${END[p[1]].replace(" ",nb)}</i>`:""}</h2>${dhamaMark(p)}${outside ? `<p class="card-context-note">${esc(W.cardOutside)}</p>` : ""}<section aria-labelledby="init-title"><h3 id="init-title">${esc(W.initiations)}</h3><dl class="steps">${steps}</dl></section>${rows.length?`<dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}${contextPerson(b)}</dd></div>`).join("")}</dl>`:""}${refs}${photoLinks(p)}`;
   };
   return {year,place,hit,card,num,many,full,line,YEARS,DEFAULT,ids,data,byYear,byPlace,controls,placeName};
 }

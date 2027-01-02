@@ -1,11 +1,13 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import ct14 from "./ct14.json";
+import anchors from "../../../../../../docs/dhama/disciples-history/anchors.json";
 export type Fact = {year:string;place:string;placeRu:string;author:string;authorRu:string;journalRow:number|null};
 type Row = [number,number,number,number,number,string,number];
 export type Roll = {film:string;groups:Fact[];rows:Row[]};
 export type Caption = {id:string;source:string;year:string;place:string;placeRu:string;author:string;authorRu:string;activity:string;activityRu:string;event:string;eventRu:string;date?:string;dateSource?:string};
 export type JournalEvent = {film:string;first:number;last:number;journalRow:number;year:string;place:string;placeRu:string;event:string;eventRu:string;scope:"journal-range";source:string;corroboration:string};
+export type PhotoPerson = {frame:string;person:string;relation:"pictured";status:"accepted";source:string;sourceKind:string;sourceAuthor:string;sourceAuthorRu:string;sourceTitle:string;sourceImageCode:string;year:string;month:string;place:string;placeRu:string;description:string;descriptionRu:string;name:string;nameRu:string;identitySource:string};
 export type Photo = {id:string;film:string;width:number;height:number;sourceWidth:number;sourceHeight:number;source:string;fact:Fact};
 const counts:Record<string,number> = {"ct01":100,"ct02":102,"ct03":99,"ct04":189,"ct05":197,"ct06":217,"ct07":170,"ct08":222,"ct09":216,"ct10":210,"ct11":216,"ct12":225,"ct13":211,"ct14":216,"ct15":215,"ct16":202,"ct17":201,"ct18":200,"ct19":216,"ct20":219,"ct21":213,"ct22":212,"ct23":216,"ct24":218,"ct25":219,"ct26":203,"ct27":201,"ct28":218,"ct29":216,"ct30":216,"ct31":193,"ct32":213,"ct33":219,"ct34":216,"ct35":222,"ct36":200,"ct37":220,"ct38":213,"ct39":213,"ct40":63,"ct41":216,"ct42":212,"ct43":205,"ct44":191,"ct45":195,"ct46":209,"ct47":205,"ct48":216,"ct49":216,"ct50":207,"ct51":157,"ct52":191,"ct53":202,"ct54":147,"ct55":213,"ct60":209};
 /** ct42-213, ct42-214: в журнале BBT, строка 192, «all rights reserved, Jehangir Gazdar». Не показываем, пока право на них не подтверждено. */
@@ -75,7 +77,18 @@ export function readJournalEvents(root:string,rolls:Roll[]):JournalEvent[]{
  }
  return ranges;
 }
+export function readPeople(root:string,rolls:Roll[]):PhotoPerson[]{
+ const records=JSON.parse(readFileSync(join(root,"people.json"),"utf8")) as PhotoPerson[];
+ if(!Array.isArray(records))throw Error("Invalid photo people");
+ const ids=new Set(Object.values(anchors.sp)),facts=new Map(rolls.flatMap(r=>r.rows.map(row=>[code(r.film,row[0]),r.groups[row[6]]] as const))),seen=new Set<string>();
+ for(const r of records){
+  if(!r||r.relation!=="pictured"||r.status!=="accepted"||!ids.has(r.person)||!facts.has(r.frame)||r.sourceImageCode!==r.frame.toUpperCase()||r.sourceKind!=="saved-republication"||r.source!=="https://devoteesvaishnava.blogspot.com/2010_03_08_archive.html?m=0"||r.identitySource!=="https://sp.krishna.com/disciples_b"||r.sourceAuthor!=="Hari Sauri dāsa"||r.sourceAuthorRu!=="Хари Шаури дас"||r.sourceTitle!=="Australia 1974 — Jet-age parivrajakacarya"||r.frame!=="ct14-094"||r.person!=="sp-f77f6b2cdd2e0c51cf598819"||r.name!=="Buddhimanta"||r.nameRu!=="Буддхиманта"||r.month!=="07"||![r.description,r.descriptionRu].every(v=>typeof v==="string"&&v.trim()))throw Error("Invalid photo person");
+  const f=facts.get(r.frame)!,key=r.frame+"|"+r.person;if(seen.has(key)||f.year!==r.year||f.place!==r.place||f.placeRu!==r.placeRu||Object.prototype.hasOwnProperty.call(r,"day")||Object.prototype.hasOwnProperty.call(r,"date"))throw Error("Photo person conflicts "+r.frame);
+  seen.add(key);
+ }
+ return records;
+}
 export function compileCatalogue(root:string){
  const rolls=readRolls(root),captions=readCaptions(root,rolls);
- return {rolls,captions,journalEvents:readJournalEvents(root,rolls),total:rolls.reduce((n,r)=>n+r.rows.length,0),first:rolls[0].rows.slice(0,12).map(row=>photoOf(rolls[0],row))};
+ return {rolls,captions,people:readPeople(root,rolls),journalEvents:readJournalEvents(root,rolls),total:rolls.reduce((n,r)=>n+r.rows.length,0),first:rolls[0].rows.slice(0,12).map(row=>photoOf(rolls[0],row))};
 }
