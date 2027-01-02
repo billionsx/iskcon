@@ -1,0 +1,20 @@
+  окно place-puri: 165…844 из 844
+
+══ /srila-prabhupada 390 · экранов 33.3 · находок 3 · 49 с
+  снимок крупнее своей чёткости: 3
+    /media/persona/prabhupada/jagannath-1296.webp ×1 | b-sp-lands > IMG 817 на экране, чёткий до 814
+    /media/persona/prabhupada/moscow-1268.webp ×1 | b-sp-lands > IMG 838 на экране, чёткий до 834
+    /media/persona/prabhupada/walk-1162.webp ×1 | b-sp-lands > IMG 467 на экране, чёткий до 465
+  помеха: картинок без снимка 3 (/media/sp-archive/small/ct60-106.webp грузится, /media/sp-archive/small/ct05-182.webp грузится, /media/sp-archive/small/ct14-003.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 209…844 из 844
+  окно ed-tlc: 218…844 из 844
+
+══ /ramananda-ray 390 · экранов 59.1 · находок 1 · 71 с
+  снимок мягкий: 1
+    /media/persona/ramananda-raya/hero-640.webp ×1 | pl-hero-pic > IMG 0.60
+
+══ /ru/prabhupada-books 390 · экранов 8.0 · находок 0 · 14 с
+
+══ /ru/disciples 390 · экранов 6.5 · находок 1 · 10 с
+  предлог в конце строки: 1
+     > total ×1 | 4 794 имени в / порядке посвящений
