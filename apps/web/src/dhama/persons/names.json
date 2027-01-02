@@ -282,5 +282,11 @@
   "id": "place-vrajapattana",
   "ru": "Враджапаттан(?:а|ы|е|у|ой)(?![а-яё])",
   "en": "Vrajapattana"
+ },
+ {
+  "id": "tovp",
+  "page": "/tovp",
+  "ru": "Храм[а-я]*[  ]Ведического[  ]Планетария",
+  "en": "Temple[  ]of[  ]the[  ]Vedic[  ]Planetarium"
  }
 ]
