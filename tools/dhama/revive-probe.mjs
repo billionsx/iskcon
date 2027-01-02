@@ -180,6 +180,23 @@ const num = async (l, size) => {
   for (const w of l ? ["Гоур-Кишор-дас-Бабаджи", "Бхактиведанта Свами"] : ["ac-bhaktivedanta-swami", "Gaurakisora"]) { await p.goto(base + P(l) + "/search", { waitUntil: "load" }); await p.waitForTimeout(2500); const f = p.locator("main input, input[type=search], input").first(); await f.fill(w); await p.waitForTimeout(3000); res["поиск " + w] = (await p.locator("[data-search-resume-key]").first().innerText().catch(() => "нет")).replace(/\s+/g, " ").slice(0, 90); }
   if (p.errs.length) res["ошибки"] = p.errs; say(`номера ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
 };
+const podp = async (l, size) => {
+  const tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size);
+  await step("подписи", res, async () => {
+    await p.goto(base + P(l) + "/srila-prabhupada/photos", { waitUntil: "load" }); await p.waitForTimeout(3000); res["счёт"] = await p.locator("#ph-count").innerText();
+    for (const q of l ? ["джапу", "1976 джапу", "Ратха-ятра", "караталах"] : ["japa", "1976 japa", "Ratha-yātrā", "karatālas"]) { await p.locator(".ph-filter input").first().fill(q); await p.waitForTimeout(1200); res[q] = await p.locator("#ph-count").innerText(); }
+    for (const id of ["ct32-091", "ct55-150", "ct51-054", "ct60-110", "ct09-096", "ct31-160"]) { await p.goto("about:blank"); await p.goto(base + P(l) + "/srila-prabhupada/photos#" + id, { waitUntil: "load" }); await p.waitForTimeout(3000); res[id] = await p.evaluate(() => [document.querySelector(".ph-large").naturalWidth, document.querySelector(".ph-cap").innerText.replace(/\s+/g, " ").slice(0, 170)]); await shot(p, `p-${id}-${tag}`); }
+  });
+  await step("язык", res, async () => {
+    const B = P(l) + "/prabhupada-books/bhagavad-gita/2/13", top = () => p.evaluate(() => { const e = [...document.querySelectorAll("[data-read-scroll]")].filter((x) => x.getClientRects().length).pop(); return e ? Math.round(e.scrollTop) : -1; });
+    await p.goto(base + B, { waitUntil: "load" }); await p.waitForTimeout(4500); await p.evaluate(() => { const e = [...document.querySelectorAll("[data-read-scroll]")].filter((x) => x.getClientRects().length).pop(); e.scrollTop = 420; }); await p.waitForTimeout(900); const was = await top();
+    const a = p.locator(`a[hreflang=${l ? "en" : "ru"}]`); res["ссылок"] = await a.count(); let hit = false; for (let i = 0; i < await a.count(); i++) if (await a.nth(i).isVisible()) { await a.nth(i).click(); hit = true; break; }
+    if (!hit) { await p.locator("[aria-label*='зык'],[aria-label*='anguage']").first().click(); await p.waitForTimeout(700); await p.locator(`a[hreflang=${l ? "en" : "ru"}]:visible`).first().click(); }
+    await p.waitForTimeout(4500); const there = [path(p), await top()]; await p.goBack(); await p.waitForTimeout(4500); res["язык"] = [was, ...there, path(p), await top()]; await shot(p, `p-yazyk-${tag}`);
+  });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`подписи ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
+if ((process.env.RUN || "").includes("devpodp")) { for (const s of [[390, 844], [820, 1180], [1440, 900]]) await Promise.all([podp("ru", s), podp("", s)]); fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close(); process.exit(0); }
 if ((process.env.RUN || "").includes("devnum")) { for (const s of [[390, 844], [820, 1180], [1440, 900]]) await Promise.all([num("ru", s), num("", s)]); fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close(); process.exit(0); }
 const dev = async (l, size) => {
   const tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size), cap = () => p.evaluate(() => [document.querySelector(".ph-large").naturalWidth, document.querySelector(".ph-cap").innerText.replace(/\s+/g, " "), document.querySelector(".ph-caption-source")?.href?.slice(0, 110)]);
