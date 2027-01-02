@@ -351,3 +351,7 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
   .lib-report { inset: 0; margin: auto; width: min(440px, 100% - 32px); max-height: calc(100dvh - 32px); border-radius: 28px; }
   .lib-report-inner { padding: 24px; }
 }
+
+/* Круг More остаётся 36×36; прозрачная область на 4px по краям даёт 44×44, не меняя ряд. У Чаритамриты кнопка уже 44. */
+.lib article:not(.lib-cc-cover) [data-lib-more-target] > button { position: relative; }
+.lib article:not(.lib-cc-cover) [data-lib-more-target] > button::after { content: ""; position: absolute; inset: -4px; }
