@@ -1,0 +1,28 @@
+https://mahabhava.com/ru · webkit 1440x900 сеть без ограничений
+{"первый экран в странице":136,"меню в странице":136,"меню видно":222,"приложение встало":603,"живая страница":2309,"есть что прокручивать":2309,"первый экран убран":2567,"nav":{"ttfb":86,"dcl":587,"load":587},"прокрутка работает":2318,"загрузок страницы":2,"с начала, мс":5569}
+запросов 34, всего 8.06 МБ
+   110 →    246 мс     82 КБ script /assets/index-DQnFkb-6.js
+   110 →    255 мс      3 КБ script /assets/menu.client-SWO-JQ3D.js
+   111 →    138 мс      7 КБ stylesheet /assets/styles-CyiNjzpE.css
+   111 →    249 мс     59 КБ script /assets/react-vendor-CCZBWZg_.js
+   111 →    257 мс     77 КБ script /assets/pdf-BDmQw7AY.js
+   111 →    549 мс     21 КБ script /assets/styles-tddEOOsx.js
+   112 →    234 мс      6 КБ stylesheet /assets/menu-97_0AbIW.css
+   112 →    244 мс     33 КБ stylesheet /assets/ContentDetailPage-BK1-1p0O.css
+   114 →    139 мс      2 КБ stylesheet /assets/standard-Cb_31GKk.css
+   114 →    546 мс    475 КБ image /media/t2560/chronicle/anudasa-857.webp
+   114 →    556 мс      8 КБ image /mahabhava-dhama-logo-2009-white.svg
+   139 →    252 мс      0 КБ script /assets/voice-DixhVLTJ.js
+   139 →    253 мс      7 КБ script /assets/menu-BZmgwGWZ.js
+   139 →    254 мс    151 КБ script /assets/ContentDetailPage-BFqAIQol.js
+   140 →    252 мс      6 КБ script /assets/Skt-CAZ4eDFm.js
+   573 →   2067 мс     72 КБ fetch /api/content/detail?slug=mahabhava
+  2655 →   3127 мс     63 КБ image /assets/champa-DdejLNr-.webp
+  2655 →   3132 мс    356 КБ image /assets/flora-Sb_-_6NB.webp
+  2710 →   3132 мс    271 КБ image /media/t1280/site/454ee250cf5a8afc39a4.webp
+  3465 →   3601 мс    168 КБ fetch /media/earth/land.webp
+  3633 →   3717 мс    505 КБ fetch /assets/creeper-B4M0uv0m.webp
+  4454 →   4623 мс   4463 КБ fetch /assets/creeper-B_dG9sHM.mp4
+  4936 →   5017 мс    156 КБ fetch /assets/vraja-d-wLJzZ_UA.webp
+  4936 →   5017 мс    173 КБ fetch /assets/nava-d-e83cpthG.webp
+  5028 →   5188 мс    505 КБ image /assets/creeper-B4M0uv0m.webp

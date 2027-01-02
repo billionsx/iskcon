@@ -1,0 +1,28 @@
+https://mahabhava.com/ru · webkit 1440x900 сеть без ограничений
+{"первый экран в странице":71,"меню в странице":71,"меню видно":162,"приложение встало":574,"живая страница":2312,"есть что прокручивать":2312,"первый экран убран":2734,"nav":{"ttfb":29,"dcl":562,"load":562},"прокрутка работает":2434,"загрузок страницы":2,"с начала, мс":5454}
+запросов 36, всего 9.75 МБ
+    50 →    178 мс      3 КБ script /assets/menu.client-SWO-JQ3D.js
+    52 →    178 мс     77 КБ script /assets/pdf-BDmQw7AY.js
+    52 →    179 мс     21 КБ script /assets/styles-tddEOOsx.js
+    52 →    179 мс     59 КБ script /assets/react-vendor-CCZBWZg_.js
+    52 →    187 мс     82 КБ script /assets/index-DQnFkb-6.js
+    56 →     62 мс    474 КБ image /media/t2560/chronicle/anudasa-857.webp
+    56 →     76 мс      7 КБ stylesheet /assets/styles-CyiNjzpE.css
+    56 →    176 мс      2 КБ stylesheet /assets/standard-Cb_31GKk.css
+    56 →    179 мс      6 КБ stylesheet /assets/menu-97_0AbIW.css
+    56 →    186 мс     33 КБ stylesheet /assets/ContentDetailPage-BK1-1p0O.css
+    77 →    179 мс      0 КБ script /assets/voice-DixhVLTJ.js
+    77 →    179 мс      7 КБ script /assets/menu-BZmgwGWZ.js
+    77 →    179 мс      6 КБ script /assets/Skt-CAZ4eDFm.js
+    77 →    188 мс    151 КБ script /assets/ContentDetailPage-BFqAIQol.js
+   552 →   2070 мс     72 КБ fetch /api/content/detail?slug=mahabhava
+   595 →    623 мс      4 КБ xhr /sw.js
+  2558 →   2734 мс    356 КБ image /assets/flora-Sb_-_6NB.webp
+  2594 →   2734 мс    270 КБ image /media/t1280/site/454ee250cf5a8afc39a4.webp
+  3279 →   3299 мс    168 КБ fetch /media/earth/land.webp
+  3507 →   3552 мс    504 КБ fetch /assets/creeper-B4M0uv0m.webp
+  3863 →   3911 мс   4458 КБ fetch /assets/creeper-B_dG9sHM.mp4
+  4015 →   4052 мс    504 КБ image /assets/creeper-B4M0uv0m.webp
+  4378 →   4394 мс    156 КБ fetch /assets/vraja-d-wLJzZ_UA.webp
+  4378 →   4396 мс    172 КБ fetch /assets/nava-d-e83cpthG.webp
+  5271 →   5312 мс   1668 КБ fetch /assets/vraja-d-D7pgmWYf.mp4
