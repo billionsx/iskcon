@@ -25,8 +25,6 @@ export const blocks: Record<string, Block> = {
   "jd-boats": (c, s) => `<figure class="jd-water"><div>${picture(c, s.media!, "(max-width: 734px) 230vw, 125vw")}</div></figure><div class="jd-bank"><div>${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p>${s.note ? `<p class="jd-note">${w(c, s.note)}</p>` : ""}</div><div class="rise">${verse(c, s.cite!)}</div></div>`,
   /** Место явления: храм светлеет, пока о нём читают. */
   "jd-lustre": (c, s) => `<div class="jd-light"><figure>${picture(c, s.media!, "(max-width: 734px) 100vw, max(50vw, 100vh)")}${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2>${s.cites!.map((k) => `<div class="rise">${verse(c, k)}</div>`).join("")}</div></div>`,
-  /** Пранама: четыре строки санскрита и их смысл. */
-  "jd-pranama": (c, s) => `<div class="wrap jd-bow">${sung(c, ((s.own?.sa ?? []) as string[]).join("\n"), "p", "", "sa", ((s.own?.script ?? {}) as Record<string, string>)[c.lang])}<div class="rise">${verse(c, s.cite!)}</div></div>`,
   /** Огород: руки и уста, две строки одной фразы сходятся. */
   "jd-garden": (c, s) => {
     const [hands, garden] = s.cites!, h = (s.own?.halves ?? []) as Words[], l = c.lang;

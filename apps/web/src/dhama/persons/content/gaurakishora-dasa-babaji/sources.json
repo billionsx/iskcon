@@ -996,5 +996,32 @@
    "ru": "Шрила Гауракишора дас Бабаджи, чьим учеником стал Ом Вишнупада Шрила Бхактисиддханта Сарасвати Госвами — наш божественный учитель и господин"
   },
   "edition": "bbt"
+ },
+ "pranama": {
+  "ref": {
+   "en": "Lecture at Initiation Fire Sacrifice\nLos Angeles · July 16, 1969",
+   "ru": "Лекция на огненном жертвоприношении при посвящении\nЛос-Анджелес · 16 июля 1969 года",
+   "hi": "दीक्षा के अग्नि-यज्ञ पर व्याख्यान\nलॉस एंजिलिस · 16 जुलाई 1969",
+   "bn": "দীক্ষার অগ্নিযজ্ঞে প্রবচন\nলস অ্যাঞ্জেলেস · 16 জুলাই 1969"
+  },
+  "who": {
+   "en": "Śrīla Prabhupāda",
+   "ru": "Шрила Прабхупада",
+   "hi": "श्रील प्रभुपाद",
+   "bn": "শ্রীল প্রভুপাদ"
+  },
+  "text": {
+   "en": "namo gaura-kiśorāya\nsākṣād-vairāgya-mūrtaye\nvipralambha-rasāmbhodhe\npādāmbujāya te namaḥ",
+   "ru": "namo gaura-kiśorāya\nsākṣād-vairāgya-mūrtaye\nvipralambha-rasāmbhodhe\npādāmbujāya te namaḥ",
+   "hi": "नमो गौरकिशोराय\nसाक्षाद्वैराग्यमूर्तये\nविप्रलम्भरसाम्भोधे\nपादाम्बुजाय ते नमः",
+   "bn": "নমো গৌরকিশোরায়\nসাক্ষাদ্বৈরাগ্যমূর্তয়ে\nবিপ্রলম্ভরসাম্ভোধে\nপাদাম্বুজায় তে নমঃ"
+  },
+  "key": {
+   "en": "namo gaura-kiśorāya\nsākṣād-vairāgya-mūrtaye\nvipralambha-rasāmbhodhe\npādāmbujāya te namaḥ",
+   "ru": "namo gaura-kiśorāya\nsākṣād-vairāgya-mūrtaye\nvipralambha-rasāmbhodhe\npādāmbujāya te namaḥ",
+   "hi": "नमो गौरकिशोराय\nसाक्षाद्वैराग्यमूर्तये\nविप्रलम्भरसाम्भोधे\nपादाम्बुजाय ते नमः",
+   "bn": "নমো গৌরকিশোরায়\nসাক্ষাদ্বৈরাগ্যমূর্তয়ে\nবিপ্রলম্ভরসাম্ভোধে\nপাদাম্বুজায় তে নমঃ"
+  },
+  "edition": "pranama-lecture"
  }
 }

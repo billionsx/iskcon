@@ -151,7 +151,7 @@
 .pl-river { fill: none; stroke: rgb(86, 124, 168); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .pl-route { fill: none; stroke: var(--gold); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; }
 :is(.pl-map, .pl-chart) circle { fill: var(--ink); }
-.pl-pin { position: absolute; transform: translate(var(--pin-x, 14px), var(--pin-y, -50%)); width: 9em; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-shadow: 0 1px 10px #000; }
+.pl-pin { position: absolute; transform: translate(var(--pin-x, 14px), var(--pin-y, -50%)); width: max-content; max-width: 9em; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-shadow: 0 1px 10px #000; }
 .pl-pin.left { --pin-x: calc(-100% - 14px); text-align: right; }
 .pl-pin.up { --pin-y: -100%; } .pl-pin.down { --pin-y: 0%; }   /* две точки рядом (Навадвипа и Калькутта на карте страны): подпись северной стоит выше точки, южной ниже */
 @media (min-width: 735px) { .pl-map { aspect-ratio: var(--ar); max-width: 1260px; margin: var(--sp-content) auto 0; } .pl-pin { width: auto; white-space: nowrap; } .pl-map svg { -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); } }
@@ -651,3 +651,10 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-src summary { align-items: baseline; }
 .pl-src summary::after { font-family: var(--text); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 @media (min-width: 1069px) { .end { max-width: 980px; margin-inline: auto; padding-inline: 0; } }
+/* Пранама-мантра (pl-pranama): строки санскрита по центру, под ними строка источника. Несколько стихов стоят один под другим с отступом. */
+.pl-bow { text-align: center; }
+.pl-bow > p { font-family: var(--scripture); font-weight: 400; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--ink); margin-bottom: var(--sp-8); }
+.pl-bow > p span { display: block; }
+@media (max-width: 734px) { .pl-bow > p { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); overflow-wrap: anywhere; } }
+@keyframes pl-bow-in { from { opacity: .16; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .pl-bow > p span { animation: pl-bow-in linear both; animation-timeline: view(); animation-range: entry 40% cover 40%; } } }

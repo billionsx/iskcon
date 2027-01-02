@@ -1320,6 +1320,7 @@
       77.58,
       27.55
      ],
+     "place": "place-vraja",
      "text": {
       "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja walks from village to village, alone with the holy name.",
       "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж ходит из деревни в деревню, один, со святым именем."
@@ -1348,6 +1349,7 @@
       88.37,
       23.41
      ],
+     "place": "place-navadvipa",
      "text": {
       "en": "The coming by the will of Śrīla Jagannātha dāsa Bābājī Mahārāja.",
       "ru": "Приход по воле Шрилы Джаганнатхи даса Бабаджи Махараджа."
@@ -1372,6 +1374,7 @@
       88.37,
       23.405
      ],
+     "place": "place-godruma",
      "text": {
       "en": "The future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda hears Śrīla Gaurakiśora dāsa Bābājī Mahārāja for the first time and writes the song down.",
       "ru": "Будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада впервые слышит Шрилу Гаура Кишору даса Бабаджи Махараджа и записывает песню."
@@ -1396,6 +1399,7 @@
       88.368,
       23.409
      ],
+     "place": "place-kuliya",
      "text": {
       "en": "The disappearance before dawn, on Utthāna Ekādaśī.",
       "ru": "Уход перед рассветом, в Уттхана Экадаши."
@@ -1416,6 +1420,7 @@
       88.388,
       23.4242
      ],
+     "place": "place-mayapur",
      "text": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda moves the samādhi to Śrī Caitanya Maṭha.",
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада переносит самадхи в Шри Чайтанья Матх."
@@ -1544,7 +1549,9 @@
    "gora"
   ],
   "own": {
-   "line": {"me": "gaurakishora"},
+   "line": {
+    "me": "gaurakishora"
+   },
    "tab": {
     "en": "Connections",
     "ru": "Связи"
@@ -1599,6 +1606,33 @@
      "to": "narottama"
     }
    ]
+  }
+ },
+ {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "cite": "pranama",
+  "own": {
+   "mantras": [
+    {
+     "sa": [
+      "namo gaura-kiśorāya",
+      "sākṣād-vairāgya-mūrtaye",
+      "vipralambha-rasāmbhodhe",
+      "pādāmbujāya te namaḥ"
+     ],
+     "script": {
+      "hi": "नमो गौरकिशोराय\nसाक्षाद्वैराग्यमूर्तये\nविप्रलम्भरसाम्भोधे\nपादाम्बुजाय ते नमः",
+      "bn": "নমো গৌরকিশোরায়\nসাক্ষাদ্বৈরাগ্যমূর্তয়ে\nবিপ্রলম্ভরসাম্ভোধে\nপাদাম্বুজায় তে নমঃ"
+     }
+    }
+   ],
+   "tab": {
+    "en": "Praṇāma-mantra",
+    "ru": "Пранама-мантра",
+    "hi": "प्रणाम-मन्त्र",
+    "bn": "প্রণাম-মন্ত্র"
+   }
   }
  },
  {
@@ -1743,7 +1777,8 @@
      "ref": {
       "en": "Vṛndāvana · March 13, 1974",
       "ru": "Вриндаван · 13 марта 1974 года"
-     }
+     },
+     "edition": "sp-gk"
     }
    ]
   }

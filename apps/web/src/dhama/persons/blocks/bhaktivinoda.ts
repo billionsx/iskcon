@@ -5,8 +5,10 @@
 import type { Words } from "../heads";
 import { by, date, esc, filled, picture, PLAY, quoted, set, sung, verse, w, type Block, type Ctx } from "../kit";
 import { closed, near, opening } from "../../langs";
+import placesData from "../places.json";
 
-interface Stop { at: [number, number]; year: Words; name: Words; text: Words }
+/** place: запись места в ../places.json; имя в списке открывает её окно (В76), на английском и русском. */
+interface Stop { at: [number, number]; year: Words; name: Words; text: Words; place?: string }
 interface Hour { label: Words; translit: string; deva?: string; text: Words; ref: Words }
 /** old: строка только для хинди и бенгали; на русском и английском эти слова стоят в другом блоке страницы (В5). */
 interface Row { label: Words; text?: Words; cite?: string; old?: boolean }
@@ -48,7 +50,8 @@ export const blocks: Record<string, Block> = {
     /* отрезок дороги слегка выгнут; чем он длиннее, тем заметнее дуга */
     const arc = (i: number) => { const [a, b] = [P[i - 1], P[i]], k = .13; return `M${a.map((v) => v.toFixed(1)).join(" ")}Q${((a[0] + b[0]) / 2 - (b[1] - a[1]) * k).toFixed(1)} ${((a[1] + b[1]) / 2 + (b[0] - a[0]) * k).toFixed(1)} ${b.map((v) => v.toFixed(1)).join(" ")}`; };
     const when = (i: number) => `--a:${pc(i)};--b:${pc(i + 1)}`;
-    return `<div class="bv-hold"><div class="bv-land"><figure>${picture(c, s.media!, "(max-width: 1068px) 100vw, 760px")}<svg viewBox="0 0 ${X} ${Y}" aria-hidden="true">${st.slice(1).map((_, i) => `<path d="${arc(i + 1)}" pathLength="1" style="--a:${pc(i + .62)};--b:${pc(i + 2)}"/>`).join("")}</svg>${st.map((q, i) => `<i style="left:${(q.at[0] * 100).toFixed(2)}%;top:${(q.at[1] * 100).toFixed(2)}%;${when(i)}"><b>${w(c, q.name)}</b></i>`).join("")}</figure></div><div class="bv-way"><h2 class="head">${w(c, s.title)}</h2><ol>${st.map((q, i) => `<li style="${when(i)}"><b>${w(c, q.year)}</b><h3>${w(c, q.name)}</h3><p>${w(c, q.text)}</p></li>`).join("")}</ol></div></div>`;
+    const spot = (q: Stop) => (q.place && q.place in placesData && (c.lang === "ru" || c.lang === "en") ? `<a class="pl-nm pl-place" href="#${q.place}" data-place="${q.place}" aria-haspopup="dialog">${w(c, q.name)}</a>` : w(c, q.name));
+    return `<div class="bv-hold"><div class="bv-land"><figure>${picture(c, s.media!, "(max-width: 1068px) 100vw, 760px")}<svg viewBox="0 0 ${X} ${Y}" aria-hidden="true">${st.slice(1).map((_, i) => `<path d="${arc(i + 1)}" pathLength="1" style="--a:${pc(i + .62)};--b:${pc(i + 2)}"/>`).join("")}</svg>${st.map((q, i) => `<i style="left:${(q.at[0] * 100).toFixed(2)}%;top:${(q.at[1] * 100).toFixed(2)}%;${when(i)}"><b>${w(c, q.name)}</b></i>`).join("")}</figure></div><div class="bv-way"><h2 class="head">${w(c, s.title)}</h2><ol>${st.map((q, i) => `<li style="${when(i)}"><b>${w(c, q.year)}</b><h3>${spot(q)}</h3><p>${w(c, q.text)}</p></li>`).join("")}</ol></div></div>`;
   },
   /** Слово из его речи 1869 года: во всю ширину, под ним сама строка. */
   "bv-maha": (c, s) => `<div class="bv-hold"><p class="bv-vast" lang="${c.lang === "en" ? "sa-Latn" : c.lang}">${w(c, s.title)}</p><div class="wrap narrow">${verse(c, s.cite!)}</div></div>`,

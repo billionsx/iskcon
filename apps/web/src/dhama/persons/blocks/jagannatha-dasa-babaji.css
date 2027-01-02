@@ -69,14 +69,6 @@
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .jd-light { view-timeline: --lustre; } .jd-light picture { animation: jd-shine linear both; animation-timeline: --lustre; animation-range: entry 20% cover 48%; } } }
 @keyframes jd-shine { from { opacity: .22; } }
 
-/* ── пранама ── */
-.jd-bow { text-align: center; }
-.jd-bow > p { font-family: var(--scripture); font-weight: 400; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--ink); margin-bottom: var(--sp-8); }
-.jd-bow > p span { display: block; }
-.jd-bow .verse p { margin-inline: auto; }
-@media (max-width: 734px) { .jd-bow > p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .jd-bow > p span { animation: jd-year linear both; animation-timeline: view(); animation-range: entry 40% cover 40%; } } }
-
 /* ── огород ── */
 .b-jd-garden .narrow:first-child { padding-bottom: var(--sp-6); }
 .jd-both { padding: var(--sp-6) var(--side); }

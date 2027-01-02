@@ -105,7 +105,8 @@
      "src": {
       "en": "Śrīla Prabhupāda · letter to David J. Exley · February 21, 1968",
       "ru": "Шрила Прабхупада · письмо Дэвиду Дж. Эксли · 21 февраля 1968 года"
-     }
+     },
+     "edition": "sp-letters"
     },
     {
      "label": {
@@ -2005,6 +2006,7 @@
       88.37,
       23.405
      ],
+     "place": "place-godruma",
      "text": {
       "en": "Initiation from Śrīla Gaurakiśora dāsa Bābājī Mahārāja.",
       "ru": "Посвящение у Шрилы Гаура Кишоры даса Бабаджи Махараджа."
@@ -2033,6 +2035,7 @@
       88.388,
       23.4242
      ],
+     "place": "place-mayapur",
      "text": {
       "en": "Sannyāsa on the appearance day of Gaurāṅga Mahāprabhu. On the same day Śrī Caitanya Maṭha is founded.",
       "ru": "Санньяса в день явления Гауранги Махапрабху. В тот же день основан Шри Чайтанья Матх."
@@ -2061,6 +2064,7 @@
       88.36,
       22.57
      ],
+     "place": "place-calcutta",
      "text": {
       "en": "Deities are installed, and Bhaktivinoda Āsana becomes Śrī Gauḍīya Maṭha.",
       "ru": "Установлены Божества, и Бхактивинода Асана становится Шри Гаудия Матхом."
@@ -2077,6 +2081,11 @@
       "en": "Dacca",
       "ru": "Дакка"
      },
+     "at": [
+      90.3889,
+      23.7644
+     ],
+     "place": "place-dacca",
      "year": {
       "en": "October 1921",
       "ru": "Октябрь 1921 года"
@@ -2089,7 +2098,8 @@
       "en": "the chronologies of the Gauḍīya Maṭhas",
       "ru": "хронологии Гаудия Матхов"
      },
-     "read": "sources"
+     "read": "sources",
+     "side": "right"
     },
     {
      "name": {
@@ -2104,6 +2114,7 @@
       76.85,
       29.97
      ],
+     "place": "place-kurukshetra",
      "text": {
       "en": "At the time of the solar eclipse an exhibition of the pastimes of Kṛṣṇa opens.",
       "ru": "Во время солнечного затмения открывается выставка о лилах Кришны."
@@ -2128,6 +2139,7 @@
       80.27,
       13.08
      ],
+     "place": "place-madras",
      "text": {
       "en": "Deities are installed.",
       "ru": "Установлены Божества."
@@ -2152,6 +2164,7 @@
       77.58,
       27.55
      ],
+     "place": "place-vraja",
      "text": {
       "en": "The parikramā of Vraja-maṇḍala begins: eighty-four krośas on foot.",
       "ru": "Начинается парикрама Враджа-мандалы: восемьдесят четыре кроши пешком."
@@ -2271,7 +2284,15 @@
    "sb-4-28-31"
   ],
   "own": {
-   "line": {"me": "bhaktisiddhanta", "names": {"disciples": {"en": "The disciples of Śrīla Prabhupāda", "ru": "Ученики Шрилы Прабхупады"}}},
+   "line": {
+    "me": "bhaktisiddhanta",
+    "names": {
+     "disciples": {
+      "en": "The disciples of Śrīla Prabhupāda",
+      "ru": "Ученики Шрилы Прабхупады"
+     }
+    }
+   },
    "tab": {
     "en": "Connections",
     "ru": "Связи"
@@ -2335,6 +2356,45 @@
   }
  },
  {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "cite": "pranama",
+  "own": {
+   "mantras": [
+    {
+     "sa": [
+      "nama oṁ viṣṇu-pādāya",
+      "kṛṣṇa-preṣṭhāya bhū-tale",
+      "śrīmate bhaktisiddhānta-",
+      "sarasvatīti nāmine"
+     ],
+     "script": {
+      "hi": "नम ॐ विष्णुपादाय\nकृष्णप्रेष्ठाय भूतले\nश्रीमते भक्तिसिद्धान्त-\nसरस्वतीति नामिने",
+      "bn": "নম ওঁ বিষ্ণুপাদায়\nকৃষ্ণপ্রেষ্ঠায় ভূতলে\nশ্রীমতে ভক্তিসিদ্ধান্ত-\nসরস্বতীতি নামিনে"
+     }
+    },
+    {
+     "sa": [
+      "śrī-vārṣabhānavī-devī-",
+      "dayitāya kṛpābdhaye",
+      "kṛṣṇa-sambandha-vijñāna-",
+      "dāyine prabhave namaḥ"
+     ],
+     "script": {
+      "hi": "श्रीवार्षभानवीदेवी-\nदयिताय कृपाब्धये\nकृष्णसम्बन्धविज्ञान-\nदायिने प्रभवे नमः",
+      "bn": "শ্রীবার্ষভানবীদেবী-\nদয়িতায় কৃপাব্ধয়ে\nকৃষ্ণসম্বন্ধবিজ্ঞান-\nদায়িনে প্রভবে নমঃ"
+     }
+    }
+   ],
+   "tab": {
+    "en": "Praṇāma-mantra",
+    "ru": "Пранама-мантра",
+    "hi": "प्रणाम-मन्त्र",
+    "bn": "প্রণাম-মন্ত্র"
+   }
+  }
+ },
+ {
   "id": "life",
   "block": "bs-life",
   "chapter": {
@@ -2392,7 +2452,8 @@
      "ref": {
       "en": "the chronologies",
       "ru": "хронологии"
-     }
+     },
+     "edition": "gm-chrono"
     },
     {
      "book": {
@@ -2554,7 +2615,8 @@
      "ref": {
       "en": "March 31, 1935",
       "ru": "31 марта 1935 года"
-     }
+     },
+     "edition": "harmonist"
     }
    ]
   }

@@ -19,7 +19,10 @@
    "svarupa-damodara",
    "sarvabhauma",
    "rupa",
-   "prataparudra"
+   "prataparudra",
+   "bhaktivinoda",
+   "bhaktisiddhanta",
+   "ramananda-raya"
   ]
  },
  "place-vidyanagara": {
@@ -38,7 +41,8 @@
   "google": "https://www.google.com/maps/search/?api=1&query=17.0177%2C81.7314",
   "apple": "https://maps.apple.com/?q=Kovvur&ll=17.0177,81.7314",
   "who": [
-   "gauranga"
+   "gauranga",
+   "ramananda-raya"
   ]
  },
  "place-godavari": {
@@ -57,7 +61,8 @@
   "google": "https://www.google.com/maps/search/?api=1&query=17.0177%2C81.7314",
   "apple": "https://maps.apple.com/?q=Godavari%20River%20Rajahmundry&ll=17.0177,81.7314",
   "who": [
-   "gauranga"
+   "gauranga",
+   "ramananda-raya"
   ]
  },
  "place-vrindavan": {
@@ -77,7 +82,8 @@
   "apple": "https://maps.apple.com/?q=Vrindavan%2C%20Uttar%20Pradesh",
   "who": [
    "gauranga",
-   "rupa"
+   "rupa",
+   "jagannatha-dasa-babaji"
   ]
  },
  "place-remuna": {
@@ -96,7 +102,8 @@
   "google": "https://www.google.com/maps/search/?api=1&query=21.53%2C86.87",
   "apple": "https://maps.apple.com/?q=Khirachora%20Gopinatha%20Temple%20Remuna&ll=21.53,86.87",
   "who": [
-   "gauranga"
+   "gauranga",
+   "ramananda-raya"
   ]
  },
  "place-kataka": {
@@ -116,7 +123,8 @@
   "apple": "https://maps.apple.com/?q=Cuttack&ll=20.4625,85.8830",
   "who": [
    "gauranga",
-   "prataparudra"
+   "prataparudra",
+   "ramananda-raya"
   ]
  },
  "place-alalanatha": {
@@ -136,6 +144,576 @@
   "apple": "https://maps.apple.com/?q=Alarnath%20Temple%20Brahmagiri%20Odisha",
   "who": [
    "gauranga"
+  ]
+ },
+ "place-navadvipa": {
+  "name": {
+   "en": "Navadvīpa",
+   "ru": "Навадвипа"
+  },
+  "where": {
+   "en": "District of Nadia, West Bengal, India",
+   "ru": "Округ Надия, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "The holy land on the banks of the Gaṅgā where Gaurāṅga Mahāprabhu appeared; the nine islands of Navadvīpa are walked in parikramā.",
+   "ru": "Святая земля на берегах Ганги, где явился Гауранга Махапрабху; девять островов Навадвипы обходят парикрамой."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.41%2C88.37",
+  "apple": "https://maps.apple.com/?q=Navadvipa&ll=23.41,88.37",
+  "who": [
+   "gauranga",
+   "bhaktivinoda",
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta",
+   "praudha-maya"
+  ]
+ },
+ "place-mayapur": {
+  "name": {
+   "en": "Māyāpur",
+   "ru": "Маяпур"
+  },
+  "where": {
+   "en": "Navadvīpa, district of Nadia, West Bengal, India",
+   "ru": "Навадвипа, округ Надия, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "The place of the appearance of Gaurāṅga Mahāprabhu in Navadvīpa; the temple of Yogapīṭha stands here.",
+   "ru": "Место явления Гауранги Махапрабху в Навадвипе; здесь стоит храм Йогапитхи."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.4242%2C88.388",
+  "apple": "https://maps.apple.com/?q=Mayapur&ll=23.4242,88.388",
+  "who": [
+   "gauranga",
+   "bhaktivinoda",
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta",
+   "prabhupada",
+   "praudha-maya"
+  ]
+ },
+ "place-godruma": {
+  "name": {
+   "en": "Godruma",
+   "ru": "Годрума"
+  },
+  "where": {
+   "en": "Navadvīpa, West Bengal, India",
+   "ru": "Навадвипа, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "An island of Navadvīpa where Svānanda-sukhada-kuñja, the house of Śrīla Bhaktivinoda Ṭhākura, stands; in 1890 the nāma-haṭṭa, the marketplace of the holy name, begins here.",
+   "ru": "Остров Навадвипы, где стоит Свананда-сукхада-кундж, дом Шрилы Бхактивиноды Тхакура; в 1890 году здесь начинается нама-хатта, рынок святого имени."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.405%2C88.37",
+  "apple": "https://maps.apple.com/?q=Godruma&ll=23.405,88.37",
+  "who": [
+   "bhaktivinoda",
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-kuliya": {
+  "name": {
+   "en": "Kuliyā",
+   "ru": "Кулия"
+  },
+  "where": {
+   "en": "Navadvīpa, West Bengal, India",
+   "ru": "Навадвипа, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "A place in Navadvīpa, across the river from Māyāpur, where the bhajana-kuṭīra of Śrīla Jagannātha dāsa Bābājī Mahārāja stood.",
+   "ru": "Место в Навадвипе, за рекой от Маяпура, где стоял бхаджана-кутир Шрилы Джаганнатхи даса Бабаджи Махараджа."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.409%2C88.368",
+  "apple": "https://maps.apple.com/?q=Navadvipa&ll=23.409,88.368",
+  "who": [
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta",
+   "praudha-maya"
+  ]
+ },
+ "place-calcutta": {
+  "name": {
+   "en": "Calcutta",
+   "ru": "Калькутта"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The city on the Gaṅgā where Bhakti Bhavan, the house of Śrīla Bhaktivinoda Ṭhākura, and the marble temple at Bagbazar stand.",
+   "ru": "Город на Ганге, где стоят Бхакти Бхаван, дом Шрилы Бхактивиноды Тхакура, и мраморный храм на Багбазаре."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=22.57%2C88.36",
+  "apple": "https://maps.apple.com/?q=Calcutta&ll=22.57,88.36",
+  "who": [
+   "bhaktivinoda",
+   "jagannatha-dasa-babaji",
+   "bhaktisiddhanta",
+   "prabhupada"
+  ]
+ },
+ "place-kurukshetra": {
+  "name": {
+   "en": "Kurukṣetra",
+   "ru": "Курукшетра"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The place where on November 4, 1928, at the time of the solar eclipse, an exhibition of the pastimes of Kṛṣṇa opened.",
+   "ru": "Место, где 4 ноября 1928 года, во время солнечного затмения, открылась выставка о лилах Кришны."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=29.97%2C76.85",
+  "apple": "https://maps.apple.com/?q=Kurukshetra&ll=29.97,76.85",
+  "who": [
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-vraja": {
+  "name": {
+   "en": "Vraja",
+   "ru": "Врадж"
+  },
+  "where": {
+   "en": "Uttar Pradesh, India",
+   "ru": "Штат Уттар-Прадеш, Индия"
+  },
+  "about": {
+   "en": "Vraja-maṇḍala, the land of eighty-four krośas that is walked in parikramā.",
+   "ru": "Враджа-мандала, земля в восемьдесят четыре кроши, которую обходят парикрамой."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=27.55%2C77.58",
+  "apple": "https://maps.apple.com/?q=Vraja&ll=27.55,77.58",
+  "who": [
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-madras": {
+  "name": {
+   "en": "Madras",
+   "ru": "Мадрас"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The city where Madras Gauḍīya Maṭha stands; on January 23, 1932, Deities are installed here.",
+   "ru": "Город, где стоит Мадрас Гаудия Матх; 23 января 1932 года здесь установлены Божества."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=13.08%2C80.27",
+  "apple": "https://maps.apple.com/?q=Madras&ll=13.08,80.27",
+  "who": [
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-london": {
+  "name": {
+   "en": "London",
+   "ru": "Лондон"
+  },
+  "where": {
+   "en": "England",
+   "ru": "Англия"
+  },
+  "about": {
+   "en": "The city in England where the temple opens on December 14, 1969.",
+   "ru": "Город в Англии, где 14 декабря 1969 года открыт храм."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=51.51%2C-0.13",
+  "apple": "https://maps.apple.com/?q=London&ll=51.51,-0.13",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-new-york": {
+  "name": {
+   "en": "New York",
+   "ru": "Нью-Йорк"
+  },
+  "where": {
+   "en": "America",
+   "ru": "Америка"
+  },
+  "about": {
+   "en": "The city in America where kīrtana goes on in the park on October 9, 1966.",
+   "ru": "Город в Америке, где 9 октября 1966 года в парке идёт киртан."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=40.71%2C-74.0",
+  "apple": "https://maps.apple.com/?q=New%20York&ll=40.71,-74.0",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-moscow": {
+  "name": {
+   "en": "Moscow",
+   "ru": "Москва"
+  },
+  "where": {
+   "en": "Russia",
+   "ru": "Россия"
+  },
+  "about": {
+   "en": "The city in Russia where Śrīla Prabhupāda spent five days in June 1971.",
+   "ru": "Город в России, где Шрила Прабхупада провёл пять дней в июне 1971 года."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=55.75%2C37.62",
+  "apple": "https://maps.apple.com/?q=Moscow&ll=55.75,37.62",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-hamburg": {
+  "name": {
+   "en": "Hamburg",
+   "ru": "Гамбург"
+  },
+  "where": {
+   "en": "Germany",
+   "ru": "Германия"
+  },
+  "about": {
+   "en": "The city where Śrīla Prabhupāda arrived on August 25, 1969.",
+   "ru": "Город, куда Шрила Прабхупада приехал 25 августа 1969 года."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=53.55%2C9.99",
+  "apple": "https://maps.apple.com/?q=Hamburg&ll=53.55,9.99",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-paris": {
+  "name": {
+   "en": "Paris",
+   "ru": "Париж"
+  },
+  "where": {
+   "en": "France",
+   "ru": "Франция"
+  },
+  "about": {
+   "en": "The city in France that Śrīla Prabhupāda first visited on June 25, 1971.",
+   "ru": "Город во Франции, куда Шрила Прабхупада впервые приехал 25 июня 1971 года."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=48.86%2C2.35",
+  "apple": "https://maps.apple.com/?q=Paris&ll=48.86,2.35",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-simantadvipa": {
+  "name": {
+   "en": "Sīmantadvīpa",
+   "ru": "Симантадвипа"
+  },
+  "where": {
+   "en": "Navadvīpa, West Bengal, India",
+   "ru": "Навадвипа, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "An island of Navadvīpa where, out of love for Gaurāṅga Mahāprabhu, Pārvatī Devī abides as Sīmantinī Devī.",
+   "ru": "Остров Навадвипы, где Парвати Деви из любви к Гауранге Махапрабху пребывает как Симантини Деви."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.44%2C88.39",
+  "apple": "https://maps.apple.com/?q=Simantadwip%20Mayapur&ll=23.44,88.39",
+  "who": []
+ },
+ "place-dinajpur": {
+  "name": {
+   "en": "Dinajpur",
+   "ru": "Динаджпур"
+  },
+  "where": {
+   "en": "Dinajpur District, Rangpur Division, Bangladesh",
+   "ru": "Округ Динаджпур, область Рангпур, Бангладеш"
+  },
+  "about": {
+   "en": "Here in 1868 Śrīla Bhaktivinoda Ṭhākura was in government service, and Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta came to hand; here in 1869 the speech “The Bhagavat” was delivered.",
+   "ru": "Здесь в 1868 году Шрила Бхактивинода Тхакур был на государственной службе, и в руки пришли «Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита»; здесь в 1869 году произнесена речь «The Bhagavat»."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=25.6289%2C88.6369",
+  "apple": "https://maps.apple.com/?q=Dinajpur&ll=25.6289,88.6369",
+  "coords": "https://en.wikipedia.org/wiki/Dinajpur",
+  "who": [
+   "bhaktivinoda"
+  ]
+ },
+ "place-narail": {
+  "name": {
+   "en": "Narail",
+   "ru": "Нараил"
+  },
+  "where": {
+   "en": "Narail District, Khulna Division, Bangladesh",
+   "ru": "Округ Нараил, область Кхулна, Бангладеш"
+  },
+  "about": {
+   "en": "Here Śrīla Bhaktivinoda Ṭhākura served from 1878; here dīkṣā was taken, and here in 1881 the journal Sajjana-toṣaṇī was begun.",
+   "ru": "Здесь Шрила Бхактивинода Тхакур служил с 1878 года; здесь принята дикша, здесь же в 1881 году начат журнал «Саджджана-тошани»."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.1833%2C89.5000",
+  "apple": "https://maps.apple.com/?q=Narail&ll=23.1833,89.5000",
+  "coords": "https://en.wikipedia.org/wiki/Narail",
+  "who": [
+   "bhaktivinoda"
+  ]
+ },
+ "place-serampore": {
+  "name": {
+   "en": "Serampore",
+   "ru": "Серампур"
+  },
+  "where": {
+   "en": "Hooghly district, West Bengal, India",
+   "ru": "Округ Хугли, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "Here in 1884 Bimala Prasāda, the future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, received the holy name and tulasī beads from the father, Śrīla Bhaktivinoda Ṭhākura.",
+   "ru": "Здесь в 1884 году Бимала Прасада, будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада, получил от отца, Шрилы Бхактивиноды Тхакура, святое имя и чётки из туласи."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=22.7500%2C88.3400",
+  "apple": "https://maps.apple.com/?q=Serampore&ll=22.7500,88.3400",
+  "coords": "https://en.wikipedia.org/wiki/Serampore",
+  "who": [
+   "bhaktivinoda",
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-tarakeshwar": {
+  "name": {
+   "en": "Tarakeshwar",
+   "ru": "Таракешвар"
+  },
+  "where": {
+   "en": "Hooghly district, West Bengal, India",
+   "ru": "Округ Хугли, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "Here in 1887 Śrīla Bhaktivinoda Ṭhākura heard in a dream words about Navadvīpa.",
+   "ru": "Здесь в 1887 году Шрила Бхактивинода Тхакур услышал во сне слова о Навадвипе."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=22.8900%2C88.0200",
+  "apple": "https://maps.apple.com/?q=Tarakeswar&ll=22.8900,88.0200",
+  "coords": "https://en.wikipedia.org/wiki/Tarakeswar",
+  "who": [
+   "bhaktivinoda"
+  ]
+ },
+ "place-ula": {
+  "name": {
+   "en": "Ulā (Birnagar)",
+   "ru": "Ула (Бирнагар)"
+  },
+  "where": {
+   "en": "Birnagar, Nadia district, West Bengal, India",
+   "ru": "Бирнагар, округ Надия, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "The village, also called Birnagar, where Śrīla Bhaktivinoda Ṭhākura appeared on September 2, 1838.",
+   "ru": "Селение, которое называют и Бирнагар; здесь 2 сентября 1838 года явился Шрила Бхактивинода Тхакур."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.2433%2C88.5582",
+  "apple": "https://maps.apple.com/?q=Birnagar&ll=23.2433,88.5582",
+  "coords": "https://en.wikipedia.org/wiki/Birnagar",
+  "who": [
+   "bhaktivinoda"
+  ]
+ },
+ "place-krishnanagar": {
+  "name": {
+   "en": "Krishnanagar",
+   "ru": "Кришнанагар"
+  },
+  "where": {
+   "en": "Nadia district, West Bengal, India",
+   "ru": "Округ Надия, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "Here Śrīla Bhaktivinoda Ṭhākura entered the college at the age of seven, and from 1887 served here and went from here to Navadvīpa every Saturday.",
+   "ru": "Здесь Шрила Бхактивинода Тхакур в семь лет поступил в колледж, а с 1887 года служил и каждую субботу ездил отсюда в Навадвипу."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.4000%2C88.5000",
+  "apple": "https://maps.apple.com/?q=Krishnanagar&ll=23.4000,88.5000",
+  "coords": "https://en.wikipedia.org/wiki/Krishnanagar,_Nadia",
+  "who": [
+   "bhaktivinoda",
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-chapra": {
+  "name": {
+   "en": "Chapra",
+   "ru": "Чхапра"
+  },
+  "where": {
+   "en": "Saran district, Bihar, India",
+   "ru": "Округ Саран, штат Бихар, Индия"
+  },
+  "about": {
+   "en": "Here in 1866 the government service of Śrīla Bhaktivinoda Ṭhākura began.",
+   "ru": "Здесь в 1866 году началась государственная служба Шрилы Бхактивиноды Тхакура."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=25.7848%2C84.7274",
+  "apple": "https://maps.apple.com/?q=Chhapra&ll=25.7848,84.7274",
+  "coords": "https://en.wikipedia.org/wiki/Chhapra",
+  "who": [
+   "bhaktivinoda"
+  ]
+ },
+ "place-bhadrak": {
+  "name": {
+   "en": "Bhadrak",
+   "ru": "Бхадрак"
+  },
+  "where": {
+   "en": "Bhadrak district, Orissa, India",
+   "ru": "Округ Бхадрак, штат Орисса, Индия"
+  },
+  "about": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura taught here; Śrīla Rāmānanda Rāya accompanied Gaurāṅga Mahāprabhu as far as Bhadraka on the way to Vṛndāvana.",
+   "ru": "Здесь преподавал Шрила Бхактивинода Тхакур; до Бхадрака Шрила Рамананда Рай сопровождал Гаурангу Махапрабху по дороге во Вриндаван."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=21.0600%2C86.5000",
+  "apple": "https://maps.apple.com/?q=Bhadrak&ll=21.0600,86.5000",
+  "coords": "https://en.wikipedia.org/wiki/Bhadrak",
+  "who": [
+   "gauranga",
+   "ramananda-raya",
+   "bhaktivinoda"
+  ]
+ },
+ "place-midnapore": {
+  "name": {
+   "en": "Midnapore",
+   "ru": "Миднапур"
+  },
+  "where": {
+   "en": "Paschim Medinipur district, West Bengal, India",
+   "ru": "Округ Пашчим-Мединипур, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura taught here.",
+   "ru": "Здесь преподавал Шрила Бхактивинода Тхакур."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=22.4240%2C87.3190",
+  "apple": "https://maps.apple.com/?q=Midnapore&ll=22.4240,87.3190",
+  "coords": "https://en.wikipedia.org/wiki/Midnapore",
+  "who": [
+   "bhaktivinoda"
+  ]
+ },
+ "place-dacca": {
+  "name": {
+   "en": "Dacca",
+   "ru": "Дакка"
+  },
+  "where": {
+   "en": "Dhaka District, Dhaka Division, Bangladesh",
+   "ru": "Округ Дакка, область Дакка, Бангладеш"
+  },
+  "about": {
+   "en": "Here in October 1921 Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda founded Śrī Mādhva Gauḍīya Maṭha.",
+   "ru": "Здесь в октябре 1921 года Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада основал Шри Мадхва Гаудия Матх."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.7644%2C90.3889",
+  "apple": "https://maps.apple.com/?q=Dhaka&ll=23.7644,90.3889",
+  "coords": "https://en.wikipedia.org/wiki/Dhaka",
+  "who": [
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-kasimbazar": {
+  "name": {
+   "en": "Kasimbazar",
+   "ru": "Касимбазар"
+  },
+  "where": {
+   "en": "Murshidabad district, West Bengal, India",
+   "ru": "Округ Муршидабад, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "Here on March 21, 1912, at the Vaiṣṇava assembly of Maharaja Manindra Chandra Nandi, Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda spoke on pure devotion.",
+   "ru": "Здесь 21 марта 1912 года, на собрании вайшнавов у махараджи Маниндры Чандры Нанди, Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада говорил о чистой преданности."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=24.1200%2C88.2800",
+  "apple": "https://maps.apple.com/?q=Cossimbazar&ll=24.1200,88.2800",
+  "coords": "https://en.wikipedia.org/wiki/Cossimbazar",
+  "who": [
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-new-delhi": {
+  "name": {
+   "en": "New Delhi",
+   "ru": "Нью-Дели"
+  },
+  "where": {
+   "en": "New Delhi district, National Capital Territory of Delhi, India",
+   "ru": "Округ Нью-Дели, Национальная столичная территория Дели, Индия"
+  },
+  "about": {
+   "en": "From here on December 2, 1975, Śrīla Prabhupāda wrote the letter to Tuṣṭa Kṛṣṇa Swami.",
+   "ru": "Отсюда 2 декабря 1975 года Шрила Прабхупада написал письмо Тушта Кришне Свами."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=28.6139%2C77.2089",
+  "apple": "https://maps.apple.com/?q=New%20Delhi&ll=28.6139,77.2089",
+  "coords": "https://en.wikipedia.org/wiki/New_Delhi",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-berkeley": {
+  "name": {
+   "en": "Berkeley",
+   "ru": "Беркли"
+  },
+  "where": {
+   "en": "Alameda County, California, USA",
+   "ru": "Округ Аламида, штат Калифорния, США"
+  },
+  "about": {
+   "en": "Here in July 1975 Śrīla Prabhupāda spoke at a press conference.",
+   "ru": "Здесь в июле 1975 года Шрила Прабхупада говорил на пресс-конференции."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=37.8717%2C-122.2728",
+  "apple": "https://maps.apple.com/?q=Berkeley&ll=37.8717,-122.2728",
+  "coords": "https://en.wikipedia.org/wiki/Berkeley,_California",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-vrajapattana": {
+  "name": {
+   "en": "Vrajapattana",
+   "ru": "Враджапаттана"
+  },
+  "where": {
+   "en": "Śrī Caitanya Maṭha, Māyāpur, Nadia district, West Bengal, India",
+   "ru": "Шри Чайтанья Матх, Маяпур, округ Надия, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "Here in February 1909 a hut for the bhajana of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda was set up; Śrī Caitanya Maṭha later stood on this place.",
+   "ru": "Здесь в феврале 1909 года поставлена хижина для бхаджана Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады; на этом месте потом встал Шри Чайтанья Матх."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.4423%2C88.3984",
+  "apple": "https://maps.apple.com/?q=Chaitanya%20Math%20Mayapur&ll=23.4423,88.3984",
+  "coords": "https://srimayapurdhama.com/?p=2127",
+  "who": [
+   "bhaktisiddhanta"
   ]
  }
 }

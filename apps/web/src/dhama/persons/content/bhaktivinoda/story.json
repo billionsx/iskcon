@@ -105,7 +105,8 @@
      "src": {
       "en": "Harikṛpā Dāsa · The Disappearance of Śrīla Bhaktivinoda Ṭhākura, chapter 4 of the book about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
       "ru": "Харикрипа дас · «Уход Шрилы Бхактивиноды Тхакура», глава 4 книги о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
-     }
+     },
+     "edition": "harikripa"
     },
     {
      "label": {
@@ -119,7 +120,8 @@
      "src": {
       "en": "Paramānanda Dāsa Brahmacārī · Samādhi Observance · Sajjana-toṣaṇī, volume 18, issue 1, 1915",
       "ru": "Парамананда дас Брахмачари · «Церемония самадхи» · «Саджджана-тошани», том 18, выпуск 1, 1915 год"
-     }
+     },
+     "edition": "st18"
     }
    ]
   },
@@ -296,6 +298,7 @@
       "hi": "उला",
       "bn": "উলা"
      },
+     "place": "place-ula",
      "text": {
       "en": "The place of appearance.",
       "ru": "Место явления.",
@@ -320,6 +323,7 @@
       "hi": "कटक",
       "bn": "কটক"
      },
+     "place": "place-kataka",
      "text": {
       "en": "A teacher in the schools of Orissa and Midnapore.",
       "ru": "Учитель в школах Ориссы и Миднапура.",
@@ -344,6 +348,7 @@
       "hi": "छपरा",
       "bn": "ছাপরা"
      },
+     "place": "place-chapra",
      "text": {
       "en": "Government service begins. The same year, the first pilgrimage to Vṛndāvana.",
       "ru": "Начало государственной службы. В том же году первое паломничество во Вриндаван.",
@@ -368,6 +373,7 @@
       "hi": "दिनाजपुर",
       "bn": "দিনাজপুর"
      },
+     "place": "place-dinajpur",
      "text": {
       "en": "Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta come to hand.",
       "ru": "В руки приходят «Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита».",
@@ -392,6 +398,7 @@
       "hi": "पुरी",
       "bn": "পুরী"
      },
+     "place": "place-puri",
      "text": {
       "en": "Care of the temple of Lord Jagannātha.",
       "ru": "Надзор за порядком в храме Господа Джаганнатхи.",
@@ -416,6 +423,7 @@
       "hi": "नड़ाइल",
       "bn": "নড়াইল"
      },
+     "place": "place-narail",
      "text": {
       "en": "Śrī Kṛṣṇa-saṁhitā, Kalyāṇa-kalpataru and dīkṣā.",
       "ru": "«Шри Кришна-самхита», «Кальяна-калпатару» и дикша.",
@@ -436,10 +444,11 @@
      },
      "name": {
       "en": "Serampore",
-      "ru": "Шрирампур",
+      "ru": "Серампур",
       "hi": "श्रीरामपुर",
       "bn": "শ্রীরামপুর"
      },
+     "place": "place-serampore",
      "text": {
       "en": "Across the river from Calcutta, near the house Bhakti Bhavan.",
       "ru": "Недалеко от Калькутты, где стоит дом Бхакти Бхаван.",
@@ -464,6 +473,7 @@
       "hi": "कृष्णनगर",
       "bn": "কৃষ্ণনগর"
      },
+     "place": "place-krishnanagar",
      "text": {
       "en": "Every Saturday, a journey to Navadvīpa.",
       "ru": "Каждую субботу поездка в Навадвипу.",
@@ -488,6 +498,7 @@
       "hi": "मायापुर",
       "bn": "মায়াপুর"
      },
+     "place": "place-mayapur",
      "text": {
       "en": "The Deities of Gaurāṅga Mahāprabhu are installed. Government service is left.",
       "ru": "Установлены Мурти Гауранги Махапрабху. Государственная служба оставлена.",
@@ -1956,7 +1967,9 @@
    "any-stage"
   ],
   "own": {
-   "line": {"me": "bhaktivinoda"},
+   "line": {
+    "me": "bhaktivinoda"
+   },
    "tab": {
     "en": "Connections with personalities",
     "ru": "Связи с личностями"
@@ -2023,6 +2036,33 @@
      "to": "prabhupada"
     }
    ]
+  }
+ },
+ {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "cite": "pranama",
+  "own": {
+   "mantras": [
+    {
+     "sa": [
+      "namo bhaktivinodāya",
+      "sac-cid-ānanda-nāmine",
+      "gaura-śakti-svarūpāya",
+      "rūpānuga-varāya te"
+     ],
+     "script": {
+      "hi": "नमो भक्तिविनोदाय\nसच्चिदानन्दनामिने\nगौरशक्तिस्वरूपाय\nरूपानुगवराय ते",
+      "bn": "নমো ভক্তিবিনোদায়\nসচ্চিদানন্দনামিনে\nগৌরশক্তিস্বরূপায়\nরূপানুগবরায় তে"
+     }
+    }
+   ],
+   "tab": {
+    "en": "Praṇāma-mantra",
+    "ru": "Пранама-мантра",
+    "hi": "प्रणाम-मन्त्र",
+    "bn": "প্রণাম-মন্ত্র"
+   }
   }
  },
  {
@@ -2273,7 +2313,7 @@
      },
      "text": {
       "en": "Serampore.",
-      "ru": "Шрирампур.",
+      "ru": "Серампур.",
       "hi": "श्रीरामपुर।",
       "bn": "শ্রীরামপুর।"
      }
@@ -2553,7 +2593,8 @@
      "ref": {
       "en": "Purī · 1871",
       "ru": "Пури · 1871 год"
-     }
+     },
+     "edition": "bio1916"
     },
     {
      "book": {
@@ -2589,7 +2630,8 @@
      "ref": {
       "en": "Śrī Nagara-kīrtana · Song 1",
       "ru": "Шри Нагара-киртана · песня 1"
-     }
+     },
+     "edition": "songs"
     },
     {
      "book": {
@@ -2607,7 +2649,8 @@
      "ref": {
       "en": "volume 4 · issue 3",
       "ru": "том 4 · выпуск 3"
-     }
+     },
+     "edition": "bvi"
     },
     {
      "book": {
@@ -2679,7 +2722,8 @@
      "ref": {
       "en": "London · 1898 · pages 349–351",
       "ru": "Лондон · 1898 год · страницы 349–351"
-     }
+     },
+     "edition": "bio1916"
     },
     {
      "book": {
@@ -2769,7 +2813,8 @@
      "ref": {
       "en": "chapter 4 of the book about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
       "ru": "глава 4 книги о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
-     }
+     },
+     "edition": "harikripa"
     },
     {
      "book": {
@@ -2787,7 +2832,8 @@
      "ref": {
       "en": "volume 18 · issue 1 · 1915",
       "ru": "том 18 · выпуск 1 · 1915 год"
-     }
+     },
+     "edition": "st18"
     },
     {
      "book": {
@@ -2805,7 +2851,8 @@
      "ref": {
       "en": "volume 1, chapters 20, 30 and 34 · volume 2, chapter 62",
       "ru": "том 1, главы 20, 30 и 34 · том 2, глава 62"
-     }
+     },
+     "edition": "lilamrta"
     }
    ]
   }

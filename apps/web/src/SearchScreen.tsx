@@ -20,6 +20,7 @@ import { useCatalog, catalogNow, canonicalCatalogScriptures } from "./bookCatalo
 import { searchBooks } from "./bookSearch";
 import { loadCityDocs, searchStatic, type StaticHit, type CityDoc, type LocCity } from "./searchStatic";
 import type { PlaceItem } from "./placesShared";
+import { uniqueCentreHits } from "./searchCentreIdentity";
 import { SearchField } from "./ui/ios";
 
 type Person = { id: string; type: string | null; name_ru: string | null; name_iast: string | null };
@@ -366,7 +367,7 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
 
   const r = searching && resScope === query ? res ?? EMPTY : EMPTY;
   // Центры: заявленные (D1, богатые карточки /center) сверху, затем каталог
-  // (/place/:id). Дубль каталога по совпадению англ. города с D1 убираем.
+  // (/place/:id). Город/название — не идентичность, только ID или canonical href.
   const centresUnified = useMemo<PlaceHit[]>(() => {
     const d1 = r.centers;
     const occurrences = new Map<string, number>();
@@ -375,11 +376,9 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
       occurrences.set(c.href, occurrence + 1);
       return { id: "d1c:" + JSON.stringify([c.href, occurrence]), title: c.name, sub: c.city, href: c.href };
     });
-    const d1Cities = new Set(d1.map((c) => (c.city || "").trim().toLowerCase()).filter(Boolean));
     const dir: PlaceHit[] = (searching && dirScope === query ? dirCentresRaw : [])
-      .filter((pl) => !d1Cities.has((pl.city || "").trim().toLowerCase()))
       .map((pl) => ({ id: "dc:" + pl.id, title: lang === "en" ? pl.name || pl.nameRu : pl.nameRu || pl.name, sub: [lang === "en" ? pl.city || pl.cityRu : pl.cityRu || pl.city, lang === "en" ? pl.country || pl.countryRu : pl.countryRu || pl.country].filter(Boolean).join(" · ") || null, href: "/place/" + pl.id }));
-    return [...d1Hits, ...dir];
+    return uniqueCentreHits([...d1Hits, ...dir]);
   }, [r.centers, dirCentresRaw, dirScope, query, searching, lang]);
   const restaurantsHits = useMemo<PlaceHit[]>(() =>
     (searching && dirScope === query ? dirRestRaw : []).map((pl) => ({ id: "dr:" + pl.id, title: lang === "en" ? pl.name || pl.nameRu : pl.nameRu || pl.name, sub: [lang === "en" ? pl.city || pl.cityRu : pl.cityRu || pl.city, lang === "en" ? pl.country || pl.countryRu : pl.countryRu || pl.country].filter(Boolean).join(" · ") || null, href: "/restaurant/" + pl.id })),
