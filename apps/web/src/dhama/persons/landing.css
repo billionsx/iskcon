@@ -256,7 +256,7 @@
 .pl-act .pl-more > div { background: #000; padding: var(--sp-5); gap: var(--sp-6); }
 .pl-act .pl-more .verse p { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .pl-links { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-para); }
-.pl-links a { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: rgb(224, 186, 112); text-decoration: none; min-height: 28px; display: inline-flex; align-items: center; }
+.pl-links a { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: rgb(224, 186, 112); text-decoration: none; display: inline-block; padding-block: var(--sp-1); }
 .pl-links a::after { content: "›"; margin-left: .3em; }
 
 /* ── беседа лестницей ── */
@@ -839,7 +839,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-spots circle { fill: var(--gold); fill-opacity: .82; stroke: #000; stroke-width: .5px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity .35s; } .pl-spots circle:hover { fill-opacity: 1; } .pl-spots circle.off { fill-opacity: 0; stroke-opacity: 0; pointer-events: none; }
 .pl-way { fill: none; stroke: var(--ink); stroke-opacity: .55; stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .pl-spot-names text { font-family: var(--text); font-weight: 600; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); fill: var(--ink); text-anchor: start; paint-order: stroke; stroke: #000; stroke-width: 3px; stroke-opacity: .8; vector-effect: non-scaling-stroke; pointer-events: none; } .pl-spot-names text[hidden] { display: none; }
-.pl-now { display: flex; align-items: baseline; gap: var(--sp-3); font-variant-numeric: tabular-nums; } .pl-now b { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } .pl-now span { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); }
+.pl-when-now { display: flex; align-items: baseline; gap: var(--sp-3); font-variant-numeric: tabular-nums; } .pl-when-now b { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } .pl-when-now span { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); }
 .pl-slide input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
 .pl-slide input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line); } .pl-slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: calc(-1 * var(--sp-3)); border-radius: 50%; background: var(--ink); }
 .pl-slide input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); } .pl-slide input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--ink); }

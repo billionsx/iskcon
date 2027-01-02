@@ -1,8 +1,8 @@
 {
  "l-canada": {
   "ref": {
-   "en": "Letter to Jayapatākā, January 21, 1970",
-   "ru": "Письмо Джаяпатаке, 21 января 1970 года"
+   "en": "Letter, January 21, 1970",
+   "ru": "Письмо от 21 января 1970 года"
   },
   "who": {
    "en": "Śrīla Prabhupāda",
@@ -21,8 +21,8 @@
  },
  "l-go": {
   "ref": {
-   "en": "Letter to Acyutānanda, June 14, 1970",
-   "ru": "Письмо Ачьютананде, 14 июня 1970 года"
+   "en": "Letter of Śrīla Prabhupāda",
+   "ru": "Письмо Шрилы Прабхупады"
   },
   "who": {
    "en": "Śrīla Prabhupāda",
@@ -61,8 +61,8 @@
  },
  "l-future": {
   "ref": {
-   "en": "Letter to Jayapatākā, August 26, 1970",
-   "ru": "Письмо Джаяпатаке, 26 августа 1970 года"
+   "en": "Letter, August 26, 1970",
+   "ru": "Письмо от 26 августа 1970 года"
   },
   "who": {
    "en": "Śrīla Prabhupāda",
@@ -121,48 +121,48 @@
  },
  "l-grand": {
   "ref": {
-   "en": "Letter to Jayapatākā, December 22, 1971",
-   "ru": "Письмо Джаяпатаке, 22 декабря 1971 года"
+   "en": "Letter, December 22, 1971",
+   "ru": "Письмо от 22 декабря 1971 года"
   },
   "who": {
    "en": "Śrīla Prabhupāda",
    "ru": "Шрила Прабхупада"
   },
   "text": {
-   "en": "I want that we shall hold a grand festival in Mayapur from middle of February to first March",
-   "ru": "Я хочу, чтобы мы провели в Маяпуре грандиозный праздник с середины февраля до первого марта"
+   "en": "I want that we shall hold a grand festival in Mayapur from middle of February to first March…",
+   "ru": "Я хочу, чтобы мы провели в Маяпуре грандиозный праздник с середины февраля до первого марта…"
   },
   "key": {
-   "en": "I want that we shall hold a grand festival in Mayapur from middle of February to first March",
-   "ru": "Я хочу, чтобы мы провели в Маяпуре грандиозный праздник с середины февраля до первого марта"
+   "en": "I want that we shall hold a grand festival in Mayapur from middle of February to first March…",
+   "ru": "Я хочу, чтобы мы провели в Маяпуре грандиозный праздник с середины февраля до первого марта…"
   },
   "edition": "sp-letters",
   "url": "https://jayapatakaswamiarchives.net/timeline/19711222SPL.html"
  },
  "l-best": {
   "ref": {
-   "en": "Letter to Jayapatākā",
-   "ru": "Письмо Джаяпатаке"
+   "en": "Letter of Śrīla Prabhupāda",
+   "ru": "Письмо Шрилы Прабхупады"
   },
   "who": {
    "en": "Śrīla Prabhupāda",
    "ru": "Шрила Прабхупада"
   },
   "text": {
-   "en": "You are the best man for this task of being responsible for our world headquarters at Mayapur",
-   "ru": "Ты самый подходящий человек для того, чтобы отвечать за наш мировой центр в Маяпуре"
+   "en": "You are the best man for this task of being responsible for our world headquarters at Mayapur…",
+   "ru": "Ты самый подходящий человек для того, чтобы отвечать за наш мировой центр в Маяпуре…"
   },
   "key": {
-   "en": "You are the best man for this task of being responsible for our world headquarters at Mayapur",
-   "ru": "Ты самый подходящий человек для того, чтобы отвечать за наш мировой центр в Маяпуре"
+   "en": "You are the best man for this task of being responsible for our world headquarters at Mayapur…",
+   "ru": "Ты самый подходящий человек для того, чтобы отвечать за наш мировой центр в Маяпуре…"
   },
   "edition": "sp-letters",
   "url": "https://prabhupadabooks.com/letters/vrindaban/october/22/1972/jayapataka"
  },
  "l-living": {
   "ref": {
-   "en": "Letter to Jayapatākā, January 6, 1974",
-   "ru": "Письмо Джаяпатаке, 6 января 1974 года"
+   "en": "Letter, January 6, 1974",
+   "ru": "Письмо от 6 января 1974 года"
   },
   "who": {
    "en": "Śrīla Prabhupāda",
@@ -199,26 +199,6 @@
   "edition": "sp-letters",
   "url": "https://prabhupadabooks.com/letters/new_vrindaban/june/26/1976/jayapataka"
  },
- "l-help": {
-  "ref": {
-   "en": "Letter to Jayapatākā, July 26, 1976",
-   "ru": "Письмо Джаяпатаке, 26 июля 1976 года"
-  },
-  "who": {
-   "en": "Śrīla Prabhupāda",
-   "ru": "Шрила Прабхупада"
-  },
-  "text": {
-   "en": "It is because you are helping me that all this has become possible",
-   "ru": "Всё это стало возможным потому, что вы мне помогаете"
-  },
-  "key": {
-   "en": "It is because you are helping me that all this has become possible",
-   "ru": "Всё это стало возможным потому, что вы мне помогаете"
-  },
-  "edition": "sp-letters",
-  "url": "https://prabhupadabooks.com/letters/july/01/1976/jayapataka"
- },
  "l-vouch": {
   "ref": {
    "en": "Letters of Śrīla Prabhupāda",
@@ -241,8 +221,8 @@
  },
  "r-init": {
   "ref": {
-   "en": "Bhaktivedanta VedaBase",
-   "ru": "Bhaktivedanta VedaBase"
+   "en": "Initiation record",
+   "ru": "Запись посвящения"
   },
   "who": {
    "en": "Śrīla Prabhupāda",
@@ -261,8 +241,8 @@
  },
  "r-credit": {
   "ref": {
-   "en": "Bhaktivedanta VedaBase",
-   "ru": "Bhaktivedanta VedaBase"
+   "en": "Recording of the morning walk",
+   "ru": "Запись утренней прогулки"
   },
   "who": {
    "en": "Śrīla Prabhupāda",
@@ -281,8 +261,8 @@
  },
  "r-struggle": {
   "ref": {
-   "en": "Bhaktivedanta VedaBase",
-   "ru": "Bhaktivedanta VedaBase"
+   "en": "Recording of the morning walk",
+   "ru": "Запись утренней прогулки"
   },
   "who": {
    "en": "Śrīla Prabhupāda",
@@ -298,26 +278,6 @@
   },
   "edition": "sp-records",
   "url": "https://vedabase.io/en/library/transcripts/760317mwmay/"
- },
- "r-india": {
-  "ref": {
-   "en": "Conversation, July 7, 1977",
-   "ru": "Беседа, 7 июля 1977 года"
-  },
-  "who": {
-   "en": "Śrīla Prabhupāda",
-   "ru": "Шрила Прабхупада"
-  },
-  "text": {
-   "en": "In India, Jayapatākā.",
-   "ru": "В Индии — Джаяпатака."
-  },
-  "key": {
-   "en": "In India, Jayapatākā",
-   "ru": "В Индии — Джаяпатака"
-  },
-  "edition": "sp-records",
-  "url": "https://vedabase.io/en/library/transcripts/770707r1vrn/"
  },
  "e-associate": {
   "ref": {
@@ -509,12 +469,12 @@
    "ru": "Е.С. Джаяпатака Свами Махарадж"
   },
   "text": {
-   "en": "He is the original spiritual master, and all the other spiritual masters are representative to Him.",
-   "ru": "Он изначальный духовный учитель, а все остальные духовные учителя — Его представители."
+   "en": "[Nityānanda Prabhu] is the original spiritual master, and all the other spiritual masters are representative to Him.",
+   "ru": "[Нитьянанда Прабху] изначальный духовный учитель, а все остальные духовные учителя — Его представители."
   },
   "key": {
-   "en": "He is the original spiritual master, and all the other spiritual masters are representative to Him",
-   "ru": "Он изначальный духовный учитель, а все остальные духовные учителя — Его представители"
+   "en": "[Nityānanda Prabhu] is the original spiritual master, and all the other spiritual masters are representative to Him",
+   "ru": "[Нитьянанда Прабху] изначальный духовный учитель, а все остальные духовные учителя — Его представители"
   },
   "edition": "jps-archives",
   "url": "https://jayapatakaswamiarchives.net/20210225NT.html"
@@ -779,26 +739,6 @@
   "edition": "tovp-org",
   "url": "https://tovp.org/tribute/tovp-team-celebrates-h-h-jayapataka-swamis-50th-sannyasa-anniversary/"
  },
- "n-degree": {
-  "ref": {
-   "en": "ISKCON Desire Tree",
-   "ru": "ISKCON Desire Tree"
-  },
-  "who": {
-   "en": "Kulavatī Kṛṣṇapriyā devī dāsī",
-   "ru": "Кулавати Кришнаприя деви даси"
-  },
-  "text": {
-   "en": "…the first devotee in ISKCON history to receive the Bhakti Sarvabhauma degree",
-   "ru": "…первый преданный в истории ИСККОН, получивший степень бхакти-сарвабхаума"
-  },
-  "key": {
-   "en": "…the first devotee in ISKCON history to receive the Bhakti Sarvabhauma degree",
-   "ru": "…первый преданный в истории ИСККОН, получивший степень бхакти-сарвабхаума"
-  },
-  "edition": "desire-tree",
-  "url": "https://iskcondesiretree.com/profiles/blogs/jayapataka-swami-becomes-first-to-receive-bhakti-sarvabhauma-degr"
- },
  "pranama": {
   "ref": {
    "en": "Vyāsa-pūjā book, 2025",
@@ -818,5 +758,24 @@
   },
   "edition": "jps-vyasa",
   "url": "https://jayapatakaswamivyasapuja.com/?pid=8830"
+ },
+ "ndm-temple": {
+  "ref": {
+   "en": "Śrī Navadvīpa-dhāma-māhātmya\nParikramā-khaṇḍa · Chapter 5 · Text 74",
+   "ru": "«Шри Навадвипа-дхама-махатмья»\nПарикрама-кханда · глава 5 · текст 75"
+  },
+  "who": {
+   "en": "Nityānanda Prabhu to Śrīla Jīva Gosvāmī",
+   "ru": "Нитьянанда Прабху обращается к Шриле Дживе Госвами"
+  },
+  "text": {
+   "en": "One wonderful Temple will manifest, and there daily worship of Gaurāṅga will flourish.",
+   "ru": "В этом удивительном храме поклонение Шри Гауранге Махапрабху будет расти день ото дня."
+  },
+  "key": {
+   "en": "One wonderful Temple will manifest, and there daily worship of Gaurāṅga will flourish",
+   "ru": "В этом удивительном храме поклонение Шри Гауранге Махапрабху будет расти день ото дня"
+  },
+  "edition": "ndm"
  }
 }
