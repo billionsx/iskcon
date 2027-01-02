@@ -1,0 +1,123 @@
+/**
+ * Блоки раздела о Храме Ведического Планетария. Вид: tovp.css, движение: tovp.client.js, слова: ../content/tovp/.
+ * Снимки подлинные; место осмотра храма (pl-tv-look) ждёт объёмную модель: она встаёт в .tv-model и берёт те же части (data-part).
+ * Строка источника у сведений о стройке ведёт прямо на страницу источника, у цитат к стиху, книге или в окно об издании.
+ */
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Lang, Words } from "../heads";
+import { esc, picture, quoted, set, sourced, w, type Block, type Ctx, type Scene } from "../kit";
+import { near } from "../../langs";
+import photosData from "../content/tovp/photos.json";
+
+const own = <T,>(s: Scene, k: string) => s.own?.[k] as T;
+const head = (c: Ctx, s: Scene) => `<div class="pl-head rise">${s.chapter ? `<p class="pl-kick">${w(c, s.chapter)}</p>` : ""}<h2>${w(c, s.title)}</h2>${s.text ? `<p class="pl-lead">${w(c, s.text)}</p>` : ""}</div>`;
+const spans = (c: Ctx, v: Words) => v[c.lang].split(" · ").map((x) => `<span>${set(x, c.lang)}</span>`).join("");
+/** Источник сведений о стройке: сплошная линия, открывает страницу источника. */
+const from = (c: Ctx, v: Words, url: string) => `<p class="pl-ref"><a class="pl-src-go" href="${esc(url)}" target="_blank" rel="noopener">${spans(c, v)}</a></p>`;
+/** Источник цитаты, чья книга или журнал стоит в библиотеке сайта: строка ведёт на её страницу. */
+const book = (c: Ctx, k: string, href?: string) => {
+  const s = c.p.sources[k], [name, ...rest] = s.ref[c.lang].split("\n"), inner = `<cite>${set(name, c.lang)}</cite><i>${rest.join(" · ").split(" · ").map((x) => `<span>${set(x, c.lang)}</span>`).join("")}</i>`;
+  return `<footer class="tv-by">${href ? `<a class="pl-src-go" href="${esc(near(c.lang, href))}">${inner}</a>` : sourced(c, k, inner)}</footer>`;
+};
+
+interface Part { id: string; name: Words; text: Words; ref: Words; url: string; media: string; at: [number, number, number] }
+interface Shot { id: string; w: number; h: number; tone: string; date: string; ru: string; en: string; author: string; license: string; licenseUrl: string; page: string }
+const SHOTS = photosData as Shot[];
+
+/** Вся хронология: файл на язык, приходит, когда человек её открыл. Строка: [дата, конец, текст, источник, адрес]. */
+let fullPath: Partial<Record<Lang, string>> = {}, fullCount = 0;
+export function files(root: string): [string, string][] {
+  const f = join(root, "content/tovp/chronicle.json"); fullPath = {}; fullCount = 0; if (!existsSync(f)) return [];
+  const all = JSON.parse(readFileSync(f, "utf8")) as { d: string; to?: string; ru: string; en: string; src: string; url: string }[]; fullCount = all.length;
+  return (["en", "ru"] as Lang[]).map((l) => { const s = JSON.stringify(all.map((x) => [x.d, x.to ?? "", x[l as "en" | "ru"], x.src, x.url])), name = `assets/tovp-chronicle-${l}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.json`; fullPath[l] = "/" + name; return [name, s]; });
+}
+
+const UI = {
+  close: { en: "Close", ru: "Закрыть" }, info: { en: "About the photograph", ru: "О снимке" }, next: { en: "Next", ru: "Следующий" }, prev: { en: "Previous", ru: "Предыдущий" },
+  author: { en: "Photograph", ru: "Снимок" }, rights: { en: "Rights", ru: "Права" }, source: { en: "Source", ru: "Источник" }, date: { en: "Date", ru: "Дата" }, place: { en: "Place", ru: "Место" }, maps: { en: "Open in maps", ru: "Открыть на карте" }, year: { en: "Year", ru: "Год" }, day: { en: "day|days", ru: "день|дня|дней" }, level: { en: "Level", ru: "Уровень" },
+} as const;
+const ui = (c: Ctx, k: keyof typeof UI) => UI[k][c.lang === "ru" ? "ru" : "en"];
+
+export const blocks: Record<string, Block> = {
+  /** Первый экран: купол во весь кадр, имя под ним, рядом вход к осмотру храма. */
+  "pl-tv-hero": (c, s) => `<div class="tv-hero"><figure class="tv-hero-pic">${picture(c, s.media!, "(max-width: 734px) 100vw, 62vw", { eager: true })}</figure><div class="tv-hero-in"><p class="pl-kick">${w(c, s.chapter)}</p><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><p class="tv-hero-line">${w(c, s.text)}</p><p class="tv-go"><a class="pill" href="${own<string>(s, "to")}">${w(c, own<Words>(s, "go"))}</a></p></div></div>`,
+
+  /** Осмотр: часть храма выбрана в списке, кадр подходит к ней. */
+  "pl-tv-look": (c, s) => {
+    const parts = own<Part[]>(s, "parts");
+    return `<div class="wrap">${head(c, s)}<div class="tv-look" data-at=""><div class="tv-stage"><div class="tv-model" hidden></div>${picture(c, s.media!, "(max-width: 734px) 180vw, 1240px", { cls: "tv-shot on" })}${parts.map((p) => `<div class="tv-shot" data-part="${p.id}" style="--x:${p.at[0]}%;--y:${p.at[1]}%;--z:${p.at[2]}">${picture(c, p.media, "(max-width: 734px) 220vw, 1600px")}</div>`).join("")}</div><div class="tv-parts">${parts.map((p) => `<details name="tv-part" data-part="${p.id}"><summary><i class="pl-plus" aria-hidden="true"></i><b>${w(c, p.name)}</b></summary><div><p>${w(c, p.text)}</p>${from(c, p.ref, p.url)}</div></details>`).join("")}</div></div></div>`;
+  },
+
+  /** Предсказание: стих за стихом загорается под пальцем, последний стоит один. */
+  "pl-tv-word": (c, s) => {
+    const o = s.own as { verses: Words[]; bn: string; iast: string; href: string; said: Words; when: Words[] };
+    return `<div class="tv-mist">${picture(c, s.media!, "(max-width: 734px) 200vw, 1440px")}</div><div class="wrap tv-word">${head(c, s)}<blockquote class="tv-verses">${o.verses.map((v) => `<p>${w(c, v)}</p>`).join("")}<p class="tv-last">${w(c, c.p.sources[s.cite!].key)}</p><p class="tv-orig" lang="bn">${esc(o.bn)}</p><p class="tv-orig" lang="bn-Latn">${o.iast.split("\n").map((x) => `<span>${esc(x)}</span>`).join(" ")}</p><p class="tv-whose">${w(c, c.p.sources[s.cite!].by)}</p>${book(c, s.cite!, o.href)}</blockquote><div class="tv-said"><h3>${w(c, o.said)}</h3><ol>${(s.cites ?? []).map((k, i) => `<li class="pl-io"><p class="tv-said-who">${w(c, o.when[i])}</p><blockquote><p>${quoted(c, k)}</p>${book(c, k)}</blockquote></li>`).join("")}</ol></div></div>`;
+  },
+
+  /** Желания ачарьев: год, что произошло, подлинные слова. */
+  "pl-tv-will": (c, s) => `<div class="wrap">${head(c, s)}<ol class="tv-will">${own<{ year: string; text: Words; cite: string; href?: string }[]>(s, "rows").map((r) => `<li class="pl-io"><p class="tv-year">${r.year}</p><div><p class="tv-tell">${w(c, r.text)}</p><blockquote><p>${quoted(c, r.cite)}</p>${book(c, r.cite, r.href)}</blockquote></div></li>`).join("")}</ol></div>`,
+
+  /** Макет и основание: три подлинных снимка, рассказ и слова того дня. */
+  "pl-tv-stone": (c, s) => {
+    const [a, b, d] = s.pics!, cap = own<Words[]>(s, "caps"), fig = (id: string, t: Words, sizes: string, cls: string) => `<figure class="${cls} pl-io"><div>${picture(c, id, sizes)}</div><figcaption>${w(c, t)}</figcaption></figure>`;
+    return `<div class="wrap">${head(c, s)}<div class="tv-stone">${fig(a, cap[0], "(max-width: 734px) 100vw, 980px", "tv-wide")}${fig(b, cap[1], "(max-width: 734px) 100vw, 480px", "tv-tall")}${fig(d, cap[2], "(max-width: 734px) 100vw, 480px", "tv-tall")}<div class="tv-stone-in"><p class="tv-tell">${w(c, own<Words>(s, "text"))}</p><blockquote class="tv-big"><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div></div></div>`;
+  },
+
+  /** Имя храма: одни слова, во всю ширину. */
+  "pl-tv-name": (c, s) => `<div class="wrap tv-name"><blockquote><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div>`,
+
+  /** Слова Шрилы Прабхупады по дням: ряд под пальцем; последние слова стоят отдельно. */
+  "pl-tv-say": (c, s) => `<div class="wrap tv-say-head"><div class="pl-head rise"><h2>${w(c, s.title)}</h2></div></div><div class="pl-row tv-say" tabindex="0" role="region" aria-label="${esc(s.title![c.lang])}"><ol>${(s.cites ?? []).map((k) => { const [n, x] = c.p.sources[k].ref[c.lang].split("\n"), [place, day] = x.split(" · "); return `<li><p class="tv-when">${set(day, c.lang)}</p><blockquote><p>${quoted(c, k)}</p></blockquote><p class="pl-ref">${sourced(c, k, `<span>${set(n, c.lang)}</span><span>${set(place, c.lang)}</span>`)}</p></li>`; }).join("")}</ol></div><div class="wrap tv-do"><p class="tv-tell">${w(c, own<Words>(s, "last"))}</p><blockquote class="tv-big"><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div>`,
+
+  /** Подъём по модели вселенной: сцена стоит, уровни сменяются прокруткой, снизу вверх. */
+  "pl-tv-cosmos": (c, s) => {
+    const ls = own<{ name: Words; text?: Words }[]>(s, "levels"), n = ls.length;
+    return `<div class="wrap tv-cosmos-head">${head(c, s)}</div><div class="tv-rise" data-steps="${n}" style="--n:${n}"><div class="tv-rise-in"><ol class="tv-scale" aria-hidden="true">${ls.map(() => "<li></li>").join("")}</ol><ol class="tv-levels">${ls.map((l, i) => `<li${i ? "" : ' class="on"'}><p class="tv-no">${i + 1}</p><h3>${w(c, l.name)}</h3>${l.text ? `<p>${w(c, l.text)}</p>` : ""}</li>`).join("")}</ol></div></div><div class="wrap tv-cosmos-end"><blockquote class="tv-big"><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote><div class="tv-nowadays"><p class="tv-tell">${w(c, own<Words>(s, "now"))}</p>${from(c, own<Words>(s, "nowRef"), own<string>(s, "nowUrl"))}</div></div>`;
+  },
+
+  /** Божества: три места под куполом так, как они встанут, и восточное крыло. */
+  "pl-tv-deities": (c, s) => {
+    const o = s.own as Record<string, Words> & { three: { side: Words; name: Words; text: Words }[]; sizeUrl: string; wingUrl: string };
+    return `<div class="wrap">${head(c, s)}<ol class="tv-three">${o.three.map((x) => `<li class="pl-io"><p class="pl-eye">${w(c, x.side)}</p><h3>${w(c, x.name)}</h3><p>${w(c, x.text)}</p></li>`).join("")}</ol><div class="tv-under"><p class="tv-tell">${w(c, o.size)}</p>${from(c, o.sizeRef, o.sizeUrl as unknown as string)}</div><div class="tv-wing"><figure class="pl-io"><div>${picture(c, s.media!, "(max-width: 734px) 100vw, 490px")}</div><figcaption>${w(c, o.wingCap)}</figcaption></figure><div><h3>${w(c, o.wing)}</h3><p class="tv-tell">${w(c, o.wingText)}</p>${from(c, o.wingRef, o.wingUrl as unknown as string)}</div></div></div>`;
+  },
+
+  /** Размеры: высоты рядом в одном масштабе и шесть чисел. */
+  "pl-tv-scale": (c, s) => {
+    const o = s.own as { bars: { name: Words; m: number; own?: boolean }[]; unit: Words; ref: Words; url: string; tiles: { n: Words; text: Words; url: string }[] }, top = Math.max(...o.bars.map((b) => b.m));
+    return `<div class="wrap">${head(c, s)}<ol class="tv-bars pl-io">${o.bars.map((b) => `<li${b.own ? ' class="own"' : ""} style="--h:${(b.m / top).toFixed(4)}"><b>${b.m}\u00a0${w(c, o.unit)}</b><i aria-hidden="true"></i><span>${w(c, b.name)}</span></li>`).join("")}</ol>${from(c, o.ref, o.url)}<ul class="tv-nums">${o.tiles.map((t) => `<li class="pl-io"><a href="${esc(t.url)}" target="_blank" rel="noopener"><b>${w(c, t.n)}</b><span>${w(c, t.text)}</span></a></li>`).join("")}</ul></div>`;
+  },
+
+  /** Годы стройки: кадр стоит, год меняется прокруткой. */
+  "pl-tv-film": (c, s) => {
+    const o = s.own as { focus: number[]; steps: { year: string; text: Words; date: Words }[] }, n = s.pics!.length;
+    return `<div class="wrap tv-film-head">${head(c, s)}</div><div class="tv-film" data-steps="${n}" style="--n:${n}"><div class="tv-film-in"><div class="tv-film-pic">${s.pics!.map((m, i) => picture(c, m, "(max-width: 734px) 190vw, 1060px", { cls: i ? "" : "on" }).replace("<img ", `<img style="object-position:${o.focus[i]}% 50%" `)).join("")}</div><ol>${o.steps.map((x, i) => `<li${i ? "" : ' class="on"'}><p class="tv-film-year">${x.year}</p><p class="tv-tell">${w(c, x.text)}</p><p class="tv-film-date">${w(c, x.date)}</p></li>`).join("")}</ol></div></div>`;
+  },
+
+  /** Хронология: вехи по эпохам; вся летопись с годами и поиском приходит по нажатию. */
+  "pl-tv-eras": (c, s) => {
+    const o = s.own as { eras: { years: string; name: Words; rows: { date: Words; text: Words; url: string }[] }[]; all: Words; find: Words; none: Words };
+    return `<div class="wrap">${head(c, s)}<div class="tv-eras">${o.eras.map((e, i) => `<details${i ? "" : " open"}><summary><span>${e.years}</span><b>${w(c, e.name)}</b><i class="pl-plus" aria-hidden="true"></i></summary><ol>${e.rows.map((r) => `<li><p class="tv-day"><a class="pl-src-go" href="${esc(r.url)}" target="_blank" rel="noopener">${w(c, r.date)}</a></p><p>${w(c, r.text)}</p></li>`).join("")}</ol></details>`).join("")}</div>${fullPath[c.lang] ? `<div class="tv-full" data-src="${fullPath[c.lang]}" data-none="${esc(o.none[c.lang])}"><button type="button" class="pill quiet tv-open">${w(c, o.all)} · ${fullCount}</button><div class="tv-full-in" hidden><label class="wk-find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="search" placeholder="${w(c, o.find)}" aria-label="${w(c, o.find)}" autocomplete="off" enterkeyhint="search"></label><div class="tv-chips" role="group" aria-label="${ui(c, "year")}"></div><ol class="tv-list" aria-live="polite"></ol></div></div>` : ""}</div>`;
+  },
+
+  /** Открытие: день, сколько осталось, и какие сроки называли раньше. */
+  "pl-tv-open": (c, s) => {
+    const o = s.own as { left: Words; day: string; ref: Words; url: string; was: Words; rows: { said: Words; for: Words; url: string }[] };
+    return `<div class="wrap tv-open-in"><div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2 class="tv-day-big">${w(c, s.title)}</h2><p class="pl-lead">${w(c, s.text)}</p>${from(c, o.ref, o.url)}<p class="tv-left" data-until="${o.day}" data-words="${ui(c, "day")}" hidden><b></b><span data-rest="${esc(o.left[c.lang])}"></span></p></div><details class="tv-was"><summary><b>${w(c, o.was)}</b><i class="pl-plus" aria-hidden="true"></i></summary><ol>${o.rows.map((r) => `<li><b>${w(c, r.for)}</b><a class="pl-src-go" href="${esc(r.url)}" target="_blank" rel="noopener">${w(c, r.said)}</a></li>`).join("")}</ol></details></div>`;
+  },
+
+  /** Место: закат с колоннады храма, часы для посетителей, карты. */
+  "pl-tv-place": (c, s) => {
+    const o = s.own as Record<string, Words> & { url: string; google: string; apple: string };
+    return `<div class="wrap tv-place"><figure class="pl-io"><div>${picture(c, s.media!, "(max-width: 734px) 100vw, 490px")}</div><figcaption>${w(c, o.cap)}</figcaption></figure><div class="tv-place-in">${head(c, s)}${from(c, o.ref, o.url as unknown as string)}<p class="pl-eye">${ui(c, "maps")}</p><p class="tv-maps"><a class="pill quiet" href="${esc(o.google as unknown as string)}" target="_blank" rel="noopener">Google Maps</a><a class="pill quiet" href="${esc(o.apple as unknown as string)}" target="_blank" rel="noopener">Apple Maps</a></p></div></div>`;
+  },
+
+  "pl-tv-people": (c, s) => `<div class="wrap">${head(c, s)}<dl class="tv-people">${own<{ name: Words; text: Words }[]>(s, "rows").map((r) => `<div><dt>${w(c, r.name)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl>${from(c, own<Words>(s, "ref"), own<string>(s, "url"))}</div>`,
+
+  /** Фотографии: сетка без подписей, просмотр вырастает из снимка (docs/dhama/galereya.md). */
+  "pl-tv-photos": (c, s) => {
+    const l = c.lang === "ru" ? "ru" : "en", data = SHOTS.map((p) => ({ id: p.id, w: p.w, h: p.h, c: p[l], d: p.date, a: p.author, r: p.license, u: p.licenseUrl, s: p.page }));
+    return `<div class="wrap tv-photos-head">${head(c, s)}</div><div class="tv-grid" data-base="${c.base}" data-ui="${esc(JSON.stringify({ close: ui(c, "close"), info: ui(c, "info"), next: ui(c, "next"), prev: ui(c, "prev"), author: ui(c, "author"), rights: ui(c, "rights"), source: ui(c, "source") }))}">${SHOTS.map((p, i) => `<button type="button" data-i="${i}" aria-label="${esc(p[l])}" style="background-color:${p.tone}"><img src="${c.base}/${p.id}-sq.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></button>`).join("")}</div><script type="application/json" class="tv-shots">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+  },
+};

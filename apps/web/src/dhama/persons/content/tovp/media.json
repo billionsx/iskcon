@@ -1,0 +1,128 @@
+{
+ "hero": {
+  "kind": "image",
+  "w": 1920,
+  "h": 2401,
+  "alt": {
+   "en": "The main dome of the Temple of the Vedic Planetarium: blue tile, golden ribs, the kalaśa, the cakra and the flag",
+   "ru": "Главный купол Храма Ведического Планетария: голубая плитка, золотые рёбра, калаша, чакра и флаг"
+  }
+ },
+ "look": {
+  "kind": "image",
+  "w": 1920,
+  "h": 840,
+  "alt": {
+   "en": "The south façade of the temple: three domes and the chatri towers",
+   "ru": "Южный фасад храма: три купола и башни чатри"
+  }
+ },
+ "film-17": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1073,
+  "alt": {
+   "en": "The temple in scaffolding, 2017",
+   "ru": "Храм в строительных лесах, 2017 год"
+  }
+ },
+ "film-19": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1189,
+  "alt": {
+   "en": "The temple in January 2019: tile climbs the main dome",
+   "ru": "Храм в январе 2019 года: плитка поднимается по главному куполу"
+  }
+ },
+ "film-21": {
+  "kind": "image",
+  "w": 1536,
+  "h": 1024,
+  "alt": {
+   "en": "The domes of the temple in the haze above the Gaṅgā",
+   "ru": "Купола храма в дымке над Гангой"
+  }
+ },
+ "film-23": {
+  "kind": "image",
+  "w": 1920,
+  "h": 980,
+  "alt": {
+   "en": "The south façade, March 2023",
+   "ru": "Южный фасад храма, март 2023 года"
+  }
+ },
+ "film-24": {
+  "kind": "image",
+  "w": 1152,
+  "h": 975,
+  "alt": {
+   "en": "The temple beyond the Puṣpa-samādhi of Śrīla Prabhupāda",
+   "ru": "Храм за Пушпа-самадхи Шрилы Прабхупады"
+  }
+ },
+ "film-26": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1152,
+  "alt": {
+   "en": "The temple beyond the garden trees",
+   "ru": "Храм за деревьями сада"
+  }
+ },
+ "model-71": {
+  "kind": "image",
+  "w": 1800,
+  "h": 1212,
+  "alt": {
+   "en": "The first model of the temple, Calcutta, 1971",
+   "ru": "Первый макет храма в калькуттском храме ИСККОН, 1971 год"
+  }
+ },
+ "stone-72": {
+  "kind": "image",
+  "w": 930,
+  "h": 1406,
+  "alt": {
+   "en": "Śrīla Prabhupāda and devotees at the foundation of the temple, 29 February 1972",
+   "ru": "Шрила Прабхупада и преданные у основания храма, 29 февраля 1972 года"
+  }
+ },
+ "pit-72": {
+  "kind": "image",
+  "w": 920,
+  "h": 1406,
+  "alt": {
+   "en": "Śrīla Prabhupāda on the ladder leading down to the foundation",
+   "ru": "Шрила Прабхупада на лестнице, которая ведёт к основанию храма"
+  }
+ },
+ "river": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1792,
+  "alt": {
+   "en": "The temple above the river",
+   "ru": "Храм над рекой"
+  }
+ },
+ "sundown": {
+  "kind": "image",
+  "w": 1920,
+  "h": 3154,
+  "alt": {
+   "en": "Sunset over the Gaṅgā from the colonnade of the temple",
+   "ru": "Закат над Гангой с колоннады храма"
+  }
+ },
+ "g-nrs-1": {
+  "kind": "image",
+  "w": 1920,
+  "h": 3413,
+  "alt": {
+   "en": "Śrī Nṛsiṁhadeva in Māyāpur during ārati",
+   "ru": "Шри Нрисимхадева в Маяпуре во время арати"
+  }
+ }
+}
