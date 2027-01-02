@@ -599,6 +599,10 @@ a.pl-nm, .pl-ref a { text-decoration-line: underline; text-decoration-style: sol
 a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotted; text-decoration-thickness: 1px; }
 /* В21, В51, В53: строка источника — ссылка цветом текста. К стиху или книге ведёт тонкая сплошная линия, окно об издании открывает тонкий пунктир.
    Части строки стоят блоками (.pl-ref span, .by i span), а линия ссылки в блок не переходит, поэтому она задана и самим частям. */
+.pl-full { font-family: var(--display, var(--text)); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); margin-top: var(--sp-para); text-wrap: pretty; }
+.pl-full:empty { display: none; }
+.pl-full + .pl-ept { color: var(--ink-2); }
+
 a.pl-src-go, a.pl-src-go span { color: inherit; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 3px; }
 a.pl-src-go[aria-haspopup="dialog"], a.pl-src-go[aria-haspopup="dialog"] span { text-decoration-style: dotted; }
 a.pl-src-go span::after { display: inline-block; }   /* точка между частями строки остаётся без линии */
