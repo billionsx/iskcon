@@ -32,6 +32,7 @@ function PurportBody({ text }: { text: string }) {
 }
 import type { SVGProps, ReactNode, CSSProperties } from "react";
 import type { BookData } from "./books";
+import { inlineBookReadHref } from "./library/inlineBookRead";
 import { resolveVerseRef } from "./bookVerseRef";
 import { readingFetch } from "./library/readerCache";
 import { resolveVerseNavigation } from "./library/verseNavigation";
@@ -232,6 +233,7 @@ function DefRow({ term, desc, last }: { term: string; desc: string; last?: boole
 /* ───────── О книге · универсальная (data-driven из BOOK_ABOUT) ───────── */
 function AudiobookOverview({ book }: { book: BookData }) {
   const paras = BOOK_ABOUT[book.work] ?? [book.description];
+  const readHref = inlineBookReadHref(book.work, LANG);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 36, padding: "26px 20px 12px" }}>
       <section>
@@ -239,6 +241,7 @@ function AudiobookOverview({ book }: { book: BookData }) {
         {paras.map((t, i) => (
           <p key={i} style={{ margin: i === 0 ? 0 : "14px 0 0", fontSize: i === 0 ? 17.5 : 16, lineHeight: 1.58, color: i === 0 ? INK : INK2 }}>{renderTerms(t)}</p>
         ))}
+        {readHref && <a href={readHref} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 44, minWidth: 44, padding: "0 22px", borderRadius: 22, background: INK, color: PAPER, fontSize: "var(--text-body)", fontWeight: 400, textDecoration: "none", marginTop: "var(--sp-4, 16px)" }}>{tx("Читать")}</a>}
       </section>
       <section>
         <SectionTitle>{tx("Кратко")}</SectionTitle>
