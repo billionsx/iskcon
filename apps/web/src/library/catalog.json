@@ -39,16 +39,16 @@
     "ru": "Бхагавад-гита как она есть"
    },
    "year": {
-    "en": "1968, complete edition 1972",
-    "ru": "1968, полное издание 1972"
+    "en": "1972, complete edition; first 1968",
+    "ru": "1972, полное издание; первое 1968"
    },
    "about": {
     "en": "The words of Kṛṣṇa to Arjuna on the battlefield of Kurukṣetra, with a commentary on every verse.",
     "ru": "Слова Кришны, сказанные Арджуне на поле битвы Курукшетра, с комментарием к стихам."
    },
    "edition": {
-    "en": "The text is that of the second, revised edition.",
-    "ru": "Текст второго, пересмотренного издания."
+    "en": "The text is that of the second, revised English edition of 1983.",
+    "ru": "Текст второго, пересмотренного английского издания 1983 года."
    }
   },
   {
@@ -81,8 +81,8 @@
     "ru": "Шри Чайтанья-чаритамрита"
    },
    "year": {
-    "en": "1974",
-    "ru": "1974"
+    "en": "1974–1975, first editions",
+    "ru": "1974, первое издание Ади-лилы"
    },
    "about": {
     "en": "The life and teachings of Śrī Caitanya Mahāprabhu, written by Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī.",
@@ -132,12 +132,16 @@
     "ru": "Кришна, Верховная Личность Бога"
    },
    "year": {
-    "en": "1970",
-    "ru": "1970"
+    "en": "1970, first edition",
+    "ru": "1970, первое издание"
    },
    "about": {
     "en": "A summary study of the Tenth Canto of Śrīmad-Bhāgavatam.",
     "ru": "Обзор Десятой песни «Шримад-Бхагаватам»."
+   },
+   "edition": {
+    "en": "The text is that of the revised English edition following the one-volume edition of 1986.",
+    "ru": "Текст пересмотренного английского издания, последовавшего за однотомным изданием 1986 года."
    }
   },
   {
@@ -166,12 +170,16 @@
     "ru": "Учение Шри Чайтаньи"
    },
    "year": {
-    "en": "1968",
-    "ru": "1968"
+    "en": "1968, first edition; revised edition 2012",
+    "ru": "1968, первое издание; пересмотренное издание 2012"
    },
    "about": {
     "en": "The conversations of Śrī Caitanya Mahāprabhu with His devotees and scholars.",
     "ru": "Беседы Шри Чайтаньи Махапрабху с Его преданными и учёными."
+   },
+   "edition": {
+    "en": "The text is that of the third, revised English edition of 2012.",
+    "ru": "Текст третьего, пересмотренного английского издания 2012 года."
    }
   },
   {
@@ -305,8 +313,8 @@
     "ru": "Свет Бхагаваты"
    },
    "year": {
-    "en": "written in 1961",
-    "ru": "написана в 1961"
+    "en": "1984, first publication; written in 1961",
+    "ru": "1984, первое издание; написана в 1961"
    },
    "about": {
     "en": "His texts on the description of autumn in the Tenth Canto of Śrīmad-Bhāgavatam.",
