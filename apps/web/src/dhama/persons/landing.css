@@ -767,7 +767,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-bento.plain { text-align: left; } .pl-bento.plain > li:first-child > div { background: var(--ground-2); } .pl-bento.plain > li > div { padding: var(--sp-card); } .pl-bento.plain > li > div > * + * { margin-top: var(--sp-kicker); }
 .pl-bento.plain p:not(.pl-note) { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 .pl-pics { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--side)); scroll-padding-left: var(--side); } .pl-pics::-webkit-scrollbar { display: none; }
-.pl-pics ul { text-align: left; display: flex; gap: var(--sp-card-gap); width: max-content; padding-inline: var(--side); } .pl-pics li { width: 260px; scroll-snap-align: start; } .pl-pics a { display: block; color: inherit; text-decoration: none; }
+.pl-pics ul { text-align: left; display: flex; gap: var(--sp-card-gap); width: max-content; padding-inline: var(--side); } .pl-pics li { width: 260px; scroll-snap-align: start; } .pl-pics li > a { display: block; color: inherit; text-decoration: none; }
 .pl-pics li div { border-radius: var(--r); overflow: hidden; aspect-ratio: var(--ar); background: var(--ground-2); } .pl-pics img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .pl-pics p { margin-top: var(--sp-caption); font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: pretty; } .pl-pics b { font-weight: 600; color: var(--ink); }
 @media (min-width: 735px) {
@@ -851,7 +851,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 @media (min-width: 735px) { .pl-globe { aspect-ratio: 21 / 10; } }
 @media (min-width: 1069px) { .pl-world > .pl-chips { padding-inline: var(--col-side); } }
 .pl-pull > p + p:not(.pl-ref) { margin-top: var(--sp-para); }
-@media (min-width: 735px) { .pl-people > ol > li { width: 372px; } } .voice-line input { height: 44px; }
+@media (min-width: 735px) { .pl-people > ol > li { width: 372px; } }
 
 /* ── Путь по карте прокруткой ── образец: сцена, которая стоит, пока страница едет: apple.com/iphone-18-pro, #cameras; одна карта, путь ведёт прокрутка, подписано только то место, где он сейчас */
 .pl-road figure { margin: 0; } .pl-road figure img { width: 100%; height: auto; }
@@ -904,3 +904,12 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-lilas > li > .pl-where { margin: 0 0 var(--sp-kicker); } .pl-lilas h3 { margin-top: 0; }
 @media (min-width: 735px) { .pl-wave > li, .pl-lilas > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); align-items: baseline; } .pl-wave > li > *, .pl-lilas > li > * { grid-column: 2; min-width: 0; } .pl-wave > li > .pl-when, .pl-lilas > li > .pl-where { grid-column: 1; grid-row: 1; margin: 0; } }
 .pl-open { padding-bottom: var(--sp-row); display: grid; gap: var(--sp-5); max-width: 720px; }
+
+/* ── Запись голоса ── образец: music.apple.com, страница альбома: кнопка, полоса 4, время под ней 12/16; полоса ведётся пальцем на 44 */
+.pl-part .voice { max-width: 620px; margin: var(--sp-content) 0 0; }
+.voice-line { position: relative; height: 44px; }
+.voice-line::before, .voice-line .over { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 2px; background: var(--line); }
+.voice-line .over { background: var(--ink); clip-path: inset(0 100% 0 0); }
+.voice-line input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+.voice-line:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.voice-time { grid-column: 2; display: flex; justify-content: space-between; margin-top: calc(-1 * var(--sp-3)); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-variant-numeric: tabular-nums; color: var(--ink-2); }
