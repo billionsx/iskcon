@@ -9,10 +9,9 @@
 .tv-levels h3, .tv-nums b { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 .tv-year, .tv-film-year, .tv-kinds b { font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); }
 .tv-left b { font-family: var(--display); font-weight: 600; font-size: var(--t-figure); line-height: var(--l-figure); letter-spacing: var(--k-figure); }
-.tv-when, .tv-no, .tv-whose, .tv-eras summary span, .tv-view .vw-top p { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.tv-when, .tv-no, .tv-eras summary span, .tv-view .vw-top p { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .tv-parts b, .tv-was summary b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .tv-big p, .tv-name p, .tv-verses > p, .tv-will blockquote p, .tv-say blockquote p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); text-wrap: pretty; }
-.tv-verses > .tv-whose { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .tv-tell, .tv-said-who, .tv-said blockquote p, .tv-line blockquote p, .tv-parts details > div, .tv-levels h3 + p, .tv-three h3 + p, :is(.tv-eras, .tv-list) li, .tv-people dd, .tv-was summary, .tv-was li b, .tv-left span, .tv-view .vw-info dd { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .tv-by-who, .tv-bars span, .tv-nums span, .tv-kinds span, .tv-film-date, .tv-day, .tv-chips button, .tv-was li a { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .tv-by, [class*="b-pl-tv-"] figure figcaption, .tv-view .vw-info dt { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
@@ -24,7 +23,6 @@
 .tv-by { margin-top: var(--sp-source); color: var(--ink-2); }
 .tv-by cite { font-style: normal; display: inline; } .tv-by i { font-style: normal; display: inline; }
 .tv-by i::before, .tv-by i span + span::before { content: "·"; margin: 0 .45em; }
-.tv-whose { margin-top: var(--sp-quote); }
 [class*="b-pl-tv-"] figure figcaption { color: var(--ink-2); margin-top: var(--sp-caption); text-wrap: pretty; }
 [class*="b-pl-tv-"] figure > div { border-radius: var(--r); overflow: hidden; }
 [class*="b-pl-tv-"] figure img { width: 100%; height: 100%; object-fit: cover; }
@@ -84,8 +82,8 @@
 
 .tv-orig span { display: block; }
 .tv-orig + .tv-orig { margin-top: calc(-1 * var(--sp-3)); }
-.tv-verses > .tv-whose { margin-top: 0; }
-.tv-whose + .tv-by { margin-top: calc(-1 * var(--sp-4)); }
+.tv-verses > p.tv-whose { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); margin-top: 0; }
+.tv-whose + .tv-by { margin-top: calc(-1 * var(--sp-5)); }
 @media (min-width: 735px) { .tv-verses { margin-inline: auto; text-align: center; } .tv-verses > p { text-wrap: balance; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .tv-verses > p:not(.tv-orig, .tv-whose) { animation: tv-lit linear both; animation-timeline: view(); animation-range: entry 60% cover 46%; }
