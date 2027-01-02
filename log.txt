@@ -1,0 +1,19 @@
+  окно place-puri: 93…664 из 664
+
+══ /jayapataka-swami-maharaja 390 · экранов 69.9 · находок 12 · 84 с
+  обрезано снизу: 1
+    b-jp-years > A ×1 | Appearance in the Erdman family, on the Ekādaś
+  слова на словах: 10
+    b-jp-years > A ×19 | The first meeting with Śrīla Prabhupāda and an + In Mahābhāva Dhāma
+    b-pl-end > B ×3 | Jayapatākā Svāmī Mahārāja is manifested in Mah + Montreal
+    b-jp-years > jp-pl ×3 | New York + April 17
+    b-pl-end > pl-note ×5 | Kāmadā Ekādaśī, the eleventh day of the bright + Bombay (Mumbai⁠)
+    b-pl-end > pl-nm.pl-place ×1 | Māyāpur + Sannyāsa from Śrīla Prabhupāda on Rādhāṣṭamī, 
+    b-jp-years > TIME ×4 | February 29, 1972 + The archives department of H.H. Jayapatākā Svā
+    b-pl-books > pl-ept ×7 | The day‑by‑day timeline since 1949, lectures,  + October 22, 1972
+    b-pl-books > pl-nm ×2 | Śrīla Prabhupāda + March 1974
+    b-pl-books > SPAN ×2 | jayapatakaswami.com + Śrīla Prabhupāda names eleven representatives 
+    b-pl-books > pl-where ×1 | The Governing Body Commission of ISKCON + Vṛndāvana
+  мала для пальца: 1
+    b-pl-pranama > pl-src-go.pl-place ×1 | 341x16 Vyāsa‑pūjā book, 2025
+  помеха: картинок без снимка 19 ( пусто,  пусто,  пусто,  пусто,  пусто); с сайта не пришло 0 ()
