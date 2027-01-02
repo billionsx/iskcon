@@ -30,8 +30,17 @@ disappearance days. Mahadvadasi-prevails-over-Ekadashi behaviour is preserved
 
 ## Regenerate
 
+The two live generators (`generate_vrindavan.py`, `generate_all_cities.py`) load
+only the checked-in `apps/gcal/src` engine and its embedded resources. Run the
+import-only regression (`python3 scripts/gcal/test_local_engine.py`) from the
+repository root before regeneration. The comparisons above concern the previous
+feed; generated dates and parana times from the new source need their own
+validation before publication. The archive generator is intentionally not moved
+to this import yet: the embedded `locations.json` is an empty stub, not a
+replacement for its full location registry. Do not regenerate the archive with
+that stub.
+
 ```bash
-pip install -r requirements.txt
 python generate_vrindavan.py \
     --start "1 jan 2026" --count 765 \
     --out ../../apps/api/data/vaisnava-calendar-vrindavan.json
