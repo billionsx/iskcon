@@ -67,7 +67,16 @@
   /* адрес может вести прямо в год: #1966 */
   const from = () => { const h = location.hash.slice(1); if (/^(18|19)\d\d$/.test(h)) open(h).then(() => scrollTo({ top: box.getBoundingClientRect().top + scrollY - 70, behavior: "instant" })).catch(() => {}); };
   pick.innerHTML = `<p class="lf-sum">${esc(say.wait)}</p>`; bars.forEach((b) => b.classList.toggle("on", b.dataset.y === "1965"));
-  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); if (!year) open(1965, "08").catch(() => {}); } }, { rootMargin: "120% 0px" }).observe(box);
+  /* Дни приходят после открытия страницы и удлиняют её. Читатель, который перешёл к главе ниже (лента глав, ссылка с #photos), остаётся на своей главе: в Safari страница сама место не держит. */
+  const home = box.closest("section"), below = home?.nextElementSibling; let moved = false;
+  for (const t of ["wheel", "touchmove", "keydown"]) addEventListener(t, () => { moved = true; }, { passive: true });
+  for (const t of ["hashchange", "click"]) addEventListener(t, () => { moved = false; }, true);
+  const steady = (fill) => { const goal = !moved && location.hash ? document.getElementById(location.hash.slice(1)) : null, was = below?.getBoundingClientRect().top ?? innerHeight, root = document.documentElement;
+    root.style.overflowAnchor = "none"; fill();
+    if (goal && home.compareDocumentPosition(goal) & Node.DOCUMENT_POSITION_FOLLOWING && !home.contains(goal)) goal.scrollIntoView({ behavior: "instant", block: "start" });
+    else if (was < innerHeight / 2) scrollBy({ top: below.getBoundingClientRect().top - was, behavior: "instant" });
+    requestAnimationFrame(() => { root.style.overflowAnchor = ""; }); };
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); if (!year) load().then(() => { if (!year) steady(() => { year = 1965; month = "08"; draw(); }); }).catch(() => {}); } }, { rootMargin: "120% 0px" }).observe(box);
   from(); addEventListener("hashchange", from);
 })();
 
