@@ -100,6 +100,9 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 .lib .lib-pdf-resume { min-height: 44px; }
 .lib-pdf button { min-height: 44px; min-width: 44px; }
 
+/* Очень длинное слово переносится, а не раздвигает страницу чтения. */
+@media screen { .lib .rd-page [data-read-scroll] { overflow-wrap: anywhere; } }
+
 /* печать */
 .lib-paper { width: 100%; color: #1f2024; background: #fff; }
 .lib-print-cover { display: flex; flex-direction: column; align-items: center; height: 250mm; text-align: center; }

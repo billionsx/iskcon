@@ -5,6 +5,7 @@
  * Берут worker.ts (fillLibrary) и карта сайта (textMap).
  */
 import { matchChapterVerse } from "../bookVerseRef";
+import { journalCollection } from "./journal-links";
 import acharya from "./acharya/catalog.json";
 import { libBase, libSides, placeAt, siteName, type LibBook, type Place, type Side } from "./server";
 import type { Hint } from "../seo/policy";
@@ -130,6 +131,8 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   const rawToc = await file<Toc>(store, side, book, l, "toc"); if (!rawToc) return tail.length ? { none: true } : null;
   const toc = readyToc(rawToc, book, own);
   const home = `${root}/${book.slug}`, who = authorOf(book, l), title = book.title[l], list = rows(toc), folder = `/media/library/app/${book.id}/${own.in ?? l}/${own.rev}/`, files = [`${folder}toc.json`];
+  const journal = side.root === "/acharya-books" ? journalCollection(book.id, l) : null;
+  const journalNav = journal ? `<p>${link(journal.href, journal.label)}</p>` : "";
   const ldBook = { "@type": "Book", "@id": `${abs(home)}#book`, name: title, author: { "@type": "Person", name: who }, inLanguage: own.in ?? l, url: abs(home), image: `${origin}/media/library/covers/${l}/${book.id}.jpg`, description: book.about[l], ...(/^\d{4}$/.test(book.year?.[l] ?? "") ? { datePublished: book.year![l] } : {}) };
   const way: [string, string][] = [...top, [title, `${side.root}/${book.slug}`]];
   const toRow = (c: Row) => `<li>${link(`${home}/${tailOf(toc, c)}`, (/^\d/.test(c.number) && !/\d/.test(c.title_ru) ? `${c.number}. ` : "") + bare(c.title_ru))}</li>`;
@@ -139,7 +142,7 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     /* одной строки о книге мало: дальше идут имена её глав */
     const heads = list.filter((c) => /^\d/.test(c.number)).map((c) => bare(c.title_ru)).filter((x) => !/^(?:Текст|Text|Глава|Chapter) \d+$/i.test(x)), about = book.about[l];
     const says = about.length > 110 || !heads.length ? about : lead(`${about} ${heads.join(". ")}`, 170).replace(/\. [^.]*…$/, ".");
-    return { title: `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p>${start}<h2>${UI.contents[l]}</h2>${inside}<p>${link(root, name)}</p>` };
+    return { title: `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p>${start}<h2>${UI.contents[l]}</h2>${inside}${journalNav}<p>${link(root, name)}</p>` };
   }
   const n = toc.divisions ? 2 : 1, want = tail.slice(0, n).join("/"), i = list.findIndex((c) => tailOf(toc, c) === want), c = list[i], num = tail[n]; if (!c || tail.length > n + 1) {
     // Полная нумерованная глава отсутствует в непустом оглавлении. Не путать с пропавшим файлом.
@@ -169,7 +172,7 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     const label = !mark ? heading : (mark.test(kick.trim())
       ? [kick, head] : mark.test(head.trim()) ? [head, kick] : [chapter, kick, head]).filter(Boolean).join(": ");
     const description = passageDescription([`${scope}, ${label}`, intro || ch.verses?.[0]?.translation].filter(Boolean).join(". "));
-    return { title: `${head}. ${[title, kick].filter(Boolean).join(", ")}`, description, files: [...files, `${folder}l/${encodeURIComponent(cid(c))}.json`], ld: { "@context": "https://schema.org", ...ldCh }, hint: { way: [...way, [head, same]], twins: await twins() }, html: `<h1>${esc(head)}</h1><p>${esc([title, kick].filter(Boolean).join(", "))}. ${esc(who)}</p>${body}${nav(by(list[i - 1]), by(list[i + 1]))}` };
+    return { title: `${head}. ${[title, kick].filter(Boolean).join(", ")}`, description, files: [...files, `${folder}l/${encodeURIComponent(cid(c))}.json`], ld: { "@context": "https://schema.org", ...ldCh }, hint: { way: [...way, [head, same]], twins: await twins() }, html: `<h1>${esc(head)}</h1><p>${esc([title, kick].filter(Boolean).join(", "))}. ${esc(who)}</p>${body}${nav(by(list[i - 1]), by(list[i + 1]))}${journalNav}` };
   }
   const k = ch.verses?.findIndex((v) => seg(v.ref) === num) ?? -1, row = ch.verses?.[k];
   if (!row) {

@@ -14,9 +14,9 @@
  * полную карточку места ВНУТРИ приложения (шит с контактами и маршрутом);
  * наружу ведут только действия (позвонить / написать / сайт / маршрут).
  */
-import { pushUrl, replaceUrl } from "./nav";
+import { pushUrl, replaceUrl, canGoBack } from "./nav";
 import { CardActionBtns, favMetaFromCtx, useCardActions } from "./cardActions";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SectionSubTabs } from "./SectionSubTabs";
 import { HomeSheet } from "./HomeSheet";
 import { api } from "./api";
@@ -231,14 +231,33 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
   const [cont, setCont] = useState("all");
   const [ctry, setCtry] = useState("all");
   const [open, setOpenRaw] = useState<PlaceItem | null>(null);
+  const [directError, setDirectError] = useState<"missing" | "temporary" | null>(null);
+  const [directRetry, setDirectRetry] = useState(0);
+  const directCloseFocus = useRef(false);
+  const catalogHeading = useRef<HTMLHeadingElement>(null);
   // 27.12.2026: лист центра или ресторана получает свой адрес — /iskcon/centers|restaurants/<id>; закрытие возвращает каталог.
   const setOpen = (p: PlaceItem | null) => {
     setOpenRaw(p);
+    if (!p) setDirectError(null);
+    const direct = window.location.pathname.startsWith("/place/");
+    if (direct && !p && canGoBack()) { window.history.back(); return; }
+    if (direct && !p) directCloseFocus.current = true;
     const base = kind === "restaurant" ? "/iskcon/restaurants" : "/iskcon/centers";
     replaceUrl(p ? base + "/" + encodeURIComponent(p.id) : base);
   };
   const [loadingMore, setLoadingMore] = useState(false);
+  const [moreError, setMoreError] = useState(false);
+  const [moreEnd, setMoreEnd] = useState(false);
   const moreRequest = useRef<AbortController | null>(null);
+  const moreRows = useRef<HTMLDivElement | null>(null);
+  /** Куда вернуть клавиатурный фокус, когда кнопка «Показать ещё» ушла вместе с последней порцией. */
+  const moreFocus = useRef<HTMLElement | null>(null);
+  const visibleRow = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    return el.isConnected && r.width > 0 && r.height > 8 && r.top >= 0 && r.bottom <= window.innerHeight &&
+      [r.top + 4, r.bottom - 4].every(y => { const hit = document.elementFromPoint(x, y); return hit !== null && el.contains(hit); });
+  };
   const t2Ref = useRef<HTMLElement | null>(null);
   const [t2H, setT2H] = useState(44);
   const reqSeq = useRef(0);
@@ -254,10 +273,30 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
   // openSig растёт при каждом home-open → повторный заход открывает снова.
   useEffect(() => {
     let pid = ""; try { pid = sessionStorage.getItem("open-place") || ""; if (pid) sessionStorage.removeItem("open-place"); } catch { /* noop */ }
+    const path = location.pathname, direct = path.startsWith("/place/");
+    if (direct) { try { pid = decodeURIComponent(path.split("/")[2] || ""); } catch { pid = ""; } }
     if (!pid) return;
-    fetch(`/api/places/${encodeURIComponent(pid)}`).then((r) => r.ok ? r.json() : null).then((j) => { const p = j?.place; if (p && p.id) setOpen(p as PlaceItem); }).catch(() => {});
-  }, [openSig]);
+    let live = true;
+    if (direct) { setOpenRaw(null); setDirectError(null); }
+    const stillHere = () => live && (!direct || location.pathname === path);
+    fetch(`/api/places/${encodeURIComponent(pid)}`).then(async (r) => {
+      if (!stillHere()) return;
+      if (!r.ok) { if (direct) setDirectError(r.status === 404 ? "missing" : "temporary"); return; }
+      const j = await r.json(); if (!stillHere()) return;
+      const p = j?.place;
+      if (direct) {
+        if (p?.id === pid && p.kind === kind) setOpenRaw(p as PlaceItem);
+        else setDirectError("temporary");
+      } else if (p?.id) setOpen(p as PlaceItem);
+    }).catch(() => { if (direct && stillHere()) setDirectError("temporary"); });
+    return () => { live = false; };
+  }, [openSig, directRetry]);
   useEffect(() => { setCtry("all"); }, [cont]);
+  useLayoutEffect(() => {
+    if (!directCloseFocus.current || open || directError) return;
+    directCloseFocus.current = false;
+    if (location.pathname === "/iskcon/centers" && (!document.activeElement || document.activeElement === document.body)) catalogHeading.current?.focus({ preventScroll: true });
+  }, [open, directError]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -283,7 +322,7 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
     const seq = ++reqSeq.current;
     const controller = new AbortController();
     moreRequest.current?.abort(); moreRequest.current = null;
-    setLoadingMore(false);
+    setLoadingMore(false); setMoreError(false); setMoreEnd(false);
     setErr(false); setItems(null); setTotal(0);
     const t = setTimeout(() => {
       fetch(api(`/places?${buildQs(0)}`), { signal: controller.signal })
@@ -363,16 +402,34 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, q, kind]);
 
-  const loadMore = () => {
+  useLayoutEffect(() => {
+    const row = moreFocus.current;
+    moreFocus.current = null;
+    if (row && visibleRow(row) && document.activeElement === document.body) row.focus({ preventScroll: true });
+  }, [items, total]);
+
+  const loadMore = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (!items || loadingMore || moreRequest.current) return;
     const seq = reqSeq.current, controller = new AbortController();
     moreRequest.current = controller;
     const active = () => reqSeq.current === seq && moreRequest.current === controller && !controller.signal.aborted;
-    setLoadingMore(true);
-    fetch(api(`/places?${buildQs(items.length)}`), { signal: controller.signal })
+    const button = e.detail === 0 ? e.currentTarget : null;
+    const offset = items.length;
+    setLoadingMore(true); setMoreError(false);
+    fetch(api(`/places?${buildQs(offset)}`), { signal: controller.signal })
       .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
-      .then((j) => { if (active()) setItems((prev) => [...(prev || []), ...(j.items || [])]); })
-      .catch(() => { /* Keep the current list and let the same button retry. */ })
+      .then((j) => {
+        if (!active()) return;
+        if (!Array.isArray(j?.items) || !Number.isInteger(j?.total) || j.total < 0 || (!j.items.length && j.total > offset)) throw new Error();
+        const nextTotal = Math.max(offset + j.items.length, j.total);
+        if (button && offset + j.items.length >= nextTotal && document.activeElement === button) {
+          moreFocus.current = [...(moreRows.current?.querySelectorAll<HTMLElement>(":scope > article") || [])].reverse().find(visibleRow) ?? null;
+        }
+        setItems((prev) => [...(prev || []), ...j.items]);
+        setTotal(nextTotal);
+        setMoreEnd(!j.items.length && nextTotal === offset);
+      })
+      .catch(() => { if (active()) setMoreError(true); })
       .finally(() => { if (active()) { moreRequest.current = null; setLoadingMore(false); } });
   };
 
@@ -391,7 +448,7 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
     <div>
       <div style={{ padding: "20px 0 0" }}>
         <div className="t-kicker2" style={{ color: GOLD }}>Каталог</div>
-        <h2 style={{ margin: "5px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title2)", fontWeight: 800, letterSpacing: "-0.022em", lineHeight: 1.1, color: "var(--color-label)" }}>{title}</h2>
+        <h2 ref={catalogHeading} tabIndex={-1} style={{ margin: "5px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title2)", fontWeight: 800, letterSpacing: "-0.022em", lineHeight: 1.1, color: "var(--color-label)" }}>{title}</h2>
         <p style={{ margin: "8px 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", lineHeight: 1.5, color: "var(--color-label-2)" }}>{sub}</p>
       </div>
 
@@ -459,22 +516,25 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
                 </div>
               )
             ) : (
-              <div style={{ display: "grid", gap: 12 }}>
+              <div ref={moreRows} style={{ display: "grid", gap: 12 }}>
                 {items.map((p) => <PlaceCard flash={flash} key={p.id + p.source} p={p} onOpen={setOpen} />)}
               </div>
             )}
-            {items.length < total && (
-              <button type="button" onClick={loadMore} disabled={loadingMore}
+            {items.length < total && (<>
+              <div role="status" style={{ textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)" }}>{moreError ? "Не удалось загрузить следующую страницу. Уже загруженные результаты доступны." : ""}</div>
+              <button type="button" onClick={loadMore} aria-disabled={loadingMore} aria-busy={loadingMore}
                 onPointerDown={(e) => (e.currentTarget.style.opacity = "0.6")} onPointerUp={(e) => (e.currentTarget.style.opacity = "1")} onPointerLeave={(e) => (e.currentTarget.style.opacity = "1")}
-                style={{ marginTop: 14, width: "100%", padding: "13px 0", borderRadius: 14, border: "none", background: "var(--color-glass-regular)",
+                style={{ marginTop: 14, width: "100%", minHeight: 44, padding: "13px 0", borderRadius: 14, border: "none", background: "var(--color-glass-regular)",
                   fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600, color: "var(--color-label)", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
-                {loadingMore ? "Загружаем…" : `Показать ещё ${Math.min(30, total - items.length)}`}
+                {loadingMore ? "Загружаем…" : moreError ? "Повторить" : `Показать ещё ${Math.min(30, total - items.length)}`}
               </button>
-            )}
+            </>)}
+            {moreEnd && items.length >= total && <div role="status" style={{ marginTop: 14, minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)" }}>Все результаты загружены.</div>}
           </>
         )}
       </div>
 
+      {directError && <HomeSheet open label="Место" onClose={() => setOpen(null)}><p role="status">{directError === "missing" ? "Место не найдено" : "Не удалось загрузить место"}</p>{directError === "temporary" && <button type="button" onClick={() => setDirectRetry(x => x + 1)}>Повторить</button>}</HomeSheet>}
       <PlaceSheet flash={flash} p={open} onClose={() => setOpen(null)} />
     </div>
   );

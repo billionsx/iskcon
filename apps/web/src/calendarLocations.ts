@@ -10,7 +10,15 @@ export function loadCalendarLocations(): Promise<LocationCountry[]> {
     pending = fetch("/data/vaisnava-locations.json")
       .then((r) => { if (!r.ok) throw new Error("locations unavailable"); return r.json(); })
       .then((j) => {
-        if (!Array.isArray(j?.countries)) throw new Error("invalid locations catalogue");
+        if (!Array.isArray(j?.countries) || !j.countries.every((c: unknown) => {
+          if (!c || typeof c !== "object") return false;
+          const row = c as { country?: unknown; cities?: unknown };
+          return typeof row.country === "string" && Array.isArray(row.cities) && row.cities.every((x: unknown) => {
+            if (!x || typeof x !== "object") return false;
+            const city = x as { ru?: unknown; key?: unknown };
+            return typeof city.ru === "string" && typeof city.key === "string" && city.ru.length > 0 && city.key.length > 0;
+          });
+        })) throw new Error("invalid locations catalogue");
         return j.countries as LocationCountry[];
       })
       .catch((e) => { pending = null; throw e; });

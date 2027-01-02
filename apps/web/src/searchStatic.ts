@@ -167,7 +167,6 @@ export function loadCityDocs(): Promise<CityDoc[]> {
       cityCache = out;
       return out;
     })
-    .catch(() => [] as CityDoc[])
     .finally(() => { cityPromise = null; });
   return cityPromise;
 }
