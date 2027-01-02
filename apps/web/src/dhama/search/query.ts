@@ -16,7 +16,7 @@ export function searchSiteIndex(index:readonly CatalogHit[],q:string): CatalogHi
   return index.flatMap(hit=>{
     const title=foldSearch(hit.title),titles=hit.titleTerms.map(foldSearch),terms=hit.terms.map(foldSearch).join(" ");
     const match=tokens.every(t=>terms.includes(t)||titles.some(x=>x.includes(t)));if(!match)return [];
-    const slug=foldSearch(hit.href.split("/").filter(Boolean).at(-1)??"");
+    const slug=foldSearch(hit.href.split("/").filter(Boolean).pop()??"");
     const personCore=(hit.kindId==="person"||hit.kindId==="acharya")?title.replace(/^(?:srila|шрила)\s+/,""):title;
     const score=hit.identityTerms?.some(name=>foldSearch(name)===needle)?110:title===needle?100:titles.includes(needle)?95:slug===needle?90:title.startsWith(needle)?85:slug.startsWith(needle)||personCore.startsWith(needle)?80:titles.some(x=>x.startsWith(needle))?75:tokens.every(t=>title.includes(t))?65:tokens.every(t=>titles.some(x=>x.includes(t)))?55:30;
     return [{hit,score}];
