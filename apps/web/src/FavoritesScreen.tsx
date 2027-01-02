@@ -17,7 +17,7 @@
 import { tx, foreign, LIB } from "./i18n";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useFavorites, removeFavorite, repairFavoriteHref, type FavItem } from "./cardActions";
-import { useNotes, requestNote, requestOpenNote, type Note } from "./notes";
+import { useNotes, requestNote, requestOpenNote, bookNoteRef, bookNotesByRef, type Note } from "./notes";
 import { BOOKS, bookFullTitle } from "./books";
 // ЗКН-Н092: адрес книги/главы/стиха — один построитель и один разборщик.
 import { bookPath, versePath, pathReachesVerse, pathReachesChapter } from "./bookPath";
@@ -376,7 +376,7 @@ function Pill({ label, count, active, accent, onClick }: { label: string; count:
 }
 
 /* ── секция категории (inset-карточка) ── */
-function Section({ title, accent, items, onNavigate, onRemove, reduce, notesByRef }: { title?: string; accent?: string; items: FavItem[]; onNavigate: (h: string) => void; onRemove: (it: FavItem) => void; reduce: boolean; notesByRef: Map<string, Note[]> }) {
+function Section({ title, accent, items, onNavigate, onRemove, reduce, notesByRef, bookNotes }: { title?: string; accent?: string; items: FavItem[]; onNavigate: (h: string) => void; onRemove: (it: FavItem) => void; reduce: boolean; notesByRef: Map<string, Note[]>; bookNotes: Map<string, Note[]> }) {
   return (
     <div style={{ margin: "0 0 22px" }}>
       {title && (
@@ -388,7 +388,7 @@ function Section({ title, accent, items, onNavigate, onRemove, reduce, notesByRe
       )}
       <div style={{ borderRadius: 16, overflow: "hidden", border: `0.5px solid ${LINE}`, background: "var(--color-bg-2)", boxShadow: "0 1px 3px rgba(0,0,0,0.03)" }}>
         {items.map((it, i) => (
-          <Row key={it.key} it={it} first={i === 0} last={i === items.length - 1} reduce={reduce} notes={notesByRef.get(it.key) ?? EMPTY_NOTES}
+          <Row key={it.key} it={it} first={i === 0} last={i === items.length - 1} reduce={reduce} notes={(it.type === "book" ? bookNotes.get(bookNoteRef(it.key)) : notesByRef.get(it.key)) ?? EMPTY_NOTES}
             onTap={() => { void openFav(it, onNavigate); }} onRemove={() => onRemove(it)} />
         ))}
       </div>
@@ -429,6 +429,7 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
     }
     return m;
   }, [notes]);
+  const bookNotes = useMemo(() => bookNotesByRef(notes), [notes]);
   const [sel, setSel] = useState<CatKey | "all">("all");
   const [sort, setSort] = useState<"recent" | "az">("recent");
   const [q, setQ] = useState("");
@@ -511,10 +512,10 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
               visibleCats.map((k) => {
                 const items = shown.filter((f) => catOf(f.type) === k);
                 if (!items.length) return null;
-                return <Section key={k} title={CAT_META[k].label} accent={CAT_META[k].accent} items={items} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} />;
+                return <Section key={k} title={CAT_META[k].label} accent={CAT_META[k].accent} items={items} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} bookNotes={bookNotes} />;
               })
             ) : (
-              <Section items={shown} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} />
+              <Section items={shown} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} bookNotes={bookNotes} />
             )}
           </div>
         </div>
