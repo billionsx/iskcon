@@ -13,7 +13,7 @@
  * их листы, строка страницы, путь и указатель внизу строятся из него: новая страница встаёт на место сама. Закон: docs/dhama/site-map.md. Слово владельца 29.12.2026: «Все страницы должны быть связаны со всеми страницами
  * единого сайта mahabhava.com через удобную навигацию в точности apple.com».
  */
-import { DHAMA_NAME, DHAMA_PARTS, FOOT_MOST, MENU_GROUPS, SECTIONS, SITE_ORDER, SITE_PAGES, isLead, pagesOf, sectionOf, type Section, type SitePage } from "../pages";
+import { DHAMA_NAME, DHAMA_PARTS, FLY_MOST, FOOT_MOST, MENU_GROUPS, SECTIONS, SITE_ORDER, SITE_PAGES, isLead, pagesOf, sectionOf, type Section, type SitePage } from "../pages";
 import { HOME_CHAPTERS } from "../home";
 import { ALL_LANGS, at as siteAt, isMore, isOpen, say, tongueOf, tonguesOf, type AnyLang, type Pair, near as nearest } from "../langs";
 
@@ -91,15 +91,16 @@ const place = (l: Lang, slug: string, label: string, hash = ""): Link => ({ labe
 const open = (l: Lang, slug: string) => nearest(l, at("en", slug));
 const link = (l: Lang, slug: string, name: Pair, spa?: boolean): Link => (spa ? place(l, slug, say(l, name)) : { label: say(l, name), href: open(l, slug) });
 const page = (l: Lang) => (p: SitePage): Link => link(l, p.slug, p.name, p.spa);
-/** Страницы раздела, за ними те, о которых в нём уместно напомнить. not — открытая сейчас. */
-const near = (l: Lang, s: Section, not = "", minor = true): Link[] => [...[...PAGES(l).filter((p) => p.under === s.id), ...PAGES(l).filter((p) => p.near?.includes(s.id))].filter((p) => p.slug !== not && (minor || !p.minor)).map(page(l)), ...SHOWN(l).filter((x) => x.near?.includes(s.id) && x.slug !== not).map((x) => link(l, x.slug, x.title, x.spa))];
+/** Страницы раздела, за ними те, о которых в нём уместно напомнить. not — открытая сейчас. most — сколько своих страниц раздела показать: на lead-странице раздел стоит целиком. */
+const near = (l: Lang, s: Section, not = "", minor = true, most = Infinity): Link[] => [...[...PAGES(l).filter((p) => p.under === s.id && p.slug !== not && (minor || !p.minor)).slice(0, most), ...PAGES(l).filter((p) => p.near?.includes(s.id))].filter((p) => p.slug !== not && (minor || !p.minor)).map(page(l)), ...SHOWN(l).filter((x) => x.near?.includes(s.id) && x.slug !== not).map((x) => link(l, x.slug, x.title, x.spa))];
 /** Все страницы сайта вне семи частей. */
 const others = (l: Lang): Link[] => [...SECTIONS.slice(DHAMA_PARTS.length).filter(has(l)).map((s) => link(l, s.slug, s.title, s.spa)), ...PAGES(l).filter((p) => !p.minor).map(page(l))];
 const chapters = (l: Lang, k: number): Link[] => (CHAPTERS[k] ?? []).map((c, i) => place(l, SECTIONS[k].slug, say(l, c.name), String(i + 1)));
 /** Пункты верхнего меню и столбцы подвала: один список ../pages.ts (MENU_GROUPS). Здесь к пункту встают его разделы, открытые на языке страницы. */
 const groups = (l: Lang) => MENU_GROUPS.map(g => ({ ...g, sections: g.sections.map(id => SHOWN(l).find(s => s.id === id)).filter((s): s is Section => !!s) })).filter(g => g.sections.length);
 const unique = (xs: readonly Link[]) => xs.filter((x, i) => xs.findIndex(y => y.href === x.href) === i);
-const sectionLinks = (l: Lang, s: Section) => unique([link(l, s.slug, s.name, s.spa), ...PAGES(l).filter(p => p.under === s.id).map(page(l))]);
+/** Lead-страница раздела и его первые страницы по порядку чтения: не больше FLY_MOST, остальные стоят на lead-странице (docs/dhama/site-map.md, «Правила роста»). */
+const sectionLinks = (l: Lang, s: Section) => unique([link(l, s.slug, s.name, s.spa), ...PAGES(l).filter(p => p.under === s.id && !isLead(p.slug)).slice(0, FLY_MOST).map(page(l))]);
 const groupLinks = (l: Lang, ss: readonly Section[]) => unique(ss.flatMap(s => sectionLinks(l, s)));
 const feed = (l: Lang): Link[] => [place(l, "", say(l, UI.stream), "feed"), place(l, "", "Instagram", "instagram")];
 
@@ -114,7 +115,7 @@ export function globalBar(m: Menu): string {
       const list = (xs: Link[], cls: string, shift: number) => xs.length ? `<ul class="${cls}">${xs.map((y, j) => `<li style="--i:${j + shift}">${a(y)}</li>`).join("")}</ul>` : "";
       return `<section style="--g:${n}"><h3 style="--i:0">${glue(say(l, s.title))}</h3>${list(own.slice(0, 1), "gn-big", 1)}${list(own.slice(1), "gn-small", 2)}</section>`;
     });
-    const extra = unique(g.sections.flatMap(s => near(l, s)).filter(y => !entries.some(z => z.href === y.href)));
+    const extra = unique(g.sections.flatMap(s => near(l, s, "", true, 0)).filter(y => !entries.some(z => z.href === y.href)));
     const title = say(l, g.name), current = g.sections.some(s => sectionOf(m.here)?.id === s.id);
     return `<li class="gn-item" style="--i:${k}"><button type="button" class="gn-top" aria-expanded="false" aria-controls="gn-panel-${k}"${current ? ' data-current="true"' : ""}>${glue(title)}<span class="gn-go" aria-hidden="true">${RIGHT}</span></button><button hidden type="button" class="gn-more" aria-expanded="false" tabindex="-1" aria-label="${esc(u("open"))}">${DOWN}</button>`
       + `<div id="gn-panel-${k}" class="gn-panel" role="group" aria-label="${esc(title)}" inert><div class="gn-cols grouped">${main.join("")}${col(main.length, u("related"), extra, true)}${k === 0 ? col(main.length + 1, u("feed"), feed(l), true) : ""}</div></div></li>`;
@@ -154,7 +155,7 @@ export function localBar(m: Menu): string {
   const name = m.name ?? (own ? say(l, own.name) : say(l, HOME)), title = m.title ?? name;
   const localPlaces = m.places ?? (part ? chapters(l, k) : home ? HOME_CHAPTERS.map((x) => place(l, "", say(l, x.name), x.id)) : []);
   const places = m.here === "srila-prabhupada" && !localPlaces.some(x => x.href.endsWith("#photos")) ? [...localPlaces, { label: u("photos"), href: "#photos" }] : localPlaces;
-  const more = [...(m.more ?? []), ...(home ? [] : own ? [...(own.slug === m.here ? [] : [link(l, own.slug, SITE_PAGES.find((x) => x.slug === own.slug)?.name ?? (own.spa ? own.name : own.title), own.spa)]), ...near(l, own, m.here, false).filter((x) => !m.more?.some((y) => y.href === x.href))] : [])];
+  const more = [...(m.more ?? []), ...(home ? [] : own ? [...(own.slug === m.here ? [] : [link(l, own.slug, SITE_PAGES.find((x) => x.slug === own.slug)?.name ?? (own.spa ? own.name : own.title), own.spa)]), ...near(l, own, m.here, false, own.slug === m.here ? Infinity : FLY_MOST).filter((x) => !m.more?.some((y) => y.href === x.href))] : [])];
   const go = !home && after ? `<a class="ln-go" href="${esc(after.href)}"${after.to === undefined ? "" : ` data-to="${after.to}" data-hash=""`} aria-label="${esc(`${u("next")}: ${after.label}`)}">${u("next")}</a>` : "";
   return `<div class="ln${m.light ? " lit" : ""}" inert><div class="ln-strip${name.length > 14 ? " long" : ""}${name.length > 20 ? " full" : ""}"><a class="ln-name" href="${at(l, m.here)}" data-top>${esc(name)}</a><button type="button" class="ln-open" aria-haspopup="dialog" aria-expanded="false">${u("explore")}</button>${go}</div>`
     + `<div class="ln-card" role="dialog" aria-modal="true" aria-label="${esc(title)}" inert><button type="button" class="ln-close" aria-label="${u("close")}">${CROSS}</button><div class="ln-in">`
