@@ -9,7 +9,8 @@ async function wirePhotos() {
  const loc=g=>l==="ru"?g.placeRu:g.place,credit=g=>l==="ru"?g.authorRu:g.author;
  const facts=p=>p.caption?{...p.fact,year:p.caption.year||p.fact.year,place:p.caption.place||p.fact.place,placeRu:p.caption.placeRu||p.fact.placeRu,author:p.caption.author||p.fact.author,authorRu:p.caption.authorRu||p.fact.authorRu}:p.fact;
  const description=p=>p.caption?[l==="ru"?p.caption.activityRu:p.caption.activity,l==="ru"?p.caption.eventRu:p.caption.event].filter(Boolean).join(" · "):"";
- const alt=p=>[u.title,loc(facts(p)),facts(p).year,description(p),p.id.toUpperCase()].filter(Boolean).join(", ");
+ const dateLabel=p=>p.caption?.date?new Intl.DateTimeFormat(l==="ru"?"ru-RU":"en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"}).format(new Date(p.caption.date+"T00:00:00Z")):facts(p).year;
+ const alt=p=>[u.title,loc(facts(p)),dateLabel(p),description(p),p.id.toUpperCase()].filter(Boolean).join(", ");
  const norm=s=>String(s||"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[-‐‑‒–—−_]/g," ").trim().replace(/\s+/g," ");
  const filmBy=new Map(films.map(f=>[f.id,f])),firstBy=new Map(first.map(p=>[p.id,p]));
  let photos=[],byId=new Map(),filtered=[],position=new Map(),ready=false,initBusy=false,cols=2,tileWidth=0,rowGap=20,captionHeight=0,offsets=[],rowHeights=[],extent=0,raf=0,layoutW=0,focusCode=null;
@@ -31,8 +32,18 @@ async function wirePhotos() {
   for(const [id,c] of Object.entries(data.captions)){
    const p=by.get(id);if(!p||!c||c.id!==id||![c.source,c.year,c.place,c.placeRu,c.author,c.authorRu,c.activity,c.activityRu,c.event,c.eventRu].every(v=>typeof v==="string")||c.year&&!/^\d{4}$/.test(c.year)||!!c.place!==!!c.placeRu||!!c.author!==!!c.authorRu||!!c.activity!==!!c.activityRu||!!c.event!==!!c.eventRu||!c.year&&!c.place&&!c.author&&!c.activity&&!c.event)throw Error("caption identity");
    const u=new URL(c.source);if(u.origin!=="https://yoga.krishna.com"||u.pathname!=="/cgi-bin/ImageFolio42/imageFolio.cgi"||u.searchParams.get("action")!=="view"||u.searchParams.get("image")!==id.toUpperCase()+".jpg"||u.searchParams.get("link")!=="Prabhupada_Photos"||[...u.searchParams.keys()].join(",")!=="action,image,img,link,tt"||!/^\d+$/.test(u.searchParams.get("img")||"")||u.searchParams.get("tt")!==""||u.hash||u.username||u.password)throw Error("caption source");
+   if(c.date!==undefined||c.dateSource!==undefined){if(typeof c.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||c.date.slice(0,4)!==c.year||!c.event||typeof c.dateSource!=="string"||!/^https:\/\/vedabase\.io\/en\/library\/(?:letters|transcripts|spl)\/[a-z0-9/-]+\/$/.test(c.dateSource))throw Error("caption day");const d=new Date(c.date+"T00:00:00Z");if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==c.date)throw Error("caption day");}
    for(const k of ["year","place","placeRu","author","authorRu"])if(c[k]&&p.fact[k]&&c[k]!==p.fact[k])throw Error("caption conflict");
    p.caption=c;
+  }
+  if(!Array.isArray(data.journalEvents))throw Error("journal events index");
+  for(const e of data.journalEvents){
+   if(!e||!filmBy.has(e.film)||!Number.isInteger(e.first)||!Number.isInteger(e.last)||e.first<1||e.last<e.first||e.last>999||!Number.isInteger(e.journalRow)||e.journalRow<1||!/^\d{4}$/.test(e.year)||![e.place,e.placeRu,e.event,e.eventRu].every(v=>typeof v==="string"&&v.trim())||e.scope!=="journal-range"||e.source!=="https://yoga.krishna.com/sp/_index.pdf#page=1"||!/^https:\/\/vedabase\.io\/en\/library\/(?:letters|transcripts|spl)\/[a-z0-9/-]+\/$/.test(e.corroboration))throw Error("journal events identity");
+   for(let n=e.first;n<=e.last;n++){
+    const p=by.get(e.film+"-"+String(n).padStart(3,"0")),g=p?.fact;
+    if(!g||p.journalEvent||g.journalRow!==e.journalRow||g.year!==e.year||g.place!==e.place||g.placeRu!==e.placeRu)throw Error("journal event conflict");
+    p.journalEvent=e;
+   }
   }
   return [all,by];
  }
@@ -131,7 +142,9 @@ async function wirePhotos() {
  function query(){return Object.fromEntries(fields.map(k=>[k,form.elements[k].value]));}
  function matches(p,q){
   const g=facts(p);if(q.film&&p.film!==q.film||q.year&&(q.year==="unknown"?!!g.year:g.year!==q.year)||q.place&&(q.place==="unknown"?!!g.place:g.place!==q.place))return false;
-  const terms=norm(q.q).split(" ").filter(Boolean),words=[p.id,g.year,g.place,g.placeRu,g.author,g.authorRu,p.caption?.activity,p.caption?.activityRu,p.caption?.event,p.caption?.eventRu].map(norm),frame=p.id.split("-")[1];
+  let text=q.q,dayTokens=[...text.matchAll(/(?:^|\s)(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})(?=\s|$)/g)];
+  for(const match of dayTokens){const raw=match[1],day=raw.includes(".")?raw.split(".").reverse().join("-"):raw;if(p.caption?.date!==day)return false;text=text.replace(raw," ");}
+  const terms=norm(text).split(" ").filter(Boolean),words=[p.id,g.year,g.place,g.placeRu,g.author,g.authorRu,p.caption?.activity,p.caption?.activityRu,p.caption?.event,p.caption?.eventRu,p.journalEvent?.event,p.journalEvent?.eventRu].map(norm),frame=p.id.split("-")[1];
   for(let i=0;i<terms.length;i++){let t=terms[i];if(/^ct\d{2}$/.test(t)&&/^\d{1,6}$/.test(terms[i+1]||"")){let n=terms[++i];if(p.film!==t||!(n.length<3?frame.startsWith(n):Number(n)===Number(frame)))return false;}else if(/^\d{1,6}$/.test(t)){if(t!==g.year&&Number(t)!==Number(frame))return false;}else if(!words.some(w=>w.includes(t)))return false;}return true;
  }
  function save(){const p=new URLSearchParams(location.search);for(const k of fields){const v=form.elements[k].value;if(v)p.set(k,v);else p.delete(k);}history.replaceState(history.state,"",location.pathname+(p.size?"?"+p:"")+location.hash);}
@@ -166,8 +179,10 @@ async function wirePhotos() {
    dialog.showModal();document.documentElement.style.overflow="hidden";$(".ph-close").focus();
   }
   if(push){if(firstOpen){history.pushState({...history.state,photo:true,openerPhoto:openerCode,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
-  const g=facts(p);$("#ph-caption").textContent=[p.id.toUpperCase(),loc(g),g.year&&(l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");
+  const g=facts(p);$("#ph-caption").textContent=[p.id.toUpperCase(),loc(g),p.caption?.date?dateLabel(p):g.year&&(l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");
   const activity=$(".ph-activity"),evidence=$(".ph-caption-source"),captionSeparator=$(".ph-caption-separator");activity.textContent=description(p);activity.hidden=!activity.textContent;evidence.hidden=!p.caption;captionSeparator.hidden=true;if(p.caption)evidence.href=p.caption.source;else evidence.removeAttribute("href");
+  const group=p.journalEvent,context=$(".ph-journal-context");context.hidden=!group||!!p.caption?.event&&p.caption.event===group.event;context.textContent=group?u.journalContext+": "+(l==="ru"?group.eventRu:group.event):"";
+  for(const [cls,url] of [["journal",group?.source],["event",group?.corroboration],["date",p.caption?.dateSource===group?.corroboration?null:p.caption?.dateSource]]){const a=$(".ph-"+cls+"-source");a.hidden=!url;$(".ph-"+cls+"-separator").hidden=!url;if(url)a.href=url;else a.removeAttribute("href");}
   $(".ph-source").hidden=true;$(".ph-credit-separator").hidden=true;
   const original=$(".ph-original");original.href=photoURL(p,"o");original.textContent=p.id.toUpperCase();original.setAttribute("aria-label",u.original+": "+original.textContent);
   const set=setFor(p),index=set.indexOf(p);$(".ph-counter span").textContent=(index+1)+" / "+num(set.length);$(".ph-prev").disabled=index<=0;$(".ph-next").disabled=index>=set.length-1;
