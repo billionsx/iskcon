@@ -112,5 +112,6 @@
 #vraja .pl-lila-pic.pl-plate > div { max-width: 439px; }
 #mayapur .pl-lila-pic.pl-plate > div { max-width: 560px; }
 /* ── уход: слова свидетеля под шапкой сцены ── */
-.jd-last { max-width: 820px; }
+.jd-last { max-width: 680px; margin-top: var(--sp-quote); }
+@media (min-width: 735px) { .jd-last { margin-inline: auto; text-align: center; } }
 .jd-last .verse p + p { margin-top: var(--sp-para); }

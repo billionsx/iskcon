@@ -227,7 +227,12 @@
       "en": "the chronologies of the Gauḍīya Maṭhas",
       "ru": "хронологии Гаудия Матхов"
      },
-     "read": "sources"
+     "read": "sources",
+     "media": "child",
+     "cap": {
+      "en": "Bimala Prasāda, the future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, in childhood",
+      "ru": "Бимала Прасада, будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада, в детстве"
+     }
     },
     {
      "title": {
@@ -299,13 +304,8 @@
    "toScene": {
     "en": "To the instruction",
     "ru": "К наставлению"
-   },
-   "cap": {
-    "en": "Bimala Prasāda, the future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, in childhood",
-    "ru": "Бимала Прасада, будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада, в детстве"
    }
-  },
-  "media": "child"
+  }
  },
  {
   "id": "birth",
