@@ -8,6 +8,7 @@ import { build as buildWorks } from "./src/library/acharya/works.build";
 import { build as buildShelves } from "./src/library/shelf.build";
 import { build as buildBook } from "./src/dhama/book/build";
 import { build as buildDisciples } from "./src/dhama/disciples/build";
+import { build as buildPhotos } from "./src/dhama/archive/photos/build";
 import { build as buildChrono } from "./src/dhama/chrono/build";
 
 /**
@@ -79,6 +80,12 @@ function disciples(): Plugin {
   return { name: "disciples", apply: "build", buildStart() { buildDisciples(root, null); }, closeBundle() { buildDisciples(root, resolve(process.cwd(), "dist")); } };
 }
 
+/** Фотоархив Шрилы Прабхупады (src/dhama/archive/photos): готовая страница на двух языках. */
+function photos(): Plugin {
+  const root = resolve(process.cwd(), "src/dhama/archive/photos");
+  return { name: "photos", apply: "build", buildStart() { buildPhotos(root, null); }, closeBundle() { buildPhotos(root, resolve(process.cwd(), "dist")); } };
+}
+
 /** Хронология Парампары (src/dhama/chrono): готовая страница на 14 вариантах языков. */
 function chrono(): Plugin {
   const root = resolve(process.cwd(), "src/dhama/chrono");
@@ -111,7 +118,7 @@ function guard(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), chrono(), works(), shelves(), words()],
+  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), photos(), chrono(), works(), shelves(), words()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

@@ -12,6 +12,7 @@ import { dhamaPage } from "../dhama/pages";
 import { personaAt } from "../dhama/persons/address";
 import { sClassAt, bookAt } from "../dhama/book/address";
 import { disciplesAt } from "../dhama/disciples/address";
+import { photosAt } from "../dhama/archive/photos/address";
 import { chronoAt } from "../dhama/chrono/address";
 import { libraryAt, placeAt, shelfAt } from "../library/server";
 import { pendingPart } from "./library-availability";
@@ -31,7 +32,7 @@ export const OPEN = "index, follow, max-image-preview:large, max-snippet:-1, max
 export function isOpen(path: string): boolean {
   const { l, slug } = split(path); if (!openIn(l, slug)) return false;   // страницы на этом языке ещё нет: src/dhama/langs.ts
   if (!slug || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
-  if (dhamaPage(path) || personaAt(path)?.kind === "page" || sClassAt(path)?.page || bookAt(path)?.page || disciplesAt(path)?.page || chronoAt(path)?.page) return true;
+  if (dhamaPage(path) || personaAt(path)?.kind === "page" || sClassAt(path)?.page || bookAt(path)?.page || disciplesAt(path)?.page || photosAt(path)?.page || chronoAt(path)?.page) return true;
   const work = worksAt(path); if (work) return !!work.page?.open;
   if (shelfAt(path)?.page) return true;
   const lib = libraryAt(path)?.page;
@@ -53,6 +54,11 @@ export function robots(request: Request, res: Response): Response {
   const own = url.hostname === SITE_HOST && (res.status === 200 || res.status === 206 || res.status === 304);
   const hint = unpack(res.headers.get(HINT)), open = own && !hint.none && (html || res.status === 304 ? isOpen(url.pathname) : isFile(url.pathname, type));
   const out = new Response(res.body, res); out.headers.delete(HINT);
+  /* Книга временно не прочиталась (503 с Retry-After): поиск придёт ещё раз. «Не показывать» здесь говорить нельзя: открытая страница выпала бы из указателя. */
+  if (res.status === 503 && res.headers.has("Retry-After") && url.hostname === SITE_HOST && !hint.none && isOpen(url.pathname)) {
+    out.headers.delete("X-Robots-Tag");
+    return html && res.body ? new HTMLRewriter().on('meta[name="robots"], meta[name="googlebot"]', { element(el) { el.remove(); } }).transform(out) : out;
+  }
   if (open || (own && /^\/(robots\.txt|sitemap[\w-]*\.xml)$/.test(url.pathname))) out.headers.delete("X-Robots-Tag"); else out.headers.set("X-Robots-Tag", CLOSED);
   if (!html || !res.body) return out;
   const look = new HTMLRewriter()

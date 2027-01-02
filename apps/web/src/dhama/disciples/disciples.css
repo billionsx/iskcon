@@ -168,9 +168,9 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 /* Keep all thirteen year columns within the narrow iPad content width. */
 @media (min-width: 735px) and (max-width: 833px) { #bars { column-gap: clamp(var(--sp-1), calc(14vw - 99px), var(--sp-2)); } }
 
-/* The altar mark uses the existing secondary text treatment; a future live page supplies a regular link. */
+/* The mark of the manifested uses the existing secondary text treatment; a future live page supplies a regular link. */
 .dhama-mark { display: block; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 a.dhama-mark { display: flex; align-items: center; min-height: 44px; text-decoration: underline; }
 
 /* Five segments wrap on iPhone; use the standard small-card corner for the outer group. */
-@media (max-width: 734px) { #step-filter { border-radius: 20px; } }
+@media (max-width: 734px) { #step-filter { border-radius: 18px; } }
