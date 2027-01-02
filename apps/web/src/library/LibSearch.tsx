@@ -6,7 +6,7 @@ import { tx, txPlural, LANG } from "../i18n";
 import { plural } from "../ui/primitives";
 import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
 import { shelf } from "./shell";
-import { beginSearch, marks, open, words, type Found, type Hit, type SearchCursor } from "./search";
+import { beginExactPhrase, beginSearch, marks, open, phraseAvailable, quoted, words, type Found, type Hit, type SearchCursor } from "./search";
 import { useSearchReturn } from "./searchReturn";
 import { parseBgReference, resolveLibraryBgReference, type ReferenceResult } from "./referenceSearch";
 
@@ -14,25 +14,26 @@ const KEEP = "mdb:search";
 const places = (n: number) => `${n} ${LANG === "en" ? txPlural(n, "место") : plural(n, "место", "места", "мест")}`;
 
 type OpenHit = (p: string, block: number | null, hit: Hit) => void;
-function Place({ hit, q, onOpen }: { hit: Hit; q: string[]; onOpen: OpenHit }) {
+function Place({ hit, q, phrase, onOpen }: { hit: Hit; q: string[]; phrase: boolean; onOpen: OpenHit }) {
   const [f, setF] = useState<Found | null>(null);
   const [settled, setSettled] = useState(false);
-  const key = q.join(" ");
-  useEffect(() => { const ac = new AbortController(); open(hit, q, ac.signal).then((x) => { if (!ac.signal.aborted) setF(x); }).catch(() => undefined).finally(() => { if (!ac.signal.aborted) setSettled(true); }); return () => ac.abort(); }, [hit.unit, key]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const [attempt, setAttempt] = useState(0);
+  const key = String(phrase) + ":" + q.join(" ");
+  useEffect(() => { const ac = new AbortController(); if (phrase) { setF(null); setSettled(false); } open(hit, q, ac.signal, phrase).then((x) => { if (!ac.signal.aborted) setF(x); }).catch(() => undefined).finally(() => { if (!ac.signal.aborted) setSettled(true); }); return () => ac.abort(); }, [hit.unit, key, attempt]);   // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <button type="button" className="lib-hit" data-search-work={hit.work} data-search-unit={hit.unit} data-search-settled={settled} onClick={() => f && onOpen([bookPath(hit.work), ...f.path].join("/"), f.block, hit)}>
-      <b>{f?.label ?? "\u00a0"}</b>
-      <span>{f ? marks(f.text, q).map((m, i) => (m.on ? <mark key={i}>{m.t}</mark> : m.t)) : "\u00a0"}</span>
+    <button type="button" className="lib-hit" data-search-work={hit.work} data-search-unit={hit.unit} data-search-settled={settled} onClick={() => { if (f) onOpen([bookPath(hit.work), ...f.path].join("/"), f.block, hit); else if (phrase && settled) setAttempt(n => n + 1); }}>
+      <b>{f?.label ?? (phrase && settled ? tx("Не удалось загрузить отрывок.") : "\u00a0")}</b>
+      <span>{f ? marks(f.text, q, phrase).map((m, i) => (m.on ? <mark key={i}>{m.t}</mark> : m.t)) : phrase && settled ? tx("Повторить загрузку отрывка") : "\u00a0"}</span>
     </button>
   );
 }
 
-function Book({ work, hits, complete, q, n, more, onOpen }: { work: string; hits: Hit[]; complete: boolean; q: string[]; n: number; more: () => void; onOpen: OpenHit }) {
+function Book({ work, hits, complete, q, phrase, n, more, onOpen }: { work: string; hits: Hit[]; complete: boolean; q: string[]; phrase: boolean; n: number; more: () => void; onOpen: OpenHit }) {
   return (
     <section className="lib-hits">
       <h2>{bookFullTitle(BOOKS[work])}<small>{complete ? "" : "≥ "}{places(hits.length)}</small></h2>
       <div className="lib-card">
-        {hits.slice(0, n).map((h) => <Place key={h.unit} hit={h} q={q} onOpen={onOpen} />)}
+        {hits.slice(0, n).map((h) => <Place key={h.unit} hit={h} q={q} phrase={phrase} onOpen={onOpen} />)}
         {hits.length > n && <button type="button" className="lib-hit lib-hit-more" onClick={more}>{tx("Показать ещё")}</button>}
       </div>
     </section>
@@ -40,7 +41,7 @@ function Book({ work, hits, complete, q, n, more, onOpen }: { work: string; hits
 }
 
 type BookResult = { work: string; hits: Hit[]; complete: boolean };
-type Results = { q: string[]; books: BookResult[]; busy: boolean; failed: boolean; reference?: ReferenceResult };
+type Results = { q: string[]; books: BookResult[]; busy: boolean; failed: boolean; reference?: ReferenceResult; phrase?: boolean; coverage?: { eligible: number; total: number } };
 type Task = { work: string; cursor?: SearchCursor; result: BookResult; failed: boolean };
 
 export default function LibSearch({ onOpen }: { onOpen: (p: string, block: number | null) => void }) {
@@ -62,10 +63,12 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
   const openHit: OpenHit = (p, block, hit) => { memory.remember(q, hit); onOpen(p, block); };
   useEffect(() => {
     try { sessionStorage.setItem(KEEP, q); } catch { /* нет хранилища */ }
-    const ws = words(q), ac = new AbortController();
+    const mode = quoted(q), phrase = mode.kind === "phrase";
+    const ws = mode.kind === "phrase" ? mode.terms : words(q), ac = new AbortController();
     controller.current = ac;
     retry.current = null;
-    const citation = parseBgReference(q);
+    if (mode.kind === "waiting") { setGot(null); return () => ac.abort(); }
+    const citation = phrase ? null : parseBgReference(q);
     if (citation) {
       let running = false;
       const run = async () => {
@@ -85,14 +88,18 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
       return () => { ac.abort(); window.clearTimeout(timer); };
     }
     if (!ws.length) { setGot(null); return () => ac.abort(); }
-    const tasks: Task[] = shelf().flatMap(g => g.works).map(work => ({ work, result: { work, hits: [], complete: false }, failed: false }));
+    const works = shelf().flatMap(g => g.works);
+    const eligible = phrase ? works.filter(phraseAvailable) : works;
+    const coverage = phrase ? { eligible: eligible.length, total: works.length } : undefined;
+    if (phrase && !eligible.length) { setGot({ q: ws, books: [], busy: false, failed: false, phrase, coverage }); return () => ac.abort(); }
+    const tasks: Task[] = eligible.map(work => ({ work, result: { work, hits: [], complete: false }, failed: false }));
     const shown: string[] = [];
     const publish = (busy: boolean) => {
       if (!ac.signal.aborted) {
         const scroll = results.current?.closest<HTMLElement>(".lib-main");
         const el = scroll && [...(results.current?.querySelectorAll<HTMLElement>("[data-search-unit]") ?? [])].find(e => e.getBoundingClientRect().bottom > scroll.getBoundingClientRect().top);
         if (scroll && el && !anchor.current) anchor.current = { el, top: el.getBoundingClientRect().top, scroll, y: scroll.scrollTop };
-        setGot({ q: ws, books: shown.map(w => tasks.find(t => t.work === w)!.result), busy, failed: tasks.some(t => t.failed) });
+        setGot({ q: ws, books: shown.map(w => tasks.find(t => t.work === w)!.result), busy, failed: tasks.some(t => t.failed), phrase, coverage });
       }
     };
     let running = false;
@@ -105,7 +112,7 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
         while (!ac.signal.aborted && tasks.some(t => !t.result.complete && !t.failed)) {
           await Promise.all(tasks.filter(t => !t.result.complete && !t.failed).map(async t => {
             try {
-              t.cursor ??= await beginSearch(t.work, ws, ac.signal);
+              t.cursor ??= await (phrase ? beginExactPhrase : beginSearch)(t.work, ws, ac.signal);
               const batch = await t.cursor.next();
               // Уже видимые места остаются на своих позициях; новые идут после них.
               const map = new Map(batch.hits.map(h => [h.unit, h]));
@@ -120,15 +127,16 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
       } finally { running = false; publish(false); }
     };
     retry.current = () => { live.current?.focus({ preventScroll: true }); void run(); };
-    setGot({ q: ws, books: [], busy: true, failed: false });
+    setGot({ q: ws, books: [], busy: true, failed: false, phrase, coverage });
     const timer = window.setTimeout(() => void run(), 260);
     return () => { ac.abort(); window.clearTimeout(timer); };
   }, [q]);
+  const composingPhrase = quoted(q).kind === "waiting";
   return (
     <div className="lib-shelf">
       <HubHeader eyebrow={tx("Библиотека")} title={tx("Поиск")} />
       <HubSearch value={q} onChange={change} placeholder={tx("Слово или стих в книгах")} ariaLabel={tx("Поиск по текстам книг")} />
-        {!got && <section className="lib-hits">
+        {!got && !composingPhrase && <section className="lib-hits">
           <h2>{tx("Примеры запросов")}</h2>
           <div className="lib-card">
             {[tx("Святое имя"), tx("Преданное служение"), tx("Духовный учитель")].map(term =>
@@ -138,11 +146,13 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
               }}>{term}</button>)}
           </div>
         </section>}
-        {!got && q.trim() && <p className="lib-none">{tx("Введите хотя бы два символа в одном слове.")}</p>}
+        {!got && composingPhrase && <p role="status" className="lib-none">{tx("Введите одну фразу целиком в кавычках.")}</p>}
+        {!got && !composingPhrase && q.trim() && <p className="lib-none">{tx("Введите хотя бы два символа в одном слове.")}</p>}
 
-      {got && <p ref={live} tabIndex={-1} role="status" className="lib-none">{got?.busy ? tx("Поиск продолжается…") : got?.failed ? tx("Не все результаты загружены.") : got ? tx("Поиск завершён") : ""}</p>}
+      {got?.coverage && (!got.coverage.eligible || got.coverage.eligible < got.coverage.total) && <p className="lib-none" role="status">{tx(got.coverage.eligible ? "Точный поиск подготовлен не для всех книг этой полки." : "Точный поиск пока не подготовлен для этой полки.")}</p>}
+      {got && (!!got.coverage?.eligible || !got.phrase) && <p ref={live} tabIndex={-1} role="status" className="lib-none">{got?.busy ? tx("Поиск продолжается…") : got?.failed ? tx("Не все результаты загружены.") : got ? tx("Поиск завершён") : ""}</p>}
       {got?.failed && !got.busy && <button type="button" className="lib-hit lib-hit-more" onClick={() => retry.current?.()}>{tx("Повторить поиск")}</button>}
-      {got && !got.busy && !got.failed && !got.books.length && got.reference?.kind !== "found" && (got.reference?.kind === "unavailable" ? <p className="lib-none">{tx("Текст на этой полке или на выбранном языке недоступен.")}</p> : <HubEmpty query={q.trim()} />)}
+      {got && !got.busy && !got.failed && !got.books.length && got.reference?.kind !== "found" && (!got.phrase || !!got.coverage?.eligible) && (got.reference?.kind === "unavailable" ? <p className="lib-none">{tx("Текст на этой полке или на выбранном языке недоступен.")}</p> : got.phrase && got.coverage && got.coverage.eligible < got.coverage.total ? <p className="lib-none">{tx("В подготовленных книгах точных совпадений нет.")}</p> : <HubEmpty query={q.trim()} />)}
       <div ref={results}>{got?.reference?.kind === "found" && (() => {
         const match = got.reference;
         return <section className="lib-hits">
@@ -151,7 +161,7 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
             <b>{match.label}</b><span>{match.text}</span>
           </button></div>
         </section>;
-      })()}{got?.books.map(b => <Book key={b.work + got.q.join(" ")} work={b.work} hits={b.hits} complete={b.complete} q={got.q} n={memory.count(b.work)} more={() => memory.more(b.work)} onOpen={openHit} />)}</div>
+      })()}{got?.books.map(b => <Book key={b.work + String(got.phrase) + got.q.join(" ")} work={b.work} hits={b.hits} complete={b.complete} q={got.q} phrase={!!got.phrase} n={memory.count(b.work)} more={() => memory.more(b.work)} onOpen={openHit} />)}</div>
     </div>
   );
 }

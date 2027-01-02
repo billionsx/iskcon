@@ -45,7 +45,8 @@ for (const [i,path] of paths.entries()) {
     n++;
   }
 }
-assert.equal(libraryAt("/ru"+paths[0])?.move,root);
+// Русская Ади-лила открыта 2.01.2027: Антья на русском теперь ждёт своей очереди, как и английская, а не уводит на английскую книгу.
+assert.equal(libraryAt("/ru"+paths[0])?.move,undefined);
 assert.equal(await resolveCitation({work:"cc",ref:refs[0],part:"translation"},"ru",async()=>assert.fail("RU unavailable")),null);
 assert.equal(isOpen("/ru"+paths[0]),false);
 const openPath=root+"/madhya/20/12";

@@ -12,7 +12,7 @@ import { LANG, SHELF, baseOf, offBase, type Lang } from "../i18n";
 import { BOOKS, WORK_TO_SLUG, SLUG_TO_WORK, AUDIO_WORKS, type BookData } from "../books";
 
 export interface Facts { id: string; slug: string; group: string; title: Record<Lang, string>; year?: Record<Lang, string>; about: Record<Lang, string>; edition?: Record<Lang, string>; note?: Record<Lang, string>; /** Чей труд: ключ AUTHORS. */ by?: string; /** Обложка: снимок во всю карточку, а не переплёт. */ photo?: number; publisher?: Record<Lang, string> }
-export interface Ready { rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number; /** Язык самого текста, если он не язык страницы: подлинник, которому перевода нет. */ in?: Tongue }
+export interface Ready { phrase?: 1; rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number; /** Язык самого текста, если он не язык страницы: подлинник, которому перевода нет. */ in?: Tongue }
 export type Tongue = Lang | "bn" | "sa";
 export const own = SHELF === "acharya";
 const catalog = own ? acharyaCatalog : spCatalog, readyJson = own ? acharyaReady : spReady;

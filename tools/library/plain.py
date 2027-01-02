@@ -27,7 +27,7 @@ def parse(text):
         b = [m[1], clean(m[2])] if m else ["h", clean(l[3:])] if l.startswith("## ") else ["v", clean(l[2:])] if l.startswith("> ") else ["c", clean(l[2:])] if l.startswith("| ") else ["i", "* " + clean(l[2:])] if l.startswith("* ") else ["p", clean(l)]
         (x or ch[-1])["b"].append(b)
     return ch
-def build(work, lang, text, name):
+def build(work, lang, text, name, *, phrase=False):
     ch = parse(text); out, vocab, units, words, order = {}, defaultdict(list), [], 0, []
     label = {"en": "Text {0}", "ru": "Текст {0}"}.get(lang, "{0}"); one = len(ch) == 1
     join = lambda bl, k: "\n".join(bare(b[1]) for b in bl if b[0] == k) or None
@@ -54,17 +54,35 @@ def build(work, lang, text, name):
     if cur: shards.append(cur)
     out["x"] = {"starts": starts, "units": units}; out.update({f"x/{i}": s for i, s in enumerate(shards)})
     out["toc"] = {"name": name, "chapters": [{"id": f"{work}.{c['n']}", "number": c["n"], "title_ru": c["t"], "title_en": "", "source_url": "", "verses": len(c["v"]) or max(1, round(c["w"] / 250)), "words": c["w"], **({} if c["v"] else {"prose": 1})} for c in ch]}
+    if phrase:
+        from phrase_index import build_phrase_index, validate_phrase_index
+        positional = build_phrase_index(out)
+        validate_phrase_index(out, positional)
+        out.update(positional)
     rev = hashlib.sha256(json.dumps(out, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
-    return rev, out, {"rev": rev, "words": words, "verses": len(order), "chapters": len(ch), **({} if order else {"prose": 1})}
+    return rev, out, {"rev": rev, "words": words, "verses": len(order), "chapters": len(ch), **({} if order else {"prose": 1}), **({"phrase": 1} if phrase else {})}
 def main(a):
-    to = Path(a[a.index("--out") + 1]); cat = {b["id"]: b for b in json.loads((LIB / "catalog.json").read_text())["books"]}; ready = {"en": {}, "ru": {}}; got = {}
-    for f in sorted(SRC.glob("*.txt")):
-        work, lang = f.stem.split("."); rev, out, man = build(work, lang, f.read_text(encoding="utf-8"), cat[work]["title"].get(lang) or cat[work]["title"]["en"]); got.setdefault(work, {})[lang] = man
+    phrase = "--phrase-index" in a
+    if phrase:
+        from phrase_index import PhraseIndexError, local_phrase_paths
+        try:
+            src, out = local_phrase_paths(a[a.index("--dir") + 1], a[a.index("--out") + 1], REPO)
+        except (ValueError, IndexError) as e:
+            print("::error::phrase index needs explicit separate local input and empty output"); return 2
+        source, to = Path(src), Path(out)
+    else:
+        source, to = SRC, Path(a[a.index("--out") + 1])
+    cat = {b["id"]: b for b in json.loads((LIB / "catalog.json").read_text())["books"]}; ready = {"en": {}, "ru": {}}; got = {}
+    files = sorted(source.glob("*.txt"))
+    if phrase and not files:
+        print("::error::empty local phrase index input"); return 2
+    for f in files:
+        work, lang = f.stem.split("."); rev, out, man = build(work, lang, f.read_text(encoding="utf-8"), cat[work]["title"].get(lang) or cat[work]["title"]["en"], phrase=phrase); got.setdefault(work, {})[lang] = man
         for k, v in out.items(): p = to / work / lang / rev / (k + ".json"); p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(work, lang, man)
     # на полке каждого языка стоит перевод на этот язык, а где его нет — подлинник, и язык текста назван на карточке
     for work, by in got.items():
         for l in ready:
             t = l if l in by else next(x for x in ("en", "bn", "sa", "ru") if x in by); ready[l][work] = {**by[t], **({"in": t} if t != l else {})}
-    (LIB / "ready.json").write_text(json.dumps(ready, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-if __name__ == "__main__": main(sys.argv[1:])
+    (to / "ready.json" if phrase else LIB / "ready.json").write_text(json.dumps(ready, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

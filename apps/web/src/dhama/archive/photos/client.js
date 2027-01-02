@@ -1,5 +1,5 @@
 function wirePhotos() {
- const {photos,u} = JSON.parse(document.getElementById("ph-data").textContent);
+ const {photos,u,groups,multi} = JSON.parse(document.getElementById("ph-data").textContent);
  const $=s=>document.querySelector(s), grid=$(".ph-grid"), form=$(".ph-filter"), dialog=$(".ph-dialog"), stage=$(".ph-image-stage"), count=$("#ph-count"), more=$(".ph-more"), reset=form.querySelector('[type=reset]');
  let image=$(".ph-large"), epoch=0, pending=null, timer=null;
  let keyboardBrowse=false,morePointerHadFocus=false,visible=12, filtered=photos, current=null, opener=null, openerY=0, openerW=0, openerH=0, revealOpener=false, start=null, ownHistory=false, observer=null, adjacent=[];
@@ -11,8 +11,14 @@ function wirePhotos() {
  }else input.value=urlQuery;
  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
  const photoURL=(p,kind)=>"/media/sp-archive/"+kind+"/"+p.id+".webp";
+ const group=p=>groups[p.group];
+ const groupCounts=new Map();
+ function countGroups(){groupCounts.clear();for(const p of filtered)groupCounts.set(p.group,(groupCounts.get(p.group)||0)+1);
+  document.querySelectorAll("[data-total-group]").forEach(el=>{const n=groupCounts.get(el.dataset.totalGroup)||0;el.querySelector("span").textContent=n+" "+(n===1?u.one:u.result);el.hidden=!n;});
+ }
+ function heading(p){const g=group(p),n=groupCounts.get(p.group)||0;return `<div class="ph-series" data-group="${p.group}"><h3 class="t-sub">${esc(g.place)} · ${esc(g.date)}</h3><p class="t-card">${n} ${n===1?u.one:u.result}</p></div>`;}
  const firstRow=()=>matchMedia("(min-width:1069px)").matches?4:matchMedia("(min-width:735px)").matches?3:2;
- function card(p,i) { return `<article id="${p.id}"><a class="ph-tile" style="--ph-ratio:${p.width} / ${p.height}" href="#${p.id}" data-photo="${p.id}" aria-label="${u.open} ${p.id.toUpperCase()}"><img src="${photoURL(p,"small")}" width="${p.width}" height="${p.height}" loading="${i<firstRow()?"eager":"lazy"}" decoding="async" alt="${esc(u.title)}, ${u.place}, ${p.year}, ${p.id.toUpperCase()}"></a><p class="t-card">${p.id.toUpperCase()}</p></article>`; }
+ function card(p,i) { return `<article id="${p.id}"><a class="ph-tile" style="--ph-ratio:${p.width} / ${p.height}" href="#${p.id}" data-photo="${p.id}" aria-label="${u.open} ${p.id.toUpperCase()}"><img src="${photoURL(p,"small")}" width="${p.width}" height="${p.height}" loading="${i<firstRow()?"eager":"lazy"}" decoding="async" alt="${esc(u.title)}, ${esc(group(p).place)}, ${p.year}, ${p.id.toUpperCase()}"></a><p class="t-card">${p.id.toUpperCase()}${multi?" · "+esc(group(p).place)+" · "+p.year:""}</p></article>`; }
  function markPreviewFailure(img){
   const tile=img.closest(".ph-tile");if(!tile||tile.classList.contains("ph-unavailable"))return;
   tile.classList.add("ph-unavailable");img.hidden=true;
@@ -23,21 +29,21 @@ function wirePhotos() {
  grid.addEventListener("error",e=>{if(e.target instanceof HTMLImageElement)markPreviewFailure(e.target);},true);
  function updateTail() { more.hidden=visible>=filtered.length; $(".ph-tail").hidden=more.hidden; if(observer){observer.disconnect(); if(!more.hidden&&!dialog.open&&!keyboardBrowse)observer.observe(more);} }
  function append(upTo) {
-  const old=grid.children.length; visible=Math.min(upTo,filtered.length);
-  if(visible>old)grid.insertAdjacentHTML("beforeend",filtered.slice(old,visible).map((p,i)=>card(p,old+i)).join(""));
+  const old=grid.querySelectorAll('article').length; visible=Math.min(upTo,filtered.length);
+  if(visible>old)grid.insertAdjacentHTML("beforeend",filtered.slice(old,visible).map((p,i)=>(multi&&(old+i===0||filtered[old+i-1].group!==p.group)?heading(p):"")+card(p,old+i)).join(""));
   checkPreviews();updateTail();
  }
  const norm=s=>s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[‐‑‒–—−_-]/g," ").trim().replace(/\s+/g," ");
  function matchesPhoto(p,raw,u){
   const q=norm(raw);if(!q)return true;
-  const fields=[p.id,p.year,p.place,u.place,p.author,p.author==="Visakha"?"Вишакха":"",p.place==="New York"?"Нью‑Йорк":""].map(norm);
-  const id=Number(p.id.slice(5)),year=p.year;
+  const g=group(p),fields=[p.id,p.year,...g.placeAliases,...g.authorAliases].map(norm);
+  const id=Number(p.id.split("-")[1]),year=p.year;
   // Preserve explicit shorter archive prefix semantics. Full codes are exact.
   const terms=q.split(" ");
   for(let i=0;i<terms.length;i++){
    const t=terms[i];
-   if(t==="ct14"&&/^\d{1,6}$/.test(terms[i+1]||"")){
-    const n=terms[++i];if(!(n.length<3?p.id.slice(5).startsWith(n):Number(n)===id))return false;
+   if(/^ct\d{2,3}$/.test(t)&&/^\d{1,6}$/.test(terms[i+1]||"")){
+    const n=terms[++i];if(p.group!==t||!(n.length<3?p.id.split("-")[1].startsWith(n):Number(n)===id))return false;
    }else if(/^\d{1,6}$/.test(t)){if(t!==year&&Number(t)!==id)return false;}
    else if(!fields.some(s=>s.includes(t)))return false;
   }
@@ -46,14 +52,14 @@ function wirePhotos() {
  function apply() {
   filtered=photos.filter(p=>matchesPhoto(p,form.elements.q.value,u));
   count.textContent=filtered.length?filtered.length+" "+(filtered.length===1?u.one:u.result):u.empty;
-  reset.hidden=!form.elements.q.value;
+  reset.hidden=!form.elements.q.value;countGroups();
   grid.replaceChildren();append(visible);
  }
  function save() { const p=new URLSearchParams();if(form.elements.q.value)p.set("q",form.elements.q.value);history.replaceState(history.state,"",location.pathname+(p.size?"?"+p:"")+location.hash); }
  form.addEventListener("submit",e=>e.preventDefault());
  form.addEventListener("input",()=>{visible=12;save();apply()});
  form.addEventListener("reset",()=>{const returnFocus=document.activeElement===reset;requestAnimationFrame(()=>{visible=12;save();apply();if(returnFocus)form.elements.q.focus();})});
- more.addEventListener("click",e=>{const firstNew=visible,restoreFocus=morePointerHadFocus;morePointerHadFocus=false;if(e.detail>0)keyboardBrowse=false;append(visible+24);if(e.detail===0||restoreFocus){const tile=grid.children[firstNew]?.querySelector("a");if(tile){tile.focus({preventScroll:true});const reveal=()=>{if(document.activeElement===tile&&tile.isConnected)tile.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});};reveal();requestAnimationFrame(()=>requestAnimationFrame(reveal));}}});
+ more.addEventListener("click",e=>{const firstNew=visible,restoreFocus=morePointerHadFocus;morePointerHadFocus=false;if(e.detail>0)keyboardBrowse=false;append(visible+24);if(e.detail===0||restoreFocus){const tile=grid.querySelectorAll("article")[firstNew]?.querySelector("a");if(tile){tile.focus({preventScroll:true});const reveal=()=>{if(document.activeElement===tile&&tile.isConnected)tile.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});};reveal();requestAnimationFrame(()=>requestAnimationFrame(reveal));}}});
  // Do not move a trailing action ahead of keyboard focus while tabbing through the grid.
  document.addEventListener("keydown",e=>{if(e.key==="Tab"&&!dialog.open&&!keyboardBrowse){keyboardBrowse=true;observer?.disconnect();}},true);
  function resumeAuto(){if(keyboardBrowse&&!dialog.open){keyboardBrowse=false;updateTail();}}
@@ -72,7 +78,7 @@ function wirePhotos() {
  function loadMedia(p) {
   clearMedia();
   const request=epoch, candidate=new Image();
-  candidate.className="ph-large";candidate.alt=u.title+", "+u.place+", "+p.year;
+  candidate.className="ph-large";candidate.alt=u.title+", "+group(p).place+", "+p.year;
   candidate.decoding="async";pending=candidate;
   $(".ph-loading").hidden=false;stage.setAttribute("aria-busy","true");
   const relevant=()=>epoch===request&&dialog.open&&current?.id===p.id;
@@ -105,7 +111,9 @@ function wirePhotos() {
    dialog.showModal();document.documentElement.style.overflow="hidden";observer?.disconnect();$(".ph-close").focus();}
   if(push){if(first){history.pushState({...history.state,photo:true,openerPhoto:opener?.dataset.photo||p.id,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
   loadMedia(p);
-  $(".ph-source").href=p.source;
+  const g=group(p);$("#ph-caption").textContent=g.place+" · "+g.date;
+  $(".ph-source").href=p.source;$(".ph-source").textContent=g.author+" ↗︎";
+  $(".ph-journal").textContent=u.rights;
   const original=$(".ph-original");
   original.href="/media/sp-archive/o/"+p.id+".jpg";
   original.textContent=p.id.toUpperCase();
@@ -156,7 +164,7 @@ function wirePhotos() {
  function hash(){
   const q=new URLSearchParams(location.search).get("q")||"";
   if(q!==form.elements.q.value){form.elements.q.value=q;visible=12;apply();}
-  const raw=location.hash.slice(1), isPhoto=/^ct14-\d{3}$/i.test(raw), id=isPhoto?raw.toLowerCase():raw;
+  const raw=location.hash.slice(1), isPhoto=/^ct\d{2,3}-\d{3}$/i.test(raw), id=isPhoto?raw.toLowerCase():raw;
   const found=photos.some(p=>p.id===id), status=$("#ph-address-status");
   const message=isPhoto&&!found?u.unknownAddress+" "+id.toUpperCase():"";
   if(found){
@@ -176,5 +184,5 @@ function wirePhotos() {
  function restoreModalFocus(){if(dialog.open&&document.hasFocus()&&!dialog.contains(document.activeElement))$(".ph-close").focus({preventScroll:true});}
  dialog.addEventListener("focusout",()=>{setTimeout(restoreModalFocus,0);requestAnimationFrame(restoreModalFocus);});
  window.addEventListener("pageshow",()=>requestAnimationFrame(()=>requestAnimationFrame(restoreModalFocus)));
- if(form.elements.q.value)apply();else {grid.querySelectorAll("img").forEach((img,i)=>img.loading=i<firstRow()?"eager":"lazy");checkPreviews();updateTail();}hash();
+ if(form.elements.q.value)apply();else {countGroups();grid.querySelectorAll("img").forEach((img,i)=>img.loading=i<firstRow()?"eager":"lazy");checkPreviews();updateTail();}hash();
 }

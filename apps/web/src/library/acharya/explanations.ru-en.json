@@ -1,0 +1,491 @@
+{
+  "the-personality-of-godhead": {
+    "en": "An English article on the personal nature of God, listed in the 1871 bibliography.",
+    "ru": "Англоязычная статья о личностной природе Бога, указанная в библиографии за 1871 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "a-beacon-of-light": {
+    "en": "An English-language essay catalogued under this title in 1871.",
+    "ru": "Англоязычный очерк, указанный в библиографии за 1871 год под названием «Луч маяка».",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "to-love-god": {
+    "en": "An essay on the love of God through feeling, thought, inner spiritual life and action.",
+    "ru": "Очерк о любви к Богу всем существом: в чувствах, мысли, внутренней духовной жизни и поступках.",
+    "scope": "source",
+    "sources": [
+      "https://bhaktivinodainstitute.org/to-love-god/"
+    ]
+  },
+  "the-marriage-system-of-bengal": {
+    "en": "A historical essay on Bengali marriage customs and their consequences for women.",
+    "ru": "Исторический очерк о брачных обычаях Бенгалии и их последствиях для женщин.",
+    "scope": "source",
+    "sources": [
+      "https://bhaktivinodainstitute.org/the-marriage-system-of-bengal/"
+    ]
+  },
+  "isopanisad-vedarka-didhiti": {
+    "en": "The Īśopaniṣad accompanied by the Vedārka-dīdhiti commentary, catalogued in 1894.",
+    "ru": "«Ишопанишад» с комментарием «Ведарка-дидхити», издание указано в библиографии за 1894 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://www.bvmlu.org/SBBTM/sbtc.html"
+    ]
+  },
+  "sri-caitanya-caritamrta-amrta-pravaha-bhasya": {
+    "en": "The 1895 commentary on Caitanya-caritāmṛta, with introductory material and summaries of the chapters.",
+    "ru": "Комментарий 1895 года к «Чайтанья-чаритамрите» со вступлением и краткими обзорами глав.",
+    "scope": "source",
+    "sources": [
+      "https://bhaktivinodainstitute.org/writings/books/amrta-pravaha-bhasya-a-commentary-on-caitanya-caritamrta/"
+    ]
+  },
+  "srimad-bhagavad-gita-madhva-bhasya": {
+    "en": "A Sanskrit edition of the Bhagavad-gītā accompanied by Madhvācārya’s commentary, dated 1898 in the bibliography.",
+    "ru": "Санскритское издание «Бхагавад-гиты» с комментарием Мадхвачарьи; в библиографии указано под 1898 годом.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "sriman-nathamuni": {
+    "en": "A Bengali article devoted to Śrīman Nāthamuni, listed in the bibliography for 1899.",
+    "ru": "Бенгальская статья о Шриман Натхамуни, учтённая в библиографии за 1899 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "yamunacarya": {
+    "en": "A Bengali article centred on Yāmunācārya, catalogued among the writings of 1899.",
+    "ru": "Бенгальская статья, посвящённая Ямуначарье, в перечне трудов за 1899 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "sri-ramanujacarya": {
+    "en": "A Bengali article about Śrī Rāmānujācārya, recorded among the works of 1899.",
+    "ru": "Бенгальская статья о Шри Рамануджачарье, включённая в перечень трудов 1899 года.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "sri-caitanya-caritamrta-anubhasya": {
+    "en": "The Bengali Anubhāṣya commentary to Caitanya-caritāmṛta, recorded in the bibliography for 1913–1915.",
+    "ru": "Бенгальский комментарий «Анубхашья» к «Чайтанья-чаритамрите», указанный в библиографии за 1913–1915 годы.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://prabhupadglories.com/books/"
+    ]
+  },
+  "sri-upadesamrta-anuvrtti": {
+    "en": "The Anuvṛtti commentary on Upadeśāmṛta, catalogued in Bengali in 1914.",
+    "ru": "Бенгальский комментарий «Анувритти» к «Упадешамрите», учтённый в библиографии за 1914 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://prabhupadglories.com/books/"
+    ]
+  },
+  "gaudiya": {
+    "en": "A Bengali periodical, listed in the publication history from 1922.",
+    "ru": "Бенгальский журнал, указанный в истории изданий с 1922 года.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "vyasa-puja-abhibhasana-1926": {
+    "en": "An address given for the observance of Vyāsa-pūjā, catalogued as a Bengali speech of 1926.",
+    "ru": "Речь по случаю Вьяса-пуджи; в библиографии указана как выступление на бенгальском языке в 1926 году.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "sri-bhagavatera-punaravrtti": {
+    "en": "A Bengali address on returning to the study of the Bhāgavatam, listed in 1927.",
+    "ru": "Бенгальская речь о возвращении к изучению «Шримад-Бхагаватам», учтённая в библиографии за 1927 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "the-harmonist-shree-sajjanatoshani": {
+    "en": "An English-language journal continuing the publishing tradition of Sajjana-toṣaṇī.",
+    "ru": "Англоязычный журнал, продолживший издательскую традицию «Саджджана-тошани».",
+    "scope": "source",
+    "sources": [
+      "https://www.prabhupada.one/bhaktisiddhanta/harmonist",
+      "https://bhaktinotes.org/harmonist/may-1930/"
+    ]
+  },
+  "vyasa-pujaya-pratyabhibhasana": {
+    "en": "A Bengali response delivered on the occasion of Vyāsa-pūjā, catalogued in 1930.",
+    "ru": "Ответная речь на Вьяса-пудже; в библиографии указано бенгальское выступление 1930 года.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "bhagavata": {
+    "en": "A Hindi periodical listed under the year 1931 in the publication history.",
+    "ru": "Журнал на хинди, включённый в историю изданий за 1931 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "kirtana": {
+    "en": "An Assamese periodical recorded in the bibliography for 1932.",
+    "ru": "Журнал на ассамском языке, указанный в библиографии за 1932 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "paramarthi": {
+    "en": "An Oriya-language periodical recorded among the publications of 1932.",
+    "ru": "Журнал на языке ория, учтённый среди изданий 1932 года.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "rai-ramananda": {
+    "en": "An English-language work devoted to Rāmānanda Rāya, catalogued in 1932.",
+    "ru": "Англоязычный труд, посвящённый Рамананде Раю, указанный в библиографии за 1932 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://prabhupadglories.com/books/"
+    ]
+  },
+  "the-vedanta-its-morphology-and-ontology": {
+    "en": "An address examining the nature of the Absolute and the relationship between changing material forms and their enduring source.",
+    "ru": "Речь о природе Абсолюта и связи изменчивых материальных форм с их неизменным источником.",
+    "scope": "source",
+    "sources": [
+      "https://www.backtogodhead.in/the-vedanta-its-morphology-and-ontology-by-sri-srimad-bhakti-siddhanta-saraswati-goswami-maharaj/"
+    ]
+  },
+  "relative-worlds": {
+    "en": "An English-language address on the subject of relative worlds, listed in the 1932 bibliography.",
+    "ru": "Англоязычная речь на тему относительных миров, указанная в библиографии за 1932 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "a-few-words-on-vedanta": {
+    "en": "An English article devoted to Vedānta, catalogued among the writings of 1932.",
+    "ru": "Англоязычная статья о Веданте из библиографического перечня трудов 1932 года.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "sri-sarasvati-samlapa": {
+    "en": "A Bengali-language work catalogued as Śrī Sarasvatī-saṁlāpa; its edition remains to be identified.",
+    "ru": "Бенгальский труд, зарегистрированный как «Шри Сарасвати-самлапа»; точное издание ещё не установлено.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "gaudiya-darsana": {
+    "en": "A Bengali work on Gauḍīya philosophy, listed in the bibliography for 1929.",
+    "ru": "Бенгальский труд о философии гаудия-вайшнавов, указанный в библиографии за 1929 год.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json"
+    ]
+  },
+  "what-should-be-the-true-aim-of-education": {
+    "en": "An early essay arguing that education should prepare young people for meaningful work rather than superficial learning.",
+    "ru": "Ранний очерк о том, как образование готовит молодого человека к полезному делу, а не к поверхностному усвоению знаний.",
+    "scope": "source",
+    "sources": [
+      "https://bhaktivinodainstitute.org/what-should-be-the-true-aim-of-education/"
+    ]
+  },
+  "bst-sajjana-krpalu": {
+    "en": "Mercy towards others is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Милосердие по отношению к другим — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-akrta-droha": {
+    "en": "Freedom from hostility and harm is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Отсутствие враждебности и стремления причинять вред — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-satya-sara": {
+    "en": "Sincerity and commitment to truth is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Искренность и верность истине — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-sama": {
+    "en": "Equal regard for living beings is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Ровное отношение к живым существам — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-nirdosa": {
+    "en": "A character free from faults is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Свобода от пороков характера — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-vadanya": {
+    "en": "Generosity of spirit is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Щедрость души — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-mrdu": {
+    "en": "Gentleness in conduct is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Мягкость в обращении — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-suci": {
+    "en": "Purity of life and conduct is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Чистота жизни и поступков — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/",
+      "https://www.rupanugabhajanashram.com/writings/krishna-talk-articles/srila-bhaktisiddhanta-saraswati-thakura/a-devotee-is-pure-sajjana-suci/"
+    ]
+  },
+  "bst-sajjana-akincana": {
+    "en": "Not seeking material possessions is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Отсутствие стремления к материальному обладанию — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-sarvopakaraka": {
+    "en": "Active concern for the welfare of others is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Деятельная забота о благе других — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-santa": {
+    "en": "Inner peacefulness is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Внутреннее спокойствие — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-krsnaika-sarana": {
+    "en": "Taking shelter of Śrī Kṛṣṇa alone is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Предание себя одному Шри Кришне — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-akama": {
+    "en": "Freedom from personal desires is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Свобода от личных желаний — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-niriha": {
+    "en": "Indifference to worldly acquisition is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Безразличие к материальным приобретениям — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-sthira": {
+    "en": "Steadiness of character and commitment is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Устойчивость в характере и устремлении — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-vijita-sad-guna": {
+    "en": "Mastery over the six harmful impulses is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Обуздание шести разрушительных склонностей — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-mita-bhuk": {
+    "en": "Moderation in eating is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Умеренность в принятии пищи — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-apramatta": {
+    "en": "Sobriety and vigilance is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Трезвость и внимательность — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-manada": {
+    "en": "Showing respect to others is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Уважение к другим — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-amani": {
+    "en": "Freedom from the pursuit of personal honour is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Отсутствие стремления к личному почёту — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-gambhira": {
+    "en": "Seriousness and depth of character is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Серьёзность и глубина характера — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-karuna": {
+    "en": "Compassion for the suffering of others is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Сострадание к страданиям других — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-maitra": {
+    "en": "Friendliness towards others is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Дружелюбие по отношению к другим — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-kavi": {
+    "en": "The quality of a poet is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Качество поэта — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-daksa": {
+    "en": "Skill and discernment in action is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Умение и рассудительность в деле — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "bst-sajjana-mauni": {
+    "en": "Restraint in speech is the quality of a devotee named in this article of the Sajjana series.",
+    "ru": "Сдержанность в речи — качество преданного, названное в заглавии этой статьи цикла «Саджджана».",
+    "scope": "title-and-scripture",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://vedabase.io/en/library/cc/madhya/22/78-80/"
+    ]
+  },
+  "harmonist-1930-1": {
+    "en": "A response to the offerings made during Vyāsa-pūjā, printed in the March 1930 issue of The Harmonist.",
+    "ru": "Ответ на обращения во время Вьяса-пуджи; опубликован в мартовском выпуске журнала The Harmonist за 1930 год.",
+    "scope": "source",
+    "sources": [
+      "https://bhaktinotes.org/harmonist/march-1930/"
+    ]
+  },
+  "harmonist-1930-2": {
+    "en": "An address at the annual session of the Sridham Pracharini Sabha on the society’s service in spreading knowledge of Māyāpur.",
+    "ru": "Речь на ежегодном собрании Шридхама-прачарини-сабхи о служении общества в распространении знаний о Маяпуре.",
+    "scope": "source",
+    "sources": [
+      "https://bhaktinotes.org/harmonist/july-1930/"
+    ]
+  },
+  "harmonist-1930-3": {
+    "en": "A presidential address recorded on 24 October 1930 and printed in the November issue of The Harmonist.",
+    "ru": "Речь председателя от 24 октября 1930 года, напечатанная в ноябрьском выпуске журнала The Harmonist.",
+    "scope": "bibliographic",
+    "sources": [
+      "catalog c2a9e309, works.json",
+      "https://bhaktinotes.org/harmonist/november-1930/"
+    ]
+  },
+  "harmonist-1930-4": {
+    "en": "An address at the spiritual conference on the source and nature of true knowledge, printed in December 1930.",
+    "ru": "Речь на духовной конференции об источнике и природе истинного знания, опубликованная в декабре 1930 года.",
+    "scope": "source",
+    "sources": [
+      "https://bhaktinotes.org/harmonist/december-1930/"
+    ]
+  }
+}

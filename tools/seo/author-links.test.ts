@@ -56,5 +56,5 @@ for(const side of libSides) for(const l of ["en","ru"] as const) for(const b of 
     deep++;
   }
 }
-assert.equal(notes,54);assert.equal(books,4);assert.equal(deep,120);
+assert.equal(notes,54);assert.equal(books,4);assert.equal(deep,123);
 console.log({notes,books,untouched,deep,negative});

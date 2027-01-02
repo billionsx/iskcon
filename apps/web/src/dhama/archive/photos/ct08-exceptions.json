@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "source": "https://yoga.krishna.com/sp/_index.pdf#page=1",
+  "scope": "excluded from CT08-007–208 party; do not assign 1976 or Murali Vadana",
+  "ranges": [
+    {
+      "from": "CT08-001",
+      "to": "CT08-003",
+      "count": 3,
+      "sourceRow": 19,
+      "place": "Paris",
+      "year": "1973",
+      "credit": "Visakha",
+      "status": "separate-series-range"
+    },
+    {
+      "from": "CT08-004",
+      "to": "CT08-006",
+      "count": 3,
+      "sourceRow": 20,
+      "place": "Paris",
+      "year": null,
+      "credit": null,
+      "status": "year-and-credit-unestablished"
+    },
+    {
+      "from": "CT08-209",
+      "to": "CT08-222",
+      "count": 14,
+      "sourceRow": 22,
+      "place": "Paris",
+      "year": null,
+      "credit": null,
+      "status": "year-and-credit-unestablished"
+    }
+  ],
+  "totalExcluded": 20,
+  "mediaVerified": false
+}

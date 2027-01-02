@@ -4,7 +4,8 @@
  * соблюдения (в дневник садханы) и переход к рецептам анукалпы.
  */
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { getEkadashiInfo, isEkadashiObserved, markEkadashiObserved, type EkadashiInfo } from "./ekadashi";
+import { getEkadashiInfo, getExactEkadashiInfo, isEkadashiObserved, markEkadashiObserved, type EkadashiInfo } from "./ekadashi";
+import { subscribeNav } from "./nav";
 import { moonPhase, moonLitPath } from "./moonPhase";
 
 const ON_GOLD = "var(--color-on-gold)";
@@ -47,14 +48,19 @@ function MoonBadge({ date, accent }: { date: string; accent: boolean }) {
 const phaseLine = (date: string) => (moonPhase(date).waxing ? "Растущая Луна · шукла-пакша" : "Убывающая Луна · кришна-пакша");
 
 export default function EkadashiScreen({ onBack, onOpenPath }: { onBack: () => void; onOpenPath: (path: string) => void }) {
-  const [info, setInfo] = useState<EkadashiInfo | null | "loading">("loading");
+  const [result, setResult] = useState<{ search: string; info: EkadashiInfo | null | "loading" } | null>(null);
   const [observed, setObserved] = useState(false);
-
+  const [search, setSearch] = useState(() => typeof location === "undefined" ? "" : location.search);
+  const info = result?.search === search ? result.info : "loading";
+  const params = new URLSearchParams(search);
+  const exact = params.has("date") || params.has("city");
+  useEffect(() => subscribeNav(() => setSearch(location.search)), []);
   useEffect(() => {
     let alive = true;
-    void getEkadashiInfo().then((i) => { if (!alive) return; setInfo(i); if (i) setObserved(isEkadashiObserved(i.date)); });
+    setResult({ search, info: "loading" }); setObserved(false);
+    void (exact ? getExactEkadashiInfo(search) : getEkadashiInfo()).then((i) => { if (!alive) return; setResult({ search, info: i }); if (i) setObserved(isEkadashiObserved(i.date)); });
     return () => { alive = false; };
-  }, []);
+  }, [search, exact]);
 
   function toggle() {
     if (!info || info === "loading") return;
@@ -78,18 +84,18 @@ export default function EkadashiScreen({ onBack, onOpenPath }: { onBack: () => v
   if (info === "loading") {
     body = <div style={{ padding: "60px 0", textAlign: "center", color: INK3, fontFamily: FONT }}>Загрузка…</div>;
   } else if (!info) {
-    body = <div style={{ padding: "40px 8px", textAlign: "center", color: INK2, fontFamily: FONT, lineHeight: 1.5 }}>Не удалось получить календарь. Проверьте город в разделе «Календарь».</div>;
+    body = <div style={{ padding: "40px 8px", textAlign: "center", color: INK2, fontFamily: FONT, lineHeight: 1.5 }}>{exact ? "Не удалось получить выбранное событие Экадаши. Вернитесь в календарь." : "Не удалось получить календарь. Проверьте город в разделе «Календарь»."}</div>;
   } else {
-    const today = info.daysUntil <= 0;
+    const today = info.daysUntil !== null && (info.exact ? info.daysUntil === 0 : info.daysUntil <= 0);
     body = (
       <>
         {/* Герой — тихая карточка с настоящим ликом Луны (не золотая плашка) */}
         <div style={{ background: SURF, borderRadius: 20, border: `0.5px solid ${HAIR}`, boxShadow: "var(--shadow-card)", padding: "16px 16px", marginTop: 16, display: "flex", alignItems: "center", gap: 15 }}>
           <MoonBadge date={info.date} accent={today} />
           <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontSize: "var(--text-caption)", fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", color: GOLD, fontFamily: FONT }}>{today ? "Сегодня Экадаши" : "Следующий Экадаши"}</div>
+            <div style={{ fontSize: "var(--text-caption)", fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", color: GOLD, fontFamily: FONT }}>{today ? "Сегодня Экадаши" : info.exact ? "Выбранный Экадаши" : "Следующий Экадаши"}</div>
             <div style={{ fontSize: "var(--text-title2)", fontWeight: 700, color: INK, fontFamily: FONT, letterSpacing: -0.3, marginTop: 3, lineHeight: 1.15 }}>{info.name}-экадаши</div>
-            <div style={{ fontSize: "var(--text-subhead)", color: INK2, fontFamily: FONT, marginTop: 3 }}>{ruDate(info.date)} · {daysLabel(info.daysUntil)}</div>
+            <div style={{ fontSize: "var(--text-subhead)", color: INK2, fontFamily: FONT, marginTop: 3 }}>{ruDate(info.date)}{info.daysUntil !== null && info.daysUntil >= 0 && ` · ${daysLabel(info.daysUntil)}`}</div>
             <div style={{ fontSize: "var(--text-footnote)", color: INK3, fontFamily: FONT, marginTop: 3 }}>{phaseLine(info.date)}</div>
           </div>
         </div>
@@ -112,7 +118,7 @@ export default function EkadashiScreen({ onBack, onOpenPath }: { onBack: () => v
               <div style={{ fontSize: "var(--text-callout)", color: INK2, fontFamily: FONT }}>Время уточняется в календаре</div>
             )}
             <div style={{ fontSize: "var(--text-subhead)", color: INK2, fontFamily: FONT, marginTop: 8, lineHeight: 1.45 }}>
-              Пост завершают на следующее утро{info.paranDate ? ` (${ruDate(info.paranDate)})` : ""} в отведённое время — по городу {info.city}.
+              {info.exact && !info.paranDate ? `Дата и время выхода из поста не подтверждены для выбранного события — по городу ${info.city}.` : `Пост завершают на следующее утро${info.paranDate ? ` (${ruDate(info.paranDate)})` : ""} в отведённое время — по городу ${info.city}.`}
             </div>
           </div>
         </Card>
@@ -155,3 +161,4 @@ export default function EkadashiScreen({ onBack, onOpenPath }: { onBack: () => v
     </div>
   );
 }
+

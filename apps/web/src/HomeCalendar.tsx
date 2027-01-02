@@ -28,9 +28,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HomeSheet } from "./HomeSheet";
 import { api } from "./api";
+import { exactEkadashiPath } from "./exactEkadashi";
 import { loadCalendarLocations } from "./calendarLocations";
+import { coverageContains, isCalendarDate, monthCoverageInterval, parseCalendarCoverage, type CalendarCoverage } from "./calendarCoverage";
 import { pushUrl, subscribeNav, rememberNavState } from "./nav";
-import { EventCard, TypeIcon, TYPE_WORD, HERO_TYPES, fmtDay, goEvent, eventTarget, type EventBrief } from "./EventCard";
+import { EventCard, TypeIcon, TYPE_WORD, HERO_TYPES, fmtDay, goEvent, eventTarget, type EventBrief, type EventLike } from "./EventCard";
 import { FilterChips as NavFilterChips } from "./ui/nav4";
 import { SearchField } from "./ui/ios";
 
@@ -40,8 +42,8 @@ const CAL_CLIENT_VER = "4";
 // волосяная граница + мягкая многослойная тень (карточка парит над белым холстом).
 const fill: React.CSSProperties = { background: "var(--color-bg-2)", borderRadius: 22, border: "0.5px solid var(--color-hairline)", boxShadow: "0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.04)" };
 
-/** Границы данных: архив начинается с 2016-01 (scripts/gcal/generate_past_archive.py),
- *  живой фид кончается в 2028-02 (generate_all_cities.py). Стык без дыры. */
+/** Границы навигации по архиву и живому фиду. Не доказательство покрытия: оно
+ *  приходит независимо от span в поле coverage подтверждённого ряда. */
 const MIN_YM = "2016-01";
 const FALLBACK_MAX_YM = "2028-02";
 const LIVE_FROM_YM = "2026-01";
@@ -82,8 +84,11 @@ function calParams(loc: LocCity): URLSearchParams {
   return params;
 }
 
-const calCache = new Map<string, { events: CalEvent[]; maxYm: string }>();
-async function loadCal(loc: LocCity): Promise<{ events: CalEvent[]; maxYm: string }> {
+type CalendarSlice = { events: CalEvent[]; coverage: CalendarCoverage | null };
+type LiveCalendarSlice = CalendarSlice & { maxYm: string };
+type ScopedCoverage = { key: string; range: CalendarCoverage | null };
+const calCache = new Map<string, LiveCalendarSlice>();
+async function loadCal(loc: LocCity): Promise<LiveCalendarSlice> {
   const hit = calCache.get(loc.key);
   if (hit) return hit;
   try {
@@ -94,7 +99,7 @@ async function loadCal(loc: LocCity): Promise<{ events: CalEvent[]; maxYm: strin
       const j = await r.json();
       const evs = (j.events || []) as CalEvent[];
       if (evs.length > 50) {
-        const out = { events: evs, maxYm: (j.span?.to || "").slice(0, 7) || FALLBACK_MAX_YM };
+        const out = { events: evs, maxYm: (j.span?.to || "").slice(0, 7) || FALLBACK_MAX_YM, coverage: parseCalendarCoverage(j.coverage) };
         calCache.set(loc.key, out);
         return out;
       }
@@ -106,8 +111,8 @@ async function loadCal(loc: LocCity): Promise<{ events: CalEvent[]; maxYm: strin
 /* Архив прошлого — отдельный ленивый запрос: 10 лет это ~2300 событий, и платить
  * за них на КАЖДОМ открытии календаря (где нужен всего лишь ближайший экадаши)
  * незачем. Тянем ровно тогда, когда человек ушёл в месяц до 2026-го. */
-const pastCache = new Map<string, CalEvent[]>();
-async function loadPast(loc: LocCity): Promise<CalEvent[]> {
+const pastCache = new Map<string, CalendarSlice>();
+async function loadPast(loc: LocCity): Promise<CalendarSlice> {
   const hit = pastCache.get(loc.key);
   if (hit) return hit;
   const r = await fetch("/api/calendar?past=1&cv=" + CAL_CLIENT_VER + "&" + calParams(loc).toString(), { cache: "no-store" });
@@ -115,8 +120,9 @@ async function loadPast(loc: LocCity): Promise<CalEvent[]> {
   const j = await r.json();
   const evs = (j.events || []) as CalEvent[];
   if (evs.length < 50) throw new Error("archive empty");
-  pastCache.set(loc.key, evs);
-  return evs;
+  const out = { events: evs, coverage: parseCalendarCoverage(j.coverage) };
+  pastCache.set(loc.key, out);
+  return out;
 }
 
 
@@ -435,6 +441,8 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   const restoredPath = useRef(initialReturn?.path ?? null);
   const eventRefs = useRef(new Map<string, HTMLElement>());
   const [live, setLive] = useState<CalEvent[] | null>(null);
+  const [liveCoverage, setLiveCoverage] = useState<ScopedCoverage | null>(null);
+  const [pastCoverage, setPastCoverage] = useState<ScopedCoverage | null>(null);
   const [maxYm, setMaxYm] = useState<string>(FALLBACK_MAX_YM);
   const [err, setErr] = useState(false);
   const [past, setPast] = useState<CalEvent[] | null>(null);
@@ -445,6 +453,20 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   const [dateOpen, setDateOpen] = useState(false);
   const [briefMap, setBriefMap] = useState<Map<string, EventBrief> | null>(null);
   const gen = useRef(0);
+  const exactRequest = useRef(0);
+  const exactContext = useRef({ key: loc.key, path: location.pathname });
+  exactContext.current = { key: loc.key, path: location.pathname };
+  const [exactError, setExactError] = useState<string | null>(null);
+  useEffect(() => { exactRequest.current++; setExactError(null); return () => { exactRequest.current++; }; }, [loc.key]);
+  const openExactEk = (e: EventLike) => {
+    const id = ++exactRequest.current, { key, path } = exactContext.current;
+    setExactError(null);
+    void loadLocs().then(groups => {
+      if (id !== exactRequest.current || exactContext.current.key !== key || location.pathname !== path) return;
+      const href = exactEkadashiPath(e.date, key, groups.flatMap(g => g.cities));
+      if (href) pushUrl(href); else setExactError("Для ссылки на выбранный Экадаши выберите город из справочника.");
+    }).catch(() => { if (id === exactRequest.current && location.pathname === path) setExactError("Не удалось проверить город. Повторите попытку."); });
+  };
   // Ссылка на строку выбранного дня — чтобы подвести её к центру экрана (п.1).
   const pickedRef = useRef<HTMLElement | null>(null);
   const setPicked = (el: HTMLElement | null) => { pickedRef.current = el; };
@@ -500,7 +522,8 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   useEffect(() => {
     const g = ++gen.current;
     setLive(null); setErr(false); setPast(null); setPastState("idle");
-    loadCal(loc).then((d) => { if (gen.current === g) { setLive(d.events); setMaxYm(d.maxYm); } })
+    setLiveCoverage(null); setPastCoverage(null);
+    loadCal(loc).then((d) => { if (gen.current === g) { setLive(d.events); setMaxYm(d.maxYm); setLiveCoverage({ key: loc.key, range: d.coverage }); } })
       .catch(() => { if (gen.current === g) setErr(true); });
     try { localStorage.setItem(LS_KEY, JSON.stringify(loc)); } catch { /* noop */ }
   }, [loc]);
@@ -527,13 +550,20 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
     const g = gen.current;
     setPastState("busy");
     loadPast(loc)
-      .then((evs) => { if (gen.current === g) { setPast(evs); setPastState("idle"); } })
+      .then((d) => { if (gen.current === g) { setPast(d.events); setPastCoverage({ key: loc.key, range: d.coverage }); setPastState("idle"); } })
       .catch(() => { if (gen.current === g) setPastState("err"); });
   }, [needPast, past, pastState, loc]);
 
   const retryArchive = () => setPastState(s => s === "err" ? "idle" : s);
 
   const today = todayISO();
+  // Coverage is tied to the returned city/slice, not to the old state during a switch.
+  const selectedScope = route.ym && route.ym < LIVE_FROM_YM ? pastCoverage : liveCoverage;
+  const confirmed = selectedScope?.key === loc.key ? selectedScope.range : null;
+  const period = route.ym ? monthCoverageInterval(route.ym) : confirmed && { from: today, to: confirmed.to };
+  const coverageReady = !route.ym || route.ym >= LIVE_FROM_YM || !!past;
+  const completePeriod = coverageContains(confirmed, period) && (!route.day || isCalendarDate(route.day));
+  const chosenCovered = isCalendarDate(route.day) && coverageContains(confirmed, { from: route.day, to: route.day });
   const all = useMemo(() => [...(past || []), ...(live || [])], [past, live]);
 
   const upcoming = useMemo(() => (live || []).filter((e) => e.date >= today), [live, today]);
@@ -728,6 +758,19 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
               {heroIsToday ? "Сегодня" : "Ближайшее"} · {loc.ru}
             </div>
             {single ? (
+              heroEvents[0].type === "ekadasi" ? (
+                <button type="button" ref={(node) => { const k = calendarRefKey(heroEvents[0], "hero"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); }}
+                  onClick={() => { rememberEvent(heroEvents[0], "hero"); openExactEk(heroEvents[0]); }}
+                  style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 14, border: "none", background: "none", padding: 0, textAlign: "left", cursor: "pointer", width: "100%", minHeight: 44 }}>
+                <TypeIcon type={heroEvents[0].type} date={heroEvents[0].date} title={heroEvents[0].title} size={48} today />
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title2)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.15, color: "var(--color-label)" }}>{heroTitle(heroEvents[0])}</div>
+                  <div style={{ marginTop: 4, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 500, color: "var(--color-label-2)" }}>
+                    {(() => { const f = fmtDay(heroEvents[0].date); return `${f.wd}, ${f.d} ${f.m} ${f.y}`; })()} · {TYPE_WORD[heroEvents[0].type]}
+                  </div>
+                </div>
+                </button>
+              ) : (
               <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 14 }}>
                 <TypeIcon type={heroEvents[0].type} date={heroEvents[0].date} title={heroEvents[0].title} size={48} today />
                 <div style={{ minWidth: 0, flex: 1 }}>
@@ -737,6 +780,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
                   </div>
                 </div>
               </div>
+              )
             ) : (
               <div style={{ marginTop: 12, display: "grid" }}>
                 {heroEvents.map((e, i) => {
@@ -756,7 +800,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
                   );
                   const heroRow: React.CSSProperties = { display: "flex", alignItems: "center", gap: 12, padding: "10px 0", borderTop: i ? "0.5px solid var(--color-hairline)" : "none" };
                   return canTap ? (
-                    <button key={e.date + e.orig + i} type="button" ref={(node) => { const k = calendarRefKey(e, "hero"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); }} onClick={() => { rememberEvent(e, "hero"); goEvent(e, onOpenEntity); }}
+                    <button key={e.date + e.orig + i} type="button" ref={(node) => { const k = calendarRefKey(e, "hero"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); }} onClick={() => { rememberEvent(e, "hero"); goEvent(e, onOpenEntity, openExactEk); }}
                       style={{ ...heroRow, border: "none", borderTop: heroRow.borderTop, background: "none", textAlign: "left", cursor: "pointer", WebkitTapHighlightColor: "transparent", width: "100%" }}>
                       {rowInner}
                     </button>
@@ -807,9 +851,15 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
             <ArchiveRetry onRetry={retryArchive} onKeyboardFocus={() => focusArchiveControl(calendarRoot.current?.querySelector<HTMLElement>('nav[aria-label="Фильтр календаря"] [role="tab"][aria-selected="true"]'))} />
           </div>
         )}
-        {!busy && !monthBusy && !monthErr && !err && filtered.length === 0 && (
+        {!busy && !monthBusy && !monthErr && !err && coverageReady && confirmed && !completePeriod && (
+          <p role="status" style={{ margin: "18px 2px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: 1.5, color: "var(--color-label-2)" }}>
+            {chosenCovered ? "Выбранный день рассчитан, месяц пока рассчитан не целиком." : "Этот период пока рассчитан не целиком."}
+            {filtered.length > 0 && " Ниже то, что уже есть."}
+          </p>
+        )}
+        {!busy && !monthBusy && !monthErr && !err && coverageReady && filtered.length === 0 && (
           <div style={{ padding: "26px 8px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", color: "var(--color-label-3)" }}>
-            {q.trim() ? "Ничего не найдено." : "В этом месяце событий нет."}
+            {q.trim() || filt !== "all" ? "Ничего не найдено." : completePeriod ? (route.ym ? "В этом месяце событий нет." : "В подтверждённом периоде предстоящих событий нет.") : "За этот период пока нет записей."}
           </div>
         )}
         {!busy && !monthBusy && months.map(([key, evs]) => {
@@ -831,7 +881,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
                       brief={e.entityId && briefMap ? (briefMap.get(e.entityId) || null) : null}
                       parana={e.type === "ekadasi" ? paranaShortFor(e) : null}
                       first={i === 0} today={e.date === today} picked={isPicked}
-                      onOpenEntity={onOpenEntity}
+                      onOpenEntity={onOpenEntity} onOpenEkadashi={openExactEk}
                       innerRef={(node) => { const k = calendarRefKey(e, "list"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); if (isPicked) setPicked(node); }} />
                   );
                 })}
@@ -846,6 +896,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
         )}
       </div>
 
+      {exactError && <p role="status" className="t-body">{exactError}</p>}
       <LocationSheet open={pickOpen} current={loc} onPick={setLoc} onClose={() => setPickOpen(false)} />
       <DateSheet
         open={dateOpen} ym={route.ym} day={route.day} maxYm={maxYm} dots={dots}
@@ -858,3 +909,4 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
     </div>
   );
 }
+

@@ -14,7 +14,7 @@
  * и «Заметки» становятся одним: на стихе, что в избранном, видно и заметку.
  */
 import { tx, OWN, BRAND, foreign } from "./i18n";
-import { BOOKS, bookFullTitle } from "./books";
+import { BOOKS, bookFullTitle, canonicalCatalogWork } from "./books";
 import { scriptureRefLine } from "./bookRef";
 import { useCallback, useSyncExternalStore } from "react";
 import { api } from "./api";
@@ -305,15 +305,43 @@ export function useNotes(): Note[] {
   );
 }
 
+/** Только корневые ссылки книги: пять явных соответствий из каталога.
+ * Не исправляем ref самой заметки и не нормализуем адреса глав/стихов. */
+export function bookNoteRef(ref: string): string {
+  const m = /^book:([a-z0-9-]+)$/.exec(ref);
+  return m ? `book:${canonicalCatalogWork(m[1])}` : ref;
+}
+
+/** Независимая проекция текущего набора заметок для чтения, без записи. */
+export function bookNotesByRef(all: readonly Note[]): Map<string, Note[]> {
+  const out = new Map<string, Note[]>(), seen = new Map<string, Set<string>>();
+  for (const note of all) {
+    if (note.kind !== "book" || !note.ref) continue;
+    const ref = bookNoteRef(note.ref);
+    const ids = seen.get(ref) ?? new Set<string>();
+    if (ids.has(note.id)) continue;
+    ids.add(note.id);
+    seen.set(ref, ids);
+    const rows = out.get(ref);
+    if (rows) rows.push(note); else out.set(ref, [note]);
+  }
+  return out;
+}
+
 /** Заметки, привязанные к конкретному объекту (для «Избранного» и ридеров). */
+export function selectNotesForRef(all: readonly Note[], kind: string | undefined, ref: string | undefined): Note[] {
+  if (!kind || !ref) return [];
+  if (kind === "book") return bookNotesByRef(all).get(bookNoteRef(ref)) ?? [];
+  return all.filter((n) => n.kind === kind && n.ref === ref);
+}
 export function notesForRef(kind: string, ref: string): Note[] {
   if (!kind || !ref) return [];
-  return readAll().filter((n) => n.kind === kind && n.ref === ref);
+  return selectNotesForRef(readAll(), kind, ref);
 }
 export function useNotesForRef(kind: string | undefined, ref: string | undefined): Note[] {
   const all = useNotes();
   if (!kind || !ref) return EMPTY;
-  return all.filter((n) => n.kind === kind && n.ref === ref);
+  return selectNotesForRef(all, kind, ref);
 }
 
 /* ─────────────────────────── серверная синхронизация ─────────────────────────── */
