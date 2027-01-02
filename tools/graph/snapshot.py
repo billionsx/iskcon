@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Снимок открытых таблиц базы для сводки связей: python3 tools/graph/snapshot.py apps/web/src/dhama/graph. Базу только читает.
 
-Сборка сайта берёт личности, святые места, центры, молитвы, записи и рецепты прежней базы из этого файла (sources.ts). Обновляет его graph-probe.yml."""
+Сборка сайта берёт личности, святые места, центры, молитвы, записи и рецепты прежней базы из этого файла (sources.ts). Обновляет его graph-refresh.yml (ручной запуск)."""
 import gzip, json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
