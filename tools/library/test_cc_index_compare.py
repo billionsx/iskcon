@@ -12,7 +12,8 @@ def fixture(through="antya"):
  all_refs=[x for a in r.values() for x in a]
  toc={"divisions":[{"id":"cc."+p,"slug":p,"chapters":[{"id":"cc."+k,"verses":n[k]} for k in r if k.startswith(p+".")]} for p in selected]}
  return r,n,["cc."+x for x in all_refs],all_refs,toc
-def result(f,through="antya"):return m.compare(*f,through)["index_errors"]
+def chapter_lists(f):return {f"{s}/{k}":list(v) for k,v in f[0].items() for s in ("l","c")}
+def result(f,through="antya",lists=None):return m.compare(*f,through,chapter_lists(f) if lists is None else lists)["index_errors"]
 for p in m.PARTS:assert result(fixture(p),p)=={}
 def mutate_both(f,old,new):
  for idx,prefix in [(2,"cc."),(3,"")]:
@@ -32,7 +33,22 @@ for p in m.PARTS:
 try:m.parse_map("adi",maps["adi"].replace("65-66, 69-70","65-66, 66-70").encode(),False)
 except ValueError:pass
 else:raise AssertionError("overlap accepted")
-print("3 exact prefixes, 7 negative groups, 3 unknown revision refusals, 1 malformed map")
+# Same filename set and TOC counts, but one reader layer has wrong order/body ref.
+for section in ("l","c"):
+ f=fixture("madhya");lists=chapter_lists(f);key=section+"/madhya.23";lists[key][0],lists[key][1]=lists[key][1],lists[key][0]
+ assert result(f,"madhya",lists)=={"chapter_ref_order":[key]}
+ f=fixture("madhya");lists=chapter_lists(f);lists[key][0]="madhya.23.14";assert result(f,"madhya",lists)=={"chapter_ref_order":[key]}
+ f=fixture("madhya");lists=chapter_lists(f);del lists[key];assert result(f,"madhya",lists)=={"chapter_list_missing":[key]}
+ f=fixture("madhya");lists=chapter_lists(f);lists[key]=None;assert result(f,"madhya",lists)=={"chapter_ref_order":[key]}
+# Actual file scanner including missing and malformed rows. Synthetic metadata only.
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+ root=Path(tmp); (root/"l").mkdir(); (root/"c").mkdir()
+ (root/"l/adi.1.json").write_text(json.dumps({"verses":[{"ref":"adi.1.1"},{"ref":"adi.1.2-3"}]}))
+ (root/"c/adi.1.json").write_text(json.dumps({"verses":[{"ref":"adi.1.1"},None]}))
+ (root/"l/adi.2.json").write_text(json.dumps({"verses":None}))
+ assert m.read_chapter_refs(root,{"adi.1":[],"adi.2":[]})=={"l/adi.1":["adi.1.1","adi.1.2-3"],"c/adi.1":["adi.1.1",None],"l/adi.2":None}
+print("3 exact prefixes, 7 negative groups, 3 unknown revision refusals, 1 malformed map, 8 chapter-order/shape regressions, 1 local scanner")
 
 if len(sys.argv)>1:
  legacy_raw=Path(sys.argv[1]).read_bytes()

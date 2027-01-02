@@ -42,7 +42,20 @@ def load_maps(folder,through):
         a,b=parse_map(p,(folder/f"cc-{p}-ordinary-index.md").read_bytes())
         refs.update(a);counts.update(b)
     return refs,counts
-def compare(refs,counts,base_ids,compiled_names,toc,through):
+def read_chapter_refs(compiled,refs):
+    """Read only expected numbered l/c lists. Never emit a payload field."""
+    chapter_refs={}
+    for chapter in refs:
+        for section in ("l","c"):
+            key=f"{section}/{chapter}"
+            path=compiled/(key+".json")
+            if not path.is_file():continue
+            data=json.loads(path.read_text(encoding="utf-8"))
+            rows=data.get("verses") if isinstance(data,dict) else None
+            chapter_refs[key]=[r.get("ref") if isinstance(r,dict) else None for r in rows] if isinstance(rows,list) else None
+    return chapter_refs
+
+def compare(refs,counts,base_ids,compiled_names,toc,through,chapter_refs):
     selected=PARTS[:PARTS.index(through)+1]
     expected={r for a in refs.values() for r in a}
     errors={}
@@ -85,6 +98,11 @@ def compare(refs,counts,base_ids,compiled_names,toc,through):
             if local not in counts:add("toc_chapter_unexpected",local)
             elif type(row.get("verses")) is not int or row["verses"]!=counts[local]:add("toc_chapter_count",local)
     if ordered!=list(refs):add("toc_order","numeric chapter order or membership")
+    for chapter,expected_refs in refs.items():
+        for section in ("l","c"):
+            key=f"{section}/{chapter}"
+            if key not in chapter_refs:add("chapter_list_missing",key)
+            elif chapter_refs[key]!=expected_refs:add("chapter_ref_order",key)
     return {"through":through,"chapters":len(refs),"records":len(expected),"numbered":sum(counts.values()),"groups":sum("-" in x for x in expected),"index_errors":errors,
             "scope":"index metadata only; require actual #107 text/layer/intro/commentary/search verification separately"}
 def main():
@@ -102,7 +120,7 @@ def main():
         toc=json.loads((a.compiled/"toc.json").read_text(encoding="utf-8"))
         if not (a.compiled/"v").is_dir():raise ValueError("compiled v directory missing")
         files=[v.stem for v in (a.compiled/"v").glob("*.json") if v.is_file()]
-        result=compare(refs,counts,ids,files,toc,a.through)
+        result=compare(refs,counts,ids,files,toc,a.through,read_chapter_refs(a.compiled,refs))
         print(json.dumps(result,ensure_ascii=False,indent=2))
         return 1 if result["index_errors"] else 0
     except (OSError,ValueError,KeyError,TypeError,AttributeError) as e:
