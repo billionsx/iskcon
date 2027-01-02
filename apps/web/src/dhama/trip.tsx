@@ -81,7 +81,7 @@ function All({ onClose }: { onClose: () => void }) {
       <div><header><h2>{typo(t("Путешествия Шрилы Прабхупады"))}</h2><button type="button" aria-label={t("Закрыть")} onClick={() => bye(ref.current)}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header>
         <p>{typo(sum)}</p>
         {T.years.map((y) => <section key={y}><h3>{y}</h3>{y === 1966 ? <ol><li><i>{t("Весь год")}</i><div><b>{typo(place(T.legs.find((l) => l.year === y)!.to))}</b></div></li></ol> : <ol>{real.filter((l) => l.year === y).map((l, k) => <li key={k}><i>{typo(DAY(l))}</i><div><b>{typo(place(l.to))}</b>{l.mode > 0 && <span>{typo(words[l.mode])}</span>}</div></li>)}</ol>}</section>)}
-        <p>{typo(t("Источники: «Шрила Прабхупада-лиламрита», датированные лекции, беседы и письма Шрилы Прабхупады, Vanipedia. Где источники расходятся или день неизвестен, стоит только месяц."))}</p></div>
+        <p>{typo(t("«Шрила Прабхупада-лиламрита», датированные лекции, беседы и письма Шрилы Прабхупады, Vanipedia. Где источники расходятся или день неизвестен, стоит только месяц."))}</p></div>
     </dialog>
   );
 }

@@ -75,6 +75,8 @@ def goes(e):
         return not place.startswith(("place-", "person-"))   # окно места и окно личности не источник
     if "data-open" in e.a and href.startswith("#"):
         return True
+    if re.fullmatch(r"(?:/[a-z]{2}(?:-[A-Za-z]+)?)?/dasa", href):
+        return True                          # слова dāsa: источник — его страница (В85)
     return bool(BOOKS.search(href.split("#")[0].split("?")[0]))
 
 
