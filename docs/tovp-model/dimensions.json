@@ -15,7 +15,7 @@
       "in": 0.0254,
       "mm": 0.001
     },
-    "plan": "План в §2.3 EIA назван как Annexure VIII. Внутренние оси не восстановлены. Габариты Gammon 2011 года не определяют современный фасад."
+    "plan": "Найдено приложение VIII. Габариты Gammon 2011 года нельзя подменять прямоугольником вокруг пятна застройки или считать обмером изменённого фасада."
   },
   "states": {
     "structure": "конструкция",
@@ -351,6 +351,27 @@
     },
     "note": "Выноски заднего навеса, только для сверки. Не размер здания. Не установлены обе точки каждой линии. Число 0,35 без явной единицы исключено."
   },
+  "planChecks": [
+    {
+      "sources": [
+        "VIII",
+        "VIIIb"
+      ],
+      "note": "PDF 36, печ. 190, лист 1/24: показаны пятна зданий и покрытия, дороги, озеленение и парковка. Обозначен север. Поле SCALE есть, числовое значение и дата листа в извлечении не читаются. Нет проверенной размерной цепочки от границ корпуса до осей куполов. Две публикации на одном портале не независимые обмеры."
+    },
+    {
+      "sources": [
+        "VIII"
+      ],
+      "note": "Печатная с. 191 показывает проект озеленения. С. 192 прямо обозначена как ранее согласованный план (Previously Sanctioned Plan). Ни один из них не подтверждает геометрию 2026 года."
+    },
+    {
+      "sources": [
+        "XVI"
+      ],
+      "note": "Масштаб 1:200 указан в материалах о ливневой канализации, в том числе для схемы расчёта площадей. Его нельзя переносить на лист 1/24 или на изображение неизвестного размера."
+    }
+  ],
   "sources": {
     "G46": {
       "type": "Gammon · статья инженера",
@@ -645,6 +666,24 @@
       "date": "2020-08",
       "locator": "Diving into the Edifice, PDF 8 (печ. 7), Jali Details, сечения H и I",
       "url": "https://cdn.tovp.org/wp-content/uploads/2020/09/2020-09-10-Narsimhadev-Wing-Progress.pdf#page=8"
+    },
+    "VIII": {
+      "type": "ИСККОН · EIA-EMP",
+      "date": "2020-02-01",
+      "locator": "Приложение VIII, PDF 36, печ. 190, лист 1/24. Далее печ. 191 и 192: озеленение и прежний план. Дата отчёта, не самого листа",
+      "url": "https://environmentclearance.nic.in/DownloadPfdFile.aspx?FileName=pmmPGNbyPDbahheC8sjjng2Zd6G%2FacPW8L1jG2I7H06dfq0+6QMoz%2F6%2FctXjU12slcg0DjUC4rasEL7zZCVlunH54wykyTbpV3ToSZNaIog%3D&FilePath=93ZZBm8LWEXfg+HAlQix2fE2t8z%2FpgnoBhDlYdZCxzVPEh4a7F53Cae7tleKGoXIDiA7chYePNgRJpehWx3dLsaLaee8RS5VxBvVdCAnIMg%3D#page=36"
+    },
+    "VIIIb": {
+      "type": "ИСККОН · EIA-EMP",
+      "date": "2020-02-01",
+      "locator": "Второй файл приложения VIII на портале, PDF 36, печ. 190, лист 1/24. Дата отчёта, не самого листа",
+      "url": "https://environmentclearance.nic.in/DownloadPfdFile.aspx?FileName=pmmPGNbyPDbahheC8sjjnpcYoiHPWyo5f4CQ0duKcmpeYKxqgwcmgLU3zSckZkTSIma6hSfMQVqNfmYYiaXci6JapxgSvC6wRIKT7k6oJEI%3D&FilePath=93ZZBm8LWEXfg+HAlQix2fE2t8z%2FpgnoBhDlYdZCxzVPEh4a7F53Cae7tleKGoXIDiA7chYePNgRJpehWx3dLsaLaee8RS5VxBvVdCAnIMg%3D#page=36"
+    },
+    "XVI": {
+      "type": "ИСККОН · EIA-EMP",
+      "date": "2020-02-01",
+      "locator": "Приложение XVI, PDF 93, ливневая канализация, R/VENT/1A/001. Дата отчёта, не самого листа",
+      "url": "https://environmentclearance.nic.in/DownloadPfdFile.aspx?FileName=pmmPGNbyPDbahheC8sjjng2Zd6G%2FacPW8L1jG2I7H06dfq0+6QMoz%2F6%2FctXjU12slcg0DjUC4rasEL7zZCVlunH54wykyTbpV3ToSZNaIog%3D&FilePath=93ZZBm8LWEXfg+HAlQix2fE2t8z%2FpgnoBhDlYdZCxzVPEh4a7F53Cae7tleKGoXIDiA7chYePNgRJpehWx3dLsaLaee8RS5VxBvVdCAnIMg%3D#page=93"
     }
   },
   "dimensions": [
@@ -753,7 +792,8 @@
         "G47",
         "G49",
         "G11",
-        "EIA"
+        "EIA",
+        "VIII"
       ],
       "note": "Нужна привязка осей. Площадь участка и сумма диаметров её не заменяют."
     },
@@ -769,7 +809,8 @@
         "G47",
         "G49",
         "G11",
-        "EIA"
+        "EIA",
+        "VIII"
       ],
       "note": "Нужна привязка осей. Площадь участка и сумма диаметров её не заменяют."
     },
@@ -785,7 +826,8 @@
         "G47",
         "G49",
         "G11",
-        "EIA"
+        "EIA",
+        "VIII"
       ],
       "note": "Нужна привязка осей. Площадь участка и сумма диаметров её не заменяют."
     },
