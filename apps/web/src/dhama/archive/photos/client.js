@@ -12,6 +12,11 @@ function wirePhotos() {
  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
  const photoURL=(p,kind)=>"/media/sp-archive/"+kind+"/"+p.id+".webp";
  const group=p=>groups[p.group];
+ const groupCounts=new Map();
+ function countGroups(){groupCounts.clear();for(const p of filtered)groupCounts.set(p.group,(groupCounts.get(p.group)||0)+1);
+  document.querySelectorAll("[data-total-group]").forEach(el=>{const n=groupCounts.get(el.dataset.totalGroup)||0;el.querySelector("span").textContent=n+" "+(n===1?u.one:u.result);el.hidden=!n;});
+ }
+ function heading(p){const g=group(p),n=groupCounts.get(p.group)||0;return `<div class="ph-series" data-group="${p.group}"><h3 class="t-sub">${esc(g.place)} · ${esc(g.date)}</h3><p class="t-card">${n} ${n===1?u.one:u.result}</p></div>`;}
  const firstRow=()=>matchMedia("(min-width:1069px)").matches?4:matchMedia("(min-width:735px)").matches?3:2;
  function card(p,i) { return `<article id="${p.id}"><a class="ph-tile" style="--ph-ratio:${p.width} / ${p.height}" href="#${p.id}" data-photo="${p.id}" aria-label="${u.open} ${p.id.toUpperCase()}"><img src="${photoURL(p,"small")}" width="${p.width}" height="${p.height}" loading="${i<firstRow()?"eager":"lazy"}" decoding="async" alt="${esc(u.title)}, ${esc(group(p).place)}, ${p.year}, ${p.id.toUpperCase()}"></a><p class="t-card">${p.id.toUpperCase()}${multi?" · "+esc(group(p).place)+" · "+p.year:""}</p></article>`; }
  function markPreviewFailure(img){
@@ -24,8 +29,8 @@ function wirePhotos() {
  grid.addEventListener("error",e=>{if(e.target instanceof HTMLImageElement)markPreviewFailure(e.target);},true);
  function updateTail() { more.hidden=visible>=filtered.length; $(".ph-tail").hidden=more.hidden; if(observer){observer.disconnect(); if(!more.hidden&&!dialog.open&&!keyboardBrowse)observer.observe(more);} }
  function append(upTo) {
-  const old=grid.children.length; visible=Math.min(upTo,filtered.length);
-  if(visible>old)grid.insertAdjacentHTML("beforeend",filtered.slice(old,visible).map((p,i)=>card(p,old+i)).join(""));
+  const old=grid.querySelectorAll('article').length; visible=Math.min(upTo,filtered.length);
+  if(visible>old)grid.insertAdjacentHTML("beforeend",filtered.slice(old,visible).map((p,i)=>(multi&&(old+i===0||filtered[old+i-1].group!==p.group)?heading(p):"")+card(p,old+i)).join(""));
   checkPreviews();updateTail();
  }
  const norm=s=>s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[‐‑‒–—−_-]/g," ").trim().replace(/\s+/g," ");
@@ -47,14 +52,14 @@ function wirePhotos() {
  function apply() {
   filtered=photos.filter(p=>matchesPhoto(p,form.elements.q.value,u));
   count.textContent=filtered.length?filtered.length+" "+(filtered.length===1?u.one:u.result):u.empty;
-  reset.hidden=!form.elements.q.value;
+  reset.hidden=!form.elements.q.value;countGroups();
   grid.replaceChildren();append(visible);
  }
  function save() { const p=new URLSearchParams();if(form.elements.q.value)p.set("q",form.elements.q.value);history.replaceState(history.state,"",location.pathname+(p.size?"?"+p:"")+location.hash); }
  form.addEventListener("submit",e=>e.preventDefault());
  form.addEventListener("input",()=>{visible=12;save();apply()});
  form.addEventListener("reset",()=>{const returnFocus=document.activeElement===reset;requestAnimationFrame(()=>{visible=12;save();apply();if(returnFocus)form.elements.q.focus();})});
- more.addEventListener("click",e=>{const firstNew=visible,restoreFocus=morePointerHadFocus;morePointerHadFocus=false;if(e.detail>0)keyboardBrowse=false;append(visible+24);if(e.detail===0||restoreFocus){const tile=grid.children[firstNew]?.querySelector("a");if(tile){tile.focus({preventScroll:true});const reveal=()=>{if(document.activeElement===tile&&tile.isConnected)tile.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});};reveal();requestAnimationFrame(()=>requestAnimationFrame(reveal));}}});
+ more.addEventListener("click",e=>{const firstNew=visible,restoreFocus=morePointerHadFocus;morePointerHadFocus=false;if(e.detail>0)keyboardBrowse=false;append(visible+24);if(e.detail===0||restoreFocus){const tile=grid.querySelectorAll("article")[firstNew]?.querySelector("a");if(tile){tile.focus({preventScroll:true});const reveal=()=>{if(document.activeElement===tile&&tile.isConnected)tile.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});};reveal();requestAnimationFrame(()=>requestAnimationFrame(reveal));}}});
  // Do not move a trailing action ahead of keyboard focus while tabbing through the grid.
  document.addEventListener("keydown",e=>{if(e.key==="Tab"&&!dialog.open&&!keyboardBrowse){keyboardBrowse=true;observer?.disconnect();}},true);
  function resumeAuto(){if(keyboardBrowse&&!dialog.open){keyboardBrowse=false;updateTail();}}
@@ -179,5 +184,5 @@ function wirePhotos() {
  function restoreModalFocus(){if(dialog.open&&document.hasFocus()&&!dialog.contains(document.activeElement))$(".ph-close").focus({preventScroll:true});}
  dialog.addEventListener("focusout",()=>{setTimeout(restoreModalFocus,0);requestAnimationFrame(restoreModalFocus);});
  window.addEventListener("pageshow",()=>requestAnimationFrame(()=>requestAnimationFrame(restoreModalFocus)));
- if(form.elements.q.value)apply();else {grid.querySelectorAll("img").forEach((img,i)=>img.loading=i<firstRow()?"eager":"lazy");checkPreviews();updateTail();}hash();
+ if(form.elements.q.value)apply();else {countGroups();grid.querySelectorAll("img").forEach((img,i)=>img.loading=i<firstRow()?"eager":"lazy");checkPreviews();updateTail();}hash();
 }

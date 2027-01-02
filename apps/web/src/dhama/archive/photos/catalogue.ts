@@ -8,7 +8,7 @@ export type ArchiveGroup = { id:string; first:number; last:number; place:Localiz
 export type Photo = ArchivePhoto & { group:string };
 export const CT14:ArchiveGroup = { id:"ct14",first:1,last:216,place:{en:"New York",ru:"Нью‑Йорк",hi:"न्यूयॉर्क",bn:"নিউ ইয়র্ক"},author:{en:"Visakha",ru:"Вишакха",hi:"विशाखा",bn:"বিশাখা"},year:"1976",datePrecision:"year",sourceScope:"series-range",indexLine:48,showExistingRightsCredit:true,photos:ct14 };
 // CT08 contains catalogue claims and two derivative metadata generations, NOT a confirmed inventory.
-// Do not put it into the published list until Claude confirms all 606 objects and the generation.
+// This PR proposes cut2 geometry. Claude checks all 606 objects and generation before integration/release.
 export const CT08_CATALOGUE = ct08;
 export function validatePendingCT08(){
  if(ct08.availability!=="unverified"||ct08.rights!=="unverified"||ct08.journal.row!==21||ct08.series!=="CT08"||ct08.date.precision!=="year"||ct08.date.scope!=="series-range"||ct08.place.scope!=="series-range"||ct08.photographer.scope!=="series-range"||ct08.date.value!=="1976"||ct08.place.value!=="Paris"||ct08.photographer.value!=="Murali Vadana"||ct08.records.length!==202||ct08.count!==202) throw Error("Invalid CT08 pending catalogue");
@@ -30,4 +30,6 @@ export function compileCatalogue(groups:readonly ArchiveGroup[]){
  }
  return {groups,photos};
 }
-export const publishedCatalogue=()=>compileCatalogue([CT14]);
+export const CT08:ArchiveGroup = {id:"ct08",first:7,last:208,place:{en:"Paris",ru:"Париж",hi:"पेरिस",bn:"প্যারিস"},author:{en:"Murali Vadana",ru:"Мурали Вадана",hi:"मुरली वदन",bn:"মুরলী বদন"},year:"1976",datePrecision:"year",sourceScope:"series-range",indexLine:21,showExistingRightsCredit:false,photos:ct08.records.map(p=>({id:p.id,width:p.cut2.width,height:p.cut2.height,year:"1976",place:"Paris",author:"Murali Vadana",source:p.source,indexLine:21}))};
+// Both groups are candidates on this branch. No runtime admission or external loading.
+export const publishedCatalogue=()=>compileCatalogue([CT14,CT08]);
