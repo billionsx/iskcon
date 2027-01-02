@@ -1,0 +1,284 @@
+[
+ {
+  "id": "teaching",
+  "chapter": {
+   "ru": "Учение",
+   "en": "Teachings"
+  },
+  "title": {
+   "ru": "Две беседы о преданном служении",
+   "en": "Two conversations on devotional service"
+  },
+  "items": [
+   {
+    "source": "m19.151-153",
+    "label": {
+     "ru": "Праяг",
+     "en": "Prayāga"
+    },
+    "text": {
+     "ru": "Шриле Рупе Госвами Гауранга Махапрабху рассказал о семени бхакти. Садовник сеет его в сердце и поливает слушанием и воспеванием.",
+     "en": "Gaurāṅga Mahāprabhu told Śrīla Rūpa Gosvāmī about the seed of bhakti. The gardener sows it in the heart and waters it by hearing and chanting."
+    },
+    "to": "gauranga-rupa"
+   },
+   {
+    "source": "m20.108-109",
+    "label": {
+     "ru": "Варанаси",
+     "en": "Vārāṇasī"
+    },
+    "text": {
+     "ru": "Шриле Санатане Госвами Гауранга Махапрабху открыл природу души: вечно служить Кришне.",
+     "en": "Gaurāṅga Mahāprabhu explained to Śrīla Sanātana Gosvāmī that the soul’s eternal nature is to serve Kṛṣṇa."
+    },
+    "to": "gauranga-sanatana"
+   }
+  ]
+ },
+ {
+  "id": "siksastaka",
+  "chapter": {
+   "ru": "Шикшаштака",
+   "en": "Śikṣāṣṭaka"
+  },
+  "title": {
+   "ru": "Восемь наставлений Гауранги Махапрабху",
+   "en": "Eight instructions of Gaurāṅga Mahāprabhu"
+  },
+  "items": [
+   {
+    "source": "e20.12",
+    "label": {
+     "ru": "1",
+     "en": "1"
+    },
+    "text": {
+     "ru": "Совместное воспевание святого имени очищает сердце.",
+     "en": "Chanting the holy name together cleanses the heart."
+    }
+   },
+   {
+    "source": "e20.16",
+    "label": {
+     "ru": "2",
+     "en": "2"
+    },
+    "text": {
+     "ru": "Кришна вложил все Свои силы в Свои бесчисленные имена.",
+     "en": "Kṛṣṇa has invested His innumerable names with all His powers."
+    }
+   },
+   {
+    "source": "e20.21",
+    "label": {
+     "ru": "3",
+     "en": "3"
+    },
+    "text": {
+     "ru": "Смирение, терпение и уважение к другим позволяют повторять святое имя постоянно.",
+     "en": "Humility, patience and respect for others make constant chanting possible."
+    }
+   },
+   {
+    "source": "e20.29",
+    "label": {
+     "ru": "4",
+     "en": "4"
+    },
+    "text": {
+     "ru": "Молитва о бескорыстном служении из жизни в жизнь.",
+     "en": "A prayer for selfless service, life after life."
+    }
+   },
+   {
+    "source": "e20.32",
+    "label": {
+     "ru": "5",
+     "en": "5"
+    },
+    "text": {
+     "ru": "Молитва вечного слуги у стоп сына Нанды.",
+     "en": "The eternal servant’s prayer at the feet of the son of Nanda."
+    }
+   },
+   {
+    "source": "e20.36",
+    "label": {
+     "ru": "6",
+     "en": "6"
+    },
+    "text": {
+     "ru": "Жажда повторять святое имя со слезами любви.",
+     "en": "Longing to chant the holy name with tears of love."
+    }
+   },
+   {
+    "source": "e20.39",
+    "label": {
+     "ru": "7",
+     "en": "7"
+    },
+    "text": {
+     "ru": "В разлуке с Говиндой мгновение длится целую вечность.",
+     "en": "In separation from Govinda, a moment lasts an eternity."
+    }
+   },
+   {
+    "source": "e20.47",
+    "label": {
+     "ru": "8",
+     "en": "8"
+    },
+    "text": {
+     "ru": "Верность Кришне даже тогда, когда Он не является взору.",
+     "en": "Devotion to Kṛṣṇa even when He remains out of sight."
+    }
+   }
+  ]
+ },
+ {
+  "id": "ties",
+  "chapter": {
+   "ru": "Связи",
+   "en": "Connections"
+  },
+  "title": {
+   "ru": "Кто был рядом с Гаурангой Махапрабху",
+   "en": "Those who were with Gaurāṅga Mahāprabhu"
+  },
+  "items": [
+   {
+    "source": "a17.8-9",
+    "label": {
+     "ru": "Шрила Ишвара Пури",
+     "en": "Śrīla Īśvara Purī"
+    },
+    "text": {
+     "ru": "Духовный учитель. Дал посвящение в Гае.",
+     "en": "His spiritual master, who initiated Him in Gayā."
+    },
+    "to": "gauranga-initiation"
+   },
+   {
+    "source": "m8.57",
+    "label": {
+     "ru": "Шрила Рамананда Рай",
+     "en": "Śrīla Rāmānanda Rāya"
+    },
+    "text": {
+     "ru": "Собеседник на берегу Годавари. Гауранга Махапрабху попросил его привести слова писания о цели жизни.",
+     "en": "His companion in the conversation on the Godāvarī. Gaurāṅga Mahāprabhu asked him to cite scripture on the goal of life."
+    },
+    "to": "gauranga-ramananda"
+   },
+   {
+    "source": "e20.4",
+    "label": {
+     "ru": "Шрила Сварупа Дамодара Госвами",
+     "en": "Śrīla Svarūpa Dāmodara Gosvāmī"
+    },
+    "text": {
+     "ru": "Днём и ночью Гауранга Махапрабху наслаждался песнями и стихами в обществе Шрилы Сварупы Дамодары Госвами и Шрилы Рамананды Рая.",
+     "en": "Day and night Gaurāṅga Mahāprabhu relished songs and verses with Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya."
+    },
+    "to": "gauranga-instructions"
+   }
+  ]
+ },
+ {
+  "id": "witnesses",
+  "chapter": {
+   "ru": "Свидетельства",
+   "en": "Witnesses"
+  },
+  "title": {
+   "ru": "От записей спутников к книге",
+   "en": "From the companions’ notes to the book"
+  },
+  "items": [
+   {
+    "source": "a13.15-17",
+    "label": {
+     "ru": "Мурари Гупта и Шрила Сварупа Дамодара Госвами",
+     "en": "Murāri Gupta and Śrīla Svarūpa Dāmodara Gosvāmī"
+    },
+    "text": {
+     "ru": "Мурари Гупта записал ранние игры Гауранги Махапрабху, а Шрила Сварупа Дамодара Госвами описал последующие.",
+     "en": "Murāri Gupta recorded the early pastimes of Gaurāṅga Mahāprabhu. Śrīla Svarūpa Dāmodara Gosvāmī recorded the later ones."
+    }
+   },
+   {
+    "source": "m8.312",
+    "label": {
+     "ru": "Шрила Кришнадас Кавирадж Госвами",
+     "en": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī"
+    },
+    "text": {
+     "ru": "В «Шри Чайтанья-чаритамрите» он передал беседу на Годавари по записям Шрилы Сварупы Дамодары Госвами.",
+     "en": "In Śrī Caitanya-caritāmṛta he recounted the conversation on the Godāvarī from Śrīla Svarūpa Dāmodara Gosvāmī’s notes."
+    }
+   }
+  ]
+ },
+ {
+  "id": "books",
+  "chapter": {
+   "ru": "Книги",
+   "en": "Books"
+  },
+  "title": {
+   "ru": "Беседа на Годавари в книгах Шрилы Прабхупады",
+   "en": "The Godāvarī conversation in Śrīla Prabhupāda’s books"
+  },
+  "items": [
+   {
+    "source": "m8.282",
+    "label": {
+     "ru": "«Шри Чайтанья-чаритамрита»",
+     "en": "Śrī Caitanya-caritāmṛta"
+    },
+    "text": {
+     "ru": "В восьмой главе Мадхья-лилы Шрила Рамананда Рай видит Расараджа и Махабхаву в одном облике.",
+     "en": "In the eighth chapter of Madhya-līlā, Śrīla Rāmānanda Rāya sees Rasarāja and Mahābhāva in a single form."
+    }
+   },
+   {
+    "source": "tlc27",
+    "label": {
+     "ru": "«Учение Шри Чайтаньи»",
+     "en": "Teachings of Lord Caitanya"
+    },
+    "text": {
+     "ru": "В двадцать седьмой главе Шрила Прабхупада рассказывает, как на юге Индии встретились Гауранга Махапрабху и Шрила Рамананда Рай.",
+     "en": "In chapter twenty-seven Śrīla Prabhupāda describes how Gaurāṅga Mahāprabhu met Śrīla Rāmānanda Rāya in South India."
+    }
+   }
+  ]
+ },
+ {
+  "id": "here",
+  "chapter": {
+   "ru": "В Махабхава Дхаме",
+   "en": "In Mahābhāva Dhāma"
+  },
+  "title": {
+   "ru": "Нитай Махабхава Расарадж Гауранга Махапрабху",
+   "en": "Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu"
+  },
+  "items": [
+   {
+    "source": "dhama",
+    "label": {
+     "ru": "Имя Божества",
+     "en": "The name of the Deity"
+    },
+    "text": {
+     "ru": "В имени Божества Махабхава Дхамы соединились слова из беседы на Годавари: Махабхава и Расарадж.",
+     "en": "The name of the Deity in Mahābhāva Dhāma brings together two words from the conversation on the Godāvarī: Mahābhāva and Rasarāja."
+    },
+    "to": "gauranga-ramananda"
+   }
+  ]
+ }
+]
