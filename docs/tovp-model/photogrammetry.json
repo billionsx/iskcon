@@ -1910,6 +1910,102 @@
           "note": "Высота камеры и главная точка подходят к нижней границе; не подтверждают пространственную калибровку."
         }
       ]
+    },
+    "chakraDiagnostic": {
+      "sources": [
+        "KM",
+        "CA",
+        "FA",
+        "PRear",
+        "PFront",
+        "PSW"
+      ],
+      "note": "Раздельная пиксельная отметка верха, центра, низа видимого диска, золотого крепления, верхнего золотого обода и воротника оболочки. PSW до установки новой мачты (публикация 12.04.2022), два других кадра имеют неопределённую дату съёмки. Это EL по камерам, не высоты от земли. Нельзя подменять принятые 113/118 м. Источник KM (проект 2016) 84 м + 23 м калаша, чакра названа отдельно сверху; то, что фото показывает около 23 м от воротника до верха диска, не разрешает конфликт границ или версий. CA 7 м диаметр, G46 5,5 м высота, фактический видимый вертикальный габарит 4,63–6,40 м. Возможны неполная внешняя граница, конструктивный элемент, перспектива; не заменять 7 м.",
+      "records": [
+        {
+          "source": "wiki",
+          "pixels": {
+            "x": 1226,
+            "top": 98,
+            "center": 114,
+            "bottom": 129,
+            "goldMount": 140,
+            "goldRim": 158,
+            "collar": 250,
+            "mast": 51
+          },
+          "EL": {
+            "top": 107.611389,
+            "center": 105.224098,
+            "bottom": 102.980281,
+            "goldMount": 101.331278,
+            "goldRim": 98.626432,
+            "collar": 84.674758,
+            "mast": 114.587794
+          },
+          "discHeightM": 4.631108,
+          "collarToDiscTopM": 22.936631,
+          "collarToGoldMountM": 16.65652,
+          "mastAboveDiscM": 6.976405,
+          "expected7mPixelSpan": 46.853429,
+          "expected5_5mPixelSpan": 36.813356
+        },
+        {
+          "source": "ilove",
+          "pixels": {
+            "x": 899,
+            "top": 94,
+            "center": 112,
+            "bottom": 130,
+            "goldMount": 137,
+            "goldRim": 154,
+            "collar": 241,
+            "mast": 55
+          },
+          "EL": {
+            "top": 107.203584,
+            "center": 104.407168,
+            "bottom": 101.608964,
+            "goldMount": 100.520291,
+            "goldRim": 97.875249,
+            "collar": 84.313865,
+            "mast": 113.256382
+          },
+          "discHeightM": 5.59462,
+          "collarToDiscTopM": 22.889719,
+          "collarToGoldMountM": 16.206426,
+          "mastAboveDiscM": 6.052798,
+          "expected7mPixelSpan": 45.043273,
+          "expected5_5mPixelSpan": 35.391141
+        },
+        {
+          "source": "surfaces",
+          "pixels": {
+            "x": 447,
+            "top": 50,
+            "center": 60,
+            "bottom": 71,
+            "goldMount": 75,
+            "goldRim": 81,
+            "collar": 125,
+            "mast": null
+          },
+          "EL": {
+            "top": 110.086242,
+            "center": 107.046013,
+            "bottom": 103.689189,
+            "goldMount": 102.465246,
+            "goldRim": 100.626037,
+            "collar": 87.016621
+          },
+          "discHeightM": 6.397053,
+          "collarToDiscTopM": 23.069621,
+          "collarToGoldMountM": 15.448624,
+          "mastAboveDiscM": null,
+          "expected7mPixelSpan": 22.983613,
+          "expected5_5mPixelSpan": 18.058524
+        }
+      ]
     }
   }
 }
