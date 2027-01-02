@@ -633,10 +633,6 @@
      "cite": "bench"
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "To the instruction",
     "ru": "К наставлению"
@@ -1347,10 +1343,6 @@
      }
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "To the instruction",
     "ru": "К наставлению"
@@ -1706,8 +1698,8 @@
    "ru": "Источники"
   },
   "title": {
-   "en": "Where Śrīla Prabhupāda is spoken of",
-   "ru": "Где сказано о Шриле Прабхупаде"
+   "en": "Sources",
+   "ru": "Источники"
   },
   "own": {
    "tab": {

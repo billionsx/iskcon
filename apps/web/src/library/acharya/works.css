@@ -23,6 +23,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .soon { margin-top: 24px; }
 .work dl { margin-top: 36px; border-top: .5px solid var(--line); }
 .work dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: .5px solid var(--line); }
+.work dl .origin { position: relative; grid-template-columns: 1fr; } .work dl .origin dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .list { list-style: none; padding: 0; }
 .work .list { margin-top: 36px; border-top: .5px solid var(--line); }
 .list a { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 13px 0; border-bottom: .5px solid var(--line); min-height: 44px; }

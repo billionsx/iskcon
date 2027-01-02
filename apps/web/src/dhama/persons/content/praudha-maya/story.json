@@ -421,10 +421,6 @@
      "cite": "ndm-18-14"
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "See the scene",
     "ru": "К сцене"
@@ -642,10 +638,6 @@
      "cite": "ndm-5-return"
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "See the scene",
     "ru": "К сцене"
@@ -768,10 +760,6 @@
      }
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "See the scene",
     "ru": "К сцене"
@@ -992,7 +980,7 @@
     {
      "title": {
       "en": "Jananivāsa Prabhu says: ‘This is Prauḍhā Māyā Devī’",
-      "ru": "Джананивас Прабху говорит: „Это Праудха Майя Деви“"
+      "ru": "Джананивас Прабху говорит: «Это Праудха Майя Деви»"
      },
      "where": {
       "en": "Māyāpur, November 30, 2025",
@@ -1014,10 +1002,6 @@
      }
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "See the scene",
     "ru": "К сцене"
@@ -1479,10 +1463,6 @@
      }
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "See the scene",
     "ru": "К сцене"
@@ -1684,14 +1664,11 @@
      }
     },
     {
-     "label": {
-      "en": "The understanding of dāsa",
-      "ru": "Понимание dāsa"
-     },
      "text": {
       "en": "Prauḍhā Māyā Devī and Vṛddha Śiva have come in the unprecedented wave of Gaurāṅga Līlā that Śrīla Prabhupāda is manifesting all over the world.",
       "ru": "Праудха Майя Деви и Вриддха Шива пришли в беспрецедентной волне Гауранга Лилы, которую Шрила Прабхупада проявляет по всему миру."
-     }
+     },
+     "dasa": true
     }
    ]
   }
@@ -1879,8 +1856,8 @@
    "ru": "Источники"
   },
   "title": {
-   "en": "Where Prauḍhā Māyā Devī and Vṛddha Śiva are spoken of",
-   "ru": "Где сказано о Праудха Майе Деви и Вриддха Шиве"
+   "en": "Sources",
+   "ru": "Источники"
   },
   "own": {
    "tab": {

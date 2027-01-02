@@ -4,6 +4,7 @@
  * Отдельно: bun apps/web/src/dhama/persons/build.ts <папка>   (проверка без записи: bun …/build.ts --check)
  */
 import { createHash } from "node:crypto";
+import { elki } from "../elki";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { FILES } from "./blocks";
@@ -167,6 +168,8 @@ export function build(root: string, out: string | null, repo?: string, fix = tru
   /* окно личности, строка «На страницах»: страницы, в тексте которых названа личность (имя вне окон). Считается по готовым страницам, поэтому ставится вторым проходом. */
   const said = new Map<string, Set<string>>();
   for (const [p, l, html] of pages) said.set(`${p.head.id}/${l}`, new Set([...html.replace(/<dialog class="pl-sheet[\s\S]*?<\/dialog>/g, "").matchAll(/data-person="([^"]+)"/g)].map((m) => m[1])));
+  for (const x of pages) if (x[1] === "ru") x[2] = x[2].replace(/>([^<]+)(?=<)/g, (_, t: string) => ">" + elki(t));
+  for (const [p, l, html] of pages) { const t = html.replace(/<(script|style)[\s\S]*?<\/\1>|<(\w+) class="unseen">[^<]*<\/\2>/g, "").replace(/<[^>]+>/g, "\n"), m = t.match(/(Где (это )?сказано|Источники?|Where it is (told|said)|Sources?)\s*:|Понимание dāsa|Слова dāsa|По словам dāsa|understanding of dāsa|[Ww]ords of dāsa/) ?? (l === "ru" ? t.match(/.{0,20}[„“”].{0,20}/) : null); if (m) throw new Error(`${p.head.id}/${l}: «${m[0]}». Перед источником ничего не пишется (В83), русские кавычки только «ёлочки» (В84), dāsa стоит источником (В85)`); }
   for (const [p, l, html] of pages) made.push(put(`persona/${p.head.id}/${l}.html`, l === "en" || l === "ru" ? personPages(html, l, p.head.slug, (id) => ps.filter((x) => said.get(`${x.head.id}/${l}`)?.has(id)).map((x) => ({ slug: x.head.slug, name: set(x.head.name[l], l) }))) : html));
   return made;
 }

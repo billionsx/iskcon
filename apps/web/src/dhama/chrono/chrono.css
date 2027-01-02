@@ -48,3 +48,5 @@
 @media (prefers-reduced-motion: reduce) { .chr *, .chr *::after { transition: none !important; animation: none !important; } }
 .chr:dir(rtl) .chr-x { margin-left: -14px; margin-right: auto; } @media (min-width: 735px) { .chr:dir(rtl) .chr-x { margin-left: -42px; } }
 @media (forced-colors: active) { .chr-bar { forced-color-adjust: none; } }
+
+.chr .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
