@@ -132,3 +132,38 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
 .ph-frame:has(.ph-large:not([hidden])) .ph-preview { visibility: hidden; }
 .ph-image-stage:has(.ph-preview:not([hidden])) .ph-loading { visibility: hidden; }
 .ph-image-stage:has(.ph-error:not([hidden])) .ph-track { display: none; }
+
+/* The initial Years overview is an explicit, representative view, not a
+   rearrangement of the chronological All Photos grid. */
+.ph-main h1 { font-family: var(--font-display); }
+.ph-find input { border-radius: 980px; min-height: 44px; }
+.ph-filter .ph-filter-chip, .ph-view-bar button { display: inline-flex; justify-content: center; align-items: center; gap: 5px; min-height: 44px; min-width: 44px; border: .5px solid var(--ink-3); background: var(--ground-2); color: var(--ink); border-radius: 980px; font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; padding: 0 13px; cursor: pointer; }
+.ph-filter .ph-filter-chip[aria-pressed=true], .ph-view-bar button[aria-pressed=true] { background: var(--ink); color: var(--ground); border-color: var(--ink); font-weight: 600; }
+.ph-filter-dialog { width: min(560px, 92vw); max-height: 86svh; border: 0; border-radius: 28px; padding: var(--sp-card); background: var(--ground-2); color: var(--ink); }
+.ph-filter-dialog::backdrop { background: rgba(0,0,0,.6); }
+.ph-filter-head { display: flex; align-items: center; gap: var(--sp-2); justify-content: space-between; margin-bottom: var(--sp-4); }
+.ph-filter-head h2 { margin: 0; }
+.ph-facet { border-top: .5px solid var(--ink-3); padding-block: var(--sp-2); }
+.ph-filter-dialog .ph-facet summary { display: flex; width: 100%; justify-content: space-between; text-align: left; cursor: pointer; }
+.ph-facet summary b { font-weight: 400; color: var(--ink-2); overflow-wrap: anywhere; }
+.ph-facet summary::-webkit-details-marker { display: none; }
+.ph-facet-options { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding-block: var(--sp-2); max-height: 36svh; overflow: auto; }
+.ph-facet-options button { text-align: left; overflow-wrap: anywhere; }
+.ph-view-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px; background: var(--ground); }
+.ph-overview { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; }
+.ph-overview-card { position: relative; display: block; aspect-ratio: 1; overflow: hidden; color: var(--ink); background: var(--ground-2); text-decoration: none; }
+.ph-overview-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 33.333%; }
+.ph-overview-label { position: absolute; inset: auto 0 0; padding: var(--sp-3); display: grid; gap: 2px; background: linear-gradient(transparent,rgba(0,0,0,.78)); text-shadow: 0 1px 3px #000; }
+.ph-overview-label b { font-family: var(--font-display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); overflow-wrap: anywhere; }
+.ph-overview-label small { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); overflow-wrap: anywhere; }
+.ph-overview-card:focus-visible { outline-offset: -3px; }
+@media(max-width:734px) {
+ .ph-library { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+ .ph-view-bar { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; padding: var(--sp-2) var(--gutter) calc(var(--sp-2) + env(safe-area-inset-bottom)); }
+ .ph-view-bar.ph-nav-away { visibility: hidden; }
+ .ph-filter-dialog { position: fixed; inset: auto 0 0; margin: 0; width: 100%; max-width: none; border-radius: 28px 28px 0 0; padding-bottom: calc(var(--sp-card) + env(safe-area-inset-bottom)); }
+}
+@media(min-width:735px) { .ph-overview { grid-template-columns: repeat(3,minmax(0,1fr)); } .ph-view-bar { flex: 0 1 auto; max-width: 50%; } .ph-view-bar button { font-size: var(--t-note); line-height: var(--l-note); } }
+@media(min-width:1069px) { .ph-overview { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+
+.ph-page .ph-main [hidden] { display: none; }

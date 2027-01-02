@@ -1,0 +1,37 @@
+{
+ "id": "jayapataka-swami",
+ "status": "live",
+ "slug": "jayapataka-swami-maharaja",
+ "aliases": [
+  "jayapataka",
+  "jayapataka-maharaja",
+  "jayapataka-maharaj",
+  "jayapataka-swami-maharaj",
+  "hh-jayapataka-swami"
+ ],
+ "aliasesRu": [
+  "Джаяпатака-Свами-Махарадж",
+  "Джаяпатака-Свами",
+  "Джаяпатака"
+ ],
+ "library": [
+  "jayapataka-swami"
+ ],
+ "name": {
+  "en": "H.H. Jayapatākā Svāmī Mahārāja",
+  "ru": "Е.С. Джаяпатака Свами Махарадж"
+ },
+ "short": {
+  "en": "Jayapatākā Svāmī Mahārāja",
+  "ru": "Джаяпатака Свами Махарадж"
+ },
+ "title": {
+  "en": "H.H. Jayapatākā Svāmī Mahārāja. Mahābhāva Dhāma",
+  "ru": "Е.С. Джаяпатака Свами Махарадж. Махабхава Дхама"
+ },
+ "description": {
+  "en": "The life of Jayapatākā Svāmī Mahārāja year by year: the letters of Śrīla Prabhupāda, travels in 55 countries, temples, disciples, the Temple of the Vedic Planetarium, photographs and a map.",
+  "ru": "Жизнь Джаяпатаки Свами Махараджа год за годом: письма Шрилы Прабхупады, путешествия по 55 странам, храмы, ученики, Храм Ведического Планетария, фотографии и карта."
+ },
+ "share": "hero"
+}

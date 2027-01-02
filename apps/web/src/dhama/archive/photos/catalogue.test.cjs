@@ -14,11 +14,12 @@ const countText=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
 try{for(let w of [390,820,1440])for(let lang of ['ru','en']){
  const c=await b.newContext({viewport:{width:w,height:w===390?844:w===820?1180:900},reducedMotion:'reduce',serviceWorkers:'block'}),p=await c.newPage(),errs=[],external=[],requests=[];let gate=null,release=null,failIndex=false;
  p.on('pageerror',e=>errs.push(e.message));await p.route('**/*',async r=>{let u=r.request().url();if(!u.startsWith(origin)){external.push(u);return r.abort()}requests.push(u);if(u.includes('/assets/photos-index-')&&failIndex){failIndex=false;return r.fulfill({status:503,body:'temporary'});}if(u.includes('/assets/photos-index-')&&gate)await gate;return r.continue()});
- let route=(lang==='ru'?'/ru':'')+'/srila-prabhupada/photos',originURL=origin+route;
+ let route=(lang==='ru'?'/ru':'')+'/srila-prabhupada/photos',originURL=origin+route+"?view=photos";
  await p.goto(originURL);await p.waitForFunction(()=>document.querySelector('.ph-grid article[data-film-id] img')?.naturalWidth>0);assert((await p.locator('#ph-count').textContent()).startsWith(countText(11138)));
  const live=()=>p.locator('.ph-grid article').count(),max=[await live()];const bounded=async()=>p.evaluate(()=>{const grid=document.querySelector('.ph-grid'),cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length,tile=grid.querySelector('article')?.getBoundingClientRect();return !tile||grid.querySelectorAll('article').length<=(Math.ceil(3*innerHeight/tile.height)+3)*cols;});assert(await bounded());
  const initialRolls=new Set(requests.filter(x=>/photos-ct\d{2}-[^/]+\.json/.test(x)));assert.equal(initialRolls.size,0);
- const input=p.locator('[name=q]'),select=(n,v)=>n==='film'?p.locator('[name=film]').evaluate((el,val)=>{el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}));},v):p.locator('[name='+n+']').selectOption(v);
+ async function choose(name,value){await p.locator(".ph-open-filters").click();const facet=p.locator('[data-facet="'+name+'"]');if(!await facet.evaluate(el=>el.open))await facet.locator("summary").click();await facet.locator('[data-value="'+value+'"]').click();await p.locator(".ph-filter-done").click();}
+ const input=p.locator('[name=q]'),select=(n,v)=>n==='film'?p.locator('[name=film]').evaluate((el,val)=>{el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}));},v):choose(n,v);
  async function q(n){await p.waitForFunction(n=>{let count=document.querySelector('#ph-count').textContent;return n?count.startsWith(n+' '):document.querySelectorAll('.ph-grid article').length===0},n?countText(n):0);max.push(await live());assert(await bounded());}
  await select('film','ct14');await q(216);
  for(const term of ['Нью-Йорк','Нью-Йорк 1976','New-York','New York 1976','Нью‑Йорк']){await input.fill(term);await q(216);}

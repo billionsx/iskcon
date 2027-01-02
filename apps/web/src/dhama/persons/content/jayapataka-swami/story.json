@@ -1,0 +1,2261 @@
+[
+ {
+  "id": "hero",
+  "block": "pl-hero",
+  "media": "hero",
+  "title": {
+   "en": "His Holiness\nJayapatākā\nSvāmī Mahārāja",
+   "ru": "Его Святейшество\nДжаяпатака\nСвами Махарадж"
+  },
+  "text": {
+   "en": "More than fifty years of building the world headquarters in Māyāpur entrusted by Śrīla Prabhupāda.",
+   "ru": "Более пятидесяти лет строит в Маяпуре мировой центр, который поручил Шрила Прабхупада."
+  }
+ },
+ {
+  "id": "tabs",
+  "block": "pl-tabs",
+  "two": true
+ },
+ {
+  "id": "who",
+  "block": "pl-who",
+  "two": true,
+  "chapter": {
+   "en": "Appearance and initiation",
+   "ru": "Явление и посвящение"
+  },
+  "title": {
+   "en": "The main facts about Jayapatākā Svāmī Mahārāja",
+   "ru": "Основные сведения о Джаяпатаке Свами Махарадже"
+  },
+  "text": {
+   "en": "A disciple of Śrīla Prabhupāda, a sannyāsī since 1970, an initiating spiritual master of ISKCON, a member of the GBC and Minister of Congregational Development. The main centre of service is Māyāpur.",
+   "ru": "Ученик Шрилы Прабхупады, санньяси с 1970 года, посвящающий духовный учитель ИСККОН, член Джи-би-си и министр развития общин. Главный центр служения: Маяпур."
+  },
+  "own": {
+   "tab": {
+    "en": "Appearance and initiation",
+    "ru": "Явление и посвящение"
+   },
+   "event": "Fasting for Kamada Ekadasi",
+   "dayLabel": {
+    "en": "The appearance day by the Vaiṣṇava calendar in {y}",
+    "ru": "День явления по вайшнавскому календарю в {y} году"
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Appearance",
+      "ru": "Явление"
+     },
+     "text": {
+      "en": "April 9, 1949, in Milwaukee, USA, on Kāmadā Ekādaśī, the eleventh day after the new moon in the month of Caitra.",
+      "ru": "9 апреля 1949 года в Милуоки, США, в Камада-экадаши, одиннадцатый день после новолуния месяца Чайтра."
+     },
+     "day": true,
+     "src": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · biography",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · биография"
+     },
+     "edition": "jps-site"
+    },
+    {
+     "label": {
+      "en": "First initiation",
+      "ru": "Первое посвящение"
+     },
+     "text": {
+      "en": "July 24, 1968, in Montreal, from Śrīla Prabhupāda.",
+      "ru": "24 июля 1968 года в Монреале от Шрилы Прабхупады."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda · recording of the initiation of Jayapatākā · July 24, 1968",
+      "ru": "Шрила Прабхупада · запись посвящения Джаяпатаки · 24 июля 1968 года"
+     },
+     "edition": "sp-records"
+    },
+    {
+     "label": {
+      "en": "Second initiation",
+      "ru": "Второе посвящение"
+     },
+     "text": {
+      "en": "May 1, 1969, in New York.",
+      "ru": "1 мая 1969 года в Нью-Йорке."
+     },
+     "src": {
+      "en": "Jayapatākā Swami Archives · timeline 1968–1977",
+      "ru": "Архив Джаяпатаки Свами · летопись 1968–1977 годов"
+     },
+     "edition": "jps-archives"
+    },
+    {
+     "label": {
+      "en": "Sannyāsa",
+      "ru": "Санньяса"
+     },
+     "text": {
+      "en": "On Rādhāṣṭamī, September 9–10, 1970, in Calcutta.",
+      "ru": "На Радхаштами, 9–10 сентября 1970 года, в Калькутте."
+     },
+     "cite": "l-sannyasa"
+    },
+    {
+     "label": {
+      "en": "Initiates disciples",
+      "ru": "Посвящает учеников"
+     },
+     "text": {
+      "en": "Since March 1978. On January 27, 2020, the disciples became fifty thousand.",
+      "ru": "С марта 1978 года. 27 января 2020 года учеников стало пятьдесят тысяч."
+     },
+     "src": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · January 2020",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · январь 2020 года"
+     },
+     "edition": "jps-site"
+    },
+    {
+     "label": {
+      "en": "Service",
+      "ru": "Служение"
+     },
+     "text": {
+      "en": "The Governing Body Commission of ISKCON since 1977, the Congregational Development Ministry since 1995, the Bhaktivedanta Swami Charity Trust since 1977.",
+      "ru": "Руководящий совет ИСККОН с 1977 года, министерство развития общин с 1995 года, Благотворительный фонд Бхактиведанты Свами с 1977 года."
+     },
+     "src": {
+      "en": "ISKCON GBC resolutions · 1977, 1995 and 2026",
+      "ru": "Постановления Джи-би-си ИСККОН · 1977, 1995 и 2026 годы"
+     },
+     "edition": "gbc-res"
+    },
+    {
+     "label": {
+      "en": "Citizenship",
+      "ru": "Гражданство"
+     },
+     "text": {
+      "en": "India, since 1978.",
+      "ru": "Индия, с 1978 года."
+     },
+     "src": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · biography",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · биография"
+     },
+     "edition": "jps-site"
+    },
+    {
+     "label": {
+      "en": "Mahābhāva Dhāma",
+      "ru": "Махабхава Дхама"
+     },
+     "text": {
+      "en": "Manifested in Mahābhāva Dhāma.",
+      "ru": "Проявлен в Махабхава Дхаме."
+     }
+    }
+   ],
+   "tiles": [
+    {
+     "label": {
+      "en": "Disciples by January 27, 2020",
+      "ru": "Учеников к 27 января 2020 года"
+     },
+     "value": {
+      "en": "50,000",
+      "ru": "50 000"
+     },
+     "href": "#disciples",
+     "wide": true,
+     "big": true
+    },
+    {
+     "label": {
+      "en": "Letters of Śrīla Prabhupāda",
+      "ru": "Письмо Шрилы Прабхупады"
+     },
+     "value": {
+      "en": "101",
+      "ru": "101"
+     },
+     "href": "#letters",
+     "num": true
+    },
+    {
+     "label": {
+      "en": "Countries in the record of travels",
+      "ru": "Стран в летописи путешествий"
+     },
+     "value": {
+      "en": "55",
+      "ru": "55"
+     },
+     "href": "#world",
+     "num": true
+    },
+    {
+     "label": {
+      "en": "Cities and holy places",
+      "ru": "Городов и святых мест"
+     },
+     "value": {
+      "en": "228",
+      "ru": "228"
+     },
+     "href": "#world",
+     "num": true
+    },
+    {
+     "label": {
+      "en": "Temples and holy places: openings, Deities, restoration",
+      "ru": "Храмов и святых мест: открытия, Божества, восстановление"
+     },
+     "value": {
+      "en": "68",
+      "ru": "68"
+     },
+     "href": "#temples",
+     "num": true
+    },
+    {
+     "label": {
+      "en": "Lectures and addresses in the archive, January 2027",
+      "ru": "Записей лекций и обращений в архиве, январь 2027 года"
+     },
+     "value": {
+      "en": "5,523",
+      "ru": "5523"
+     },
+     "href": "#books",
+     "wide": true,
+     "num": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "america",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "1949–1970",
+   "ru": "1949–1970"
+  },
+  "title": {
+   "en": "Milwaukee, Montreal and the way to India",
+   "ru": "Милуоки, Монреаль и дорога в Индию"
+  },
+  "text": {
+   "en": "USA and Canada",
+   "ru": "США и Канада"
+  },
+  "media": "milwaukee",
+  "own": {
+   "tab": {
+    "en": "America",
+    "ru": "Америка"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Appearance in Milwaukee, April 9, 1949",
+      "ru": "Явление в Милуоки, 9 апреля 1949 года"
+     },
+     "where": {
+      "en": "Milwaukee, Wisconsin, USA",
+      "ru": "Милуоки, штат Висконсин, США"
+     },
+     "text": {
+      "en": "Birth in the wealthy Erdman family, on the Ekādaśī after Rāma-navamī. The paternal grandfather had founded a large paint company.",
+      "ru": "Рождение в обеспеченной семье Эрдман, в экадаши после Рама-навами. Дед по отцу основал большую компанию по производству красок."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · biography",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · биография"
+     }
+    },
+    {
+     "title": {
+      "en": "Studies at Brown University and the search for a teacher, 1967",
+      "ru": "Учёба в Университете Брауна и поиск духовного учителя, 1967 год"
+     },
+     "where": {
+      "en": "Providence, USA",
+      "ru": "Провиденс, США"
+     },
+     "text": {
+      "en": "At a lecture on Prince Siddhārtha, who became the Buddha, a student of physical chemistry decides to look for a spiritual path. The search leads to San Francisco.",
+      "ru": "На лекции о царевиче Сиддхартхе, ставшем Буддой, студент-физикохимик решает искать духовный путь. Поиски ведут в Сан-Франциско."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "Jayapatākā Swami Archives · address of October 17, 2008",
+      "ru": "Архив Джаяпатаки Свами · обращение 17 октября 2008 года"
+     }
+    },
+    {
+     "title": {
+      "en": "The chariot of Jagannātha in San Francisco, June 1968",
+      "ru": "Колесница Джаганнатхи в Сан-Франциско, июнь 1968 года"
+     },
+     "where": {
+      "en": "San Francisco, USA",
+      "ru": "Сан-Франциско, США"
+     },
+     "text": {
+      "en": "An advertisement for Ratha-yātrā leads to the devotees. Jayānanda Prabhu gives the first service: to build the chariot. On the day of Ratha-yātrā, June 30, Jayānanda Prabhu shaves the head of the new devotee.",
+      "ru": "Объявление о Ратха-ятре приводит к преданным. Джаянанда Прабху даёт первое служение: строить колесницу. В день Ратха-ятры, 30 июня, Джаянанда Прабху обривает новому преданному голову."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "Jayapatākā Swami Archives · timeline",
+      "ru": "Архив Джаяпатаки Свами · летопись"
+     }
+    },
+    {
+     "title": {
+      "en": "The first meeting with Śrīla Prabhupāda in Montreal, July 1968",
+      "ru": "Первая встреча со Шрилой Прабхупадой в Монреале, июль 1968 года"
+     },
+     "where": {
+      "en": "Montreal, Canada",
+      "ru": "Монреаль, Канада"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda asks who has come and invites the new devotee to lunch the next day. In Montreal the new devotee brings Śrīla Prabhupāda a fresh rose every day.",
+      "ru": "Шрила Прабхупада спрашивает, кто пришёл, и приглашает на обед на следующий день. В Монреале новый преданный каждый день приносит Шриле Прабхупаде свежую розу."
+     },
+     "read": "sources",
+     "cite": "j-genuine",
+     "ref": {
+      "en": "Recollections of Śrīla Prabhupāda · Montreal · 1968",
+      "ru": "Воспоминания о Шриле Прабхупаде · Монреаль · 1968 год"
+     }
+    },
+    {
+     "title": {
+      "en": "Initiation and the name Jayapatākā, July 24, 1968",
+      "ru": "Посвящение и имя Джаяпатака, 24 июля 1968 года"
+     },
+     "where": {
+      "en": "Montreal, Canada",
+      "ru": "Монреаль, Канада"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda performs the initiation; the recording of the ceremony is preserved. Soon after comes the order to be president of the temple in Montreal and to open more centres.",
+      "ru": "Шрила Прабхупада проводит посвящение; запись обряда сохранилась. Вскоре после посвящения приходит поручение: быть президентом храма в Монреале и открывать новые центры."
+     },
+     "read": "sources",
+     "cite": "r-init",
+     "ref": {
+      "en": "Initiation of Jayapatākā dāsa · Montreal · July 24, 1968",
+      "ru": "Запись посвящения Джаяпатаки · Монреаль · 24 июля 1968 года"
+     }
+    },
+    {
+     "title": {
+      "en": "Second initiation in New York, May 1, 1969",
+      "ru": "Второе посвящение в Нью-Йорке, 1 мая 1969 года"
+     },
+     "where": {
+      "en": "New York, USA",
+      "ru": "Нью-Йорк, США"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda gives the gāyatrī mantra. The service in Canada goes on: the magazine, saṅkīrtana, prasāda and the incorporation of the Society.",
+      "ru": "Шрила Прабхупада даёт гаятри-мантру. Служение в Канаде продолжается: журнал, санкиртана, прасад и регистрация Общества."
+     },
+     "read": "sources",
+     "cite": "l-canada",
+     "ref": {
+      "en": "Letter to Jayapatākā · Los Angeles · January 21, 1970",
+      "ru": "Письмо Джаяпатаке · Лос-Анджелес · 21 января 1970 года"
+     }
+    },
+    {
+     "title": {
+      "en": "Śrīla Prabhupāda sends to India, June 1970",
+      "ru": "Шрила Прабхупада отправляет в Индию, июнь 1970 года"
+     },
+     "where": {
+      "en": "Los Angeles, Chicago, London, Brussels, Bombay",
+      "ru": "Лос-Анджелес, Чикаго, Лондон, Брюссель, Бомбей"
+     },
+     "text": {
+      "en": "A letter from Los Angeles decides everything in one day. The way goes through London and Brussels, and on June 28 life in India begins.",
+      "ru": "Письмо из Лос-Анджелеса решает всё за один день. Путь идёт через Лондон и Брюссель, и 28 июня начинается жизнь в Индии."
+     },
+     "read": "sources",
+     "cite": "l-go",
+     "ref": {
+      "en": "Letter to Acyutānanda · Los Angeles · June 14, 1970",
+      "ru": "Письмо Ачьютананде · Лос-Анджелес · 14 июня 1970 года"
+     }
+    }
+   ],
+   "cap": {
+    "en": "The shore of Lake Michigan in Milwaukee, April 11, 2009",
+    "ru": "Берег озера Мичиган в Милуоки, 11 апреля 2009 года"
+   }
+  }
+ },
+ {
+  "id": "mayapur",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "1970–1977",
+   "ru": "1970–1977"
+  },
+  "title": {
+   "en": "Calcutta and Māyāpur beside Śrīla Prabhupāda",
+   "ru": "Калькутта и Маяпур рядом со Шрилой Прабхупадой"
+  },
+  "text": {
+   "en": "Calcutta, Māyāpur, Vṛndāvana",
+   "ru": "Калькутта, Маяпур, Вриндаван"
+  },
+  "media": "kolkata",
+  "own": {
+   "tab": {
+    "en": "With Śrīla Prabhupāda",
+    "ru": "Со Шрилой Прабхупадой"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "A house for Śrīla Prabhupāda in Calcutta, August 1970",
+      "ru": "Дом для Шрилы Прабхупады в Калькутте, август 1970 года"
+     },
+     "where": {
+      "en": "Calcutta, India",
+      "ru": "Калькутта, Индия"
+     },
+     "text": {
+      "en": "A doctor lends the devotees a new house for half a year. Śrīla Prabhupāda replies from Japan: “I am coming.” On August 29 the devotees meet Śrīla Prabhupāda with kīrtana at the Calcutta airport.",
+      "ru": "Врач на полгода отдаёт преданным новый дом. Шрила Прабхупада отвечает из Японии: «Я еду». 29 августа в аэропорту Калькутты преданные встречают Шрилу Прабхупаду киртаном."
+     },
+     "read": "sources",
+     "cite": "l-future",
+     "ref": {
+      "en": "Letter to Jayapatākā · Tokyo · August 26, 1970",
+      "ru": "Письмо Джаяпатаке · Токио · 26 августа 1970 года"
+     }
+    },
+    {
+     "title": {
+      "en": "Sannyāsa in Calcutta on Rādhāṣṭamī, September 1970",
+      "ru": "Санньяса в Калькутте на Радхаштами, сентябрь 1970 года"
+     },
+     "where": {
+      "en": "Calcutta, India",
+      "ru": "Калькутта, Индия"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda gives sannyāsa to Acyutānanda Svāmī and Jayapatākā Svāmī and explains the meaning of the daṇḍa: body, mind and words are given to Kṛṣṇa.",
+      "ru": "Шрила Прабхупада даёт санньясу Ачьютананде Свами и Джаяпатаке Свами и объясняет смысл данды: тело, ум и речь отданы Кришне."
+     },
+     "read": "sources",
+     "cite": "l-sannyasa",
+     "ref": {
+      "en": "Letter to Bhavānanda · Calcutta · September 9, 1970",
+      "ru": "Письмо Бхавананде · Калькутта · 9 сентября 1970 года"
+     }
+    },
+    {
+     "title": {
+      "en": "The thatched hut of Śrīla Prabhupāda in Māyāpur, 1971",
+      "ru": "Соломенная хижина Шрилы Прабхупады в Маяпуре, 1971 год"
+     },
+     "where": {
+      "en": "Māyāpur, India",
+      "ru": "Маяпур, Индия"
+     },
+     "text": {
+      "en": "A thatched hut stands on the first land of ISKCON in Māyāpur. Here Śrīla Prabhupāda gives the instruction that becomes the work of a lifetime.",
+      "ru": "На первой земле ИСККОН в Маяпуре стоит хижина из соломы. Здесь Шрила Прабхупада даёт наставление, которое становится делом всей жизни."
+     },
+     "read": "sources",
+     "cite": "j-develop",
+     "ref": {
+      "en": "Offering to Śrīla Prabhupāda, the words of Śrīla Prabhupāda · August 31, 2011",
+      "ru": "Подношение Шриле Прабхупаде, слова Шрилы Прабхупады · 31 августа 2011 года"
+     },
+     "media": "boat",
+     "cap": {
+      "en": "A boat at the confluence of the Gaṅgā and the Jalaṅgī, Māyāpur, June 14, 2016",
+      "ru": "Лодка у слияния Ганги и Джаланги, Маяпур, 14 июня 2016 года"
+     }
+    },
+    {
+     "title": {
+      "en": "The foundation of the temple in Māyāpur, February 29, 1972",
+      "ru": "Основание храма в Маяпуре, 29 февраля 1972 года"
+     },
+     "where": {
+      "en": "Māyāpur, the Gaura-pūrṇimā festival",
+      "ru": "Маяпур, день явления Гауранги Махапрабху"
+     },
+     "text": {
+      "en": "On February 25 Śrīla Prabhupāda appoints Jayapatākā Svāmī and Bhavānanda co-directors of Māyāpur. On February 29, at the cornerstone ceremony, Śrīla Prabhupāda places the golden mūrti of Ananta Śeṣa in the foundation.",
+      "ru": "25 февраля Шрила Прабхупада назначает содиректорами Маяпура Джаяпатаку Свами и Бхавананду. 29 февраля на закладке храма Шрила Прабхупада помещает в основание золотое мурти Ананта Шеши."
+     },
+     "read": "sources",
+     "cite": "l-grand",
+     "ref": {
+      "en": "Letter to Jayapatākā · Bombay · December 22, 1971",
+      "ru": "Письмо Джаяпатаке · Бомбей · 22 декабря 1971 года"
+     }
+    },
+    {
+     "title": {
+      "en": "The responsibility for the world headquarters, October 22, 1972",
+      "ru": "Ответственность за мировой центр в Маяпуре, 22 октября 1972 года"
+     },
+     "where": {
+      "en": "A letter from Vṛndāvana",
+      "ru": "Письмо из Вриндавана"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda entrusts the world headquarters of ISKCON in writing. The first building of Māyāpur, the Lotus Building, is under construction.",
+      "ru": "Шрила Прабхупада письменно поручает мировой центр ИСККОН. Идёт стройка первого здания Маяпура, Лотос-билдинга."
+     },
+     "read": "sources",
+     "cite": "l-best",
+     "ref": {
+      "en": "Letter to Jayapatākā · Vṛndāvana · October 22, 1972",
+      "ru": "Письмо Джаяпатаке · Вриндаван · 22 октября 1972 года"
+     }
+    },
+    {
+     "title": {
+      "en": "Prasāda distribution in Māyāpur begins from the words of Śrīla Prabhupāda",
+      "ru": "Раздача прасада в Маяпуре начинается со слов Шрилы Прабхупады"
+     },
+     "where": {
+      "en": "Māyāpur, 1973–1976",
+      "ru": "Маяпур, 1973–1976 годы"
+     },
+     "text": {
+      "en": "Seeing hungry children at the leaf plates, Śrīla Prabhupāda weeps and orders that no one within ten miles should go hungry. By 1976 more than two thousand people a day are fed in Māyāpur.",
+      "ru": "Увидев голодных детей у листьев с остатками прасада, Шрила Прабхупада плачет и велит, чтобы на десять миль вокруг никто не голодал. К 1976 году в Маяпуре кормят больше двух тысяч человек в день."
+     },
+     "read": "sources",
+     "cite": "l-living",
+     "ref": {
+      "en": "Letter to Jayapatākā · Los Angeles · January 6, 1974",
+      "ru": "Письмо Джаяпатаке · Лос-Анджелес · 6 января 1974 года"
+     }
+    },
+    {
+     "title": {
+      "en": "The first Navadvīpa parikramā with groups of devotees, March 1974",
+      "ru": "Первая парикрама Навадвипы с группами преданных, март 1974 года"
+     },
+     "where": {
+      "en": "The nine islands of Navadvīpa",
+      "ru": "Девять островов Навадвипы"
+     },
+     "text": {
+      "en": "At the March festival Jayapatākā Svāmī leads groups of devotees to the holy places for the first time. In 2026 more than 16,500 pilgrims walk over the nine islands.",
+      "ru": "На мартовском празднике Джаяпатака Свами впервые ведёт группы преданных по святым местам. В 2026 году по девяти островам идут уже более 16 500 паломников."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · biography",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · биография"
+     }
+    },
+    {
+     "title": {
+      "en": "Śrīla Prabhupāda vouches before the Government of India, 1975",
+      "ru": "Шрила Прабхупада ручается перед правительством Индии, 1975 год"
+     },
+     "where": {
+      "en": "Vṛndāvana, August 24, 1975",
+      "ru": "Вриндаван, 24 августа 1975 года"
+     },
+     "text": {
+      "en": "For the citizenship application Śrīla Prabhupāda signs a certificate. Citizenship of India comes in 1978, after a petition of tens of thousands of villagers.",
+      "ru": "Для прошения о гражданстве Шрила Прабхупада подписывает удостоверение. Гражданство Индии приходит в 1978 году, после просьбы десятков тысяч жителей деревень."
+     },
+     "read": "sources",
+     "cite": "l-vouch",
+     "ref": {
+      "en": "Certificate for Jayapatākā Svāmī · Vṛndāvana · August 24, 1975",
+      "ru": "Удостоверение Джаяпатаки Свами · Вриндаван · 24 августа 1975 года"
+     }
+    },
+    {
+     "title": {
+      "en": "The report on 350 acres of land in Māyāpur, 1976",
+      "ru": "Отчёт о 350 акрах земли в Маяпуре, 1976 год"
+     },
+     "where": {
+      "en": "Māyāpur and Hyderabad",
+      "ru": "Маяпур и Хайдарабад"
+     },
+     "text": {
+      "en": "Land is needed for the planetarium and the spiritual city, and the negotiations go on all year. Śrīla Prabhupāda gives thanks for the help.",
+      "ru": "Для планетария и духовного города нужна земля, и переговоры о ней идут весь год. Шрила Прабхупада благодарит за помощь."
+     },
+     "read": "sources",
+     "cite": "l-help",
+     "ref": {
+      "en": "Letter to Jayapatākā · Bhaktivedanta Manor · July 26, 1976",
+      "ru": "Письмо Джаяпатаке · Бхактиведанта-мэнор · 26 июля 1976 года"
+     }
+    },
+    {
+     "title": {
+      "en": "Eleven representatives for initiations, July 9, 1977",
+      "ru": "Одиннадцать представителей для посвящений, 9 июля 1977 года"
+     },
+     "where": {
+      "en": "Vṛndāvana, India",
+      "ru": "Вриндаван, Индия"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda signs a letter to all GBC members and temple presidents. Jayapatākā Svāmī is named among the eleven disciples who will give initiations on behalf of Śrīla Prabhupāda.",
+      "ru": "Шрила Прабхупада подписывает письмо всем членам Джи-би-си и президентам храмов. Среди одиннадцати учеников, которые будут давать посвящения от имени Шрилы Прабхупады, назван Джаяпатака Свами."
+     },
+     "read": "sources",
+     "cite": "r-india",
+     "ref": {
+      "en": "Conversation · Vṛndāvana · July 7, 1977",
+      "ru": "Беседа · Вриндаван · 7 июля 1977 года"
+     }
+    },
+    {
+     "title": {
+      "en": "The trust to unite the Sārasvata family, November 5, 1977",
+      "ru": "Фонд для объединения семьи Сарасваты, 5 ноября 1977 года"
+     },
+     "where": {
+      "en": "Vṛndāvana, India",
+      "ru": "Вриндаван, Индия"
+     },
+     "text": {
+      "en": "Nine days before departing from this world Śrīla Prabhupāda creates the Bhaktivedanta Swami Charity Trust and names its lifetime chairman. The purpose of the trust is to restore the holy places of Gaurāṅga Līlā and to unite the followers of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+      "ru": "За девять дней до ухода Шрила Прабхупада создаёт Благотворительный фонд Бхактиведанты Свами и назначает пожизненного председателя. Цель фонда: восстанавливать святые места Гауранга Лилы и собирать вместе последователей Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады."
+     },
+     "read": "sources",
+     "cite": "j-family",
+     "ref": {
+      "en": "Address · Dallas · April 9, 2023",
+      "ru": "Обращение · Даллас · 9 апреля 2023 года"
+     }
+    }
+   ],
+   "cap": {
+    "en": "Calcutta, the Gaṅgā and the Howrah Bridge, March 31, 2019",
+    "ru": "Калькутта, Ганга и мост Хаура, 31 марта 2019 года"
+   }
+  }
+ },
+ {
+  "id": "credit",
+  "block": "jp-credit",
+  "two": true,
+  "chapter": {
+   "en": "Morning walk in Māyāpur",
+   "ru": "Утренняя прогулка в Маяпуре"
+  },
+  "title": {
+   "en": "Śrīla Prabhupāda on the credit of Jayapatākā Mahārāja, March 17, 1976",
+   "ru": "Шрила Прабхупада о заслуге Джаяпатаки Махараджа, 17 марта 1976 года"
+  },
+  "text": {
+   "en": "On the day after Gaura-pūrṇimā the devotees tell Śrīla Prabhupāda how many guests came to Māyāpur.",
+   "ru": "На следующий день после праздника явления Гауранги Махапрабху преданные говорят Шриле Прабхупаде, как много гостей пришло в Маяпур."
+  },
+  "media": "mayapur-far",
+  "cites": [
+   "r-credit",
+   "r-struggle"
+  ],
+  "own": {
+   "tab": {
+    "en": "Words of Śrīla Prabhupāda",
+    "ru": "Слова Шрилы Прабхупады"
+   },
+   "cap": {
+    "en": "Māyāpur from the other bank, October 1, 2023",
+    "ru": "Маяпур с другого берега, 1 октября 2023 года"
+   }
+  }
+ },
+ {
+  "id": "letters",
+  "block": "jp-letters",
+  "two": true,
+  "chapter": {
+   "en": "Letters",
+   "ru": "Письма"
+  },
+  "title": {
+   "en": "The letters of Śrīla Prabhupāda to Jayapatākā Svāmī, 1968–1977",
+   "ru": "Письма Шрилы Прабхупады Джаяпатаке Свами, 1968–1977 годы"
+  },
+  "text": {
+   "en": "One hundred letters and a certificate signed by Śrīla Prabhupāda. Each one opens in full.",
+   "ru": "Сто писем и удостоверение за подписью Шрилы Прабхупады. Каждое открывается целиком."
+  },
+  "cites": [
+   "l-sincere",
+   "l-push"
+  ],
+  "own": {
+   "tab": {
+    "en": "Letters",
+    "ru": "Письма"
+   }
+  }
+ },
+ {
+  "id": "associate",
+  "block": "jp-associate",
+  "two": true,
+  "chapter": {
+   "en": "Bombay, the home of the Desai family",
+   "ru": "Бомбей, дом семьи Десаи"
+  },
+  "title": {
+   "en": "A recollection of the words of Śrīla Prabhupāda “eternal associate”",
+   "ru": "Воспоминание о словах Шрилы Прабхупады «вечный спутник»"
+  },
+  "text": {
+   "en": "Dr N. D. Desai, Śrīnāthajī dāsa, told this at the Chowpatty temple on October 20, 2010: at lunch Śrīla Prabhupāda was asking the elder Mr. Desai to help Jayapatākā Svāmī with the citizenship of India.",
+   "ru": "Доктор Н. Д. Десаи, Шринатхаджи дас, рассказал об этом в храме на Чоупати 20 октября 2010 года: за обедом Шрила Прабхупада просил старшего Десаи помочь Джаяпатаке Свами с гражданством Индии."
+  },
+  "cites": [
+   "e-associate",
+   "e-thousands",
+   "j-not-me"
+  ],
+  "own": {
+   "tab": {
+    "en": "Eternal associate",
+    "ru": "Вечный спутник"
+   },
+   "mine": {
+    "en": "The words of Jayapatākā Svāmī Mahārāja",
+    "ru": "Слова Джаяпатаки Свами Махараджа"
+   }
+  }
+ },
+ {
+  "id": "later",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "From 1978 to our days",
+   "ru": "С 1978 года до наших дней"
+  },
+  "title": {
+   "en": "Disciples, Nāma-haṭṭa and the congregations",
+   "ru": "Ученики, Нама-хатта и развитие общин"
+  },
+  "text": {
+   "en": "Bengal, Bangladesh, Malaysia",
+   "ru": "Бенгалия, Бангладеш, Малайзия"
+  },
+  "media": "nmp-wide",
+  "own": {
+   "tab": {
+    "en": "Since 1978",
+    "ru": "С 1978 года"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The first disciples in Māyāpur, March 1978",
+      "ru": "Первые ученики в Маяпуре, март 1978 года"
+     },
+     "where": {
+      "en": "Māyāpur, India",
+      "ru": "Маяпур, Индия"
+     },
+     "text": {
+      "en": "Initiations begin. Śrīla Prabhupāda had asked for fifty thousand disciples, ten times the number of his own.",
+      "ru": "Начинаются посвящения. Шрила Прабхупада просил принять пятьдесят тысяч учеников, в десять раз больше, чем принял сам."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · January 2020",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · январь 2020 года"
+     }
+    },
+    {
+     "title": {
+      "en": "Boats with food during the flood in West Bengal, 1978",
+      "ru": "Лодки с едой во время наводнения в Западной Бенгалии, 1978 год"
+     },
+     "where": {
+      "en": "West Bengal, India",
+      "ru": "Западная Бенгалия, Индия"
+     },
+     "text": {
+      "en": "The villages are cut off by water. Jayapatākā Svāmī personally brings food and supplies by boat.",
+      "ru": "Деревни отрезаны водой. Джаяпатака Свами сам везёт на лодках еду и припасы."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · timeline of service",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · летопись служения"
+     }
+    },
+    {
+     "title": {
+      "en": "Nāma-haṭṭa in the villages of Bengal, from 1979",
+      "ru": "Нама-хатта в деревнях Бенгалии, с 1979 года"
+     },
+     "where": {
+      "en": "West Bengal, India",
+      "ru": "Западная Бенгалия, Индия"
+     },
+     "text": {
+      "en": "Groups of the holy name gather in the villages on the model of Śrīla Bhaktivinoda Ṭhākura. By 2019 there are 3,446 of them with 98,332 devotees.",
+      "ru": "По образцу Шрилы Бхактивиноды Тхакура в деревнях собираются группы святого имени. К 2019 году их 3446, в них 98 332 преданных."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · preaching achievements",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · достижения проповеди"
+     }
+    },
+    {
+     "title": {
+      "en": "Twenty-one days in Malaysia, 1984",
+      "ru": "Двадцать один день в Малайзии, 1984 год"
+     },
+     "where": {
+      "en": "Malaysia",
+      "ru": "Малайзия"
+     },
+     "text": {
+      "en": "Twenty-one days of talks with the devotees, and the yātrā of Malaysia remains in ISKCON. In the same year the GBC elects Jayapatākā Svāmī its chairman.",
+      "ru": "Двадцать один день бесед с преданными, и ятра Малайзии остаётся в ИСККОН. В том же году Джи-би-си избирает Джаяпатаку Свами председателем."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja · timeline of service",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа · летопись служения"
+     }
+    },
+    {
+     "title": {
+      "en": "The Congregational Development Ministry of ISKCON, 1995",
+      "ru": "Министерство развития общин ИСККОН, 1995 год"
+     },
+     "where": {
+      "en": "Māyāpur, India",
+      "ru": "Маяпур, Индия"
+     },
+     "text": {
+      "en": "The GBC creates a ministry for families and congregations and names Jayapatākā Svāmī its minister. The service continues in 2026–2027.",
+      "ru": "Джи-би-си создаёт министерство для семейных преданных и общин и назначает министром Джаяпатаку Свами. Служение продолжается и в 2026–2027 годах."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "ISKCON GBC resolutions · 1995 and 2026",
+      "ru": "Постановления Джи-би-си ИСККОН · 1995 и 2026 годы"
+     }
+    },
+    {
+     "title": {
+      "en": "Bangladesh: from one temple to one hundred and twenty",
+      "ru": "Бангладеш: от одного храма до ста двадцати"
+     },
+     "where": {
+      "en": "Dacca, Chittagong, Sylhet",
+      "ru": "Дакка, Читтагонг, Силхет"
+     },
+     "text": {
+      "en": "The preaching begins in 1977 with one temple in Dacca. By 2022 there are about one hundred and twenty temples, and devotees serve at the birthplaces of Gadādhara Paṇḍita, Advaita Ācārya, Śrīvāsa Ṭhākura and Haridāsa Ṭhākura.",
+      "ru": "Проповедь начинается в 1977 году с одного храма в Дакке. К 2022 году храмов около ста двадцати, и преданные служат в местах явления Гададхары Пандита, Адвайты Ачарьи, Шривасы Тхакура и Харидаса Тхакура."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "Jayapatākā Swami Archives · address of August 8, 2022",
+      "ru": "Архив Джаяпатаки Свами · обращение 8 августа 2022 года"
+     }
+    },
+    {
+     "title": {
+      "en": "The return to preaching after the stroke of 2008",
+      "ru": "Возвращение к проповеди после инсульта 2008 года"
+     },
+     "where": {
+      "en": "Māyāpur, Bangladesh and other countries",
+      "ru": "Маяпур, Бангладеш и другие страны"
+     },
+     "text": {
+      "en": "Lectures, letters and journeys are resumed. Before September 2020: 325 flights, 782,906 kilometres by air and 1,411 lectures.",
+      "ru": "Лекции, письма и поездки возобновляются. До сентября 2020 года: 325 перелётов, 782 906 километров по воздуху и 1411 лекций."
+     },
+     "read": "sources",
+     "ref": {
+      "en": "ISKCON Desire Tree · “Jayapataka Swami: 50 Years of Service”",
+      "ru": "ISKCON Desire Tree · «Джаяпатака Свами: 50 лет служения»"
+     }
+    },
+    {
+     "title": {
+      "en": "Fifty years of sannyāsa, August 26, 2020",
+      "ru": "Пятьдесят лет санньясы, 26 августа 2020 года"
+     },
+     "where": {
+      "en": "Māyāpur, India",
+      "ru": "Маяпур, Индия"
+     },
+     "text": {
+      "en": "The anniversary is celebrated on Rādhāṣṭamī, the day of sannyāsa by the Vaiṣṇava calendar.",
+      "ru": "Юбилей отмечают на Радхаштами, в день санньясы по вайшнавскому календарю."
+     },
+     "read": "sources",
+     "cite": "j-breath",
+     "ref": {
+      "en": "Address on the 51st anniversary of sannyāsa · Māyāpur · September 14, 2021",
+      "ru": "Речь в 51-ю годовщину санньясы · Маяпур · 14 сентября 2021 года"
+     }
+    },
+    {
+     "title": {
+      "en": "The Bhakti-sārvabhauma degree, March 9, 2026",
+      "ru": "Степень бхакти-сарвабхаума, 9 марта 2026 года"
+     },
+     "where": {
+      "en": "Māyāpur Institute, India",
+      "ru": "Институт Маяпура, Индия"
+     },
+     "text": {
+      "en": "The examinations on Śrī Caitanya-caritāmṛta are passed with the highest grade.",
+      "ru": "Экзамены по «Шри Чайтанья-чаритамрите» сданы с высшей оценкой."
+     },
+     "read": "sources",
+     "cite": "n-degree",
+     "ref": {
+      "en": "ISKCON Desire Tree · March 9, 2026",
+      "ru": "ISKCON Desire Tree · 9 марта 2026 года"
+     }
+    }
+   ],
+   "cap": {
+    "en": "Jayapatākā Svāmī Mahārāja on Navadvīpa-maṇḍala-parikramā, February 20, 2007",
+    "ru": "Джаяпатака Свами Махарадж на Навадвипа-мандала-парикраме, 20 февраля 2007 года"
+   }
+  }
+ },
+ {
+  "id": "world",
+  "block": "jp-world",
+  "two": true,
+  "chapter": {
+   "en": "Travels",
+   "ru": "Передвижения"
+  },
+  "title": {
+   "en": "The travels of Jayapatākā Svāmī Mahārāja over the world, 1949–2026",
+   "ru": "Путешествия Джаяпатаки Свами Махараджа по миру, 1949–2026 годы"
+  },
+  "text": {
+   "en": "55 countries, 228 cities and holy places. The larger the dot, the more frequent the visits. A place opens on tap.",
+   "ru": "55 стран, 228 городов и святых мест. Чем больше точка, тем чаще приезды. Место открывается по нажатию."
+  },
+  "own": {
+   "tab": {
+    "en": "Travels",
+    "ru": "Путешествия"
+   },
+   "regions": [
+    {
+     "id": "all",
+     "name": {
+      "en": "The whole world",
+      "ru": "Весь мир"
+     },
+     "box": [
+      -170,
+      180,
+      -56,
+      74
+     ]
+    },
+    {
+     "id": "bengal",
+     "name": {
+      "en": "Bengal and Bangladesh",
+      "ru": "Бенгалия и Бангладеш"
+     },
+     "box": [
+      84,
+      94,
+      20.3,
+      27.6
+     ]
+    },
+    {
+     "id": "india",
+     "name": {
+      "en": "India",
+      "ru": "Индия"
+     },
+     "box": [
+      66,
+      99,
+      5,
+      33
+     ]
+    },
+    {
+     "id": "sea",
+     "name": {
+      "en": "Southeast Asia",
+      "ru": "Юго-Восточная Азия"
+     },
+     "box": [
+      92,
+      130,
+      -10,
+      22
+     ]
+    },
+    {
+     "id": "europe",
+     "name": {
+      "en": "Europe",
+      "ru": "Европа"
+     },
+     "box": [
+      -12,
+      42,
+      35,
+      62
+     ]
+    },
+    {
+     "id": "north",
+     "name": {
+      "en": "North America",
+      "ru": "Северная Америка"
+     },
+     "box": [
+      -128,
+      -62,
+      16,
+      54
+     ]
+    },
+    {
+     "id": "south",
+     "name": {
+      "en": "South America",
+      "ru": "Южная Америка"
+     },
+     "box": [
+      -92,
+      -32,
+      -40,
+      14
+     ]
+    },
+    {
+     "id": "oceania",
+     "name": {
+      "en": "Australia and Oceania",
+      "ru": "Австралия и Океания"
+     },
+     "box": [
+      110,
+      180,
+      -46,
+      -8
+     ]
+    }
+   ],
+   "all": {
+    "en": "All years",
+    "ru": "Все годы"
+   },
+   "year": {
+    "en": "Year on the map",
+    "ru": "Год на карте"
+   },
+   "top": {
+    "en": "Most often",
+    "ru": "Чаще всего"
+   },
+   "years": {
+    "en": "different years with visits",
+    "ru": "разных лет с приездами"
+   }
+  }
+ },
+ {
+  "id": "temples",
+  "block": "jp-temples",
+  "two": true,
+  "chapter": {
+   "en": "Temples and Deities",
+   "ru": "Храмы и Божества"
+  },
+  "title": {
+   "en": "The temples in whose opening Jayapatākā Svāmī Mahārāja took part",
+   "ru": "Храмы, в открытии которых участвовал Джаяпатака Свами Махарадж"
+  },
+  "text": {
+   "en": "Openings, installations of Deities, foundation stones and holy places restored by the Bhaktivedanta Swami Charity Trust.",
+   "ru": "Открытия, установления Божеств, закладные камни и святые места, восстановленные Благотворительным фондом Бхактиведанты Свами."
+  },
+  "own": {
+   "tab": {
+    "en": "Temples",
+    "ru": "Храмы"
+   },
+   "groups": [
+    {
+     "id": "opened",
+     "name": {
+      "en": "Opening of a temple",
+      "ru": "Открытие храма"
+     }
+    },
+    {
+     "id": "deities",
+     "name": {
+      "en": "Installation of Deities",
+      "ru": "Установление Божеств"
+     }
+    },
+    {
+     "id": "restored",
+     "name": {
+      "en": "Restored holy places",
+      "ru": "Восстановленные святые места"
+     }
+    },
+    {
+     "id": "stone",
+     "name": {
+      "en": "Land and foundation stone",
+      "ru": "Земля и закладной камень"
+     }
+    },
+    {
+     "id": "present",
+     "name": {
+      "en": "Part in the opening festival",
+      "ru": "Участие в празднике открытия"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "tovp",
+  "block": "jp-tovp",
+  "two": true,
+  "chapter": {
+   "en": "Temple of the Vedic Planetarium",
+   "ru": "Храм Ведического Планетария"
+  },
+  "title": {
+   "en": "The service of Jayapatākā Svāmī Mahārāja to the Temple of the Vedic Planetarium",
+   "ru": "Служение Джаяпатаки Свами Махараджа Храму Ведического Планетария"
+  },
+  "text": {
+   "en": "Chairman of the West Wing and director of the planetarium: this wing is to hold the Science Museum of the Vedic Planetarium with a dome theatre.",
+   "ru": "Председатель западного крыла и директор планетария: в этом крыле строится Научный музей ведического планетария с купольным залом."
+  },
+  "media": "tovp-air",
+  "cites": [
+   "l-planet",
+   "j-foundation",
+   "p-tovp"
+  ],
+  "own": {
+   "tab": {
+    "en": "The temple in Māyāpur",
+    "ru": "Храм в Маяпуре"
+   },
+   "cap": {
+    "en": "The Temple of the Vedic Planetarium in Māyāpur from the air, December 4, 2024",
+    "ru": "Храм Ведического Планетария в Маяпуре с воздуха, 4 декабря 2024 года"
+   },
+   "roles": [
+    {
+     "n": {
+      "en": "West Wing",
+      "ru": "Западное крыло"
+     },
+     "t": {
+      "en": "Chairman. Half of the disciples’ donations goes to the West Wing.",
+      "ru": "Председатель. Половина пожертвований учеников идёт на западное крыло."
+     },
+     "url": "https://jayapatakaswamiarchives.net/20200119.html",
+     "s": {
+      "en": "Madras · January 19, 2020",
+      "ru": "Мадрас · 19 января 2020 года"
+     }
+    },
+    {
+     "n": {
+      "en": "Planetarium",
+      "ru": "Планетарий"
+     },
+     "t": {
+      "en": "Planetarium Director in the leadership of the temple.",
+      "ru": "Директор планетария в руководстве храма."
+     },
+     "url": "https://tovp.org/meet-the-team/",
+     "s": {
+      "en": "tovp.org · the team",
+      "ru": "tovp.org · команда храма"
+     }
+    },
+    {
+     "n": {
+      "en": "Dome theatre",
+      "ru": "Купольный зал"
+     },
+     "t": {
+      "en": "About 23 metres across, about 250 seats, on the fourth level of the wing.",
+      "ru": "Около 23 метров в ширину, около 250 мест, на четвёртом уровне крыла."
+     },
+     "url": "https://www.jayapatakaswami.com/question/question-we-are-very-much-excited-about-the-opening-of-the-pujari-floor-in-the-tovp-and-we-know-that-you-have-taken-responsibility-of-the-west-wing-exhibits-of-vedic-planetarium-it-will-exhibit-the/",
+     "s": {
+      "en": "The official site · answer about the museum",
+      "ru": "Официальный сайт · ответ о музее"
+     }
+    }
+   ],
+   "steps": [
+    [
+     {
+      "en": "February 29, 1972",
+      "ru": "29 февраля 1972"
+     },
+     {
+      "en": "Śrīla Prabhupāda lays the foundation",
+      "ru": "Шрила Прабхупада закладывает основание"
+     },
+     "https://vedabase.io/en/library/spl/2/39/"
+    ],
+    [
+     {
+      "en": "February 26, 1976",
+      "ru": "26 февраля 1976"
+     },
+     {
+      "en": "Śrīla Prabhupāda gives the temple its name",
+      "ru": "Шрила Прабхупада даёт храму имя"
+     },
+     "https://prabhupadavani.org/bio/transcendental-diary/volume-1/chapter-9/"
+    ],
+    [
+     {
+      "en": "July 9, 2010",
+      "ru": "9 июля 2010"
+     },
+     {
+      "en": "Visit and blessing of the construction site",
+      "ru": "Посещение и благословение стройки"
+     },
+     "https://tovp.org/guests-on-the-site/his-holiness-jayapataka-swami-blesses-the-construction-site-and-collection-efforts/"
+    ],
+    [
+     {
+      "en": "August 10, 2017",
+      "ru": "10 августа 2017"
+     },
+     {
+      "en": "The victory flag and the first golden cakra on the western dome",
+      "ru": "Победный флаг и первая золотая чакра на западном куполе"
+     },
+     "https://tovp.org/construction/tovp-chakra-installation-milestone-event/"
+    ],
+    [
+     {
+      "en": "April 16, 2019",
+      "ru": "16 апреля 2019"
+     },
+     {
+      "en": "The daily raising of the victory flag begins",
+      "ru": "Начало ежедневного поднятия победного флага"
+     },
+     "https://tovp.org/fundraising/his-holiness-jayapataka-maharaja-inaugurates-the-tovp-daily-victory-flag-tradition/"
+    ],
+    [
+     {
+      "en": "February 13, 2020",
+      "ru": "13 февраля 2020"
+     },
+     {
+      "en": "Opening of the pūjārī floor",
+      "ru": "Открытие этажа пуджари"
+     },
+     "https://iskconnews.org/tovp-opens-100000-square-foot-pujari-seva-facility/"
+    ],
+    [
+     {
+      "en": "April 12, 2022",
+      "ru": "12 апреля 2022"
+     },
+     {
+      "en": "The victory torch: the marathon to complete the temple",
+      "ru": "Факел победы: марафон завершения храма"
+     },
+     "https://tovp.org/fundraising/h-h-jayapataka-swami-lights-the-tovp-victory-torch-to-launch-the-2024-marathon/"
+    ],
+    [
+     {
+      "en": "March 1, 2024",
+      "ru": "1 марта 2024"
+     },
+     {
+      "en": "Address at the opening of the Nṛsiṁhadeva wing",
+      "ru": "Речь на открытии крыла Нрисимхадевы"
+     },
+     "https://jayapatakaswamiarchives.net/timeline/2021-2030/"
+    ],
+    [
+     {
+      "en": "July 26, 2024",
+      "ru": "26 июля 2024"
+     },
+     {
+      "en": "Working session on the Science Museum",
+      "ru": "Рабочая встреча о Научном музее"
+     },
+     "https://jayapatakaswamiarchives.net/20240726QA.html"
+    ]
+   ],
+   "shots": [
+    [
+     "tovp-2023",
+     {
+      "en": "The main dome and the wings, March 12, 2023",
+      "ru": "Главный купол и крылья, 12 марта 2023 года"
+     }
+    ],
+    [
+     "tovp-samadhi",
+     {
+      "en": "The temple behind the samādhi of Śrīla Prabhupāda, December 3, 2024",
+      "ru": "Храм за самадхи Шрилы Прабхупады, 3 декабря 2024 года"
+     }
+    ]
+   ],
+   "go": {
+    "en": "The whole section on the temple",
+    "ru": "Весь раздел о храме"
+   }
+  }
+ },
+ {
+  "id": "disciples",
+  "block": "jp-disciples",
+  "two": true,
+  "chapter": {
+   "en": "Disciples",
+   "ru": "Ученики"
+  },
+  "title": {
+   "en": "The disciples of Jayapatākā Svāmī Mahārāja",
+   "ru": "Ученики Джаяпатаки Свами Махараджа"
+  },
+  "text": {
+   "en": "Śrīla Prabhupāda asked for fifty thousand. The number was reached on January 27, 2020, in Thakurgaon, where 919 people were initiated in one day.",
+   "ru": "Шрила Прабхупада просил о пятидесяти тысячах. Это число исполнилось 27 января 2020 года в Тхакургаоне, где за день посвящение получили 919 человек."
+  },
+  "cites": [
+   "j-50000",
+   "j-purpose"
+  ],
+  "own": {
+   "tab": {
+    "en": "Disciples",
+    "ru": "Ученики"
+   },
+   "counts": [
+    [
+     {
+      "en": "March 1978",
+      "ru": "март 1978"
+     },
+     {
+      "en": "The first disciples",
+      "ru": "Первые ученики"
+     },
+     0.02
+    ],
+    [
+     {
+      "en": "August 2010",
+      "ru": "август 2010"
+     },
+     {
+      "en": "1,727 first and 389 second initiations in Bangladesh in three days",
+      "ru": "1727 первых и 389 вторых посвящений в Бангладеш за три дня"
+     },
+     0.3
+    ],
+    [
+     {
+      "en": "January 27, 2020",
+      "ru": "27 января 2020"
+     },
+     {
+      "en": "50,000",
+      "ru": "50 000"
+     },
+     0.714
+    ],
+    [
+     {
+      "en": "December 2026",
+      "ru": "декабрь 2026"
+     },
+     {
+      "en": "More than 70,000",
+      "ru": "Более 70 000"
+     },
+     1
+    ]
+   ],
+   "inits": {
+    "en": "Initiations by year in the record of the archive",
+    "ru": "Посвящения по годам в летописи архива"
+   }
+  }
+ },
+ {
+  "id": "service",
+  "block": "jp-service",
+  "two": true,
+  "chapter": {
+   "en": "Service to ISKCON",
+   "ru": "Служение ИСККОН"
+  },
+  "title": {
+   "en": "The offices and assignments of Jayapatākā Svāmī Mahārāja in ISKCON",
+   "ru": "Должности и поручения Джаяпатаки Свами Махараджа в ИСККОН"
+  },
+  "own": {
+   "tab": {
+    "en": "Service",
+    "ru": "Служение"
+   },
+   "rows": [
+    [
+     {
+      "en": "1968",
+      "ru": "1968"
+     },
+     {
+      "en": "President of the temple in Montreal",
+      "ru": "Президент храма в Монреале"
+     },
+     "https://iskcondesiretree.com/profiles/blogs/homage-to-his-divine-grace-srila-prabhupada-by-his-holiness"
+    ],
+    [
+     {
+      "en": "1970",
+      "ru": "1970"
+     },
+     {
+      "en": "President of the centre in Calcutta",
+      "ru": "Президент центра в Калькутте"
+     },
+     "https://vaniquotes.org/wiki/Training_of_Jayapataka_dasa_(Letters,_1968_-_1971)"
+    ],
+    [
+     {
+      "en": "since 1972",
+      "ru": "с 1972"
+     },
+     {
+      "en": "The world headquarters of ISKCON in Māyāpur",
+      "ru": "Мировой центр ИСККОН в Маяпуре"
+     },
+     "https://prabhupadabooks.com/letters/vrindaban/october/22/1972/jayapataka"
+    ],
+    [
+     {
+      "en": "since 1977",
+      "ru": "с 1977"
+     },
+     {
+      "en": "The Governing Body Commission of ISKCON (GBC)",
+      "ru": "Руководящий совет ИСККОН (Джи-би-си)"
+     },
+     "https://gbc.iskcon.org/1977-2/"
+    ],
+    [
+     {
+      "en": "since 1977",
+      "ru": "с 1977"
+     },
+     {
+      "en": "Lifetime chairman of the Bhaktivedanta Swami Charity Trust",
+      "ru": "Пожизненный председатель Благотворительного фонда Бхактиведанты Свами"
+     },
+     "https://www.jayapatakaswami.com/instruction2/"
+    ],
+    [
+     {
+      "en": "1978 and 1982",
+      "ru": "1978 и 1982"
+     },
+     {
+      "en": "Vice-chairman of the GBC",
+      "ru": "Вице-председатель Джи-би-си"
+     },
+     "https://gbc.iskcon.org/1982/"
+    ],
+    [
+     {
+      "en": "1979–1980",
+      "ru": "1979–1980"
+     },
+     {
+      "en": "The Vaiṣṇava calendar of ISKCON, together with Jayatīrtha Mahārāja",
+      "ru": "Вайшнавский календарь ИСККОН, вместе с Джаятиртхой Махараджем"
+     },
+     "https://gbc.iskcon.org/1980-2/"
+    ],
+    [
+     {
+      "en": "1982–1986",
+      "ru": "1982–1986"
+     },
+     {
+      "en": "The committee for the 500th anniversary of the appearance of Gaurāṅga Mahāprabhu",
+      "ru": "Комитет 500-летия явления Гауранги Махапрабху"
+     },
+     "https://gbc.iskcon.org/1984/"
+    ],
+    [
+     {
+      "en": "1984–1985",
+      "ru": "1984–1985"
+     },
+     {
+      "en": "Chairman of the GBC",
+      "ru": "Председатель Джи-би-си"
+     },
+     "https://gbc.iskcon.org/1984/"
+    ],
+    [
+     {
+      "en": "1984",
+      "ru": "1984"
+     },
+     {
+      "en": "Head of the translation of Caitanya-bhāgavata",
+      "ru": "Руководитель перевода «Чайтанья-бхагаваты»"
+     },
+     "https://gbc.iskcon.org/1984/"
+    ],
+    [
+     {
+      "en": "1991–1992",
+      "ru": "1991–1992"
+     },
+     {
+      "en": "Secretary of the GBC",
+      "ru": "Секретарь Джи-би-си"
+     },
+     "https://gbc.iskcon.org/1991/"
+    ],
+    [
+     {
+      "en": "since 1995",
+      "ru": "с 1995"
+     },
+     {
+      "en": "Minister of Congregational Development",
+      "ru": "Министр развития общин"
+     },
+     "https://gbc.iskcon.org/gbc-resolutions/resolutions-2026/"
+    ],
+    [
+     {
+      "en": "since 2002",
+      "ru": "с 2002"
+     },
+     {
+      "en": "Co-director of Māyāpur",
+      "ru": "Содиректор Маяпура"
+     },
+     "https://gbc.iskcon.org/2002/"
+    ],
+    [
+     {
+      "en": "since 2003",
+      "ru": "с 2003"
+     },
+     {
+      "en": "Representative of ISKCON in the Sārasvata Gauḍīya Vaiṣṇava Association",
+      "ru": "Представитель ИСККОН в Сарасвата Гаудия-вайшнавской ассоциации"
+     },
+     "https://gbc.iskcon.org/2003"
+    ],
+    [
+     {
+      "en": "2018",
+      "ru": "2018"
+     },
+     {
+      "en": "Third place in the world in personal book distribution",
+      "ru": "Третье место в мире по личному распространению книг"
+     },
+     "https://www.jayapatakaswami.com/preaching-achievements-of-his-holiness-jayapataka-swami/"
+    ],
+    [
+     {
+      "en": "2026",
+      "ru": "2026"
+     },
+     {
+      "en": "The first Bhakti-sārvabhauma degree in the history of ISKCON",
+      "ru": "Первая в истории ИСККОН степень бхакти-сарвабхаума"
+     },
+     "https://iskcondesiretree.com/profiles/blogs/jayapataka-swami-becomes-first-to-receive-bhakti-sarvabhauma-degr"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "books",
+  "block": "jp-shelf",
+  "two": true,
+  "chapter": {
+   "en": "Books and materials",
+   "ru": "Книги и материалы"
+  },
+  "title": {
+   "en": "The books, magazine and lecture archive of Jayapatākā Svāmī Mahārāja",
+   "ru": "Книги, журнал и архив лекций Джаяпатаки Свами Махараджа"
+  },
+  "own": {
+   "tab": {
+    "en": "Books",
+    "ru": "Книги"
+   },
+   "more": [
+    {
+     "n": {
+      "en": "Jayapatākā Swami Archives",
+      "ru": "Архив Джаяпатаки Свами"
+     },
+     "t": {
+      "en": "5,523 entries: lectures, addresses, audio and transcripts since 1970",
+      "ru": "5523 записи: лекции, обращения, аудио и расшифровки с 1970 года"
+     },
+     "url": "https://jayapatakaswamiarchives.net/"
+    },
+    {
+     "n": {
+      "en": "Śrī Guru Prasaṅga",
+      "ru": "«Шри Гуру Прасанга»"
+     },
+     "t": {
+      "en": "The monthly magazine with lectures, issues of 2015–2017",
+      "ru": "Ежемесячный журнал с лекциями, номера 2015–2017 годов"
+     },
+     "url": "https://www.jayapatakaswami.com/sriguruprasanga/"
+    },
+    {
+     "n": {
+      "en": "Vyāsa-pūjā books",
+      "ru": "Книги к Вьяса-пудже"
+     },
+     "t": {
+      "en": "Offerings of disciples and godbrothers year by year",
+      "ru": "Подношения учеников и духовных братьев по годам"
+     },
+     "url": "https://jayapatakaswamivyasapuja.com/"
+    },
+    {
+     "n": {
+      "en": "From Milwaukee to Mayapur",
+      "ru": "«От Милуоки до Маяпура»"
+     },
+     "t": {
+      "en": "The biography by Satyarāja dāsa (Steven J. Rosen)",
+      "ru": "Биография, написал Сатьяраджа дас (Стивен Роузен)"
+     },
+     "url": "https://shop.bhaktivedantamanor.co.uk/products/from-milwaukee-to-mayapur-by-steven-j-rosen"
+    },
+    {
+     "n": {
+      "en": "My Son, a Hare Krishna Guru",
+      "ru": "«Мой сын, гуру Харе Кришна»"
+     },
+     "t": {
+      "en": "The book by the mother, Lorraine Erdman",
+      "ru": "Книга матери, Лоррейн Эрдман"
+     },
+     "url": "https://rasbiharilal.com/collections/jayapataka-swami/products/my-son-a-hare-krishna-guru"
+    },
+    {
+     "n": {
+      "en": "The official site",
+      "ru": "Официальный сайт"
+     },
+     "t": {
+      "en": "Letters to disciples, travels, questions and answers",
+      "ru": "Письма ученикам, поездки, вопросы и ответы"
+     },
+     "url": "https://www.jayapatakaswami.com/"
+    }
+   ]
+  }
+ },
+ {
+  "id": "teaching",
+  "block": "jp-teaching",
+  "two": true,
+  "chapter": {
+   "en": "Instructions",
+   "ru": "Наставления"
+  },
+  "title": {
+   "en": "The instructions of Jayapatākā Svāmī Mahārāja to disciples and devotees",
+   "ru": "Наставления Джаяпатаки Свами Махараджа ученикам и преданным"
+  },
+  "media": "darshan",
+  "cites": [
+   "j-name",
+   "j-give",
+   "j-empower",
+   "j-original",
+   "j-golden",
+   "j-seeds"
+  ],
+  "own": {
+   "tab": {
+    "en": "Instructions",
+    "ru": "Наставления"
+   },
+   "cap": {
+    "en": "Darśana in Māyāpur, February 18, 2007",
+    "ru": "Даршан в Маяпуре, 18 февраля 2007 года"
+   }
+  }
+ },
+ {
+  "id": "ties",
+  "block": "jp-ties",
+  "two": true,
+  "chapter": {
+   "en": "Paramparā and godbrothers",
+   "ru": "Парампара и духовные братья"
+  },
+  "title": {
+   "en": "Godbrothers on Jayapatākā Svāmī Mahārāja",
+   "ru": "Духовные братья о Джаяпатаке Свами Махарадже"
+  },
+  "media": "gkg",
+  "cites": [
+   "p-hridayananda",
+   "p-radhanath",
+   "p-sacinandana",
+   "p-ajamila",
+   "p-gargamuni"
+  ],
+  "own": {
+   "tab": {
+    "en": "Ties",
+    "ru": "Связи"
+   },
+   "line": [
+    {
+     "name": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     },
+     "when": {
+      "en": "1874–1937",
+      "ru": "1874–1937"
+     }
+    },
+    {
+     "name": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "when": {
+      "en": "1896–1977",
+      "ru": "1896–1977"
+     },
+     "rel": {
+      "en": "initiation",
+      "ru": "посвящение"
+     }
+    },
+    {
+     "name": {
+      "en": "Jayapatākā Svāmī Mahārāja",
+      "ru": "Джаяпатака Свами Махарадж"
+     },
+     "when": {
+      "en": "since 1949",
+      "ru": "с 1949"
+     },
+     "rel": {
+      "en": "initiation",
+      "ru": "посвящение"
+     },
+     "me": true
+    },
+    {
+     "name": {
+      "en": "Disciples",
+      "ru": "Ученики"
+     },
+     "when": {
+      "en": "since 1978",
+      "ru": "с 1978"
+     },
+     "rel": {
+      "en": "initiation",
+      "ru": "посвящение"
+     },
+     "href": "#disciples"
+    }
+   ],
+   "cap": {
+    "en": "Gopāla Kṛṣṇa Gosvāmī and Jayapatākā Svāmī Mahārāja in Māyāpur, February 20, 2007",
+    "ru": "Гопал Кришна Госвами и Джаяпатака Свами Махарадж в Маяпуре, 20 февраля 2007 года"
+   }
+  }
+ },
+ {
+  "id": "wave",
+  "block": "pl-wave",
+  "two": true,
+  "chapter": {
+   "en": "In the unprecedented wave",
+   "ru": "В беспрецедентной волне"
+  },
+  "title": {
+   "en": "From the prediction of Nityānanda Prabhu to the temple in Māyāpur",
+   "ru": "От предсказания Нитьянанды Прабху к храму в Маяпуре"
+  },
+  "own": {
+   "tab": {
+    "en": "Unprecedented wave",
+    "ru": "Беспрецедентная волна"
+   },
+   "steps": [
+    {
+     "label": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     "text": {
+      "en": "Nāma-haṭṭa: the holy name goes through the villages from house to house.",
+      "ru": "Нама-хатта: святое имя идёт по деревням от дома к дому."
+     }
+    },
+    {
+     "label": {
+      "en": "Śrīla Prabhupāda, 1971",
+      "ru": "Шрила Прабхупада, 1971 год"
+     },
+     "text": {
+      "en": "Māyāpur becomes the world centre of the unprecedented wave of Gaurāṅga Līlā.",
+      "ru": "Маяпур становится мировым центром беспрецедентной волны Гауранга Лилы."
+     },
+     "cite": "j-develop"
+    },
+    {
+     "label": {
+      "en": "Since 1978",
+      "ru": "С 1978 года"
+     },
+     "text": {
+      "en": "Jayapatākā Svāmī Mahārāja carries the holy name to the villages of Bengal and Bangladesh and gathers congregations over the world.",
+      "ru": "Джаяпатака Свами Махарадж несёт святое имя в деревни Бенгалии и Бангладеш и собирает общины по всему миру."
+     }
+    },
+    {
+     "label": {
+      "en": "Our days",
+      "ru": "Наши дни"
+     },
+     "text": {
+      "en": "The Temple of the Vedic Planetarium awaited by the ācāryas is rising in Māyāpur.",
+      "ru": "В Маяпуре поднимается Храм Ведического Планетария, которого ждали ачарьи."
+     },
+     "cite": "j-finish"
+    }
+   ]
+  }
+ },
+ {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "two": true,
+  "cite": "pranama",
+  "own": {
+   "tab": {
+    "en": "Praṇāma-mantra",
+    "ru": "Пранама-мантра"
+   },
+   "mantras": [
+    {
+     "sa": [
+      "nama oṁ viṣṇu-pādāya",
+      "kṛṣṇa-preṣṭhāya bhū-tale",
+      "śrīmate jayapatākā‑svāmin",
+      "iti nāmine"
+     ]
+    },
+    {
+     "sa": [
+      "nama ācārya-pādāya",
+      "nitāi-kṛpā-pradāyine",
+      "gaura-kathā-dhāma-dāya",
+      "nagara-grāma-tāriṇe"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "photos",
+  "block": "jp-photos",
+  "two": true,
+  "chapter": {
+   "en": "Photographs",
+   "ru": "Фотографии"
+  },
+  "title": {
+   "en": "Photographs of Jayapatākā Svāmī Mahārāja and the places of service",
+   "ru": "Фотографии Джаяпатаки Свами Махараджа и мест служения"
+  },
+  "own": {
+   "tab": {
+    "en": "Photographs",
+    "ru": "Фотографии"
+   },
+   "ui": {
+    "map": {
+     "en": "Open the place on the map",
+     "ru": "Открыть место на карте"
+    },
+    "close": {
+     "en": "Close",
+     "ru": "Закрыть"
+    },
+    "next": {
+     "en": "Next photograph",
+     "ru": "Следующий снимок"
+    },
+    "prev": {
+     "en": "Previous photograph",
+     "ru": "Предыдущий снимок"
+    },
+    "of": {
+     "en": "of",
+     "ru": "из"
+    }
+   }
+  }
+ },
+ {
+  "id": "years",
+  "block": "jp-years",
+  "two": true,
+  "chapter": {
+   "en": "Year by year",
+   "ru": "Год за годом"
+  },
+  "title": {
+   "en": "The chronicle of the life of Jayapatākā Svāmī Mahārāja, 1949–2026",
+   "ru": "Летопись жизни Джаяпатаки Свами Махараджа, 1949–2026 годы"
+  },
+  "own": {
+   "tab": {
+    "en": "Chronicle",
+    "ru": "Летопись"
+   },
+   "ui": {
+    "find": {
+     "en": "City, event or year",
+     "ru": "Город, событие или год"
+    },
+    "clear": {
+     "en": "Clear",
+     "ru": "Очистить"
+    },
+    "year": {
+     "en": "Year",
+     "ru": "Год"
+    },
+    "all": {
+     "en": "All",
+     "ru": "Всё"
+    },
+    "stays": {
+     "en": "Movements",
+     "ru": "Передвижения"
+    },
+    "none": {
+     "en": "No such entries in this year.",
+     "ru": "В этом году таких записей нет."
+    },
+    "miss": {
+     "en": "Nothing was found.",
+     "ru": "Ничего не нашлось."
+    },
+    "found": {
+     "en": "Found",
+     "ru": "Найдено"
+    },
+    "more": {
+     "en": "Show more",
+     "ru": "Показать ещё"
+    },
+    "main": {
+     "en": "The main events",
+     "ru": "Главные события"
+    },
+    "src": {
+     "en": "Entry in the source",
+     "ru": "Запись в источнике"
+    },
+    "nomonth": {
+     "en": "Without an exact month",
+     "ru": "Без точного месяца"
+    }
+   },
+   "kinds": {
+    "life": {
+     "en": "Life",
+     "ru": "Жизнь"
+    },
+    "sp": {
+     "en": "Śrīla Prabhupāda",
+     "ru": "Шрила Прабхупада"
+    },
+    "letter": {
+     "en": "Letters",
+     "ru": "Письма"
+    },
+    "init": {
+     "en": "Initiations",
+     "ru": "Посвящения"
+    },
+    "temple": {
+     "en": "Temples",
+     "ru": "Храмы"
+    },
+    "tovp": {
+     "en": "Temple of the Vedic Planetarium",
+     "ru": "Храм Ведического Планетария"
+    },
+    "fest": {
+     "en": "Festivals",
+     "ru": "Праздники"
+    },
+    "ratha": {
+     "en": "Ratha-yātrās",
+     "ru": "Ратха-ятры"
+    },
+    "pari": {
+     "en": "Parikramās",
+     "ru": "Парикрамы"
+    },
+    "safari": {
+     "en": "Safaris",
+     "ru": "Сафари"
+    },
+    "gbc": {
+     "en": "GBC",
+     "ru": "Джи-би-си"
+    }
+   }
+  }
+ },
+ {
+  "id": "dhama",
+  "block": "pl-end",
+  "two": true,
+  "chapter": {
+   "en": "In Mahābhāva Dhāma",
+   "ru": "В Махабхава Дхаме"
+  },
+  "title": {
+   "en": "Jayapatākā Svāmī Mahārāja is manifested in Mahābhāva Dhāma",
+   "ru": "Джаяпатака Свами Махарадж проявлен в Махабхава Дхаме"
+  },
+  "text": {
+   "en": "Among the disciples of Śrīla Prabhupāda.",
+   "ru": "Среди учеников Шрилы Прабхупады."
+  },
+  "media": "hero",
+  "own": {
+   "tab": {
+    "en": "In Mahābhāva Dhāma",
+    "ru": "В Махабхава Дхаме"
+   },
+   "href": "/disciples",
+   "event": "Fasting for Kamada Ekadasi",
+   "dayLabel": {
+    "en": "The day of appearance in {y}",
+    "ru": "День явления в {y} году"
+   },
+   "tithi": {
+    "en": "Kāmadā Ekādaśī, the eleventh day of the bright fortnight",
+    "ru": "Камада-экадаши, одиннадцатый день светлой половины месяца"
+   },
+   "note": {
+    "en": "The date is computed for Māyāpur by the Vaiṣṇava calendar of the GBC; in other places it may differ by a day.",
+    "ru": "Дата вычислена для Маяпура по вайшнавскому календарю Руководящего совета ИСККОН; в других местах дата может отличаться на день."
+   }
+  }
+ },
+ {
+  "id": "read-sources",
+  "block": "pl-books",
+  "two": true,
+  "chapter": {
+   "en": "Sources",
+   "ru": "Источники"
+  },
+  "title": {
+   "en": "Sources",
+   "ru": "Источники"
+  },
+  "own": {
+   "tab": {
+    "en": "Sources",
+    "ru": "Источники"
+   },
+   "items": [
+    {
+     "book": {
+      "en": "Jayapatākā Swami Archives",
+      "ru": "Архив Джаяпатаки Свами"
+     },
+     "by": {
+      "en": "The archives department of H.H. Jayapatākā Svāmī Mahārāja",
+      "ru": "Отдел архивов Е.С. Джаяпатаки Свами Махараджа"
+     },
+     "text": {
+      "en": "The day-by-day timeline since 1949, lectures, addresses and the letters of Śrīla Prabhupāda.",
+      "ru": "Летопись по дням с 1949 года, лекции, обращения и письма Шрилы Прабхупады."
+     },
+     "ref": {
+      "en": "jayapatakaswamiarchives.net",
+      "ru": "jayapatakaswamiarchives.net"
+     },
+     "edition": "jps-archives"
+    },
+    {
+     "book": {
+      "en": "Letters of Śrīla Prabhupāda",
+      "ru": "Письма Шрилы Прабхупады"
+     },
+     "by": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "text": {
+      "en": "The letters to Jayapatākā Svāmī, 1968–1977.",
+      "ru": "Письма Джаяпатаке Свами, 1968–1977 годы."
+     },
+     "ref": {
+      "en": "Bhaktivedanta VedaBase",
+      "ru": "Bhaktivedanta VedaBase"
+     },
+     "edition": "sp-letters"
+    },
+    {
+     "book": {
+      "en": "Conversations and recordings of Śrīla Prabhupāda",
+      "ru": "Беседы и записи Шрилы Прабхупады"
+     },
+     "by": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "text": {
+      "en": "The initiation of 1968, the morning walk of 1976, the conversations of 1977.",
+      "ru": "Посвящение 1968 года, утренняя прогулка 1976 года, беседы 1977 года."
+     },
+     "ref": {
+      "en": "Bhaktivedanta VedaBase, transcripts",
+      "ru": "Bhaktivedanta VedaBase, расшифровки"
+     },
+     "edition": "sp-records"
+    },
+    {
+     "book": {
+      "en": "The official site of H.H. Jayapatākā Svāmī Mahārāja",
+      "ru": "Официальный сайт Е.С. Джаяпатаки Свами Махараджа"
+     },
+     "by": {
+      "en": "The office of H.H. Jayapatākā Svāmī Mahārāja",
+      "ru": "Канцелярия Е.С. Джаяпатаки Свами Махараджа"
+     },
+     "text": {
+      "en": "The biography, the instructions of Śrīla Prabhupāda, the letters to disciples.",
+      "ru": "Биография, наставления Шрилы Прабхупады, письма ученикам."
+     },
+     "ref": {
+      "en": "jayapatakaswami.com",
+      "ru": "jayapatakaswami.com"
+     },
+     "edition": "jps-site"
+    },
+    {
+     "book": {
+      "en": "ISKCON GBC resolutions",
+      "ru": "Постановления Джи-би-си ИСККОН"
+     },
+     "by": {
+      "en": "The Governing Body Commission of ISKCON",
+      "ru": "Руководящий совет ИСККОН"
+     },
+     "text": {
+      "en": "Offices and assignments year by year, 1977–2026.",
+      "ru": "Должности и поручения по годам, 1977–2026."
+     },
+     "ref": {
+      "en": "gbc.iskcon.org",
+      "ru": "gbc.iskcon.org"
+     },
+     "edition": "gbc-res"
+    },
+    {
+     "book": {
+      "en": "Temple of the Vedic Planetarium",
+      "ru": "Храм Ведического Планетария"
+     },
+     "by": {
+      "en": "The team of the temple",
+      "ru": "Команда храма"
+     },
+     "text": {
+      "en": "The progress of the construction and the part of Jayapatākā Svāmī Mahārāja.",
+      "ru": "Ход строительства и участие Джаяпатаки Свами Махараджа."
+     },
+     "ref": {
+      "en": "tovp.org",
+      "ru": "tovp.org"
+     },
+     "edition": "tovp-org"
+    }
+   ]
+  }
+ }
+]

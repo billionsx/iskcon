@@ -168,6 +168,15 @@
   "block": "details",
   "items": [
    {
+    "media": "devi-side",
+    "text": {
+     "en": "Prauḍhā Māyā Devī in profile, with a flower, today",
+     "ru": "Праудха Майя Деви в профиль, с цветком, сегодня",
+     "hi": "प्रौढ़ा माया देवी एक ओर से, पुष्प के साथ",
+     "bn": "প্রৌঢ়ামায়া দেবী পাশ থেকে, ফুলের সঙ্গে"
+    }
+   },
+   {
     "media": "devi-parrot",
     "text": {
      "en": "The parrot in the hand of Prauḍhā Māyā Devī today",
@@ -183,15 +192,6 @@
      "ru": "Рука и браслет Праудха Майи Деви сегодня",
      "hi": "प्रौढ़ा माया देवी का हाथ और कंगन",
      "bn": "প্রৌঢ়ামায়া দেবীর হাত ও কঙ্কণ"
-    }
-   },
-   {
-    "media": "devi-side",
-    "text": {
-     "en": "Prauḍhā Māyā Devī in profile, with a flower, today",
-     "ru": "Праудха Майя Деви в профиль, с цветком, сегодня",
-     "hi": "प्रौढ़ा माया देवी एक ओर से, पुष्प के साथ",
-     "bn": "প্রৌঢ়ামায়া দেবী পাশ থেকে, ফুলের সঙ্গে"
     }
    }
   ],
@@ -507,6 +507,13 @@
   "block": "details",
   "items": [
    {
+    "media": "devi-side",
+    "text": {
+     "en": "Prauḍhā Māyā Devī in profile, with a flower, today",
+     "ru": "Праудха Майя Деви в профиль, с цветком, сегодня"
+    }
+   },
+   {
     "media": "devi-parrot",
     "text": {
      "en": "The parrot in the hand of Prauḍhā Māyā Devī today",
@@ -518,13 +525,6 @@
     "text": {
      "en": "The hand and bracelet of Prauḍhā Māyā Devī today",
      "ru": "Рука и браслет Праудха Майи Деви сегодня"
-    }
-   },
-   {
-    "media": "devi-side",
-    "text": {
-     "en": "Prauḍhā Māyā Devī in profile, with a flower, today",
-     "ru": "Праудха Майя Деви в профиль, с цветком, сегодня"
     }
    }
   ],
