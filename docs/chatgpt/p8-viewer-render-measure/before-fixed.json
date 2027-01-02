@@ -1,0 +1,94 @@
+{
+  "profiles": [
+    {
+      "width": 820,
+      "lang": "ru",
+      "turns": 12,
+      "srcWrites": 72,
+      "hiddenWrites": 84,
+      "childChanges": 12,
+      "fullMidMotion": 12,
+      "stageSizes": [
+        "820x1060"
+      ],
+      "fixed400": {
+        "n": 37,
+        "over34": 33,
+        "p95": 317,
+        "max": 457
+      },
+      "intervals": 69,
+      "over34": 40,
+      "p95": 262,
+      "max": 662
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "turns": 12,
+      "srcWrites": 72,
+      "hiddenWrites": 84,
+      "childChanges": 12,
+      "fullMidMotion": 12,
+      "stageSizes": [
+        "820x1060"
+      ],
+      "fixed400": {
+        "n": 105,
+        "over34": 37,
+        "p95": 168,
+        "max": 507
+      },
+      "intervals": 130,
+      "over34": 42,
+      "p95": 168,
+      "max": 507
+    },
+    {
+      "width": 1440,
+      "lang": "ru",
+      "turns": 12,
+      "srcWrites": 72,
+      "hiddenWrites": 84,
+      "childChanges": 12,
+      "fullMidMotion": 12,
+      "stageSizes": [
+        "1280x780"
+      ],
+      "fixed400": {
+        "n": 90,
+        "over34": 44,
+        "p95": 162,
+        "max": 507
+      },
+      "intervals": 114,
+      "over34": 47,
+      "p95": 158,
+      "max": 507
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "turns": 12,
+      "srcWrites": 72,
+      "hiddenWrites": 84,
+      "childChanges": 12,
+      "fullMidMotion": 12,
+      "stageSizes": [
+        "1280x780"
+      ],
+      "fixed400": {
+        "n": 114,
+        "over34": 42,
+        "p95": 132,
+        "max": 389
+      },
+      "intervals": 129,
+      "over34": 45,
+      "p95": 132,
+      "max": 389
+    }
+  ],
+  "js": 0,
+  "external": 0
+}
