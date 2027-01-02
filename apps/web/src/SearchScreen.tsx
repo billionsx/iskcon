@@ -25,7 +25,6 @@ import { SearchField } from "./ui/ios";
 import { bookPath } from "./bookPath";
 import { canonicalCatalogWork } from "./books";
 import { canonicalSearchKey, searchSiteIndex, registeredPersonHit, type CatalogHit } from "./dhama/search/query";
-import { exactRegisteredPerson } from "./dhama/search/identity";
 
 type Person = { id: string; type: string | null; name_ru: string | null; name_iast: string | null };
 type Verse = { book: string; ref: string; work?: string; snippet: string; href: string };
@@ -372,10 +371,6 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
   useEffect(() => { setActiveKey(null); }, [query, filter]);
 
   const r = searching && resScope === query ? res ?? EMPTY : EMPTY;
-  const registeredName = useMemo(() => searching ? exactRegisteredPerson(query,lang) : undefined,[searching,query,lang]);
-  // The currently mounted application search has no site index. Exact registered aliases still deserve their actual landing.
-  const exactPerson = !site ? registeredName : undefined;
-  const peopleRows:Person[] = exactPerson ? [{id:exactPerson.id,type:"person",name_ru:exactPerson.name_ru,name_iast:exactPerson.name_iast},...r.personalities.filter(p=>!exactPerson.identityIds.includes(p.id))] : r.personalities;
   // Центры: заявленные (D1, богатые карточки /center) сверху, затем каталог
   // (/place/:id). Город/название — не идентичность, только ID или canonical href.
   const centresUnified = useMemo<PlaceHit[]>(() => {
@@ -408,10 +403,6 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
   const bookName = (b: CatalogBook) => lang === "en" ? b.iast || b.title : b.title;
   const goEntity = (id: string, type: string | null) => { recordRecent(query); onOpenEntity(id, type); };
   const goNav = (href: string) => { recordRecent(query); onNavigate(href); };
-  const goPerson = (p:Person) => {
-    if(exactPerson?.id===p.id){recordRecent(query);window.location.assign(exactPerson.href);}
-    else goEntity(p.id,p.type);
-  };
   // Город календаря: запоминаем выбор и открываем «Календарь» уже на этом городе.
   const goCity = (loc: LocCity) => {
     recordRecent(query);
@@ -454,8 +445,7 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
     };
     const entityHref=(p:Person)=>{const work=canonicalCatalogWork(p.id);return (p.type==="scripture"||work!==p.id)&&BOOKS[work]?bookPath(work):"/"+p.id;};
     const samePerson=(p:Person)=>{const h=registeredPersonHit(site.index,p.id)??byID.get("page:"+p.id);return h&&(h.kindId==="person"||h.kindId==="acharya")?h:undefined;};
-    // Exact registered person names outrank a coincidental exact reference; neither result is removed.
-    if(registeredName){const h=matched.find(x=>x.identityIds?.includes(registeredName.id));if(h)add(fromCatalog(h));}
+    // Exact hits stay at the top, even when local metadata also matches.
     if(r.exact)remote(r.exact.kind==="verse"?"verses":"chapters",(r.exact.kind==="verse"?"v:":"c:")+r.exact.href,r.exact.href,[r.exact.book,r.exact.ref||r.exact.title].filter(Boolean).join(" · "),r.exact.snippet,()=>goNav(r.exact!.href));
     for(const h of matched)add(fromCatalog(h));
     for(const p of r.personalities)remote("people","p:"+p.id,entityHref(p),personName(p),personIast(p),()=>goEntity(p.id,p.type),false,samePerson(p));
@@ -472,7 +462,7 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
       for(const h of rs)remote(g,({kirtans:"ki",cities:"ci",recipes:"rc",tools:"to"} as const)[g]+":"+h.id,h.nav.kind==="city"?"/calendar":h.nav.href,h.title,h.subtitle,()=>goStatic(h),h.nav.kind==="city");
   }
   const counts: Record<GroupKey, number> = {
-    people: peopleRows.length, books: bookHits.length + scriptRows.length, verses: r.verses.length,
+    people: r.personalities.length, books: bookHits.length + scriptRows.length, verses: r.verses.length,
     chapters: r.chapters.length, prayers: r.prayers.length, kirtans: kirtanHits.length,
     places: placeRows.length, centers: centresUnified.length, restaurants: restaurantsHits.length,
     cities: cityHits.length, recipes: recipeHits.length, tools: toolHits.length, pages: r.pages.length,
@@ -493,8 +483,6 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
   const verseKeys = hrefKeys("v", r.verses), chapterKeys = hrefKeys("c", r.chapters);
   const prayerKeys = hrefKeys("pr", r.prayers), pageKeys = hrefKeys("pg", r.pages);
   const openResult = (key: string, go: () => void) => {
-    // Native landing navigation may discard history.state on cold Back; the existing q URL contract retains the query.
-    if(exactPerson && key==="p:"+exactPerson.id){const url=new URL(location.href);url.searchParams.set("q",query);replaceUrl(url.pathname+url.search+url.hash,true);}
     const main = inputRef.current?.closest("main");
     const node = main && Array.from(main.querySelectorAll<HTMLElement>("[data-search-resume-key]")).find(x => x.dataset.searchResumeKey === key);
     // Историческое имя поля сохранено: прежние записи центров и городов по-прежнему читаются.
@@ -504,14 +492,13 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
 
   // Плоский список видимых результатов в порядке отображения — для навигации стрелками.
   const navItems: { id: string; label: string; go: () => void }[] = [];
-  if (!exactPerson && searching && r.exact && activeFilter === "all") navItems.push({ id: exactKey, label: [r.exact.book, r.exact.ref || r.exact.title].filter(Boolean).join(" · "), go: () => openResult(exactKey, () => goNav(r.exact!.href)) });
+  if (searching && r.exact && activeFilter === "all") navItems.push({ id: exactKey, label: [r.exact.book, r.exact.ref || r.exact.title].filter(Boolean).join(" · "), go: () => openResult(exactKey, () => goNav(r.exact!.href)) });
   const pushGroup = <T,>(k: GroupKey, rows: T[], idOf: (row: T, i: number) => string, goOf: (row: T) => void, labelOf: (row: T) => string) => {
     if (!show(k)) return;
     rows.slice(0, vis(k)).forEach((row, i) => { const key = idOf(row, i); navItems.push({ id: key, label: labelOf(row), go: () => openResult(key, () => goOf(row)) }); });
     if (activeFilter === "all" && counts[k] > PREVIEW) navItems.push({ id: "more:" + k, label: words.more + " · " + words.groups[k] + " · " + counts[k], go: () => setFilter(k) });
   };
-  pushGroup("people", peopleRows, (p) => "p:" + p.id, goPerson, personName);
-  if (exactPerson && searching && r.exact && activeFilter === "all") navItems.push({ id: exactKey, label: [r.exact.book, r.exact.ref || r.exact.title].filter(Boolean).join(" · "), go: () => openResult(exactKey, () => goNav(r.exact!.href)) });
+  pushGroup("people", r.personalities, (p) => "p:" + p.id, (p) => goEntity(p.id, p.type), personName);
   pushGroup("places", placeRows, (p) => "pl:" + p.id, (p) => goPlace(p), personName);
   const bookNav = [...bookHits.map(b => ({ id: "b:" + b.id, label: bookName(b), go: () => openBook(b) })), ...scriptRows.map(x => ({ id: "bs:" + x.id, label: personName(x), go: () => goEntity(x.id, "scripture") }))];
   pushGroup("books", bookNav, b => b.id, b => b.go(), b => b.label);
@@ -641,22 +628,19 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
 
         {site && searching && <ul className="site-search-results">{visibleSite.map(h=><li key={h.key}><a href={h.href} lang={h.language||undefined} data-search-resume-key={h.key} data-active={activeId===h.key?"true":undefined} onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();openResult(h.key,h.go);}}><span className="site-result-label" lang={lang}>{h.section??(lang==="ru"?"Раздел не установлен":"Section not assigned")} · {h.kind}</span><span className="site-result-title">{h.title}</span>{h.sub&&<span className="site-result-sub">{h.sub}</span>}</a></li>)}</ul>}
         {!site && <>
-        {!exactPerson && searching && r.exact && activeFilter === "all" && (
+        {searching && r.exact && activeFilter === "all" && (
           <ExactCard words={words} ex={r.exact} resumeKey={exactKey} active={activeId === exactKey} onTap={() => openResult(exactKey, () => goNav(r.exact!.href))} />
         )}
 
         {show("people") && (
           <Section title={words.groups.people} count={counts.people}>
-            {peopleRows.slice(0, vis("people")).map((p) => (
-              <Row key={"p" + p.id} resumeKey={"p:" + p.id} active={activeId === "p:" + p.id} ch="person" title={personName(p)} iast={personIast(p)} toks={toks} onTap={() => openResult("p:" + p.id, () => goPerson(p))} />
+            {r.personalities.slice(0, vis("people")).map((p) => (
+              <Row key={"p" + p.id} resumeKey={"p:" + p.id} active={activeId === "p:" + p.id} ch="person" title={personName(p)} iast={personIast(p)} toks={toks} onTap={() => openResult("p:" + p.id, () => goEntity(p.id, p.type))} />
             ))}
             {activeFilter === "all" && counts.people > PREVIEW && <MoreLink words={words} n={counts.people} active={activeId === "more:people"} onTap={() => setFilter("people")} />}
           </Section>
         )}
 
-        {exactPerson && searching && r.exact && activeFilter === "all" && (
-          <ExactCard words={words} ex={r.exact} resumeKey={exactKey} active={activeId === exactKey} onTap={() => openResult(exactKey, () => goNav(r.exact!.href))} />
-        )}
         {/* 27.12.2026: святые места — сразу после личностей: «говардхан» — это прежде всего холм, а не 30 стихов */}
         {show("places") && (
           <Section title={words.groups.places} count={counts.places}>

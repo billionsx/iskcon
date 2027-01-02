@@ -11,7 +11,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { KINDS, RELS, type Kind, type Rel } from "./model";
-import { collect, type Graph } from "./sources";
+import { collect, siteMedia, siteTexts, type Graph } from "./sources";
 import { core, index, near } from "./words";
 import { bucket, CHUNK, TEXTS, SHARDS, type Head } from "./shape";
 
@@ -45,7 +45,7 @@ export function pack(g: Graph, out: string): string[] {
     f.forEach((s, k) => { const w = s ? s.split(" ") : []; total += w.length; for (const v of w) say(v, k as 0 | 1 | 2, i); }); len[i] = Math.min(65535, total);
     if (x.kind !== "photo" && x.kind !== "event") for (const w of f[0].split(" ")) if (/^[a-z]{4,}$/.test(w)) vocab.add(w);
     const url = (u?: string) => (u && /^(\/|https:\/\/)/.test(u) ? u : 0), same = x.en === x.ru;
-    rows.push([x.key, x.type ?? 0, x.ru, same ? 0 : x.en, x.lineRu || 0, x.lineEn || 0, url(x.href), x.img?.startsWith("/") ? x.img : 0, x.date ?? 0, x.to ?? 0, x.lat ?? 0, x.lng ?? 0, (x.dhama ? 1 : 0) | (x.ruOnly ? 2 : 0) | (x.textRu || x.textEn ? 4 : 0), x.sure && x.sure !== "primary" && x.sure !== "witness" ? x.sure : 0, x.kind !== "photo" && x.kind !== "event" && x.names?.length ? [...new Set(x.names.filter(Boolean).map(core))].join("|") : 0]);
+    rows.push([x.key, x.type ?? 0, x.ru, same ? 0 : x.en, x.lineRu || 0, x.lineEn || 0, url(x.href), x.img?.startsWith("/") ? x.img : 0, x.date ?? 0, x.to ?? 0, x.lat ?? 0, x.lng ?? 0, (x.dhama ? 1 : 0) | (x.ruOnly ? 2 : 0) | (x.textRu || x.textEn ? 4 : 0), x.sure && x.sure !== "primary" && x.sure !== "witness" ? x.sure : 0, x.kind !== "photo" && x.kind !== "event" && x.names?.length ? [...new Set(x.names.filter(Boolean).map(core))].join("|") : 0, ...(x.file ? [x.file] : [])]);
     texts.push([cut(x.textRu ?? "", 8000), cut(x.textEn ?? "", 8000)]);
   });
   for (let i = 0; i < n; i += CHUNK) put(`n/${i / CHUNK}.json`, rows.slice(i, i + CHUNK)); for (let i = 0; i < n; i += TEXTS) put(`x/${i / TEXTS}.json`, texts.slice(i, i + TEXTS).map(([a, b]) => (a || b ? [a, b] : 0)));
@@ -57,12 +57,12 @@ export function pack(g: Graph, out: string): string[] {
 
   const sorted = edges.map((e) => [id.get(e.from)!, rels.indexOf(e.rel), id.get(e.to)!, e.note ?? "", e.sure === "disputed" ? 1 : 0] as const).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]), from = new Uint32Array(sorted.length), to = new Uint32Array(sorted.length), rel = new Uint8Array(sorted.length), notes: Record<number, string> = {};
   sorted.forEach((e, i) => { from[i] = e[0]; rel[i] = e[1]; to[i] = e[2]; if (e[3]) notes[i] = e[3]; });
-  const head: Head = { n, e: sorted.length, avg: len.reduce((a, b) => a + b, 0) / n, kinds, rels, notes }, h = Buffer.from(JSON.stringify(head)), pad = Buffer.alloc((4 - ((h.length + 4) % 4)) % 4, 32), size = Buffer.alloc(4); size.writeUInt32LE(h.length + pad.length);
+  const head: Head = { n, e: sorted.length, avg: len.reduce((a, b) => a + b, 0) / n, kinds, rels, notes, ru: delta(list.flatMap((x, i) => (/[А-Яа-яЁё]/.test(x.en) ? [i] : []))) }, h = Buffer.from(JSON.stringify(head)), pad = Buffer.alloc((4 - ((h.length + 4) % 4)) % 4, 32), size = Buffer.alloc(4); size.writeUInt32LE(h.length + pad.length);
   writeFileSync(join(dir, "core.bin"), Buffer.concat([size, h, pad, ...[date, from, to, len, kind, rank, rel].map((a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength))]));
   return [`find: ${n} сущностей, ${sorted.length} связей, ${vocab.size} имён`];
 }
 
 if ((import.meta as unknown as { main?: boolean }).main) {
-  const g = collect(join(import.meta.dirname, "../../..")), out = process.argv[2]; console.log(JSON.stringify(stats(g), null, 1)); console.log("не разобрано:", g.lost.length); if (process.argv.includes("--lost")) for (const [k, v] of g.lost) console.log(v, k);
+  const g = collect(join(import.meta.dirname, "../../..")), out = process.argv[2], seo = process.argv.find((x) => x.startsWith("--seo=")); if (seo) console.log("тексты презентации:", siteTexts(g, seo.slice(6))); console.log("кадры презентации:", siteMedia(g, join(import.meta.dirname, "../../.."))); console.log(JSON.stringify(stats(g), null, 1)); console.log("не разобрано:", g.lost.length); if (process.argv.includes("--lost")) for (const [k, v] of g.lost) console.log(v, k);
   if (process.argv.includes("--merged")) console.log(g.merged.join("\n")); if (out && !out.startsWith("--")) console.log(pack(g, out).join("\n"));
 }

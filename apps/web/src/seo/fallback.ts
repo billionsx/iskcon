@@ -5,6 +5,7 @@ import { ROOTS, canonicalPath } from "../routes";
 import { bookWork } from "../books";
 import { isHome, dhamaPage, DHAMA_SLUGS } from "../dhama/pages";
 import { ALL_LANGS, langAt, at } from "../dhama/langs";
+import { open } from "../dhama/closed";
 import { SEARCH_WORDS, isSearchPath, searchPath } from "../searchLocale";
 
 const roots = new Set<string>(ROOTS);
@@ -29,11 +30,11 @@ export function appScreen(path: string): boolean {
 /** Те же три вида адресов, что в apps/api/src/routes/content.ts, GET /resolve.
  * Отсутствие русского имени НЕ означает отсутствие самой записи. */
 export const LOOKUP = `SELECT
-  EXISTS(SELECT 1 FROM entities WHERE id = ?1 AND status = 'published') AS entity,
+  EXISTS(SELECT 1 FROM entities WHERE id = ?1 AND status = 'published' AND ${open("?1")}) AS entity,
   EXISTS(SELECT 1 FROM content_items WHERE slug = ?2 AND type IN ('article','personality','center')) AS content,
   EXISTS(SELECT 1 FROM prayers WHERE slug = ?2) AS prayer,
-  (SELECT value FROM entity_names WHERE entity_id = ?1 AND lang = 'ru' AND kind = 'canonical' LIMIT 1) AS name,
-  (SELECT summary FROM entity_profiles WHERE entity_id = ?1) AS summary`;
+  (SELECT value FROM entity_names WHERE entity_id = ?1 AND lang = 'ru' AND kind = 'canonical' AND ${open("?1")} LIMIT 1) AS name,
+  (SELECT summary FROM entity_profiles WHERE entity_id = ?1 AND ${open("?1")}) AS summary`;
 
 export interface Match { entity: number; content: number; prayer: number; name: string | null; summary: string | null }
 

@@ -4,8 +4,7 @@ import { at, isOpen, say } from "../langs";
 import { HEADS } from "../persons/heads";
 import { libSides, libBase, libraryAt } from "../../library/server";
 import { ACHARYAS, KINDS, WORKS, worksAt } from "../../library/acharya/works";
-import { type SearchLang, type CatalogHit } from "./query";
-import { personIdentity } from "./identity";
+import { type SearchLang, type CatalogHit, foldSearch } from "./query";
 export * from "./query";
 
 type Pair = readonly [string,string];
@@ -23,10 +22,12 @@ const titlePair = (p:Pair) => [p[0],p[1]];
 const pairValues=(p?:{en:string;ru:string})=>p?[p.en,p.ru]:[];
 /** Registered names/aliases are metadata for an existing page, not new spellings.
  * Only singleton library linkage is an unambiguous person ID; grouped pages keep their separate cards. */
-function identity(slug:string):{identityIds?:string[];identityTerms?:string[]}{
+function identity(slug:string){
   const h=HEADS.find(x=>x.slug===slug&&x.status==="live");
   if(!h)return {};
-  return personIdentity(h);
+  const identityIds=unique([h.id,h.slug,...h.aliases,...h.aliasesRu,...(h.library.length===1?h.library:[])]);
+  const identityTerms=unique([...identityIds,...pairValues(h.name),...pairValues(h.short)]);
+  return {identityIds,identityTerms};
 }
 /** Only classify an address if the already-registered identity says what it is. */
 export function siteSearchIndex(l:SearchLang): CatalogHit[] {

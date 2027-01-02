@@ -50,6 +50,7 @@ import { ldTag } from "./src/seo/dress";
 import { fillLibrary } from "./src/library/seo";
 import { pre, first, firstAt, shareOf, early, menuFirst, wordsAt, SLOT } from "./src/seo/pre";
 import { appScreen, LOOKUP, missingPage, type Match } from "./src/seo/fallback";
+import { open } from "./src/dhama/closed";
 import { sitemapAt } from "./src/seo/sitemap";
 import { fill as fillWork, workDescription, textHtml, worksAt, isSongPage, type Text as WorkText } from "./src/library/acharya/works";
 
@@ -2888,7 +2889,7 @@ export default {
         env.DB.prepare(`SELECT id, name, iast, tagline, deity, deity_entity_id, region, hero, accent, center_lat, center_lng, center_zoom, intro, facts FROM dhamas ORDER BY sort`).all<Record<string, unknown>>(),
         env.DB.prepare(`SELECT dhama_id, cluster_id, title, note FROM dhama_clusters ORDER BY dhama_id, sort`).all<Record<string, unknown>>(),
         env.DB.prepare(`SELECT id, dhama_id, cluster, name, iast, kind, lat, lng, blurb, about, lila, persons, maps, source, hero_image, gallery, sources_json FROM tirthas ORDER BY dhama_id, sort`).all<Record<string, unknown>>(),
-        env.DB.prepare(`SELECT tirtha_id, name, entity_id FROM tirtha_persons WHERE entity_id IS NOT NULL`).all<Record<string, unknown>>(),
+        env.DB.prepare(`SELECT tirtha_id, name, entity_id FROM tirtha_persons WHERE entity_id IS NOT NULL AND ${open("tirtha_persons.entity_id")}`).all<Record<string, unknown>>(),
       ]);
       // Точный резолв связанных личностей: tirtha_id → { имя → entity_id }. Подмешаем в
       // persons, чтобы чип открывал героя по id мгновенно (без фаззи-поиска по имени).
@@ -3143,13 +3144,13 @@ export default {
           env.DB.prepare(
             `SELECT s.slug, s.name,
                     (SELECT COUNT(*) FROM katha_tracks t WHERE t.speaker_slug = s.slug) AS n
-               FROM katha_speakers s WHERE s.entity_id = ?1`
+               FROM katha_speakers s WHERE s.entity_id = ?1 AND ${open("s.entity_id")}`
           ).bind(id).all<{ slug: string; name: string; n: number }>(),
           env.DB.prepare(
             `SELECT a.slug, a.name,
                     (SELECT COUNT(*) FROM kirtan_tracks k
                       WHERE k.artist_slug = a.slug AND k.broken = 0) AS n
-               FROM kirtan_artists a WHERE a.entity_id = ?1`
+               FROM kirtan_artists a WHERE a.entity_id = ?1 AND ${open("a.entity_id")}`
           ).bind(id).all<{ slug: string; name: string; n: number }>(),
         ]);
         const keep = (r: { n: number }) => r.n > 0;
@@ -3439,15 +3440,15 @@ export default {
     //   rel+relTo (id это from_id связи), rel+relFrom (id это to_id), ids, q, limit, offset
     if (url.pathname === "/api/entities") {
       const qp = url.searchParams;
-      const where: string[] = [];
+      const where: string[] = [open("e.id")];
       const binds: unknown[] = [];
       const type = qp.get("type"); if (type) { where.push("e.type = ?"); binds.push(type); }
       const tattva = qp.get("tattva"); if (tattva) { where.push("e.tattva = ?"); binds.push(tattva); }
       const dataset = qp.get("dataset"); if (dataset) { where.push("e.dataset = ?"); binds.push(dataset); }
       const category = qp.get("category"); if (category) { where.push("EXISTS (SELECT 1 FROM entity_categories ec WHERE ec.entity_id=e.id AND ec.category=?)"); binds.push(category); }
       const rel = qp.get("rel");
-      const relTo = qp.get("relTo"); if (rel && relTo) { where.push("e.id IN (SELECT from_id FROM entity_relations WHERE relation=? AND to_id=?)"); binds.push(rel, relTo); }
-      const relFrom = qp.get("relFrom"); if (rel && relFrom) { where.push("e.id IN (SELECT to_id FROM entity_relations WHERE relation=? AND from_id=?)"); binds.push(rel, relFrom); }
+      const relTo = qp.get("relTo"); if (rel && relTo) { where.push(`e.id IN (SELECT from_id FROM entity_relations WHERE relation=? AND to_id=? AND ${open("to_id")})`); binds.push(rel, relTo); }
+      const relFrom = qp.get("relFrom"); if (rel && relFrom) { where.push(`e.id IN (SELECT to_id FROM entity_relations WHERE relation=? AND from_id=? AND ${open("from_id")})`); binds.push(rel, relFrom); }
       const idsRaw = qp.get("ids");
       if (idsRaw) { const arr = idsRaw.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 100); if (arr.length) { where.push(`e.id IN (${arr.map(() => "?").join(",")})`); binds.push(...arr); } }
       const q = (qp.get("q") || "").trim();
@@ -3495,7 +3496,7 @@ export default {
       const raw = entM[1].toLowerCase();
       const id = ENTITY_ALIAS[raw] ?? raw;
       const entP = env.DB.prepare(
-        `SELECT id, type, tattva, dataset, note, source_ref FROM entities WHERE id = ?`,
+        `SELECT id, type, tattva, dataset, note, source_ref FROM entities WHERE id = ? AND ${open("entities.id")}`,
       ).bind(id).first<{ id: string; type: string; tattva: string | null; dataset: string | null; note: string | null; source_ref: string | null }>();
       // фото личности из перенесённого контента (там, где есть): по слагу или по каноническому русскому имени
       const IMG_ALIAS: Record<string, string> = { nrisimha: "narasimha", matsya: "matsia", "baladeva-vidyabhushana": "baladeva-vidiabhushana" };
@@ -3523,14 +3524,14 @@ export default {
            (SELECT value FROM entity_names n WHERE n.entity_id=r.to_id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
            (SELECT value FROM entity_names n WHERE n.entity_id=r.to_id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast
          FROM entity_relations r LEFT JOIN entities e ON e.id=r.to_id
-         WHERE r.from_id = ? ORDER BY r.relation`,
+         WHERE r.from_id = ? AND ${open("r.to_id")} ORDER BY r.relation`,
       ).bind(id).all<{ relation: string; id: string; type: string | null; name_ru: string | null; name_iast: string | null }>();
       const inP = env.DB.prepare(
         `SELECT r.relation, r.from_id AS id, e.type,
            (SELECT value FROM entity_names n WHERE n.entity_id=r.from_id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
            (SELECT value FROM entity_names n WHERE n.entity_id=r.from_id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast
          FROM entity_relations r LEFT JOIN entities e ON e.id=r.from_id
-         WHERE r.to_id = ? ORDER BY r.relation`,
+         WHERE r.to_id = ? AND ${open("r.from_id")} ORDER BY r.relation`,
       ).bind(id).all<{ relation: string; id: string; type: string | null; name_ru: string | null; name_iast: string | null }>();
       const linksP = env.DB.prepare(
         `SELECT kind, ref, title, subtitle FROM entity_links WHERE entity_id = ? ORDER BY kind, sort, ref`,
@@ -3661,7 +3662,7 @@ export default {
              (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast,
              (SELECT MIN(length(x.nv)) FROM search_index x WHERE x.kind='name' AND x.id=e.id AND instr(x.nv, ?1) > 0) AS best
            FROM entities e
-           WHERE e.type=?2 AND e.id IN (SELECT id FROM search_index WHERE kind='name' AND instr(nv, ?1) > 0)
+           WHERE e.type=?2 AND e.id IN (SELECT id FROM search_index WHERE kind='name' AND instr(nv, ?1) > 0) AND ${open("e.id")}
            ORDER BY e.id LIMIT 400`,
         ).bind(needle, etype).all<ERow>();
         const rank = (r: ERow): number[] => {

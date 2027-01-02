@@ -3,7 +3,7 @@
   const $ = (s) => document.querySelector(s), W = JSON.parse($("#words").textContent), U = W.u, ru = W.l === "ru", root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)");
   const q = $("#q"), clear = $("#clear"), bar = $("#bar"), tabs = $("#tabs"), filters = $("#filters"), found = $("#found"), say = $("#say"), out = $("#out"), start = $("#start"), win = $("#win"), winIn = $("#win-in"), pick = $("#pick"), pickIn = $("#pick-in");
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), num = (n) => (ru ? String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") : n.toLocaleString("en-US"));
-  const PAGE = ["q", "tab", "at", "who", "from", "to", "dhama", "work", "sort"], FILTER = ["at", "who", "from", "to", "dhama", "work"], KEY = /^[a-z]+:[\w.-]{1,110}$/;
+  const PAGE = ["q", "tab", "at", "who", "from", "to", "dhama", "work", "sort", "how"], FILTER = ["at", "who", "from", "to", "dhama", "work"], KEY = /^[a-z]+:[\w.-]{1,110}$/;
   /* эти находки открываются сразу: сама страница и есть то, что ищут; остальные показывают окно связей */
   const DIRECT = new Set(["book", "work", "song", "text", "audio", "video", "page", "recipe", "center"]);
 
@@ -19,7 +19,7 @@
     const t = new URLSearchParams({ ...p, l: W.l }); for (const [k, v] of [...t]) if (v === "") t.delete(k); const url = "/api/find" + path + "?" + t; let r = memory.get(url);
     if (!r) { r = fetch(url).then((x) => { if (!x.ok) throw new Error(String(x.status)); return x.json(); }); r.catch(() => memory.delete(url)); memory.set(url, r); if (memory.size > 80) memory.delete(memory.keys().next().value); } return r;
   };
-  const ask = (s, more) => { const p = {}; for (const k of ["q", "at", "who", "from", "to", "dhama", "sort"]) if (s[k]) p[k] = s[k]; if (s.tab) p.tab = s.tab; return load("", { ...p, ...more }); };
+  const ask = (s, more) => { const p = {}; for (const k of ["q", "at", "who", "from", "to", "dhama", "sort", "how"]) if (s[k]) p[k] = s[k]; if (s.tab) p.tab = s.tab; return load("", { ...p, ...more }); };
   const books = (s, skip) => (s.q && !["at", "who", "from", "to", "dhama"].some((k) => s[k]) && (!s.tab || s.tab === "verse") ? load("/books", { q: s.q, ...(s.work ? { work: s.work } : {}), ...(skip ? { skip } : {}) }) : Promise.resolve(null));
 
   /* ── находка ── */
@@ -45,16 +45,16 @@
   };
   const named = {};
   const drawFilters = (d, b) => {
-    if (d?.at) named[S.at] = d.at; if (d?.who) named[S.who] = d.who; if (b?.books) for (const [id, t] of b.books) named[id] = t;
+    if (d?.at) named[S.at] = d.at; if (d?.who) named[S.who] = d.who; if (d?.how) named[S.how] = d.how; if (b?.books) for (const [id, t] of b.books) named[id] = t;
     const chip = (k, label, value) => (value ? `<span class="chip on"><button type="button" data-pick="${k}">${esc(value)}</button><button type="button" data-drop="${k}" aria-label="${esc(U.drop + ": " + value)}">${W.icon.cross}</button></span>` : `<span class="chip"><button type="button" data-pick="${k}">${esc(label)}${W.icon.down}</button></span>`);
     const years = S.from || S.to ? (S.from === S.to ? S.from : [S.from, S.to].map((x) => x || "…").join("–")) : "";
-    filters.innerHTML = S.tab === "verse" ? chip("work", U.book, S.work && (named[S.work] || S.work)) : chip("at", U.place, S.at && (named[S.at] || "…")) + chip("who", U.person, S.who && (named[S.who] || "…")) + chip("years", U.years, years) + `<span class="chip${S.dhama ? " on" : ""}"><button type="button" data-dhama aria-pressed="${!!S.dhama}">${esc(U.dhama)}</button></span>` + (S.tab && S.q && S.tab !== "verse" ? `<span class="chip"><button type="button" data-sort>${esc(S.sort === "date" ? U.byDate : U.byName)}${W.icon.down}</button></span>` : "");
+    filters.innerHTML = S.tab === "verse" ? chip("work", U.book, S.work && (named[S.work] || S.work)) : chip("at", U.place, S.at && (named[S.at] || "…")) + chip("who", U.person, S.who && (named[S.who] || "…")) + (S.how && named[S.how] ? `<span class="chip on"><button type="button" data-drop="how">${esc(named[S.how])}</button><button type="button" data-drop="how" aria-label="${esc(U.drop + ": " + named[S.how])}">${W.icon.cross}</button></span>` : "") + chip("years", U.years, years) + `<span class="chip${S.dhama ? " on" : ""}"><button type="button" data-dhama aria-pressed="${!!S.dhama}">${esc(U.dhama)}</button></span>` + (S.tab && S.q && S.tab !== "verse" ? `<span class="chip"><button type="button" data-sort>${esc(S.sort === "date" ? U.byDate : U.byName)}${W.icon.down}</button></span>` : "");
   };
 
   /* ── находки ── */
   let last = null, lastBooks = null;
   const best = (h) => `<article class="best" data-best="${esc(h.k)}"><a class="best-go" href="${h.href && DIRECT.has(h.kind) ? esc(h.href) : "#" + esc(h.k)}">${h.img ? `<img src="${esc(h.img)}" alt="">` : ""}<span class="tx"><i>${esc(W.kinds[h.kind])}</i><b>${esc(h.t)}</b></span>${h.s ? `<span>${esc(h.s)}</span>` : ""}</a><ul class="links"></ul></article>`;
-  const filterLink = (k, kind, g) => urlOf({ [kind === "place" ? "at" : "who"]: k, tab: g.tab });
+  const filterLink = (k, kind, g) => urlOf({ [kind === "place" ? "at" : "who"]: k, tab: g.tab, how: g.how });
   const ties = async (h) => { const at = out.querySelector(".best .links"); try { const c = await load("/card", { k: h.k }); if (!at?.isConnected || c.missing) return; at.innerHTML = c.groups.filter((g) => g.tab && g.n > 1).sort((a, b) => b.n - a.n).slice(0, 7).map((g) => `<li><a href="${esc(filterLink(h.k, h.kind, g))}">${esc(g.t)} <span>${num(g.n)}</span></a></li>`).join("") + `<li><a href="#${esc(h.k)}">${esc(U.ties)}</a></li>`; } catch { /* карточка остаётся без ссылок */ } };
   const section = (tab, n, hits, skipFirst) => { const v = skipFirst ? hits.slice(1) : hits; return v.length ? `<section data-s="${tab}"><header><h2>${esc(nameOf(tab))}</h2>${n > hits.length ? `<a href="${esc(urlOf({ ...S, tab, sort: "" }))}">${esc(U.seeAll)} ${num(n)}</a>` : ""}</header>${list(tab, v)}</section>` : ""; };
   const nothing = () => `<div class="none"><h2>${esc(FILTER.some((k) => S[k]) ? U.noneFilters : U.none)}</h2>${FILTER.some((k) => S[k]) ? `<a class="pill" href="${esc(urlOf({ q: S.q, tab: S.tab }))}">${esc(U.dropAll)}</a>` : ""}</div>`;
@@ -91,7 +91,7 @@
 
   /* ── переходы внутри поиска ── */
   const note = () => { try { history.replaceState({ ...history.state, y: scrollY, have: out.querySelectorAll(".rows > li, .shots > li").length }, ""); } catch { /* память закрыта */ } };
-  const go = (s, how) => { S = {}; for (const k of PAGE) if (s[k]) S[k] = String(s[k]); if (how !== "replace") note(); history[how === "replace" ? "replaceState" : "pushState"]({}, "", urlOf(S)); run(how === "replace" ? undefined : 0); };
+  const go = (s, how) => { if (!s.who && !s.at) s = { ...s, how: "" }; S = {}; for (const k of PAGE) if (s[k]) S[k] = String(s[k]); if (how !== "replace") note(); history[how === "replace" ? "replaceState" : "pushState"]({}, "", urlOf(S)); run(how === "replace" ? undefined : 0); };
   let typing = 0, fresh = true;
   q.addEventListener("input", () => { clear.hidden = !q.value; clearTimeout(typing); typing = setTimeout(() => { const v = q.value.trim(); if (v === (S.q ?? "")) return; const first = fresh; fresh = false; go({ ...S, q: v }, first ? "push" : "replace"); }, 140); });
   q.addEventListener("blur", () => { fresh = true; });
@@ -106,7 +106,8 @@
     const map = c.lat ? `${c.lat},${c.lng}` : "", text = (c.text ?? "").split("\n").filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("");
     const acts = (c.href ? `<a class="pill" href="${esc(c.href)}">${esc(openWord(c))}</a>` : "") + (map ? `<a class="out" href="https://www.google.com/maps/search/?api=1&query=${map}" target="_blank" rel="noopener noreferrer">${esc(U.google)}</a><a class="out" href="https://maps.apple.com/?ll=${map}&q=${encodeURIComponent(c.t)}" target="_blank" rel="noopener noreferrer">${esc(U.apple)}</a>` : "");
     const group = (g) => { const all = g.tab ? filterLink(c.k, c.kind, g) : "", most = g.kind === "photo" ? 18 : 4, v = g.hits.slice(0, most); return `<section><header><h3>${esc(g.t)}</h3>${g.n > v.length && all ? `<a href="${esc(all)}">${esc(U.seeAll)} ${num(g.n)}</a>` : ""}</header>${g.kind === "photo" ? `<ul class="strip">${v.map(shot).join("")}</ul>` : `<ul class="rows">${v.map((h) => row(h)).join("")}</ul>${g.hits.length > v.length && !all ? `<details><summary>${esc(U.more)}</summary><ul class="rows">${g.hits.slice(most).map((h) => row(h)).join("")}</ul></details>` : ""}`}</section>`; };
-    return `${c.img ? `<img class="${c.kind === "photo" ? "photo" : "face"}" src="${esc(big(c.img))}" alt="${c.kind === "photo" ? esc(c.t) : ""}">` : ""}<p class="kind">${esc(c.kindName)}${c.dhama ? ` · ${esc(U.dhama)}` : ""}</p><h2 id="win-name">${esc(c.t)}</h2>${c.s ? `<p class="line">${esc(c.s)}</p>` : ""}${text ? `<div class="text">${text}</div><button type="button" class="read" hidden>${esc(U.read)}</button>` : ""}${acts ? `<div class="acts">${acts}</div>` : ""}${c.groups.map(group).join("")}`;
+    const play = c.file && c.kind === "video" ? `<video class="photo" controls playsinline preload="metadata"${c.img ? ` poster="${esc(c.img)}"` : ""} src="${esc(c.file)}"></video>` : c.file && c.kind === "audio" ? `<audio controls preload="none" src="${esc(c.file)}"></audio>` : "";
+    return `${play || (c.img ? `<img class="${c.kind === "photo" ? "photo" : "face"}" src="${esc(c.file || big(c.img))}" alt="${c.kind === "photo" ? esc(c.t) : ""}">` : "")}<p class="kind">${esc(c.kindName)}${c.dhama ? ` · ${esc(U.dhama)}` : ""}</p><h2 id="win-name">${esc(c.t)}</h2>${c.s ? `<p class="line">${esc(c.s)}</p>` : ""}${text ? `<div class="text">${text}</div><button type="button" class="read" hidden>${esc(U.read)}</button>` : ""}${acts ? `<div class="acts">${acts}</div>` : ""}${c.groups.map(group).join("")}`;
   };
   let shown = "", opener = null;
   const place = async () => {
@@ -133,7 +134,7 @@
     else {
       const at = kind === "at", first = (at ? last?.places : last?.people) ?? []; pickIn.innerHTML = head(at ? U.place : U.person) + `<label class="find">${W.icon.lens}<input type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${esc(at ? U.findPlace : U.findPerson)}" aria-label="${esc(at ? U.findPlace : U.findPerson)}"></label><div>${options(first)}</div>`; const box = pickIn.lastElementChild, f = pickIn.querySelector("input"); let t = 0, n = 0;
       f.oninput = () => { clearTimeout(t); t = setTimeout(async () => { const my = ++n, v = f.value.trim(); if (!v) { box.innerHTML = options(first); return; } try { const d = await load("", { q: v, tab: at ? "place" : "person" }); if (my === n) box.innerHTML = d.hits?.length ? options(d.hits.map((h) => [h.k, h.t, 0])) : `<p class="sub">${esc(U.none)}</p>`; } catch { /* прежний список остаётся */ } }, 140); };
-      pickIn.onclick = (e) => { const b = e.target.closest("[data-k]"); if (!b) return; named[b.dataset.k] = b.firstElementChild.textContent; set({ [kind]: b.dataset.k }); };
+      pickIn.onclick = (e) => { const b = e.target.closest("[data-k]"); if (!b) return; named[b.dataset.k] = b.firstElementChild.textContent; set({ [kind]: b.dataset.k, how: "" }); };
     }
     pick.showModal(); pick.scrollTop = 0;
   };

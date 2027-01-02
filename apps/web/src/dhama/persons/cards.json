@@ -7,7 +7,7 @@
    "set": "/media/persona/praudha-maya/devi-close-640.webp 640w, /media/persona/praudha-maya/devi-close-960.webp 960w, /media/persona/praudha-maya/devi-close-1440.webp 1440w",
    "ar": [
     1440,
-    1545
+    1500
    ],
    "at": "62% 92%"
   },
@@ -167,6 +167,46 @@
   "line": {
    "en": "Governor of King Pratāparudra and a most intimate friend of Gaurāṅga Mahāprabhu. For ten nights Gaurāṅga Mahāprabhu listened to Śrīla Rāmānanda Rāya on the bank of the Godāvarī.",
    "ru": "Наместник царя Пратапарудры и очень близкий друг Гауранги Махапрабху. Десять ночей Гауранга Махапрабху слушал Шрилу Рамананду Рая на берегу Годавари."
+  }
+ },
+ {
+  "slug": "jayapataka-swami-maharaja",
+  "id": "jayapataka-swami",
+  "photo": {
+   "src": "/media/persona/jayapataka-swami/hero-960.webp",
+   "set": "/media/persona/jayapataka-swami/hero-640.webp 640w, /media/persona/jayapataka-swami/hero-960.webp 960w, /media/persona/jayapataka-swami/hero-1080.webp 1080w",
+   "ar": [
+    1080,
+    1080
+   ]
+  },
+  "alt": {
+   "en": "Jayapatākā Svāmī Mahārāja smiling, Māyāpur",
+   "ru": "Джаяпатака Свами Махарадж улыбается, Маяпур"
+  },
+  "line": {
+   "en": "More than fifty years of building the world headquarters in Māyāpur entrusted by Śrīla Prabhupāda.",
+   "ru": "Более пятидесяти лет строит в Маяпуре мировой центр, который поручил Шрила Прабхупада."
+  }
+ },
+ {
+  "slug": "tovp",
+  "id": "tovp",
+  "photo": {
+   "src": "/media/persona/tovp/hero-960.webp",
+   "set": "/media/persona/tovp/hero-640.webp 640w, /media/persona/tovp/hero-960.webp 960w, /media/persona/tovp/hero-1440.webp 1440w, /media/persona/tovp/hero-1920.webp 1920w",
+   "ar": [
+    1920,
+    2401
+   ]
+  },
+  "alt": {
+   "en": "The main dome of the Temple of the Vedic Planetarium: blue tile, golden ribs, the kalaśa, the cakra and the flag",
+   "ru": "Главный купол Храма Ведического Планетария: голубая плитка, золотые рёбра, калаш, чакра и флаг"
+  },
+  "line": {
+   "en": "The main temple of ISKCON on the bank of the Gaṅgā. Beneath its dome will hang a model of the universe according to Śrīmad-Bhāgavatam.",
+   "ru": "Главный храм ИСККОН на берегу Ганги. Под его куполом встанет модель вселенной по «Шримад-Бхагаватам»."
   }
  }
 ]

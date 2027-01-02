@@ -55,7 +55,7 @@ for (const [from, html] of pages) {
   const mine = tongueOf(from), out = new Set(); roads.set(from, out);
   for (const { href, tongue } of linksOf(html)) {
     if (!href || /^(https?:|mailto:|tel:)/.test(href)) { const m = /^https?:\/\/(?:www\.)?mahabhava\.com(\/[^"]*)?$/.exec(href); if (m) bad.push(`${from}: ссылка на свой же сайт с полным адресом: ${href}`); if (!href) bad.push(`${from}: ссылка без адреса`); continue; }
-    const [p0, hash = ""] = href.split("#"), to = p0.replace(/(\/search)\?.*$/, "$1") || from; if (/^\/(media|gauranga-book)\/.*\.(epub|pdf|jpg|webp|mp4)$/.test(to)) continue;
+    const [p0, hash = ""] = href.split("#"), to = p0.replace(/\?.*$/, "") || from; if (/^\/(media|gauranga-book)\/.*\.(epub|pdf|jpg|webp|mp4)$/.test(to)) continue;
     if (!pages.has(to) && !hash && shelfBook(to)) { if (tongueOf(to) !== mine && !elsewhere(mine, to)) bad.push(`${from}: ссылка меняет язык: ${href}`); continue; }
     if (!pages.has(to)) { const hit = personaAt(to); if (hit?.kind !== "page") bad.push(`${from}: ссылка в никуда: ${href}`); continue; }
     if (hash && !spot(to, hash)) bad.push(`${from}: на странице ${to} нет места #${hash}`);

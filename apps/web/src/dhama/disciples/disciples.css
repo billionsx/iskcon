@@ -131,9 +131,12 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 }
 
 /* Initiation stages use the same native-looking segmented control and existing surface. */
-#step-filter { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; }
-#step-filter label { flex: 1 1 auto; }
-#step-filter span { min-width: 44px; min-height: 44px; height: auto; padding: 0 var(--sp-3); text-align: center; }
+#step-filter { display: flex; width: fit-content; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; }
+#step-filter label { flex: 1 0 auto; }
+#step-filter span { min-width: 44px; min-height: 44px; height: auto; padding: 0 var(--sp-2); text-align: center; white-space: nowrap; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); border-radius: 980px; }
+#step-filter input:focus-visible + span, #step-filter[data-keyboard] input:focus + span { outline-offset: -2px; }
+#dhama-filter { display: flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; margin-top: var(--sp-3); padding: 0 var(--sp-4); border-radius: 980px; border: 1px solid var(--d-ink-2); color: var(--d-ink); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); text-align: center; }
+#dhama-filter[aria-pressed="true"] { background: var(--d-pick); color: var(--d-pick-ink); border-color: var(--d-pick); }
 #who h3 { margin-top: var(--sp-6); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 #who dl.steps { margin-top: var(--sp-3); }
 #who .steps dt { color: var(--d-ink); font-weight: 600; }
@@ -173,5 +176,20 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 .dhama-mark, .card-context-note { display: block; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 a.dhama-mark { display: flex; align-items: center; min-height: 44px; text-decoration: underline; }
 
-/* Five segments wrap on iPhone; use the standard small-card corner for the outer group. */
-@media (max-width: 734px) { #step-filter { border-radius: 18px; } }
+
+
+/* Direct catalogue entry: keep the browse controls available without making their chart the first screen. */
+.hero { padding-top: var(--sp-8); }
+#words .founder { margin: var(--section) auto 0; padding: 0 var(--side); text-align: center; }
+#ask { margin-top: var(--sp-6); }
+#years { padding-top: var(--sp-6); }
+.total { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+#step-filter { margin-top: var(--sp-3); }
+#browse { margin-top: var(--sp-3); }
+#browse-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 44px; cursor: pointer; color: var(--d-ink); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+#browse-toggle::-webkit-details-marker { display: none; }
+#browse-toggle::before { content: ""; display: block; flex: none; width: var(--sp-2); height: var(--sp-2); border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); }
+#browse[open] #browse-toggle::before { transform: rotate(45deg); }
+#browse-toggle > span:first-of-type { flex: 1; }
+#browse-current { color: var(--d-ink-2); overflow-wrap: anywhere; }
+#list { padding-top: var(--sp-6); }

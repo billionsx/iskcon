@@ -18,15 +18,15 @@ export type Event = {
   tithi: null; source: Source[]; page: string; dayEligible: boolean;
   step?: 1 | 2 | 3; count?: number; members?: Member[]; sourceEntries?: number; conflict?: string; context?: Words[];
 };
-type Fact = [number, string, string, string?, string?];
-type LifeDay = { d: string; to?: string; a?: 1; e?: Fact[]; r?: Fact[]; l?: number; i?: number; w?: [string, string] };
+type Fact = [number, string, string, (string | null)?, (string | null)?, string?];
+type LifeDay = { d: string; to?: string; a?: 1; e?: Fact[]; r?: Fact[]; l?: number; i?: number; w?: [string, string]; ids?: {l?:string; i?:string} };
 type More = { id: string; dhama?: string; day?: 1; q?: 1; l?: string; s2?: [string, string]; s3?: [string, string, string, string]; e?: Record<string, {u: string[]; p?: number}> };
 type Disciple = [string, string, string, string, number, More];
 type Disciples = { places: [string, string, string, string][]; people: Disciple[] };
 type Places = Record<string, { name: Words; where: Words }>;
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 24);
 const read = <T,>(file: string): T => JSON.parse(readFileSync(file, "utf8"));
-const pair = (ru?: string, en?: string): Words | null => ru && en ? { ru, en } : null;
+const pair = (ru?: string | null, en?: string | null): Words | null => ru && en ? { ru, en } : null;
 const pairKey = (p: Words) => JSON.stringify([p.ru.trim().normalize("NFC"), p.en.trim().normalize("NFC")]);
 const datePrecision = (s: string): Precision | null => {
   if (!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(s)) return null;
@@ -139,18 +139,28 @@ export function compile(life: Readonly<Record<string,LifeDay[]>>, disciples: Dis
     event.members!.sort((a,b)=>a.id.localeCompare(b.id));event.count=event.members!.length;
     event.who=[...new Set(event.who)].sort();event.source.sort((a,b)=>a.reference.localeCompare(b.reference));put(event);
   }
+  // The persistent source number stays unchanged on text/date/place edits.
+  // Legacy hash is only a migration-compatible fallback for older input fixtures.
+  const sourceIds=new Set<string>();
+  const lifeId=(id:string|undefined,legacy:unknown)=>{
+    if(id!==undefined&&!/^lf-[a-f0-9]{24}$/.test(id))throw Error("Invalid permanent life fact ID");
+    const value="ev-life-"+(id?id.slice(3):hash(legacy));
+    if(sourceIds.has(value))throw Error("Duplicate permanent life fact ID: "+value);
+    sourceIds.add(value);return value;
+  };
   const firstReviewedGroup=events.find(e=>e.kind==="initiation" && e.iso==="1966-09-09" && e.step===1 && e.place==="place-new-york" && e.count===11 && !e.conflict && !e.uncertainPlace);
   for (const [year,rows] of Object.entries(life).sort()) {
     for (const row of rows) {
       if(row.d.slice(0,4)!==year)throw Error("Life row outside its source year: "+row.d);
       stats.lifeRows++; if(row.d.length===10)stats.lifeDayStrings++;
+      if(row.ids && (Object.keys(row.ids).some(k=>k!=="l"&&k!=="i") || (row.ids.l!==undefined&&!row.l) || (row.ids.i!==undefined&&!row.i)))throw Error("Invalid aggregate IDs");
       const d=civil(row.d,row.to,row.a===1?true:undefined);
       if(d.dayEligible)stats.lifeExactRows++;
       const page=lifePage(year);
       const group=firstReviewedGroup;
       const fact=(f:Fact,kind:"life"|"recording")=>{
         const rawPlace=pair(f[3],f[4]),place=resolve(rawPlace);
-        const id="ev-life-"+hash([row.d,row.to??null,!!row.a,kind,f[1],f[2],rawPlace]);
+        const id=lifeId(f[5],[row.d,row.to??null,!!row.a,kind,f[1],f[2],rawPlace]);
         const source:Source={evidence:"published-life",reference:LIFE+"/"+year+".json:"+id,page};
         // Exact reviewed same event: life narrative says 11 people and registry has 11 at same city/day/step.
         if(group && row.d==="1966-09-09" && d.dayEligible && kind==="life" && place==="place-new-york" &&
@@ -173,7 +183,7 @@ export function compile(life: Readonly<Record<string,LifeDay[]>>, disciples: Dis
         if(!Number.isInteger(count)||count<1)throw Error("Invalid public aggregate count");
         const rawPlace=pair(row.w?.[0],row.w?.[1]); // day context, not evidence for each letter/ceremony
         const kind=k==="l"?"letter-summary":"initiation-summary";
-        const id="ev-life-"+hash([row.d,row.to??null,!!row.a,kind,rawPlace]);
+        const id=lifeId(row.ids?.[k],[row.d,row.to??null,!!row.a,kind,rawPlace]);
         const source:Source={evidence:"published-life",reference:LIFE+"/"+year+".json:"+id,page};
         if(k==="l"){stats.lifeLetterSummaries++;stats.lifeLetterEntries+=count;}
         else {stats.lifeInitiationSummaries++;stats.lifeInitiationEntries+=count;}
@@ -200,7 +210,13 @@ export function compile(life: Readonly<Record<string,LifeDay[]>>, disciples: Dis
 }
 export function loadPublicSource(root:string) {
   const folder=join(root,"persons/content/prabhupada/life"),life:Record<string,LifeDay[]>={};
-  for(const file of readdirSync(folder).sort()) if(/^\d{4}\.json$/.test(file))life[file.slice(0,4)]=read<LifeDay[]>(join(folder,file));
+  for(const file of readdirSync(folder).sort()) if(/^\d{4}\.json$/.test(file)){
+    const rows=read<LifeDay[]>(join(folder,file));
+    for(const row of rows){
+      if([...(row.e??[]),...(row.r??[])].some(f=>f.length!==6||!f[5])||(row.l&&!row.ids?.l)||(row.i&&!row.ids?.i))throw Error("Public chronology missing permanent IDs: "+file);
+    }
+    life[file.slice(0,4)]=rows;
+  }
   return compile(life,read<Disciples>(join(root,"disciples/disciples.json")),read<Places>(join(root,"persons/places.json")));
 }
 export function eventFiles(root:string): [string,string][] {
@@ -217,4 +233,3 @@ export function eventFiles(root:string): [string,string][] {
   }
   return out;
 }
-

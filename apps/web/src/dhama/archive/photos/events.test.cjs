@@ -20,7 +20,7 @@ try{for(let w of [390,820,1440])for(let lang of ['ru','en']){
  const c=await b.newContext({viewport:{width:w,height:w===390?844:w===820?1180:900},reducedMotion:'reduce',serviceWorkers:'block'}),p=await c.newPage(),errs=[],external=[];
  p.setDefaultTimeout(6000);p.on('pageerror',e=>errs.push(e.message));await p.route('**/*',r=>{if(!r.request().url().startsWith(origin+'/')){external.push(r.request().url());return r.abort()}return r.continue()});
  const route=(lang==='ru'?'/ru':'')+'/srila-prabhupada/photos',input=p.locator('[name=q]'),context=p.locator('.ph-journal-context'),evidence=p.locator('.ph-journal-source'),history=p.locator('.ph-event-source');
- await p.goto(origin+route);await p.waitForFunction(()=>document.querySelector('.ph-grid article[data-film-id] img')?.naturalWidth>0);
+ await p.goto(origin+route+"?view=photos");await p.waitForFunction(()=>document.querySelector('.ph-grid article[data-film-id] img')?.naturalWidth>0);
  const q=async(term,n)=>{await input.fill(term);await p.waitForFunction(n=>document.querySelector('#ph-count').textContent.startsWith(n+' '),countText(n));};
  await q('Deity installation',5);await q('Установка Божеств',5);
  for(const term of ['Kumbha Mela','Кумбха-мела']){

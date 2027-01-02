@@ -1,0 +1,33 @@
+{
+ "id": "tovp",
+ "status": "live",
+ "slug": "tovp",
+ "aliases": [
+  "temple-of-the-vedic-planetarium",
+  "vedic-planetarium",
+  "adbhuta-mandira",
+  "mayapur-candrodaya-mandir"
+ ],
+ "aliasesRu": [
+  "Храм-Ведического-Планетария",
+  "Ведический-Планетарий"
+ ],
+ "library": [],
+ "name": {
+  "en": "Temple of the Vedic Planetarium",
+  "ru": "Храм Ведического Планетария"
+ },
+ "short": {
+  "en": "Vedic Planetarium",
+  "ru": "Храм Ведического Планетария"
+ },
+ "title": {
+  "en": "Temple of the Vedic Planetarium in Māyāpur (TOVP). Mahābhāva Dhāma",
+  "ru": "Храм Ведического Планетария в Маяпуре (TOVP). Махабхава Дхама"
+ },
+ "description": {
+  "en": "The prediction of Nityānanda Prabhu, the will of Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, the words of Śrīla Prabhupāda, the whole chronology since 1971, dimensions, photographs and the opening date of the TOVP.",
+  "ru": "Предсказание Нитьянанды Прабху, желания Шрилы Бхактивиноды Тхакура и Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, слова Шрилы Прабхупады, вся хронология строительства с 1971 года, размеры, фотографии и дата открытия TOVP."
+ },
+ "share": "hero"
+}

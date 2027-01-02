@@ -8,7 +8,9 @@ import bhaktisiddhanta from "./content/bhaktisiddhanta/record.json";
 import prabhupada from "./content/prabhupada/record.json";
 import jagannathaDasaBabaji from "./content/jagannatha-dasa-babaji/record.json";
 import gaurakishoraDasaBabaji from "./content/gaurakishora-dasa-babaji/record.json";
+import jayapatakaSwami from "./content/jayapataka-swami/record.json";
 import ramanandaRaya from "./content/ramananda-raya/record.json";
+import tovp from "./content/tovp/record.json";
 
 export type { Lang } from "../langs";
 import type { Lang } from "../langs";
@@ -28,4 +30,4 @@ export interface Head {
   library: string[];
   name: Words; short: Words; title: Words; description: Words; share: string;
 }
-export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, jagannathaDasaBabaji as Head, gaurakishoraDasaBabaji as Head, prabhupada as Head, ramanandaRaya as unknown as Head];
+export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, jagannathaDasaBabaji as Head, gaurakishoraDasaBabaji as Head, prabhupada as Head, ramanandaRaya as unknown as Head, jayapatakaSwami as unknown as Head, tovp as unknown as Head];

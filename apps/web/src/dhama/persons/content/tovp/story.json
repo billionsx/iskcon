@@ -1,0 +1,1809 @@
+[
+ {
+  "id": "top",
+  "block": "pl-tv-hero",
+  "chapter": {
+   "en": "Śrīdhāma Māyāpur",
+   "ru": "Шридхама Маяпур"
+  },
+  "title": {
+   "en": "Temple of the\nVedic Planetarium",
+   "ru": "Храм Ведического\nПланетария"
+  },
+  "text": {
+   "en": "The main temple of ISKCON on the bank of the Gaṅgā. Beneath its dome will hang a model of the universe according to Śrīmad-Bhāgavatam.",
+   "ru": "Главный храм ИСККОН на берегу Ганги. Под его куполом встанет модель вселенной по «Шримад-Бхагаватам»."
+  },
+  "media": "hero",
+  "own": {
+   "go": {
+    "en": "Explore the temple",
+    "ru": "Осмотреть храм"
+   },
+   "to": "#look"
+  }
+ },
+ {
+  "id": "tabs",
+  "block": "pl-tabs"
+ },
+ {
+  "id": "look",
+  "block": "pl-tv-look",
+  "chapter": {
+   "en": "The temple up close",
+   "ru": "Храм со всех сторон"
+  },
+  "title": {
+   "en": "Three domes, three cakras, eight chatri towers",
+   "ru": "Три купола, три чакры, восемь башен чатри"
+  },
+  "media": "look",
+  "pics": [
+   "near-chakra",
+   "near-kalash",
+   "near-dome",
+   "near-chatri",
+   "near-east",
+   "near-west",
+   "near-door"
+  ],
+  "own": {
+   "tab": {
+    "en": "The temple",
+    "ru": "Храм"
+   },
+   "parts": [
+    {
+     "id": "chakra",
+     "name": {
+      "en": "The main cakra",
+      "ru": "Главная чакра"
+     },
+     "text": {
+      "en": "6.3 metres across, stainless steel with a golden finish. It was raised onto the dome on 7 February 2018.",
+      "ru": "6,3 метра в поперечнике, нержавеющая сталь золотого цвета. На купол её подняли 7 февраля 2018 года."
+     },
+     "ref": {
+      "en": "ISKCON News · 11 February 2018",
+      "ru": "ISKCON News · 11 февраля 2018 года"
+     },
+     "url": "https://iskcondesiretree.com/profiles/blogs/final-two-chakras-installed-atop-tovp-in-grand-ceremony",
+     "media": "near-chakra"
+    },
+    {
+     "id": "kalash",
+     "name": {
+      "en": "The kalaśa",
+      "ru": "Калаш"
+     },
+     "text": {
+      "en": "23 metres high and 19 metres wide at the base. Its parts were made in Russia.",
+      "ru": "23 метра в высоту и 19 метров в ширину у основания. Детали сделали в России."
+     },
+     "ref": {
+      "en": "TOVP · 2 August 2016",
+      "ru": "TOVP · 2 августа 2016 года"
+     },
+     "url": "https://tovp.org/construction/tovp-kalashes/",
+     "media": "near-kalash"
+    },
+    {
+     "id": "dome",
+     "name": {
+      "en": "The main dome",
+      "ru": "Главный купол"
+     },
+     "text": {
+      "en": "54 metres across and 35 metres high. A steel frame of nine rings, clad in blue tile with golden ribs and stars.",
+      "ru": "54 метра в поперечнике и 35 метров в высоту. Стальной каркас из девяти колец, снаружи голубая плитка, золотые рёбра и звёзды."
+     },
+     "ref": {
+      "en": "TOVP · 11 October 2012 and 27 April 2015",
+      "ru": "TOVP · 11 октября 2012 года и 27 апреля 2015 года"
+     },
+     "url": "https://tovp.org/construction/main-dome-update/",
+     "media": "near-dome"
+    },
+    {
+     "id": "chatri",
+     "name": {
+      "en": "The chatri towers",
+      "ru": "Башни чатри"
+     },
+     "text": {
+      "en": "Four towers at the corners of the main building and four on the wings. The kalaśa of each is 3.5 metres high.",
+      "ru": "Четыре башни по углам главного здания и четыре на крыльях. Калаш каждой 3,5 метра в высоту."
+     },
+     "ref": {
+      "en": "TOVP · 2016",
+      "ru": "TOVP · 2016 год"
+     },
+     "url": "https://tovp.org/?p=37217",
+     "media": "near-chatri"
+    },
+    {
+     "id": "east",
+     "name": {
+      "en": "The east wing",
+      "ru": "Восточное крыло"
+     },
+     "text": {
+      "en": "The wing of Śrī Śrī Prahlāda-Nṛsiṁhadeva: a hall of five storeys, with 432 gilded coffers under the dome. Opened on 29 February 2024.",
+      "ru": "Крыло Шри Шри Прахлады-Нрисимхадевы: зал в пять этажей, под куполом 432 позолоченных кессона. Открыто 29 февраля 2024 года."
+     },
+     "ref": {
+      "en": "TOVP · 12 November 2024",
+      "ru": "TOVP · 12 ноября 2024 года"
+     },
+     "url": "https://tovp.org/construction/presenting-the-nrsimhadeva-wing-a-wonder-to-behold",
+     "media": "near-east"
+    },
+    {
+     "id": "west",
+     "name": {
+      "en": "The west wing",
+      "ru": "Западное крыло"
+     },
+     "text": {
+      "en": "The planetarium wing: a theatre of 200 seats with a full-dome screen, a science centre and exhibits below.",
+      "ru": "Крыло планетария: зал на 200 мест с экраном во весь купол, ниже научный центр и выставка."
+     },
+     "ref": {
+      "en": "TOVP · press kit · January 2027",
+      "ru": "TOVP · сведения для печати · январь 2027 года"
+     },
+     "url": "https://cdn.tovp.org/wp-content/uploads/2027/01/tovp-media-press-kit-features.pdf",
+     "media": "near-west"
+    },
+    {
+     "id": "door",
+     "name": {
+      "en": "The entrance",
+      "ru": "Вход"
+     },
+     "text": {
+      "en": "The temple faces south. A broad stairway rises to the portico.",
+      "ru": "Храм обращён на юг. К портику поднимается широкая лестница."
+     },
+     "ref": {
+      "en": "Material Religions · 30 September 2014",
+      "ru": "Material Religions · 30 сентября 2014 года"
+     },
+     "url": "https://materialreligions.blogspot.com/2014/09/the-temple-of-vedic-planetarium-as.html",
+     "media": "near-door"
+    }
+   ]
+  }
+ },
+ {
+  "id": "prediction",
+  "block": "pl-tv-word",
+  "chapter": {
+   "en": "The prediction",
+   "ru": "Предсказание"
+  },
+  "title": {
+   "en": "Nityānanda Prabhu told Śrīla Jīva Gosvāmī the future of Māyāpur",
+   "ru": "Нитьянанда Прабху открыл Шриле Дживе Госвами будущее Маяпура"
+  },
+  "media": "film-21",
+  "cite": "ndm",
+  "cites": [
+   "gau1935",
+   "jps2017",
+   "jps2020"
+  ],
+  "own": {
+   "tab": {
+    "en": "Prediction",
+    "ru": "Предсказание"
+   },
+   "verses": [
+    {
+     "en": "When the Lord passes from the sight of the world, then by His will the Gaṅgā will rise.",
+     "ru": "Когда Господь скроется от взоров мира, по Его воле Ганга разольётся."
+    },
+    {
+     "en": "The Gaṅgā will cover almost all of Māyāpur with her water; for a hundred years she will keep it so, and then by her own might release it.",
+     "ru": "Ганга покроет водой почти весь Маяпур, сто лет продержит его так и снова отпустит своей силой."
+    },
+    {
+     "en": "Only the land will emerge; the houses will not remain, and for some time it will stay without inhabitants.",
+     "ru": "Выступит только земля, домов не останется, и долгое время место это будет безлюдным."
+    },
+    {
+     "en": "Then one day the Lord’s will shall again be strong, and in Māyāpur there will be dwellings as there are now.",
+     "ru": "Но однажды воля Господа вновь проявит силу, и в Маяпуре снова будут жить, как теперь."
+    },
+    {
+     "en": "All these ghāṭas on the bank of the Gaṅgā will exist again, and all the devotees will build the Lord’s temple.",
+     "ru": "На берегу Ганги вновь появятся все эти гхаты, и преданные построят храм Господа."
+    }
+   ],
+   "bn": "অদ্ভুত মন্দির এক হইবে প্রকাশ। গৌরাঙ্গের নিত্যসেবা হইবে বিকাশ॥",
+   "iast": "adbhuta mandira eka haibe prakāśa\ngaurāṅgera nityasevā haibe vikāśa",
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-05",
+   "said": {
+    "en": "The temples to which this verse has been applied",
+    "ru": "Храмы, с которыми связали этот стих"
+   },
+   "when": [
+    {
+     "en": "The journal Gauḍīya applies the verse to the new temple at the Yogapīṭha",
+     "ru": "Журнал «Гаудия» относит стих к новому храму на Йогапитхе"
+    },
+    {
+     "en": "Jayapatākā Swami Mahārāja speaks of the Temple of the Vedic Planetarium",
+     "ru": "Джаяпатака Свами Махарадж говорит о Храме Ведического Планетария"
+    },
+    {
+     "en": "Jayapatākā Swami Mahārāja opens the floor for the service of the Deities",
+     "ru": "Джаяпатака Свами Махарадж открывает этаж служения Божествам"
+    }
+   ]
+  }
+ },
+ {
+  "id": "acharyas",
+  "block": "pl-tv-will",
+  "chapter": {
+   "en": "The will of the ācāryas",
+   "ru": "Желания ачарьев"
+  },
+  "title": {
+   "en": "The Māyāpur awaited by Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "ru": "Маяпур, который ждали Шрила Бхактивинода Тхакур и Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+  },
+  "own": {
+   "tab": {
+    "en": "Ācāryas",
+    "ru": "Ачарьи"
+   },
+   "who": [
+    {
+     "photo": {
+      "src": "bhaktivinoda/portrait",
+      "w": 915,
+      "h": 1202
+     },
+     "href": "/bhaktivinoda",
+     "cap": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura, about 1910",
+      "ru": "Шрила Бхактивинода Тхакур, около 1910 года"
+     },
+     "rows": [
+      {
+       "year": "1885",
+       "text": {
+        "en": "Śrīla Bhaktivinoda Ṭhākura writes of the day when devotees of many countries will chant the holy name.",
+        "ru": "Шрила Бхактивинода Тхакур пишет о дне, когда преданные разных стран будут вместе петь святое имя."
+       },
+       "cite": "bvt1885",
+       "href": "/acharya-books/works/sri-sajjana-tosani"
+      },
+      {
+       "year": "1887",
+       "text": {
+        "en": "In Navadvīpa, at ten o’clock on a dark night, Śrīla Bhaktivinoda Ṭhākura saw from a roof a light on the other bank. There the place of the appearance of Gaurāṅga Mahāprabhu was found.",
+        "ru": "В Навадвипе, в десять часов тёмной ночи, Шрила Бхактивинода Тхакур увидел с крыши свет на другом берегу. Там было найдено место явления Гауранги Махапрабху."
+       },
+       "cite": "bvt1887",
+       "href": "/acharya-books/works/svalikhita-jivani"
+      },
+      {
+       "year": "1891",
+       "text": {
+        "en": "Śrīla Bhaktivinoda Ṭhākura writes of the revival of the city at the place where Gaurāṅga Mahāprabhu appeared.",
+        "ru": "Шрила Бхактивинода Тхакур пишет о возрождении города на месте явления Гауранги Махапрабху."
+       },
+       "cite": "bvt1891",
+       "href": "/acharya-books/works/sri-visnupriya-patrika"
+      }
+     ]
+    },
+    {
+     "photo": {
+      "src": "bhaktisiddhanta/portrait",
+      "w": 1038,
+      "h": 1592
+     },
+     "href": "/bhaktisiddhanta",
+     "cap": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     },
+     "rows": [
+      {
+       "year": "1930",
+       "text": {
+        "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda held a spiritual exhibition in Māyāpur. The order of the worlds was shown by globes: the fourteen worlds, the river Virajā, Vaikuṇṭha and Goloka.",
+        "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада открыл в Маяпуре духовную выставку. Устройство миров показали глобусами: четырнадцать миров, река Вираджа, Вайкунтха и Голока."
+       },
+       "cite": "expo1930",
+       "href": "/acharya-books/works/the-harmonist-shree-sajjanatoshani"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "prabhupada",
+  "block": "pl-tv-stone",
+  "chapter": {
+   "en": "Śrīla Prabhupāda",
+   "ru": "Шрила Прабхупада"
+  },
+  "title": {
+   "en": "The model of 1971 and the foundation of the temple",
+   "ru": "Макет 1971 года и основание храма"
+  },
+  "pics": [
+   "model-71",
+   "stone-72",
+   "pit-72"
+  ],
+  "cite": "head1972",
+  "own": {
+   "tab": {
+    "en": "Śrīla Prabhupāda",
+    "ru": "Шрила Прабхупада"
+   },
+   "caps": [
+    {
+     "en": "The first model of the temple in the ISKCON temple of Calcutta, 1971",
+     "ru": "Первый макет храма в калькуттском храме ИСККОН, 1971 год"
+    },
+    {
+     "en": "The foundation ceremony, Māyāpur, 29 February 1972",
+     "ru": "Основание храма, Маяпур, 29 февраля 1972 года"
+    },
+    {
+     "en": "Śrīla Prabhupāda goes down to the foundation",
+     "ru": "Шрила Прабхупада спускается к основанию храма"
+    }
+   ],
+   "text": {
+    "en": "On 29 February 1972, the appearance day of Gaurāṅga Mahāprabhu, Śrīla Prabhupāda personally went down a ladder to a depth of fifteen feet and installed the golden Deity of Ananta Śeṣa in the foundation of the temple.",
+    "ru": "29 февраля 1972 года, в день явления Гауранги Махапрабху, Шрила Прабхупада сам спустился по лестнице на глубину пятнадцати футов и установил в основании храма золотое Божество Ананта Шеши."
+   }
+  }
+ },
+ {
+  "id": "name",
+  "block": "pl-tv-name",
+  "cite": "name1976"
+ },
+ {
+  "id": "words",
+  "block": "pl-tv-say",
+  "title": {
+   "en": "Śrīla Prabhupāda’s words about the temple",
+   "ru": "Слова Шрилы Прабхупады о храме"
+  },
+  "cites": [
+   "c1973",
+   "c1974",
+   "c1976a",
+   "c1976b",
+   "c1976c",
+   "c1976d",
+   "c1976e",
+   "c1976f",
+   "c1976g",
+   "c1976h",
+   "c1977a"
+  ],
+  "cite": "do1977",
+  "own": {
+   "last": {
+    "en": "Six days before departing, Śrīla Prabhupāda speaks with Jayapatākā Swami Mahārāja about the construction: first open the inner temple, then raise the building higher.",
+    "ru": "За шесть дней до ухода Шрила Прабхупада говорит с Джаяпатакой Свами Махараджем о строительстве: сначала открыть внутренний храм, потом поднимать здание выше."
+   },
+   "whole": {
+    "all": {
+     "en": "All the words about the temple",
+     "ru": "Все слова о храме"
+    },
+    "find": {
+     "en": "Search the words",
+     "ru": "Найти слова"
+    },
+    "none": {
+     "en": "No such words here",
+     "ru": "Таких слов здесь нет"
+    },
+    "by": [
+     {
+      "en": "Nityānanda Prabhu",
+      "ru": "Нитьянанда Прабху"
+     },
+     {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     },
+     {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     {
+      "en": "Devotees and journals",
+      "ru": "Преданные и журналы"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "universe",
+  "block": "pl-tv-cosmos",
+  "chapter": {
+   "en": "The model of the universe",
+   "ru": "Модель вселенной"
+  },
+  "title": {
+   "en": "Fifteen levels, from Pātāla to Goloka",
+   "ru": "Пятнадцать уровней, от Паталы до Голоки"
+  },
+  "cite": "dhani",
+  "text": {
+   "en": "This is how Śrīla Prabhupāda described the model. Visitors will ride up along it on escalators.",
+   "ru": "Так описал модель Шрила Прабхупада. Зрители поднимутся вдоль неё на эскалаторах."
+  },
+  "own": {
+   "tab": {
+    "en": "Universe",
+    "ru": "Вселенная"
+   },
+   "levels": [
+    {
+     "name": {
+      "en": "Lower planetary system",
+      "ru": "Низшая система планет"
+     },
+     "text": {
+      "en": "The seven worlds down to Pātāla",
+      "ru": "Семь миров от Аталы до Паталы"
+     }
+    },
+    {
+     "name": {
+      "en": "Bhū-maṇḍala",
+      "ru": "Бху-мандала"
+     },
+     "text": {
+      "en": "Sumeru, the seven islands, the seven oceans, Mānasottara, Lokāloka, Alokavarṣa",
+      "ru": "Сумеру, семь островов, семь океанов, Манасоттара, Локалока, Алокаварша"
+     }
+    },
+    {
+     "name": {
+      "en": "Bhuvarloka",
+      "ru": "Бхуварлока"
+     },
+     "text": {
+      "en": "The worlds of the Siddhas and Cāraṇas",
+      "ru": "Миры сиддхов и чаранов"
+     }
+    },
+    {
+     "name": {
+      "en": "Svargaloka",
+      "ru": "Сваргалока"
+     },
+     "text": {
+      "en": "From the Sun through the Moon, the stars and the planets to the seven sages and Dhruvaloka with Kṣīrodakaśāyī Viṣṇu",
+      "ru": "От Солнца через Луну, звёзды и планеты к семи мудрецам и Дхрувалоке, где пребывает Кширодакашайи Вишну"
+     }
+    },
+    {
+     "name": {
+      "en": "Maharloka",
+      "ru": "Махарлока"
+     }
+    },
+    {
+     "name": {
+      "en": "Janaloka",
+      "ru": "Джаналока"
+     }
+    },
+    {
+     "name": {
+      "en": "Tapoloka",
+      "ru": "Таполока"
+     }
+    },
+    {
+     "name": {
+      "en": "Satyaloka",
+      "ru": "Сатьялока"
+     }
+    },
+    {
+     "name": {
+      "en": "Garbhodakaśāyī Viṣṇu",
+      "ru": "Гарбходакашайи Вишну"
+     },
+     "text": {
+      "en": "On Śeṣa-nāga",
+      "ru": "На Шеша-наге"
+     }
+    },
+    {
+     "name": {
+      "en": "The seven coverings of the universe",
+      "ru": "Семь оболочек вселенной"
+     }
+    },
+    {
+     "name": {
+      "en": "Śivaloka",
+      "ru": "Шивалока"
+     }
+    },
+    {
+     "name": {
+      "en": "Kāraṇārṇavaśāyī Viṣṇu",
+      "ru": "Каранарнавашайи Вишну"
+     }
+    },
+    {
+     "name": {
+      "en": "Brahmajyoti",
+      "ru": "Брахмаджьоти"
+     },
+     "text": {
+      "en": "The impersonal effulgence",
+      "ru": "Безличное сияние"
+     }
+    },
+    {
+     "name": {
+      "en": "Vaikuṇṭhaloka",
+      "ru": "Вайкунтхалока"
+     }
+    },
+    {
+     "name": {
+      "en": "Goloka Vṛndāvana",
+      "ru": "Голока Вриндавана"
+     }
+    }
+   ],
+   "now": {
+    "en": "The model now being made is 62 metres long and 20 metres wide. The Sun and the Moon move on their chariots, and it will be seen from balconies at 6, 12 and 18 metres.",
+    "ru": "Модель, которую делают сейчас, длиной 62 метра и шириной 20 метров. На колесницах движутся Солнце и Луна, смотреть на неё будут с балконов на высоте 6, 12 и 18 метров."
+   },
+   "nowRef": {
+    "en": "TOVP · report on the model of the universe · 2 December 2019",
+    "ru": "TOVP · отчёт о модели вселенной · 2 декабря 2019 года"
+   },
+   "nowUrl": "https://cdn.tovp.org/wp-content/uploads/2019/12/20191202-TOVP_Chandelier_Report.pdf"
+  }
+ },
+ {
+  "id": "deities",
+  "block": "pl-tv-deities",
+  "chapter": {
+   "en": "The Deities",
+   "ru": "Божества"
+  },
+  "title": {
+   "en": "The Deities of Māyāpur will enter the new temple",
+   "ru": "Божества Маяпура войдут в новый храм"
+  },
+  "media": "g-nrs-1",
+  "own": {
+   "tab": {
+    "en": "Deities",
+    "ru": "Божества"
+   },
+   "three": [
+    {
+     "side": {
+      "en": "Left",
+      "ru": "Слева"
+     },
+     "name": {
+      "en": "Guru-paramparā",
+      "ru": "Гуру-парампара"
+     },
+     "text": {
+      "en": "Fifteen new mūrtis of the ācāryas in white marble, carved in Jaipur",
+      "ru": "Пятнадцать новых мурти ачарьев из белого мрамора, их вырезают в Джайпуре"
+     }
+    },
+    {
+     "side": {
+      "en": "Centre",
+      "ru": "В центре"
+     },
+     "name": {
+      "en": "Śrī Pañca-tattva",
+      "ru": "Шри Панча-таттва"
+     },
+     "text": {
+      "en": "Gaurāṅga Mahāprabhu, Nityānanda Prabhu, Śrī Advaita Ācārya, Śrī Gadādhara Paṇḍita and Śrīvāsa Ṭhākura",
+      "ru": "Гауранга Махапрабху, Нитьянанда Прабху, Шри Адвайта Ачарья, Шри Гададхара Пандит и Шривас Тхакур"
+     }
+    },
+    {
+     "side": {
+      "en": "Right",
+      "ru": "Справа"
+     },
+     "name": {
+      "en": "Śrī Śrī Rādhā-Mādhava",
+      "ru": "Шри Шри Радха-Мадхава"
+     },
+     "text": {
+      "en": "With the eight principal sakhīs",
+      "ru": "И восемь главных сакхи"
+     }
+    }
+   ],
+   "size": {
+    "en": "The place of the Deities under the main dome is 41 metres long, 15 metres high and 15 metres deep: blue and white marble with gold inlay.",
+    "ru": "Место Божеств под главным куполом длиной 41 метр, высотой и глубиной 15 метров: голубой и белый мрамор с золотой инкрустацией."
+   },
+   "sizeRef": {
+    "en": "TOVP · press kit · January 2027",
+    "ru": "TOVP · сведения для печати · январь 2027 года"
+   },
+   "sizeUrl": "https://cdn.tovp.org/wp-content/uploads/2027/01/tovp-media-press-kit-features.pdf",
+   "wing": {
+    "en": "Śrī Śrī Prahlāda-Nṛsiṁhadeva",
+    "ru": "Шри Шри Прахлада-Нрисимхадева"
+   },
+   "wingText": {
+    "en": "Installed in Māyāpur on 28–30 July 1986. In the east wing a place of black granite 11 metres high awaits Them, with a six-metre cakra of flames behind.",
+    "ru": "Установлены в Маяпуре 28–30 июля 1986 года. В восточном крыле Их ждёт место из чёрного гранита высотой 11 метров, за ним чакра в шесть метров с языками пламени."
+   },
+   "wingRef": {
+    "en": "TOVP · booklet of the Nṛsiṁhadeva wing · 2023",
+    "ru": "TOVP · буклет крыла Нрисимхадевы · 2023 год"
+   },
+   "wingUrl": "https://online.flippingbook.com/view/533886009",
+   "wingCap": {
+    "en": "Śrī Nṛsiṁhadeva in the present temple, ārati, 7 August 2021",
+    "ru": "Шри Нрисимхадева в нынешнем храме, арати, 7 августа 2021 года"
+   }
+  }
+ },
+ {
+  "id": "scale",
+  "block": "pl-tv-scale",
+  "chapter": {
+   "en": "Dimensions",
+   "ru": "Размеры"
+  },
+  "title": {
+   "en": "113 metres from the ground to the highest point",
+   "ru": "113 метров от земли до верхней точки"
+  },
+  "own": {
+   "tab": {
+    "en": "Dimensions",
+    "ru": "Размеры"
+   },
+   "bars": [
+    {
+     "name": {
+      "en": "St Peter’s Basilica",
+      "ru": "Собор Святого Петра"
+     },
+     "m": 138
+    },
+    {
+     "name": {
+      "en": "Temple of the Vedic Planetarium",
+      "ru": "Храм Ведического Планетария"
+     },
+     "m": 113,
+     "own": true
+    },
+    {
+     "name": {
+      "en": "St Paul’s Cathedral",
+      "ru": "Собор Святого Павла"
+     },
+     "m": 111
+    },
+    {
+     "name": {
+      "en": "Taj Mahal",
+      "ru": "Тадж-Махал"
+     },
+     "m": 73
+    },
+    {
+     "name": {
+      "en": "Hagia Sophia",
+      "ru": "Айя-София"
+     },
+     "m": 55
+    }
+   ],
+   "unit": {
+    "en": "m",
+    "ru": "м"
+   },
+   "ref": {
+    "en": "TOVP · comparison with other religious structures · December 2026",
+    "ru": "TOVP · сравнение с другими храмами мира · декабрь 2026 года"
+   },
+   "url": "https://cdn.tovp.org/wp-content/uploads/2026/12/tovp-media-press-kit-comparison.pdf",
+   "tiles": [
+    {
+     "n": {
+      "en": "10,000",
+      "ru": "10 000"
+     },
+     "text": {
+      "en": "people will fit in the main hall",
+      "ru": "человек войдут в главный зал"
+     },
+     "url": "https://cdn.tovp.org/wp-content/uploads/2027/01/tovp-media-press-kit-features.pdf"
+    },
+    {
+     "n": {
+      "en": "2,500",
+      "ru": "2500"
+     },
+     "text": {
+      "en": "piles and more hold the building",
+      "ru": "свай и больше держат здание"
+     },
+     "url": "https://cdn.tovp.org/wp-content/uploads/2026/12/tovp-media-press-kit-tovp-story.pdf"
+    },
+    {
+     "n": {
+      "en": "108",
+      "ru": "108"
+     },
+     "text": {
+      "en": "columns inside the temple",
+      "ru": "колонн внутри храма"
+     },
+     "url": "https://tovp.org/art-architecture-design/page/8/"
+    },
+    {
+     "n": {
+      "en": "69",
+      "ru": "69"
+     },
+     "text": {
+      "en": "rooms on the floor for the service of the Deities",
+      "ru": "комнат на этаже служения Божествам"
+     },
+     "url": "https://cdn.tovp.org/wp-content/uploads/2027/01/tovp-media-press-kit-features.pdf"
+    },
+    {
+     "n": {
+      "en": "45",
+      "ru": "45"
+     },
+     "text": {
+      "en": "sandstone windows in Jaipur style",
+      "ru": "окон из песчаника в джайпурском стиле"
+     },
+     "url": "https://cdn.tovp.org/wp-content/uploads/2027/01/tovp-media-press-kit-features.pdf"
+    },
+    {
+     "n": {
+      "en": "8,000",
+      "ru": "8000"
+     },
+     "text": {
+      "en": "drawings and more were made by the architects",
+      "ru": "чертежей и больше выполнили архитекторы"
+     },
+     "url": "https://tovp.org/architectural-dept-reports/tovp-architecture-department-report-june-2022-traveling-through-the-tovp/"
+    }
+   ]
+  }
+ },
+ {
+  "id": "years",
+  "block": "pl-tv-film",
+  "chapter": {
+   "en": "The construction",
+   "ru": "Стройка"
+  },
+  "title": {
+   "en": "How the temple rose",
+   "ru": "Как поднимался храм"
+  },
+  "pics": [
+   "film-17",
+   "film-19",
+   "film-23",
+   "film-24",
+   "river"
+  ],
+  "own": {
+   "tab": {
+    "en": "Construction",
+    "ru": "Стройка"
+   },
+   "focus": [
+    56,
+    46,
+    49,
+    100,
+    52
+   ],
+   "steps": [
+    {
+     "year": "2017",
+     "text": {
+      "en": "The main dome in scaffolding. Five days earlier the first cakra was set on the west dome.",
+      "ru": "Главный купол в строительных лесах. Пять дней назад на западном куполе встала первая чакра."
+     },
+     "date": {
+      "en": "15 August 2017",
+      "ru": "15 августа 2017 года"
+     }
+    },
+    {
+     "year": "2019",
+     "text": {
+      "en": "Cakras stand on all three domes, and blue tile climbs the main one.",
+      "ru": "Чакры стоят на трёх куполах, голубая плитка поднимается по главному."
+     },
+     "date": {
+      "en": "6 January 2019",
+      "ru": "6 января 2019 года"
+     }
+    },
+    {
+     "year": "2023",
+     "text": {
+      "en": "The south façade: the lower tier awaits its cladding.",
+      "ru": "Южный фасад: нижний ярус ждёт отделки."
+     },
+     "date": {
+      "en": "26 March 2023",
+      "ru": "26 марта 2023 года"
+     }
+    },
+    {
+     "year": "2024",
+     "text": {
+      "en": "The Nṛsiṁhadeva wing is open. On the left, the Puṣpa-samādhi of Śrīla Prabhupāda.",
+      "ru": "Крыло Нрисимхадевы открыто. Слева Пушпа-самадхи Шрилы Прабхупады."
+     },
+     "date": {
+      "en": "3 December 2024",
+      "ru": "3 декабря 2024 года"
+     }
+    },
+    {
+     "year": "2026",
+     "text": {
+      "en": "The building stands at its full height. Inside, under the main dome, the work goes on around the clock.",
+      "ru": "Здание поднято во всю высоту. Внутри, под главным куполом, работают круглосуточно."
+     },
+     "date": {
+      "en": "23 March 2026",
+      "ru": "23 марта 2026 года"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "chronicle",
+  "block": "pl-tv-eras",
+  "chapter": {
+   "en": "Chronology",
+   "ru": "Хронология"
+  },
+  "title": {
+   "en": "The temple by years, 1971–2026",
+   "ru": "Храм по годам, 1971–2026"
+  },
+  "own": {
+   "tab": {
+    "en": "Chronology",
+    "ru": "Хронология"
+   },
+   "eras": [
+    {
+     "years": "1971–1977",
+     "name": {
+      "en": "With Śrīla Prabhupāda",
+      "ru": "При Шриле Прабхупаде"
+     },
+     "rows": [
+      {
+       "date": {
+        "en": "27 April 1971",
+        "ru": "27 апреля 1971 года"
+       },
+       "text": {
+        "en": "Śrīla Prabhupāda writes from Bombay that the land in Māyāpur has been obtained",
+        "ru": "Шрила Прабхупада пишет из Бомбея, что земля в Маяпуре получена"
+       },
+       "url": "https://srimayapurdhama.com/?p=33617"
+      },
+      {
+       "date": {
+        "en": "1971",
+        "ru": "1971 год"
+       },
+       "text": {
+        "en": "Acyutānanda Swami builds a thatched bhajana-kuṭīra on this land",
+        "ru": "На этой земле Ачьютананда Свами строит соломенный бхаджан-кутир"
+       },
+       "url": "https://tovp.org/memories/from-kutir-to-mandir-the-tovp-story/"
+      },
+      {
+       "date": {
+        "en": "1971",
+        "ru": "1971 год"
+       },
+       "text": {
+        "en": "The first model of the temple in the ISKCON temple of Calcutta",
+        "ru": "Первый макет храма в калькуттском храме ИСККОН"
+       },
+       "url": "https://tovp.org/?p=90761"
+      },
+      {
+       "date": {
+        "en": "29 February 1972",
+        "ru": "29 февраля 1972 года"
+       },
+       "text": {
+        "en": "Śrīla Prabhupāda lays the foundation on the appearance day of Gaurāṅga Mahāprabhu",
+        "ru": "Шрила Прабхупада закладывает храм в день явления Гауранги Махапрабху"
+       },
+       "url": "https://tovp.org/?p=114578"
+      },
+      {
+       "date": {
+        "en": "27 February 1976",
+        "ru": "27 февраля 1976 года"
+       },
+       "text": {
+        "en": "The temple receives its name",
+        "ru": "Храм получает имя"
+       },
+       "url": "https://vanisource.org/wiki/760227_-_Morning_Walk_-_Mayapur"
+      },
+      {
+       "date": {
+        "en": "15 June 1976",
+        "ru": "15 июня 1976 года"
+       },
+       "text": {
+        "en": "Detroit: Śrīla Prabhupāda asks Ambarīṣa Prabhu to finance the temple",
+        "ru": "Детройт: Шрила Прабхупада просит Амбаришу Прабху взять на себя средства на храм"
+       },
+       "url": "https://srimayapurdhama.com/?p=33617"
+      },
+      {
+       "date": {
+        "en": "6 July 1976",
+        "ru": "6 июля 1976 года"
+       },
+       "text": {
+        "en": "Washington: the dome of the Capitol becomes the pattern for the dome",
+        "ru": "Вашингтон: купол Капитолия становится образцом для купола храма"
+       },
+       "url": "https://vanisource.org/wiki/760706_-_Conversation_C_-_Washington_D.C."
+      },
+      {
+       "date": {
+        "en": "1977",
+        "ru": "1977 год"
+       },
+       "text": {
+        "en": "Saurabha Prabhu presents a design with a main dome and 108 domes around it",
+        "ru": "Саурабха Прабху представляет проект с главным куполом и 108 куполами вокруг"
+       },
+       "url": "https://www.dandavats.com/?p=6059"
+      },
+      {
+       "date": {
+        "en": "1977",
+        "ru": "1977 год"
+       },
+       "text": {
+        "en": "A second foundation on the eastern plot; the golden Ananta Śeṣa is stolen the same night",
+        "ru": "Второе основание, на восточном участке; золотой Ананта Шеша украден в ту же ночь"
+       },
+       "url": "https://www.backtogodhead.in/a-temple-for-the-next-millennium-by-abhirama-dasa/"
+      },
+      {
+       "date": {
+        "en": "8 November 1977",
+        "ru": "8 ноября 1977 года"
+       },
+       "text": {
+        "en": "The last words of Śrīla Prabhupāda about the temple that have been found",
+        "ru": "Последние найденные слова Шрилы Прабхупады о храме"
+       },
+       "url": "https://vedabase.io/en/library/transcripts/771108r1vrn/"
+      }
+     ]
+    },
+    {
+     "years": "1978–2007",
+     "name": {
+      "en": "From the idea to the design",
+      "ru": "От замысла к проекту"
+     },
+     "rows": [
+      {
+       "date": {
+        "en": "20 March 1978",
+        "ru": "20 марта 1978 года"
+       },
+       "text": {
+        "en": "The Māyāpur Development Committee and a design office are formed",
+        "ru": "Создан Комитет развития Маяпура и отдел проектирования"
+       },
+       "url": "https://gbc.iskcon.org/1978-2/"
+      },
+      {
+       "date": {
+        "en": "March 1989",
+        "ru": "Март 1989 года"
+       },
+       "text": {
+        "en": "The ISKCON Governing Body sets out what the temple will hold: the Deities, the planetarium, the kīrtana hall",
+        "ru": "Руководящий совет ИСККОН утверждает, каким будет храм: Божества, планетарий, зал для киртана"
+       },
+       "url": "https://gbc.iskcon.org/1989"
+      },
+      {
+       "date": {
+        "en": "1991",
+        "ru": "1991 год"
+       },
+       "text": {
+        "en": "The architect A.G. Krishna Menon is invited",
+        "ru": "К проекту приглашён архитектор А. Г. Кришна Менон"
+       },
+       "url": "https://gbc.iskcon.org/1991/"
+      },
+      {
+       "date": {
+        "en": "1994",
+        "ru": "1994 год"
+       },
+       "text": {
+        "en": "The design by Pada Sevanam Prabhu is approved; the office opens in London",
+        "ru": "Одобрен проект Пада Севанама Прабху; бюро открыто в Лондоне"
+       },
+       "url": "https://gbc.iskcon.org/1994/"
+      },
+      {
+       "date": {
+        "en": "1999",
+        "ru": "1999 год"
+       },
+       "text": {
+        "en": "The plans of the temple are shown to Prince Charles",
+        "ru": "Планы храма показаны принцу Чарльзу"
+       },
+       "url": "https://www.backtogodhead.in/?p=2664"
+      },
+      {
+       "date": {
+        "en": "10 February 2007",
+        "ru": "10 февраля 2007 года"
+       },
+       "text": {
+        "en": "A new design: three domes on the original site chosen by Śrīla Prabhupāda",
+        "ru": "Новый проект: три купола на первоначальном месте, выбранном Шрилой Прабхупадой"
+       },
+       "url": "https://www.dandavats.com/?p=2882"
+      },
+      {
+       "date": {
+        "en": "2007",
+        "ru": "2007 год"
+       },
+       "text": {
+        "en": "The Governing Body asks that construction begin as soon as possible",
+        "ru": "Руководящий совет просит начать строительство как можно скорее"
+       },
+       "url": "https://gbc.iskcon.org/2007/"
+      }
+     ]
+    },
+    {
+     "years": "2009–2016",
+     "name": {
+      "en": "Ground, piles, dome",
+      "ru": "Земля, сваи, купол"
+     },
+     "rows": [
+      {
+       "date": {
+        "en": "May 2009",
+        "ru": "Май 2009 года"
+       },
+       "text": {
+        "en": "West Bengal grants all permits and lifts the height limit for the temple",
+        "ru": "Западная Бенгалия даёт все разрешения и снимает для храма предел высоты"
+       },
+       "url": "https://www.utahkrishnas.org/temple-of-the-vedic-planetarium-to-be-inaugurated-in-february/"
+      },
+      {
+       "date": {
+        "en": "21 September 2009",
+        "ru": "21 сентября 2009 года"
+       },
+       "text": {
+        "en": "The first works on the site",
+        "ru": "Первые работы на площадке"
+       },
+       "url": "https://tovp.org/construction/a-historic-day-first-site-works-begin-with-clearing-of-trees-on-temple-site/"
+      },
+      {
+       "date": {
+        "en": "14 February 2010",
+        "ru": "14 февраля 2010 года"
+       },
+       "text": {
+        "en": "A fire yajña and the laying of copper plates at the corners of the temple",
+        "ru": "Огненная ягья и закладка медных пластин по углам храма"
+       },
+       "url": "https://tovp.org/construction/the-tovp-inauguration-groundbreaking-ceremony/"
+      },
+      {
+       "date": {
+        "en": "19 March 2010",
+        "ru": "19 марта 2010 года"
+       },
+       "text": {
+        "en": "The first pile is driven",
+        "ru": "Забита первая свая"
+       },
+       "url": "https://tovp.org/construction/first-pile-was-sunk-to-begin-construction-work-of-the-tovp/"
+      },
+      {
+       "date": {
+        "en": "20 December 2010",
+        "ru": "20 декабря 2010 года"
+       },
+       "text": {
+        "en": "The piles are complete and the building rises above the ground",
+        "ru": "Сваи закончены, здание поднимается над землёй"
+       },
+       "url": "https://tovp.org/construction/tovp-construction-tour-video-episode-2-2/"
+      },
+      {
+       "date": {
+        "en": "15 June 2011",
+        "ru": "15 июня 2011 года"
+       },
+       "text": {
+        "en": "The floor of the main hall is cast",
+        "ru": "Залит пол главного зала"
+       },
+       "url": "https://tovp.org/construction/update/"
+      },
+      {
+       "date": {
+        "en": "16 March 2012",
+        "ru": "16 марта 2012 года"
+       },
+       "text": {
+        "en": "White marble arrives from Vietnam",
+        "ru": "Прибыл белый мрамор из Вьетнама"
+       },
+       "url": "https://tovp.org/construction/white-marble-has-arrived/"
+      },
+      {
+       "date": {
+        "en": "11 October 2012",
+        "ru": "11 октября 2012 года"
+       },
+       "text": {
+        "en": "The last ring of the base of the main dome",
+        "ru": "Последнее кольцо основания главного купола"
+       },
+       "url": "https://tovp.org/construction/main-dome-update/"
+      },
+      {
+       "date": {
+        "en": "30 January 2014",
+        "ru": "30 января 2014 года"
+       },
+       "text": {
+        "en": "The second ring of the main dome",
+        "ru": "Второе кольцо главного купола"
+       },
+       "url": "https://tovp.org/tag/main-dome/page/3"
+      },
+      {
+       "date": {
+        "en": "27 April 2015",
+        "ru": "27 апреля 2015 года"
+       },
+       "text": {
+        "en": "The ninth and last ring of the main dome",
+        "ru": "Девятое, последнее кольцо главного купола"
+       },
+       "url": "https://tovp.org/tag/main-dome/page/2"
+      },
+      {
+       "date": {
+        "en": "2 September 2015",
+        "ru": "2 сентября 2015 года"
+       },
+       "text": {
+        "en": "The frame of the main dome is complete",
+        "ru": "Каркас главного купола завершён"
+       },
+       "url": "https://tovp.org/tag/main-dome/page/2"
+      },
+      {
+       "date": {
+        "en": "21 November 2016",
+        "ru": "21 ноября 2016 года"
+       },
+       "text": {
+        "en": "The cakras and kalaśas are being made in Moscow",
+        "ru": "В Москве делают чакры и калаши"
+       },
+       "url": "https://tovp.org/construction/crowning-victory-tovp-kalashes/"
+      }
+     ]
+    },
+    {
+     "years": "2017–2026",
+     "name": {
+      "en": "Cakras, marble, the first halls",
+      "ru": "Чакры, мрамор, первые залы"
+     },
+     "rows": [
+      {
+       "date": {
+        "en": "10 August 2017",
+        "ru": "10 августа 2017 года"
+       },
+       "text": {
+        "en": "The first cakra on the west dome",
+        "ru": "Первая чакра на западном куполе"
+       },
+       "url": "https://tovp.org/construction/tovp-chakra-installation-milestone-event/"
+      },
+      {
+       "date": {
+        "en": "7 February 2018",
+        "ru": "7 февраля 2018 года"
+       },
+       "text": {
+        "en": "Cakras on the main and east domes, with more than six thousand devotees present",
+        "ru": "Чакры на главном и восточном куполах, более шести тысяч преданных на празднике"
+       },
+       "url": "https://iskcondesiretree.com/profiles/blogs/final-two-chakras-installed-atop-tovp-in-grand-ceremony"
+      },
+      {
+       "date": {
+        "en": "9 November 2018",
+        "ru": "9 ноября 2018 года"
+       },
+       "text": {
+        "en": "Marble covers the walls and columns all around the main hall",
+        "ru": "Мрамор покрыл стены и колонны по всему кругу главного зала"
+       },
+       "url": "https://tovp.org/art-architecture-design/interior-marbling-progress/"
+      },
+      {
+       "date": {
+        "en": "14 June 2019",
+        "ru": "14 июня 2019 года"
+       },
+       "text": {
+        "en": "The main dome is clad in blue tile",
+        "ru": "Главный купол облицован голубой плиткой"
+       },
+       "url": "https://tovp.org/construction/main-dome-progress-june-2019/"
+      },
+      {
+       "date": {
+        "en": "13 February 2020",
+        "ru": "13 февраля 2020 года"
+       },
+       "text": {
+        "en": "The floor for the service of the Deities opens: 69 rooms, five kitchens",
+        "ru": "Открыт этаж служения Божествам: 69 комнат, пять кухонь"
+       },
+       "url": "https://iskconnews.org/tovp-opens-100000-square-foot-pujari-seva-facility/"
+      },
+      {
+       "date": {
+        "en": "March 2020",
+        "ru": "Март 2020 года"
+       },
+       "text": {
+        "en": "The pandemic: construction stops until mid-October",
+        "ru": "Пандемия: стройка стоит до середины октября"
+       },
+       "url": "https://tovp.org/announcements/important-tovp-announcement-from-ambarisa-and-braja-vilasa-prabhus/"
+      },
+      {
+       "date": {
+        "en": "6 June 2021",
+        "ru": "6 июня 2021 года"
+       },
+       "text": {
+        "en": "The first saṅkīrtana figure is fixed beneath the dome at 52 metres",
+        "ru": "Первая фигура санкиртаны закреплена под куполом на высоте 52 метров"
+       },
+       "url": "https://tovp.org/tag/main-dome"
+      },
+      {
+       "date": {
+        "en": "14 October 2021",
+        "ru": "14 октября 2021 года"
+       },
+       "text": {
+        "en": "Śrīla Prabhupāda enters the temple: a two-day welcome of the new mūrti made by Locana Prabhu",
+        "ru": "Шрила Прабхупада входит в храм: двухдневная встреча новой мурти работы Лочаны Прабху"
+       },
+       "url": "https://online.flippingbook.com/view/1041625030"
+      },
+      {
+       "date": {
+        "en": "29 February 2024",
+        "ru": "29 февраля 2024 года"
+       },
+       "text": {
+        "en": "Three days of the opening of the Nṛsiṁhadeva wing",
+        "ru": "Три дня открытия крыла Нрисимхадевы"
+       },
+       "url": "https://iskconnews.org/day-three-of-the-grand-opening-of-lord-nrsimhadevas-wing-at-tovp-video-links-and-gallery/"
+      },
+      {
+       "date": {
+        "en": "31 October 2024",
+        "ru": "31 октября 2024 года"
+       },
+       "text": {
+        "en": "The marble walls, columns and floors of the Nṛsiṁhadeva wing are complete",
+        "ru": "Закончены мраморные стены, колонны и полы крыла Нрисимхадевы"
+       },
+       "url": "https://tovp.org/construction/presenting-the-nrsimhadeva-wing-a-wonder-to-behold/"
+      },
+      {
+       "date": {
+        "en": "18 February 2025",
+        "ru": "18 февраля 2025 года"
+       },
+       "text": {
+        "en": "The Legacy Museum of Śrīla Prabhupāda opens",
+        "ru": "Открыт музей наследия Шрилы Прабхупады"
+       },
+       "url": "https://iskconnews.org/tovp-announces-grand-opening-schedule-for-srila-prabhupadas-legacy-museum/"
+      },
+      {
+       "date": {
+        "en": "11 February 2026",
+        "ru": "11 февраля 2026 года"
+       },
+       "text": {
+        "en": "A yajña-śālā of marble and granite opens in the temple gardens",
+        "ru": "В садах храма открыта ягья-шала из мрамора и гранита"
+       },
+       "url": "https://tovp.org/construction/yajna-shala-inauguration-february-11-2026/"
+      },
+      {
+       "date": {
+        "en": "15 December 2026",
+        "ru": "15 декабря 2026 года"
+       },
+       "text": {
+        "en": "The masters who made the Deities of Māyāpur inspect the path of the Deities to the new temple",
+        "ru": "Мастера, создавшие Божества Маяпура, осматривают путь Божеств в новый храм"
+       },
+       "url": "https://www.dandavats.com/?p=120710"
+      }
+     ]
+    }
+   ],
+   "all": {
+    "en": "All events",
+    "ru": "Все события"
+   },
+   "find": {
+    "en": "Search the chronology",
+    "ru": "Найти в хронологии"
+   },
+   "none": {
+    "en": "Nothing found",
+    "ru": "Ничего не найдено"
+   }
+  }
+ },
+ {
+  "id": "opening",
+  "block": "pl-tv-open",
+  "chapter": {
+   "en": "The opening",
+   "ru": "Открытие"
+  },
+  "title": {
+   "en": "1 November 2027",
+   "ru": "1 ноября 2027 года"
+  },
+  "text": {
+   "en": "For the fiftieth anniversary of the departure of Śrīla Prabhupāda. The festival will last until March 2028, and during it the Deities will enter the temple. The date was confirmed on 21 December 2026.",
+   "ru": "К пятидесятилетию ухода Шрилы Прабхупады. Праздник продлится до марта 2028 года, за это время Божества войдут в храм. Срок подтверждён 21 декабря 2026 года."
+  },
+  "own": {
+   "tab": {
+    "en": "Opening",
+    "ru": "Открытие"
+   },
+   "left": {
+    "en": "until the opening",
+    "ru": "до открытия"
+   },
+   "day": "2027-11-01",
+   "ref": {
+    "en": "TOVP · 21 December 2026",
+    "ru": "TOVP · 21 декабря 2026 года"
+   },
+   "url": "https://tovp.org/announcements/a-historic-year-ahead-for-iskcon-new-year-message/",
+   "was": {
+    "en": "The dates announced earlier",
+    "ru": "Какие сроки называли раньше"
+   },
+   "rows": [
+    {
+     "said": {
+      "en": "28 February 2011",
+      "ru": "28 февраля 2011 года"
+     },
+     "for": {
+      "en": "2014",
+      "ru": "2014 год"
+     },
+     "url": "https://www.dandavats.com/?p=9339"
+    },
+    {
+     "said": {
+      "en": "31 March 2012",
+      "ru": "31 марта 2012 года"
+     },
+     "for": {
+      "en": "2016",
+      "ru": "2016 год"
+     },
+     "url": "https://iskconnews.org/devotees-launch-fundraising-campaigns-for-60-million-for-tovp/"
+    },
+    {
+     "said": {
+      "en": "27 October 2014",
+      "ru": "27 октября 2014 года"
+     },
+     "for": {
+      "en": "2022",
+      "ru": "2022 год"
+     },
+     "url": "https://tovp.org/tovp-in-the-press/temple-of-vedic-planetarium-to-come-up-in-wbs-mayapur-by-2022/"
+    },
+    {
+     "said": {
+      "en": "25 October 2020",
+      "ru": "25 октября 2020 года"
+     },
+     "for": {
+      "en": "2023",
+      "ru": "2023 год"
+     },
+     "url": "https://tovp.org/announcements/important-tovp-announcement-from-ambarisa-and-braja-vilasa-prabhus/"
+    },
+    {
+     "said": {
+      "en": "2 October 2021",
+      "ru": "2 октября 2021 года"
+     },
+     "for": {
+      "en": "Late 2024",
+      "ru": "Конец 2024 года"
+     },
+     "url": "https://iskconnews.org/temple-of-the-vedic-planetarium-to-welcome-new-srila-prabhupada-murti/"
+    },
+    {
+     "said": {
+      "en": "24 December 2022",
+      "ru": "24 декабря 2022 года"
+     },
+     "for": {
+      "en": "December 2024",
+      "ru": "Декабрь 2024 года"
+     },
+     "url": "https://tovp.org/construction/tovp-new-years-message-from-ambarisa-and-braja-vilasa-prabhus/"
+    },
+    {
+     "said": {
+      "en": "5 March 2024",
+      "ru": "5 марта 2024 года"
+     },
+     "for": {
+      "en": "Early 2027",
+      "ru": "Начало 2027 года"
+     },
+     "url": "https://tovp.org/fundraising/tovp-presents-sri-nrsimha-vaibhavotsava-overview/"
+    },
+    {
+     "said": {
+      "en": "22 November 2024",
+      "ru": "22 ноября 2024 года"
+     },
+     "for": {
+      "en": "December 2026",
+      "ru": "Декабрь 2026 года"
+     },
+     "url": "https://online.flippingbook.com/view/852625144"
+    },
+    {
+     "said": {
+      "en": "23 October 2025",
+      "ru": "23 октября 2025 года"
+     },
+     "for": {
+      "en": "1 November 2027",
+      "ru": "1 ноября 2027 года"
+     },
+     "url": "https://iskcondesiretree.com/profiles/blogs/prabhupada-50-campaign-announces-tovp-grand-opening-dates"
+    }
+   ]
+  }
+ },
+ {
+  "id": "place",
+  "block": "pl-tv-place",
+  "chapter": {
+   "en": "Visiting",
+   "ru": "Как увидеть храм"
+  },
+  "title": {
+   "en": "Māyāpur, Navadvīpa, West Bengal",
+   "ru": "Маяпур, Навадвипа, Западная Бенгалия"
+  },
+  "media": "sundown",
+  "text": {
+   "en": "While the temple is being built, visitors enter with a guide, from 10:00 to 12:30 and from 16:00 to 17:30.",
+   "ru": "В храм, пока он строится, входят с проводником: с 10:00 до 12:30 и с 16:00 до 17:30."
+  },
+  "own": {
+   "ref": {
+    "en": "ISKCON Mayapur · 24 September 2026",
+    "ru": "ISKCON Mayapur · 24 сентября 2026 года"
+   },
+   "url": "https://srimayapurdhama.com/iskconmayapur-tovp/tour/",
+   "cap": {
+    "en": "Sunset from the colonnade of the temple, 13 October 2023",
+    "ru": "Закат с колоннады храма, 13 октября 2023 года"
+   },
+   "google": "https://www.google.com/maps/search/?api=1&query=23.4249%2C88.38977",
+   "apple": "https://maps.apple.com/?q=Temple+of+the+Vedic+Planetarium&ll=23.4249,88.38977"
+  }
+ },
+ {
+  "id": "people",
+  "block": "pl-tv-people",
+  "chapter": {
+   "en": "People",
+   "ru": "Люди"
+  },
+  "title": {
+   "en": "Those who are building the temple",
+   "ru": "Те, кто строит храм"
+  },
+  "own": {
+   "tab": {
+    "en": "People",
+    "ru": "Люди"
+   },
+   "rows": [
+    {
+     "name": {
+      "en": "Ambarīṣa Prabhu",
+      "ru": "Амбариша Прабху"
+     },
+     "text": {
+      "en": "Chairman of the project. In 1976 Śrīla Prabhupāda asked him to help build it",
+      "ru": "Председатель проекта. В 1976 году Шрила Прабхупада попросил его помочь строительству"
+     }
+    },
+    {
+     "name": {
+      "en": "Jayapatākā Swami Mahārāja",
+      "ru": "Джаяпатака Свами Махарадж"
+     },
+     "text": {
+      "en": "Director of the planetarium and chairman of its executive committee",
+      "ru": "Директор планетария, председатель его исполнительного комитета"
+     }
+    },
+    {
+     "name": {
+      "en": "Braja Vilāsa Prabhu",
+      "ru": "Браджа Виласа Прабху"
+     },
+     "text": {
+      "en": "Vice-chairman of the project",
+      "ru": "Вице-председатель проекта"
+     }
+    },
+    {
+     "name": {
+      "en": "Sadbhuja Prabhu",
+      "ru": "Садбхуджа Прабху"
+     },
+     "text": {
+      "en": "Managing director of construction",
+      "ru": "Управляющий директор строительства"
+     }
+    },
+    {
+     "name": {
+      "en": "Svāhā Devī Dāsī",
+      "ru": "Сваха Деви Даси"
+     },
+     "text": {
+      "en": "Creative director, interiors",
+      "ru": "Творческий директор, внутреннее убранство"
+     }
+    },
+    {
+     "name": {
+      "en": "Vilāsinī Devī Dāsī",
+      "ru": "Виласини Деви Даси"
+     },
+     "text": {
+      "en": "Chief architect",
+      "ru": "Главный архитектор"
+     }
+    },
+    {
+     "name": {
+      "en": "Premāvatāra Prabhu",
+      "ru": "Премаватар Прабху"
+     },
+     "text": {
+      "en": "Head of the site",
+      "ru": "Руководитель стройки"
+     }
+    },
+    {
+     "name": {
+      "en": "B.B. Chaudhuri",
+      "ru": "Б. Б. Чаудхури"
+     },
+     "text": {
+      "en": "Chief structural engineer",
+      "ru": "Главный инженер-конструктор"
+     }
+    },
+    {
+     "name": {
+      "en": "Ambhodā Devī Dāsī",
+      "ru": "Амбхода Деви Даси"
+     },
+     "text": {
+      "en": "Art department",
+      "ru": "Художественная группа"
+     }
+    },
+    {
+     "name": {
+      "en": "Antardvīpa Prabhu",
+      "ru": "Антардвипа Прабху"
+     },
+     "text": {
+      "en": "The rotating model of the universe",
+      "ru": "Вращающаяся модель вселенной"
+     }
+    },
+    {
+     "name": {
+      "en": "Locana Prabhu",
+      "ru": "Лочана Прабху"
+     },
+     "text": {
+      "en": "The mūrti of Śrīla Prabhupāda",
+      "ru": "Мурти Шрилы Прабхупады"
+     }
+    }
+   ],
+   "ref": {
+    "en": "TOVP · construction and planetarium departments · 26 October 2024",
+    "ru": "TOVP · отделы строительства и планетария · 26 октября 2024 года"
+   },
+   "url": "https://tovp.org/meet-the-team/construction-department/"
+  }
+ },
+ {
+  "id": "archive",
+  "block": "pl-tv-archive",
+  "chapter": {
+   "en": "Archive",
+   "ru": "Архив"
+  },
+  "title": {
+   "en": "Films, the voice of Śrīla Prabhupāda, books and drawings",
+   "ru": "Съёмки, голос Шрилы Прабхупады, книги и чертежи"
+  },
+  "own": {
+   "tab": {
+    "en": "Archive",
+    "ru": "Архив"
+   },
+   "whole": {
+    "all": {
+     "en": "The whole archive",
+     "ru": "Весь архив"
+    },
+    "find": {
+     "en": "Search the archive",
+     "ru": "Найти в архиве"
+    },
+    "none": {
+     "en": "Not in the archive",
+     "ru": "В архиве этого нет"
+    },
+    "by": [
+     {
+      "en": "Films",
+      "ru": "Видео"
+     },
+     {
+      "en": "The voice of Śrīla Prabhupāda",
+      "ru": "Голос Шрилы Прабхупады"
+     },
+     {
+      "en": "Books and booklets",
+      "ru": "Книги и буклеты"
+     },
+     {
+      "en": "Drawings and plans",
+      "ru": "Рисунки и чертежи"
+     },
+     {
+      "en": "Reports and documents",
+      "ru": "Отчёты и документы"
+     },
+     {
+      "en": "Photo collections",
+      "ru": "Собрания снимков"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "photos",
+  "block": "pl-tv-photos",
+  "chapter": {
+   "en": "Photographs",
+   "ru": "Фотографии"
+  },
+  "title": {
+   "en": "From 1971 to the present day",
+   "ru": "С 1971 года до наших дней"
+  },
+  "own": {
+   "tab": {
+    "en": "Photos",
+    "ru": "Фото"
+   }
+  }
+ }
+]
