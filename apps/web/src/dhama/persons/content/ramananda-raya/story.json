@@ -7,7 +7,10 @@
    "ru": "Шрила\nРамананда Рай"
   },
   "media": "hero",
-  "cite": "an7",
+  "text": {
+   "en": "Governor of King Pratāparudra and a most intimate friend of Gaurāṅga Mahāprabhu. For ten nights Gaurāṅga Mahāprabhu listened to Śrīla Rāmānanda Rāya on the bank of the Godāvarī.",
+   "ru": "Наместник царя Пратапарудры и очень близкий друг Гауранги Махапрабху. Десять ночей Гауранга Махапрабху слушал Шрилу Рамананду Рая на берегу Годавари."
+  },
   "note": {
    "en": "Śrīla Rāmānanda Rāya in Mahābhāva Dhāma",
    "ru": "Шрила Рамананда Рай в Махабхава Дхаме"
@@ -29,8 +32,8 @@
    "ru": "Явление и уход"
   },
   "title": {
-   "en": "Śrīla Rāmānanda Rāya, a king’s governor and intimate friend of Gaurāṅga Mahāprabhu",
-   "ru": "Шрила Рамананда Рай, наместник царя и близкий друг Гауранги Махапрабху"
+   "en": "The main facts about Śrīla Rāmānanda Rāya",
+   "ru": "Основные сведения о Шриле Рамананде Рае"
   },
   "text": {
    "en": "At the request of Śrīla Sārvabhauma Bhaṭṭācārya, Gaurāṅga Mahāprabhu came to the Godāvarī and heard about Kṛṣṇa from Śrīla Rāmānanda Rāya. Then Śrīla Rāmānanda Rāya left the governor’s office and stayed beside Gaurāṅga Mahāprabhu in Jagannātha Purī.",
@@ -1303,7 +1306,7 @@
  },
  {
   "id": "path",
-  "block": "rr-path",
+  "block": "pl-path",
   "chapter": {
    "en": "Places on the map",
    "ru": "Места на карте"
@@ -1346,7 +1349,8 @@
       "en": "Today: the bank of the Godāvarī at Kovvur and Rajahmundry, Andhra Pradesh, India",
       "ru": "Сегодня: берег Годавари у городов Коввур и Раджамандри, штат Андхра-Прадеш, Индия"
      },
-     "map": "https://www.google.com/maps/search/?api=1&query=17.0177,81.7314"
+     "map": "https://www.google.com/maps/search/?api=1&query=17.0177,81.7314",
+     "place": "place-vidyanagara"
     },
     {
      "name": {
@@ -1366,7 +1370,8 @@
       "en": "Today: the city of Puri, Orissa, India",
       "ru": "Сегодня: город Пури, штат Орисса, Индия"
      },
-     "map": "https://www.google.com/maps/search/?api=1&query=19.8049,85.8182"
+     "map": "https://www.google.com/maps/search/?api=1&query=19.8049,85.8182",
+     "place": "place-puri"
     },
     {
      "name": {
@@ -1386,7 +1391,8 @@
       "en": "Today: the city of Cuttack, Orissa, India",
       "ru": "Сегодня: город Каттак, штат Орисса, Индия"
      },
-     "map": "https://www.google.com/maps/search/?api=1&query=20.4625,85.883"
+     "map": "https://www.google.com/maps/search/?api=1&query=20.4625,85.883",
+     "place": "place-kataka"
     },
     {
      "name": {
@@ -1406,7 +1412,8 @@
       "en": "Today: Remuna near Balasore, Orissa, India",
       "ru": "Сегодня: Ремуна близ города Баласор, штат Орисса, Индия"
      },
-     "map": "https://www.google.com/maps/search/?api=1&query=21.53,86.87"
+     "map": "https://www.google.com/maps/search/?api=1&query=21.53,86.87",
+     "place": "place-remuna"
     }
    ],
    "labels": [
