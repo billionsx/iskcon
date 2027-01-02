@@ -21,7 +21,7 @@
 
 /* крупная цитата главы */
 .pl-pull { margin-top: var(--sp-content); max-width: 860px; }
-.pl-pull > p { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink); text-wrap: pretty; }
+.pl-pull > p:not(.pl-ref) { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink); text-wrap: pretty; }
 .pl-pull > p em { font-style: normal; }
 .pl-pull .by i { color: var(--ink-2); }
 
@@ -161,9 +161,7 @@
 } }
 @keyframes pl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .pl-stops { display: grid; gap: var(--sp-card-gap); max-width: 1060px; margin: var(--sp-5) auto 0; }
-.pl-stops li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--sp-2); padding: var(--sp-card); border-radius: var(--r); background: var(--ground-2); min-width: 0; }
-.pl-stops li > :not(.pl-n) { grid-column: 2; }
-.pl-stops .pl-n { grid-row: 1 / span 3; }
+.pl-stops li { display: grid; align-content: start; padding: var(--sp-card); border-radius: var(--r); background: var(--ground-2); min-width: 0; }
 .pl-n { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--gold); font-variant-numeric: tabular-nums; }
 .pl-stops h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); text-wrap: balance; }
 .pl-stops h3 + p { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: var(--sp-2); text-wrap: pretty; }
@@ -204,6 +202,7 @@
 .pl-pair p { margin: 0; }
 .pl-pair span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-bottom: var(--sp-kicker); }
 .pl-pair b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
+@media (max-width: 734px) { .pl-pair .pl-a b { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }   /* полное имя стоит одной строкой */
 .pl-pair .pl-b b { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
 .pl-b b { background: linear-gradient(100deg, rgb(255, 240, 190), var(--gold) 45%, rgb(214, 150, 70)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (min-width: 735px) { .pl-pair { text-align: center; } }
@@ -489,14 +488,14 @@ a.pl-place { cursor: pointer; }
 .pl-chain li.me::before { content: ""; position: absolute; left: calc(-1 * var(--sp-6)); top: 0; bottom: 0; width: 1px; background: var(--ink); }
 .pl-chain b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); overflow-wrap: anywhere; text-wrap: pretty; }
 .pl-chain small { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-@media (min-width: 735px) {
+@media (min-width: 1069px) {
   .pl-chain > ol { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; gap: var(--sp-5); padding: var(--sp-5) 0 0; }
   .pl-chain > ol::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; background: linear-gradient(to right, transparent, var(--line) var(--sp-6), var(--line) calc(100% - var(--sp-6)), transparent); }
   .pl-chain li.me::before { left: 0; right: 0; top: calc(-1 * var(--sp-5)); bottom: auto; width: auto; height: 1px; }
   .pl-chain li { grid-template-rows: var(--l-sign) auto auto; }   /* у первого звена слова о связи нет: имена всё равно стоят на одной строке */
   .pl-chain li > b { grid-row: 2; } .pl-chain li > small { grid-row: 3; }
 }
-@media (min-width: 735px) and (max-width: 1068px) { .pl-chain > ol { gap: var(--sp-2); } .pl-chain b { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+@media (min-width: 1069px) { .pl-chain b { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 
 /* чтение: главы строками на чёрном, стихи открываются тут же без рамки в рамке */
 .pl-read { margin-top: var(--sp-content); background: none; border-radius: 0; overflow: visible; border-block: 1px solid var(--line); }
@@ -767,13 +766,13 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-bento.plain { text-align: left; } .pl-bento.plain > li:first-child > div { background: var(--ground-2); } .pl-bento.plain > li > div { padding: var(--sp-card); } .pl-bento.plain > li > div > * + * { margin-top: var(--sp-kicker); }
 .pl-bento.plain p:not(.pl-note) { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 .pl-pics { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--side)); scroll-padding-left: var(--side); } .pl-pics::-webkit-scrollbar { display: none; }
-.pl-pics ul { text-align: left; display: flex; gap: var(--sp-card-gap); width: max-content; padding-inline: var(--side); } .pl-pics li { width: 260px; scroll-snap-align: start; } .pl-pics a { display: block; color: inherit; text-decoration: none; }
+.pl-pics ul { text-align: left; display: flex; gap: var(--sp-card-gap); width: max-content; padding-inline: var(--side); } .pl-pics li { width: 260px; scroll-snap-align: start; } .pl-pics li > a { display: block; color: inherit; text-decoration: none; }
 .pl-pics li div { border-radius: var(--r); overflow: hidden; aspect-ratio: var(--ar); background: var(--ground-2); } .pl-pics img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .pl-pics p { margin-top: var(--sp-caption); font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: pretty; } .pl-pics b { font-weight: 600; color: var(--ink); }
 @media (min-width: 735px) {
   .pl-pics { margin-inline: 0; overflow: visible; } .pl-pics ul { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: auto; padding-inline: 0; } .pl-pics li { width: auto; }
   .pl-shot figure { max-width: var(--w); margin-inline: auto; } .pl-shot.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .pl-part:is(.side, .left) .pl-head, .pl-part:is(.side, .left) .pl-pull { text-align: left; margin-inline: 0; } .pl-part:is(.side, .left) .pl-pull > p { text-wrap: pretty; } .pl-part:is(.side, .left) .pl-lead { margin-inline: 0; text-wrap: pretty; }
+  .pl-part:is(.side, .left) .pl-head, .pl-part:is(.side, .left) .pl-pull { text-align: left; margin-inline: 0; } .pl-part:is(.side, .left) .pl-pull > p:not(.pl-ref) { text-wrap: pretty; } .pl-part:is(.side, .left) .pl-lead { margin-inline: 0; text-wrap: pretty; }
   .pl-part.side { display: grid; grid-template: "pic head" auto "pic rest" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-10); align-items: start; } .pl-part.side > * { margin-top: 0; }
   .pl-part.side .pl-head { grid-area: head; } .pl-part.side .pl-shot { grid-area: pic; } .pl-part.side .pl-rest-of { grid-area: rest; margin-top: var(--sp-content); } .pl-part.side .pl-shot figure { margin-inline: 0; }
   .pl-part.side .pl-facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-kicker); }
@@ -787,7 +786,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-film:focus-visible { outline-offset: -6px; }
 .pl-shot img { aspect-ratio: var(--crop, auto); object-fit: cover; object-position: var(--at, 50% 50%); }
 .pl-part + .pl-part { margin-top: var(--sp-24); } .pl-part:has(> .pl-head:only-child) + .pl-part { margin-top: var(--sp-content); }
-.pl-pull.long > p { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } .pl-pull.long > p + p { margin-top: var(--sp-para); }
+.pl-pull.long > p:not(.pl-ref) { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } .pl-pull.long > p + p { margin-top: var(--sp-para); }
 .pl-nums button { display: block; width: 100%; text-align: inherit; } .pl-nums.one { grid-template-columns: minmax(0, 1fr); } .pl-nums[hidden] { display: none; }
 
 /* ── Рассмотреть вблизи (parts.ts: look) ── образец: «Take a closer look» apple.com/iphone-18-pro и /apple-watch-series-12: сцена 390×640 · 820×720 · 1440×760, капсулы 56 со скруглением 28 через 12, на iPhone одна карточка внизу */
@@ -850,8 +849,8 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-sheet li { padding-block: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; } .pl-sheet li small { display: block; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); } .pl-sheet ul { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
 @media (min-width: 735px) { .pl-globe { aspect-ratio: 21 / 10; } }
 @media (min-width: 1069px) { .pl-world > .pl-chips { padding-inline: var(--col-side); } }
-.pl-pull > p + p { margin-top: var(--sp-para); }
-@media (min-width: 735px) { .pl-people > ol > li { width: 372px; } } .voice-line input { height: 44px; }
+.pl-pull > p + p:not(.pl-ref) { margin-top: var(--sp-para); }
+@media (min-width: 735px) { .pl-people > ol > li { width: 372px; } }
 
 /* ── Путь по карте прокруткой ── образец: сцена, которая стоит, пока страница едет: apple.com/iphone-18-pro, #cameras; одна карта, путь ведёт прокрутка, подписано только то место, где он сейчас */
 .pl-road figure { margin: 0; } .pl-road figure img { width: 100%; height: auto; }
@@ -904,3 +903,12 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-lilas > li > .pl-where { margin: 0 0 var(--sp-kicker); } .pl-lilas h3 { margin-top: 0; }
 @media (min-width: 735px) { .pl-wave > li, .pl-lilas > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); align-items: baseline; } .pl-wave > li > *, .pl-lilas > li > * { grid-column: 2; min-width: 0; } .pl-wave > li > .pl-when, .pl-lilas > li > .pl-where { grid-column: 1; grid-row: 1; margin: 0; } }
 .pl-open { padding-bottom: var(--sp-row); display: grid; gap: var(--sp-5); max-width: 720px; }
+
+/* ── Запись голоса ── образец: music.apple.com, страница альбома: кнопка, полоса 4, время под ней 12/16; полоса ведётся пальцем на 44 */
+.pl-part .voice { max-width: 620px; margin: var(--sp-content) 0 0; }
+.voice-line { position: relative; height: 44px; }
+.voice-line::before, .voice-line .over { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 2px; background: var(--line); }
+.voice-line .over { background: var(--ink); clip-path: inset(0 100% 0 0); }
+.voice-line input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+.voice-line:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.voice-time { grid-column: 2; display: flex; justify-content: space-between; margin-top: calc(-1 * var(--sp-3)); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-variant-numeric: tabular-nums; color: var(--ink-2); }
