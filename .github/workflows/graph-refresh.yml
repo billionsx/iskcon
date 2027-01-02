@@ -19,4 +19,4 @@ jobs:
           git config user.name Claude && git config user.email noreply@anthropic.com
           git add apps/web/src/dhama/graph/base.*.json.gz
           git diff --cached --quiet && { echo "::notice::снимок не изменился"; exit 0; }
-          git commit -qm "Снимок базы для связей и поиска [skip pdf]" && git push -qf origin HEAD:graph-refresh
+          git commit -qm "Снимок базы для связей и поиска [skip pdf]" && git push -qf origin HEAD:refs/heads/graph-refresh

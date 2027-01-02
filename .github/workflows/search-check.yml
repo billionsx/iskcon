@@ -38,7 +38,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: latest }
       - run: |
-          (LIVE=1 bun tools/graph/serve.ts 8799 > /tmp/serve.log 2>&1 &); mkdir -p /tmp/g && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null 2>&1; sudo bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh" > /dev/null 2>&1; npx playwright install --with-deps webkit > /dev/null 2>&1
+          (LIVE=1 bun tools/graph/serve.ts 8799 > /tmp/serve.log 2>&1 &); mkdir -p /tmp/g && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null 2>&1; timeout 100 sudo bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh" > /dev/null 2>&1; for k in 1 2 3; do timeout 120 npx playwright install --with-deps webkit > /dev/null 2>&1 && break; done
           for i in $(seq 1 40); do curl -s -o /dev/null localhost:8799/search && break; sleep 1; done; cp "$GITHUB_WORKSPACE/tools/graph/look.mjs" . && node look.mjs http://localhost:8799 ${{ matrix.size }} /tmp/r; tail -5 /tmp/serve.log
       - if: always()
         uses: actions/upload-artifact@v4

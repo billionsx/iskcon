@@ -14,6 +14,7 @@ import { core, forms, index, near, split } from "./words";
 import { HEADS } from "../persons/heads";
 import { SITE_ORDER, SITE_PAGES, DHAMA_PARTS, LEVELS, sayOf, DHAMA_SLUGS } from "../pages";
 import { ETERNAL, ETERNAL_RU, REFS, SOULS } from "../chrono/data";
+import { lite } from "../lite";
 import { thumbFor } from "../../personaGallery";
 import { captionFact, compileCatalogue, code } from "../archive/photos/catalogue";
 
@@ -77,14 +78,14 @@ for (const [en, ru, c] of [["India", "Индия", "IN"], ["USA", "США", "US"
 for (const [id, p] of Object.entries(json<Record<string, { name: P2; where: P2; about: P2; google: string; who?: string[] }>>(path(D, "persons/places.json")))) {
   const key = `place:${id.replace(/^place-/, "")}`, same = placeBy.get(nameKey(p.name.en)) ?? placeBy.get(nameKey(p.name.ru)), at = /query=(-?[\d.]+)(?:%2C|,)(-?[\d.]+)/.exec(p.google);
   if (same && same !== key) alias.set(key, same);
-  const k = put({ key, kind: "place", type: "holy", ru: p.name.ru, en: p.name.en, lineRu: p.where.ru, lineEn: p.where.en, textRu: p.about.ru, textEn: p.about.en, lat: at ? +at[1] : undefined, lng: at ? +at[2] : undefined, rank: 60, src: "persons/places.json" });
+  const k = put({ key, kind: "place", type: (p as { photo?: unknown }).photo ? "city" : "holy", ru: p.name.ru, en: p.name.en, lineRu: p.where.ru, lineEn: p.where.en, ...((p as { photo?: unknown }).photo ? {} /* строка фотоархива: город известен, слова о нём сказаны о снимке, а не о месте */ : { textRu: p.about.ru, textEn: p.about.en }), lat: at ? +at[1] : undefined, lng: at ? +at[2] : undefined, rank: (p as { photo?: unknown }).photo ? 40 : 60, src: "persons/places.json" });
   for (const n of [p.name.ru, p.name.en]) know(n, k);
   if (/India|Индия/.test(p.where.en)) tie(k, "within", country("IN"), "persons/places.json");
   for (const w of p.who ?? []) tie(personKey(w), "was-at", k, "persons/places.json", { sure: "primary" });
 }
 const CUT = / (?:temple|airport|храм|аэропорт)$/i;
 /** Строка места из летописи и архивов: «Juhu, Bombay», «Flight from Delhi to London» → точное место и города. */
-function spots(en: string, ru: string, src: string): string[] {
+function spots(en: string, ru: string, src: string, known = false): string[] {
   en = en.trim(); ru = ru.trim(); if (!en) return [];
   const whole = placeBy.get(nameKey(en)) ?? placeBy.get(nameKey(ru)); if (whole) return [whole];
   const key = nameKey(en), hit: [number, string][] = []; let left = ` ${key} `;
@@ -93,6 +94,7 @@ function spots(en: string, ru: string, src: string): string[] {
   let list = [...new Set(hit.sort((a, b) => a[0] - b[0]).map((x) => x[1]))];
   const cities = list.filter((k) => nodes.get(k)!.type !== "country" && nodes.get(k)!.type !== "region" && nodes.get(k)!.type !== "sea"); if (cities.length) list = cities;
   if (list.length === 1 && !rest) return list;   // «Butler, Pennsylvania»: город и край, а не место внутри города
+  if (known) return list;
   if (!list.length) { miss(`место: ${en} = ${ru}`); return []; }
   if (list.length > 1 || /^(flight|train|night train|bus|on the road|traveling|at sea|aboard|near |a village|a mango)/i.test(en)) return list;
   // одно место внутри города: храм, улица, парк
@@ -111,7 +113,7 @@ const ENT = db("entities"), NAMES = db("entity_names"), PROF = new Map(db("entit
 /** Тексты прежней базы перед показом: слова по закону сайта (docs/dhama/names.md). Предложение, где «Господь» стоит без имени или говорится об алтаре, не показывается, по нему только ищут. */
 const CASE: Record<string, string> = { я: "Гауранга", и: "Гауранги", е: "Гауранге", ю: "Гаурангу", ей: "Гаурангой" };
 /** Закон имён в строках о сущности: о Гауранге Махапрабху говорится этим именем. Слова внутри «ёлочек» (названия, цитаты) и собственные имена (Шри Чайтанья Матх, Чайтанья дас) не трогаются. */
-const named = (t: string): string => t.replace(/(?<!«[^»]*)(?<!Байтхака )(?:Господ[ьауеом]+ )?(?:Шри )?(?:Кришн[аеыуой]+ )?Чайтань(ей|[иею])(?: Махапрабху)?(?![а-яё-])/g, (_m, c) => `${CASE[c]} Махапрабху`), namedEn = (t: string): string => t.replace(/(?:Lord )?Śrī (?:Kṛṣṇa )?Caitanya Mahāprabhu|Śrī Caitanya(?! M| S|-)/g, "Gaurāṅga Mahāprabhu");
+const named = (t: string): string => t.replace(/(?<!«[^»]*)(?<!Байтхака )(?:Господ[ьауеом]+ )?(?:Шри )?(?:Кришн[аеыуой]+ )?Чайтань(ей|[иею])(?: Махапрабху)?(?![а-яё-])/g, (_m, c) => `${CASE[c]} Махапрабху`).replace(/(?<!«[^»]*)(?:Господь )?(?:Шри )?(?:Кришна )?Чайтанья Махапрабху/g, "Гауранга Махапрабху"), namedEn = (t: string): string => t.replace(/(?:Lord )?Śrī (?:Kṛṣṇa )?Caitanya Mahāprabhu|Śrī Caitanya(?! M| S|-)/g, "Gaurāṅga Mahāprabhu");
 const law = (t?: string | null): string => (t ?? "").replace(/(?<!«)(?:Господ[ьауеом]+ )?(?:Шри )?(?:Кришн[аеыуой]+ )?Чайтань(ей|[яиею]) Махапрабху/g, (_m, c) => `${CASE[c]} Махапрабху`).replace(/Одиш(?=[аиеуой])/g, "Орисс").replace(/Ориссой/g, "Ориссой").replace(/Орисси/g, "Ориссы").split(/(?<=[.!?])\s+|\n/).filter((x) => !/Господ(?:ь|а|у|ом|е)(?! «?[А-ЯЁ])|алтар|Mah[āa]bh[āa]va Dh|Махабхава Дхам/.test(x)).join(" ").trim();
 const CATS = new Map<string, string[]>(); for (const c of db("entity_categories") as any[]) (CATS.get(c.entity_id) ?? CATS.set(c.entity_id, []).get(c.entity_id)!).push(c.category);
 const LILA: [string, string, string][] = [["lila-gauranga", "Гауранга Лила", "Gaurāṅga Līlā"], ["lila-krishna", "Кришна Лила", "Kṛṣṇa Līlā"], ["ramayana", "«Рамаяна»", "Rāmāyaṇa"], ["mahabharata", "«Махабхарата»", "Mahābhārata"], ["lila-bhagavatam", "«Шримад-Бхагаватам»", "Śrīmad-Bhāgavatam"]];
@@ -161,7 +163,7 @@ for (const r of db("entity_relations") as any[]) {
 }
 /** Открытый состав Махабхава Дхамы. */
 const roster = json<any>(path(ROOT, "docs/data/dhama/original-extras.json")).roster as { title: string; items: { name: string; id?: string }[] }[];
-let inDhama = 0; for (const g of roster) for (const i of g.items) { if (!i.id) continue; const n = nodes.get(personKey(i.id)); if (n) { n.dhama = 1; n.rank = Math.max(n.rank, 55); inDhama++; } else miss(`состав Дхамы: ${i.name} (${i.id})`); }
+let inDhama = 0; for (const g of roster) for (const i of g.items) { if (!i.id) continue; const n = nodes.get(personKey(i.id)) ?? nodes.get(real(`place:${i.id}`)); if (n) { n.dhama = 1; n.rank = Math.max(n.rank, 55); inDhama++; } else miss(`состав Дхамы: ${i.name} (${i.id})`); }
 
 /* ── святые места ── */
 const dhamaKey: Record<string, string> = {};
@@ -299,6 +301,7 @@ for (const [s, p] of nameOf) {
   if (h) continue;
   put({ key: `page:${s || "home"}`, kind: "page", ru: part?.title[1] ?? p.name[1], en: part?.title[0] ?? p.name[0], lineRu: say?.[1], lineEn: say?.[0], names: part ? [part.name[0], part.name[1]] : undefined, href: s ? `/${s}` : "/", img: part?.image, rank: 75, src: "pages.ts" });
 }
+put({ key: "page:home", kind: "page", ru: "Махабхава Дхама", en: "Mahābhāva Dhāma", lineRu: sayOf("")?.[1], lineEn: sayOf("")?.[0], names: ["Главная страница", "Home page"], href: "/", rank: 78, src: "pages.ts" });
 /* разделы приложения, открытые на сайте: прежний поиск их находил */
 for (const m of readFileSync(path(WEB, "src/searchStatic.ts"), "utf8").matchAll(/\{ id: "(calendar|japa|darshan|verse|prasadam|cookbook|offering|dhama|centers|kirtans|katha)", title: "([^"]+)", subtitle: "([^"]+)", keywords: "([^"]*)", href: "?([^"\s}]+)"? \}/g)) {
   const href = m[5].startsWith("/") ? m[5] : undefined; if (href) put({ key: `page:app-${m[1]}`, kind: "page", ru: m[2], en: m[2], lineRu: m[3].includes("алтар") ? undefined : m[3], extra: m[4], href, ruOnly: 1, rank: 50, src: "searchStatic.ts" });
@@ -332,6 +335,53 @@ for (const [s, list] of byArtist) for (const t of list) { const k = put({ key: `
 const speaker = new Map<string, string>(); for (const s of db("katha_speakers") as any[]) { const c = byCore.get(core(s.name)); speaker.set(s.slug, put({ key: c?.length === 1 ? c[0] : `person:${s.slug}`, kind: "person", ru: s.name, en: s.name, lineRu: cut(s.role, 150), rank: 28, src: `katha_speakers/${s.slug}` })); }
 for (const a of db("katha_albums") as any[]) { const k = put({ key: `audio:katha-${a.id}`, kind: "audio", type: "katha", ru: a.title, en: a.title, lineRu: [nodes.get(speaker.get(a.speaker_slug) ?? "")?.ru, a.note].filter(Boolean).join(". "), textRu: (titles.get(a.id) ?? []).join("\n").slice(0, 12000), date: /\d{4}/.exec(a.year ?? "")?.[0], rank: 24, href: `/katha/${a.id}`, ruOnly: 1, src: `katha_albums/${a.id}` }); tie(k, "made-by", speaker.get(a.speaker_slug), "katha_albums", { sure: "secondary" }); }
 
+/* ── цитаты с источниками и события жизни со страниц личностей ── */
+const MON = "январ феврал март апрел ма[йя] июн июл август сентябр октябр ноябр декабр".split(" ").map((x) => new RegExp(`^${x}`, "i"));
+/** День или год из слов «Ула, 2 сентября 1838 года»; если назван не один год, это не дата события. */
+const dated = (t: string): string | undefined => {
+  const years = [...new Set(t.match(/(?<!\d)(1[4-9]\d\d|20\d\d)(?!\d)/g) ?? [])]; if (years.length !== 1 || /\d{4}[–-]\d/.test(t)) return;
+  const m = /(?:(?<!\d)(\d{1,2})\s+)?([а-яё]+)\s+\d{4}/i.exec(t), n = m ? MON.findIndex((x) => x.test(m[2])) : -1; return n < 0 ? years[0] : `${years[0]}-${String(n + 1).padStart(2, "0")}${m![1] ? "-" + m![1].padStart(2, "0") : ""}`;
+};
+/** Якорь стиха в разделе чтения страницы, как его ставит persons/kit.ts. */
+const verseId = (en: string) => { const m = /(Ādi|Madhya|Antya)-līlā · Chapter (\d+) · Texts? (\d+)(?:–\d+)?$/.exec(en); return m ? `v-${m[1].toLowerCase().replace("ā", "a")}-${m[2]}-${m[3]}` : ""; };
+const VOICE = new Map<string, string | undefined>(), voice = (en: string) => { if (!VOICE.has(en)) { const a = (byCore.get(core(en)) ?? []).filter((k) => nodes.get(k)?.type !== "disciple"); VOICE.set(en, /^Śrīla Prabhupāda$/.test(en) ? PRABHUPADA : /^Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura/.test(en) ? "person:bhaktisiddhanta" : a.length === 1 ? a[0] : undefined); } return VOICE.get(en); };
+const WHOSE = (json<any[]>(path(D, "persons/names.json")) as { id: string; en: string }[]).filter((x) => !/^(book|place)-/.test(x.id)).map((x) => ({ k: [x.id, SAME[x.id], `${x.id}-raya`, `${x.id}-dasa-babaji`, x.id.replace("-babaji", "-dasa-babaji")].filter(Boolean).map((i) => personKey(i!)).find((k) => nodes.has(k)), en: new RegExp(x.en) })).filter((x) => x.k);
+/** Короткая запись стиха, какой её набирают: «ЧЧ Мадхья 8.282», «CC Madhya 8.282». */
+const short = (en: string): string[] | undefined => { const m = /(Ādi|Madhya|Antya)-līlā · Chapter (\d+) · Texts? (\d+)/.exec(en); return m ? [`ЧЧ ${{ Ādi: "Ади", Madhya: "Мадхья", Antya: "Антья" }[m[1]]} ${m[2]}.${m[3]}`, `CC ${m[1]} ${m[2]}.${m[3]}`] : undefined; };
+const SCRIPT: [RegExp, string][] = [[/^Śrī Caitanya-caritāmṛta/, "cc"], [/^Śrīmad-Bhāgavatam/, "sb"], [/^Bhagavad-gītā/, "bg"]];
+for (const h of HEADS as any[]) {
+  if (h.status !== "live") continue; const dir = path(D, "persons/content", h.id), per = real(`person:${h.id}`), S = `persons/${h.id}`, story = json<any[]>(path(dir, "story.json"));
+  const used = new Map<string, string>(), read = new Set<string>(); for (const b of story) { if (!b.id || b.hidden) continue; if (b.block === "pl-read") for (const i of b.own?.items ?? []) for (const k of i.verses ?? []) read.add(k); for (const m of JSON.stringify(b).matchAll(/"(?:cite|source|verse)":"([^"]+)"/g)) if (!used.has(m[1])) used.set(m[1], b.id); }
+  let src: Record<string, any> = {}; try { src = json(path(dir, "sources.json")); } catch { /* страница без источников */ }
+  for (const [id, q] of Object.entries(src)) {
+    if (!q.text?.ru || !q.ref?.ru) continue; const line = (l: "en" | "ru") => q.ref[l].replace(/\n| · /g, ", ").replace(/, (Глава|Текст|Часть|Песнь|Стих)(?= )/g, (_: string, w: string) => ", " + w.toLowerCase()), v = verseId(q.ref.en), inside = (t: string) => t.replace(/\n/g, " ").replace(/^«([^»]*)»$/, "$1");
+    const k = put({ key: `quote:${h.id}-${id}`, kind: "quote", ru: `«${cut(inside(q.text.ru), 150)}»`, en: `“${cut(inside(q.text.en).replace(/“/g, "‘").replace(/”/g, "’"), 150)}”`, lineRu: line("ru"), lineEn: line("en"), textRu: q.text.ru.length > 150 ? q.text.ru : undefined, textEn: q.text.en.length > 150 ? q.text.en : undefined, href: `/${h.slug}${v && read.has(id) ? "#" + v : used.has(id) ? "#" + used.get(id) : ""}`, rank: 30, names: short(q.ref.en), src: S });
+    tie(k, "about", per, S, { sure: "primary" }); const w = voice(q.who?.en ?? ""); if (w) tie(w, "said", k, S, { sure: "primary" });
+    for (const [re, b] of SCRIPT) if (re.test(q.ref.en) && bookBy.has(b)) tie(k, "cites", bookBy.get(b), S, { sure: "primary", note: line("ru") });
+    for (const n of WHOSE) if (n.k !== per && n.en.test(q.text.en)) tie(k, "about", n.k, S, { sure: "primary" });
+  }
+  const self = WHOSE.find((x) => x.k === per)?.en, exact = new Set<string>();
+  const happened = (title: { ru: string; en: string }, where: { ru: string; en: string }, text: { ru: string; en: string } | undefined, at: string, cites: string[], date = dated(where.ru) ?? dated(title.ru)) => {
+    const k = put({ key: `event:${h.id}-${slug(title.en).slice(0, 60)}`, kind: "event", type: "lila", ru: cut(title.ru, 130), en: cut(title.en, 130), lineRu: where.ru, lineEn: where.en, textRu: text?.ru, textEn: text?.en, date, rank: 36, href: `/${h.slug}#${at}`, src: S });
+    tie(k, !self || self.test(`${title.en} ${text?.en ?? ""}`) || at === "life" ? "who" : "about", per, S, { sure: "primary" }); if (date?.length === 10) exact.add(date); for (const p of spots(at === "life" ? title.en : where.en, at === "life" ? title.ru : where.ru, S, true)) tie(k, "at", p, S, { sure: "primary" });
+    for (const n of WHOSE) if (n.k !== per && n.en.test(`${title.en} ${text?.en ?? ""}`)) tie(k, "who", n.k, S, { sure: "primary" });
+    for (const c of cites) if (nodes.has(`quote:${h.id}-${c}`)) tie(k, "see", `quote:${h.id}-${c}`, S, { sure: "primary" });
+  };
+  for (const b of story) { if (!b.id || b.hidden) continue;
+    if (b.block === "pl-lila") for (const i of b.own?.items ?? []) if (i.title?.ru && i.where?.ru) happened(i.title, i.where, i.text, b.id, i.cite ? [i.cite] : []);
+    if (Array.isArray(b.own?.stops)) for (const x of b.own.stops) { if (!x.name?.en) continue; for (const p of spots(x.name.en, x.name.ru, S, true)) tie(per, "was-at", p, S, { sure: "primary", note: (x.year ?? x.when)?.ru }); }
+  }
+  if (existsSync(path(dir, "years.json"))) for (const part of json<any[]>(path(dir, "years.json"))) for (const x of part.list ?? []) if (x.text?.ru && x.when?.ru && !exact.has(dated(x.when.ru) ?? "")) { const say = (l: "en" | "ru") => x.text[l].replace(/\.$/, ""); happened({ ru: say("ru"), en: say("en") }, { ru: `${h.short?.ru ?? h.name.ru}, ${x.when.ru}`, en: `${h.short?.en ?? h.name.en}, ${x.when.en}` }, undefined, "life", []); }
+}
+
+/* ── книга «GAURANGA!» и заметки dāsa ── */
+const DASA = put({ key: "person:dasa", kind: "person", ru: "dāsa", en: "dāsa", names: ["даса", "dasa"], href: "/dasa", rank: 60, src: "pages.ts" });
+{ const ru = json<any>(path(D, "book/book.json")), en = json<any>(path(D, "book/book.en.json")), G = put({ key: "book:gauranga", kind: "book", ru: "GAURANGA!", en: "GAURANGA!", lineRu: `${ru.subtitle}. Книга dāsa`, lineEn: `${en.subtitle}. A book by dāsa`, names: ["Гауранга книга"], date: String(ru.year), href: "/gauranga-book", rank: 82, src: "book/book.json" });
+  tie(DASA, "author-of", G, "book/book.json", { sure: "primary" }); tie(G, "about", real("person:chaitanya"), "book/book.json", { sure: "primary" });
+  const flat = (x: any): string => typeof x === "string" ? x : Array.isArray(x) ? (typeof x[0] === "string" && /^[a-z]\w{0,8}$/.test(x[0]) ? x.slice(1) : x).map(flat).join("\n") : x && typeof x === "object" ? Object.values(x).map(flat).join("\n") : "", enBy = new Map<number, any>(en.parts.flatMap((p: any) => p.chapters.map((c: any) => [c.n, c])));
+  for (const p of ru.parts) for (const c of p.chapters) { const e = enBy.get(c.n), k = put({ key: `text:gauranga-${c.n}`, kind: "text", type: "chapter", ru: c.title, en: e?.title ?? c.title, lineRu: `GAURANGA!, ${p.title.toLowerCase()} «${p.name}», глава ${c.n}`, lineEn: `GAURANGA!, chapter ${c.n}`, textRu: flat(c.text), textEn: flat(e?.text) || undefined, href: `/gauranga-book/read#c${c.n}`, rank: 34, src: "book/book.json" }); tie(k, "part-of", G, "book/book.json", { sure: "primary" }); } }
+for (const f of readdirSync(path(D, "editorial/sources")).filter((x) => x.endsWith(".json"))) for (const a of json<any[]>(path(D, "editorial/sources", f))) { const t = a.translations.ru, k = put({ key: `text:dasa-${a.slug}`, kind: "text", type: "note", ru: cut(t.title, 110), en: cut(t.title, 110), lineRu: `Заметка dāsa, ${sayRu(a.date)}`, textRu: t.paragraphs.join("\n"), date: a.date, href: `/dasa/${a.slug}`, ruOnly: 1, rank: 24, src: "editorial" }); tie(DASA, "author-of", k, "editorial", { sure: "primary" }); }
+
 /* ── новые записи: docs/dhama/zapis.md ── */
 const REC = path(D, "graph/records"); const later: [string, any, string][] = []; let recN = 0;
 if (existsSync(REC)) for (const f of readdirSync(REC).filter((x) => x.endsWith(".jsonl")).sort()) for (const [i, line] of readFileSync(path(REC, f), "utf8").split("\n").entries()) {
@@ -353,6 +403,49 @@ for (const x of nodes.values()) {
   if (x.kind === "person") { x.ru = x.ru.replace(/ Деви Даси(?= |$)/, " деви даси").replace(/ Дас(а?)(?= |$)/g, " дас$1"); x.en = x.en.replace(/ Dev[īi] Dās[īi](?= |$)/, " devī dāsī").replace(/ Dāsa(?= |$)/g, " dāsa"); }
   if ((x.lineRu ?? "").length < 12 && x.kind === "place" && x.type === "holy") x.lineRu = undefined;
 }
-for (const n of nodes.values()) if (["person", "place", "work", "book", "group"].includes(n.kind)) { if (n.lineRu) n.lineRu = named(n.lineRu); if (n.lineEn) n.lineEn = namedEn(n.lineEn); }
+/* как имя говорят вслух и пишут коротко: источник такого написания не даёт, а ищут так */
+const SPOKEN: Record<string, { names: string[]; en?: string }> = { "person:jayapataka-swami": { names: ["Джай Патака", "Джай Патака Свами"] }, "place:navadvipa-tovp": { names: ["TOVP", "ТОВП", "Temple of the Vedic Planetarium", "Адбхута Мандир"], en: "Temple of the Vedic Planetarium, ISKCON" } };
+for (const [k, v] of Object.entries(SPOKEN)) { const n = nodes.get(real(k)); if (!n) { miss(`написание без личности: ${k}`); continue; } n.names = [...new Set([...(n.names ?? []), ...v.names])]; if (v.en) n.en = v.en; }
+/* личность, у которой в источнике есть только русское имя: простая запись латиницей, без диакритики, которой источник не даёт */
+const LATIN: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "yo", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "ph", х: "h", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
+const latin = (t: string) => t.replace(/Дж/g, "J").replace(/дж/g, "j").replace(/Свами/g, "Swami").replace(/[А-Яа-яЁё]/g, (c) => { const v = LATIN[c.toLowerCase()]; return c === c.toLowerCase() ? v : v.replace(/^./, (x) => x.toUpperCase()); });
+for (const n of nodes.values()) if (n.kind === "person" && /[А-Яа-яЁё]/.test(n.en)) n.en = latin(n.en);
+for (const n of nodes.values()) if (["person", "place", "work", "book", "group", "song", "audio"].includes(n.kind)) { if (n.lineRu) n.lineRu = named(n.lineRu); if (n.lineEn) n.lineEn = namedEn(n.lineEn); }
 return { nodes, edges, alias: new Map([...alias.keys()].map((k) => [k, real(k)] as [string, string]).filter(([a, b]) => a !== b && nodes.has(b))), lost: [...lost].sort((a, b) => b[1] - a[1]), merged, counts: { inDhama, life: lifeN, photos: photoN, records: recN } };
 }
+
+/** Лента Махабхава Дхамы, гости и снимки @mahabhava: видео, записи и фотографии, которые уже стоят на главной. Список живёт в блоках главной: сборка берёт живые, без сети берёт запасной снимок seo/blocks.json. */
+export function siteMedia(g: Graph, web: string, live?: { kind: string; text: string | null }[]): number {
+  const say = JSON.parse(readFileSync(path(web, "src/dhama/en.json"), "utf8")) as Record<string, string>, blocks = live ?? (JSON.parse(readFileSync(path(web, "src/seo/blocks.json"), "utf8")).blocks as { kind: string; text: string | null }[]);
+  const M = "январ феврал март апрел ма[йя] июн июл август сентябр октябр ноябр декабр".split(" ").map((x) => new RegExp(`^${x}`, "i")), ME = "January February March April May June July August September October November December".split(" ");
+  const day = (t: string) => { const m = /(?:(\d{1,2})\s+)?([а-яё]+)\s+(20\d\d)/i.exec(t), n = m ? M.findIndex((x) => x.test(m[2])) : -1; return n < 0 ? undefined : { iso: `${m![3]}-${String(n + 1).padStart(2, "0")}${m![1] ? "-" + m![1].padStart(2, "0") : ""}`, en: m![1] ? `${ME[n]} ${+m![1]}, ${m![3]}` : `${ME[n]} ${m![3]}` }; };
+  /* Кто назван в подписи: все слова имени из состава Дхамы стоят в тексте. По лицам никого не узнаём. */
+  const who = [...g.nodes.values()].filter((n) => n.kind === "person" && (n.dhama || n.type !== "disciple")).map((n) => ({ k: n.key, w: core(n.ru).split(" ").filter(Boolean), d: n.dhama ? 1 : 0 })).filter((x) => x.w.length > 1).sort((a, b) => b.d - a.d || b.w.length - a.w.length);
+  const named = (t: string) => { const have = new Set((t.toLowerCase().replace(/ё/g, "е").match(/[\p{L}\p{M}]+/gu) ?? []).flatMap((w) => forms(w))), out: string[] = []; const used = new Set<string>(); for (const p of who) if (p.w.every((w) => have.has(w)) && !used.has(p.w.join(" "))) { used.add(p.w.join(" ")); out.push(p.k); } return out.slice(0, 6); };
+  let n = 0; const DH = "Махабхава Дхама", DE = "Mahābhāva Dhāma";
+  for (const b of blocks) if (["guests", "chronicle", "instagram"].includes(b.kind)) {
+    let list: { who: string; when?: string; items: { kind: string; src: string; poster?: string; cap?: string; when?: string; who?: string }[] }[]; try { list = JSON.parse(b.text || "[]"); } catch { continue; }
+    for (const v of list) for (const x of v.items) {
+      if (!/^\/media\/[\w/.-]+$/.test(x.src)) continue; const kind: Kind = x.kind === "video" ? "video" : x.kind === "audio" ? "audio" : "photo", key = `${kind}:md-${x.src.split("/").pop()!.replace(/\.\w+$/, "")}`; if (g.nodes.has(key)) continue;
+      const cap = x.cap && !/алтар/i.test(x.cap) ? x.cap.replace(/\s+/g, " ").trim() : "", guest = b.kind === "guests" ? v.who : "", when = x.when || (b.kind === "instagram" ? "" : v.when || v.who), d = when ? day(when) : undefined, pic = kind === "photo" ? x.src : x.poster;
+      const ru = cap || guest || DH, en = (cap && say[x.cap!]) || (!cap && guest && say[guest]) || (cap ? "" : DE);
+      g.nodes.set(key, { key, kind, type: "dhama", ru: ru.length > 150 ? ru.slice(0, ru.lastIndexOf(" ", 148)) + "…" : ru, en: en ? (en.length > 150 ? en.slice(0, en.lastIndexOf(" ", 148)) + "…" : en) : ru, lineRu: [cap && guest ? guest : "", ru === DH || guest ? "" : DH, guest && !cap ? DH : "", when && when !== ru ? when.replace(/^[А-ЯЁ]/, (c) => c.toLowerCase()) : ""].filter(Boolean).join(", ") || undefined, lineEn: [en === DE ? "" : DE, d?.en].filter(Boolean).join(", ") || undefined, date: d?.iso, img: pic ? lite(pic) : undefined, file: x.src, rank: b.kind === "guests" ? 40 : 30, names: ["mahabhava", "лента", "даршан"], src: `blocks/${b.kind}` });
+      const tie = (rel: Rel, to: string) => { if (g.nodes.has(to)) g.edges.set(`${key}|${rel}|${to}`, { from: key, rel, to, src: `blocks/${b.kind}`, sure: "primary" }); };
+      tie("part-of", "page:home"); for (const k of named(`${guest} ${x.cap ?? ""}`)) tie(kind === "photo" ? "shown" : "about", k); n++;
+    }
+  }
+  return n;
+}
+
+/** Слова частей презентации. Их страницы собирает браузер, поэтому текст берётся из уже готовой разметки без скриптов (tools/seo/text.cjs → dist/seo): одна сцена под своим заголовком, один текст. */
+export function siteTexts(g: Graph, seo: string): number {
+  let n = 0; if (!existsSync(path(seo, "ru"))) return 0;
+  const plain = (x: string) => x.replace(/<\/(?:p|li|h\d|footer|blockquote|dt|dd|header)>/g, "\n").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[\u2011]/g, "-").replace(/[ \u00a0\t]+/g, " ").replace(/ *\n\s*/g, "\n").trim();
+  const scenes = (l: string, f: string) => { const at = path(seo, l, f); if (!existsSync(at)) return []; return readFileSync(at, "utf8").split(/(?=<h2)/).slice(1).map((x) => { const m = /^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(x); return m ? { t: plain(m[1]).replace(/\n/g, " "), x: plain(x.slice(m[0].length)) } : { t: "", x: plain(x) }; }); };
+  for (const f of readdirSync(path(seo, "ru")).filter((x) => /^[a-z-]+\.html$/.test(x))) {
+    const s = f.slice(0, -5), ru = scenes("ru", f), en = scenes("en", f), page = g.nodes.get(`page:${s}`); if (!page) continue;
+    ru.forEach((a, i) => { if (!a.t || a.x.length < 60 || a.t.length > 160) return; const b = en.length === ru.length ? en[i] : undefined, key = `text:${s}-${i + 1}`; g.nodes.set(key, { key, kind: "text", type: "chapter", ru: a.t, en: b?.t || page.en, lineRu: page.ru, lineEn: page.en, textRu: a.x, textEn: b?.x || undefined, href: page.href, rank: 44, ...(b ? {} : { ruOnly: 1 as const }), src: `seo/${s}` }); g.edges.set(`${key}|part-of|${page.key}`, { from: key, rel: "part-of", to: page.key, src: `seo/${s}`, sure: "primary" }); n++; });
+  }
+  return n;
+}
+
