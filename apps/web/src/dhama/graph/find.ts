@@ -6,7 +6,7 @@
  *   /api/find/day?d=09-17&l=ru                                                                      события этого дня во все годы (календарь)
  */
 import { KINDS, RELS, TABS, type Kind, type Rel, type Tab } from "./model";
-import { bucket, CHUNK, exactDay, TEXTS, type Head } from "./shape";
+import { bucket, CHUNK, dayOfYear, exactDay, TEXTS, type Head } from "./shape";
 import { core as coreName, forms, near, terms, type Term } from "./words";
 
 export type L = "en" | "ru";
@@ -171,7 +171,8 @@ export async function card(x: Index, key: string, l: L) {
 
 /** События дня во все годы: для календаря и для окна «В этот день». Только точные дни: промежутки, «около» и спорные даты сюда не входят (shape.ts, VAGUE). */
 export async function onDay(x: Index, d: string, l: L) {
-  const c = await x.base(), want = +d.slice(0, 2) * 100 + +d.slice(3), ev = c.kinds.indexOf("event"), ids: number[] = []; for (let i = 0; i < c.n; i++) if (c.kind[i] === ev && c.rank[i] >= 15 && c.date[i] % 10000 === want && !(l === "en" && c.hide[i])) ids.push(i);
+  const want = dayOfYear(d); if (!want) return { hits: [] };
+  const c = await x.base(), ev = c.kinds.indexOf("event"), ids: number[] = []; for (let i = 0; i < c.n; i++) if (c.kind[i] === ev && c.rank[i] >= 15 && c.date[i] % 10000 === want && exactDay(c.date[i]) && !(l === "en" && c.hide[i])) ids.push(i);
   const rows = await x.rows(ids.sort((a, b) => c.date[a] - c.date[b] || c.rank[b] - c.rank[a])); return { d, hits: [...rows.values()].filter((r) => !r.key.startsWith("event:day-")).slice(0, 200).map((r) => hit(r, l)) };
 }
 
@@ -180,6 +181,6 @@ export async function findApi(url: URL, x: Index): Promise<unknown | null> {
   const g = (k: string) => url.searchParams.get(k) ?? "", l: L = g("l") === "ru" ? "ru" : "en", key = (k: string) => (/^[a-z]+:[A-Za-z0-9._\-]{1,110}$/.test(g(k)) ? g(k) : undefined), num = (k: string) => (/^\d{1,5}$/.test(g(k)) ? +g(k) : undefined);
   if (url.pathname === "/api/find") return find(x, { q: g("q"), l, tab: TABS.find((t) => t.id === g("tab"))?.id, who: key("who"), at: key("at"), from: num("from"), to: num("to"), dhama: g("dhama") === "1", skip: num("skip"), ...(g("sort") === "date" ? { sort: "date" as const } : {}), ...(/^[a-z,-]{2,90}(~[a-z]{2,10})?$/.test(g("how")) ? { how: g("how") } : {}) });
   if (url.pathname === "/api/find/card") return key("k") ? ((await card(x, key("k")!, l)) ?? { missing: 1 }) : { missing: 1 };
-  if (url.pathname === "/api/find/day") return /^\d\d-\d\d$/.test(g("d")) ? onDay(x, g("d"), l) : { hits: [] };
+  if (url.pathname === "/api/find/day") return onDay(x, g("d"), l);
   return null;
 }

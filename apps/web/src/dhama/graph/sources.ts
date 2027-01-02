@@ -181,7 +181,10 @@ for (const r of db("entity_links") as any[]) { if (r.kind !== "tirtha") continue
 /* ── центры ── */
 const CT: Record<string, P2> = { temple: { ru: "Храм", en: "Temple" }, restaurant: { ru: "Ресторан", en: "Restaurant" }, farm: { ru: "Ферма", en: "Farm" } };
 const towns = [...nodes.values()].filter((n) => n.kind === "place" && n.type === "city" && n.lat);
+/* Точки снимка, которые указывают на другой город: Вриндаван стоял в США, австралийский Ньюкасл в Англии, Остин в Нью-Йорке, Денпасар посреди Калимантана. Место остаётся, точка и связь по близости нет. Исправленная в базе точка проходит сама. */
+const ASTRAY: Record<string, [number, number]> = { vrindavan: [39.967, -80.607], newcastle: [54.972, -1.63], austin: [40.713, -74.006], denpasar: [-0.789, 113.921] };
 for (const c of db("centers") as any[]) {
+  const wrong = ASTRAY[c.slug]; if (wrong && c.lat && km(c.lat, c.lng, ...wrong) < 5) c.lat = c.lng = null;
   const cc = iso(c.country), t = CT[c.type], where = (l: "ru" | "en") => [t?.[l], c.city, cc && nodes.get(country(cc) ?? "")?.[l]].filter(Boolean).join(", "); if (c.country && !cc) miss(`страна центра: ${c.country}`);
   const k = put({ key: `center:${c.slug}`, kind: "center", type: c.type, ru: c.name, en: c.name, lineRu: where("ru"), lineEn: where("en"), lat: c.lat ?? undefined, lng: c.lng ?? undefined, rank: 25, href: `/iskcon/centers/${c.slug}`, ruOnly: 1, src: `centers/${c.slug}` });
   const near = c.lat ? towns.map((n) => [km(c.lat, c.lng, n.lat!, n.lng!), n.key] as const).sort((a, b) => a[0] - b[0])[0] : undefined, city = (c.city && placeBy.get(nameKey(c.city))) || (near && near[0] < 25 ? near[1] : undefined);

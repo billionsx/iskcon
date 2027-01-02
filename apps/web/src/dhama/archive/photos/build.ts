@@ -65,7 +65,7 @@ function render(l:"en"|"ru",css:string,js:string,theme:string,first:Photo[],year
 </div></div></dialog></main>${footBar(menu)}<script id="ph-data" type="application/json">${json({first,films:films.map(({id,count,path})=>({id,count,path})),total,indexUrl,u,l,covers})}</script><script src="${js}" defer></script></body></html>`;
 }
 /** The cover of a year is chosen by eye; the cover of a trip is a captioned photograph, never a detail, a meal, rest or a massage. */
-const YEAR_COVERS=["ct18-195","ct09-035","ct06-061","ct06-073","ct06-146","ct24-014","ct14-094","ct24-214"];
+const YEAR_COVERS=["ct18-195","ct09-035","ct06-061","ct06-073","ct05-182","ct24-014","ct14-094","ct24-214"];
 function coverRanks(captions:Record<string,Caption>):Record<string,number>{
  const out:Record<string,number>={};
  for(const c of Object.values(captions))if(c.activity&&!/hands$|hands playing|massage|meal|eating|rest|feet|\bcar\b|automobile/i.test(c.activity))out[c.id]=1;
