@@ -7,7 +7,9 @@ async function wirePhotos() {
  const photoURL=(p,kind)=>"/media/sp-archive/"+kind+"/"+p.id+(kind==="o"?".jpg":".webp");
  const fields=["q","year","place","film"];
  const loc=g=>l==="ru"?g.placeRu:g.place,credit=g=>l==="ru"?g.authorRu:g.author;
- const alt=p=>[u.title,loc(p.fact),p.fact.year,p.id.toUpperCase()].filter(Boolean).join(", ");
+ const facts=p=>p.caption?{...p.fact,year:p.caption.year||p.fact.year,place:p.caption.place||p.fact.place,placeRu:p.caption.placeRu||p.fact.placeRu,author:p.caption.author||p.fact.author,authorRu:p.caption.authorRu||p.fact.authorRu}:p.fact;
+ const description=p=>p.caption?[l==="ru"?p.caption.activityRu:p.caption.activity,l==="ru"?p.caption.eventRu:p.caption.event].filter(Boolean).join(" · "):"";
+ const alt=p=>[u.title,loc(facts(p)),facts(p).year,description(p),p.id.toUpperCase()].filter(Boolean).join(", ");
  const norm=s=>String(s||"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[-‐‑‒–—−_]/g," ").trim().replace(/\s+/g," ");
  const filmBy=new Map(films.map(f=>[f.id,f])),firstBy=new Map(first.map(p=>[p.id,p]));
  let photos=[],byId=new Map(),filtered=[],position=new Map(),ready=false,initBusy=false,cols=2,tileWidth=0,rowGap=20,captionHeight=0,offsets=[],rowHeights=[],extent=0,raf=0,layoutW=0,focusCode=null;
@@ -25,6 +27,13 @@ async function wirePhotos() {
    for(const [n,width,height,gid] of f.rows){let id=f.id+"-"+String(n).padStart(3,"0");if(![n,width,height,gid].every(Number.isInteger)||n<=last||n>999||width<=0||height<=0||!f.groups[gid]||by.has(id))throw Error("photo index");let p={id,film:f.id,width,height,gid,fact:f.groups[gid]};all.push(p);by.set(id,p);last=n;}
   }
   if(all.length!==total||first.some(p=>!by.has(p.id)||by.get(p.id).width!==p.width||by.get(p.id).height!==p.height||JSON.stringify(by.get(p.id).fact)!==JSON.stringify(p.fact)))throw Error("archive bootstrap");
+  if(!data.captions||typeof data.captions!=="object"||Array.isArray(data.captions))throw Error("caption index");
+  for(const [id,c] of Object.entries(data.captions)){
+   const p=by.get(id);if(!p||!c||c.id!==id||![c.source,c.year,c.place,c.placeRu,c.author,c.authorRu,c.activity,c.activityRu,c.event,c.eventRu].every(v=>typeof v==="string")||c.year&&!/^\d{4}$/.test(c.year)||!!c.place!==!!c.placeRu||!!c.author!==!!c.authorRu||!!c.activity!==!!c.activityRu||!!c.event!==!!c.eventRu||!c.year&&!c.place&&!c.author&&!c.activity&&!c.event)throw Error("caption identity");
+   const u=new URL(c.source);if(u.origin!=="https://yoga.krishna.com"||u.pathname!=="/cgi-bin/ImageFolio42/imageFolio.cgi"||u.searchParams.get("action")!=="view"||u.searchParams.get("image")!==id.toUpperCase()+".jpg"||u.searchParams.get("link")!=="Prabhupada_Photos"||[...u.searchParams.keys()].join(",")!=="action,image,img,link,tt"||!/^\d+$/.test(u.searchParams.get("img")||"")||u.searchParams.get("tt")!==""||u.hash||u.username||u.password)throw Error("caption source");
+   for(const k of ["year","place","placeRu","author","authorRu"])if(c[k]&&p.fact[k]&&c[k]!==p.fact[k])throw Error("caption conflict");
+   p.caption=c;
+  }
   return [all,by];
  }
  function validateRoll(data,id){
@@ -121,8 +130,8 @@ async function wirePhotos() {
  window.addEventListener("resize",()=>{if(!ready)return;const oldIndex=Math.max(0,rowAt(Math.max(0,scrollY-gridTop())))*cols,anchor=filtered[oldIndex]?.id;layout();if(!dialog.open&&anchor&&scrollY>gridTop())scrollToIndex(position.get(anchor));else schedule();},{passive:true});
  function query(){return Object.fromEntries(fields.map(k=>[k,form.elements[k].value]));}
  function matches(p,q){
-  const g=p.fact;if(q.film&&p.film!==q.film||q.year&&(q.year==="unknown"?!!g.year:g.year!==q.year)||q.place&&(q.place==="unknown"?!!g.place:g.place!==q.place))return false;
-  const terms=norm(q.q).split(" ").filter(Boolean),words=[p.id,g.year,g.place,g.placeRu,g.author,g.authorRu].map(norm),frame=p.id.split("-")[1];
+  const g=facts(p);if(q.film&&p.film!==q.film||q.year&&(q.year==="unknown"?!!g.year:g.year!==q.year)||q.place&&(q.place==="unknown"?!!g.place:g.place!==q.place))return false;
+  const terms=norm(q.q).split(" ").filter(Boolean),words=[p.id,g.year,g.place,g.placeRu,g.author,g.authorRu,p.caption?.activity,p.caption?.activityRu,p.caption?.event,p.caption?.eventRu].map(norm),frame=p.id.split("-")[1];
   for(let i=0;i<terms.length;i++){let t=terms[i];if(/^ct\d{2}$/.test(t)&&/^\d{1,6}$/.test(terms[i+1]||"")){let n=terms[++i];if(p.film!==t||!(n.length<3?frame.startsWith(n):Number(n)===Number(frame)))return false;}else if(/^\d{1,6}$/.test(t)){if(t!==g.year&&Number(t)!==Number(frame))return false;}else if(!words.some(w=>w.includes(t)))return false;}return true;
  }
  function save(){const p=new URLSearchParams(location.search);for(const k of fields){const v=form.elements[k].value;if(v)p.set(k,v);else p.delete(k);}history.replaceState(history.state,"",location.pathname+(p.size?"?"+p:"")+location.hash);}
@@ -157,7 +166,8 @@ async function wirePhotos() {
    dialog.showModal();document.documentElement.style.overflow="hidden";$(".ph-close").focus();
   }
   if(push){if(firstOpen){history.pushState({...history.state,photo:true,openerPhoto:openerCode,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
-  const g=p.fact;$("#ph-caption").textContent=[p.id.toUpperCase(),loc(g),g.year&&(l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");
+  const g=facts(p);$("#ph-caption").textContent=[p.id.toUpperCase(),loc(g),g.year&&(l==="ru"?g.year+" год":g.year)].filter(Boolean).join(" · ");
+  const activity=$(".ph-activity"),evidence=$(".ph-caption-source"),captionSeparator=$(".ph-caption-separator");activity.textContent=description(p);activity.hidden=!activity.textContent;evidence.hidden=!p.caption;captionSeparator.hidden=!p.caption;if(p.caption)evidence.href=p.caption.source;else evidence.removeAttribute("href");
   $(".ph-source").hidden=true;$(".ph-credit-separator").hidden=true;
   const original=$(".ph-original");original.href=photoURL(p,"o");original.textContent=p.id.toUpperCase();original.setAttribute("aria-label",u.original+": "+original.textContent);
   const set=setFor(p),index=set.indexOf(p);$(".ph-counter span").textContent=(index+1)+" / "+num(set.length);$(".ph-prev").disabled=index<=0;$(".ph-next").disabled=index>=set.length-1;
