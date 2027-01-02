@@ -25,9 +25,9 @@ function useLight(): boolean {
   return light;
 }
 
-function bindReaderNext(root: HTMLElement, main: HTMLElement, path: string, close: () => void) {
-  const target = parseBookPath(path)?.target;
-  if (!target) return;
+function bindReaderNext(root: HTMLElement, main: HTMLElement, currentPath: () => string, close: () => void) {
+  const target = () => parseBookPath(currentPath())?.target;
+  if (!target()) return;
   // Не вычисляем адрес по номеру: объединённые стихи и переходы между
   // разделами уже учитывает сама читалка. На время загрузки перехода нет.
   const layer = () => main.querySelector<HTMLElement>("[data-reader-layer]")?.dataset.readerLayer;
@@ -54,7 +54,7 @@ function bindReaderNext(root: HTMLElement, main: HTMLElement, path: string, clos
   });
   const sync = () => {
     // Переход внутри книги меняет слой раньше, чем обновится адрес.
-    const reading = !!layer() || !!target?.chapter;
+    const reading = !!layer() || !!target()?.chapter;
     const visible = reading && !!next();
     for (const { link, button } of buttons) {
       if (reading && link.isConnected) link.replaceWith(button);
@@ -73,6 +73,7 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
   const box = useRef<HTMLDivElement>(null);
   const route = useRef(go);
   route.current = go;
+  const pathRef = useRef(path); pathRef.current = path;
   const { links, current } = useLibraryLinks(work, path);
   const places = [...tabs, ...links].map((x, i) => ({
     // Название книги уже стоит над содержанием.
@@ -84,9 +85,16 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
   const m = { ...menu(place, false), places, ...(tab && !place.name ? { name: tab.label } : {}) };
   // Пока грузятся главы, оставляем на месте кнопки, диалог и ссылки самой полки.
   const fixed = work ? tabs.length + 1 : places.length;
-  const html = globalBar(m) + localBar({ ...m, places: places.slice(0, fixed) });
+  const topHtml = globalBar(m), localHtml = localBar({ ...m, places: places.slice(0, fixed) });
+  const html = topHtml + localHtml;
+  // Языковые href меняются при нормализации адреса внутри книги, но это не изменение структуры меню.
+  // Нормализованный шаблон используется только как ключ; в DOM всегда настоящие ссылки.
+  const topShape = work && m.tongues ? globalBar({ ...m, tongues: Object.fromEntries(Object.keys(m.tongues).map(k => [k, "#"])) }) : topHtml;
+  const layoutKey = topShape + localHtml;
+  const htmlRef = useRef(html); htmlRef.current = html;
   const contents = places.length > fixed ? localBar(m) : "";
   const control = useRef<ReturnType<typeof wireMenu> | null>(null);
+  const syncReaderNext = useRef<(() => void) | undefined>(undefined);
   const active = places.findIndex(x => x.href === current);
   useLayoutEffect(() => {
     const el = box.current!;
@@ -94,12 +102,13 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
     if (!main) return;
     // Содержимое полосы стиха принадлежит React, даже если меню сменило адрес.
     const focused = document.activeElement;
-    el.innerHTML = html;
+    el.innerHTML = htmlRef.current;
     el.querySelector(".ln-strip")?.prepend(verseBar);
     let wired: ReturnType<typeof wireMenu> | undefined;
     let last: HTMLElement | undefined;
     const wasInert = main.inert;
-    const syncNext = bindReaderNext(el, main, path, () => wired?.close());
+    const syncNext = bindReaderNext(el, main, () => pathRef.current, () => wired?.close());
+    syncReaderNext.current = syncNext;
     const bind = () => {
       syncNext?.();
       // При позднем открытии стиха сохраняем обработчики Escape и фокус диалога.
@@ -126,8 +135,17 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
     const observer = new MutationObserver(bind);
     observer.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "data-reader-layer"] });
     observer.observe(el, { attributes: true, attributeFilter: ["class"], subtree: true });
-    return () => { observer.disconnect(); wired?.stop(); control.current = null; main.inert = wasInert; };
-  }, [html, path, verseBar]);
+    return () => { observer.disconnect(); wired?.stop(); control.current = null; syncReaderNext.current = undefined; main.inert = wasInert; };
+  }, [layoutKey, verseBar]);
+  useLayoutEffect(() => {
+    if (!work || !box.current) return;
+    const template = document.createElement("template"); template.innerHTML = topHtml;
+    const links = new Map(Array.from(template.content.querySelectorAll<HTMLAnchorElement>(".gn-tongue"), a => [a.hreflang, a.getAttribute("href")]));
+    for (const a of box.current.querySelectorAll<HTMLAnchorElement>(".gn-tongue")) {
+      const href = links.get(a.hreflang); if (href != null && a.getAttribute("href") !== href) a.setAttribute("href", href);
+    }
+  }, [topHtml, layoutKey, work]);
+  useLayoutEffect(() => syncReaderNext.current?.(), [path, layoutKey]);
   useEffect(() => {
     const first = box.current?.querySelector<HTMLElement>(".ln-places");
     if (!first) return;
@@ -144,11 +162,11 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
         list.style.setProperty("--rows", String(Math.ceil(list.childElementCount / 2)));
       }
     }
-    control.current?.place(work && active >= 0 ? active - tabs.length : active);
     return () => {
       while (list.childElementCount > keep) list.lastElementChild!.remove();
     };
-  }, [html, path, contents, fixed, active, work, tabs.length]);
+  }, [layoutKey, contents, fixed, work, tabs.length]);
+  useEffect(() => { control.current?.place(work && active >= 0 ? active - tabs.length : active); }, [layoutKey, contents, active, work, tabs.length]);
   return <div ref={box} className="lib-site" data-pinned-menu="" />;
 }
 

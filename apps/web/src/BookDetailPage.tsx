@@ -2537,6 +2537,8 @@ function VerseReader({ navigationPending = false, verseBar, semanticHeading = fa
   }, [semanticHeading, data, work, refStr]);
   useLayoutEffect(() => {
     if (!semanticHeading || navigationFocus == null || !data) return;
+    // Поздний ответ не должен забирать фокус у уже открытого окна навигации библиотеки.
+    if (LIB && document.querySelector(".lib-site .ln.open, .lib-site .gn.open")) { onConsumeNavigationFocus?.(); return; }
     const page = readerPageRef.current;
     const target = page?.querySelectorAll<HTMLButtonElement>(":scope > nav button, :scope > [data-read-scroll] > nav button")[navigationFocus];
     if (target && !target.disabled) target.focus({ preventScroll: true });
