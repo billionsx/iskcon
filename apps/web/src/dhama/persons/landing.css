@@ -15,9 +15,9 @@
 
 /* заголовок главы: малая строка цветом, крупное название, одна фраза */
 .pl-head { max-width: 860px; }
-.pl-kick { font-family: var(--text); font-weight: 600; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--gold); margin-bottom: var(--sp-kicker); }
+.pl-kick { font-family: var(--display); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--gold); margin-bottom: var(--sp-eyebrow); }
 .pl-head h2, .pl-bar h2 { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
-.pl-lead { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: var(--sp-lead); text-wrap: pretty; max-width: 620px; }
+.pl-lead { font-family: var(--display); font-weight: 600; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: var(--sp-lead); text-wrap: pretty; max-width: 620px; }
 @media (min-width: 735px) { .pl-head { text-align: center; margin-inline: auto; } .pl-lead { margin-inline: auto; text-wrap: balance; } }
 
 /* крупная цитата главы */
@@ -494,7 +494,7 @@ a.pl-place { cursor: pointer; }
 
 /* ── Шкала расстояний между строками разных видов: один набор на все блоки ──
    подпись или надзаголовок → своё имя или заголовок; заголовок → текст; слова → источник; соседние пункты; шапка сцены → её тело */
-.pl-kick, .pl-when { margin-bottom: var(--sp-kicker); }
+.pl-kick { margin-bottom: var(--sp-eyebrow); } .pl-when { margin-bottom: var(--sp-kicker); }
 .pl-lead { margin-top: var(--sp-lead); }
 .pl-ept, .pl-wave blockquote { margin-top: var(--sp-para); }
 .pl-where { margin-top: var(--sp-kicker); }

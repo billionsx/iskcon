@@ -1,6 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════════════
    СТАНДАРТ Махабхава Дхамы: единственное место, где живут размеры.
-   Мерки сняты с apple.com 28.12.2026, таблица: docs/dhama/apple-com.md.
+   Каждое число сверено с живыми страницами apple.com 2.01.2027: 20 страниц, iPhone 390, iPad 820, MacBook 1440.
+   Адрес, элемент и число у каждой переменной: docs/dhama/standard-sverka.md (данные: tools/dhama/apple-types.json).
+   Поменять число здесь и не поменять его в таблице нельзя: tools/dhama/apple-lint.py остановит публикацию.
 
    Три экрана: iPhone до 734 · iPad 735–1068 · MacBook от 1069.
    У каждого стиля текста три числа: --t размер, --l высота строки, --k между буквами.
@@ -12,29 +14,29 @@
    Берут все страницы Махабхава Дхамы: презентация (.mds) и страницы личностей (.dhs).
    ════════════════════════════════════════════════════════════════════════════ */
 :root {
-  /* крупные строки на узком iPhone чуть меньше, чтобы ни одна не вышла за поле: 375 и 402 измерены в Safari 28.12.2026 */
+  /* размеры iPhone одни от 375 до 734, как у Apple; строка ужимается только на экране уже 375, чтобы не выйти за поле */
   /* главный заголовок страницы */
-  --t-hero: min(48px, 11.6vw); --l-hero: 52px; --k-hero: -0.144px;
+  --t-hero: min(48px, 12.8vw); --l-hero: 52px; --k-hero: -0.144px;
   /* крупная фраза на тёмном */
-  --t-phrase: min(40px, 9.9vw); --l-phrase: 44px; --k-phrase: 0px;
+  --t-phrase: min(40px, 10.67vw); --l-phrase: 44px; --k-phrase: 0px;
   /* заголовок раздела */
-  --t-title: min(32px, 7.7vw); --l-title: 36px; --k-title: 0.128px;
+  --t-title: min(32px, 8.54vw); --l-title: 36px; --k-title: 0.128px;
   /* плитка главной страницы: одна во всю ширину и малая */
-  --t-tile: min(32px, 7.7vw); --l-tile: 36px; --k-tile: 0.128px;
-  --t-tile2: min(32px, 7.7vw); --l-tile2: 36px; --k-tile2: 0.128px;
+  --t-tile: min(32px, 8.54vw); --l-tile: 36px; --k-tile: 0.064px;
+  --t-tile2: min(32px, 8.54vw); --l-tile2: 36px; --k-tile2: 0.064px;
   /* второй заголовок */
-  --t-title2: min(28px, 6.97vw); --l-title2: 32px; --k-title2: 0.196px;
+  --t-title2: min(28px, 7.47vw); --l-title2: 32px; --k-title2: 0.196px;
   /* подзаголовок */
   --t-sub: 21px; --l-sub: 25px; --k-sub: 0.231px;
   /* малый подзаголовок: длинный стих, вступление */
   --t-sub2: 19px; --l-sub2: 27px; --k-sub2: 0.228px;
   /* надзаголовок и крупное число: одна мерка на всех экранах */
   --t-eyebrow: 21px; --l-eyebrow: 25px; --k-eyebrow: 0.231px;
-  --t-number: min(48px, 11.6vw); --l-number: 52px; --k-number: -0.144px;
+  --t-number: min(48px, 12.8vw); --l-number: 48px; --k-number: -0.144px;
   /* основной текст */
   --t-body: 17px; --l-body: 25px; --k-body: -0.374px;
   /* имя под снимком в половину экрана iPhone */
-  --t-name: min(17px, 4.2vw); --l-name: 23px; --k-name: -0.374px;
+  --t-name: min(17px, 4.54vw); --l-name: 21px; --k-name: -0.374px;
   /* текст карточки */
   --t-card: 14px; --l-card: 18px; --k-card: -0.224px;
   /* подпись */
@@ -57,7 +59,7 @@
   --t-figure: min(118px, 30vw); --l-figure: 0.92; --k-figure: -0.03em;
 
   /* огромный заголовок рассказа (apple.com, 96/100 на MacBook) и число-картина во весь экран: час, счёт. Одна мерка на все страницы */
-  --t-giant: min(48px, 11.6vw); --l-giant: 52px; --k-giant: -0.144px;
+  --t-giant: min(48px, 12.8vw); --l-giant: 52px; --k-giant: -0.144px;
   --t-poster: min(39vw, 420px); --l-poster: 0.98; --k-poster: -0.045em;
 
   /* слово в разрядку над заголовком: GAMECHANGERS (слово владельца 29.12.2026). Последней букве лишний промежуток убирает отступ самой строки */
@@ -71,17 +73,18 @@
   /* Отношения между строками: одно отношение, одно число во всех блоках. Значения для iPhone; iPad и MacBook ниже, в тех же порогах.
      Раздел и поле уже заданы и здесь не повторяются: --section (раздел сверху и снизу 112 · 120 · 144), от него --gap и --pad
      (между разделами и половина, persons/persona.css), поле слева и справа --gutter и --side. */
-  --sp-kicker: var(--sp-2);     /* надзаголовок или метка → свой заголовок или имя: 8 · 8 · 8 */
-  --sp-lead: var(--sp-3);       /* заголовок → вступление: 12 · 16 · 20 */
+  --sp-eyebrow: var(--sp-3);    /* надзаголовок → заголовок раздела или главы: 12 · 18 · 20 */
+  --sp-kicker: var(--sp-2);     /* метка → имя внутри карточки: 8 · 8 · 8 */
+  --sp-lead: 14px;              /* заголовок → вступление: 14 · 24 · 24 */
   --sp-content: var(--sp-8);    /* шапка блока (заголовок со вступлением) → содержимое: 32 · 40 · 48 */
-  --sp-para: var(--sp-3);       /* абзац → абзац, заголовок пункта → его текст: 12 · 12 · 16 */
-  --sp-quote: var(--sp-6);      /* текст → цитата, стих, снимок внутри рассказа: 24 · 24 · 32 */
-  --sp-source: var(--sp-2);     /* цитата → строка источника: 8 · 8 · 8 */
-  --sp-caption: var(--sp-2);    /* фото → подпись: 8 · 8 · 8 */
-  --sp-card: var(--sp-5);       /* поле внутри карточки: 20 · 24 · 32 */
-  --sp-card-s: var(--sp-5);     /* поле внутри малой плитки (до 280 в ширину): 20 · 20 · 24 */
-  --sp-card-gap: var(--sp-3);   /* между карточками: 12 · 20 · 20 */
-  --sp-row: var(--sp-4);        /* строка списка сверху и снизу: 16 · 16 · 20 */
+  --sp-para: 14px;              /* абзац → абзац, заголовок пункта → его текст: 14 · 14 · 14 */
+  --sp-quote: var(--sp-8);      /* текст → цитата, стих, снимок внутри рассказа: 32 · 56 · 64 */
+  --sp-source: 14px;            /* цитата → строка источника: 14 · 14 · 14 */
+  --sp-caption: var(--sp-3);    /* фото → подпись: 12 · 12 · 16 */
+  --sp-card: 28px;              /* поле внутри карточки: 28 · 28 · 32 */
+  --sp-card-s: var(--sp-5);     /* поле внутри малой плитки (у Apple такой нет): 20 · 20 · 24 */
+  --sp-card-gap: var(--sp-5);   /* между карточками: 20 · 20 · 20 */
+  --sp-row: var(--sp-6);        /* строка списка сверху и снизу: 24 · 24 · 28 */
   --sp-item: var(--sp-6);       /* между соседними пунктами: 24 · 32 · 32 */
 
   /* прочие меры и углы */
@@ -111,7 +114,7 @@
     --t-giant: 80px; --l-giant: 84px; --k-giant: -1.2px;
     --t-figure: min(118px, 13.6vw); --t-number: 48px; --t-hero: 64px; --l-hero: 68px; --k-hero: -0.576px;
     --t-phrase: 64px; --l-phrase: 68px; --k-phrase: -0.576px;
-    --t-tile: 48px; --l-tile: 52px; --k-tile: -0.144px;
+    --t-tile: 48px; --l-tile: 52px; --k-tile: -0.096px;
     --t-title: 40px; --l-title: 44px; --k-title: 0px;
     --t-title2: 32px; --l-title2: 36px; --k-title2: 0.128px;
     --t-sub: 24px; --l-sub: 28px; --k-sub: 0.216px;
@@ -121,7 +124,7 @@
     --t-wide: 24px; --l-wide: 28px; --k-wide: 0.5em;
     --t-local: 32px; --l-local: 36px; --k-local: 0.128px;
     --section: 120px;
-    --sp-lead: var(--sp-4); --sp-content: var(--sp-10); --sp-card: var(--sp-6); --sp-card-gap: var(--sp-5); --sp-item: var(--sp-8);
+    --sp-eyebrow: 18px; --sp-lead: var(--sp-6); --sp-content: var(--sp-10); --sp-quote: var(--sp-14); --sp-item: var(--sp-8);
   }
 }
 @media (min-width: 834px) {
@@ -138,7 +141,7 @@
     --t-sub: 28px; --l-sub: 32px; --k-sub: 0.196px;
     --t-local: 40px; --l-local: 44px; --k-local: 0px;
     --section: 144px;
-    --sp-lead: var(--sp-5); --sp-content: var(--sp-12); --sp-para: var(--sp-4); --sp-quote: var(--sp-8); --sp-card: var(--sp-8); --sp-card-s: var(--sp-6); --sp-row: var(--sp-5);
+    --sp-eyebrow: var(--sp-5); --sp-content: var(--sp-12); --sp-quote: var(--sp-16); --sp-caption: var(--sp-4); --sp-card: var(--sp-8); --sp-card-s: var(--sp-6); --sp-row: 28px;
   }
 }
 @media (min-aspect-ratio: 4/5) { :root { --t-slogan: clamp(40px, 5.05vw, 98px); } }
