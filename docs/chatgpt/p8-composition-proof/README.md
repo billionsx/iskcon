@@ -1,0 +1,6 @@
+# П8 — локальная композиция №246 + №257 + №258
+Не вливать ветку мерки. 3533c624 exact code №257 (поверх №246) + 024a616b exact №258. Локальная трёхсторонняя сверка: build.ts без конфликта; client.js три overlap, photos.css один. Сохранены maps.info(open), maps.photo(null,false), key pointer focus, текущие 3 slots; убраны только устаревшие loading :has. `git apply --check` на exact #257 — exit0. [composition.patch](composition.patch), SHA256 505dc4dded1f5fc5cc6c7d91979031115d91c21f9788d8ad576c3232e307881e; дополнительно сохранить motion.test.cjs из №258. Это предложение для Claude, не merge.
+Штатный фото-builder exit0, тесты на нейтральных локальных SVG, не полная Vite композиции (полные Vite отдельно №257 и №258). 
+- [Карта](map.json): 6/6, 8724 mapped, 445 unknown, 1969 unconfirmed, 35 cities, pinch/return/retry/place sheet.
+- [Viewer](viewer.json): 6/6, все существующие жесты и связь.
+- [Motion](motion-fixed.json): 4/4 ×12, 820 ru: src 24, hidden 36, fullMidMotion 0, fixed400 >34 45/150; 820 en: src 24, hidden 36, fullMidMotion 0, fixed400 >34 42/150; 1440 ru: src 24, hidden 36, fullMidMotion 0, fixed400 >34 44/89; 1440 en: src 24, hidden 36, fullMidMotion 0, fixed400 >34 34/157. 0 JS/external во всех. >34ms всё ещё есть; физический iOS не проверен.
