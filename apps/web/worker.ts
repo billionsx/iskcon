@@ -48,7 +48,7 @@ import { fillLibrary } from "./src/library/seo";
 import { pre, first, firstAt, shareOf, early, menuFirst, wordsAt, SLOT } from "./src/seo/pre";
 import { appScreen, LOOKUP, missingPage, type Match } from "./src/seo/fallback";
 import { sitemapAt } from "./src/seo/sitemap";
-import { fill as fillWork, workDescription, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
+import { fill as fillWork, workDescription, textHtml, worksAt, isSongPage, type Text as WorkText } from "./src/library/acharya/works";
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -3959,7 +3959,7 @@ export default {
       const own = work.page.text ? await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/t/${work.page.id}.json`)) : null;
       const text2 = own?.ok ? await own.json() as WorkText : null;
       const wp = { ...work.page, description: workDescription(work.page, text2) };
-      if (got.ok) return new Response(fillWork(await got.text(), wp, url.origin, text2 ? textHtml(text2, wp.lang) : ""), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": work.page.lang, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
+      if (got.ok) return new Response(fillWork(await got.text(), wp, url.origin, text2 ? textHtml(text2, wp.lang, isSongPage(wp.id)) : ""), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": work.page.lang, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
     }
 
     /* ПОЛКИ НА ХИНДИ И БЕНГАЛИ (src/library/shelf.build.ts, 30.12.2026): готовые страницы, книга с них открывается по-английски. */

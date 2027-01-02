@@ -12,6 +12,7 @@ import { at as addressOf, indic, isOpen, langAt, langsOf, near as nearest, type 
 import { native } from "../../dhama/translit";
 import { aboutOf as nativeAboutOf, saidOf, titleOf, latin } from "./native";
 import explanations from "./explanations.ru-en.json";
+import { songReading } from "./song";
 
 /** В самом списке трудов два языка; хинди и бенгали даёт native.ts. */
 type Pair = Record<"en" | "ru", string>;
@@ -61,6 +62,7 @@ const EN_TITLE = new Set([
 ]);
 const secondTitleLang = (w: Work) => EN_TITLE.has(w.id) && w.lang?.length === 1 && w.lang[0] === "en" ? "en" : "sa-Latn";
 const BY_ID = new Map(WORKS.map((w) => [w.id, w])), ROOT = "/acharya-books/works";
+export const isSongPage = (id: string): boolean => BY_ID.get(id)?.kind === "song";
 
 /** Имена ачарьев полностью и адрес страницы каждого. */
 export const ACHARYAS: Record<string, { name: Words; slug: string }> = {
@@ -205,11 +207,11 @@ function index(l: Lang): string {
     + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"${searchNames(by)}><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
 /** Текст, который стоит на самой странице: подлинник латиницей (iast) или по-английски (own), старый английский перевод (en), примечания издания. */
-export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; /** То же кириллицей для пения, строфа в строфу: стоит на русской странице. */ cyr?: string[]; /** Номера строф, как они напечатаны в издании: когда счёт прерывается или начинается заново. */ num?: number[]; own?: string[]; /** То же по-русски: стоит на русской странице вместо английского. */ ownRu?: string[]; /** Русский текст: строфа в строфу с iast, абзац в абзац с prose, примечание к примечанию. */ ru?: string[]; proseRu?: string[]; notesRu?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания, **жирным** то, что жирно в издании. */ prose?: string[]; /** Звучание абзацев «= » и «~ » по порядку: латиницей и кириллицей. */ say?: string[]; sing?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; /** Перевод на другие языки, часть в часть с подлинником: v со строфами, prose с абзацами, notes с примечаниями. Русский стоит в ru, proseRu, notesRu. */ to?: Partial<Record<Lang, Said>>; source?: Pair }
+export interface Text { /** Индексы явно обозначенных припевов, от нуля (без предположений). */ refrain?: number[]; /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; /** То же кириллицей для пения, строфа в строфу: стоит на русской странице. */ cyr?: string[]; /** Номера строф, как они напечатаны в издании: когда счёт прерывается или начинается заново. */ num?: number[]; own?: string[]; /** То же по-русски: стоит на русской странице вместо английского. */ ownRu?: string[]; /** Русский текст: строфа в строфу с iast, абзац в абзац с prose, примечание к примечанию. */ ru?: string[]; proseRu?: string[]; notesRu?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания, **жирным** то, что жирно в издании. */ prose?: string[]; /** Звучание абзацев «= » и «~ » по порядку: латиницей и кириллицей. */ say?: string[]; sing?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; /** Перевод на другие языки, часть в часть с подлинником: v со строфами, prose с абзацами, notes с примечаниями. Русский стоит в ru, proseRu, notesRu. */ to?: Partial<Record<Lang, Said>>; source?: Pair }
 interface Said { v?: string[]; prose?: string[]; notes?: string[] }
 /** Перевод текста на язык страницы. */
 export const saidIn = (t: Text, l: Lang): Said => (l === "ru" ? { v: t.ru, prose: t.proseRu, notes: t.notesRu } : t.to?.[l] ?? {});
-export function textHtml(t: Text, l: Lang): string {
+export function textHtml(t: Text, l: Lang, song = false): string {
   /* Как звучит бенгальская строка: по-русски кириллицей и латиницей, по-английски латиницей, на хинди деванагари; бенгальцу передача не нужна. */
   const sound = (la?: string, cy?: string, lang = "bn") => (cy ? `<span class="cy" lang="ru">${esc(cy)}</span>` : "") + (!la || l === "bn" ? "" : l === "hi" ? `<span class="dv" lang="${lang}-Deva">${esc(native(la, "hi"))}</span>` : `<span class="la" lang="${lang}-Latn">${esc(la)}</span>`);
   const heard = (s: string) => (l === "bn" ? "" : `<span class="read">${s}</span>`);
@@ -235,7 +237,8 @@ export function textHtml(t: Text, l: Lang): string {
     }); end(); return out;
   };
   const to = saidIn(t, l), told = to.notes;
-  return (t.bn ? pair(t.bn, t.iast, l === "ru" ? t.cyr : undefined, t.num, to.v) : t.iast ? (!indic(l) && to.v?.length === t.iast.length ? pair(t.iast, undefined, l === "ru" ? t.cyr : undefined, t.num, to.v, "bn-Latn") : indic(l) ? list(t.iast.map((x) => native(x, l)), l === "hi" ? "bn-Deva" : "bn") : list(t.iast, "bn-Latn")) : "") + (t.own ? (l === "ru" && t.ownRu ? list(t.ownRu, "ru") : list(t.own, "en")) : "") + (t.prose ? prose(t, l) + (to.prose ? `<details class="orig"><summary>${UI.own[l]}</summary>${prose({ ...t, proseRu: undefined, to: undefined }, l === "ru" ? "en" : l)}</details>` : "") : "") + (t.en && !(l === "ru" && t.ru) ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
+  const reading = song && (l === "ru" || l === "en") ? songReading(t, l, to.v, (s,lang,layer) => layer === "translation" ? glue(keepRuPrep(s,lang)) : esc(s)) : null;
+  return (reading ? reading.html : t.bn ? pair(t.bn, t.iast, l === "ru" ? t.cyr : undefined, t.num, to.v) : t.iast ? (!indic(l) && to.v?.length === t.iast.length ? pair(t.iast, undefined, l === "ru" ? t.cyr : undefined, t.num, to.v, "bn-Latn") : indic(l) ? list(t.iast.map((x) => native(x, l)), l === "hi" ? "bn-Deva" : "bn") : list(t.iast, "bn-Latn")) : "") + (t.own && !reading?.usedOwn ? (l === "ru" && t.ownRu ? list(t.ownRu, "ru") : list(t.own, "en")) : "") + (t.prose ? prose(t, l) + (to.prose ? `<details class="orig"><summary>${UI.own[l]}</summary>${prose({ ...t, proseRu: undefined, to: undefined }, l === "ru" ? "en" : l)}</details>` : "") : "") + (t.en && !reading?.usedEnglish && !(l === "ru" && t.ru) ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
     + (t.notes ? `<div class="notes" lang="${told ? l : t.lang ?? "en"}">${(told ?? t.notes).map((x) => `<p>${esc(keepRuPrep(x, told ? l : t.lang ?? "en"))}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(saidOf(t.source, l))}</p>` : "");
 }
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
