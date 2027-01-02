@@ -21,7 +21,7 @@
 
 /* крупная цитата главы */
 .pl-pull { margin-top: var(--sp-content); max-width: 860px; }
-.pl-pull > p { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink); text-wrap: pretty; }
+.pl-pull > p:not(.pl-ref) { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink); text-wrap: pretty; }
 .pl-pull > p em { font-style: normal; }
 .pl-pull .by i { color: var(--ink-2); }
 
@@ -489,14 +489,14 @@ a.pl-place { cursor: pointer; }
 .pl-chain li.me::before { content: ""; position: absolute; left: calc(-1 * var(--sp-6)); top: 0; bottom: 0; width: 1px; background: var(--ink); }
 .pl-chain b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); overflow-wrap: anywhere; text-wrap: pretty; }
 .pl-chain small { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-@media (min-width: 735px) {
+@media (min-width: 1069px) {
   .pl-chain > ol { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; gap: var(--sp-5); padding: var(--sp-5) 0 0; }
   .pl-chain > ol::before { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; background: linear-gradient(to right, transparent, var(--line) var(--sp-6), var(--line) calc(100% - var(--sp-6)), transparent); }
   .pl-chain li.me::before { left: 0; right: 0; top: calc(-1 * var(--sp-5)); bottom: auto; width: auto; height: 1px; }
   .pl-chain li { grid-template-rows: var(--l-sign) auto auto; }   /* у первого звена слова о связи нет: имена всё равно стоят на одной строке */
   .pl-chain li > b { grid-row: 2; } .pl-chain li > small { grid-row: 3; }
 }
-@media (min-width: 735px) and (max-width: 1068px) { .pl-chain > ol { gap: var(--sp-2); } .pl-chain b { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+@media (min-width: 1069px) { .pl-chain b { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 
 /* чтение: главы строками на чёрном, стихи открываются тут же без рамки в рамке */
 .pl-read { margin-top: var(--sp-content); background: none; border-radius: 0; overflow: visible; border-block: 1px solid var(--line); }
@@ -773,7 +773,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 @media (min-width: 735px) {
   .pl-pics { margin-inline: 0; overflow: visible; } .pl-pics ul { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: auto; padding-inline: 0; } .pl-pics li { width: auto; }
   .pl-shot figure { max-width: var(--w); margin-inline: auto; } .pl-shot.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .pl-part:is(.side, .left) .pl-head, .pl-part:is(.side, .left) .pl-pull { text-align: left; margin-inline: 0; } .pl-part:is(.side, .left) .pl-pull > p { text-wrap: pretty; } .pl-part:is(.side, .left) .pl-lead { margin-inline: 0; text-wrap: pretty; }
+  .pl-part:is(.side, .left) .pl-head, .pl-part:is(.side, .left) .pl-pull { text-align: left; margin-inline: 0; } .pl-part:is(.side, .left) .pl-pull > p:not(.pl-ref) { text-wrap: pretty; } .pl-part:is(.side, .left) .pl-lead { margin-inline: 0; text-wrap: pretty; }
   .pl-part.side { display: grid; grid-template: "pic head" auto "pic rest" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-10); align-items: start; } .pl-part.side > * { margin-top: 0; }
   .pl-part.side .pl-head { grid-area: head; } .pl-part.side .pl-shot { grid-area: pic; } .pl-part.side .pl-rest-of { grid-area: rest; margin-top: var(--sp-content); } .pl-part.side .pl-shot figure { margin-inline: 0; }
   .pl-part.side .pl-facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-kicker); }
@@ -787,7 +787,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-film:focus-visible { outline-offset: -6px; }
 .pl-shot img { aspect-ratio: var(--crop, auto); object-fit: cover; object-position: var(--at, 50% 50%); }
 .pl-part + .pl-part { margin-top: var(--sp-24); } .pl-part:has(> .pl-head:only-child) + .pl-part { margin-top: var(--sp-content); }
-.pl-pull.long > p { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } .pl-pull.long > p + p { margin-top: var(--sp-para); }
+.pl-pull.long > p:not(.pl-ref) { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } .pl-pull.long > p + p { margin-top: var(--sp-para); }
 .pl-nums button { display: block; width: 100%; text-align: inherit; } .pl-nums.one { grid-template-columns: minmax(0, 1fr); } .pl-nums[hidden] { display: none; }
 
 /* ── Рассмотреть вблизи (parts.ts: look) ── образец: «Take a closer look» apple.com/iphone-18-pro и /apple-watch-series-12: сцена 390×640 · 820×720 · 1440×760, капсулы 56 со скруглением 28 через 12, на iPhone одна карточка внизу */
@@ -850,7 +850,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-sheet li { padding-block: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; } .pl-sheet li small { display: block; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); } .pl-sheet ul { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
 @media (min-width: 735px) { .pl-globe { aspect-ratio: 21 / 10; } }
 @media (min-width: 1069px) { .pl-world > .pl-chips { padding-inline: var(--col-side); } }
-.pl-pull > p + p { margin-top: var(--sp-para); }
+.pl-pull > p + p:not(.pl-ref) { margin-top: var(--sp-para); }
 @media (min-width: 735px) { .pl-people > ol > li { width: 372px; } } .voice-line input { height: 44px; }
 
 /* ── Путь по карте прокруткой ── образец: сцена, которая стоит, пока страница едет: apple.com/iphone-18-pro, #cameras; одна карта, путь ведёт прокрутка, подписано только то место, где он сейчас */
