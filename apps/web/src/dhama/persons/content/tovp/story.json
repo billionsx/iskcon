@@ -373,6 +373,10 @@
  {
   "id": "name",
   "block": "pl-tv-name",
+  "title": {
+   "en": "Śrīla Prabhupāda names the temple",
+   "ru": "Шрила Прабхупада даёт храму имя"
+  },
   "cite": "name1976"
  },
  {

@@ -93,7 +93,7 @@ const raw: Record<string, Block> = {
   },
 
   /** Имя храма: одни слова, во всю ширину. */
-  "pl-tv-name": (c, s) => `<div class="wrap tv-name"><blockquote><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div>`,
+  "pl-tv-name": (c, s) => `<div class="wrap tv-name">${head(c, s)}<blockquote><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div>`,
 
   /** Слова Шрилы Прабхупады по дням: ряд под пальцем; последние слова стоят отдельно. */
   "pl-tv-say": (c, s) => `<div class="wrap tv-say-head"><div class="pl-head rise"><h2>${w(c, s.title)}</h2></div></div><div class="pl-row tv-say" tabindex="0" role="region" aria-label="${esc(s.title![c.lang])}"><ol>${(s.cites ?? []).map((k) => { const day = c.p.sources[k].ref[c.lang].split(" · ").pop()!; return `<li><p class="tv-when">${set(day, c.lang)}</p><blockquote><p>${quoted(c, k)}</p></blockquote><p class="pl-ref">${cite(c, k)}</p></li>`; }).join("")}</ol></div><div class="wrap tv-do"><p class="tv-tell">${w(c, own<Words>(s, "last"))}</p><blockquote class="tv-big"><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div><div class="wrap">${whole(c, "words", wordsPath[c.lang], wordsCount, own(s, "whole"), ui(c, "who"))}</div>`,
