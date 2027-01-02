@@ -669,4 +669,5 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
   .pl-lila-pic:not(.pl-plate) > div { max-width: var(--sharp, none); }
   .b-pl-lila > .pl-lila-pic > div { margin-inline: auto; border-radius: 20px; }
   .then { max-width: min(980px, var(--sharp, 980px)); }
+  .reel { max-width: min(860px, var(--sharp, 860px)); }
 }
