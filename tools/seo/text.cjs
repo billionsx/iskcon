@@ -93,7 +93,9 @@ function first(o, blocks, slug, l) {
   const LITE = load(js("lite.ts"), () => ({})); LITE.setDims(dims);
   /* то же, что знает о странице course.tsx → menuOf; свои места страницы о Шриле Прабхупаде приходят с данными, в карточке до скриптов их нет */
   const up = slug === PG.LEVELS, m = { l, here: slug, ...(up ? { name: LS.say(l, PG.sitePage(slug).name) } : slug === "movement" ? { name: LS.say(l, ["Śrīla Prabhupāda", "Шрила Прабхупада"]), title: LS.say(l, PG.sitePage(slug).name), places: [] } : {}) };
-  const whole = (top) => `<div>${MENU.globalBar(m)}${MENU.localBar(m)}</div>${top}<div class="mds-pre"><div>${SLOT}</div></div><div>${MENU.footBar(m)}</div>`;
+  /* Код меню едет в самой странице до скриптов (3 КБ): меню отвечает на нажатие, как только его видно, в любом браузере и без отдельного запроса. */
+  const wire = (() => { try { const dir = path.join(process.argv[2], "assets"), f = fs.readdirSync(dir).find((x) => /^menu\.client-[\w-]+\.js$/.test(x)); if (!f) return ""; const code = fs.readFileSync(path.join(dir, f), "utf8"), ex = /export\{(\w+) as wireFoot,(\w+) as wireMenu\};?\s*$/.exec(code); if (!ex || /\bimport\b/.test(code.slice(0, 200))) return ""; return `<script>(function(){${code.slice(0, ex.index)};window.__mw={wireFoot:${ex[1]},wireMenu:${ex[2]}}})()</script>`.replace(/<\/script>(?!$)/g, "<\\/script>"); } catch { return ""; } })();
+  const whole = (top) => `<div>${MENU.globalBar(m)}${MENU.localBar(m)}</div>${top}<div class="mds-pre"><div>${SLOT}</div></div><div>${MENU.footBar(m)}</div>${wire}`;
   if (slug) {
     const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), near = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null;
     const title = up ? LS.say(l, PG.sitePage(slug).name) : near?.title ?? plot?.ch, say = up ? LS.say(l, PG.LEVELS_SAY) : near?.say ?? plot?.say; if (!title) return "";
