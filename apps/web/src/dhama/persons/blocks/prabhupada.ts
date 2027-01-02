@@ -6,6 +6,8 @@
  */
 import photoUI from "./photos-ui.json";
 import { PHOTOS } from "../../archive/photos/address";
+import { AUDIO } from "../../audio/address";
+import sounds from "../../audio/slugs.json";
 import { compileCatalogue, photoOf, type Photo } from "../../archive/photos/catalogue";
 import placesData from "../places.json";
 import catalog from "../../../library/catalog.json";
@@ -110,6 +112,12 @@ export const blocks: Record<string, Block> = {
 <div class="lf-year" aria-live="polite"></div></div>
 <details class="lf-all"><summary><span class="pill quiet">${w(c, u.all)}</span></summary>${main.map(([y, x]) => `<section><h3>${y}</h3><ul>${x.join("")}</ul></section>`).join("")}</details>
 </div>` })}`;
+  },
+  /** Аудиозаписи: вход в аудиотеку (../../audio): три собрания и число записей. */
+  "sp-audio": (c, s) => {
+    const k = Math.max(0, ["ru", "en", "hi", "bn"].indexOf(c.lang)), root = near(c.lang, `/${AUDIO}`), n = sounds.ids.length, last = n % 10, say = last === 1 && n % 100 !== 11 ? "запись" : last > 1 && last < 5 && (n % 100 < 12 || n % 100 > 14) ? "записи" : "записей";
+    const sets: [string, string, number, string[]][] = [["morning-walks", "ct46-022", 634, ["Утренние прогулки", "Morning walks", "सुबह की सैर", "প্রাতঃভ্রমণ"]], ["lectures", "ct15-096", 647, ["Лекции", "Lectures", "प्रवचन", "প্রবচন"]], ["bhajans", "ct03-069", 634, ["Бхаджаны", "Bhajans", "भजन", "ভজন"]]];
+    return part(c, s, { title: ["Аудиозаписи Шрилы Прабхупады", "Śrīla Prabhupāda Audio", "श्रील प्रभुपाद के ऑडियो", "শ্রীল প্রভুপাদের অডিও"][k], lead: [`${n.toLocaleString("ru")} ${say}`, `${n.toLocaleString("en-US")} recordings`, `${n.toLocaleString("en-US")}`, `${n.toLocaleString("en-US")}`][k], body: `${pics(sets.map(([to, id, width, name]) => ({ img: `<img src="/media/sp-archive/small/${id}.webp" width="${width}" height="420" alt="${esc(["Шрила Прабхупада", "Śrīla Prabhupāda", "श्रील प्रभुपाद", "শ্রীল প্রভুপাদ"][k])}" loading="lazy" decoding="async">`, text: esc(name[k]), href: esc(`${root}/${to}`) })), "3 / 2")}${pill(esc(root), ["Слушать", "Listen", "सुनें", "শুনুন"][k])}` });
   },
   /** Фотоархив: своя сцена со своим пунктом в ленте глав, чтобы содержание страницы и лента совпадали (В40). Адрес #photos несёт сама сцена. */
   "sp-photos": (c, s) => { const ph = photoUI[c.lang as keyof typeof photoUI];

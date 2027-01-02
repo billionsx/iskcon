@@ -1678,6 +1678,18 @@
   }
  },
  {
+  "id": "audio",
+  "block": "sp-audio",
+  "own": {
+   "tab": {
+    "en": "Audio",
+    "ru": "Аудиозаписи",
+    "hi": "ऑडियो",
+    "bn": "অডিও"
+   }
+  }
+ },
+ {
   "id": "photos",
   "block": "sp-photos",
   "own": {
