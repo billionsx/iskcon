@@ -3198,6 +3198,8 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       .then((d: CcToc) => {
         if (!live) return;
         if (LIB && !validLibraryToc(d, book.work, true)) throw new Error("Invalid contents");
+        /* Русское издание оставило имя раздела по-английски: в содержании оно стоит по-русски, текст раздела не меняется. */
+        if (LIB && LANG === "ru") for (const dv of d.divisions ?? []) for (const c of dv.chapters ?? []) if (c.number === "dedication" && c.title_ru === "Dedication") c.title_ru = "Посвящение";
         if (!d?.divisions) return;
         const chs = d.divisions.flatMap((dv) => dv.chapters ?? []);
         setHierOrder(chs.map(c => c.id)); setHierWeights(chs.map(c => Number(c.verses) || 0));
