@@ -1,30 +1,30 @@
 import { useEffect, useRef, type MutableRefObject, type RefObject } from "react";
 import { LIB, LANG } from "../i18n";
-import { api } from "../api";
+import { libraryReadingNamespace, readingEdition } from "./readingScope";
 import { rememberNavState } from "../nav";
 
-type ProseEntry = { v: 1; token: string; work: string; chapter: string; href: string; lang: string; rev: string; width: number; height: number; scrollHeight: number; top: number; frac: number; block: string | null; within: number };
+type ProseEntry = { v: 2; scope: string; token: string; work: string; chapter: string; href: string; lang: string; rev: string; width: number; height: number; scrollHeight: number; top: number; frac: number; block: string | null; within: number };
 type EntryKind = "prose" | "chapter";
-const stateKey = (kind: EntryKind) => kind === "prose" ? "libProsePosition" : "libVerseChapterPosition";
+const stateKey = (kind: EntryKind) => kind === "prose" ? "libProsePositionV2" : "libVerseChapterPositionV2";
 const selector = (kind: EntryKind) => kind === "prose" ? ".rd-prose .rd-blocks [data-b]" : "[data-vref]";
 const rowKey = (kind: EntryKind, row?: HTMLElement) => kind === "prose" ? row?.dataset.b : row?.dataset.vref;
 const entries = new Map<string, ProseEntry>();
 let serial = 0;
 const lineOffset = 24;
-const edition = (work: string): string | null => { const path = api(`/books/${work}/toc`); return path.startsWith("/media/library/app/") ? path : null; };
+
 const current = (href: string) => typeof window !== "undefined" && window.location.pathname === href;
 const geometry = (n: HTMLElement) => ({ width: n.clientWidth, height: n.clientHeight, scrollHeight: n.scrollHeight });
 const finite = (number: unknown) => typeof number === "number" && Number.isFinite(number);
 function valid(value: unknown, work: string, chapter: string, href: string, rev: string, kind: EntryKind): value is ProseEntry {
   const a = value as ProseEntry | null;
-  return !!a && a.v === 1 && typeof a.token === "string" && !!a.token && a.work === work && a.chapter === chapter && a.href === href && a.lang === LANG && a.rev === rev &&
+  return !!a && a.v === 2 && a.scope === libraryReadingNamespace() && typeof a.token === "string" && !!a.token && a.work === work && a.chapter === chapter && a.href === href && a.lang === LANG && a.rev === rev &&
     finite(a.width) && a.width > 0 && finite(a.height) && a.height > 0 && finite(a.scrollHeight) && a.scrollHeight >= a.height && finite(a.top) && a.top >= 0 && finite(a.frac) && a.frac >= 0 && a.frac <= 1 &&
     (a.block === null || typeof a.block === "string" && (kind === "prose" ? /^\d+$/.test(a.block) : !!a.block && a.block.length <= 128)) && finite(a.within) && a.within >= 0 && a.within <= 1;
 }
 /** Browser Back/Forward is a particular entry, distinct from the book's overall last-read location. No text is retained. */
 function loadEntry(kind: EntryKind, work: string, chapter: string, href: string): ProseEntry | null {
   if (!LIB || !current(href)) return null;
-  const rev = edition(work), stored = window.history.state?.[stateKey(kind)];
+  const rev = readingEdition(work), stored = window.history.state?.[stateKey(kind)];
   if (!rev || !valid(stored, work, chapter, href, rev, kind)) return null;
   const newer = entries.get(stored.token);
   return valid(newer, work, chapter, href, rev, kind) ? newer : stored;
@@ -54,23 +54,23 @@ function useEntryPosition(kind: EntryKind, o: EntryPositionOptions): void {
   const { work, chapter, href, node, ready, restored, capture } = o;
   const layoutReady = useRef(o.layoutReady); layoutReady.current = o.layoutReady;
   useEffect(() => {
-    const box = node.current, rev = edition(work);
-    if (!LIB || !ready || !box || !rev) return;
+    const box = node.current, rev = readingEdition(work), scope = libraryReadingNamespace();
+    if (!LIB || !ready || !box || !rev || !scope) return;
     let latest: ProseEntry | null = null, lastWrite = 0, timer = 0, lastSerialized = "", token: string | null = null, appIndex: number | null = null;
     const sample = () => {
-      if (!restored.current || !current(href) || (kind === "prose" ? box.dataset.proseChapter : box.dataset.verseChapter) !== chapter || (layoutReady.current && !layoutReady.current()) || !box.clientHeight || !box.clientWidth) return;
+      if (scope !== libraryReadingNamespace() || !restored.current || !current(href) || (kind === "prose" ? box.dataset.proseChapter : box.dataset.verseChapter) !== chapter || (layoutReady.current && !layoutReady.current()) || !box.clientHeight || !box.clientWidth) return;
       const stored = window.history.state?.[stateKey(kind)];
       appIndex = Number.isSafeInteger(window.history.state?.appIdx) ? window.history.state.appIdx : null;
       if (valid(stored, work, chapter, href, rev, kind)) token = stored.token;
       if (!token) token = `${Date.now().toString(36)}-${(++serial).toString(36)}-${Math.random().toString(36).slice(2,10)}`;
       const max = Math.max(0, box.scrollHeight - box.clientHeight), top = Math.max(0, Math.min(max, box.scrollTop));
-      latest = { v: 1, token, work, chapter, href, lang: LANG, rev, ...geometry(box), top, frac: max ? top / max : 0, ...anchor(box, kind) };
+      latest = { v: 2, scope, token, work, chapter, href, lang: LANG, rev, ...geometry(box), top, frac: max ? top / max : 0, ...anchor(box, kind) };
       entries.delete(token); entries.set(token, latest);
       if (entries.size > 64) entries.delete(entries.keys().next().value!);
     };
     const flush = () => {
       window.clearTimeout(timer); timer = 0;
-      if (!latest || !current(href) || (appIndex !== null && window.history.state?.appIdx !== appIndex)) return;
+      if (scope !== libraryReadingNamespace() || !latest || !current(href) || (appIndex !== null && window.history.state?.appIdx !== appIndex)) return;
       const stored = window.history.state?.[stateKey(kind)];
       if (valid(stored, work, chapter, href, rev, kind) && stored.token !== latest.token) return;
       const raw = JSON.stringify(latest);

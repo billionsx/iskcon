@@ -17,6 +17,7 @@ import { validLibraryToc, publishLibraryToc } from "./library/tocState";
 import { loadProseEntry, restoreProseEntry, useProseEntryPosition, loadVerseChapterEntry, restoreVerseChapterEntry, useVerseChapterEntryPosition } from "./library/proseEntry";
 import { journalCollection } from "./library/journal-links";
 import { loadChapterAnchor, restoreChapterAnchor, useChapterReadingAnchor, chapterLayoutReady, chapterProgressAllowed, type ChapterAnchor, type ChapterLayout } from "./library/chapterAnchor";
+import { libraryReadingNamespace, readingEdition } from "./library/readingScope";
 import { splitInsets } from "./ui/verseInset";
 
 /** Комментарий: проза абзацами, санскритский стих-вставка — отдельным блоком, строка под строкой (27.12.2026:
@@ -52,7 +53,7 @@ import { BookHeroCard } from "./BookHeroCard";
 import { useFavorite } from "./cardActions";
 import { scriptureRef } from "./bookRef";
 import { recordRead } from "./account/track";
-import { getReading, noteOpen, noteProgress, notePosition, noteReadingTime, addReadingMs } from "./reading";
+import { getReading, getReadingPosition, noteOpen, noteProgress, notePosition, noteReadingTime, addReadingMs } from "./reading";
 import { pushUrl, replaceUrl, canGoBack, rememberNavState } from "./nav";
 import { usePlayer } from "./player/store";
 import { BookMenuSheet } from "./BookMenuSheet";
@@ -1653,12 +1654,12 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
   const restoredRef = useRef(false);
   const resumeIdentity = useRef<string | null>(null), loadedIdentity = useRef<string | null>(null);
   if (resumeAnchor.current === null || (LIB && resumeIdentity.current !== chRef)) {
-    const r = getReading(work);
+    const pos = getReadingPosition(work,chRef);
     resumeIdentity.current = chRef;
     restoredRef.current = false;
     resumeSemantic.current = loadChapterAnchor(work, chRef);
     resumeEntry.current = LIB ? loadVerseChapterEntry(work, chRef, favHref) : null;
-    resumeAnchor.current = r && r.ref === chRef ? { ref: chRef, frac: r.posFrac || 0 } : { ref: "", frac: 0 };
+    resumeAnchor.current = pos != null ? { ref: chRef, frac: pos } : { ref: "", frac: 0 };
   }
 
   useEffect(() => {
@@ -1702,19 +1703,20 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
     return () => { live = false; };
   }, [chapter.id, chapter.number, work, hierarchical, retry, directReload]);
 
+  const confirmedOpen = !LIB || (loadedIdentity.current === chRef && !!verses?.length);
   // Открытие (точка возобновления + регистрация главы) — отдельно, чтобы переустановиться,
   // когда подгрузится оглавление (prog обновится), не перезапуская загрузку стихов.
   useEffect(() => {
-    if (LIB && !activeLayer) return;
+    if (LIB && (!activeLayer || !confirmedOpen)) return;
     noteOpen({ work, ref: chRef, label: chLabel, href: favHref, kind: "chapter", idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight });
-  }, [work, chRef, chLabel, favHref, prog, activeLayer]);
+  }, [work, chRef, chLabel, favHref, prog, activeLayer, confirmedOpen]);
   // A chapter mounted behind a verse is not a current reading event.
   useEffect(() => {
-    if (LIB && activeLayer) recordRead({ work, ref: chRef, label: chLabel, href: favHref, kind: "chapter" });
-  }, [activeLayer, work, chRef]);
+    if (LIB && activeLayer && confirmedOpen) recordRead({ work, ref: chRef, label: chLabel, href: favHref, kind: "chapter" });
+  }, [activeLayer, work, chRef, confirmedOpen]);
 
   // Прогресс главы по скроллу + времени.
-  useReadProgress({ work, enabled: (!LIB || activeLayer) && prog.idx > 0 && prog.total > 0, idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight, savePos: chRef, positionReady: () => activeLayer && restoredRef.current && loadedIdentity.current === chRef && !!verses?.length && chapterLayoutReady(scrollElRef.current, chapterLayout.current), progressAllowed: (node) => chapterProgressAllowed(node, chapterLayout.current), getScrollEl: () => scrollElRef.current });
+  useReadProgress({ work, enabled: (!LIB || (activeLayer && confirmedOpen)) && prog.idx > 0 && prog.total > 0, idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight, savePos: chRef, positionReady: () => activeLayer && restoredRef.current && loadedIdentity.current === chRef && !!verses?.length && chapterLayoutReady(scrollElRef.current, chapterLayout.current), progressAllowed: (node) => chapterProgressAllowed(node, chapterLayout.current), getScrollEl: () => scrollElRef.current });
 
   // Восстановить позицию после загрузки стихов (один раз, только для главы возобновления).
   useEffect(() => {
@@ -2380,13 +2382,14 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
     return () => { live = false; };
   }, [chapter.id, chapter.number, work, retry]);
 
+  const confirmedProse = !LIB || (proseLoadedIdentity.current === chapter.id && !!paras?.length && (!blocks || !!blocks.length));
   useEffect(() => {
-    if (LIB && !activeLayer) return;
+    if (LIB && (!activeLayer || !confirmedProse)) return;
     noteOpen({ work, ref: chapter.id, label: prLabel, href: prHref, kind: "prose", idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight });
-  }, [work, chapter.id, prLabel, prHref, prog, activeLayer]);
+  }, [work, chapter.id, prLabel, prHref, prog, activeLayer, confirmedProse]);
   useEffect(() => {
-    if (LIB && activeLayer) recordRead({ work, ref: chapter.id, label: prLabel, href: prHref, kind: "prose" });
-  }, [activeLayer, work, chapter.id]);
+    if (LIB && activeLayer && confirmedProse) recordRead({ work, ref: chapter.id, label: prLabel, href: prHref, kind: "prose" });
+  }, [activeLayer, work, chapter.id, confirmedProse]);
 
   // Поглавный PDF прозы: нумерованные главы — серверный рендер (как БГ),
   // ненумерованные разделы и сбой сервера — клиентская печать скрытого блока.
@@ -2407,14 +2410,14 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
   const captureEntry = useRef<() => void>(() => {});
   const restoredRef = useRef(false), proseResumeIdentity = useRef<string | null>(null);
   if (resumeAnchor.current === null || (LIB && proseResumeIdentity.current !== chapter.id)) {
-    const r = getReading(work);
+    const pos = getReadingPosition(work,chapter.id);
     proseResumeIdentity.current = chapter.id;
     resumeEntry.current = LIB ? loadProseEntry(work, chapter.id, prHref) : null;
     restoredRef.current = false;
-    resumeAnchor.current = r && r.ref === chapter.id ? { ref: chapter.id, frac: r.posFrac || 0 } : { ref: "", frac: 0 };
+    resumeAnchor.current = pos != null ? { ref: chapter.id, frac: pos } : { ref: "", frac: 0 };
   }
 
-  useReadProgress({ work, enabled: (!LIB || activeLayer) && prog.idx > 0 && prog.total > 0, idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight, savePos: chapter.id, positionReady: () => activeLayer && restoredRef.current && proseLoadedIdentity.current === chapter.id && !!paras?.length && (!blocks || !!blocks.length), getScrollEl: () => scrollRef.current });
+  useReadProgress({ work, enabled: (!LIB || (activeLayer && confirmedProse)) && prog.idx > 0 && prog.total > 0, idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight, savePos: chapter.id, positionReady: () => activeLayer && restoredRef.current && proseLoadedIdentity.current === chapter.id && !!paras?.length && (!blocks || !!blocks.length), getScrollEl: () => scrollRef.current });
 
   useEffect(() => {
     if (paras === null || restoredRef.current || (LIB && (!activeLayer || proseLoadedIdentity.current !== chapter.id || !paras.length || (blocks && !blocks.length)))) return;
@@ -2557,11 +2560,11 @@ function VerseReader({ navigationPending = false, verseBar, semanticHeading = fa
   // записи истории стиха, а не книге в целом или следующему посещению.
   useLayoutEffect(() => {
     if (!semanticHeading || !data || !vScrollRef.current) return;
-    const saved = window.history.state?.libNoteOrigin;
-    if (saved?.work !== work || saved?.ref !== refStr || !Number.isFinite(saved.top)) return;
+    const saved = window.history.state?.libNoteOriginV2;
+    if (saved?.work !== work || saved?.ref !== refStr || saved.scope !== libraryReadingNamespace() || saved.edition !== readingEdition(work) || !Number.isFinite(saved.top)) return;
     vScrollRef.current.scrollTop = saved.top;
     vMoreRef.current?.querySelector("button")?.focus({ preventScroll: true });
-    rememberNavState({ libNoteOrigin: null });
+    rememberNavState({ libNoteOriginV2: null });
   }, [semanticHeading, data, work, refStr]);
   useLayoutEffect(() => {
     if (!semanticHeading || navigationFocus == null || !data) return;
@@ -2854,7 +2857,8 @@ function VerseReader({ navigationPending = false, verseBar, semanticHeading = fa
         setVMenu(false);
         if (id === "note") {
           if (semanticHeading && vScrollRef.current) {
-            rememberNavState({ libNoteOrigin: { work, ref: refStr, top: vScrollRef.current.scrollTop } });
+            const scope = libraryReadingNamespace(), edition = readingEdition(work);
+            if (scope && edition && data?.ref === refStr) rememberNavState({ libNoteOriginV2: { scope, edition, work, ref: refStr, top: vScrollRef.current.scrollTop } });
           }
           requestNote({
             kind: "verse",

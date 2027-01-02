@@ -1,7 +1,7 @@
 import { useEffect, type RefObject, type MutableRefObject } from "react";
-import { LANG, LIB, OWN } from "../i18n";
+import { LIB } from "../i18n";
 import { getReading } from "../reading";
-import { api } from "../api";
+import { readingAnchorKey, readingEdition } from "./readingScope";
 
 export type ChapterAnchor = { chapter: string; rev: string; ref: string; within: number };
 export type ChapterLayout = { size: string; busy: boolean; restoredTop: number | null };
@@ -18,26 +18,21 @@ export function chapterProgressAllowed(node: HTMLElement, layout: ChapterLayout 
   return true;
 }
 const readingLine = 24;
-const key = (work: string) => OWN + "iol:chapter-anchor:v1:" + LANG + ":" + work;
-// Read only the immutable address supplied by the active library entry; never import shell (installs library into app).
-const edition = (work: string): string | null => {
-  const path = api(`/books/${work}/toc`);
-  return path.startsWith("/media/library/app/") ? path : null;
-};
+const key = (work: string, chapter: string) => readingAnchorKey("chapter-anchor",work,chapter);
 
-/** One current chapter per book/edition/language, never a guessed verse range. */
+/** One confirmed chapter per book/edition/language/identity, never a guessed verse range. */
 export function loadChapterAnchor(work: string, chapter: string): ChapterAnchor | null {
-  if (!LIB || getReading(work)?.ref !== chapter) return null;
-  const rev = edition(work);
-  if (!rev) return null;
+  if (!LIB || !getReading(work)) return null;
+  const rev = readingEdition(work), storageKey = key(work,chapter);
+  if (!rev || !storageKey) return null;
   try {
-    const a = JSON.parse(localStorage.getItem(key(work)) || "null") as ChapterAnchor | null;
+    const a = JSON.parse(localStorage.getItem(storageKey) || "null") as ChapterAnchor | null;
     return a && a.chapter === chapter && !!a.ref && typeof a.ref === "string" &&
       a.rev === rev && Number.isFinite(a.within) && a.within >= 0 && a.within <= 1 ? a : null;
   } catch { return null; }
 }
 function sample(node: HTMLElement, work: string, chapter: string): ChapterAnchor | null {
-  const rev = edition(work);
+  const rev = readingEdition(work);
   if (!rev || !node.clientHeight || !node.clientWidth) return null;
   const line = node.getBoundingClientRect().top + readingLine, rows = node.querySelectorAll<HTMLElement>("[data-vref]");
   // Rows are ordered. Find the first bottom after the reading line.
@@ -63,7 +58,8 @@ export function useChapterReadingAnchor(o: { work: string; chapter: string; node
   const { work, chapter, node, loaded, restored, layout } = o;
   useEffect(() => {
     if (!LIB || !loaded || !node.current) return;
-    const box = node.current;
+    const box = node.current, storageKey = key(work,chapter);
+    if (!storageKey) return;
     let anchor: ChapterAnchor | null = null, sampled = false, resizeFrame = 0, initial1 = 0, initial2 = 0, initial3 = 0;
     let pending = false, saveTimer = 0, lastWrite = 0, disposed = false;
     let written: string | null = null;
@@ -73,12 +69,12 @@ export function useChapterReadingAnchor(o: { work: string; chapter: string; node
     layout.current = geometry;
     function flush() {
       window.clearTimeout(saveTimer); saveTimer = 0;
-      if (!pending || !sampled || !restored.current || getReading(work)?.ref !== chapter) return;
+      if (!pending || !sampled || !restored.current || key(work,chapter) !== storageKey || getReading(work)?.ref !== chapter) return;
       pending = false;
       const serialized = anchor ? JSON.stringify(anchor) : "";
       if (serialized === written) return;
       try {
-        if (serialized) localStorage.setItem(key(work), serialized); else localStorage.removeItem(key(work));
+        if (serialized) localStorage.setItem(storageKey, serialized); else localStorage.removeItem(storageKey);
         written = serialized; lastWrite = Date.now();
       } catch { /* storage unavailable */ }
     }
