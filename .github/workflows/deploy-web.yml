@@ -105,7 +105,11 @@ jobs:
       - name: Стандарт apple.com для iPhone, iPad и MacBook — ни одного размера вне таблицы (слово владельца 28.12.2026)
         run: python3 tools/dhama/standard-lint.py
       - name: Шкала отступов лендингов личностей — ни одного своего числа в блоке (слово владельца 01.01.2027)
-        run: python3 tools/dhama/space-lint.py && python3 tools/dhama/apple-lint.py
+        run: python3 tools/dhama/space-lint.py
+      - name: Каждое число standard.css совпадает с меркой живой apple.com, своё не вносится молча (слово владельца 02.01.2027)
+        run: python3 tools/dhama/apple-lint.py
+      - name: Одна гарнитура, вид текста и разрядка только из таблицы apple.com (слово владельца 02.01.2027)
+        run: python3 tools/dhama/type-lint.py
       - name: Перед источником ничего не пишется, русские кавычки «ёлочки» (слово владельца 02.01.2027)
         run: python3 tools/dhama/quotes-lint.py
       - name: Гейт чужого голоса (ЗКН-Д013)

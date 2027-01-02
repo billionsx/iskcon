@@ -35,6 +35,8 @@ def px(v, tok, width):
     return float(eval(v.replace("calc", ""), {"__builtins__": {}}, {"min": min, "max": max}))
 
 
+# Разрядка: веб-шрифт Apple букв сам не сближает, системный шрифт сближает. Поэтому в standard.css стоит число, при котором строка той же ширины (закон В90, замер на Mac 2.01.2027).
+K = {12: -.12, 14: -.075, 17: .055, 19: -.3, 21: -.145, 24: -.11, 28: -.2, 32: -.29, 40: -.39, 48: -.52, 56: -.6, 64: -.82, 80: -1.24, 96: -1.48}
 TOK = [tokens(w) for w in SCREENS]
 num = lambda x: f"{x:g}".replace(".", ",")
 bad, got = [], {}
@@ -46,8 +48,8 @@ for t in DATA["types"]:
         size, line, track = (px(k[f"{x}-{t['id']}"], k, w) for x in "tlk")
         now.append((size, line, track))
         a, b = t["apple"][i].split(" ") ; s, l = a.split("/")
-        if abs(size - float(s)) > .05 or abs(line - float(l)) > .05 or abs(track - float(b)) > .002:
-            bad.append(f"стиль {t['id']}, экран {w}: {size:g}/{line:g} {track:g}, у Apple {t['apple'][i]} ({t['source']})")
+        if abs(size - float(s)) > .05 or abs(line - float(l)) > .05 or abs(track - K[float(s)]) > .002:
+            bad.append(f"стиль {t['id']}, экран {w}: {size:g}/{line:g}, разрядка {track:g}; у Apple {t['apple'][i]} ({t['source']}), системному шрифту нужна {K[float(s)]:g}")
     got[t["id"]] = now
     if not t["own"] and not (t["source"] and t["element"]): bad.append(f"стиль {t['id']}: нет адреса или элемента Apple")
 for s in DATA["spaces"]:
@@ -69,6 +71,7 @@ def doc():
          f"Снято {DATA['when']} с живых страниц apple.com: вычисленные стили и расстояния в браузере, iPhone 390, iPad 820, MacBook 1440. Файл собирает `python3 tools/dhama/apple-lint.py --write` из `tools/dhama/apple-types.json`, руками его не правят.", "",
          "Страницы: " + ", ".join(f"[{p}](https://www.apple.com{p})" for p in DATA["pages"]) + ".", "",
          "Размеры: размер / высота строки, разрядка. «Страниц» значит, на скольких страницах из двадцати встречен этот ряд из трёх экранов.", "",
+         "Разрядка в таблице записана так, как её даёт apple.com своему веб-шрифту. Системный шрифт сближает буквы сам, поэтому в `standard.css` стоит число, при котором та же строка выходит той же ширины: " + ", ".join(f"{k} → {num(v)}" for k, v in K.items()) + ".", "",
          "## Расхождения, исправленные 2.01.2027", "", "| Переменная | Стало, как у Apple | Было | Почему |", "|---|---|---|---|"]
     fit = lambda t: " · ".join(x.split(" ")[0].replace(".", ",") for x in t["apple"])
     for t in DATA["types"]:

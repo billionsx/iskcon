@@ -6,6 +6,8 @@
 
    Три экрана: iPhone до 734 · iPad 735–1068 · MacBook от 1069.
    У каждого стиля текста три числа: --t размер, --l высота строки, --k между буквами.
+   Разрядка --k снята 02.01.2027 на Mac рядом с apple.com: одна и та же строка одним кеглем, веб-шрифт Apple и системный шрифт устройства. Веб-шрифт Apple сам букв не сближает,
+   системный сближает сам, поэтому числа Apple (17 → −0,374) на нём дают слипшийся абзац и разъехавшийся заголовок. Здесь стоят числа, с которыми ширина строки совпадает с apple.com.
    В блоках числа руками не пишут: tools/dhama/standard-lint.py остановит публикацию.
 
      .заголовок { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
@@ -16,41 +18,41 @@
 :root {
   /* размеры iPhone одни от 375 до 734, как у Apple; строка ужимается только на экране уже 375, чтобы не выйти за поле */
   /* главный заголовок страницы */
-  --t-hero: min(48px, 12.8vw); --l-hero: 52px; --k-hero: -0.144px;
+  --t-hero: min(48px, 12.8vw); --l-hero: 52px; --k-hero: -0.52px;
   /* крупная фраза на тёмном */
-  --t-phrase: min(40px, 10.67vw); --l-phrase: 44px; --k-phrase: 0px;
+  --t-phrase: min(40px, 10.67vw); --l-phrase: 44px; --k-phrase: -0.39px;
   /* заголовок раздела */
-  --t-title: min(32px, 8.54vw); --l-title: 36px; --k-title: 0.128px;
+  --t-title: min(32px, 8.54vw); --l-title: 36px; --k-title: -0.29px;
   /* плитка главной страницы: одна во всю ширину и малая */
-  --t-tile: min(32px, 8.54vw); --l-tile: 36px; --k-tile: 0.064px;
-  --t-tile2: min(32px, 8.54vw); --l-tile2: 36px; --k-tile2: 0.064px;
+  --t-tile: min(32px, 8.54vw); --l-tile: 36px; --k-tile: -0.29px;
+  --t-tile2: min(32px, 8.54vw); --l-tile2: 36px; --k-tile2: -0.29px;
   /* второй заголовок */
-  --t-title2: min(28px, 7.47vw); --l-title2: 32px; --k-title2: 0.196px;
+  --t-title2: min(28px, 7.47vw); --l-title2: 32px; --k-title2: -0.2px;
   /* подзаголовок */
-  --t-sub: 21px; --l-sub: 25px; --k-sub: 0.231px;
+  --t-sub: 21px; --l-sub: 25px; --k-sub: -0.145px;
   /* малый подзаголовок: длинный стих, вступление */
-  --t-sub2: 19px; --l-sub2: 27px; --k-sub2: 0.228px;
+  --t-sub2: 19px; --l-sub2: 27px; --k-sub2: -0.3px;
   /* надзаголовок и крупное число: одна мерка на всех экранах */
-  --t-eyebrow: 21px; --l-eyebrow: 25px; --k-eyebrow: 0.231px;
-  --t-number: min(48px, 12.8vw); --l-number: 48px; --k-number: -0.144px;
+  --t-eyebrow: 21px; --l-eyebrow: 25px; --k-eyebrow: -0.145px;
+  --t-number: min(48px, 12.8vw); --l-number: 48px; --k-number: -0.52px;
   /* основной текст */
-  --t-body: 17px; --l-body: 25px; --k-body: -0.374px;
+  --t-body: 17px; --l-body: 25px; --k-body: 0.055px;
   /* имя под снимком в половину экрана iPhone */
-  --t-name: min(17px, 4.54vw); --l-name: 21px; --k-name: -0.374px;
+  --t-name: min(17px, 4.54vw); --l-name: 21px; --k-name: 0.055px;
   /* текст карточки */
-  --t-card: 14px; --l-card: 18px; --k-card: -0.224px;
+  --t-card: 14px; --l-card: 18px; --k-card: -0.075px;
   /* подпись */
   --t-note: 12px; --l-note: 16px; --k-note: -0.12px;
   /* линейка знаков и меню: одна мерка на всех экранах */
-  --t-sign: 14px; --l-sign: 18px; --k-sign: -0.224px;
-  --t-menu: 28px; --l-menu: 28px; --k-menu: 0.196px; --step-menu: 46px;
+  --t-sign: 14px; --l-sign: 18px; --k-sign: -0.075px;
+  --t-menu: 28px; --l-menu: 28px; --k-menu: -0.2px; --step-menu: 46px;
   --t-link: 12px; --l-link: 16px; --k-link: -0.12px;
   /* меню: серый заголовок листа и малая строка в нём; имя в строке страницы; места страницы и имя в её карточке (apple.com 29.12.2026) */
-  --t-mhead: 17px; --l-mhead: 21px; --k-mhead: -0.374px;
-  --t-msmall: 17px; --l-msmall: 25px; --k-msmall: -0.374px; --l-mbig: 32px; --l-family: 20px;
-  --t-strip: 19px; --l-strip: 23px; --k-strip: 0.228px;
-  --t-quick: 17px; --l-quick: 25px; --k-quick: -0.374px;
-  --t-local: 24px; --l-local: 28px; --k-local: 0.216px;
+  --t-mhead: 17px; --l-mhead: 21px; --k-mhead: 0.055px;
+  --t-msmall: 17px; --l-msmall: 25px; --k-msmall: 0.055px; --l-mbig: 32px; --l-family: 20px;
+  --t-strip: 19px; --l-strip: 23px; --k-strip: -0.3px;
+  --t-quick: 17px; --l-quick: 25px; --k-quick: 0.055px;
+  --t-local: 24px; --l-local: 28px; --k-local: -0.11px;
 
   /* исключение: слоган «Беспрецедентно» на первом экране, во всю ширину снимка */
   --t-slogan: clamp(38px, 11.2vw, 148px); --l-slogan: 1.04; --k-slogan: -0.045em;
@@ -59,7 +61,7 @@
   --t-figure: min(118px, 30vw); --l-figure: 0.92; --k-figure: -0.03em;
 
   /* огромный заголовок рассказа (apple.com, 96/100 на MacBook) и число-картина во весь экран: час, счёт. Одна мерка на все страницы */
-  --t-giant: min(48px, 12.8vw); --l-giant: 52px; --k-giant: -0.144px;
+  --t-giant: min(48px, 12.8vw); --l-giant: 52px; --k-giant: -0.52px;
   --t-poster: min(39vw, 420px); --l-poster: 0.98; --k-poster: -0.045em;
 
   /* слово в разрядку над заголовком: GAMECHANGERS (слово владельца 29.12.2026). Последней букве лишний промежуток убирает отступ самой строки */
@@ -111,35 +113,35 @@
 }
 @media (min-width: 735px) {
   :root {
-    --t-giant: 80px; --l-giant: 84px; --k-giant: -1.2px;
-    --t-figure: min(118px, 13.6vw); --t-number: 48px; --t-hero: 64px; --l-hero: 68px; --k-hero: -0.576px;
-    --t-phrase: 64px; --l-phrase: 68px; --k-phrase: -0.576px;
-    --t-tile: 48px; --l-tile: 52px; --k-tile: -0.096px;
-    --t-title: 40px; --l-title: 44px; --k-title: 0px;
-    --t-title2: 32px; --l-title2: 36px; --k-title2: 0.128px;
-    --t-sub: 24px; --l-sub: 28px; --k-sub: 0.216px;
-    --t-sub2: 21px; --l-sub2: 29px; --k-sub2: 0.231px;
-    --t-card: 17px; --l-card: 21px; --k-card: -0.374px;
-    --t-note: 14px; --l-note: 18px; --k-note: -0.224px;
+    --t-giant: 80px; --l-giant: 84px; --k-giant: -1.24px;
+    --t-figure: min(118px, 13.6vw); --t-number: 48px; --t-hero: 64px; --l-hero: 68px; --k-hero: -0.82px;
+    --t-phrase: 64px; --l-phrase: 68px; --k-phrase: -0.82px;
+    --t-tile: 48px; --l-tile: 52px; --k-tile: -0.52px;
+    --t-title: 40px; --l-title: 44px; --k-title: -0.39px;
+    --t-title2: 32px; --l-title2: 36px; --k-title2: -0.29px;
+    --t-sub: 24px; --l-sub: 28px; --k-sub: -0.11px;
+    --t-sub2: 21px; --l-sub2: 29px; --k-sub2: -0.145px;
+    --t-card: 17px; --l-card: 21px; --k-card: 0.055px;
+    --t-note: 14px; --l-note: 18px; --k-note: -0.075px;
     --t-wide: 24px; --l-wide: 28px; --k-wide: 0.5em;
-    --t-local: 32px; --l-local: 36px; --k-local: 0.128px;
+    --t-local: 32px; --l-local: 36px; --k-local: -0.29px;
     --section: 120px;
     --sp-eyebrow: 18px; --sp-lead: var(--sp-6); --sp-content: var(--sp-10); --sp-quote: var(--sp-14); --sp-item: var(--sp-8);
   }
 }
 @media (min-width: 834px) {
-  :root { --bar: 44px; --t-menu: 24px; --l-menu: 28px; --k-menu: 0.216px; --step-menu: 38px; --t-mhead: 12px; --l-mhead: 16px; --k-mhead: -0.12px; --t-msmall: 12px; --l-msmall: 16px; --k-msmall: -0.12px; --l-mbig: 28px; }
+  :root { --bar: 44px; --t-menu: 24px; --l-menu: 28px; --k-menu: -0.11px; --step-menu: 38px; --t-mhead: 12px; --l-mhead: 16px; --k-mhead: -0.12px; --t-msmall: 12px; --l-msmall: 16px; --k-msmall: -0.12px; --l-mbig: 28px; }
 }
 @media (min-width: 1069px) {
   :root {
-    --t-giant: 96px; --l-giant: 100px; --k-giant: -1.44px;
-    --t-figure: 160px; --t-hero: 80px; --l-hero: 84px; --k-hero: -1.2px;
-    --t-phrase: 80px; --l-phrase: 84px; --k-phrase: -1.2px;
-    --t-tile: 56px; --l-tile: 60px; --k-tile: -0.28px; --t-tile2: 40px; --l-tile2: 44px; --k-tile2: 0px;
-    --t-title: 48px; --l-title: 52px; --k-title: -0.144px;
-    --t-title2: 40px; --l-title2: 44px; --k-title2: 0px;
-    --t-sub: 28px; --l-sub: 32px; --k-sub: 0.196px;
-    --t-local: 40px; --l-local: 44px; --k-local: 0px;
+    --t-giant: 96px; --l-giant: 100px; --k-giant: -1.48px;
+    --t-figure: 160px; --t-hero: 80px; --l-hero: 84px; --k-hero: -1.24px;
+    --t-phrase: 80px; --l-phrase: 84px; --k-phrase: -1.24px;
+    --t-tile: 56px; --l-tile: 60px; --k-tile: -0.6px; --t-tile2: 40px; --l-tile2: 44px; --k-tile2: -0.39px;
+    --t-title: 48px; --l-title: 52px; --k-title: -0.52px;
+    --t-title2: 40px; --l-title2: 44px; --k-title2: -0.39px;
+    --t-sub: 28px; --l-sub: 32px; --k-sub: -0.2px;
+    --t-local: 40px; --l-local: 44px; --k-local: -0.39px;
     --section: 144px;
     --sp-eyebrow: var(--sp-5); --sp-content: var(--sp-12); --sp-quote: var(--sp-16); --sp-caption: var(--sp-4); --sp-card: var(--sp-8); --sp-card-s: var(--sp-6); --sp-row: 28px;
   }
@@ -162,7 +164,7 @@
    Шрифт системный: Kohinoor на устройствах Apple, Noto на Android, Nirmala UI на Windows. */
 :root:is(:lang(hi), :lang(bn)) {
   --indic: "Kohinoor Devanagari", "Kohinoor Bangla", "Noto Sans Devanagari", "Noto Sans Bengali", "Nirmala UI";
-  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, var(--indic), sans-serif; --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, var(--indic), sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, system-ui, var(--indic), sans-serif; --font-display: -apple-system, BlinkMacSystemFont, system-ui, var(--indic), sans-serif;
   --font-scripture: var(--font-text); --scripture: var(--font-text); --face: var(--font-text);
   --l-hero: calc(var(--t-hero) * 1.34); --l-phrase: calc(var(--t-phrase) * 1.34); --l-title: calc(var(--t-title) * 1.34); --l-tile: calc(var(--t-tile) * 1.34); --l-tile2: calc(var(--t-tile2) * 1.34); --l-title2: calc(var(--t-title2) * 1.34); --l-giant: calc(var(--t-giant) * 1.34); --l-number: calc(var(--t-number) * 1.34); --l-menu: calc(var(--t-menu) * 1.34); --l-local: calc(var(--t-local) * 1.34);
   --l-sub: calc(var(--t-sub) * 1.42); --l-eyebrow: calc(var(--t-eyebrow) * 1.42); --l-strip: calc(var(--t-strip) * 1.42);
