@@ -801,15 +801,15 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 
 /* ── Глава со снимком, ряд снимков, карточки слов (blocks/parts.ts) ── образец: apple.com/iphone-18-pro, #battery и #cameras: слова, под ними снимок во всю колонку 980 со скруглением 28, под снимком подпись и остальное; высокий снимок с iPad стоит рядом со словами */
 .pl-part > * + *, .pl-rest-of > * + * { margin-top: var(--sp-content); }
-.pl-rest-of > :is(.pl-facts, .pl-dates, .pl-bento, .pl-nums, .pl-pull):first-child { margin-top: 0; } .pl-rest-of > .pl-small + .pl-on, .pl-rest-of > .by, .pl-rest-of > .pl-ref { margin-top: var(--sp-para); }
+.pl-part > .pl-rest-of > .pl-life { padding-inline: 0; } .pl-rest-of > :is(.pl-life, .pl-film, .pl-pics, .pl-facts, .pl-dates, .pl-bento, .pl-nums, .pl-pull):first-child { margin-top: 0; } .pl-rest-of > .pl-small + .pl-on, .pl-rest-of > .by, .pl-rest-of > .pl-ref { margin-top: var(--sp-para); }
 .pl-shot figure { margin: 0; } .pl-shot img { display: block; width: 100%; height: auto; border-radius: var(--r); } .pl-shot.two { display: grid; gap: var(--sp-item) var(--sp-card-gap); }
 .pl-small, .pl-facts dd > p b { font-family: var(--text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } .pl-small { font-weight: 400; max-width: 720px; text-wrap: pretty; } .pl-facts dd > p b, .pl-dates dd > b { font-weight: 600; }
-.pl-facts dd > * + p:not(.pl-ref), .pl-dates dd > * + p:not(.pl-ref) { margin-top: var(--sp-1); } .pl-dates dd p:not(.pl-ref), .pl-dates dd small { color: var(--ink-2); }
+.pl-facts dd > * + p:not(.pl-ref), .pl-dates dd > * + p:not(.pl-ref) { margin-top: var(--sp-1); } .pl-dates dd p:not(.pl-ref), .pl-dates dd small { color: var(--ink-2); } .pl-dates dd small { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .pl-part .verse, .pl-facts .verse { margin: 0; } .pl-facts dd > * + .verse { margin-top: var(--sp-para); }
 .pl-bento.plain > li:first-child > div { background: var(--ground-2); } .pl-bento.plain > li > div { padding: var(--sp-card); } .pl-bento.plain > li > div > * + * { margin-top: var(--sp-kicker); }
 .pl-bento.plain p:not(.pl-note) { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 .pl-pics { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--side)); scroll-padding-left: var(--side); } .pl-pics::-webkit-scrollbar { display: none; }
-.pl-pics ul { display: flex; gap: var(--sp-card-gap); width: max-content; padding-inline: var(--side); } .pl-pics li { width: 260px; scroll-snap-align: start; } .pl-pics a { display: block; color: inherit; text-decoration: none; }
+.pl-pics ul { text-align: left; display: flex; gap: var(--sp-card-gap); width: max-content; padding-inline: var(--side); } .pl-pics li { width: 260px; scroll-snap-align: start; } .pl-pics a { display: block; color: inherit; text-decoration: none; }
 .pl-pics li div { border-radius: var(--r); overflow: hidden; aspect-ratio: var(--ar); background: var(--ground-2); } .pl-pics img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .pl-pics p { margin-top: var(--sp-caption); font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: pretty; } .pl-pics b { font-weight: 600; color: var(--ink); }
 @media (min-width: 735px) {
@@ -823,3 +823,8 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 }
 @media (min-width: 1069px) { .wrap.pl-part { max-width: 980px; margin-inline: auto; padding-inline: 0; } .pl-part.side { column-gap: var(--sp-16); } }
 .lf-days small button { position: relative; letter-spacing: var(--k-note); } .lf-days small button::after { content: ""; position: absolute; inset: -14px -8px; }
+/* ── Фильм (parts.ts: film) ── образец: ролик в статье apple.com/newsroom: 390×221 · 692×389 · 980×551, скругление 10 (у нас 12, ближайшее из таблицы), кнопка слева внизу */
+.pl-film { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 9; max-width: 980px; margin-inline: auto; border-radius: 12px; background: var(--ground-2); }
+.pl-film :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pl-film .pill { position: absolute; z-index: 1; left: var(--sp-4); bottom: var(--sp-4); white-space: nowrap; gap: var(--sp-2); } .pl-film .pill svg { width: 18px; } .pl-film .pill .hold { display: none; } .pl-film .pill i { font-style: normal; font-variant-numeric: tabular-nums; opacity: .6; }
+.pl-film:focus-visible { outline-offset: -6px; }
