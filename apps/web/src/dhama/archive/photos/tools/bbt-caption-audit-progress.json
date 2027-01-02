@@ -11,7 +11,10 @@
     80,
     100,
     120,
-    160
+    140,
+    160,
+    200,
+    220
   ],
   "records": [
     {
@@ -619,39 +622,40 @@
     },
     {
       "id": "CT10-051",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT10-052",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT10-056",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT10-067",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT10-070",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT10-114",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT10-122",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT10-126",
-      "state": "pending"
+      "state": "hold",
+      "reason": "temporary HTTP 503; defer retry"
     },
     {
       "id": "CT10-165",
-      "state": "pending"
+      "state": "checked"
     },
     {
       "id": "CT11-039",
@@ -659,11 +663,256 @@
     },
     {
       "id": "CT11-050",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-028",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-029",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-035",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-040",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-058",
+      "state": "previous"
+    },
+    {
+      "id": "CT09-062",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-064",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-067",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-079",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-085",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-086",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-088",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-096",
+      "state": "hold",
+      "reason": "temporary HTTP 503; defer retry"
+    },
+    {
+      "id": "CT09-106",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-107",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-112",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-113",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-130",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-133",
+      "state": "checked"
+    },
+    {
+      "id": "CT09-136",
+      "state": "hold",
+      "reason": "individual caption 1971 conflicts with journal 1972"
+    },
+    {
+      "id": "CT13-077",
+      "state": "hold",
+      "reason": "headline CT13-007 conflicts"
+    },
+    {
+      "id": "CT13-158",
+      "state": "checked"
+    },
+    {
+      "id": "CT13-196",
+      "state": "hold",
+      "reason": "individual Gita Nagari conflicts with journal New York"
+    },
+    {
+      "id": "CT13-203",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-048",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-050",
+      "state": "hold",
+      "reason": "previous exact identity conflict; excluded"
+    },
+    {
+      "id": "CT14-055",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-058",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-059",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-074",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-087",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-091",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-094",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-096",
+      "state": "previous"
+    },
+    {
+      "id": "CT14-100",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-176",
+      "state": "checked"
+    },
+    {
+      "id": "CT14-179",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-047",
+      "state": "checked"
+    },
+    {
+      "id": "CT15-049",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-069",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-083",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-091",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-096",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-097",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-099",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-110",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-120",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-144",
+      "state": "previous"
+    },
+    {
+      "id": "CT15-146",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-200",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-207",
+      "state": "pending"
+    },
+    {
+      "id": "CT15-214",
+      "state": "pending"
+    },
+    {
+      "id": "CT16-001",
+      "state": "pending"
+    },
+    {
+      "id": "CT16-012",
+      "state": "pending"
+    },
+    {
+      "id": "CT16-022",
+      "state": "pending"
+    },
+    {
+      "id": "CT16-028",
+      "state": "pending"
+    },
+    {
+      "id": "CT16-066",
+      "state": "pending"
+    },
+    {
+      "id": "CT16-078",
+      "state": "previous"
+    },
+    {
+      "id": "CT16-081",
+      "state": "pending"
+    },
+    {
+      "id": "CT16-096",
       "state": "pending"
     }
   ],
   "pagesDeferred": [
-    140
+    180
   ],
   "creditSpellingOnly": [
     {
@@ -728,6 +977,156 @@
     },
     {
       "id": "CT10-038",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT10-051",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT10-052",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT10-056",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT10-067",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT10-070",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT10-114",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT10-122",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-028",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-029",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-035",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-040",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-062",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-064",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-067",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-079",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-085",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-086",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-088",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-106",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-107",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-112",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-113",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-130",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT09-133",
+      "journal": "Bhargava",
+      "individual": "Bhargava dasa",
+      "action": "keep journal credit; no asserted identity merge"
+    },
+    {
+      "id": "CT15-047",
       "journal": "Bhargava",
       "individual": "Bhargava dasa",
       "action": "keep journal credit; no asserted identity merge"
