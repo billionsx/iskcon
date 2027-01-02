@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "scope": "audit-only; do not import into production; historical event evidence is not frame attribution",
+  "catalogSnapshot": "434bfc87c648fdcf1ade7feb8094884c11bc12fc",
+  "sourceJournal": "https://yoga.krishna.com/sp/_index.pdf#page=1",
+  "counts": {
+    "yearReview": 114,
+    "placeReview": 87,
+    "unique": 201,
+    "confirmedReplacement": 0
+  },
+  "policy": {
+    "yearConflict": "retain raw claim in evidence; no confirmed group date, date filter/facet or chronology join",
+    "placeHold": "retain raw claim in evidence; no geoid or confirmed alias",
+    "ocrCandidate": "conditional search suggestion only after review; source visual confirmation outstanding",
+    "notRightsEvidence": true
+  },
+  "groups": [
+    {
+      "series": 52,
+      "from": 83,
+      "to": 164,
+      "sourceRow": 251,
+      "raw": {
+        "place": "Mexico",
+        "year": 1976
+      },
+      "status": "year-conflict-strong-context",
+      "evidence": [
+        "https://vedabase.io/en/library/transcripts/720604r1mex/",
+        "https://vedabase.io/en/library/letters/letter-to-visakha/",
+        "https://vedabase.io/en/library/letters/letter-to-sridhara-maharaja-4/",
+        "https://vedabase.io/en/library/letters/letter-to-giriraja-79/",
+        "https://prabhupadavani.org/bio/transcendental-diary/volume-3/preface/",
+        "https://prabhupadavani.org/bio/transcendental-diary/volume-4/chapter-one/",
+        "https://enes.bhaktivedantalibrary.com/books/spla/pre/"
+      ],
+      "note": "Dated primary records establish 1972 and 1975 visits. 1976 itinerary plus eyewitness narrative do not support another visit. Adjacent CT50/CT52 1975 entries cannot establish the year of these frames.",
+      "count": 82,
+      "catalogPlace": [
+        "Mexico"
+      ],
+      "catalogDate": [
+        "1976"
+      ]
+    },
+    {
+      "series": 33,
+      "from": 118,
+      "to": 118,
+      "sourceRow": 153,
+      "raw": {
+        "place": "New Vrindaban",
+        "year": 1975
+      },
+      "status": "year-conflict-direct-visit-testimony",
+      "evidence": [
+        "https://vedabase.io/en/library/transcripts/760621arnv/",
+        "https://prabhupadavani.org/bio/transcendental-diary/volume-3/chapter-1/",
+        "https://vedabase.io/en/library/letters/letter-to-susan-newman/",
+        "https://vedabase.io/en/library/letters/letter-to-dr-channa-reddy/",
+        "https://vedabase.io/en/library/spl/2/47/",
+        "https://vedabase.io/en/library/letters/letter-to-bon-maharaja-6/",
+        "https://images.bbtmedia.com/node/31208"
+      ],
+      "note": "Arrival speech 1976-06-21 says two years since preceding visit; 1975 visit was planned then cancelled. Node identifies code, no explanatory caption. Cannot assign 1974 or 1976 from adjacent frames.",
+      "count": 1,
+      "catalogPlace": [
+        "New Vrindaban"
+      ],
+      "catalogDate": [
+        "1975"
+      ]
+    },
+    {
+      "series": 53,
+      "from": 172,
+      "to": 199,
+      "sourceRow": 259,
+      "raw": {
+        "place": "Sanand",
+        "year": 1976
+      },
+      "status": "year-conflict-context-hold",
+      "evidence": [
+        "https://vedabase.io/en/library/transcripts/?location=Sanand",
+        "https://vedabase.io/en/library/transcripts/751226lesan/",
+        "https://vedabase.io/en/library/transcripts/751224lesan/",
+        "https://prabhupadavani.org/bio/transcendental-diary/volume-1/chapter-5/",
+        "https://vedabase.io/en/library/transcripts/761225sbbom/",
+        "https://vedabase.io/en/library/transcripts/761226sbbom/"
+      ],
+      "note": "Primary text places Sanand events in 1975 and Bombay in comparable December 1976 interval; evidence is not a proof of absence throughout 1976.",
+      "count": 28,
+      "catalogPlace": [
+        "Sanand"
+      ],
+      "catalogDate": [
+        "1976"
+      ]
+    },
+    {
+      "series": 61,
+      "from": 147,
+      "to": 149,
+      "sourceRow": 333,
+      "raw": {
+        "place": "Ahmedabad",
+        "year": 1976
+      },
+      "status": "year-conflict-context-hold",
+      "evidence": [
+        "https://vedabase.io/en/library/letters/letter-to-dina-dayala/",
+        "https://prabhupadavani.org/bio/transcendental-diary/volume-1/chapter-5/",
+        "https://vedabase.io/en/library/letters/letter-to-yasomatinandana-13/",
+        "https://vedabase.io/en/library/letters/letter-to-yasomatinandana-14/",
+        "https://vedabase.io/en/library/letters/letter-to-yasomatinandana-16/"
+      ],
+      "note": "1975 visit documented. 1976 Ahmedabad recipient addresses are not author presence; no inference of a replacement year.",
+      "count": 3,
+      "catalogPlace": [
+        "Ahmedabad"
+      ],
+      "catalogDate": [
+        "1976"
+      ]
+    },
+    {
+      "series": 35,
+      "from": 41,
+      "to": 92,
+      "sourceRow": 161,
+      "raw": {
+        "place": "Amnabad",
+        "year": 1975
+      },
+      "alternatingTranscription": "Ahmadabad",
+      "status": "place-ocr-candidate-visual-source-hold",
+      "evidence": [
+        "https://whc.unesco.org/en/list/1551/",
+        "https://ahmedabad.nic.in/history/",
+        "https://vedabase.io/en/library/letters/letter-to-dina-dayala/"
+      ],
+      "note": "Tabular text extraction reads Ahmadabad; linear extraction reads Amnabad. Source image not inspected. Ahmedabad/Ahmadabad are equivalent spellings, subject to verifying the actual printed entry; this does not establish a photo day.",
+      "count": 52,
+      "catalogPlace": [
+        "Amnabad"
+      ],
+      "catalogDate": [
+        "1975"
+      ]
+    },
+    {
+      "series": 36,
+      "from": 61,
+      "to": 95,
+      "sourceRow": 164,
+      "raw": {
+        "place": "Amnabad",
+        "year": 1975
+      },
+      "status": "place-ambiguous-hold",
+      "evidence": [
+        "https://environmentclearance.nic.in/writereaddata/FormB/EC/EC_Letter/050420200QGYCIP5625.PDF#page=1",
+        "https://ahmedabad.nic.in/village-panchayats/"
+      ],
+      "note": "Both text readings indicate Amnabad. Separate Bihar toponym exists, neither that geoid nor Ahmedabad may be assigned without frame evidence. Do not silently merge with row161.",
+      "count": 35,
+      "catalogPlace": [
+        "Amnabad"
+      ],
+      "catalogDate": [
+        "1975"
+      ]
+    }
+  ],
+  "contextOnly": [
+    {
+      "codes": "CT57-059–083",
+      "sourceRow": 292,
+      "note": "Sanand1975 year matches historical context, no individual date inferred"
+    },
+    {
+      "codes": "CT37-003–099; CT38-003–083",
+      "sourceRows": [
+        172,
+        178
+      ],
+      "count": 178,
+      "source": "https://vedabase.io/en/library/letters/letter-to-bon-maharaja-6/",
+      "note": "Montreal1975 visit confirmed by author; precise photo dates remain unknown."
+    }
+  ]
+}
