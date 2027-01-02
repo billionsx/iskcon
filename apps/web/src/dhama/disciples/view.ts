@@ -62,7 +62,7 @@ export function makeView(D, selected = 0) {
       rows.sort((a,b) => a.day && b.day ? a.day.localeCompare(b.day) || cmp(a.at,b.at) : a.day ? -1 : b.day ? 1 : a.last-b.last || cmp(a.at,b.at) || Number(!!a.q)-Number(!!b.q));
       const title = k.length === 7 ? (one ? MON[k.slice(5)-1] : say(k)) : k ? (one ? W.noMonth : say(k)) : yearCaption("");
       const lines = level === "place" ? rows.map(r => block(r.day ? dayOf(r.day) : k ? title : "", r.note || (r.q ? W.unsure : ""), r.xs, "h3")) : rows.map(r => block(r.at, r.day ? [r.note,dayOf(r.day)].filter(Boolean).join(" · ") : r.note || (r.q ? W.unsure : ""), r.xs, "h4"));
-      return level === "place" ? lines.join("") : `<section class="m" id="m${k}" style="--h:${Math.round(rows.reduce((n,r)=>n+60+r.xs.length*16,90))}px"><h3>${esc(title)}</h3>${lines.join("")}</section>`;
+      return level === "place" ? lines.join("") : `<section class="m" id="m${k}" style="--h:${rows.reduce((n,r)=>n+68+Math.ceil(r.xs.length/2)*46,48)}px;--h2:${rows.reduce((n,r)=>n+45+Math.ceil(r.xs.length/2)*46,52)}px;--h3:${rows.reduce((n,r)=>n+45+Math.ceil(r.xs.length/3)*46,60)}px"><h3>${esc(title)}</h3>${lines.join("")}</section>`;
     }).join("");
   };
   const head = (title,n,extra,y) => `<header${y ? ' data-year-head="' + y + '"' : ""}><h2 tabindex="-1">${esc(title)}</h2><p>${num(n)} ${many(n)}</p>${extra||""}</header>`;

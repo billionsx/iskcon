@@ -167,3 +167,7 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #list nav a { min-width: 44px; min-height: 44px; justify-content: center; }
 /* Keep all thirteen year columns within the narrow iPad content width. */
 @media (min-width: 735px) and (max-width: 763px) { #bars { column-gap: var(--sp-1); } }
+
+/* Estimate lazy month heights from the same row grid and touch dimensions. */
+@media (min-width:735px){#list .m[id]{contain-intrinsic-size:auto var(--h2,var(--h,600px))}}
+@media (min-width:1069px){#list .m[id]{contain-intrinsic-size:auto var(--h3,var(--h,600px))}}

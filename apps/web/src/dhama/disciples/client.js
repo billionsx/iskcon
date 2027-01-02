@@ -33,7 +33,7 @@
   /* History contains the selected stage, year/place, focus and scroll. */
   const catalogueVersion=body.dataset.list;
   const focusKey = () => { const el=document.activeElement; if(!el)return ""; for(const k of ["y","p","i"])if(el.dataset[k]!==undefined)return '[data-'+k+'="'+el.dataset[k]+'"]'; if(el.name==="facet")return '#facet input[value="'+el.value+'"]'; if(el.name==="initiation-step")return '#step-filter input[value="'+el.value+'"]'; if(el.id)return '#'+el.id; return ""; };
-  const step = (state, url) => { try { history.replaceState({ ...history.state, y: scrollY, focus: focusKey(), focusData:catalogueVersion, q: q.value }, ""); history.pushState(state, "", url); } catch(e) { /* address unavailable */ } };
+  const step = (state, url) => { try { history.replaceState({ ...history.state, y: scrollY, width: innerWidth, focus: focusKey(), focusData:catalogueVersion, q: q.value }, ""); history.pushState(state, "", url); } catch(e) { /* address unavailable */ } };
   const stageAt = () => { const n=new URL(location.href).searchParams.get("step"); return ["1","2","3"].includes(n)?+n:0; };
   const urlOf = (n,m,v) => { const u=new URL(location.href); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step"); u.hash=m==="y"?(v||"undated"):"p"+v;return u.pathname+u.search+u.hash; };
   // The open picker is UI state, not a different year/place result or URL.
@@ -109,6 +109,8 @@
   /* ── year, place and stage from address ── */
   const place=()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}const m=/^m?(19\d{2})(?:-\d\d)?$/.exec(h);return m?["y",m[1]]:h==="undated"?["y",""]:/^p-?\d+$/.test(h)?["p",h.slice(1)]:["y",null];};
   const month=()=>{const h=location.hash.slice(1),e=h[0]==="m"&&document.getElementById(h);if(e)e.scrollIntoView({behavior:"instant"});};
+  // Keep an explicitly reached month pinned across width changes, never after browsing away.
+  let pin="", pinWidth=innerWidth; const rememberMonth=()=>{if(innerWidth!==pinWidth||who.open)return;const h=location.hash.slice(1),e=h[0]==="m"&&document.getElementById(h);pin=e&&Math.abs(e.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop))<3?h:"";}; addEventListener("scroll",rememberMonth,{passive:true}); addEventListener("resize",()=>{if(innerWidth===pinWidth)return;pinWidth=innerWidth;if(pin&&location.hash==="#"+pin&&!who.open){month();requestAnimationFrame(rememberMonth);}else pin="";});
   const langMemory = "mds-disciples-language";
   const arrivingQuery = () => { try { const item=sessionStorage.getItem(langMemory);sessionStorage.removeItem(langMemory);const saved=item&&JSON.parse(item);return saved?.to===location.pathname+location.search+location.hash&&typeof saved.q==="string"&&typeof saved.at==="number"&&Date.now()-saved.at>=0&&Date.now()-saved.at<60000?saved.q:null; }catch{return null;} };
   // History row indices are scoped to the exact content-hashed catalogue. A legacy or different catalogue cannot prove identity.
@@ -166,7 +168,7 @@
     if(rev===queryRevision){if(q.value!==(state.q||"")){q.value=state.q||"";await ask();}else restoreLimit();}
     if(!changed&&!closing)return;
     const y=state.y;if(y===undefined){if(changed)month();return;}
-    const to=()=>window.scrollTo({top:y,behavior:"instant"});const restore=()=>{if(state.focus){try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});}catch(e){}}};if(intent!==userIntent||rev!==queryRevision)return;restore();to();const active=document.activeElement;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(intent===userIntent&&rev===queryRevision&&active===document.activeElement){to();restore();}}));
+    const to=()=>{if(state.width&&state.width!==innerWidth&&safeFocus(state)?.startsWith("[data-i=")){const el=document.querySelector(safeFocus(state)); if(el&&el.getClientRects().length){el.scrollIntoView({block:"center",behavior:"instant"});return;}}window.scrollTo({top:y,behavior:"instant"});};const restore=()=>{if(state.focus){try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});}catch(e){}}};if(intent!==userIntent||rev!==queryRevision)return;restore();to();const active=document.activeElement;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(intent===userIntent&&rev===queryRevision&&active===document.activeElement){to();restore();}}));
   });
 
   /* меню одно на весь сайт (../menu/) */
