@@ -175,12 +175,18 @@ function one(w: Work, l: Lang, text: string): string {
   if (w.part) facts.push([UI.part, esc(saidOf(w.part, l))]); if (w.ord) facts.push([isPart(w) ? UI.chapter : UI.ord, String(w.ord)]);
   if (w.date && w.date[l] !== w.year) facts.push([UI.date, esc(saidOf(w.date, l))]); else if (w.year) facts.push([UI.year, esc(w.year.replace("-", "–"))]);
   if (w.lang?.length) facts.push([UI.lang, w.lang.map((x) => LANGS[x][l]).join(", ")]); if (w.source) facts.push([w.kind === "saying" ? UI.known : UI.source, up ? `<a href="${go(l, page(up))}">${esc(saidOf(w.source, l))}</a>` : esc(saidOf(w.source, l))]);
-  const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, (w.id === "harmonist-1930-4" ? harmonistChapter(x, l) : "") || page(x))}"><small>${UI[k][l]}</small>${esc(titleOf(x, l))}</a>` : "<span></span>");
+  const readable = (x: Work): boolean => x.open && (x.href === page(x)
+    ? !!worksAt(nearest(l, x.href))?.page?.open
+    : !!harmonistChapter(x, l));
+  const openSteps = l === "en" || l === "ru";
+  const prev = i < 0 ? undefined : openSteps ? near.slice(0, i).reverse().find(readable) : near[i - 1];
+  const next = i < 0 ? undefined : openSteps ? near.slice(i + 1).find(readable) : near[i + 1];
+  const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, openSteps ? x.href : page(x))}"><small>${UI[k][l]}</small>${esc(titleOf(x, l))}</a>` : "<span></span>");
   return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${glue(titleOf(w, l))}</h1>${l === "ru" && w.kind !== "saying" ? `<p class="iast" lang="${secondTitleLang(w)}">${glue(w.title.en)}</p>` : ""}${aboutOf(w, l) ? `<p class="about">${glue(aboutOf(w, l)!)}</p>` : ""}<p class="by">${live(who.slug) ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
     + (w.text || (w.open && own.length) ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${glue(journalAvailability(w, l, own) || (w.note ? saidOf(w.note, l) : UI.soon[l]))}</p>`)
     + (facts.length ? `<dl>${facts.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") + text
     + (own.length ? `<ol class="list">${own.map((x) => row(l, x, x.ord ? String(x.ord) : "")).join("")}</ol>` : "")
-    + (i >= 0 && near.length > 1 ? `<nav class="near">${step(near[i - 1], "prev")}${step(near[i + 1], "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
+    + ((prev || next) ? `<nav class="near">${step(prev, "prev")}${step(next, "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
 }
 function index(l: Lang): string {
   const group = (by: string, [kind, , many]: (typeof KINDS)[number]) => { const list = WORKS.filter((w) => w.by === by && w.kind === kind); if (!list.length) return ""; list.sort((a, b) => (a.year ?? "9").localeCompare(b.year ?? "9") || (a.in ?? "").localeCompare(b.in ?? "") || place(a) - place(b)); return `<details><summary>${many[l]}<span>${list.length}</span></summary><ol class="list">${list.map((w) => row(l, w)).join("")}</ol></details>`; };
