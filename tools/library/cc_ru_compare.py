@@ -186,6 +186,13 @@ def check_search(root, toc_order, chapters, rows, structural):
         structural["search_vocabulary"].append("x.json")
 
 
+def translation_latin_without_cyrillic(value):
+    """Script-only review hint, not a language detector or a release gate."""
+    names = [unicodedata.name(c, "") for c in plain(value) if c.isalpha()]
+    return any(n.startswith("LATIN ") for n in names) and not any(
+        n.startswith("CYRILLIC ") for n in names)
+
+
 def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
     selected = [s for s, _, _ in expected]
     selected = selected[:selected.index(through) + 1]
@@ -199,6 +206,7 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
                            "base_bengali_prefix": 0, "base_uvaca": 0, "compiled_extra": 0}) for s in selected}
     differences, structural = defaultdict(list), defaultdict(list)
     without_original = defaultdict(list)
+    translation_script_review = defaultdict(list)
 
     for row in data["divisions"]:
         key = row["id"].removeprefix("cc.")
@@ -216,6 +224,8 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
         except (ValueError, KeyError, TypeError): structural["base_fields"].append(ref); continue
         base[ref] = fields
         check_layers(fields, "base", ref, structural)
+        if translation_latin_without_cyrillic(fields["translation"]):
+            translation_script_review["base_latin_without_cyrillic"].append(ref)
         n = summary[ref.split(".")[0]]
         n["base_rows"] += 1; n["base_numbers"] += span(ref)
         n["base_commentaries"] += bool(joined(fields["purport"]))
@@ -255,6 +265,8 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
         built[ref] = (fields, row.get("prev"), row.get("next"))
         compiled_rows[ref] = row
         check_layers(fields, "compiled", ref, structural, row.get("blocks", []))
+        if translation_latin_without_cyrillic(fields["translation"]):
+            translation_script_review["compiled_latin_without_cyrillic"].append(ref)
         n = summary[ref.split(".")[0]]
         n["compiled_rows"] += 1; n["compiled_numbers"] += span(ref)
         n["compiled_commentaries"] += bool(joined(fields["purport"]))
@@ -314,7 +326,8 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
     return {"parts": selected, "counts": {s: dict(summary[s]) for s in selected},
             "structural": report(structural), "differences_without_spaces": report(differences),
              # Отдельная ведомость ID; отсутствие письма не исключает стих и ничем не заполняется.
-             "without_original": report(without_original)}
+             "without_original": report(without_original),
+             "translation_script_review": report(translation_script_review)}
 
 
 def main():

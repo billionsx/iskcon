@@ -30,6 +30,10 @@ def run(mode="normal", comparator=compare, part=GROUP):
         v["blocks"]=[["p","Комментарий:"]];t["purport"]="Комментарий:"
     if mode=="colophon_only":
         v["blocks"]=[["v","КОНЕЦ УСЛОВНОЙ ГЛАВЫ"]];t["purport"]="КОНЕЦ УСЛОВНОЙ ГЛАВЫ"
+    if mode=="ru_with_iast":
+        v["translation"]=t["translation"]="Русский пример Ārya"
+    if mode=="latin_vs_ru":
+        t["translation"]="Искусственный перевод"
     if mode=="script":
         v["devanagari"]=base["devanagari"]="Artificial heading"
     if mode=="script_prefix":
@@ -54,6 +58,7 @@ def run(mode="normal", comparator=compare, part=GROUP):
     elif mode=="labels": terms={"перевод","текст","heading","body","closing"}
     elif mode=="punctuated_labels": terms={"перевод","текст","синонимы","комментарий"}
     elif mode=="colophon_only": terms={"artificial","meaning","конец","условной","главы"}
+    elif mode=="ru_with_iast": terms={"русский","пример","arya","heading","body","closing"}
     elif mode=="heading": terms={"artificial","meaning","heading"}
     elif mode=="purport_label": terms={"artificial","meaning","комментарий"}
     elif mode=="label_only": terms={"artificial","meaning","комментарий","перевод"}
@@ -106,6 +111,22 @@ class Test(unittest.TestCase):
         self.assertEqual(r["parts"],["madhya"])
         self.assertEqual(r["structural"],{})
         self.assertEqual(r["differences_without_spaces"],{})
+    def test_same_latin_translation_is_review_not_structural_error(self):
+        r=run()
+        self.assertEqual(r["structural"],{})
+        self.assertEqual(r["differences_without_spaces"],{})
+        for side in ("base","compiled"):
+            self.assertEqual(r["translation_script_review"][side+"_latin_without_cyrillic"],{"count":1,"keys":[REF]})
+    def test_cyrillic_translation_with_iast_not_flagged(self):
+        r=run("ru_with_iast")
+        self.assertEqual(r["structural"],{})
+        self.assertEqual(r["differences_without_spaces"],{})
+        self.assertEqual(r["translation_script_review"],{})
+    def test_difference_and_script_review_remain_independent(self):
+        r=run("latin_vs_ru")
+        self.assertEqual(r["structural"],{})
+        self.assertEqual(r["differences_without_spaces"]["translation"]["keys"],[REF])
+        self.assertEqual(r["translation_script_review"],{"compiled_latin_without_cyrillic":{"count":1,"keys":[REF]}})
     def test_duplicate_chapter_drops_format(self):
         r=run("chapter_kind")
         self.assertEqual(r["structural"]["chapter_content"]["keys"],["c/"+REF])
