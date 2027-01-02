@@ -77,6 +77,47 @@ const reader = async (l, size) => {
   });
   if (p.errs.length) res["ошибки"] = p.errs; say(`читалка ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
 };
+const shest = async (l, size) => {
+  const tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size);
+  await step("дхама", res, async () => {
+    await p.goto(base + P(l) + "/disciples?step=4", { waitUntil: "load" }); await p.waitForTimeout(1800); await p.locator("#step-filter").scrollIntoViewIfNeeded(); await shot(p, `mdhama-${tag}`);
+    res["знаков"] = await p.locator("#list .dhama-mark").count(); res["вширь"] = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); res["кнопок"] = await p.locator("#step-filter button").count();
+    res["низкие кнопки"] = await p.evaluate(() => [...document.querySelectorAll("#step-filter button")].filter((x) => x.getBoundingClientRect().height < 43.5).length);
+    await p.goto(base + P(l) + "/disciples", { waitUntil: "load" }); await p.waitForTimeout(1200); await p.fill("#q", l ? "Ямуна" : "Yamuna"); await p.waitForTimeout(900); res["Ямуна"] = (await p.locator("#hits .dhama-mark").allInnerTexts()).slice(0, 2); await p.locator("#hits li", { has: p.locator(".dhama-mark") }).first().locator("button").click(); await p.waitForTimeout(900); res["в окне"] = await p.locator("#who .dhama-mark").allInnerTexts(); await shot(p, `mokno-${tag}`);
+  });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`проявленные ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
+const foto = async (l, size) => {
+  const tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size);
+  await step("фото", res, async () => {
+    await p.goto(base + P(l) + "/srila-prabhupada/photos", { waitUntil: "load" }); await p.waitForTimeout(2500); res["адрес"] = path(p); await shot(p, `foto-${tag}`);
+    res["снимков"] = await p.locator(".ph-grid article").count(); res["без снимка"] = await p.locator(".ph-unavailable").count(); res["вширь"] = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); res["меню"] = await p.locator("nav.gn, .gn").count(); res["подвал"] = await p.locator("footer").count();
+    await p.locator(".ph-tile").nth(3).click(); await p.waitForTimeout(2500); res["окно"] = await p.evaluate(() => { const i = document.querySelector(".ph-large"); return [i.naturalWidth, i.hidden, location.hash, document.querySelector(".ph-counter").innerText]; }); await shot(p, `fotookno-${tag}`);
+    await p.locator(".ph-next").click(); await p.waitForTimeout(2000); res["дальше"] = await p.evaluate(() => location.hash); await p.goBack(); await p.waitForTimeout(800); res["закрыто"] = [await p.locator("dialog[open]").count(), path(p)];
+    await p.locator(".ph-filter input").fill("214"); await p.waitForTimeout(900); res["поиск"] = await p.locator("#ph-count").innerText(); await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(700); await shot(p, `fotoniz-${tag}`);
+  });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`фото ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
+const vozvrat = async (size) => {
+  const tag = size[0], res = {}, [c, p] = await open(size);
+  for (const [q, name] of [["Бхагавад-гита", "книга"], ["душа вечна", "стих"]]) await step(name, res, async () => {
+    await p.goto(base + "/search", { waitUntil: "load" }); const f = p.getByPlaceholder("Поиск по всему приложению"); await f.waitFor({ timeout: 15000 }); await f.fill(q); await p.waitForTimeout(3500); if (name === "книга") await shot(p, `pstr-${tag}`);
+    const row = p.locator("[data-search-resume-key]").first(); res[name] = await row.getAttribute("data-search-resume-key"); await row.click(); await p.waitForTimeout(3000); res[name + " ведёт"] = path(p); await p.goBack(); await p.waitForTimeout(3500); res[name + " назад"] = [path(p), await f.inputValue().catch(() => "нет поля")];
+  });
+  await step("дубль", res, async () => { await p.goto(base + "/prabhupada-lilamrita", { waitUntil: "load" }); await p.waitForTimeout(3000); res["дубль ведёт"] = path(p); res["дубль имя"] = (await p.locator("h1,h2").allInnerTexts()).slice(0, 2); await shot(p, `dubl-${tag}`); });
+  await step("архив", res, async () => { let down = true; await c.route(/\/api\/calendar\?past=1/, async (r) => { if (down) return r.fulfill({ status: 503, body: "" }); return r.fallback(); }); await p.goto(base + "/calendar/2019-05", { waitUntil: "load" }); await p.waitForTimeout(4000); res["архив адрес"] = path(p); const b2 = p.getByRole("button", { name: /^Повтор/ }); res["повтор есть"] = await b2.count(); await shot(p, `arhiv-${tag}`); down = false; if (await b2.count()) { await b2.first().click(); await p.waitForTimeout(4000); res["после повтора"] = await b2.count(); await shot(p, `arhivok-${tag}`); } });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`возврат ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
+const sboy = async (l, size) => {
+  const tag = `${size[0]}-${l || "en"}`, B = P(l) + "/prabhupada-books/bhagavad-gita", res = {}, [c, p] = await open(size); let down = true;
+  await step("сбой", res, async () => {
+    await c.route(/\/media\/library\/app\/bg\/.*\.json/, async (r) => (down ? r.fulfill({ status: 503, body: "" }) : r.fallback()));
+    await p.goto(base + B + "/2/13", { waitUntil: "load" }); await p.waitForTimeout(4000); const b2 = () => p.getByRole("button", { name: /^(Повторить загрузку|Try again|Retry)/i }); res["повтор"] = await b2().count(); await shot(p, `sboy-${tag}`); down = false; if (await b2().count()) { await b2().last().click(); await p.waitForTimeout(4000); } res["после"] = [path(p), (await p.locator("h1").allInnerTexts()).slice(0, 1), await b2().count()]; await shot(p, `sboyok-${tag}`);
+    await p.goto(base + B + "/2/999", { waitUntil: "load" }); await p.waitForTimeout(3000); await shot(p, `netst-${tag}`); res["нет стиха"] = path(p);
+    await p.goto(base + P(l) + "/prabhupada-books/favorites", { waitUntil: "load" }); await p.waitForTimeout(1500); await shot(p, `izbr-${tag}`);
+  });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`сбой ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
 const ALL = [[390, 844], [820, 1180], [1440, 900]];
-for (const s of ALL) await Promise.all([reader("ru", s), reader("", s), prilozhenie(s), spisok("ru", s), spisok("", s), trudy("ru", s)]);
+for (const s of ALL) await Promise.all([reader("ru", s), reader("", s), prilozhenie(s), spisok("ru", s), spisok("", s), trudy("ru", s), shest("ru", s), shest("", s), foto("ru", s), foto("", s), vozvrat(s), sboy("ru", s), sboy("", s)]);
 fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close();
