@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef, type RefObject } from "react";
+import { useLayoutEffect, useRef, type RefObject, type MutableRefObject } from "react";
 import { BASE, LANG, LIB } from "../i18n";
 import { rememberNavState } from "../nav";
 
 type Kind = "favorites" | "notes";
-export type ListCapture = RefObject<(() => void) | null>;
+export type ListCapture = MutableRefObject<(() => void) | null>;
 type Values = { query: string; category?: string; sort?: "recent" | "az" };
 type Entry = Values & { version: 1; path: string; lang: string; kind: Kind; target: string | null; focus?: "note"; top: number; offset: number | null; width: number; height: number };
 const KEY = "libSavedListReturn";
