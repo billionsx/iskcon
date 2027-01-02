@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "total": 797,
+  "sourceIndex": "https://krishna.com/srila-prabhupada/photo-archive/",
+  "sourceLimits": [
+    "The public gallery pages expose group labels but no individual captions, identities or dimensions in their available text.",
+    "The colour scanning journal does not cover these BN series.",
+    "The available have/cut manifest and own flags do not attest files for these 797 codes; this is not proof that the archive has no files."
+  ],
+  "known": {
+    "codeRegistry": 797,
+    "galleryNames": 4,
+    "frameDates": 0,
+    "framePlaces": 0,
+    "framePhotographers": 0,
+    "frameDimensions": 0,
+    "physicalInventory": 0
+  },
+  "groups": [
+    {
+      "series": "BN01",
+      "first": "BN01-001",
+      "last": "BN01-213",
+      "count": 213,
+      "sourceGallery": "https://krishna.com/srila-prabhupada/photo-archive/sp-bn001/",
+      "status": "hold: individual source/dimensions/availability unknown"
+    },
+    {
+      "series": "BN02",
+      "first": "BN02-001",
+      "last": "BN02-202",
+      "count": 202,
+      "sourceGallery": "https://krishna.com/srila-prabhupada/photo-archive/sp-bn002/",
+      "status": "hold: individual source/dimensions/availability unknown"
+    },
+    {
+      "series": "BN03",
+      "first": "BN03-001",
+      "last": "BN03-207",
+      "count": 207,
+      "sourceGallery": "https://krishna.com/srila-prabhupada/photo-archive/sp-bn003/",
+      "status": "hold: individual source/dimensions/availability unknown"
+    },
+    {
+      "series": "BN04",
+      "first": "BN04-001",
+      "last": "BN04-175",
+      "count": 175,
+      "sourceGallery": "https://krishna.com/srila-prabhupada/photo-archive/sp-bn004/",
+      "status": "hold: individual source/dimensions/availability unknown"
+    }
+  ],
+  "required": [
+    "authenticated archive crosswalk for exact code to individual source",
+    "original and derivative dimensions, byte lengths, checksum and generation for the same code",
+    "confirmed storage inventory; date/place/photographer remain unknown until directly attributed"
+  ],
+  "rights": "unverified; public gallery does not establish rights"
+}
