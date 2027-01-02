@@ -9,13 +9,14 @@
     "uncertainty_m": "null = не опубликована или неизвестна, не ноль. Точный перевод единиц не повышает точность исходных данных.",
     "m": "null = не найден. Ссылки в этих строках фиксируют область поиска, а не доказательство отсутствия размера.",
     "sources": "Ключи к реестру: тип, дата, точное место и URL. У веб-статей вместо номера листа указан абзац или раздел. Даты относятся к публикациям.",
-    "drawings": "Для PDF доступны индексированные сведения, не оригиналы в разрешении чертежа. Все подписи из графики требуют сверки. Фотоизмерений нет.",
+    "drawings": "Для PDF доступны индексированные сведения, не оригиналы в разрешении чертежа. Все подписи из графики требуют сверки. Фотоизмерений нет. Фотооценки добавлены отдельно, не заменяют проектные и исполнительные отметки. Снимки не входят в репозиторий. У status=photo всегда 3 независимых снимка, но повторные калибровки коррелированы. Координаты X/Y могут быть отрицательными.",
     "units": {
       "ft": 0.3048,
       "in": 0.0254,
       "mm": 0.001
     },
-    "plan": "Найдено приложение VIII. Габариты Gammon 2011 года нельзя подменять прямоугольником вокруг пятна застройки или считать обмером изменённого фасада."
+    "plan": "Найдено приложение VIII. Габариты Gammon 2011 года нельзя подменять прямоугольником вокруг пятна застройки или считать обмером изменённого фасада.",
+    "photo": "Фотооценки после принятия части 1 (№26 #8302035403). Допуски консервативны, но не геодезические доверительные интервалы. Не достигнута цель 1%/0,5%. Различать EL и высоту от земли; модельAuthorized=false относится к окончательной модели. Разрешён только предварительный грубый объём."
   },
   "states": {
     "structure": "конструкция",
@@ -26,7 +27,8 @@
     "prototype": "образец",
     "historic": "прежнее",
     "unknown": "не найден",
-    "early": "проект 2011"
+    "early": "проект 2011",
+    "photo": "фотооценка · предварительно"
   },
   "counts": [
     {
@@ -162,21 +164,35 @@
         "A17",
         "A11",
         "CG26",
-        "DR"
+        "DR",
+        "PFront",
+        "PSW"
       ],
-      "frame": null,
-      "camera": null,
-      "note": "Фасад 2020 и лестница 2022 отражают ранние решения. Обновлённый проект 23.11.2026 не равен съёмке того же месяца. Нужен общий кадр с краями обоих крыльев."
+      "frame": {
+        "observed": true,
+        "ids": [
+          "PFront",
+          "PSW"
+        ]
+      },
+      "camera": "photo-fit-provisional",
+      "note": "Фасад 2020 и лестница 2022 отражают ранние решения. Обновлённый проект 23.11.2026 не равен съёмке того же месяца. Нужен общий кадр с краями обоих крыльев. Обмеры и ограничения см. photogrammetry.md."
     },
     {
       "id": "rear",
       "view": "Задний фасад",
       "sources": [
-        "A15"
+        "A15",
+        "PRear"
       ],
-      "frame": null,
-      "camera": null,
-      "note": "Показан фрагмент навеса, не вся задняя стена. Нужны полный фасад и узлы примыкания."
+      "frame": {
+        "observed": true,
+        "ids": [
+          "PRear"
+        ]
+      },
+      "camera": "photo-fit-provisional",
+      "note": "Показан фрагмент навеса, не вся задняя стена. Нужны полный фасад и узлы примыкания. Обмеры и ограничения см. photogrammetry.md."
     },
     {
       "id": "east",
@@ -184,11 +200,17 @@
       "sources": [
         "EA",
         "DE",
-        "JA"
+        "JA",
+        "PSE"
       ],
-      "frame": null,
-      "camera": null,
-      "note": "Восточное крыло: отдельные детали снаружи. Нужны боковой вид, привязки лестничной башни и малых куполов."
+      "frame": {
+        "observed": true,
+        "ids": [
+          "PSE"
+        ]
+      },
+      "camera": "photo-fit-provisional",
+      "note": "Восточное крыло: отдельные детали снаружи. Нужны боковой вид, привязки лестничной башни и малых куполов. Обмеры и ограничения см. photogrammetry.md."
     },
     {
       "id": "west",
@@ -196,11 +218,19 @@
       "sources": [
         "DW",
         "CW",
-        "FW"
+        "FW",
+        "PWest",
+        "PSW"
       ],
-      "frame": null,
-      "camera": null,
-      "note": "Планетарий: рёбра, чакра и испытание флага. Нужны боковой вид и основание крыла."
+      "frame": {
+        "observed": true,
+        "ids": [
+          "PWest",
+          "PSW"
+        ]
+      },
+      "camera": "photo-fit-provisional",
+      "note": "Планетарий: рёбра, чакра и испытание флага. Нужны боковой вид и основание крыла. Обмеры и ограничения см. photogrammetry.md."
     },
     {
       "id": "top",
@@ -209,11 +239,21 @@
         "TA",
         "DR",
         "G49",
-        "EIA"
+        "EIA",
+        "S2025",
+        "S2023",
+        "S2020"
       ],
-      "frame": null,
-      "camera": null,
-      "note": "Съёмка 2015 года до окончания работ, анонс съёмки ноября 2026 и схема кранов. Нет калиброванного вида строго сверху."
+      "frame": {
+        "observed": true,
+        "ids": [
+          "S2025",
+          "S2023",
+          "S2020"
+        ]
+      },
+      "camera": "map-projected; non-nadir",
+      "note": "Съёмка 2015 года до окончания работ, анонс съёмки ноября 2026 и схема кранов. Нет калиброванного вида строго сверху. Обмеры и ограничения см. photogrammetry.md."
     }
   ],
   "milestones": {
@@ -684,6 +724,94 @@
       "date": "2020-02-01",
       "locator": "Приложение XVI, PDF 93, ливневая канализация, R/VENT/1A/001. Дата отчёта, не самого листа",
       "url": "https://environmentclearance.nic.in/DownloadPfdFile.aspx?FileName=pmmPGNbyPDbahheC8sjjng2Zd6G%2FacPW8L1jG2I7H06dfq0+6QMoz%2F6%2FctXjU12slcg0DjUC4rasEL7zZCVlunH54wykyTbpV3ToSZNaIog%3D&FilePath=93ZZBm8LWEXfg+HAlQix2fE2t8z%2FpgnoBhDlYdZCxzVPEh4a7F53Cae7tleKGoXIDiA7chYePNgRJpehWx3dLsaLaee8RS5VxBvVdCAnIMg%3D#page=93"
+    },
+    "S2025": {
+      "type": "satellite",
+      "date": "2025-03-01",
+      "locator": "Esri World Imagery (2025.R08), Vantor WV03, ID 4147246, z18 r113518 c195434–195435, два тайла одного кадра; 0,31 м, позиционная точность 5 м",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/113518/195434",
+      "second_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/113518/195435",
+      "metadata": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?geometry=88.38875%2C23.42485&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=2&mapExtent=88.386%2C23.422%2C88.391%2C23.427&imageDisplay=800%2C800%2C96&returnGeometry=false&f=pjson",
+      "sha256": [
+        "6d44fdfc100deb9ca0dc18dbce72261b7958d7117dd40eef55347e794577ad93",
+        "6117adaff93744a165e6ee3ab4fdf93b1442d2b4ab1e7b9501e9b99eb377e93e"
+      ]
+    },
+    "S2023": {
+      "type": "satellite",
+      "date": "2023-02-25",
+      "locator": "Wayback, выпуск 27.06.2024, WB_2024_R07, Maxar GE01, ID 1169483; два тайла одной съёмки z18 r113518 c195434–195435; 0,46 м, позиционная точность 5 м",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/GoogleMapsCompatible/MapServer/tile/39767/18/113518/195434",
+      "second_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/GoogleMapsCompatible/MapServer/tile/39767/18/113518/195435",
+      "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2024_r07/MapServer/identify?geometry=88.38875%2C23.42485&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=2&mapExtent=88.386%2C23.422%2C88.391%2C23.427&imageDisplay=800%2C800%2C96&returnGeometry=false&f=pjson",
+      "sha256": [
+        "bfaaef8eee597e6d117253532dced9c3d876a283454bd227f72fa2511922d9c1",
+        "971abab4745ff0cf44c7b3d8a0727cd01a0ec62aa3cd25d7b6022bf035d4ef8d"
+      ]
+    },
+    "S2020": {
+      "type": "satellite",
+      "date": "2020-11-08",
+      "locator": "Wayback, выпуск 29.06.2022, WB_2022_R08, Maxar GE01, ID 1357027; два тайла одного кадра z18 r113518 c195434–195435; 0,46 м, позиционная точность 5 м",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/GoogleMapsCompatible/MapServer/tile/4905/18/113518/195434",
+      "second_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/GoogleMapsCompatible/MapServer/tile/4905/18/113518/195435",
+      "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2022_r08/MapServer/identify?geometry=88.38875%2C23.42485&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=2&mapExtent=88.386%2C23.422%2C88.391%2C23.427&imageDisplay=800%2C800%2C96&returnGeometry=false&f=pjson",
+      "sha256": [
+        "110e485119773fa453b8d401e9b7b36b2da298935b80ff211a9fd23b84a5044b",
+        "0d58c845f6b9421c8da63b2a09f6f92aa0bdb07092948d7153ed601962b029ad"
+      ]
+    },
+    "PRear": {
+      "type": "photo",
+      "date": "2025-07-15",
+      "locator": "Arghyaraj Basu, Wikimedia Commons: Mayapur ISKCON.jpg, дата в карточке; EXIF 03.08.2025 помечает screenshot, дата съёмки не подтверждена; 2264×1283",
+      "url": "https://commons.wikimedia.org/wiki/File:Mayapur_ISKCON.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/93/Mayapur_ISKCON.jpg",
+      "sha256": "4627dd59dafa7cb30e52364f0b73e3aab04d7765c76b60c179de5079c496d77a",
+      "licence": "CC BY 4.0 указана загрузчиком; для этой работы только обмеры"
+    },
+    "PFront": {
+      "type": "photo",
+      "date": null,
+      "locator": "I Love Mayapur, DJI_0906.jpg, 1800×921; параметр версии 1714625729 соответствует 02.05.2024, не дата съёмки",
+      "url": "https://i-love-mayapur.com/pages/mayapur-expirience",
+      "image": "https://i-love-mayapur.com/cdn/shop/files/DJI_0906.jpg?v=1714625729&width=3840",
+      "sha256": "f4cdb2a4447ea6522205d1d4d70d382ca808164f337c85cad2be2445a642d250"
+    },
+    "PSW": {
+      "type": "photo",
+      "date": "2022-04-12",
+      "locator": "Surfaces Reporter, материалы TOVP Architecture Department, публикация 12.04.2022, файл 16, 1296×916; дата кадра не установлена",
+      "url": "https://surfacesreporter.com/articles/133897/Brizo%20-%20Delta%20Faucet",
+      "image": "https://www.surfacesreporter.com/myuploads/16-tovp-mayapur-surfaces-reporter.jpeg",
+      "sha256": "0c791ac047e713460e20625c594f2d854aa62a5dbd412e451c30d20952d11a06"
+    },
+    "PSE": {
+      "type": "photo",
+      "date": "2022-04-12",
+      "locator": "Surfaces Reporter, тот же материал, другой кадр файл 17, 1000×563; дата кадра не установлена",
+      "url": "https://surfacesreporter.com/articles/133897/Brizo%20-%20Delta%20Faucet",
+      "image": "https://www.surfacesreporter.com/images/gallery/17-tovp-mayapur-surfaces-reporter.jpeg",
+      "sha256": "db2d036ddc96788e272ccf74187cf169be9f0eb6b16168f68a1068e1373d5733"
+    },
+    "PWest": {
+      "type": "photo",
+      "date": "2022-08",
+      "locator": "Wikimedia Commons, Mayapur-(Birthplace of Lord Caitanya Mahaprabhu).jpg; 1000×600; координаты точки в карточке не соответствуют берегу на фотографии, не использованы",
+      "url": "https://commons.wikimedia.org/wiki/File:Mayapur-(Birthplace_of_Lord_Caitanya_Mahaprabhu).jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Mayapur-%28Birthplace_of_Lord_Caitanya_Mahaprabhu%29.jpg",
+      "sha256": "abce25606f912f117b90fd0335e14e3b776780608be6475fc24f273f3995065e"
+    },
+    "SHold": {
+      "type": "satellite",
+      "date": null,
+      "locator": "Wayback WB_2023_R06, выпуск 29.06.2023, визуально иной кадр; дата съёмки в metadata не получена (таймаут), дополнительный контроль без участия в медиане",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/GoogleMapsCompatible/MapServer/tile/47963/18/113518/195434",
+      "second_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/GoogleMapsCompatible/MapServer/tile/47963/18/113518/195435",
+      "sha256": [
+        "88d7a44e705186846f89143ab8af29af3c78d524d9e68245c0301311bee94415",
+        "06e01821da742fee3a65774aaef9b12daecf999970a31c266ac31c2f277c7b02"
+      ]
     }
   },
   "dimensions": [
@@ -2432,6 +2560,2258 @@
       ],
       "original": "15 mm",
       "note": "Обозначение в мм в подписи разреза. Не экстраполировать на наружный фасад или другие крылья."
+    },
+    {
+      "id": "photo.sideRingBaseline",
+      "part": "Храм · крыша",
+      "measure": "Расстояние центров видимых колец боковых куполов",
+      "m": 121,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 13,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 121.01,
+            "west_px": [
+              119,
+              138
+            ],
+            "east_px": [
+              336,
+              97
+            ],
+            "distance_px": 220.84,
+            "bearing_deg": 79.3
+          },
+          {
+            "source": "S2023",
+            "m": 121.11,
+            "west_px": [
+              123,
+              144
+            ],
+            "east_px": [
+              340,
+              102
+            ],
+            "distance_px": 221.03,
+            "bearing_deg": 79.05
+          },
+          {
+            "source": "S2020",
+            "m": 121.01,
+            "west_px": [
+              129,
+              136
+            ],
+            "east_px": [
+              345,
+              90
+            ],
+            "distance_px": 220.84,
+            "bearing_deg": 77.98
+          }
+        ],
+        "spread_m": 0.1,
+        "uncertainty_basis": "2 px на каждую границу центра (≈2,2 м суммарно); абсолютная точность поставщика 5 м, неизвестная корреляция ошибок двух точек, до 10 м; ещё около 0,8 м на возможную разницу отметок/параллакс. Отсюда консервативный предел ≈13 м, межкадровый разброс отдельно."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer-west-rear.x",
+      "part": "Чхатри · проекция крыш",
+      "measure": "outer-west-rear: координата X (на восток) относительно середины боковых колец",
+      "m": -79,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": -78.99,
+            "tower_center_px": [
+              79,
+              108
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -78.99,
+              20.22
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": -79.49,
+            "tower_center_px": [
+              82,
+              114
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -79.49,
+              20.41
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": -78.83,
+            "tower_center_px": [
+              88,
+              104
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -78.83,
+              21.83
+            ]
+          }
+        ],
+        "spread_m": 0.66,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer-west-rear.y",
+      "part": "Чхатри · проекция крыш",
+      "measure": "outer-west-rear: координата Y (к тылу) относительно середины боковых колец",
+      "m": 20.4,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 20.22,
+            "tower_center_px": [
+              79,
+              108
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -78.99,
+              20.22
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 20.41,
+            "tower_center_px": [
+              82,
+              114
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -79.49,
+              20.41
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 21.83,
+            "tower_center_px": [
+              88,
+              104
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -78.83,
+              21.83
+            ]
+          }
+        ],
+        "spread_m": 1.61,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer-west-front.x",
+      "part": "Чхатри · проекция крыш",
+      "measure": "outer-west-front: координата X (на восток) относительно середины боковых колец",
+      "m": -78.9,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": -78.78,
+            "tower_center_px": [
+              93,
+              180
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -78.78,
+              -19.97
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": -78.9,
+            "tower_center_px": [
+              98,
+              191
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -78.9,
+              -22.68
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": -79.77,
+            "tower_center_px": [
+              102,
+              178
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -79.77,
+              -19.43
+            ]
+          }
+        ],
+        "spread_m": 0.99,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer-west-front.y",
+      "part": "Чхатри · проекция крыш",
+      "measure": "outer-west-front: координата Y (к тылу) относительно середины боковых колец",
+      "m": -20,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": -19.97,
+            "tower_center_px": [
+              93,
+              180
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -78.78,
+              -19.97
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": -22.68,
+            "tower_center_px": [
+              98,
+              191
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -78.9,
+              -22.68
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": -19.43,
+            "tower_center_px": [
+              102,
+              178
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -79.77,
+              -19.43
+            ]
+          }
+        ],
+        "spread_m": 3.25,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner-west-rear.x",
+      "part": "Чхатри · проекция крыш",
+      "measure": "inner-west-rear: координата X (на восток) относительно середины боковых колец",
+      "m": -38.1,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": -38.13,
+            "tower_center_px": [
+              146,
+              61
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -38.13,
+              38.71
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": -39.96,
+            "tower_center_px": [
+              146,
+              65
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -39.96,
+              40.1
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": -34.95,
+            "tower_center_px": [
+              159,
+              53
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -34.95,
+              41.06
+            ]
+          }
+        ],
+        "spread_m": 5,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner-west-rear.y",
+      "part": "Чхатри · проекция крыш",
+      "measure": "inner-west-rear: координата Y (к тылу) относительно середины боковых колец",
+      "m": 40.1,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 38.71,
+            "tower_center_px": [
+              146,
+              61
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -38.13,
+              38.71
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 40.1,
+            "tower_center_px": [
+              146,
+              65
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -39.96,
+              40.1
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 41.06,
+            "tower_center_px": [
+              159,
+              53
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -34.95,
+              41.06
+            ]
+          }
+        ],
+        "spread_m": 2.35,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner-west-front.x",
+      "part": "Чхатри · проекция крыш",
+      "measure": "inner-west-front: координата X (на восток) относительно середины боковых колец",
+      "m": -38.9,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": -38.92,
+            "tower_center_px": [
+              171,
+              201
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -38.92,
+              -39.21
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": -38.92,
+            "tower_center_px": [
+              176,
+              210
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -38.92,
+              -41.02
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": -37.96,
+            "tower_center_px": [
+              183,
+              192
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -37.96,
+              -36.18
+            ]
+          }
+        ],
+        "spread_m": 0.96,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner-west-front.y",
+      "part": "Чхатри · проекция крыш",
+      "measure": "inner-west-front: координата Y (к тылу) относительно середины боковых колец",
+      "m": -39.2,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": -39.21,
+            "tower_center_px": [
+              171,
+              201
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -38.92,
+              -39.21
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": -41.02,
+            "tower_center_px": [
+              176,
+              210
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -38.92,
+              -41.02
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": -36.18,
+            "tower_center_px": [
+              183,
+              192
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -37.96,
+              -36.18
+            ]
+          }
+        ],
+        "spread_m": 4.85,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner-east-rear.x",
+      "part": "Чхатри · проекция крыш",
+      "measure": "inner-east-rear: координата X (на восток) относительно середины боковых колец",
+      "m": 35.1,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 34.64,
+            "tower_center_px": [
+              277,
+              39
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              34.64,
+              37.23
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 35.06,
+            "tower_center_px": [
+              281,
+              42
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              35.06,
+              38.42
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 37.26,
+            "tower_center_px": [
+              288,
+              26
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              37.26,
+              40.81
+            ]
+          }
+        ],
+        "spread_m": 2.62,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner-east-rear.y",
+      "part": "Чхатри · проекция крыш",
+      "measure": "inner-east-rear: координата Y (к тылу) относительно середины боковых колец",
+      "m": 38.4,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 37.23,
+            "tower_center_px": [
+              277,
+              39
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              34.64,
+              37.23
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 38.42,
+            "tower_center_px": [
+              281,
+              42
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              35.06,
+              38.42
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 40.81,
+            "tower_center_px": [
+              288,
+              26
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              37.26,
+              40.81
+            ]
+          }
+        ],
+        "spread_m": 3.57,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner-east-front.x",
+      "part": "Чхатри · проекция крыш",
+      "measure": "inner-east-front: координата X (на восток) относительно середины боковых колец",
+      "m": 37.5,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 35.21,
+            "tower_center_px": [
+              303,
+              171
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              35.21,
+              -36.49
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 38.1,
+            "tower_center_px": [
+              312,
+              173
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              38.1,
+              -35.28
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 37.51,
+            "tower_center_px": [
+              317,
+              160
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              37.51,
+              -34.32
+            ]
+          }
+        ],
+        "spread_m": 2.89,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner-east-front.y",
+      "part": "Чхатри · проекция крыш",
+      "measure": "inner-east-front: координата Y (к тылу) относительно середины боковых колец",
+      "m": -35.3,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": -36.49,
+            "tower_center_px": [
+              303,
+              171
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              35.21,
+              -36.49
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": -35.28,
+            "tower_center_px": [
+              312,
+              173
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              38.1,
+              -35.28
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": -34.32,
+            "tower_center_px": [
+              317,
+              160
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              37.51,
+              -34.32
+            ]
+          }
+        ],
+        "spread_m": 2.17,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer-east-rear.x",
+      "part": "Чхатри · проекция крыш",
+      "measure": "outer-east-rear: координата X (на восток) относительно середины боковых колец",
+      "m": 80.4,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 79.45,
+            "tower_center_px": [
+              364,
+              59
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              79.45,
+              17.61
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 80.43,
+            "tower_center_px": [
+              369,
+              61
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              80.43,
+              19.04
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 82.14,
+            "tower_center_px": [
+              376,
+              46
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              82.14,
+              20.04
+            ]
+          }
+        ],
+        "spread_m": 2.7,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer-east-rear.y",
+      "part": "Чхатри · проекция крыш",
+      "measure": "outer-east-rear: координата Y (к тылу) относительно середины боковых колец",
+      "m": 19,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 17.61,
+            "tower_center_px": [
+              364,
+              59
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              79.45,
+              17.61
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 19.04,
+            "tower_center_px": [
+              369,
+              61
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              80.43,
+              19.04
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 20.04,
+            "tower_center_px": [
+              376,
+              46
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              82.14,
+              20.04
+            ]
+          }
+        ],
+        "spread_m": 2.43,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer-east-front.x",
+      "part": "Чхатри · проекция крыш",
+      "measure": "outer-east-front: координата X (на восток) относительно середины боковых колец",
+      "m": 81.5,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 81.48,
+            "tower_center_px": [
+              381,
+              129
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              81.48,
+              -21.81
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 80.56,
+            "tower_center_px": [
+              383,
+              132
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              80.56,
+              -20.62
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 81.73,
+            "tower_center_px": [
+              391,
+              120
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              81.73,
+              -21.33
+            ]
+          }
+        ],
+        "spread_m": 1.17,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer-east-front.y",
+      "part": "Чхатри · проекция крыш",
+      "measure": "outer-east-front: координата Y (к тылу) относительно середины боковых колец",
+      "m": -21.3,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": -21.81,
+            "tower_center_px": [
+              381,
+              129
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              81.48,
+              -21.81
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": -20.62,
+            "tower_center_px": [
+              383,
+              132
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              80.56,
+              -20.62
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": -21.33,
+            "tower_center_px": [
+              391,
+              120
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              81.73,
+              -21.33
+            ]
+          }
+        ],
+        "spread_m": 1.19,
+        "uncertainty_basis": "Ручное чтение крыш ±3 px, неопределённость центра боковых колец ±2 px, абсолютная позиционная погрешность поставщика и неизвестный дифференциальный параллакс разных высот. Консервативный предел 12 м; не истинная ось колонны."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner.roofWidth",
+      "part": "Чхатри · крыша",
+      "measure": "Внутренняя западная передняя: ширина проекции карниза кровли",
+      "m": 13.7,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 5,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 13.82,
+            "roof_corners_px": [
+              [
+                156,
+                188
+              ],
+              [
+                181,
+                182
+              ],
+              [
+                188,
+                208
+              ],
+              [
+                164,
+                214
+              ]
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 13.7,
+            "roof_corners_px": [
+              [
+                160,
+                200
+              ],
+              [
+                184,
+                193
+              ],
+              [
+                191,
+                216
+              ],
+              [
+                167,
+                223
+              ]
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 13.49,
+            "roof_corners_px": [
+              [
+                168,
+                180
+              ],
+              [
+                192,
+                175
+              ],
+              [
+                199,
+                200
+              ],
+              [
+                175,
+                206
+              ]
+            ]
+          }
+        ],
+        "spread_m": 0.33,
+        "uncertainty_basis": "Ручная постановка углов до ±4 px, мозаика 0,548 м/px; внутри одной плоскости общий геопривязочный сдвиг сокращается, но рельеф/неизвестная геометрия края остаются. Предел ±5 м, размер корпуса под кровлей не установлен."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.inner.roofDepth",
+      "part": "Чхатри · крыша",
+      "measure": "Внутренняя западная передняя: глубина проекции карниза кровли",
+      "m": 14.5,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 5,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 14.83,
+            "roof_corners_px": [
+              [
+                156,
+                188
+              ],
+              [
+                181,
+                182
+              ],
+              [
+                188,
+                208
+              ],
+              [
+                164,
+                214
+              ]
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 13.17,
+            "roof_corners_px": [
+              [
+                160,
+                200
+              ],
+              [
+                184,
+                193
+              ],
+              [
+                191,
+                216
+              ],
+              [
+                167,
+                223
+              ]
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 14.49,
+            "roof_corners_px": [
+              [
+                168,
+                180
+              ],
+              [
+                192,
+                175
+              ],
+              [
+                199,
+                200
+              ],
+              [
+                175,
+                206
+              ]
+            ]
+          }
+        ],
+        "spread_m": 1.66,
+        "uncertainty_basis": "Ручная постановка углов до ±4 px, мозаика 0,548 м/px; внутри одной плоскости общий геопривязочный сдвиг сокращается, но рельеф/неизвестная геометрия края остаются. Предел ±5 м, размер корпуса под кровлей не установлен."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer.roofWidth",
+      "part": "Чхатри · крыша",
+      "measure": "Наружная западная передняя: ширина проекции карниза кровли",
+      "m": 10.7,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 5,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 10.7,
+            "roof_corners_px": [
+              [
+                82,
+                166
+              ],
+              [
+                101,
+                162
+              ],
+              [
+                107,
+                183
+              ],
+              [
+                88,
+                188
+              ]
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 10.77,
+            "roof_corners_px": [
+              [
+                85,
+                181
+              ],
+              [
+                104,
+                176
+              ],
+              [
+                110,
+                197
+              ],
+              [
+                91,
+                202
+              ]
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 10.64,
+            "roof_corners_px": [
+              [
+                89,
+                166
+              ],
+              [
+                108,
+                162
+              ],
+              [
+                115,
+                183
+              ],
+              [
+                96,
+                187
+              ]
+            ]
+          }
+        ],
+        "spread_m": 0.13,
+        "uncertainty_basis": "Ручная постановка углов до ±4 px, мозаика 0,548 м/px; внутри одной плоскости общий геопривязочный сдвиг сокращается, но рельеф/неизвестная геометрия края остаются. Предел ±5 м, размер корпуса под кровлей не установлен."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.chhatri.outer.roofDepth",
+      "part": "Чхатри · крыша",
+      "measure": "Наружная западная передняя: глубина проекции карниза кровли",
+      "m": 12.1,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 5,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 12.23,
+            "roof_corners_px": [
+              [
+                82,
+                166
+              ],
+              [
+                101,
+                162
+              ],
+              [
+                107,
+                183
+              ],
+              [
+                88,
+                188
+              ]
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 11.97,
+            "roof_corners_px": [
+              [
+                85,
+                181
+              ],
+              [
+                104,
+                176
+              ],
+              [
+                110,
+                197
+              ],
+              [
+                91,
+                202
+              ]
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 12.13,
+            "roof_corners_px": [
+              [
+                89,
+                166
+              ],
+              [
+                108,
+                162
+              ],
+              [
+                115,
+                183
+              ],
+              [
+                96,
+                187
+              ]
+            ]
+          }
+        ],
+        "spread_m": 0.26,
+        "uncertainty_basis": "Ручная постановка углов до ±4 px, мозаика 0,548 м/px; внутри одной плоскости общий геопривязочный сдвиг сокращается, но рельеф/неизвестная геометрия края остаются. Предел ±5 м, размер корпуса под кровлей не установлен."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.mainRing.x",
+      "part": "Главный купол · проекция крыши",
+      "measure": "Центр видимого кольца: X относительно середины боковых колец",
+      "m": -2.8,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": -3.28,
+            "main_center_px": [
+              220,
+              110
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -3.28,
+              4.8
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": -2.77,
+            "main_center_px": [
+              225,
+              116
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -2.77,
+              4.44
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": -0.69,
+            "main_center_px": [
+              234,
+              105
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -0.69,
+              4.63
+            ]
+          }
+        ],
+        "spread_m": 2.58,
+        "uncertainty_basis": "Разные высоты колец вызывают дифференциальный параллакс; не переносить смещение как исполнительную ось."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.mainRing.y",
+      "part": "Главный купол · проекция крыши",
+      "measure": "Центр видимого кольца: Y относительно середины боковых колец",
+      "m": 4.6,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 12,
+      "sources": [
+        "S2025",
+        "S2023",
+        "S2020"
+      ],
+      "photo": {
+        "method": "Планиметрия трёх различных спутниковых съёмок; EPSG:3857, z18, 0.54795 м/px на широте 23.42485°. Не надир; координаты крыш, не исполнительные оси.",
+        "observations": [
+          {
+            "source": "S2025",
+            "m": 4.8,
+            "main_center_px": [
+              220,
+              110
+            ],
+            "west_ring_px": [
+              119,
+              138
+            ],
+            "east_ring_px": [
+              336,
+              97
+            ],
+            "xy_m": [
+              -3.28,
+              4.8
+            ]
+          },
+          {
+            "source": "S2023",
+            "m": 4.44,
+            "main_center_px": [
+              225,
+              116
+            ],
+            "west_ring_px": [
+              123,
+              144
+            ],
+            "east_ring_px": [
+              340,
+              102
+            ],
+            "xy_m": [
+              -2.77,
+              4.44
+            ]
+          },
+          {
+            "source": "S2020",
+            "m": 4.63,
+            "main_center_px": [
+              234,
+              105
+            ],
+            "west_ring_px": [
+              129,
+              136
+            ],
+            "east_ring_px": [
+              345,
+              90
+            ],
+            "xy_m": [
+              -0.69,
+              4.63
+            ]
+          }
+        ],
+        "spread_m": 0.36,
+        "uncertainty_basis": "Разные высоты колец вызывают дифференциальный параллакс; не переносить смещение как исполнительную ось."
+      },
+      "note": "Только для предварительного объёма; не исполнительный чертёж."
+    },
+    {
+      "id": "photo.west.ringEL",
+      "part": "Запад",
+      "measure": "Видимый нижний пояс синей оболочки, привязка EL",
+      "m": 36.9,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 8,
+      "sources": [
+        "PRear",
+        "PFront",
+        "PSW"
+      ],
+      "photo": {
+        "method": "Совместная перспективная привязка к 54,9/27,8 м, EL 50,55, 34/17 м, спутниковой базе 121 м. Собственные 3 исходных снимка, но общие параметры модели; не независимые геодезические обмеры. Полный журнал координат, камер и невязок в photogrammetry.json.",
+        "observations": [
+          {
+            "source": "PRear",
+            "m": 36.85,
+            "alternative_fit_m": 37.24,
+            "method": "минимизация расстояния до проекции окружности"
+          },
+          {
+            "source": "PFront",
+            "m": 35.55,
+            "alternative_fit_m": 35.84,
+            "method": "минимизация расстояния до проекции окружности"
+          },
+          {
+            "source": "PSW",
+            "m": 37,
+            "alternative_fit_m": 35.42,
+            "method": "минимизация расстояния до проекции окружности"
+          }
+        ],
+        "spread_m": 1.45,
+        "uncertainty_basis": "Предел ориентировочный, включает межкадровый разброс, изменение решения при альтернативной калибровке, ручную постановку точек 4–12 px, невыверенные X/Y крыш, отличия наружной отделки от конструкции и неопределённую EL/землю. Не доверительный интервал."
+      },
+      "note": "Порядок величины для грубой геометрии. Не исполнительная отметка."
+    },
+    {
+      "id": "photo.east.ringEL",
+      "part": "Восток",
+      "measure": "Видимый нижний пояс синей оболочки, привязка EL",
+      "m": 36.9,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 9,
+      "sources": [
+        "PRear",
+        "PFront",
+        "PSE"
+      ],
+      "photo": {
+        "method": "Совместная перспективная привязка к 54,9/27,8 м, EL 50,55, 34/17 м, спутниковой базе 121 м. Собственные 3 исходных снимка, но общие параметры модели; не независимые геодезические обмеры. Полный журнал координат, камер и невязок в photogrammetry.json.",
+        "observations": [
+          {
+            "source": "PRear",
+            "m": 36.87,
+            "alternative_fit_m": 33.61,
+            "method": "минимизация расстояния до проекции окружности"
+          },
+          {
+            "source": "PFront",
+            "m": 37.71,
+            "alternative_fit_m": 37.41,
+            "method": "минимизация расстояния до проекции окружности"
+          },
+          {
+            "source": "PSE",
+            "m": 35.88,
+            "method": "контрольный боковой кадр; кольцо исключено из калибровки, но f=300 px на нижнем пределе; RMS кольца 1,80 px"
+          }
+        ],
+        "spread_m": 1.83,
+        "uncertainty_basis": "Предел ориентировочный, включает межкадровый разброс, изменение решения при альтернативной калибровке, ручную постановку точек 4–12 px, невыверенные X/Y крыш, отличия наружной отделки от конструкции и неопределённую EL/землю. Не доверительный интервал."
+      },
+      "note": "Контроль восточного ракурса вырождается по фокусному; допуск увеличен. Отдельная исполнительная отметка остаётся неизвестной."
+    },
+    {
+      "id": "photo.west.chakraTopEL",
+      "part": "Запад",
+      "measure": "Верх видимого диска/навершия чакры, привязка EL",
+      "m": 67.1,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 8,
+      "sources": [
+        "PRear",
+        "PFront",
+        "PSW"
+      ],
+      "photo": {
+        "method": "Совместная перспективная привязка к 54,9/27,8 м, EL 50,55, 34/17 м, спутниковой базе 121 м. Собственные 3 исходных снимка, но общие параметры модели; не независимые геодезические обмеры. Полный журнал координат, камер и невязок в photogrammetry.json.",
+        "observations": [
+          {
+            "source": "PRear",
+            "m": 68.39,
+            "alternative_fit_m": 68.14,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PFront",
+            "m": 67.13,
+            "alternative_fit_m": 67.15,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PSW",
+            "m": 66.42,
+            "alternative_fit_m": 65.78,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          }
+        ],
+        "spread_m": 1.97,
+        "uncertainty_basis": "Предел ориентировочный, включает межкадровый разброс, изменение решения при альтернативной калибровке, ручную постановку точек 4–12 px, невыверенные X/Y крыш, отличия наружной отделки от конструкции и неопределённую EL/землю. Не доверительный интервал."
+      },
+      "note": "Порядок величины для грубой геометрии. Не исполнительная отметка."
+    },
+    {
+      "id": "photo.east.chakraTopEL",
+      "part": "Восток",
+      "measure": "Верх видимого диска/навершия чакры, привязка EL",
+      "m": 67.7,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 8,
+      "sources": [
+        "PRear",
+        "PFront",
+        "PSW"
+      ],
+      "photo": {
+        "method": "Совместная перспективная привязка к 54,9/27,8 м, EL 50,55, 34/17 м, спутниковой базе 121 м. Собственные 3 исходных снимка, но общие параметры модели; не независимые геодезические обмеры. Полный журнал координат, камер и невязок в photogrammetry.json.",
+        "observations": [
+          {
+            "source": "PRear",
+            "m": 67.74,
+            "alternative_fit_m": 67.57,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PFront",
+            "m": 67.71,
+            "alternative_fit_m": 67.13,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PSW",
+            "m": 68.04,
+            "alternative_fit_m": 66.04,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          }
+        ],
+        "spread_m": 0.33,
+        "uncertainty_basis": "Предел ориентировочный, включает межкадровый разброс, изменение решения при альтернативной калибровке, ручную постановку точек 4–12 px, невыверенные X/Y крыш, отличия наружной отделки от конструкции и неопределённую EL/землю. Не доверительный интервал."
+      },
+      "note": "Порядок величины для грубой геометрии. Не исполнительная отметка."
+    },
+    {
+      "id": "photo.innerChhatri.tipEL",
+      "part": "Чхатри · внутренние",
+      "measure": "Медиана верхушек видимых внутренних чхатри, привязка EL",
+      "m": 49.4,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 10,
+      "sources": [
+        "PRear",
+        "PFront",
+        "PSW"
+      ],
+      "photo": {
+        "method": "Совместная перспективная привязка к 54,9/27,8 м, EL 50,55, 34/17 м, спутниковой базе 121 м. Собственные 3 исходных снимка, но общие параметры модели; не независимые геодезические обмеры. Полный журнал координат, камер и невязок в photogrammetry.json.",
+        "observations": [
+          {
+            "source": "PRear",
+            "m": 49.38,
+            "alternative_fit_m": 49.06,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PFront",
+            "m": 48.87,
+            "alternative_fit_m": 48.63,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PSW",
+            "m": 50.87,
+            "alternative_fit_m": 50.08,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          }
+        ],
+        "spread_m": 2,
+        "uncertainty_basis": "Предел ориентировочный, включает межкадровый разброс, изменение решения при альтернативной калибровке, ручную постановку точек 4–12 px, невыверенные X/Y крыш, отличия наружной отделки от конструкции и неопределённую EL/землю. Не доверительный интервал."
+      },
+      "note": "Порядок величины для грубой геометрии. Не исполнительная отметка."
+    },
+    {
+      "id": "photo.outerChhatri.tipEL",
+      "part": "Чхатри · наружные",
+      "measure": "Медиана верхушек видимых крайних чхатри, привязка EL",
+      "m": 40.7,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 10,
+      "sources": [
+        "PRear",
+        "PFront",
+        "PSW"
+      ],
+      "photo": {
+        "method": "Совместная перспективная привязка к 54,9/27,8 м, EL 50,55, 34/17 м, спутниковой базе 121 м. Собственные 3 исходных снимка, но общие параметры модели; не независимые геодезические обмеры. Полный журнал координат, камер и невязок в photogrammetry.json.",
+        "observations": [
+          {
+            "source": "PRear",
+            "m": 40.94,
+            "alternative_fit_m": 41.05,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PFront",
+            "m": 40.4,
+            "alternative_fit_m": 40.22,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PSW",
+            "m": 40.71,
+            "alternative_fit_m": 39.97,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          }
+        ],
+        "spread_m": 0.54,
+        "uncertainty_basis": "Предел ориентировочный, включает межкадровый разброс, изменение решения при альтернативной калибровке, ручную постановку точек 4–12 px, невыверенные X/Y крыш, отличия наружной отделки от конструкции и неопределённую EL/землю. Не доверительный интервал."
+      },
+      "note": "Порядок величины для грубой геометрии. Не исполнительная отметка."
+    },
+    {
+      "id": "photo.mainDrum.bottomEL",
+      "part": "Главный купол",
+      "measure": "Нижняя видимая граница барабана, привязка EL",
+      "m": 31.9,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 8,
+      "sources": [
+        "PRear",
+        "PFront",
+        "PSW"
+      ],
+      "photo": {
+        "method": "Совместная перспективная привязка к 54,9/27,8 м, EL 50,55, 34/17 м, спутниковой базе 121 м. Собственные 3 исходных снимка, но общие параметры модели; не независимые геодезические обмеры. Полный журнал координат, камер и невязок в photogrammetry.json.",
+        "observations": [
+          {
+            "source": "PRear",
+            "m": 31.85,
+            "alternative_fit_m": 31.83,
+            "method": "пересечение луча с цилиндром r=28 м"
+          },
+          {
+            "source": "PFront",
+            "m": 30.69,
+            "alternative_fit_m": 30.45,
+            "method": "пересечение луча с цилиндром r=28 м"
+          },
+          {
+            "source": "PSW",
+            "m": 31.97,
+            "alternative_fit_m": 32.18,
+            "method": "пересечение луча с цилиндром r=28 м"
+          }
+        ],
+        "spread_m": 1.28,
+        "uncertainty_basis": "Предел ориентировочный, включает межкадровый разброс, изменение решения при альтернативной калибровке, ручную постановку точек 4–12 px, невыверенные X/Y крыш, отличия наружной отделки от конструкции и неопределённую EL/землю. Не доверительный интервал."
+      },
+      "note": "Порядок величины для грубой геометрии. Не исполнительная отметка."
+    },
+    {
+      "id": "photo.mainDrum.bandEL",
+      "part": "Главный купол",
+      "measure": "Нижняя граница верхнего декоративного пояса барабана, привязка EL",
+      "m": 44.6,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 7,
+      "sources": [
+        "PRear",
+        "PFront",
+        "PSW"
+      ],
+      "photo": {
+        "method": "Совместная перспективная привязка к 54,9/27,8 м, EL 50,55, 34/17 м, спутниковой базе 121 м. Собственные 3 исходных снимка, но общие параметры модели; не независимые геодезические обмеры. Полный журнал координат, камер и невязок в photogrammetry.json.",
+        "observations": [
+          {
+            "source": "PRear",
+            "m": 45.02,
+            "alternative_fit_m": 44.9,
+            "method": "пересечение луча с цилиндром r=28 м"
+          },
+          {
+            "source": "PFront",
+            "m": 43.52,
+            "alternative_fit_m": 43.23,
+            "method": "пересечение луча с цилиндром r=28 м"
+          },
+          {
+            "source": "PSW",
+            "m": 44.56,
+            "alternative_fit_m": 44.33,
+            "method": "пересечение луча с цилиндром r=28 м"
+          }
+        ],
+        "spread_m": 1.5,
+        "uncertainty_basis": "Предел ориентировочный, включает межкадровый разброс, изменение решения при альтернативной калибровке, ручную постановку точек 4–12 px, невыверенные X/Y крыш, отличия наружной отделки от конструкции и неопределённую EL/землю. Не доверительный интервал."
+      },
+      "note": "Порядок величины для грубой геометрии. Не исполнительная отметка."
+    },
+    {
+      "id": "photo.main.chakraTopEL",
+      "part": "Главный купол",
+      "measure": "Проверка верхушки чакры, привязка EL; НЕ замена 113 м",
+      "m": 109.3,
+      "state": "photo",
+      "status": "photo",
+      "uncertainty_m": 8,
+      "sources": [
+        "PRear",
+        "PFront",
+        "PSW"
+      ],
+      "photo": {
+        "method": "Совместная перспективная привязка к 54,9/27,8 м, EL 50,55, 34/17 м, спутниковой базе 121 м. Собственные 3 исходных снимка, но общие параметры модели; не независимые геодезические обмеры. Полный журнал координат, камер и невязок в photogrammetry.json.",
+        "observations": [
+          {
+            "source": "PRear",
+            "m": 109.33,
+            "alternative_fit_m": 108.9,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PFront",
+            "m": 108.54,
+            "alternative_fit_m": 108.87,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          },
+          {
+            "source": "PSW",
+            "m": 109.37,
+            "alternative_fit_m": 106.45,
+            "method": "обратная проекция по высоте при заданных X/Y"
+          }
+        ],
+        "spread_m": 0.83,
+        "uncertainty_basis": "Предел ориентировочный, включает межкадровый разброс, изменение решения при альтернативной калибровке, ручную постановку точек 4–12 px, невыверенные X/Y крыш, отличия наружной отделки от конструкции и неопределённую EL/землю. Не доверительный интервал."
+      },
+      "note": "Систематическое несоответствие принятой высоте от земли 113 м: не менять 113 м, EL от земли не известна, точность 0,5% не достигнута."
     }
-  ]
+  ],
+  "roughVolumeAuthorized": true
 }
