@@ -14,7 +14,7 @@
   },
   "text": {
    "en": "Found the place of the appearance of Gaurāṅga Mahāprabhu in Māyāpur. The father of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
-   "ru": "Открыл место явления Гауранги Махапрабху в Маяпуре. Отец Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады.",
+   "ru": "Нашёл место явления Гауранги Махапрабху в Маяпуре. Отец Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады.",
    "hi": "मायापुर में गौरांग महाप्रभु का आविर्भाव-स्थान खोजा। श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद के पिता।",
    "bn": "মায়াপুরে গৌরাঙ্গ মহাপ্রভুর আবির্ভাবস্থান আবিষ্কার করেন। শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের পিতা।"
   },
@@ -59,8 +59,8 @@
      },
      "day": "Srila Bhaktivinoda Thakura -- Appearance",
      "text": {
-      "en": "In 1838 in the village of Ulā, also called Birnagar, in the district of Nadia.",
-      "ru": "В 1838 году в селении Ула, которое называют и Бирнагар, округ Надия."
+      "en": "On September 2, 1838, in the village of Ulā, also called Birnagar, in the district of Nadia.",
+      "ru": "2 сентября 1838 года в селении Ула, которое называют и Бирнагар, округ Надия."
      },
      "src": {
       "en": "Autobiography Svalikhita-jīvanī",
@@ -73,8 +73,8 @@
       "ru": "Семья"
      },
      "text": {
-      "en": "Father Ānandacandra Datta, mother Jaganmohinī. The name given at birth: Kedāranātha Datta.",
-      "ru": "Отец Анандачандра Датта, мать Джаганмохини. Имя при рождении: Кедаранатха Датта."
+      "en": "Father Ānandacandra Datta, mother Jaganmohinī.",
+      "ru": "Отец Анандачандра Датта, мать Джаганмохини."
      },
      "src": {
       "en": "Autobiography Svalikhita-jīvanī",
@@ -195,8 +195,8 @@
       "ru": "Селение Ула (Бирнагар), округ Надия, 2 сентября 1838 года"
      },
      "text": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura appeared on September 2, 1838, in the village of Ulā, in the home of the maternal grandfather.",
-      "ru": "Шрила Бхактивинода Тхакур явился 2 сентября 1838 года в селении Ула, в доме деда по матери."
+      "en": "The boy is given the name Kedāranātha Datta.",
+      "ru": "Мальчику дано имя Кедаранатха Датта."
      },
      "ref": {
       "en": "the autobiography Svalikhita-jīvanī",
@@ -223,8 +223,8 @@
    {
     "media": "student",
     "title": {
-     "en": "Student",
-     "ru": "Студент",
+     "en": "Kedāranātha Datta in the student years",
+     "ru": "Кедаранатха Датта в студенческие годы",
      "hi": "विद्यार्थी",
      "bn": "ছাত্র"
     },
@@ -238,8 +238,8 @@
    {
     "media": "teacher",
     "title": {
-     "en": "Teacher",
-     "ru": "Учитель",
+     "en": "Kedāranātha Datta, a young teacher",
+     "ru": "Кедаранатха Датта, молодой учитель",
      "hi": "शिक्षक",
      "bn": "শিক্ষক"
     },
@@ -253,14 +253,14 @@
    {
     "media": "magistrate",
     "title": {
-     "en": "Magistrate",
-     "ru": "Магистрат",
+     "en": "Śrīla Bhaktivinoda Ṭhākura in the years of service as a magistrate",
+     "ru": "Шрила Бхактивинода Тхакур в годы службы магистратом",
      "hi": "मजिस्ट्रेट",
      "bn": "ম্যাজিস্ট্রেট"
     },
     "text": {
-     "en": "From 1866 to 1894, government service: first in Chapra, then in Dinajpur, Purī, Narail and Krishnanagar.",
-     "ru": "С 1866 по 1894 год государственная служба: Чхапра, Динаджпур, Пури, Нараил, Кришнанагар.",
+     "en": "Government service from 1866 to 1894.",
+     "ru": "Государственная служба с 1866 по 1894 год.",
      "hi": "1866 से 1894 तक सरकारी सेवा: पहले छपरा में, फिर दिनाजपुर, पुरी, नड़ाइल और कृष्णनगर में।",
      "bn": "1866 থেকে 1894 পর্যন্ত সরকারি চাকরি: প্রথমে ছাপরায়, পরে দিনাজপুর, পুরী, নড়াইল ও কৃষ্ণনগরে।"
     }
@@ -581,8 +581,8 @@
    "ru": "1868–1869 годы"
   },
   "title": {
-   "en": "Service in Dinajpur and the speech “The Bhagavat”",
-   "ru": "Служба в Динаджпуре и речь «The Bhagavat»"
+   "en": "Service in Dinajpur: the reading of Śrīmad-Bhāgavatam and the speech on Śrīmad-Bhāgavatam entitled “The Bhagavat”",
+   "ru": "Служба в Динаджпуре: чтение «Шримад-Бхагаватам» и речь о «Шримад-Бхагаватам» под названием «The Bhagavat»"
   },
   "text": {
    "en": "Dinajpur",
@@ -590,7 +590,7 @@
   },
   "cites": [
    "god",
-   "turn-3"
+   "turn-2"
   ],
   "own": {
    "tab": {
@@ -608,12 +608,12 @@
       "ru": "Динаджпур, 1868 год"
      },
      "text": {
-      "en": "In 1868 Śrīla Bhaktivinoda Ṭhākura is in government service in Dinajpur. Here Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta come to hand. What followed this reading Śrīla Bhaktivinoda Ṭhākura wrote down in the autobiography.",
-      "ru": "В 1868 году Шрила Бхактивинода Тхакур на государственной службе в Динаджпуре. Здесь в руки приходят «Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита». О том, что последовало за этим чтением, Шрила Бхактивинода Тхакур написал в автобиографии."
+      "en": "In 1868 Śrīla Bhaktivinoda Ṭhākura is in government service in Dinajpur. Here Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta come to hand.",
+      "ru": "В 1868 году Шрила Бхактивинода Тхакур на государственной службе в Динаджпуре. Здесь в руки приходят «Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита»."
      },
      "ref": {
-      "en": "the autobiography Svalikhita-jīvanī, paragraph 246",
-      "ru": "автобиография «Свалкхита-дживани», абзац 246"
+      "en": "Autobiography “Svalikhita-jīvanī”, Paragraph 246",
+      "ru": "Автобиография «Свалкхита-дживани», абзац 246"
      },
      "read": "sources",
      "cite": "god"
@@ -628,15 +628,15 @@
       "ru": "Динаджпур, 1869 год"
      },
      "text": {
-      "en": "In 1869 in Dinajpur Śrīla Bhaktivinoda Ṭhākura delivers the speech “The Bhagavat”. The speech also tells how a book about Gaurāṅga Mahāprabhu came to hand by accident.",
-      "ru": "В 1869 году в Динаджпуре Шрила Бхактивинода Тхакур произносит речь «The Bhagavat». В речи сказано и о том, как книга о Гауранге Махапрабху случайно попала в руки."
+      "en": "The speech is devoted to Śrīmad-Bhāgavatam.",
+      "ru": "Речь посвящена «Шримад-Бхагаватам»."
      },
      "ref": {
-      "en": "the speech “The Bhagavat”, 1869",
-      "ru": "речь «The Bhagavat», 1869 год"
+      "en": "Speech “The Bhagavat”, Dinajpur, 1869",
+      "ru": "Речь «The Bhagavat», Динаджпур, 1869 год"
      },
      "read": "sources",
-     "cite": "turn-3",
+     "cite": "turn-2",
      "href": "#words"
     }
    ],
@@ -760,7 +760,8 @@
       "hi": "श्रील स्वरूप दास बाबाजी का उपदेश",
       "bn": "শ্রীল স্বরূপ দাস বাবাজীর উপদেশ"
      },
-     "cite": "puri-name"
+     "cite": "puri-name",
+     "old": true
     }
    ],
    "tab": {
@@ -864,8 +865,8 @@
       "ru": "В 1880 году выходит «Шри Кришна-самхита». 16 апреля того же года из Лондона приходит письмо: пишет доктор Рейнхольд Рост, библиотека Индийского ведомства."
      },
      "ref": {
-      "en": "the letter from London, April 16, 1880",
-      "ru": "письмо из Лондона, 16 апреля 1880 года"
+      "en": "Letter from London, April 16, 1880",
+      "ru": "Письмо из Лондона, 16 апреля 1880 года"
      },
      "read": "sources",
      "cite": "rost"
@@ -1007,8 +1008,8 @@
   "block": "bv-wife",
   "media": "bhagavati",
   "title": {
-   "en": "Bhagavatī Devī, the wife of Śrīla Bhaktivinoda Ṭhākura",
-   "ru": "Бхагавати Деви, супруга Шрилы Бхактивиноды Тхакура",
+   "en": "The family life of Śrīla Bhaktivinoda Ṭhākura: the wife, Bhagavatī Devī",
+   "ru": "Семейная жизнь Шрилы Бхактивиноды Тхакура: супруга Бхагавати Деви",
    "hi": "भगवती देवी, श्रील भक्तिविनोद ठाकुर की पत्नी",
    "bn": "ভগবতী দেবী, শ্রীল ভক্তিবিনোদ ঠাকুরের পত্নী"
   },
@@ -1019,8 +1020,8 @@
    "bn": "নড়াইলে স্বামী-স্ত্রী একসঙ্গে দীক্ষা নেন।"
   },
   "note": {
-   "en": "Photograph taken about 1910",
-   "ru": "Снимок около 1910 года",
+   "en": "Bhagavatī Devī, about 1910",
+   "ru": "Бхагавати Деви, около 1910 года",
    "hi": "चित्र लगभग 1910 का है",
    "bn": "আলোকচিত্রটি প্রায় 1910 সালের"
   },
@@ -1228,20 +1229,20 @@
    "items": [
     {
      "title": {
-      "en": "The dream in Tarakeshwar: words about Navadvīpa",
-      "ru": "Сон в Таракешваре: слова о Навадвипе"
+      "en": "Śrīla Bhaktivinoda Ṭhākura hears in a dream in Tarakeshwar words about Navadvīpa",
+      "ru": "Шрила Бхактивинода Тхакур слышит во сне в Таракешваре слова о Навадвипе"
      },
      "where": {
       "en": "Tarakeshwar, 1887",
       "ru": "Таракешвар, 1887 год"
      },
      "text": {
-      "en": "In 1887 in Tarakeshwar Śrīla Bhaktivinoda Ṭhākura hears words in a dream and writes them down in the autobiography. The same year brings the service in Krishnanagar and the first journey to Navadvīpa.",
-      "ru": "В 1887 году в Таракешваре Шрила Бхактивинода Тхакур слышит во сне слова и записывает их в автобиографии. В том же году начинается служба в Кришнанагаре и первая поездка в Навадвипу."
+      "en": "The words heard in the dream in 1887 are written down in the autobiography. The same year brings the service in Krishnanagar and the first journey to Navadvīpa.",
+      "ru": "Слова, услышанные во сне в 1887 году, записаны в автобиографии. В том же году начинается служба в Кришнанагаре и первая поездка в Навадвипу."
      },
      "ref": {
-      "en": "the autobiography Svalikhita-jīvanī, paragraph 341",
-      "ru": "автобиография «Свалкхита-дживани», абзац 341"
+      "en": "Autobiography “Svalikhita-jīvanī”, Paragraph 341",
+      "ru": "Автобиография «Свалкхита-дживани», абзац 341"
      },
      "read": "sources",
      "cite": "dream"
@@ -1256,12 +1257,12 @@
       "ru": "Навадвипа и Баллал-дигхи, округ Надия"
      },
      "text": {
-      "en": "From Krishnanagar Śrīla Bhaktivinoda Ṭhākura goes to Navadvīpa every Saturday. At ten o’clock at night, from a roof in Navadvīpa, a large building flooded with light is seen across the Ganges to the north; in the morning a palm tree stands on that spot. The old residents at Ballāl-dīghi tell that Gaurāṅga Mahāprabhu appeared near this place. Śrīla Prabhupāda spoke of this finding in London in 1971.",
-      "ru": "Из Кришнанагара Шрила Бхактивинода Тхакур каждую субботу едет в Навадвипу. В десять часов вечера с крыши в Навадвипе видно за Гангой, на севере, большое здание, залитое светом; утром на том месте стоит пальма. Старожилы у Баллал-дигхи рассказывают: рядом с этим местом явился Гауранга Махапрабху. Об этом открытии Шрила Прабхупада говорил в Лондоне в 1971 году."
+      "en": "From Krishnanagar Śrīla Bhaktivinoda Ṭhākura goes to Navadvīpa every Saturday. At ten o’clock at night, from a roof in Navadvīpa, a large building flooded with light is seen across the Ganges to the north; in the morning a palm tree stands on that spot. The old residents at Ballāl-dīghi tell that Gaurāṅga Mahāprabhu appeared near this place.",
+      "ru": "Из Кришнанагара Шрила Бхактивинода Тхакур каждую субботу едет в Навадвипу. В десять часов вечера с крыши в Навадвипе видно за Гангой, на севере, большое здание, залитое светом; утром на том месте стоит пальма. Старожилы у Баллал-дигхи рассказывают: рядом с этим местом явился Гауранга Махапрабху."
      },
      "ref": {
-      "en": "the lecture of Śrīla Prabhupāda, London, September 3, 1971",
-      "ru": "лекция Шрилы Прабхупады, Лондон, 3 сентября 1971 года"
+      "en": "Lecture on the appearance day of Śrīla Bhaktivinoda Ṭhākura, London, September 3, 1971",
+      "ru": "Лекция в день явления Шрилы Бхактивиноды Тхакура, Лондон, 3 сентября 1971 года"
      },
      "read": "sources",
      "cite": "mayapur",
@@ -1281,12 +1282,12 @@
       "ru": "1890 год"
      },
      "text": {
-      "en": "In 1888 the land of Surabhi-kuñja in Godruma is obtained. In 1890 Śrīla Bhaktivinoda Ṭhākura brings out the book Śrī Navadvīpa-dhāma-māhātmya. The book speaks of a temple and of the worship of Gaurāṅga Mahāprabhu.",
-      "ru": "В 1888 году получена земля Сурабхи-кундж в Годруме. В 1890 году Шрила Бхактивинода Тхакур выпускает книгу «Шри Навадвипа-дхама-махатмья». В книге сказано о храме и о поклонении Гауранге Махапрабху."
+      "en": "In 1888 the land of Surabhi-kuñja in Godruma is obtained. In 1890 Śrīla Bhaktivinoda Ṭhākura brings out the book Śrī Navadvīpa-dhāma-māhātmya.",
+      "ru": "В 1888 году получена земля Сурабхи-кундж в Годруме. В 1890 году Шрила Бхактивинода Тхакур выпускает книгу «Шри Навадвипа-дхама-махатмья»."
      },
      "ref": {
-      "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa, chapter 5",
-      "ru": "«Шри Навадвипа-дхама-махатмья», Парикрама-кханда, глава 5"
+      "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa, Chapter 5, Text 74",
+      "ru": "«Шри Навадвипа-дхама-махатмья», Парикрама-кханда, глава 5, текст 75"
      },
      "read": "sources",
      "cite": "temple",
@@ -1306,8 +1307,8 @@
       "ru": "Годрума, Навадвипа, 1890–1891 годы"
      },
      "text": {
-      "en": "In 1890 nāma-haṭṭa, the marketplace of the holy name, begins in Godruma. In 1891 Śrīla Bhaktivinoda Ṭhākura takes a leave of two years and goes out to preach: Ramjivanpur, Ghatal, Basirhat. A song of the Gītāvalī sings of the marketplace of the holy name in Godruma.",
-      "ru": "В 1890 году в Годруме начинается нама-хатта, рынок святого имени. В 1891 году Шрила Бхактивинода Тхакур берёт отпуск на два года и едет проповедовать: Рамдживанпур, Гхатал, Басирхат. О рынке святого имени в Годруме поёт песня из «Гитавали»."
+      "en": "In 1890 nāma-haṭṭa, the marketplace of the holy name, begins in Godruma. In 1891 Śrīla Bhaktivinoda Ṭhākura takes a leave of two years and goes out to preach: Ramjivanpur, Ghatal, Basirhat.",
+      "ru": "В 1890 году в Годруме начинается нама-хатта, рынок святого имени. В 1891 году Шрила Бхактивинода Тхакур берёт отпуск на два года и едет проповедовать: Рамдживанпур, Гхатал, Басирхат."
      },
      "ref": {
       "en": "Gītāvalī, Śrī Nagara-kīrtana, Song 1",
@@ -1375,8 +1376,8 @@
   "id": "books",
   "block": "works",
   "chapter": {
-   "en": "Works",
-   "ru": "Произведения",
+   "en": "Books, songs and articles",
+   "ru": "Книги, бхаджаны и статьи",
    "hi": "कृतियाँ",
    "bn": "রচনাবলি"
   },
@@ -1390,8 +1391,8 @@
   "own": {
    "by": "bvt",
    "tab": {
-    "en": "Works",
-    "ru": "Произведения",
+    "en": "Books, songs and articles",
+    "ru": "Книги, бхаджаны и статьи",
     "hi": "कृतियाँ",
     "bn": "রচনাবলি"
    }
@@ -1529,8 +1530,7 @@
   },
   "cites": [
    "montreal",
-   "ras",
-   "frazer"
+   "ras"
   ],
   "own": {
    "read": {
@@ -1744,8 +1744,7 @@
    "ru": "Англия, Франция, Россия, Пруссия, Америка"
   },
   "cites": [
-   "lands",
-   "sb-4-22-42"
+   "lands"
   ],
   "own": {
    "tab": {
@@ -1763,12 +1762,12 @@
       "ru": "Журнал «Саджджана-тошани», том 4, выпуск 3"
      },
      "text": {
-      "en": "The words stand in the article “Nitya-dharma-sūryodaya” in the journal Sajjana-toṣaṇī; the author of the article is Śrīla Bhaktivinoda Ṭhākura.",
-      "ru": "Слова стоят в статье «Нитья-дхарма-сурьодая» в журнале «Саджджана-тошани»; автор статьи: Шрила Бхактивинода Тхакур."
+      "en": "Śrīla Bhaktivinoda Ṭhākura began the journal Sajjana-toṣaṇī in Narail in 1881.",
+      "ru": "Журнал «Саджджана-тошани» Шрила Бхактивинода Тхакур начал в Нараиле в 1881 году."
      },
      "ref": {
-      "en": "Sajjana-toṣaṇī, volume 4, issue 3",
-      "ru": "«Саджджана-тошани», том 4, выпуск 3"
+      "en": "“Nitya-dharma-sūryodaya”, Sajjana-toṣaṇī, Volume 4, Issue 3",
+      "ru": "«Нитья-дхарма-сурьодая», «Саджджана-тошани», том 4, выпуск 3"
      },
      "read": "sources",
      "cite": "lands"
@@ -1790,8 +1789,7 @@
       "en": "Śrīla Prabhupāda-līlāmṛta, volume 1, chapters 20, 30 and 34; volume 2, chapter 62",
       "ru": "«Шрила Прабхупада-лиламрита», том 1, главы 20, 30 и 34; том 2, глава 62"
      },
-     "read": "sources",
-     "cite": "sb-4-22-42"
+     "read": "sources"
     }
    ],
    "versesLabel": {
@@ -1808,159 +1806,63 @@
  },
  {
   "id": "words",
-  "block": "pl-lila",
+  "block": "pl-ladder",
   "two": true,
   "chapter": {
-   "en": "Instructions",
-   "ru": "Наставления"
+   "en": "Instructions from the speech of 1869",
+   "ru": "Наставления из речи 1869 года"
   },
   "title": {
-   "en": "The instructions of Śrīla Bhaktivinoda Ṭhākura",
-   "ru": "Наставления Шрилы Бхактивиноды Тхакура"
-  },
-  "text": {
-   "en": "From the speech “The Bhagavat”, Dinajpur, 1869",
-   "ru": "Из речи «The Bhagavat», Динаджпур, 1869 год"
+   "en": "The instructions of Śrīla Bhaktivinoda Ṭhākura from the speech “The Bhagavat”, Dinajpur, 1869",
+   "ru": "Наставления Шрилы Бхактивиноды Тхакура из речи «The Bhagavat», Динаджпур, 1869 год"
   },
   "cites": [
    "d-think",
    "d-suns",
    "d-gift",
-   "d-love",
    "d-free",
-   "maha"
+   "d-love"
   ],
   "own": {
    "tab": {
-    "en": "Instructions",
-    "ru": "Наставления"
+    "en": "Instructions from the speech of 1869",
+    "ru": "Наставления из речи 1869 года"
    },
-   "items": [
+   "steps": [
     {
-     "title": {
-      "en": "The thought of an author must grow in the reader",
-      "ru": "Мысль автора должна расти в читателе"
+     "label": {
+      "en": "On reading books",
+      "ru": "О чтении книг"
      },
-     "where": {
-      "en": "Dinajpur, 1869",
-      "ru": "Динаджпур, 1869 год"
-     },
-     "text": {
-      "en": "In the speech “The Bhagavat” Śrīla Bhaktivinoda Ṭhākura speaks of how books are to be read.",
-      "ru": "В речи «The Bhagavat» Шрила Бхактивинода Тхакур говорит о том, как читать книги."
-     },
-     "ref": {
-      "en": "the speech “The Bhagavat”, 1869",
-      "ru": "речь «The Bhagavat», 1869 год"
-     },
-     "read": "sources",
      "cite": "d-think"
     },
     {
-     "title": {
-      "en": "Great souls are like suns",
-      "ru": "Великие души подобны солнцам"
+     "label": {
+      "en": "On great souls",
+      "ru": "О великих душах"
      },
-     "where": {
-      "en": "Dinajpur, 1869",
-      "ru": "Динаджпур, 1869 год"
-     },
-     "text": {
-      "en": "The same speech speaks of great souls and of the generations that follow them.",
-      "ru": "В той же речи сказано о великих душах и о поколениях, которые идут за ними."
-     },
-     "ref": {
-      "en": "the speech “The Bhagavat”, 1869",
-      "ru": "речь «The Bhagavat», 1869 год"
-     },
-     "read": "sources",
      "cite": "d-suns"
     },
     {
-     "title": {
-      "en": "A gift to man in whatever country and society",
-      "ru": "Дар человеку любой страны и любого общества"
+     "label": {
+      "en": "On the gift to man",
+      "ru": "О даре человеку"
      },
-     "where": {
-      "en": "Dinajpur, 1869",
-      "ru": "Динаджпур, 1869 год"
-     },
-     "text": {
-      "en": "Words of the same speech about those for whom this gift is meant.",
-      "ru": "Слова той же речи о том, кому предназначен этот дар."
-     },
-     "ref": {
-      "en": "the speech “The Bhagavat”, 1869",
-      "ru": "речь «The Bhagavat», 1869 год"
-     },
-     "read": "sources",
      "cite": "d-gift"
     },
     {
-     "title": {
-      "en": "Vaiṣṇavism is absolute love",
-      "ru": "Вайшнавизм есть абсолютная любовь"
+     "label": {
+      "en": "On the Bhāgavata",
+      "ru": "О «Бхагавате»"
      },
-     "where": {
-      "en": "Dinajpur, 1869",
-      "ru": "Динаджпур, 1869 год"
-     },
-     "text": {
-      "en": "In one sentence Śrīla Bhaktivinoda Ṭhākura says what Vaiṣṇavism is.",
-      "ru": "Одной фразой Шрила Бхактивинода Тхакур говорит, что такое вайшнавизм."
-     },
-     "ref": {
-      "en": "the speech “The Bhagavat”, 1869",
-      "ru": "речь «The Bhagavat», 1869 год"
-     },
-     "read": "sources",
-     "cite": "d-love"
-    },
-    {
-     "title": {
-      "en": "The Bhāgavata is a religion of liberty",
-      "ru": "«Бхагавата» есть религия свободы"
-     },
-     "where": {
-      "en": "Dinajpur, 1869",
-      "ru": "Динаджпур, 1869 год"
-     },
-     "text": {
-      "en": "Words of the speech about the Bhāgavata itself.",
-      "ru": "Слова речи о самой «Бхагавате»."
-     },
-     "ref": {
-      "en": "the speech “The Bhagavat”, 1869",
-      "ru": "речь «The Bhagavat», 1869 год"
-     },
-     "read": "sources",
      "cite": "d-free"
-    },
-    {
-     "title": {
-      "en": "From prema to mahābhāva",
-      "ru": "От премы к махабхаве"
-     },
-     "where": {
-      "en": "Dinajpur, 1869",
-      "ru": "Динаджпур, 1869 год"
-     },
-     "text": {
-      "en": "In the same speech Śrīla Bhaktivinoda Ṭhākura names the stage above prema.",
-      "ru": "В той же речи Шрила Бхактивинода Тхакур называет ступень выше премы."
-     },
-     "ref": {
-      "en": "the speech “The Bhagavat”, 1869",
-      "ru": "речь «The Bhagavat», 1869 год"
-     },
-     "read": "sources",
-     "cite": "maha"
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   }
+   "topLabel": {
+    "en": "What Vaiṣṇavism is",
+    "ru": "Что такое вайшнавизм"
+   },
+   "top": "d-love"
   }
  },
  {
@@ -1976,7 +1878,7 @@
    "ru": "Что от Шрилы Бхактивиноды Тхакура живёт сегодня"
   },
   "cites": [
-   "montreal",
+   "frazer",
    "sb-3-22-19",
    "cc-10-160",
    "maha"
@@ -1993,10 +1895,10 @@
       "ru": "Подготовка"
      },
      "text": {
-      "en": "In 1896 Śrīla Bhaktivinoda Ṭhākura sent to the West the book on the life and precepts of Gaurāṅga Mahāprabhu.",
-      "ru": "В 1896 году Шрила Бхактивинода Тхакур отправил на Запад свою книгу о жизни и наставлениях Гауранги Махапрабху."
+      "en": "The book of Śrīla Bhaktivinoda Ṭhākura on the life and precepts of Gaurāṅga Mahāprabhu went to the West in 1896; two years later the book was written about in London.",
+      "ru": "Книга Шрилы Бхактивиноды Тхакура о жизни и наставлениях Гауранги Махапрабху ушла на Запад в 1896 году; через два года о книге написали в Лондоне."
      },
-     "cite": "montreal"
+     "cite": "frazer"
     },
     {
      "label": {
@@ -2015,8 +1917,8 @@
       "ru": "Беспрецедентная волна"
      },
      "text": {
-      "en": "Śrīla Prabhupāda writes that the ISKCON movement is spreading all over the world by the will of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda and Śrīla Bhaktivinoda Ṭhākura.",
-      "ru": "Шрила Прабхупада пишет, что движение ИСККОН идёт по всей Земле по воле Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады и Шрилы Бхактивиноды Тхакура."
+      "en": "The ISKCON movement is spreading all over the world by the will of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda and Śrīla Bhaktivinoda Ṭhākura.",
+      "ru": "Движение ИСККОН идёт по всей Земле по воле Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады и Шрилы Бхактивиноды Тхакура."
      },
      "cite": "cc-10-160"
     },
@@ -2027,7 +1929,7 @@
      },
      "text": {
       "en": "Śrīla Bhaktivinoda Ṭhākura spoke of mahābhāva in Dinajpur in 1869. This word entered the name of Mahābhāva Dhāma and the names of its Deities: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu; Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā and Her beloved Rasika Śekhara Rasarāja Śyāmasundara.",
-      "ru": "О махабхаве Шрила Бхактивинода Тхакур говорил в Динаджпуре в 1869 году. Это слово вошло в имя Махабхава Дхамы и в имена её Божеств: Нитай Махабхава Расарадж Гауранга Махапрабху; Махабхава Сварупини Гауранги Шри Радха и Её возлюбленный Расика Шекхар Расарадж Шьямасундара."
+      "ru": "О махабхаве Шрила Бхактивинода Тхакур говорил в Динаджпуре в 1869 году. Это слово вошло в имя Махабхава Дхамы и в имена Божеств Дхамы: Нитай Махабхава Расарадж Гауранга Махапрабху; Махабхава Сварупини Гауранги Шри Радха и Её возлюбленный Расика Шекхар Расарадж Шьямасундара."
      },
      "cite": "maha"
     }
@@ -2039,49 +1941,48 @@
   "block": "pl-ties",
   "two": true,
   "chapter": {
-   "en": "Connections",
-   "ru": "Связи"
+   "en": "Connections with personalities",
+   "ru": "Связи с личностями"
   },
   "title": {
    "en": "With whom Śrīla Bhaktivinoda Ṭhākura is connected",
    "ru": "С кем связан Шрила Бхактивинода Тхакур"
   },
   "cites": [
-   "god",
-   "sb-3-22-19",
+   "turn-3",
+   "sb-4-22-42",
    "puri-name",
    "jdb",
-   "poem",
-   "sb-4-22-42"
+   "any-stage"
   ],
   "own": {
    "tab": {
-    "en": "Connections",
-    "ru": "Связи"
+    "en": "Connections with personalities",
+    "ru": "Связи с личностями"
    },
    "items": [
     {
      "kind": {
-      "en": "Of Gaurāṅga Mahāprabhu Śrīla Bhaktivinoda Ṭhākura wrote in the autobiography",
-      "ru": "О Гауранге Махапрабху Шрила Бхактивинода Тхакур написал в автобиографии"
+      "en": "A book about Gaurāṅga Mahāprabhu reached Śrīla Bhaktivinoda Ṭhākura in Dinajpur",
+      "ru": "Книга о Гауранге Махапрабху попала к Шриле Бхактивиноде Тхакуру в Динаджпуре"
      },
      "name": {
       "en": "Gaurāṅga Mahāprabhu",
       "ru": "Гауранга Махапрабху"
      },
-     "cite": "god",
+     "cite": "turn-3",
      "to": "gauranga"
     },
     {
      "kind": {
-      "en": "The son of Śrīla Bhaktivinoda Ṭhākura",
-      "ru": "Сын Шрилы Бхактивиноды Тхакура"
+      "en": "The son of Śrīla Bhaktivinoda Ṭhākura; father and son desired to fulfill the prediction of Gaurāṅga Mahāprabhu about the holy name",
+      "ru": "Сын Шрилы Бхактивиноды Тхакура; отец и сын пожелали исполнить предсказание Гауранги Махапрабху о святом имени"
      },
      "name": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
      },
-     "cite": "sb-3-22-19",
+     "cite": "sb-4-22-42",
      "to": "bhaktisiddhanta"
     },
     {
@@ -2110,26 +2011,14 @@
     },
     {
      "kind": {
-      "en": "At the samādhi of Śrīla Haridāsa Ṭhākura in Purī Śrīla Bhaktivinoda Ṭhākura wrote stanzas in 1871",
-      "ru": "У самадхи Шрилы Харидаса Тхакура в Пури Шрила Бхактивинода Тхакур написал строфы в 1871 году"
-     },
-     "name": {
-      "en": "Śrīla Haridāsa Ṭhākura",
-      "ru": "Шрила Харидас Тхакур"
-     },
-     "cite": "poem",
-     "to": "haridasa-thakura"
-    },
-    {
-     "kind": {
-      "en": "Writes of Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-      "ru": "Пишет о Шриле Бхактивиноде Тхакуре и Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
+      "en": "Śrīla Prabhupāda teaches preaching by the example of the life of Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Прабхупада учит проповеди на примере жизни Шрилы Бхактивиноды Тхакура"
      },
      "name": {
       "en": "Śrīla Prabhupāda",
       "ru": "Шрила Прабхупада"
      },
-     "cite": "sb-4-22-42",
+     "cite": "any-stage",
      "to": "prabhupada"
     }
    ]
