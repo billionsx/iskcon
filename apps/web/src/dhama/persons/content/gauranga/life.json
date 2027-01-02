@@ -89,8 +89,125 @@
   }
  },
  {
-  "id": "gauranga-name",
+  "id": "gauranga-eclipse",
   "order": 2,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Ганга",
+   "en": "Ganges"
+  },
+  "site": "ganga",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Во время затмения Адвайта Ачарья и Шрила Харидас Тхакур, ликуя, совершили омовение в Ганге.",
+  "en": "During the eclipse Advaita Ācārya and Śrīla Haridāsa Ṭhākura joyfully bathed in the Ganges.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.13.100-101",
+    "part": "translation",
+    "first": "100",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · тексты 100–101",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Texts 100–101",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/13/100/",
+     "en": "https://vedabase.io/en/library/cc/adi/13/100/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-eclipse",
+   "en": "/gauranga#gauranga-eclipse"
+  }
+ },
+ {
+  "id": "gauranga-nimai",
+  "order": 3,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Сита Тхакурани принесла дары новорождённому, благословила Его и дала Ему имя Нимай.",
+  "en": "Sītā Ṭhākurāṇī brought gifts for the newborn child, blessed Him and gave Him the name Nimāi.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.13.111-118",
+    "part": "translation",
+    "first": "111",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · тексты 111–118",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Texts 111–118",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/13/111/",
+     "en": "https://vedabase.io/en/library/cc/adi/13/111/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-nimai",
+   "en": "/gauranga#gauranga-nimai"
+  }
+ },
+ {
+  "id": "gauranga-feet",
+  "order": 4,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "На стопах маленького Гауранги Махапрабху Джаганнатха Мишра увидел необыкновенные знаки.",
+  "en": "Jagannātha Miśra saw extraordinary marks on the soles of the infant Gaurāṅga Mahāprabhu.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.6-12",
+    "part": "translation",
+    "first": "6",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · тексты 6–12",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Texts 6–12",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/6/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/6/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-feet",
+   "en": "/gauranga#gauranga-feet"
+  }
+ },
+ {
+  "id": "gauranga-name",
+  "order": 5,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -129,7 +246,7 @@
  },
  {
   "id": "gauranga-child",
-  "order": 3,
+  "order": 6,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -168,7 +285,7 @@
  },
  {
   "id": "gauranga-clay",
-  "order": 4,
+  "order": 7,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -206,8 +323,359 @@
   }
  },
  {
+  "id": "gauranga-guest",
+  "order": 8,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Трижды Гауранга Махапрабху ел пищу брахмана, гостившего в доме.",
+  "en": "Three times Gaurāṅga Mahāprabhu ate the food of a brāhmaṇa who was a guest in the house.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.37",
+    "part": "translation",
+    "first": "37",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · текст 37",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Text 37",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/37/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/37/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-guest",
+   "en": "/gauranga#gauranga-guest"
+  }
+ },
+ {
+  "id": "gauranga-thieves",
+  "order": 9,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Двое воров унесли Гаурангу Махапрабху на плечах и, сами того не ведая, принесли Его обратно домой.",
+  "en": "Two thieves carried Gaurāṅga Mahāprabhu away on their shoulders and unwittingly brought Him back home.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.38",
+    "part": "translation",
+    "first": "38",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · текст 38",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Text 38",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/38/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/38/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-thieves",
+   "en": "/gauranga#gauranga-thieves"
+  }
+ },
+ {
+  "id": "gauranga-ekadasi",
+  "order": 10,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В экадаши Гауранга Махапрабху притворился больным и попросил принести Ему угощение из дома Хираньи и Джагадиши.",
+  "en": "On Ekādaśī, Gaurāṅga Mahāprabhu pretended to be ill and asked for food from the house of Hiraṇya and Jagadīśa.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.39",
+    "part": "translation",
+    "first": "39",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · текст 39",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Text 39",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/39/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/39/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-ekadasi",
+   "en": "/gauranga#gauranga-ekadasi"
+  }
+ },
+ {
+  "id": "gauranga-coconuts",
+  "order": 11,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "По просьбе соседок Гауранга Махапрабху вышел из дома и тут же вернулся с двумя кокосовыми орехами.",
+  "en": "When the neighbours asked for a coconut, Gaurāṅga Mahāprabhu went out and immediately returned with two.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.46-47",
+    "part": "translation",
+    "first": "46",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · тексты 46–47",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Texts 46–47",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/46/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/46/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-coconuts",
+   "en": "/gauranga#gauranga-coconuts"
+  }
+ },
+ {
+  "id": "gauranga-girls",
+  "order": 12,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Ганга",
+   "en": "Ganges"
+  },
+  "site": "ganga",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "На берегу Ганги Гауранга Махапрабху попросил девочек, принёсших подношения полубогам, поклоняться Ему.",
+  "en": "On the bank of the Ganges, Gaurāṅga Mahāprabhu asked the girls who had brought offerings for the demigods to worship Him.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.49-52",
+    "part": "translation",
+    "first": "49",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · тексты 49–52",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Texts 49–52",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/49/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/49/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-girls",
+   "en": "/gauranga#gauranga-girls"
+  }
+ },
+ {
+  "id": "gauranga-lakshmi",
+  "order": 13,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Ганга",
+   "en": "Ganges"
+  },
+  "site": "ganga",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "На берегу Ганги встретились Гауранга Махапрабху и Лакшми, дочь Валлабхачарьи. В Них пробудилась любовь друг к другу.",
+  "en": "Gaurāṅga Mahāprabhu met Lakṣmī, the daughter of Vallabhācārya, on the bank of the Ganges. Their love for one another awakened.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.62-67",
+    "part": "translation",
+    "first": "62",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · тексты 62–67",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Texts 62–67",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/62/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/62/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-lakshmi",
+   "en": "/gauranga#gauranga-lakshmi"
+  }
+ },
+ {
+  "id": "gauranga-pots",
+  "order": 14,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Шачи-деви нашла сына на выброшенных горшках. Гауранга Махапрабху поведал матери об абсолютном знании, а она настояла, чтобы Он совершил омовение.",
+  "en": "Śacīdevī found her son sitting on discarded pots. Gaurāṅga Mahāprabhu spoke to His mother about absolute knowledge, and she insisted that He take a bath.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.73-75",
+    "part": "translation",
+    "first": "73",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · тексты 73–75",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Texts 73–75",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/73/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/73/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-pots",
+   "en": "/gauranga#gauranga-pots"
+  }
+ },
+ {
+  "id": "gauranga-bells",
+  "order": 15,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Мать послала Гаурангу Махапрабху за отцом. Родители услышали звон колокольчиков, хотя на ногах ребёнка ничего не было.",
+  "en": "His mother sent Gaurāṅga Mahāprabhu to fetch His father. His parents heard ankle bells ringing, though the child’s feet were bare.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.77-79",
+    "part": "translation",
+    "first": "77",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · тексты 77–79",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Texts 77–79",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/77/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/77/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-bells",
+   "en": "/gauranga#gauranga-bells"
+  }
+ },
+ {
+  "id": "gauranga-father-dream",
+  "order": 16,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Во сне брахман спросил Джаганнатху Мишру, почему тот бранит сына. Джаганнатха Мишра ответил, что воспитывать ребёнка его долг.",
+  "en": "In a dream a brāhmaṇa questioned Jagannātha Miśra about scolding his son. Jagannātha Miśra replied that bringing up his child was his duty.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.83-88",
+    "part": "translation",
+    "first": "83",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · тексты 83–88",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Texts 83–88",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/83/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/83/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-father-dream",
+   "en": "/gauranga#gauranga-father-dream"
+  }
+ },
+ {
   "id": "gauranga-school",
-  "order": 5,
+  "order": 17,
   "kind": "teaching",
   "who": [
    "gauranga"
@@ -263,8 +731,86 @@
   }
  },
  {
+  "id": "gauranga-grammar",
+  "order": 18,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Ганганагар",
+   "en": "Gaṅgānagara"
+  },
+  "site": "ganganagara",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Едва начав учиться, Гауранга Махапрабху уже превосходил других учеников в толковании «Панджи-тики».",
+  "en": "Though still a beginner, Gaurāṅga Mahāprabhu could already surpass the other students in explaining the Pañjī-ṭīkā.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.15.5-6",
+    "part": "translation",
+    "first": "5",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 15 · тексты 5–6",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 15 · Texts 5–6",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/15/5/",
+     "en": "https://vedabase.io/en/library/cc/adi/15/5/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-grammar",
+   "en": "/gauranga#gauranga-grammar"
+  }
+ },
+ {
+  "id": "gauranga-mother",
+  "order": 19,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "По просьбе Гауранги Махапрабху Шачи-деви пообещала не есть зерновых в экадаши.",
+  "en": "At the request of Gaurāṅga Mahāprabhu, Śacīdevī promised not to eat grains on Ekādaśī.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.15.8-10",
+    "part": "translation",
+    "first": "8",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 15 · тексты 8–10",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 15 · Texts 8–10",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/15/8/",
+     "en": "https://vedabase.io/en/library/cc/adi/15/8/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-mother",
+   "en": "/gauranga#gauranga-mother"
+  }
+ },
+ {
   "id": "gauranga-brother",
-  "order": 6,
+  "order": 20,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -302,8 +848,47 @@
   }
  },
  {
+  "id": "gauranga-parents-vow",
+  "order": 21,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху рассказал родителям, что ответил Вишварупе: Он останется дома, чтобы служить отцу и матери.",
+  "en": "Gaurāṅga Mahāprabhu told His parents how He had answered Viśvarūpa: He would stay at home and serve His father and mother.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.15.17-21",
+    "part": "translation",
+    "first": "17",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 15 · тексты 17–21",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 15 · Texts 17–21",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/15/17/",
+     "en": "https://vedabase.io/en/library/cc/adi/15/17/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-parents-vow",
+   "en": "/gauranga#gauranga-parents-vow"
+  }
+ },
+ {
   "id": "gauranga-father",
-  "order": 7,
+  "order": 22,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -342,7 +927,7 @@
  },
  {
   "id": "gauranga-marriage",
-  "order": 8,
+  "order": 23,
   "kind": "marriage",
   "who": [
    "gauranga"
@@ -399,7 +984,7 @@
  },
  {
   "id": "gauranga-students",
-  "order": 9,
+  "order": 24,
   "kind": "teaching",
   "who": [
    "gauranga"
@@ -438,7 +1023,7 @@
  },
  {
   "id": "gauranga-east",
-  "order": 10,
+  "order": 25,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -489,7 +1074,7 @@
  },
  {
   "id": "gauranga-laksmi",
-  "order": 11,
+  "order": 26,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -528,7 +1113,7 @@
  },
  {
   "id": "gauranga-visnupriya",
-  "order": 12,
+  "order": 27,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -567,7 +1152,7 @@
  },
  {
   "id": "gauranga-scholar",
-  "order": 13,
+  "order": 28,
   "kind": "teaching",
   "who": [
    "gauranga"
@@ -617,8 +1202,98 @@
   }
  },
  {
+  "id": "gauranga-analysis",
+  "order": 29,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Ганга",
+   "en": "Ganges"
+  },
+  "site": "ganga",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Знаменитый поэт усомнился, что ученик грамматической школы сможет разобрать его стих. Гауранга Махапрабху указал и на достоинства стиха, и на изъяны.",
+  "en": "The celebrated poet doubted that a student of grammar could analyse his verse. Gaurāṅga Mahāprabhu pointed out both its merits and its faults.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.16.48-55",
+    "part": "translation",
+    "first": "48",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · тексты 48–55",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Texts 48–55",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/48/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/48/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.16.87",
+    "part": "translation",
+    "first": "87",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · текст 87",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Text 87",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/87/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/87/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-analysis",
+   "en": "/gauranga#gauranga-analysis"
+  }
+ },
+ {
+  "id": "gauranga-surrender",
+  "order": 30,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Ночью поэта посетила во сне богиня Сарасвати. Утром он пришёл к Гауранге Махапрабху и предался Ему.",
+  "en": "The goddess Sarasvatī appeared to the poet in a dream that night. In the morning he came to Gaurāṅga Mahāprabhu and surrendered to Him.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.16.105-107",
+    "part": "translation",
+    "first": "105",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · тексты 105–107",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Texts 105–107",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/105/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/105/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-surrender",
+   "en": "/gauranga#gauranga-surrender"
+  }
+ },
+ {
   "id": "gauranga-initiation",
-  "order": 14,
+  "order": 31,
   "kind": "initiation",
   "who": [
    "gauranga"
@@ -685,7 +1360,7 @@
  },
  {
   "id": "gauranga-nityananda",
-  "order": 15,
+  "order": 32,
   "kind": "meeting",
   "who": [
    "gauranga"
@@ -723,8 +1398,47 @@
   }
  },
  {
+  "id": "gauranga-vyasa",
+  "order": 33,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Нитьянанда Прабху устроил Вьяса-пуджу для Гауранги Махапрабху.",
+  "en": "Nityānanda Prabhu arranged the Vyāsa-pūjā ceremony for Gaurāṅga Mahāprabhu.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.16",
+    "part": "translation",
+    "first": "16",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · текст 16",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Text 16",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/16/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/16/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-vyasa",
+   "en": "/gauranga#gauranga-vyasa"
+  }
+ },
+ {
   "id": "gauranga-brothers",
-  "order": 16,
+  "order": 34,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -762,8 +1476,485 @@
   }
  },
  {
+  "id": "gauranga-revelation",
+  "order": 35,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Двадцать один час преданные были свидетелями особых игр Гауранги Махапрабху.",
+  "en": "For twenty-one hours the devotees witnessed the extraordinary pastimes of Gaurāṅga Mahāprabhu.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.18",
+    "part": "translation",
+    "first": "18",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · текст 18",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Text 18",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/18/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/18/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-revelation",
+   "en": "/gauranga#gauranga-revelation"
+  }
+ },
+ {
+  "id": "gauranga-curse",
+  "order": 36,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Брахман, которого не впустили на киртан, проклял Гаурангу Махапрабху, пожелав Ему лишиться материального счастья. Гауранга Махапрабху с радостью принял проклятие.",
+  "en": "A brāhmaṇa denied entry to the kīrtana cursed Gaurāṅga Mahāprabhu to lose all material happiness. Gaurāṅga Mahāprabhu gladly accepted the curse.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.60-63",
+    "part": "translation",
+    "first": "60",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 60–63",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 60–63",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/60/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/60/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-curse",
+   "en": "/gauranga#gauranga-curse"
+  }
+ },
+ {
+  "id": "gauranga-mukunda",
+  "order": 37,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху даровал Мукунде Датте благословение в форме наказания, избавив его от уныния.",
+  "en": "Gaurāṅga Mahāprabhu blessed Mukunda Datta through a chastisement that dispelled his despondency.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.65",
+    "part": "translation",
+    "first": "65",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · текст 65",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Text 65",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/65/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/65/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-mukunda",
+   "en": "/gauranga#gauranga-mukunda"
+  }
+ },
+ {
+  "id": "gauranga-advaita",
+  "order": 38,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": null,
+  "site": null,
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Адвайта Ачарья хотел, чтобы Гауранга Махапрабху перестал почитать его как учителя. Добившись от Него упрёка, Адвайта Ачарья обрадовался.",
+  "en": "Advaita Ācārya wanted Gaurāṅga Mahāprabhu to stop honouring him as a teacher. He rejoiced when Gaurāṅga Mahāprabhu rebuked him.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.66-68",
+    "part": "translation",
+    "first": "66",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 66–68",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 66–68",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/66/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/66/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-advaita",
+   "en": "/gauranga#gauranga-advaita"
+  }
+ },
+ {
+  "id": "gauranga-murari",
+  "order": 39,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Выслушав, как Мурари Гупта прославляет Рамачандру, Гауранга Махапрабху написал у него на лбу «рамадас».",
+  "en": "After hearing Murāri Gupta glorify Rāmacandra, Gaurāṅga Mahāprabhu wrote “rāmadāsa” on his forehead.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.69",
+    "part": "translation",
+    "first": "69",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · текст 69",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Text 69",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/69/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/69/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-murari",
+   "en": "/gauranga#gauranga-murari"
+  }
+ },
+ {
+  "id": "gauranga-student",
+  "order": 40,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Ганга",
+   "en": "Ganges"
+  },
+  "site": "ganga",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Один из учеников счёл славу святого имени преувеличением. Гауранга Махапрабху отправился на Гангу и совершил омовение прямо в одежде.",
+  "en": "A student dismissed the glories of the holy name as exaggeration. Gaurāṅga Mahāprabhu went to the Ganges and bathed fully clothed.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.72-74",
+    "part": "translation",
+    "first": "72",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 72–74",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 72–74",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/72/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/72/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-student",
+   "en": "/gauranga#gauranga-student"
+  }
+ },
+ {
+  "id": "gauranga-mango",
+  "order": 41,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху посадил во дворе косточку манго. На глазах у преданных выросло дерево с созревшими плодами.",
+  "en": "Gaurāṅga Mahāprabhu planted a mango seed in the courtyard. Before the devotees’ eyes it grew into a tree bearing ripe fruit.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.80-84",
+    "part": "translation",
+    "first": "80",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 80–84",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 80–84",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/80/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/80/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-mango",
+   "en": "/gauranga#gauranga-mango"
+  }
+ },
+ {
+  "id": "gauranga-clouds",
+  "order": 42,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Когда во время киртана собрались тучи, Гауранга Махапрабху остановил дождь.",
+  "en": "When clouds gathered during kīrtana, Gaurāṅga Mahāprabhu kept the rain from falling.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.89",
+    "part": "translation",
+    "first": "89",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · текст 89",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Text 89",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/89/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/89/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-clouds",
+   "en": "/gauranga#gauranga-clouds"
+  }
+ },
+ {
+  "id": "gauranga-nrsimha",
+  "order": 43,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Среди тысячи имён Гауранга Махапрабху услышал имя Нрисимхи и погрузился в Его настроение. Увидев испуг людей, Он опечалился.",
+  "en": "As the thousand names were recited, Gaurāṅga Mahāprabhu heard the name of Nṛsiṁha and became absorbed in His mood. He was grieved to see the people frightened.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.90-95",
+    "part": "translation",
+    "first": "90",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 90–95",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 90–95",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/90/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/90/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-nrsimha",
+   "en": "/gauranga#gauranga-nrsimha"
+  }
+ },
+ {
+  "id": "gauranga-mendicant",
+  "order": 44,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Нищий пришёл к дому Гауранги Махапрабху за подаянием и стал танцевать вместе с Ним.",
+  "en": "A mendicant who came to the house of Gaurāṅga Mahāprabhu for alms began dancing with Him.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.101-102",
+    "part": "translation",
+    "first": "101",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 101–102",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 101–102",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/101/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/101/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-mendicant",
+   "en": "/gauranga#gauranga-mendicant"
+  }
+ },
+ {
+  "id": "gauranga-astrologer",
+  "order": 45,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху спросил астролога о Своём прошлом рождении. В медитации астролог увидел перед собой Абсолютную Истину.",
+  "en": "Gaurāṅga Mahāprabhu asked an astrologer about His previous birth. In meditation the astrologer saw the Absolute Truth before him.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.103-106",
+    "part": "translation",
+    "first": "103",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 103–106",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 103–106",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/103/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/103/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.17.114",
+    "part": "translation",
+    "first": "114",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · текст 114",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Text 114",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/114/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/114/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-astrologer",
+   "en": "/gauranga#gauranga-astrologer"
+  }
+ },
+ {
+  "id": "gauranga-plough",
+  "order": 46,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Поняв настроение Гауранги Махапрабху, Нитьянанда Прабху принёс воду Ганги. Ванамали Ачарья увидел в руке Баларамы золотой плуг.",
+  "en": "Understanding the mood of Gaurāṅga Mahāprabhu, Nityānanda Prabhu brought water from the Ganges. Vanamālī Ācārya saw a golden plough in Balarāma’s hand.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.115-119",
+    "part": "translation",
+    "first": "115",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 115–119",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 115–119",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/115/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/115/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-plough",
+   "en": "/gauranga#gauranga-plough"
+  }
+ },
+ {
   "id": "gauranga-kirtana",
-  "order": 17,
+  "order": 47,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -825,8 +2016,254 @@
   }
  },
  {
+  "id": "gauranga-son",
+  "order": 48,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Во время киртана умер сын Шривасы Тхакура. Гауранга Махапрабху дал мальчику заговорить и вместе с Нитьянандой Прабху стал сыном Шривасы Тхакура.",
+  "en": "Śrīvāsa Ṭhākura’s son died during kīrtana. Gaurāṅga Mahāprabhu enabled the child to speak and, together with Nityānanda Prabhu, became a son to Śrīvāsa Ṭhākura.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.227-229",
+    "part": "translation",
+    "first": "227",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 227–229",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 227–229",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/227/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/227/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-son",
+   "en": "/gauranga#gauranga-son"
+  }
+ },
+ {
+  "id": "gauranga-narayani",
+  "order": 49,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху особо почтил Нараяни, отдав ей остатки Своей трапезы.",
+  "en": "Gaurāṅga Mahāprabhu showed Nārāyaṇī special honour by giving her the remnants of His meal.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.230",
+    "part": "translation",
+    "first": "230",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · текст 230",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Text 230",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/230/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/230/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-narayani",
+   "en": "/gauranga#gauranga-narayani"
+  }
+ },
+ {
+  "id": "gauranga-tailor",
+  "order": 50,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Портному, который шил одежду для Шривасы Тхакура, Гауранга Махапрабху явил Свой облик.",
+  "en": "Gaurāṅga Mahāprabhu revealed His form to the tailor who sewed clothes for Śrīvāsa Ṭhākura.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.231-232",
+    "part": "translation",
+    "first": "231",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 231–232",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 231–232",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/231/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/231/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-tailor",
+   "en": "/gauranga#gauranga-tailor"
+  }
+ },
+ {
+  "id": "gauranga-flute",
+  "order": 51,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху попросил Шривасу Тхакура принести Ему флейту. Тот ответил, что флейту украли гопи. Их беседа продолжалась до рассвета.",
+  "en": "Gaurāṅga Mahāprabhu asked Śrīvāsa Ṭhākura for His flute. Śrīvāsa replied that the gopīs had stolen it. Their conversation lasted until dawn.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.233-240",
+    "part": "translation",
+    "first": "233",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 233–240",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 233–240",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/233/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/233/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-flute",
+   "en": "/gauranga#gauranga-flute"
+  }
+ },
+ {
+  "id": "gauranga-river",
+  "order": 52,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Ганга",
+   "en": "Ganges"
+  },
+  "site": "ganga",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "После танца Гауранга Махапрабху бросился в Гангу. Нитьянанда Прабху и Шрила Харидас Тхакур подняли Его из воды.",
+  "en": "After dancing, Gaurāṅga Mahāprabhu leapt into the Ganges. Nityānanda Prabhu and Śrīla Haridāsa Ṭhākura lifted Him out of the water.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.243-246",
+    "part": "translation",
+    "first": "243",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 243–246",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 243–246",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/243/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/243/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-river",
+   "en": "/gauranga#gauranga-river"
+  }
+ },
+ {
+  "id": "gauranga-decision",
+  "order": 53,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "После спора с учеником Гауранга Махапрабху решил принять санньясу, чтобы даже те, кто Его порицал, стали кланяться Ему и так освободились от последствий своих поступков.",
+  "en": "After a dispute with a student, Gaurāṅga Mahāprabhu resolved to take sannyāsa so that even His critics would bow to Him and be freed from the consequences of their actions.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.248-252",
+    "part": "translation",
+    "first": "248",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 248–252",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 248–252",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/248/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/248/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.17.263-265",
+    "part": "translation",
+    "first": "263",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 263–265",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 263–265",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/263/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/263/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-decision",
+   "en": "/gauranga#gauranga-decision"
+  }
+ },
+ {
   "id": "gauranga-sannyasa",
-  "order": 18,
+  "order": 54,
   "kind": "sannyasa",
   "who": [
    "gauranga"
@@ -897,7 +2334,7 @@
  },
  {
   "id": "gauranga-santipura",
-  "order": 19,
+  "order": 55,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -948,7 +2385,7 @@
  },
  {
   "id": "gauranga-departure",
-  "order": 20,
+  "order": 56,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1011,7 +2448,7 @@
  },
  {
   "id": "gauranga-staff",
-  "order": 21,
+  "order": 57,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1111,7 +2548,7 @@
  },
  {
   "id": "gauranga-first-puri",
-  "order": 22,
+  "order": 58,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -1163,7 +2600,7 @@
  },
  {
   "id": "gauranga-south",
-  "order": 23,
+  "order": 59,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -1215,7 +2652,7 @@
  },
  {
   "id": "gauranga-kurma",
-  "order": 24,
+  "order": 60,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1266,7 +2703,7 @@
  },
  {
   "id": "gauranga-ramananda",
-  "order": 25,
+  "order": 61,
   "kind": "meeting",
   "who": [
    "gauranga",
@@ -1330,7 +2767,7 @@
  },
  {
   "id": "gauranga-caturmasya",
-  "order": 26,
+  "order": 62,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1381,7 +2818,7 @@
  },
  {
   "id": "gauranga-manuscript",
-  "order": 27,
+  "order": 63,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1420,7 +2857,7 @@
  },
  {
   "id": "gauranga-books",
-  "order": 28,
+  "order": 64,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -1484,7 +2921,7 @@
  },
  {
   "id": "gauranga-home",
-  "order": 29,
+  "order": 65,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -1555,7 +2992,7 @@
  },
  {
   "id": "gauranga-ratha",
-  "order": 30,
+  "order": 66,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1594,7 +3031,7 @@
  },
  {
   "id": "gauranga-bengal",
-  "order": 31,
+  "order": 67,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1651,7 +3088,7 @@
  },
  {
   "id": "gauranga-ramakeli",
-  "order": 32,
+  "order": 68,
   "kind": "meeting",
   "who": [
    "gauranga",
@@ -1703,7 +3140,7 @@
  },
  {
   "id": "gauranga-raghunatha",
-  "order": 33,
+  "order": 69,
   "kind": "meeting",
   "who": [
    "gauranga"
@@ -1754,7 +3191,7 @@
  },
  {
   "id": "gauranga-forest",
-  "order": 34,
+  "order": 70,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1805,7 +3242,7 @@
  },
  {
   "id": "gauranga-tapan",
-  "order": 35,
+  "order": 71,
   "kind": "meeting",
   "who": [
    "gauranga"
@@ -1856,7 +3293,7 @@
  },
  {
   "id": "gauranga-mathura",
-  "order": 36,
+  "order": 72,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1907,7 +3344,7 @@
  },
  {
   "id": "gauranga-ponds",
-  "order": 37,
+  "order": 73,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1946,7 +3383,7 @@
  },
  {
   "id": "gauranga-gopala",
-  "order": 38,
+  "order": 74,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -1997,7 +3434,7 @@
  },
  {
   "id": "gauranga-tamarind",
-  "order": 39,
+  "order": 75,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2036,7 +3473,7 @@
  },
  {
   "id": "gauranga-rupa",
-  "order": 40,
+  "order": 76,
   "kind": "teaching",
   "who": [
    "gauranga",
@@ -2088,7 +3525,7 @@
  },
  {
   "id": "gauranga-sanatana",
-  "order": 41,
+  "order": 77,
   "kind": "teaching",
   "who": [
    "gauranga"
@@ -2153,7 +3590,7 @@
  },
  {
   "id": "gauranga-return",
-  "order": 42,
+  "order": 78,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2204,7 +3641,7 @@
  },
  {
   "id": "gauranga-puri",
-  "order": 43,
+  "order": 79,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2273,7 +3710,7 @@
  },
  {
   "id": "gauranga-dog",
-  "order": 44,
+  "order": 80,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2312,7 +3749,7 @@
  },
  {
   "id": "gauranga-dramas",
-  "order": 45,
+  "order": 81,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -2352,7 +3789,7 @@
  },
  {
   "id": "gauranga-palm",
-  "order": 46,
+  "order": 82,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -2392,7 +3829,7 @@
  },
  {
   "id": "gauranga-audience",
-  "order": 47,
+  "order": 83,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -2445,7 +3882,7 @@
  },
  {
   "id": "gauranga-nakula",
-  "order": 48,
+  "order": 84,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2493,7 +3930,7 @@
  },
  {
   "id": "gauranga-pausha",
-  "order": 49,
+  "order": 85,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2544,7 +3981,7 @@
  },
  {
   "id": "gauranga-junior",
-  "order": 50,
+  "order": 86,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2595,7 +4032,7 @@
  },
  {
   "id": "gauranga-srivasa",
-  "order": 51,
+  "order": 87,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2634,7 +4071,7 @@
  },
  {
   "id": "gauranga-damodara",
-  "order": 52,
+  "order": 88,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2673,7 +4110,7 @@
  },
  {
   "id": "gauranga-nama",
-  "order": 53,
+  "order": 89,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2736,7 +4173,7 @@
  },
  {
   "id": "gauranga-sanctuary",
-  "order": 54,
+  "order": 90,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2787,7 +4224,7 @@
  },
  {
   "id": "gauranga-etiquette",
-  "order": 55,
+  "order": 91,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2826,7 +4263,7 @@
  },
  {
   "id": "gauranga-cure",
-  "order": 56,
+  "order": 92,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2865,7 +4302,7 @@
  },
  {
   "id": "gauranga-dola",
-  "order": 57,
+  "order": 93,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -2904,7 +4341,7 @@
  },
  {
   "id": "gauranga-pradyumna",
-  "order": 58,
+  "order": 94,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -2956,7 +4393,7 @@
  },
  {
   "id": "gauranga-humility",
-  "order": 59,
+  "order": 95,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -2996,7 +4433,7 @@
  },
  {
   "id": "gauranga-panihati",
-  "order": 60,
+  "order": 96,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3035,7 +4472,7 @@
  },
  {
   "id": "gauranga-svarupa",
-  "order": 61,
+  "order": 97,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -3087,7 +4524,7 @@
  },
  {
   "id": "gauranga-respect",
-  "order": 62,
+  "order": 98,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3126,7 +4563,7 @@
  },
  {
   "id": "gauranga-sila",
-  "order": 63,
+  "order": 99,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3165,7 +4602,7 @@
  },
  {
   "id": "gauranga-vallabha",
-  "order": 64,
+  "order": 100,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3204,7 +4641,7 @@
  },
  {
   "id": "gauranga-sridhara",
-  "order": 65,
+  "order": 101,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3243,7 +4680,7 @@
  },
  {
   "id": "gauranga-gadadhara",
-  "order": 66,
+  "order": 102,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3282,7 +4719,7 @@
  },
  {
   "id": "gauranga-ants",
-  "order": 67,
+  "order": 103,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3321,7 +4758,7 @@
  },
  {
   "id": "gauranga-meals",
-  "order": 68,
+  "order": 104,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3360,7 +4797,7 @@
  },
  {
   "id": "gauranga-prayers",
-  "order": 69,
+  "order": 105,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3399,7 +4836,7 @@
  },
  {
   "id": "gauranga-revenue",
-  "order": 70,
+  "order": 106,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3438,7 +4875,7 @@
  },
  {
   "id": "gauranga-narendra",
-  "order": 71,
+  "order": 107,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3477,7 +4914,7 @@
  },
  {
   "id": "gauranga-dancing",
-  "order": 72,
+  "order": 108,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3528,7 +4965,7 @@
  },
  {
   "id": "gauranga-doorway",
-  "order": 73,
+  "order": 109,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3567,7 +5004,7 @@
  },
  {
   "id": "gauranga-offerings",
-  "order": 74,
+  "order": 110,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3606,7 +5043,7 @@
  },
  {
   "id": "gauranga-final-request",
-  "order": 75,
+  "order": 111,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3645,7 +5082,7 @@
  },
  {
   "id": "gauranga-haridasa",
-  "order": 76,
+  "order": 112,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3684,7 +5121,7 @@
  },
  {
   "id": "gauranga-shore",
-  "order": 77,
+  "order": 113,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3723,7 +5160,7 @@
  },
  {
   "id": "gauranga-feast",
-  "order": 78,
+  "order": 114,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3774,7 +5211,7 @@
  },
  {
   "id": "gauranga-sons",
-  "order": 79,
+  "order": 115,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3813,7 +5250,7 @@
  },
  {
   "id": "gauranga-farewell",
-  "order": 80,
+  "order": 116,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3852,7 +5289,7 @@
  },
  {
   "id": "gauranga-oil",
-  "order": 81,
+  "order": 117,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3891,7 +5328,7 @@
  },
  {
   "id": "gauranga-lunch",
-  "order": 82,
+  "order": 118,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -3954,7 +5391,7 @@
  },
  {
   "id": "gauranga-bedding",
-  "order": 83,
+  "order": 119,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -3994,7 +5431,7 @@
  },
  {
   "id": "gauranga-mathura-journey",
-  "order": 84,
+  "order": 120,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4045,7 +5482,7 @@
  },
  {
   "id": "gauranga-gita",
-  "order": 85,
+  "order": 121,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4084,7 +5521,7 @@
  },
  {
   "id": "gauranga-parents",
-  "order": 86,
+  "order": 122,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4135,7 +5572,7 @@
  },
  {
   "id": "gauranga-bhatta",
-  "order": 87,
+  "order": 123,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -4175,7 +5612,7 @@
  },
  {
   "id": "gauranga-dream",
-  "order": 88,
+  "order": 124,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4214,7 +5651,7 @@
  },
  {
   "id": "gauranga-shoulder",
-  "order": 89,
+  "order": 125,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4253,7 +5690,7 @@
  },
  {
   "id": "gauranga-gate",
-  "order": 90,
+  "order": 126,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4304,7 +5741,7 @@
  },
  {
   "id": "gauranga-chataka",
-  "order": 91,
+  "order": 127,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4355,7 +5792,7 @@
  },
  {
   "id": "gauranga-senses",
-  "order": 92,
+  "order": 128,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -4408,7 +5845,7 @@
  },
  {
   "id": "gauranga-garden",
-  "order": 93,
+  "order": 129,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4459,7 +5896,7 @@
  },
  {
   "id": "gauranga-kalidasa",
-  "order": 94,
+  "order": 130,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4498,7 +5935,7 @@
  },
  {
   "id": "gauranga-boy",
-  "order": 95,
+  "order": 131,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4537,7 +5974,7 @@
  },
  {
   "id": "gauranga-keeper",
-  "order": 96,
+  "order": 132,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4576,7 +6013,7 @@
  },
  {
   "id": "gauranga-nectar",
-  "order": 97,
+  "order": 133,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -4630,7 +6067,7 @@
  },
  {
   "id": "gauranga-cows",
-  "order": 98,
+  "order": 134,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4681,7 +6118,7 @@
  },
  {
   "id": "gauranga-sea",
-  "order": 99,
+  "order": 135,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4720,7 +6157,7 @@
  },
  {
   "id": "gauranga-fisherman",
-  "order": 100,
+  "order": 136,
   "kind": "lila",
   "who": [
    "gauranga",
@@ -4772,7 +6209,7 @@
  },
  {
   "id": "gauranga-message",
-  "order": 101,
+  "order": 137,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4823,7 +6260,7 @@
  },
  {
   "id": "gauranga-sankara",
-  "order": 102,
+  "order": 138,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4874,7 +6311,7 @@
  },
  {
   "id": "gauranga-vasanta",
-  "order": 103,
+  "order": 139,
   "kind": "lila",
   "who": [
    "gauranga"
@@ -4918,7 +6355,7 @@
  },
  {
   "id": "gauranga-instructions",
-  "order": 104,
+  "order": 140,
   "kind": "teaching",
   "who": [
    "gauranga",
@@ -4983,7 +6420,7 @@
  },
  {
   "id": "gauranga-disappearance",
-  "order": 105,
+  "order": 141,
   "kind": "disappearance",
   "who": [
    "gauranga"
