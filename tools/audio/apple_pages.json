@@ -1,0 +1,9 @@
+[["album","https://music.apple.com/us/album/abbey-road-remastered/1441164426",["play","click","button:has-text('Preview')"],["now","click","[data-testid=mini-player], .player-bar, amp-chrome-player, .mini-player"],["queue","click","button[aria-label*='Next' i], [data-testid=queue-button], amp-playback-controls-queue, .next-button"]],
+["more","https://music.apple.com/us/album/abbey-road-remastered/1441164426",["menu","click","[data-testid=track-list-item] button[aria-label='more' i], .songs-list-row__context-button button, amp-contextual-menu-button"]],
+["show","https://music.apple.com/us/curator/the-estelle-show/1496683147",["down","scroll","900"]],
+["artist","https://music.apple.com/us/artist/the-beatles/136975"],
+["song","https://music.apple.com/us/song/let-it-be/1441133834",["down","scroll","700"]],
+["search","https://music.apple.com/us/search"],
+["found","https://music.apple.com/us/search?term=krishna"],
+["podshow","https://podcasts.apple.com/ca/podcast/prabhupada-podcast/id1342020367",["play","click","button:has-text('Latest Episode'), button:has-text('Play')"],["now","click",".player-bar, [data-testid=mini-player], amp-chrome-player"],["episode","click","[data-testid=episode-lockup] a, .episode a, a[href*='?i=']"]],
+["podtop","https://podcasts.apple.com/us/podcast/the-daily/id1200361736",["episode","click","a[href*='?i=']"]]]

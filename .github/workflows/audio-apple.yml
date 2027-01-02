@@ -1,0 +1,17 @@
+name: Записи · образцы Apple Music и Podcasts
+# Снимает живые страницы music.apple.com и podcasts.apple.com на трёх экранах и кладёт снимки с мерками в ветку audio-apple. Сайт не трогает.
+on:
+  push: { branches: [claude/zvuk-merki], paths: [tools/audio/apple_shots.mjs, tools/audio/apple_pages.json, .github/workflows/audio-apple.yml] }
+permissions: { contents: write }
+jobs:
+  shots:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/g && cp tools/audio/apple_shots.mjs /tmp/g/ && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null 2>&1 && npx playwright install webkit > /dev/null
+          export PAGES="$(cat $GITHUB_WORKSPACE/tools/audio/apple_pages.json)"
+          for s in iphone ipad mac; do node apple_shots.mjs out $s & done; wait
+      - env: { TOKEN: "${{ github.token }}" }
+        run: cd /tmp/g/out && ls | wc -l && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Образцы Apple Music [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/audio-apple
