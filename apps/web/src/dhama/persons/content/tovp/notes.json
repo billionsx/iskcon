@@ -1,10 +1,14 @@
 {
+ "universe": {
+  "en": "The order of the worlds: Śrīmad-Bhāgavatam, Canto 3, chapter 11, texts 30 and 41; Canto 5, chapters 16–24; Canto 10, chapter 87, text 9; Canto 11, chapter 24, text 14.",
+  "ru": "Устройство миров: «Шримад-Бхагаватам», песнь 3, глава 11, тексты 30 и 41; песнь 5, главы 16–24; песнь 10, глава 87, текст 9; песнь 11, глава 24, текст 14."
+ },
  "facts": {
-  "en": "Facts about the construction: news and reports of tovp.org, ISKCON News, resolutions of the ISKCON Governing Body Commission. Each date leads to its source.",
-  "ru": "Сведения о стройке: новости и отчёты tovp.org, ISKCON News, резолюции Руководящего совета ИСККОН. Каждая дата ведёт на свой источник."
+  "en": "Facts about the construction: news and reports of tovp.org, ISKCON News, resolutions of the ISKCON Governing Body Commission.",
+  "ru": "Сведения о стройке: новости и отчёты tovp.org, ISKCON News, резолюции Руководящего совета ИСККОН."
  },
  "photos": {
-  "en": "Photographs of 1971 and 1972: © The Bhaktivedanta Book Trust International. Other photographs: Nishikant tiwari (CC BY-SA 3.0), Biswarup Ganguly (CC BY 3.0), Yogabrat (CC BY-SA 4.0), Pinakpani (CC BY-SA 4.0), Sandip Paul (CC BY-SA 4.0), Milan Madhav Das (CC BY 3.0), Milan Madhav Das (CC BY-SA 4.0), Amitabha Gupta (CC BY 4.0), Souvik Sen (Pexels License), Ritesh Jha (Pexels License), Dinesh Kalola (Pexels License). Some photographs are cropped at the edges.",
-  "ru": "Снимки 1971 и 1972 годов: © The Bhaktivedanta Book Trust International. Остальные снимки: Nishikant tiwari (CC BY-SA 3.0), Biswarup Ganguly (CC BY 3.0), Yogabrat (CC BY-SA 4.0), Pinakpani (CC BY-SA 4.0), Sandip Paul (CC BY-SA 4.0), Milan Madhav Das (CC BY 3.0), Milan Madhav Das (CC BY-SA 4.0), Amitabha Gupta (CC BY 4.0), Souvik Sen (Pexels License), Ritesh Jha (Pexels License), Dinesh Kalola (Pexels License). Часть снимков подрезана по краям."
+  "en": "Photographs of 1971 and 1972: © The Bhaktivedanta Book Trust International. Other photographs: Ritesh Jha (Pexels License), Souvik Sen (Pexels License), Dinesh Kalola (Pexels License), Milan Madhav Das (CC BY-SA 4.0), Amitabha Gupta (CC BY 4.0), Sandip Paul (CC BY-SA 4.0), Pinakpani (CC BY-SA 4.0), Yogabrat (CC BY-SA 4.0), Nishikant tiwari (CC BY-SA 3.0), Biswarup Ganguly (CC BY 3.0). Some photographs are cropped at the edges.",
+  "ru": "Снимки 1971 и 1972 годов: © The Bhaktivedanta Book Trust International. Остальные снимки: Ritesh Jha (Pexels License), Souvik Sen (Pexels License), Dinesh Kalola (Pexels License), Milan Madhav Das (CC BY-SA 4.0), Amitabha Gupta (CC BY 4.0), Sandip Paul (CC BY-SA 4.0), Pinakpani (CC BY-SA 4.0), Yogabrat (CC BY-SA 4.0), Nishikant tiwari (CC BY-SA 3.0), Biswarup Ganguly (CC BY 3.0). Часть снимков подрезана по краям."
  }
 }

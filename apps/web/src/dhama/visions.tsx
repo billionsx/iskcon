@@ -19,7 +19,7 @@ import { film } from "./film"; import { drawPillars, drawVoyage } from "./gift";
 import { Canvas, earth, Pin, calm, clamp, glow, smooth, stamp, step, type Draw, sky } from "./stage";
 import { hotIn, typo, wholePlace } from "./canon";
 import { twin } from "./ocean"; import { PLATES, flatPlate, streams } from "./plates"; import { SHADES, type Shade } from "./shade";
-import { SCRIPTURE_VOICE } from "../ui/voice";
+import { SITE_VOICE } from "../ui/voice";
 
 /** Повторяемая случайность: фигура одинакова на каждом заходе. */
 const seeded = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
@@ -538,12 +538,12 @@ export function Vision({ fx, parts, legend, chapter, part, of, source, lit }: { 
       {fx !== "plain" && <Canvas draw={draw} ahead={fx === "seed" ? "125% 0px" : undefined} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>
-          {lines ? <blockquote className="mds-lines" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>
+          {lines ? <blockquote className="mds-lines" style={{ ...SITE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>
             : parts.map((x, k) => (
               <div key={k} {...step(k)}>
                 {x.img && <img className="mds-vision-pic" src={x.img} alt={x.alt ?? ""} width={x.ar?.[0]} height={x.ar?.[1]} style={{ "--ar": x.ar ? x.ar[0] / x.ar[1] : 1 } as CSSProperties} loading="lazy" decoding="async" />}
                 {x.eyebrow && <h2 className="mds-eyebrow">{typo(x.eyebrow)}</h2>}{x.name && <h3>{typo(x.name).replace(/\u00a0(?![—–])/g, " ")}</h3>}
-                <blockquote className={x.own ? "own" : x.text.length > 260 ? "long" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{x.own ? mind(x.text) : lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
+                <blockquote className={x.own ? "own" : x.text.length > 260 ? "long" : undefined} style={x.own ? undefined : { ...SITE_VOICE, hyphens: "manual" }}>{x.own ? mind(x.text) : lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
                 {x.honor && <p className="mds-honor">{typo(x.honor)}</p>}{x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
                 {x.who && !Array.isArray(x.who) && <div className="mds-dwell">{x.who.img && <img src={x.who.img} alt="" loading="lazy" decoding="async" />}<p><small>{typo("Кто здесь обитает")}</small><b>{typo(x.who.name)}</b>{x.who.sign && <cite>{typo(flat(x.who.sign))}</cite>}</p></div>}
                 {Array.isArray(x.who) && <div className="mds-here"><small>{typo("В Махабхава Дхаме")}</small>{x.who.map((y, q) => <p key={q}><b>{typo(y.name)}</b>{y.sign && <cite>{typo(flat(y.sign))}</cite>}</p>)}</div>}

@@ -11,7 +11,7 @@ import { HIGH, STAGES, stageName, where } from "./path";
 import { Enter } from "./beyond";
 import { phrase, t, tr } from "./lang";
 import { hotIn, typo } from "./canon";
-import { SCRIPTURE_VOICE } from "../ui/voice";
+import { SITE_VOICE } from "../ui/voice";
 
 interface Kit { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }
 interface Proof { text: string; sign: string; key?: string }
@@ -25,7 +25,7 @@ const HERE: { title: string; text: string[]; quote: Proof } = { title: "Маха
   "Махабхава Сварупини Гауранги Шри Радха, Чьё имя и значит «олицетворение махабхавы», проявлена в Махабхава Дхаме вместе со Своим возлюбленным Расикой Шекхаром Расараджем Шьямасундарой.",
   "А према сегодня открыта каждому. Её раздаёт беспрецедентная волна Гауранга Лилы, которую проявляет Шрила Прабхупада.",
 ], quote: {"text": "«…благодаря пению и танцам это Движение снискало популярность во всем мире. […] …чем больше человек занимается ею, тем явственнее он ощущает нектар божественной любви к Богу».", "sign": "Шри Чайтанья Чаритамрита, Ади-лила, глава 7, стих 22 · комментарий Шрилы Прабхупады", "key": "ощущает нектар божественной любви к Богу"} };
-const verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
+const verse = { ...SITE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 
 export function Levels({ proofs, k: { source, lit } }: { proofs: Proof[]; k: Kit }) {
   const all = tr(STAGES), road = all.slice(0, HIGH), high = all.slice(HIGH);
