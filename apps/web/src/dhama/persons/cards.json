@@ -188,5 +188,25 @@
    "en": "More than fifty years of building the world headquarters in Māyāpur entrusted by Śrīla Prabhupāda.",
    "ru": "Более пятидесяти лет строит в Маяпуре мировой центр, который поручил Шрила Прабхупада."
   }
+ },
+ {
+  "slug": "tovp",
+  "id": "tovp",
+  "photo": {
+   "src": "/media/persona/tovp/hero-960.webp",
+   "set": "/media/persona/tovp/hero-640.webp 640w, /media/persona/tovp/hero-960.webp 960w, /media/persona/tovp/hero-1440.webp 1440w, /media/persona/tovp/hero-1920.webp 1920w",
+   "ar": [
+    1920,
+    2401
+   ]
+  },
+  "alt": {
+   "en": "The main dome of the Temple of the Vedic Planetarium: blue tile, golden ribs, the kalaśa, the cakra and the flag",
+   "ru": "Главный купол Храма Ведического Планетария: голубая плитка, золотые рёбра, калаш, чакра и флаг"
+  },
+  "line": {
+   "en": "The main temple of ISKCON on the bank of the Gaṅgā. Beneath its dome will hang a model of the universe according to Śrīmad-Bhāgavatam.",
+   "ru": "Главный храм ИСККОН на берегу Ганги. Под его куполом встанет модель вселенной по «Шримад-Бхагаватам»."
+  }
  }
 ]

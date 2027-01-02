@@ -96,6 +96,8 @@ export const SITE_PAGES: readonly SitePage[] = [
   { slug: LEVELS, under: "dhama", kind: "story", name: ["What mahābhāva is", "Что такое махабхава"], near: ["now", "home"], spa: true },
   ...noteSlugs.map(slug => ({ slug: "dasa/" + slug, under: "unprecedented", kind: "note" as const, name: ["dāsa", "dāsa"] as Pair, minor: true as const })),
   { slug: "dasa", under: "unprecedented", kind: "story", name: ["dāsa", "dāsa"] },
+  // Гауранга Лила
+  { slug: "tovp", under: "now", kind: "story", name: ["Temple of the Vedic Planetarium", "Храм Ведического Планетария"], near: ["prabhupada", "lineage"] },
   // Парампара
   { slug: CHRONO, under: "lineage", kind: "archive", name: ["The chronology of the paramparā", "Хронология Парампары"], near: ["now"] },
   { slug: "jagannatha-das-babaji", under: "lineage", kind: "acharya", name: ["Śrīla Jagannātha dāsa Bābājī Mahārāja", "Шрила Джаганнатха дас Бабаджи Махарадж"], near: ["here"] },
