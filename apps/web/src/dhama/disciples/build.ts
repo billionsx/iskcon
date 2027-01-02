@@ -105,7 +105,7 @@ ${globalBar(menu)}${localBar(menu)}
 <form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form>
 <div id="catalogue-state" hidden data-loading="${a("catalogueLoading")}" data-error="${a("catalogueError")}"><p id="catalogue-status" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="pill" id="catalogue-retry" hidden>${a("catalogueRetry")}</button></div><p id="card-address-status" class="sum" role="status" tabindex="-1" hidden></p></section>
 <div id="hits" hidden></div>
-<section id="years" data-mode="y"><h2 class="total" aria-live="polite">${V.num(n)} ${V.many(n)} ${a("orderAll")}</h2>
+<section id="years" data-mode="y"><h2 class="total" aria-live="polite">${V.num(n)} ${V.many(n)} ${a("orderAll").replace(" ", "\u00a0")}</h2>
 <fieldset id="step-filter" aria-label="${a("stepFilter")}">${["stepAll","stepFirst","stepSecond","stepThird"].map((k,i)=>`<label><input type="radio" name="initiation-step" value="${i}"${i?"":" checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
 <button type="button" id="dhama-filter" aria-pressed="false">${a("stepDhama")}</button>
 <details id="browse"><summary id="browse-toggle"><span>${a("yearsAndPlaces")}</span><span id="browse-current">1966</span></summary>

@@ -138,7 +138,7 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
       <HubSearch value={q} onChange={change} placeholder={tx("Слово или стих в книгах")} ariaLabel={tx("Поиск по текстам книг")} />
         {!got && !composingPhrase && <section className="lib-hits">
           <h2>{tx("Примеры запросов")}</h2>
-          <div className="lib-card">
+          <div className="lib-suggests">
             {[tx("Святое имя"), tx("Преданное служение"), tx("Духовный учитель")].map(term =>
               <button key={term} type="button" className="lib-hit lib-suggestion" onClick={e => {
                 e.currentTarget.closest(".lib-shelf")?.querySelector("input")?.focus({ preventScroll: true });

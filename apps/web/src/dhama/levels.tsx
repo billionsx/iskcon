@@ -10,11 +10,11 @@ import type { ReactNode } from "react";
 import { HIGH, STAGES, where } from "./path";
 import { phrase, tr } from "./lang";
 import { hotIn, typo } from "./canon";
-import { SCRIPTURE_VOICE } from "../ui/voice";
+import { SITE_VOICE } from "../ui/voice";
 
 interface Kit { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }
 interface Proof { text: string; sign: string; key?: string }
-const verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
+const verse = { ...SITE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 
 export function Levels({ proofs, k: { source, lit } }: { proofs: Proof[]; k: Kit }) {
   const all = tr(STAGES), road = all.slice(0, HIGH), high = all.slice(HIGH);

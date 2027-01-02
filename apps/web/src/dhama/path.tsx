@@ -15,7 +15,7 @@ import { Canvas, Pin, calm, clamp, step, type Draw } from "./stage";
 import { creeper, flatCreeper } from "./plates";
 import { phrase, t, tr } from "./lang";
 import { hotIn, typo } from "./canon";
-import { SCRIPTURE_VOICE } from "../ui/voice";
+import { SITE_VOICE } from "../ui/voice";
 
 interface Stage { name: string; ru: string; text: string; key?: string; brief?: string; signs?: string[]; sign: string; vine: string; at: string; img?: string; ar?: [number, number]; alt?: string }
 const M = "Шри Чайтанья Чаритамрита, Мадхья-лила, глава ", BY = " · комментарий Шрилы Прабхупады";
@@ -85,7 +85,7 @@ const last = (x: Stage): string => { const i = x.text.indexOf("[…] "); return 
  * которые после премы. Их нужно оставить»), имена загораются одно за другим, когда до них дорастает лиана.
  */
 export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
-  const stages = tr(STAGES), verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
+  const stages = tr(STAGES), verse = { ...SITE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
   return (
     <Pin len={LEN} steps={N} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
       {/* В упрощённом движении стоит один кадр: лиана в цвету и с плодами премы. */}

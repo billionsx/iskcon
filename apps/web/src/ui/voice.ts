@@ -27,6 +27,9 @@ export const SCRIPTURE_VOICE: CSSProperties = {
   hyphens: "auto",
 };
 
+/** Голос писания на mahabhava.com: прямое начертание, отличие даёт размер и строка источника (закон лендингов 7.5, 15.2; образец apple.com, цитата). */
+export const SITE_VOICE: CSSProperties = { ...SCRIPTURE_VOICE, fontStyle: "normal" };
+
 /** Тот же голос для PDF/печати, где CSS-переменные недоступны. */
 export const SCRIPTURE_VOICE_PRINT: CSSProperties = {
   fontFamily: "Georgia, 'Gentium Book Plus', 'Times New Roman', serif",
