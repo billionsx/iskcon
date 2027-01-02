@@ -1,0 +1,20 @@
+name: persona-media (просмотр снимков для страницы TOVP)
+on:
+  push:
+    branches: ['persona-media-tovp-view']
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow
+      - run: python view.py
+        env: { PYTHONUNBUFFERED: "1" }
+      - run: |
+          cd out && git init -q -b persona-media-tovp-out && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -q -m "Листы для просмотра"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" persona-media-tovp-out
