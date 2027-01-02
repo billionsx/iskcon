@@ -1,0 +1,13 @@
+name: Записи · снимки для обложек
+on:
+  push:
+    branches: [claude/zvuk-merki]
+    paths: [tools/audio/covers.py, .github/workflows/audio-covers.yml]
+permissions: { contents: write }
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python tools/audio/covers.py
+      - run: cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки для обложек [skip pdf]" && git push -qf "https://x-access-token:${{ github.token }}@github.com/billionsx/iskcon" HEAD:refs/heads/audio-covers
