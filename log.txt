@@ -1,0 +1,13 @@
+  окно place-puri: 300…880 из 1180
+
+══ /ru/srila-prabhupada 820 · экранов 19.5 · находок 0 · 36 с
+  окно place-puri: 322…858 из 1180
+
+══ /ru/bhaktisiddhanta 820 · экранов 41.6 · находок 1 · 59 с
+  слово разорвано по дефису: 1
+    b-pl-pranama > P ×1 | āna- / dāyine
+  окно place-puri: 300…880 из 1180
+
+══ /ru/bhaktivinoda 820 · экранов 32.2 · находок 1 · 46 с
+  снимок крупнее своей чёткости: 1
+    /media/persona/bhaktivinoda/portrait-915.webp ×1 | pl-hero-pic > IMG 602 на экране, чёткий до 586
