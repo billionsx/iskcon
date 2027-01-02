@@ -14,6 +14,7 @@ import { core, forms, index, near, split } from "./words";
 import { HEADS } from "../persons/heads";
 import { SITE_ORDER, SITE_PAGES, DHAMA_PARTS, LEVELS, sayOf, DHAMA_SLUGS } from "../pages";
 import { ETERNAL, ETERNAL_RU, REFS, SOULS } from "../chrono/data";
+import { lite } from "../lite";
 import { thumbFor } from "../../personaGallery";
 import { captionFact, compileCatalogue, code } from "../archive/photos/catalogue";
 
@@ -406,6 +407,29 @@ const latin = (t: string) => t.replace(/Дж/g, "J").replace(/дж/g, "j").repla
 for (const n of nodes.values()) if (n.kind === "person" && /[А-Яа-яЁё]/.test(n.en)) n.en = latin(n.en);
 for (const n of nodes.values()) if (["person", "place", "work", "book", "group", "song", "audio"].includes(n.kind)) { if (n.lineRu) n.lineRu = named(n.lineRu); if (n.lineEn) n.lineEn = namedEn(n.lineEn); }
 return { nodes, edges, alias: new Map([...alias.keys()].map((k) => [k, real(k)] as [string, string]).filter(([a, b]) => a !== b && nodes.has(b))), lost: [...lost].sort((a, b) => b[1] - a[1]), merged, counts: { inDhama, life: lifeN, photos: photoN, records: recN } };
+}
+
+/** Лента Махабхава Дхамы, гости и снимки @mahabhava: видео, записи и фотографии, которые уже стоят на главной. Список живёт в блоках главной: сборка берёт живые, без сети берёт запасной снимок seo/blocks.json. */
+export function siteMedia(g: Graph, web: string, live?: { kind: string; text: string | null }[]): number {
+  const say = JSON.parse(readFileSync(path(web, "src/dhama/en.json"), "utf8")) as Record<string, string>, blocks = live ?? (JSON.parse(readFileSync(path(web, "src/seo/blocks.json"), "utf8")).blocks as { kind: string; text: string | null }[]);
+  const M = "январ феврал март апрел ма[йя] июн июл август сентябр октябр ноябр декабр".split(" ").map((x) => new RegExp(`^${x}`, "i")), ME = "January February March April May June July August September October November December".split(" ");
+  const day = (t: string) => { const m = /(?:(\d{1,2})\s+)?([а-яё]+)\s+(20\d\d)/i.exec(t), n = m ? M.findIndex((x) => x.test(m[2])) : -1; return n < 0 ? undefined : { iso: `${m![3]}-${String(n + 1).padStart(2, "0")}${m![1] ? "-" + m![1].padStart(2, "0") : ""}`, en: m![1] ? `${ME[n]} ${+m![1]}, ${m![3]}` : `${ME[n]} ${m![3]}` }; };
+  /* Кто назван в подписи: все слова имени из состава Дхамы стоят в тексте. По лицам никого не узнаём. */
+  const who = [...g.nodes.values()].filter((n) => n.kind === "person" && (n.dhama || n.type !== "disciple")).map((n) => ({ k: n.key, w: core(n.ru).split(" ").filter(Boolean), d: n.dhama ? 1 : 0 })).filter((x) => x.w.length > 1).sort((a, b) => b.d - a.d || b.w.length - a.w.length);
+  const named = (t: string) => { const have = new Set((t.toLowerCase().replace(/ё/g, "е").match(/[\p{L}\p{M}]+/gu) ?? []).flatMap((w) => forms(w))), out: string[] = []; const used = new Set<string>(); for (const p of who) if (p.w.every((w) => have.has(w)) && !used.has(p.w.join(" "))) { used.add(p.w.join(" ")); out.push(p.k); } return out.slice(0, 6); };
+  let n = 0; const DH = "Махабхава Дхама", DE = "Mahābhāva Dhāma";
+  for (const b of blocks) if (["guests", "chronicle", "instagram"].includes(b.kind)) {
+    let list: { who: string; when?: string; items: { kind: string; src: string; poster?: string; cap?: string; when?: string; who?: string }[] }[]; try { list = JSON.parse(b.text || "[]"); } catch { continue; }
+    for (const v of list) for (const x of v.items) {
+      if (!/^\/media\/[\w/.-]+$/.test(x.src)) continue; const kind: Kind = x.kind === "video" ? "video" : x.kind === "audio" ? "audio" : "photo", key = `${kind}:md-${x.src.split("/").pop()!.replace(/\.\w+$/, "")}`; if (g.nodes.has(key)) continue;
+      const cap = x.cap && !/алтар/i.test(x.cap) ? x.cap.replace(/\s+/g, " ").trim() : "", guest = b.kind === "guests" ? v.who : "", when = x.when || (b.kind === "instagram" ? "" : v.when || v.who), d = when ? day(when) : undefined, pic = kind === "photo" ? x.src : x.poster;
+      const ru = cap || guest || DH, en = (cap && say[x.cap!]) || (!cap && guest && say[guest]) || (cap ? "" : DE);
+      g.nodes.set(key, { key, kind, type: "dhama", ru: ru.length > 150 ? ru.slice(0, ru.lastIndexOf(" ", 148)) + "…" : ru, en: en ? (en.length > 150 ? en.slice(0, en.lastIndexOf(" ", 148)) + "…" : en) : ru, lineRu: [cap && guest ? guest : "", ru === DH || guest ? "" : DH, guest && !cap ? DH : "", when && when !== ru ? when.replace(/^[А-ЯЁ]/, (c) => c.toLowerCase()) : ""].filter(Boolean).join(", ") || undefined, lineEn: [en === DE ? "" : DE, d?.en].filter(Boolean).join(", ") || undefined, date: d?.iso, img: pic ? lite(pic) : undefined, file: x.src, rank: b.kind === "guests" ? 40 : 30, names: ["mahabhava", "лента", "даршан"], src: `blocks/${b.kind}` });
+      const tie = (rel: Rel, to: string) => { if (g.nodes.has(to)) g.edges.set(`${key}|${rel}|${to}`, { from: key, rel, to, src: `blocks/${b.kind}`, sure: "primary" }); };
+      tie("part-of", "page:home"); for (const k of named(`${guest} ${x.cap ?? ""}`)) tie(kind === "photo" ? "shown" : "about", k); n++;
+    }
+  }
+  return n;
 }
 
 /** Слова частей презентации. Их страницы собирает браузер, поэтому текст берётся из уже готовой разметки без скриптов (tools/seo/text.cjs → dist/seo): одна сцена под своим заголовком, один текст. */

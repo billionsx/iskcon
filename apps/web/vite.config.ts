@@ -10,7 +10,7 @@ import { build as buildBook } from "./src/dhama/book/build";
 import { build as buildDisciples } from "./src/dhama/disciples/build";
 import { build as buildSearch } from "./src/dhama/find/build";
 import { pack as packGraph } from "./src/dhama/graph/pack";
-import { collect as collectGraph, siteTexts, type Graph } from "./src/dhama/graph/sources";
+import { collect as collectGraph, siteMedia, siteTexts, type Graph } from "./src/dhama/graph/sources";
 import { build as buildPhotos } from "./src/dhama/archive/photos/build";
 import { build as buildChrono } from "./src/dhama/chrono/build";
 
@@ -92,7 +92,9 @@ function photos(): Plugin {
 /** Связи и поиск (src/dhama/graph, src/dhama/find): сводка всего сайта, её указатель для воркера и страница поиска. */
 function search(): Plugin {
   const web = process.cwd(); let g: Graph;
-  return { name: "search", apply: "build", buildStart() { g = collectGraph(web); }, closeBundle() { const dist = resolve(web, "dist"); siteTexts(g, resolve(dist, "seo")); console.log(packGraph(g, dist).join("\n")); buildSearch(resolve(web, "src/dhama/find"), dist, g); } };
+  return { name: "search", apply: "build", buildStart() { g = collectGraph(web); }, async closeBundle() { const dist = resolve(web, "dist"); siteTexts(g, resolve(dist, "seo"));
+    /* лента, гости и снимки @mahabhava: живые блоки главной; сайт не ответил — запасной снимок seo/blocks.json */
+    const live = await fetch("https://mahabhava.com/api/content/detail?slug=-mahabhava", { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(8000) }).then((r) => r.json() as Promise<{ blocks?: { kind: string; text: string | null }[] }>).catch(() => null); siteMedia(g, web, live?.blocks?.some((b) => b.kind === "chronicle") ? live.blocks : undefined); console.log(packGraph(g, dist).join("\n")); buildSearch(resolve(web, "src/dhama/find"), dist, g); } };
 }
 
 /** Хронология Парампары (src/dhama/chrono): готовая страница на 14 вариантах языков. */

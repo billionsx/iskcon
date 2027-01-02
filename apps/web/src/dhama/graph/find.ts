@@ -12,7 +12,7 @@ import { core as coreName, forms, near, terms, type Term } from "./words";
 export type L = "en" | "ru";
 /** Откуда берутся файлы указателя: в воркере сборка сайта, в проверке папка. */
 export type Load = (file: string) => Promise<ArrayBuffer | null>;
-interface Row { id: number; key: string; kind: Kind; type?: string; ru: string; en: string; lineRu?: string; lineEn?: string; href?: string; img?: string; date?: string; to?: string; lat?: number; lng?: number; flags: number; sure?: string; /** Другие имена без титулов. */ names?: string[] }
+interface Row { id: number; key: string; kind: Kind; type?: string; ru: string; en: string; lineRu?: string; lineEn?: string; href?: string; img?: string; date?: string; to?: string; lat?: number; lng?: number; flags: number; sure?: string; /** Другие имена без титулов. */ names?: string[]; file?: string }
 type Mark = [number, number];
 export interface Hit { k: string; kind: Kind; type?: string; t: string; s?: string; x?: string; tm?: Mark[]; xm?: Mark[]; sm?: Mark[]; href?: string; img?: string; d?: string; dhama?: 1; note?: string }
 
@@ -42,7 +42,7 @@ export class Index {
   }
   async rows(ids: number[]): Promise<Map<number, Row>> {
     const c = await this.base(), need = [...new Set(ids.map((i) => Math.floor(i / CHUNK)))], got = new Map(await Promise.all(need.map(async (k) => [k, await this.json<any[][]>(`n/${k}.json`)] as const))), out = new Map<number, Row>();
-    for (const id of ids) { const r = got.get(Math.floor(id / CHUNK))?.[id % CHUNK]; if (r) out.set(id, { id, key: r[0], kind: c.kinds[c.kind[id]] as Kind, type: r[1] || undefined, ru: r[2], en: r[3] || r[2], lineRu: r[4] || undefined, lineEn: r[5] || undefined, href: r[6] || undefined, img: r[7] || undefined, date: r[8] || undefined, to: r[9] || undefined, lat: r[10] || undefined, lng: r[11] || undefined, flags: r[12], sure: r[13] || undefined, names: r[14] ? r[14].split("|") : undefined }); }
+    for (const id of ids) { const r = got.get(Math.floor(id / CHUNK))?.[id % CHUNK]; if (r) out.set(id, { id, key: r[0], kind: c.kinds[c.kind[id]] as Kind, type: r[1] || undefined, ru: r[2], en: r[3] || r[2], lineRu: r[4] || undefined, lineEn: r[5] || undefined, href: r[6] || undefined, img: r[7] || undefined, date: r[8] || undefined, to: r[9] || undefined, lat: r[10] || undefined, lng: r[11] || undefined, flags: r[12], sure: r[13] || undefined, names: r[14] ? r[14].split("|") : undefined, file: r[15] || undefined }); }
     return out;
   }
   async text(ids: number[], l: L): Promise<Map<number, string>> {
@@ -108,8 +108,8 @@ export async function find(x: Index, a: Ask) {
   const tabs: Partial<Record<Tab, number>> = {}; for (const i of f.ids) { const t = tabOf[c.kind[i]]; tabs[t] = (tabs[t] ?? 0) + 1; } const total = f.ids.length; if (!total) return { ...empty, tabs };
 
   const pool = a.tab ? f.ids.filter((i) => tabOf[c.kind[i]] === a.tab) : f.ids, s = f.score; for (const i of pool) s[i] += c.rank[i] * 0.07;
-  const byDate = a.sort === "date" || (!list.length && (a.tab === "event" || a.tab === "photo")), day = (i: number) => c.date[i] || 99999999, cmp = byDate ? (i: number, j: number) => day(i) - day(j) || c.rank[j] - c.rank[i] || i - j : (i: number, j: number) => s[j] - s[i] || i - j;
-  const top = (ids: number[], k: number) => (ids.length > 4000 && !byDate && !skip ? best(ids, s, Math.max(k, 400)) : ids).sort(cmp).slice(0, k);
+  const byDate = a.sort === "date" || (!list.length && (a.tab === "event" || a.tab === "photo")), day = (i: number) => c.date[i] || 99999999, late = !list.length && a.tab === "video", cmp = late ? (i: number, j: number) => c.date[j] - c.date[i] || c.rank[j] - c.rank[i] || i - j : byDate ? (i: number, j: number) => day(i) - day(j) || c.rank[j] - c.rank[i] || i - j : (i: number, j: number) => s[j] - s[i] || i - j;
+  const top = (ids: number[], k: number) => (ids.length > 4000 && !byDate && !late && !skip ? best(ids, s, Math.max(k, 400)) : ids).sort(cmp).slice(0, k);
   let ids: number[]; const SEE = 24, groups = new Map<Tab, number[]>();
   if (a.tab) ids = top(pool.slice(), skip + Math.max(n, 60)).slice(skip); else { for (const i of pool) { const t = tabOf[c.kind[i]]; (groups.get(t) ?? groups.set(t, []).get(t)!).push(i); } for (const [t, v] of groups) groups.set(t, top(v, SEE)); ids = [...groups.values()].flat(); }
   const rows = await x.rows(ids);
@@ -148,7 +148,7 @@ async function mend(x: Index, list: Term[]): Promise<Term[] | null> {
 
 /* ── окно связей ── */
 /** Связи, которые в окне называются видом того, кто на другом конце: «Фотографии», «События». */
-const BY_KIND = new Set<Rel>(["at", "shown", "who", "about", "made-by", "within", "was-at", "see", "near"]);
+const BY_KIND = new Set<Rel>(["at", "shown", "who", "about", "made-by", "within", "was-at", "see", "near", "part-of"]);
 export async function card(x: Index, key: string, l: L) {
   const id = await x.id(key); if (id < 0) return null; const c = await x.base(), r = (await x.rows([id])).get(id)!, place = r.kind === "place", order = Object.keys(RELS), i = l === "ru" ? 1 : 0;
   interface G { how: Set<string>; rel: string; kind: Kind; t: string; n: number; tab?: Tab; ids: number[]; w: number; seen: Set<number> } const groups = new Map<string, G>(), note = new Map<number, string>();
@@ -166,7 +166,7 @@ export async function card(x: Index, key: string, l: L) {
     if (c.date[id] % 100) { const ev = c.kinds.indexOf("event"), d: number[] = []; for (let o = 0; o < c.n; o++) if (c.date[o] === c.date[id] && (c.kind[o] === ev || c.kind[o] === ph)) d.push(o); extra(d, "same-day", RELS["same-day"].out[i], "event"); }
   }
   const rows = await x.rows(out.flatMap((g) => g.ids)), text = (await x.text([id], l)).get(id);
-  return { ...hit(r, l), ...(r.to ? { to: r.to } : {}), ...(r.lat ? { lat: r.lat, lng: r.lng } : {}), ...(text ? { text: text.slice(0, 2400) } : {}), kindName: KINDS[r.kind].one[i], groups: out.map(({ rel, kind, t, n, tab, ids, how }) => ({ rel, kind, t, n, ...(tab ? { tab, how: [...how].join(",") + (BY_KIND.has(rel as Rel) ? `~${kind}` : "") } : {}), hits: ids.map((o) => ({ ...hit(rows.get(o)!, l), ...(note.has(o) ? { note: note.get(o)! } : {}) })) })) };
+  return { ...hit(r, l), ...(r.file ? { file: r.file } : {}), ...(r.to ? { to: r.to } : {}), ...(r.lat ? { lat: r.lat, lng: r.lng } : {}), ...(text ? { text: text.slice(0, 2400) } : {}), kindName: KINDS[r.kind].one[i], groups: out.map(({ rel, kind, t, n, tab, ids, how }) => ({ rel, kind, t, n, ...(tab ? { tab, how: [...how].join(",") + (BY_KIND.has(rel as Rel) ? `~${kind}` : "") } : {}), hits: ids.map((o) => ({ ...hit(rows.get(o)!, l), ...(note.has(o) ? { note: note.get(o)! } : {}) })) })) };
 }
 
 /** События дня во все годы: для календаря и для окна «В этот день». */

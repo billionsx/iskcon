@@ -94,7 +94,7 @@ export type Sure = (typeof SURE)[number];
 
 /** Сущность сводки. */
 export interface Node {
-  key: string; kind: Kind; type?: string; ru: string; en: string; lineRu?: string; lineEn?: string; href?: string; /** Страница есть только на русском. */ ruOnly?: 1; img?: string;
+  key: string; kind: Kind; type?: string; /** Сам файл: фильм, запись или снимок в полную величину. Открывается в окне. */ file?: string; ru: string; en: string; lineRu?: string; lineEn?: string; href?: string; /** Страница есть только на русском. */ ruOnly?: 1; img?: string;
   date?: string; to?: string; place?: string; lat?: number; lng?: number; rank: number; dhama?: 1; names?: string[]; textRu?: string; textEn?: string; src: string; sure?: Sure;
 }
 export interface Edge { from: string; rel: Rel; to: string; note?: string; src: string; sure?: Sure }
