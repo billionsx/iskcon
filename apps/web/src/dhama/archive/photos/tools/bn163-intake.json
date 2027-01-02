@@ -1,0 +1,2771 @@
+{
+  "schema": 1,
+  "sourceCatalogue": "bbt-bn-portfolio-metadata.json",
+  "total": 163,
+  "series": 25,
+  "identityScope": "source card filename, not physical file or historical caption",
+  "rights": "unverified",
+  "candidateGroups": [
+    {
+      "series": "172",
+      "count": 8,
+      "records": [
+        {
+          "code": "BN172-001",
+          "id": "SP-BN 172/001",
+          "node": 28630,
+          "source": "https://images.bbtmedia.com/node/28630",
+          "reportedMaster": {
+            "width": 3922,
+            "height": 5695,
+            "size": "21.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN172-002",
+          "id": "SP-BN 172/002",
+          "node": 28631,
+          "source": "https://images.bbtmedia.com/node/28631",
+          "reportedMaster": {
+            "width": 4443,
+            "height": 5368,
+            "size": "22.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN172-003",
+          "id": "SP-BN 172/003",
+          "node": 28632,
+          "source": "https://images.bbtmedia.com/node/28632",
+          "reportedMaster": {
+            "width": 4086,
+            "height": 5856,
+            "size": "22.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN172-004",
+          "id": "SP-BN 172/004",
+          "node": 28633,
+          "source": "https://images.bbtmedia.com/node/28633",
+          "reportedMaster": {
+            "width": 3948,
+            "height": 5820,
+            "size": "21.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN172-005",
+          "id": "SP-BN 172/005",
+          "node": 28634,
+          "source": "https://images.bbtmedia.com/node/28634",
+          "reportedMaster": {
+            "width": 5819,
+            "height": 3908,
+            "size": "21.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN172-006",
+          "id": "SP-BN 172/006",
+          "node": 28635,
+          "source": "https://images.bbtmedia.com/node/28635",
+          "reportedMaster": {
+            "width": 3932,
+            "height": 5816,
+            "size": "21.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN172-007",
+          "id": "SP-BN 172/007",
+          "node": 28636,
+          "source": "https://images.bbtmedia.com/node/28636",
+          "reportedMaster": {
+            "width": 3912,
+            "height": 5741,
+            "size": "21.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN172-008",
+          "id": "SP-BN 172/008",
+          "node": 28637,
+          "source": "https://images.bbtmedia.com/node/28637",
+          "reportedMaster": {
+            "width": 5759,
+            "height": 3936,
+            "size": "21.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "173",
+      "count": 12,
+      "records": [
+        {
+          "code": "BN173-001",
+          "id": "SP-BN 173/001",
+          "node": 28638,
+          "source": "https://images.bbtmedia.com/node/28638",
+          "reportedMaster": {
+            "width": 5719,
+            "height": 3906,
+            "size": "21.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-002",
+          "id": "SP-BN 173/002",
+          "node": 28639,
+          "source": "https://images.bbtmedia.com/node/28639",
+          "reportedMaster": {
+            "width": 4226,
+            "height": 6220,
+            "size": "25.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-003",
+          "id": "SP-BN 173/003",
+          "node": 28640,
+          "source": "https://images.bbtmedia.com/node/28640",
+          "reportedMaster": {
+            "width": 4298,
+            "height": 6304,
+            "size": "25.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-004",
+          "id": "SP-BN 173/004",
+          "node": 28641,
+          "source": "https://images.bbtmedia.com/node/28641",
+          "reportedMaster": {
+            "width": 4332,
+            "height": 6082,
+            "size": "25.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-005",
+          "id": "SP-BN 173/005",
+          "node": 28642,
+          "source": "https://images.bbtmedia.com/node/28642",
+          "reportedMaster": {
+            "width": 4221,
+            "height": 6177,
+            "size": "24.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-006",
+          "id": "SP-BN 173/006",
+          "node": 28643,
+          "source": "https://images.bbtmedia.com/node/28643",
+          "reportedMaster": {
+            "width": 6227,
+            "height": 4185,
+            "size": "24.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-007",
+          "id": "SP-BN 173/007",
+          "node": 28644,
+          "source": "https://images.bbtmedia.com/node/28644",
+          "reportedMaster": {
+            "width": 6096,
+            "height": 4167,
+            "size": "24.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-008",
+          "id": "SP-BN 173/008",
+          "node": 28645,
+          "source": "https://images.bbtmedia.com/node/28645",
+          "reportedMaster": {
+            "width": 6041,
+            "height": 4194,
+            "size": "24.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-009",
+          "id": "SP-BN 173/009",
+          "node": 28646,
+          "source": "https://images.bbtmedia.com/node/28646",
+          "reportedMaster": {
+            "width": 6103,
+            "height": 4191,
+            "size": "24.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-010",
+          "id": "SP-BN 173/010",
+          "node": 28647,
+          "source": "https://images.bbtmedia.com/node/28647",
+          "reportedMaster": {
+            "width": 6105,
+            "height": 4181,
+            "size": "24.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-011",
+          "id": "SP-BN 173/011",
+          "node": 28648,
+          "source": "https://images.bbtmedia.com/node/28648",
+          "reportedMaster": {
+            "width": 4205,
+            "height": 6140,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN173-012",
+          "id": "SP-BN 173/012",
+          "node": 28649,
+          "source": "https://images.bbtmedia.com/node/28649",
+          "reportedMaster": {
+            "width": 6164,
+            "height": 4187,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "174",
+      "count": 10,
+      "records": [
+        {
+          "code": "BN174-001",
+          "id": "SP-BN 174/001",
+          "node": 28674,
+          "source": "https://images.bbtmedia.com/node/28674",
+          "reportedMaster": {
+            "width": 6113,
+            "height": 4155,
+            "size": "24.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN174-002",
+          "id": "SP-BN 174/002",
+          "node": 28675,
+          "source": "https://images.bbtmedia.com/node/28675",
+          "reportedMaster": {
+            "width": 4172,
+            "height": 6067,
+            "size": "24.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN174-003",
+          "id": "SP-BN 174/003",
+          "node": 28676,
+          "source": "https://images.bbtmedia.com/node/28676",
+          "reportedMaster": {
+            "width": 4159,
+            "height": 6046,
+            "size": "24.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN174-004",
+          "id": "SP-BN 174/004",
+          "node": 28677,
+          "source": "https://images.bbtmedia.com/node/28677",
+          "reportedMaster": {
+            "width": 6111,
+            "height": 4147,
+            "size": "24.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN174-005",
+          "id": "SP-BN 174/005",
+          "node": 28678,
+          "source": "https://images.bbtmedia.com/node/28678",
+          "reportedMaster": {
+            "width": 4166,
+            "height": 6086,
+            "size": "24.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN174-006",
+          "id": "SP-BN 174/006",
+          "node": 28679,
+          "source": "https://images.bbtmedia.com/node/28679",
+          "reportedMaster": {
+            "width": 4160,
+            "height": 6170,
+            "size": "24.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN174-007",
+          "id": "SP-BN 174/007",
+          "node": 28680,
+          "source": "https://images.bbtmedia.com/node/28680",
+          "reportedMaster": {
+            "width": 4226,
+            "height": 5968,
+            "size": "24.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN174-008",
+          "id": "SP-BN 174/008",
+          "node": 28681,
+          "source": "https://images.bbtmedia.com/node/28681",
+          "reportedMaster": {
+            "width": 6075,
+            "height": 4194,
+            "size": "24.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN174-009",
+          "id": "SP-BN 174/009",
+          "node": 28682,
+          "source": "https://images.bbtmedia.com/node/28682",
+          "reportedMaster": {
+            "width": 4130,
+            "height": 6102,
+            "size": "24.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN174-010",
+          "id": "SP-BN 174/010",
+          "node": 28650,
+          "source": "https://images.bbtmedia.com/node/28650",
+          "reportedMaster": {
+            "width": 6112,
+            "height": 4192,
+            "size": "24.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "175",
+      "count": 8,
+      "records": [
+        {
+          "code": "BN175-001",
+          "id": "SP-BN 175/001",
+          "node": 28683,
+          "source": "https://images.bbtmedia.com/node/28683",
+          "reportedMaster": {
+            "width": 4162,
+            "height": 6040,
+            "size": "24.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN175-002",
+          "id": "SP-BN 175/002",
+          "node": 28684,
+          "source": "https://images.bbtmedia.com/node/28684",
+          "reportedMaster": {
+            "width": 4144,
+            "height": 6160,
+            "size": "24.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN175-003",
+          "id": "SP-BN 175/003",
+          "node": 28685,
+          "source": "https://images.bbtmedia.com/node/28685",
+          "reportedMaster": {
+            "width": 4169,
+            "height": 6092,
+            "size": "24.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN175-004",
+          "id": "SP-BN 175/004",
+          "node": 28686,
+          "source": "https://images.bbtmedia.com/node/28686",
+          "reportedMaster": {
+            "width": 5965,
+            "height": 4194,
+            "size": "23.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN175-005",
+          "id": "SP-BN 175/005",
+          "node": 28687,
+          "source": "https://images.bbtmedia.com/node/28687",
+          "reportedMaster": {
+            "width": 6096,
+            "height": 4173,
+            "size": "24.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN175-006",
+          "id": "SP-BN 175/006",
+          "node": 28651,
+          "source": "https://images.bbtmedia.com/node/28651",
+          "reportedMaster": {
+            "width": 4175,
+            "height": 5989,
+            "size": "23.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN175-007",
+          "id": "SP-BN 175/007",
+          "node": 28652,
+          "source": "https://images.bbtmedia.com/node/28652",
+          "reportedMaster": {
+            "width": 6050,
+            "height": 4148,
+            "size": "23.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN175-008",
+          "id": "SP-BN 175/008",
+          "node": 28653,
+          "source": "https://images.bbtmedia.com/node/28653",
+          "reportedMaster": {
+            "width": 4158,
+            "height": 6036,
+            "size": "23.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "176",
+      "count": 7,
+      "records": [
+        {
+          "code": "BN176-001",
+          "id": "SP-BN 176/001",
+          "node": 28654,
+          "source": "https://images.bbtmedia.com/node/28654",
+          "reportedMaster": {
+            "width": 4185,
+            "height": 5870,
+            "size": "23.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN176-002",
+          "id": "SP-BN 176/002",
+          "node": 28655,
+          "source": "https://images.bbtmedia.com/node/28655",
+          "reportedMaster": {
+            "width": 6126,
+            "height": 4182,
+            "size": "24.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN176-003",
+          "id": "SP-BN 176/003",
+          "node": 28656,
+          "source": "https://images.bbtmedia.com/node/28656",
+          "reportedMaster": {
+            "width": 6234,
+            "height": 4234,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN176-004",
+          "id": "SP-BN 176/004",
+          "node": 28657,
+          "source": "https://images.bbtmedia.com/node/28657",
+          "reportedMaster": {
+            "width": 4232,
+            "height": 6236,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN176-005",
+          "id": "SP-BN 176/005",
+          "node": 28658,
+          "source": "https://images.bbtmedia.com/node/28658",
+          "reportedMaster": {
+            "width": 4229,
+            "height": 6276,
+            "size": "25.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN176-006",
+          "id": "SP-BN 176/006",
+          "node": 28659,
+          "source": "https://images.bbtmedia.com/node/28659",
+          "reportedMaster": {
+            "width": 4220,
+            "height": 6104,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN176-007",
+          "id": "SP-BN 176/007",
+          "node": 28660,
+          "source": "https://images.bbtmedia.com/node/28660",
+          "reportedMaster": {
+            "width": 4221,
+            "height": 6196,
+            "size": "24.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "178",
+      "count": 5,
+      "records": [
+        {
+          "code": "BN178-001",
+          "id": "SP-BN 178/001",
+          "node": 28661,
+          "source": "https://images.bbtmedia.com/node/28661",
+          "reportedMaster": {
+            "width": 4226,
+            "height": 6214,
+            "size": "25.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN178-002",
+          "id": "SP-BN 178/002",
+          "node": 28662,
+          "source": "https://images.bbtmedia.com/node/28662",
+          "reportedMaster": {
+            "width": 4245,
+            "height": 6086,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN178-003",
+          "id": "SP-BN 178/003",
+          "node": 28663,
+          "source": "https://images.bbtmedia.com/node/28663",
+          "reportedMaster": {
+            "width": 4222,
+            "height": 6056,
+            "size": "24.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN178-004",
+          "id": "SP-BN 178/004",
+          "node": 28664,
+          "source": "https://images.bbtmedia.com/node/28664",
+          "reportedMaster": {
+            "width": 6214,
+            "height": 4177,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN178-005",
+          "id": "SP-BN 178/005",
+          "node": 28665,
+          "source": "https://images.bbtmedia.com/node/28665",
+          "reportedMaster": {
+            "width": 6154,
+            "height": 4197,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "179",
+      "count": 8,
+      "records": [
+        {
+          "code": "BN179-001",
+          "id": "SP-BN 179/001",
+          "node": 28666,
+          "source": "https://images.bbtmedia.com/node/28666",
+          "reportedMaster": {
+            "width": 4214,
+            "height": 6086,
+            "size": "24.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN179-002",
+          "id": "SP-BN 179/002",
+          "node": 28667,
+          "source": "https://images.bbtmedia.com/node/28667",
+          "reportedMaster": {
+            "width": 4212,
+            "height": 5964,
+            "size": "24.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN179-003",
+          "id": "SP-BN 179/003",
+          "node": 28668,
+          "source": "https://images.bbtmedia.com/node/28668",
+          "reportedMaster": {
+            "width": 4224,
+            "height": 6258,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN179-004",
+          "id": "SP-BN 179/004",
+          "node": 28669,
+          "source": "https://images.bbtmedia.com/node/28669",
+          "reportedMaster": {
+            "width": 4200,
+            "height": 6178,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN179-005",
+          "id": "SP-BN 179/005",
+          "node": 28670,
+          "source": "https://images.bbtmedia.com/node/28670",
+          "reportedMaster": {
+            "width": 4256,
+            "height": 6178,
+            "size": "25.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN179-006",
+          "id": "SP-BN 179/006",
+          "node": 28671,
+          "source": "https://images.bbtmedia.com/node/28671",
+          "reportedMaster": {
+            "width": 4205,
+            "height": 6177,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN179-007",
+          "id": "SP-BN 179/007",
+          "node": 28672,
+          "source": "https://images.bbtmedia.com/node/28672",
+          "reportedMaster": {
+            "width": 4228,
+            "height": 6088,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN179-008",
+          "id": "SP-BN 179/008",
+          "node": 28673,
+          "source": "https://images.bbtmedia.com/node/28673",
+          "reportedMaster": {
+            "width": 4190,
+            "height": 6198,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "180",
+      "count": 9,
+      "records": [
+        {
+          "code": "BN180-001",
+          "id": "SP-BN 180/001",
+          "node": 28688,
+          "source": "https://images.bbtmedia.com/node/28688",
+          "reportedMaster": {
+            "width": 4210,
+            "height": 6160,
+            "size": "24.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN180-002",
+          "id": "SP-BN 180/002",
+          "node": 28689,
+          "source": "https://images.bbtmedia.com/node/28689",
+          "reportedMaster": {
+            "width": 4225,
+            "height": 6153,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN180-003",
+          "id": "SP-BN 180/003",
+          "node": 28690,
+          "source": "https://images.bbtmedia.com/node/28690",
+          "reportedMaster": {
+            "width": 4197,
+            "height": 6137,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN180-004",
+          "id": "SP-BN 180/004",
+          "node": 28691,
+          "source": "https://images.bbtmedia.com/node/28691",
+          "reportedMaster": {
+            "width": 4239,
+            "height": 6087,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN180-005",
+          "id": "SP-BN 180/005",
+          "node": 28692,
+          "source": "https://images.bbtmedia.com/node/28692",
+          "reportedMaster": {
+            "width": 6808,
+            "height": 4662,
+            "size": "30.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN180-006",
+          "id": "SP-BN 180/006",
+          "node": 28693,
+          "source": "https://images.bbtmedia.com/node/28693",
+          "reportedMaster": {
+            "width": 6460,
+            "height": 4324,
+            "size": "26.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN180-007",
+          "id": "SP-BN 180/007",
+          "node": 28694,
+          "source": "https://images.bbtmedia.com/node/28694",
+          "reportedMaster": {
+            "width": 6161,
+            "height": 4318,
+            "size": "25.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN180-008",
+          "id": "SP-BN 180/008",
+          "node": 28695,
+          "source": "https://images.bbtmedia.com/node/28695",
+          "reportedMaster": {
+            "width": 6089,
+            "height": 4335,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN180-009",
+          "id": "SP-BN 180/009",
+          "node": 28696,
+          "source": "https://images.bbtmedia.com/node/28696",
+          "reportedMaster": {
+            "width": 6146,
+            "height": 4401,
+            "size": "25.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "182",
+      "count": 5,
+      "records": [
+        {
+          "code": "BN182-001",
+          "id": "SP-BN 182/001",
+          "node": 28697,
+          "source": "https://images.bbtmedia.com/node/28697",
+          "reportedMaster": {
+            "width": 4236,
+            "height": 6120,
+            "size": "24.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN182-002",
+          "id": "SP-BN 182/002",
+          "node": 28698,
+          "source": "https://images.bbtmedia.com/node/28698",
+          "reportedMaster": {
+            "width": 6236,
+            "height": 4328,
+            "size": "25.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN182-003",
+          "id": "SP-BN 182/003",
+          "node": 28699,
+          "source": "https://images.bbtmedia.com/node/28699",
+          "reportedMaster": {
+            "width": 4258,
+            "height": 6160,
+            "size": "25.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN182-004",
+          "id": "SP-BN 182/004",
+          "node": 28700,
+          "source": "https://images.bbtmedia.com/node/28700",
+          "reportedMaster": {
+            "width": 6637,
+            "height": 4435,
+            "size": "28.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN182-005",
+          "id": "SP-BN 182/005",
+          "node": 28701,
+          "source": "https://images.bbtmedia.com/node/28701",
+          "reportedMaster": {
+            "width": 4111,
+            "height": 6204,
+            "size": "24.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "184",
+      "count": 3,
+      "records": [
+        {
+          "code": "BN184-001",
+          "id": "SP-BN 184/001",
+          "node": 28702,
+          "source": "https://images.bbtmedia.com/node/28702",
+          "reportedMaster": {
+            "width": 6632,
+            "height": 4524,
+            "size": "28.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN184-002",
+          "id": "SP-BN 184/002",
+          "node": 28703,
+          "source": "https://images.bbtmedia.com/node/28703",
+          "reportedMaster": {
+            "width": 5426,
+            "height": 5120,
+            "size": "26.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN184-003",
+          "id": "SP-BN 184/003",
+          "node": 28704,
+          "source": "https://images.bbtmedia.com/node/28704",
+          "reportedMaster": {
+            "width": 6291,
+            "height": 4345,
+            "size": "26.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "185",
+      "count": 2,
+      "records": [
+        {
+          "code": "BN185-001",
+          "id": "SP-BN 185/001",
+          "node": 28705,
+          "source": "https://images.bbtmedia.com/node/28705",
+          "reportedMaster": {
+            "width": 6712,
+            "height": 4581,
+            "size": "29.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN185-002",
+          "id": "SP-BN 185/002",
+          "node": 28706,
+          "source": "https://images.bbtmedia.com/node/28706",
+          "reportedMaster": {
+            "width": 6246,
+            "height": 4223,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "186",
+      "count": 7,
+      "records": [
+        {
+          "code": "BN186-001",
+          "id": "SP-BN 186/001",
+          "node": 28707,
+          "source": "https://images.bbtmedia.com/node/28707",
+          "reportedMaster": {
+            "width": 4278,
+            "height": 6280,
+            "size": "25.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN186-002",
+          "id": "SP-BN 186/002",
+          "node": 28708,
+          "source": "https://images.bbtmedia.com/node/28708",
+          "reportedMaster": {
+            "width": 4273,
+            "height": 6290,
+            "size": "25.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN186-003",
+          "id": "SP-BN 186/003",
+          "node": 28709,
+          "source": "https://images.bbtmedia.com/node/28709",
+          "reportedMaster": {
+            "width": 6281,
+            "height": 4336,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN186-004",
+          "id": "SP-BN 186/004",
+          "node": 28710,
+          "source": "https://images.bbtmedia.com/node/28710",
+          "reportedMaster": {
+            "width": 4275,
+            "height": 6309,
+            "size": "25.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN186-005",
+          "id": "SP-BN 186/005",
+          "node": 28711,
+          "source": "https://images.bbtmedia.com/node/28711",
+          "reportedMaster": {
+            "width": 6385,
+            "height": 4363,
+            "size": "26.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN186-006",
+          "id": "SP-BN 186/006",
+          "node": 28712,
+          "source": "https://images.bbtmedia.com/node/28712",
+          "reportedMaster": {
+            "width": 6281,
+            "height": 4340,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN186-007",
+          "id": "SP-BN 186/007",
+          "node": 28713,
+          "source": "https://images.bbtmedia.com/node/28713",
+          "reportedMaster": {
+            "width": 6258,
+            "height": 4348,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "187",
+      "count": 8,
+      "records": [
+        {
+          "code": "BN187-001",
+          "id": "SP-BN 187/001",
+          "node": 28714,
+          "source": "https://images.bbtmedia.com/node/28714",
+          "reportedMaster": {
+            "width": 4244,
+            "height": 6128,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN187-002",
+          "id": "SP-BN 187/002",
+          "node": 28715,
+          "source": "https://images.bbtmedia.com/node/28715",
+          "reportedMaster": {
+            "width": 6172,
+            "height": 4174,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN187-003",
+          "id": "SP-BN 187/003",
+          "node": 28716,
+          "source": "https://images.bbtmedia.com/node/28716",
+          "reportedMaster": {
+            "width": 6150,
+            "height": 4174,
+            "size": "24.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN187-004",
+          "id": "SP-BN 187/004",
+          "node": 28717,
+          "source": "https://images.bbtmedia.com/node/28717",
+          "reportedMaster": {
+            "width": 6152,
+            "height": 4186,
+            "size": "24.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN187-005",
+          "id": "SP-BN 187/005",
+          "node": 28718,
+          "source": "https://images.bbtmedia.com/node/28718",
+          "reportedMaster": {
+            "width": 6362,
+            "height": 4352,
+            "size": "26.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN187-006",
+          "id": "SP-BN 187/006",
+          "node": 28719,
+          "source": "https://images.bbtmedia.com/node/28719",
+          "reportedMaster": {
+            "width": 6140,
+            "height": 4212,
+            "size": "24.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN187-007",
+          "id": "SP-BN 187/007",
+          "node": 28720,
+          "source": "https://images.bbtmedia.com/node/28720",
+          "reportedMaster": {
+            "width": 4364,
+            "height": 6044,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN187-008",
+          "id": "SP-BN 187/008",
+          "node": 28721,
+          "source": "https://images.bbtmedia.com/node/28721",
+          "reportedMaster": {
+            "width": 4284,
+            "height": 6106,
+            "size": "25.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "188",
+      "count": 12,
+      "records": [
+        {
+          "code": "BN188-001",
+          "id": "SP-BN 188/001",
+          "node": 28722,
+          "source": "https://images.bbtmedia.com/node/28722",
+          "reportedMaster": {
+            "width": 4266,
+            "height": 6226,
+            "size": "25.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-002",
+          "id": "SP-BN 188/002",
+          "node": 28723,
+          "source": "https://images.bbtmedia.com/node/28723",
+          "reportedMaster": {
+            "width": 6038,
+            "height": 4200,
+            "size": "24.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-003",
+          "id": "SP-BN 188/003",
+          "node": 28724,
+          "source": "https://images.bbtmedia.com/node/28724",
+          "reportedMaster": {
+            "width": 6168,
+            "height": 4228,
+            "size": "24.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-004",
+          "id": "SP-BN 188/004",
+          "node": 28725,
+          "source": "https://images.bbtmedia.com/node/28725",
+          "reportedMaster": {
+            "width": 6165,
+            "height": 4253,
+            "size": "25.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-005",
+          "id": "SP-BN 188/005",
+          "node": 28726,
+          "source": "https://images.bbtmedia.com/node/28726",
+          "reportedMaster": {
+            "width": 4239,
+            "height": 5901,
+            "size": "23.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-006",
+          "id": "SP-BN 188/006",
+          "node": 28727,
+          "source": "https://images.bbtmedia.com/node/28727",
+          "reportedMaster": {
+            "width": 4264,
+            "height": 6012,
+            "size": "24.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-007",
+          "id": "SP-BN 188/007",
+          "node": 28728,
+          "source": "https://images.bbtmedia.com/node/28728",
+          "reportedMaster": {
+            "width": 4221,
+            "height": 6197,
+            "size": "25.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-008",
+          "id": "SP-BN 188/008",
+          "node": 28729,
+          "source": "https://images.bbtmedia.com/node/28729",
+          "reportedMaster": {
+            "width": 4209,
+            "height": 6178,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-009",
+          "id": "SP-BN 188/009",
+          "node": 28730,
+          "source": "https://images.bbtmedia.com/node/28730",
+          "reportedMaster": {
+            "width": 6109,
+            "height": 4191,
+            "size": "24.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-010",
+          "id": "SP-BN 188/010",
+          "node": 28731,
+          "source": "https://images.bbtmedia.com/node/28731",
+          "reportedMaster": {
+            "width": 4205,
+            "height": 6052,
+            "size": "24.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-011",
+          "id": "SP-BN 188/011",
+          "node": 28732,
+          "source": "https://images.bbtmedia.com/node/28732",
+          "reportedMaster": {
+            "width": 6042,
+            "height": 4224,
+            "size": "24.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN188-012",
+          "id": "SP-BN 188/012",
+          "node": 28733,
+          "source": "https://images.bbtmedia.com/node/28733",
+          "reportedMaster": {
+            "width": 6055,
+            "height": 4231,
+            "size": "24.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "189",
+      "count": 4,
+      "records": [
+        {
+          "code": "BN189-001",
+          "id": "SP-BN 189/001",
+          "node": 28734,
+          "source": "https://images.bbtmedia.com/node/28734",
+          "reportedMaster": {
+            "width": 4224,
+            "height": 6080,
+            "size": "24.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN189-002",
+          "id": "SP-BN 189/002",
+          "node": 28735,
+          "source": "https://images.bbtmedia.com/node/28735",
+          "reportedMaster": {
+            "width": 6038,
+            "height": 4170,
+            "size": "24.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN189-003",
+          "id": "SP-BN 189/003",
+          "node": 28736,
+          "source": "https://images.bbtmedia.com/node/28736",
+          "reportedMaster": {
+            "width": 4154,
+            "height": 6072,
+            "size": "24.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN189-004",
+          "id": "SP-BN 189/004",
+          "node": 28737,
+          "source": "https://images.bbtmedia.com/node/28737",
+          "reportedMaster": {
+            "width": 4256,
+            "height": 6116,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "190",
+      "count": 8,
+      "records": [
+        {
+          "code": "BN190-001",
+          "id": "SP-BN 190/001",
+          "node": 28738,
+          "source": "https://images.bbtmedia.com/node/28738",
+          "reportedMaster": {
+            "width": 4232,
+            "height": 6232,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN190-002",
+          "id": "SP-BN 190/002",
+          "node": 28739,
+          "source": "https://images.bbtmedia.com/node/28739",
+          "reportedMaster": {
+            "width": 4390,
+            "height": 6076,
+            "size": "25.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN190-003",
+          "id": "SP-BN 190/003",
+          "node": 28740,
+          "source": "https://images.bbtmedia.com/node/28740",
+          "reportedMaster": {
+            "width": 4350,
+            "height": 5990,
+            "size": "24.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN190-004",
+          "id": "SP-BN 190/004",
+          "node": 28741,
+          "source": "https://images.bbtmedia.com/node/28741",
+          "reportedMaster": {
+            "width": 4204,
+            "height": 6088,
+            "size": "24.40 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN190-005",
+          "id": "SP-BN 190/005",
+          "node": 28742,
+          "source": "https://images.bbtmedia.com/node/28742",
+          "reportedMaster": {
+            "width": 4382,
+            "height": 6132,
+            "size": "25.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN190-006",
+          "id": "SP-BN 190/006",
+          "node": 28743,
+          "source": "https://images.bbtmedia.com/node/28743",
+          "reportedMaster": {
+            "width": 5830,
+            "height": 4218,
+            "size": "23.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN190-007",
+          "id": "SP-BN 190/007",
+          "node": 28744,
+          "source": "https://images.bbtmedia.com/node/28744",
+          "reportedMaster": {
+            "width": 5993,
+            "height": 4544,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN190-008",
+          "id": "SP-BN 190/008",
+          "node": 28745,
+          "source": "https://images.bbtmedia.com/node/28745",
+          "reportedMaster": {
+            "width": 6194,
+            "height": 4290,
+            "size": "25.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "191",
+      "count": 14,
+      "records": [
+        {
+          "code": "BN191-001",
+          "id": "SP-BN 191/001",
+          "node": 28746,
+          "source": "https://images.bbtmedia.com/node/28746",
+          "reportedMaster": {
+            "width": 4278,
+            "height": 6202,
+            "size": "25.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-002",
+          "id": "SP-BN 191/002",
+          "node": 28747,
+          "source": "https://images.bbtmedia.com/node/28747",
+          "reportedMaster": {
+            "width": 4251,
+            "height": 6122,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-003",
+          "id": "SP-BN 191/003",
+          "node": 28748,
+          "source": "https://images.bbtmedia.com/node/28748",
+          "reportedMaster": {
+            "width": 4256,
+            "height": 6110,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-004",
+          "id": "SP-BN 191/004",
+          "node": 28749,
+          "source": "https://images.bbtmedia.com/node/28749",
+          "reportedMaster": {
+            "width": 4306,
+            "height": 6091,
+            "size": "25.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-005",
+          "id": "SP-BN 191/005",
+          "node": 28750,
+          "source": "https://images.bbtmedia.com/node/28750",
+          "reportedMaster": {
+            "width": 4342,
+            "height": 6088,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-006",
+          "id": "SP-BN 191/006",
+          "node": 28751,
+          "source": "https://images.bbtmedia.com/node/28751",
+          "reportedMaster": {
+            "width": 4610,
+            "height": 6130,
+            "size": "27.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-007",
+          "id": "SP-BN 191/007",
+          "node": 28752,
+          "source": "https://images.bbtmedia.com/node/28752",
+          "reportedMaster": {
+            "width": 4364,
+            "height": 6187,
+            "size": "25.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-008",
+          "id": "SP-BN 191/008",
+          "node": 28753,
+          "source": "https://images.bbtmedia.com/node/28753",
+          "reportedMaster": {
+            "width": 4302,
+            "height": 6119,
+            "size": "25.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-009",
+          "id": "SP-BN 191/009",
+          "node": 28754,
+          "source": "https://images.bbtmedia.com/node/28754",
+          "reportedMaster": {
+            "width": 4305,
+            "height": 6123,
+            "size": "25.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-010",
+          "id": "SP-BN 191/010",
+          "node": 28755,
+          "source": "https://images.bbtmedia.com/node/28755",
+          "reportedMaster": {
+            "width": 4323,
+            "height": 6140,
+            "size": "25.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-011",
+          "id": "SP-BN 191/011",
+          "node": 28756,
+          "source": "https://images.bbtmedia.com/node/28756",
+          "reportedMaster": {
+            "width": 4111,
+            "height": 6245,
+            "size": "24.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-012",
+          "id": "SP-BN 191/012",
+          "node": 28757,
+          "source": "https://images.bbtmedia.com/node/28757",
+          "reportedMaster": {
+            "width": 6281,
+            "height": 4146,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-013",
+          "id": "SP-BN 191/013",
+          "node": 28758,
+          "source": "https://images.bbtmedia.com/node/28758",
+          "reportedMaster": {
+            "width": 5710,
+            "height": 4433,
+            "size": "24.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN191-014",
+          "id": "SP-BN 191/014",
+          "node": 28759,
+          "source": "https://images.bbtmedia.com/node/28759",
+          "reportedMaster": {
+            "width": 4264,
+            "height": 6108,
+            "size": "24.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "192",
+      "count": 5,
+      "records": [
+        {
+          "code": "BN192-001",
+          "id": "SP-BN 192/001",
+          "node": 28760,
+          "source": "https://images.bbtmedia.com/node/28760",
+          "reportedMaster": {
+            "width": 4313,
+            "height": 6273,
+            "size": "25.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN192-002",
+          "id": "SP-BN 192/002",
+          "node": 28761,
+          "source": "https://images.bbtmedia.com/node/28761",
+          "reportedMaster": {
+            "width": 4316,
+            "height": 6318,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN192-003",
+          "id": "SP-BN 192/003",
+          "node": 28762,
+          "source": "https://images.bbtmedia.com/node/28762",
+          "reportedMaster": {
+            "width": 6305,
+            "height": 4357,
+            "size": "26.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN192-004",
+          "id": "SP-BN 192/004",
+          "node": 28763,
+          "source": "https://images.bbtmedia.com/node/28763",
+          "reportedMaster": {
+            "width": 6355,
+            "height": 4340,
+            "size": "26.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN192-005",
+          "id": "SP-BN 192/005",
+          "node": 28764,
+          "source": "https://images.bbtmedia.com/node/28764",
+          "reportedMaster": {
+            "width": 4340,
+            "height": 6338,
+            "size": "26.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "193",
+      "count": 8,
+      "records": [
+        {
+          "code": "BN193-001",
+          "id": "SP-BN 193/001",
+          "node": 28765,
+          "source": "https://images.bbtmedia.com/node/28765",
+          "reportedMaster": {
+            "width": 6392,
+            "height": 4294,
+            "size": "26.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN193-002",
+          "id": "SP-BN 193/002",
+          "node": 28766,
+          "source": "https://images.bbtmedia.com/node/28766",
+          "reportedMaster": {
+            "width": 4264,
+            "height": 6368,
+            "size": "25.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN193-003",
+          "id": "SP-BN 193/003",
+          "node": 28767,
+          "source": "https://images.bbtmedia.com/node/28767",
+          "reportedMaster": {
+            "width": 4328,
+            "height": 6300,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN193-004",
+          "id": "SP-BN 193/004",
+          "node": 28768,
+          "source": "https://images.bbtmedia.com/node/28768",
+          "reportedMaster": {
+            "width": 4397,
+            "height": 6201,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN193-005",
+          "id": "SP-BN 193/005",
+          "node": 28769,
+          "source": "https://images.bbtmedia.com/node/28769",
+          "reportedMaster": {
+            "width": 4306,
+            "height": 6323,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN193-006",
+          "id": "SP-BN 193/006",
+          "node": 28770,
+          "source": "https://images.bbtmedia.com/node/28770",
+          "reportedMaster": {
+            "width": 6386,
+            "height": 4376,
+            "size": "26.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN193-007",
+          "id": "SP-BN 193/007",
+          "node": 28771,
+          "source": "https://images.bbtmedia.com/node/28771",
+          "reportedMaster": {
+            "width": 4616,
+            "height": 5910,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN193-008",
+          "id": "SP-BN 193/008",
+          "node": 28772,
+          "source": "https://images.bbtmedia.com/node/28772",
+          "reportedMaster": {
+            "width": 4504,
+            "height": 6102,
+            "size": "26.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "194",
+      "count": 3,
+      "records": [
+        {
+          "code": "BN194-001",
+          "id": "SP-BN 194/001",
+          "node": 28773,
+          "source": "https://images.bbtmedia.com/node/28773",
+          "reportedMaster": {
+            "width": 6254,
+            "height": 4270,
+            "size": "25.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN194-002",
+          "id": "SP-BN 194/002",
+          "node": 28774,
+          "source": "https://images.bbtmedia.com/node/28774",
+          "reportedMaster": {
+            "width": 6301,
+            "height": 4305,
+            "size": "25.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN194-003",
+          "id": "SP-BN 194/003",
+          "node": 28775,
+          "source": "https://images.bbtmedia.com/node/28775",
+          "reportedMaster": {
+            "width": 6078,
+            "height": 4298,
+            "size": "24.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "195",
+      "count": 5,
+      "records": [
+        {
+          "code": "BN195-001",
+          "id": "SP-BN 195/001",
+          "node": 28776,
+          "source": "https://images.bbtmedia.com/node/28776",
+          "reportedMaster": {
+            "width": 6183,
+            "height": 4275,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN195-002",
+          "id": "SP-BN 195/002",
+          "node": 28777,
+          "source": "https://images.bbtmedia.com/node/28777",
+          "reportedMaster": {
+            "width": 6214,
+            "height": 4276,
+            "size": "25.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN195-003",
+          "id": "SP-BN 195/003",
+          "node": 28778,
+          "source": "https://images.bbtmedia.com/node/28778",
+          "reportedMaster": {
+            "width": 6233,
+            "height": 4239,
+            "size": "25.20 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN195-004",
+          "id": "SP-BN 195/004",
+          "node": 28779,
+          "source": "https://images.bbtmedia.com/node/28779",
+          "reportedMaster": {
+            "width": 6323,
+            "height": 4311,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN195-005",
+          "id": "SP-BN 195/005",
+          "node": 28780,
+          "source": "https://images.bbtmedia.com/node/28780",
+          "reportedMaster": {
+            "width": 6183,
+            "height": 4419,
+            "size": "26.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "197",
+      "count": 2,
+      "records": [
+        {
+          "code": "BN197-001",
+          "id": "SP-BN 197/001",
+          "node": 28781,
+          "source": "https://images.bbtmedia.com/node/28781",
+          "reportedMaster": {
+            "width": 4236,
+            "height": 6266,
+            "size": "25.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN197-002",
+          "id": "SP-BN 197/002",
+          "node": 28782,
+          "source": "https://images.bbtmedia.com/node/28782",
+          "reportedMaster": {
+            "width": 6302,
+            "height": 4273,
+            "size": "25.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "198",
+      "count": 1,
+      "records": [
+        {
+          "code": "BN198-001",
+          "id": "SP-BN 198/001",
+          "node": 28783,
+          "source": "https://images.bbtmedia.com/node/28783",
+          "reportedMaster": {
+            "width": 6280,
+            "height": 4249,
+            "size": "25.50 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "199",
+      "count": 3,
+      "records": [
+        {
+          "code": "BN199-001",
+          "id": "SP-BN 199/001",
+          "node": 28784,
+          "source": "https://images.bbtmedia.com/node/28784",
+          "reportedMaster": {
+            "width": 6328,
+            "height": 4364,
+            "size": "26.30 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN199-002",
+          "id": "SP-BN 199/002",
+          "node": 28785,
+          "source": "https://images.bbtmedia.com/node/28785",
+          "reportedMaster": {
+            "width": 4379,
+            "height": 6427,
+            "size": "26.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN199-003",
+          "id": "SP-BN 199/003",
+          "node": 28786,
+          "source": "https://images.bbtmedia.com/node/28786",
+          "reportedMaster": {
+            "width": 4543,
+            "height": 5993,
+            "size": "26.00 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    },
+    {
+      "series": "089",
+      "count": 6,
+      "records": [
+        {
+          "code": "BN089-001",
+          "id": "SP-BN 089/001",
+          "node": 28624,
+          "source": "https://images.bbtmedia.com/node/28624",
+          "reportedMaster": {
+            "width": 5780,
+            "height": 5766,
+            "size": "31.80 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN089-002",
+          "id": "SP-BN 089/002",
+          "node": 28625,
+          "source": "https://images.bbtmedia.com/node/28625",
+          "reportedMaster": {
+            "width": 5788,
+            "height": 5809,
+            "size": "32.10 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN089-003",
+          "id": "SP-BN 089/003",
+          "node": 28626,
+          "source": "https://images.bbtmedia.com/node/28626",
+          "reportedMaster": {
+            "width": 5870,
+            "height": 5871,
+            "size": "32.90 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN089-004",
+          "id": "SP-BN 089/004",
+          "node": 28627,
+          "source": "https://images.bbtmedia.com/node/28627",
+          "reportedMaster": {
+            "width": 5786,
+            "height": 5749,
+            "size": "31.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN089-005",
+          "id": "SP-BN 089/005",
+          "node": 28628,
+          "source": "https://images.bbtmedia.com/node/28628",
+          "reportedMaster": {
+            "width": 5758,
+            "height": 5780,
+            "size": "31.70 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        },
+        {
+          "code": "BN089-006",
+          "id": "SP-BN 089/006",
+          "node": 28629,
+          "source": "https://images.bbtmedia.com/node/28629",
+          "reportedMaster": {
+            "width": 5828,
+            "height": 5682,
+            "size": "31.60 MB",
+            "bytes": null
+          },
+          "date": null,
+          "place": null,
+          "photographer": null,
+          "inventory": "unverified"
+        }
+      ]
+    }
+  ],
+  "eligibleForDisplay": 0,
+  "reason": "verified dimensions are reported master-card claims only; no derivative dimensions or object inventory. Historical date/place/author not established.",
+  "noOverlapLegacyBN01_04": true
+}

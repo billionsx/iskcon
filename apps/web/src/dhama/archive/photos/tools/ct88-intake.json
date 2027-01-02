@@ -1,0 +1,963 @@
+{
+  "schema": 1,
+  "sourceCatalogue": "bbt-ct-portfolio-metadata.json",
+  "totalSourceCards": 88,
+  "cleanMasterCandidates": 34,
+  "heldCards": 54,
+  "selected": [
+    {
+      "code": "CT08-070",
+      "filenameId": "SP-CT008/070",
+      "node": 29381,
+      "knownNode": 29381,
+      "source": "https://images.bbtmedia.com/node/29381",
+      "reportedMaster": {
+        "width": 3368,
+        "height": 4948,
+        "size": "47.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "Paris",
+        "credit": "Murali Vadana",
+        "sourceScope": "series-range",
+        "journalRow": 21,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "Paris",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT08-074",
+      "filenameId": "SP-CT008/074",
+      "node": 29382,
+      "knownNode": 29382,
+      "source": "https://images.bbtmedia.com/node/29382",
+      "reportedMaster": {
+        "width": 3376,
+        "height": 4972,
+        "size": "48.00 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "Paris",
+        "credit": "Murali Vadana",
+        "sourceScope": "series-range",
+        "journalRow": 21,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "Paris",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT08-080",
+      "filenameId": "SP-CT008/080",
+      "node": 29383,
+      "knownNode": 29383,
+      "source": "https://images.bbtmedia.com/node/29383",
+      "reportedMaster": {
+        "width": 3354,
+        "height": 5019,
+        "size": "48.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "Paris",
+        "credit": "Murali Vadana",
+        "sourceScope": "series-range",
+        "journalRow": 21,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "Paris",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT08-083",
+      "filenameId": "SP-CT008/83",
+      "node": 28980,
+      "knownNode": 28980,
+      "source": "https://images.bbtmedia.com/node/28980",
+      "reportedMaster": {
+        "width": 5044,
+        "height": 3382,
+        "size": "48.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "Paris",
+        "credit": "Murali Vadana",
+        "sourceScope": "series-range",
+        "journalRow": 21,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "Paris",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT08-100",
+      "filenameId": "SP-CT008/100",
+      "node": 28979,
+      "knownNode": 28979,
+      "source": "https://images.bbtmedia.com/node/28979",
+      "reportedMaster": {
+        "width": 3375,
+        "height": 5097,
+        "size": "49.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "Paris",
+        "credit": "Murali Vadana",
+        "sourceScope": "series-range",
+        "journalRow": 21,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "Paris",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT08-111",
+      "filenameId": "SP-CT008/111",
+      "node": 29228,
+      "knownNode": 29228,
+      "source": "https://images.bbtmedia.com/node/29228",
+      "reportedMaster": {
+        "width": 3452,
+        "height": 5143,
+        "size": "50.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "Paris",
+        "credit": "Murali Vadana",
+        "sourceScope": "series-range",
+        "journalRow": 21,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "Paris",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT08-150",
+      "filenameId": "SP-CT008/150",
+      "node": 29233,
+      "knownNode": 29233,
+      "source": "https://images.bbtmedia.com/node/29233",
+      "reportedMaster": {
+        "width": 3467,
+        "height": 5123,
+        "size": "50.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "Paris",
+        "credit": "Murali Vadana",
+        "sourceScope": "series-range",
+        "journalRow": 21,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "Paris",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-017",
+      "filenameId": "SP-CT014/017",
+      "node": 29475,
+      "knownNode": 29475,
+      "source": "https://images.bbtmedia.com/node/29475",
+      "reportedMaster": {
+        "width": 4966,
+        "height": 3354,
+        "size": "47.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-031",
+      "filenameId": "SP-CT014/031",
+      "node": 29476,
+      "knownNode": 29476,
+      "source": "https://images.bbtmedia.com/node/29476",
+      "reportedMaster": {
+        "width": 4975,
+        "height": 3341,
+        "size": "47.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-032",
+      "filenameId": "SP-CT014/032",
+      "node": 29477,
+      "knownNode": 29477,
+      "source": "https://images.bbtmedia.com/node/29477",
+      "reportedMaster": {
+        "width": 4981,
+        "height": 3350,
+        "size": "47.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-041",
+      "filenameId": "SP-CT014/041",
+      "node": 29486,
+      "knownNode": 29486,
+      "source": "https://images.bbtmedia.com/node/29486",
+      "reportedMaster": {
+        "width": 4988,
+        "height": 3332,
+        "size": "47.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-060",
+      "filenameId": "SP-CT014/060",
+      "node": 29488,
+      "knownNode": 29488,
+      "source": "https://images.bbtmedia.com/node/29488",
+      "reportedMaster": {
+        "width": 4974,
+        "height": 3328,
+        "size": "47.40 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-070",
+      "filenameId": "SP-CT014/070",
+      "node": 29489,
+      "knownNode": 29489,
+      "source": "https://images.bbtmedia.com/node/29489",
+      "reportedMaster": {
+        "width": 4998,
+        "height": 3340,
+        "size": "47.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-075",
+      "filenameId": "SP-CT014/075",
+      "node": 29490,
+      "knownNode": 29490,
+      "source": "https://images.bbtmedia.com/node/29490",
+      "reportedMaster": {
+        "width": 5009,
+        "height": 3367,
+        "size": "48.30 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-079",
+      "filenameId": "SP-CT014/079",
+      "node": 29464,
+      "knownNode": 29464,
+      "source": "https://images.bbtmedia.com/node/29464",
+      "reportedMaster": {
+        "width": 4960,
+        "height": 3315,
+        "size": "47.00 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-082",
+      "filenameId": "SP-CT014/082",
+      "node": 29527,
+      "knownNode": 29527,
+      "source": "https://images.bbtmedia.com/node/29527",
+      "reportedMaster": {
+        "width": 4974,
+        "height": 3354,
+        "size": "47.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-091",
+      "filenameId": "SP-CT014/091",
+      "node": 29528,
+      "knownNode": 29528,
+      "source": "https://images.bbtmedia.com/node/29528",
+      "reportedMaster": {
+        "width": 4930,
+        "height": 3350,
+        "size": "47.30 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-094",
+      "filenameId": "SP-CT014/094",
+      "node": 29529,
+      "knownNode": 29529,
+      "source": "https://images.bbtmedia.com/node/29529",
+      "reportedMaster": {
+        "width": 4977,
+        "height": 3357,
+        "size": "47.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-103",
+      "filenameId": "SP-CT014/103",
+      "node": 29504,
+      "knownNode": 29504,
+      "source": "https://images.bbtmedia.com/node/29504",
+      "reportedMaster": {
+        "width": 4983,
+        "height": 3341,
+        "size": "47.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-104",
+      "filenameId": "SP-CT014/104",
+      "node": 29505,
+      "knownNode": 29505,
+      "source": "https://images.bbtmedia.com/node/29505",
+      "reportedMaster": {
+        "width": 4984,
+        "height": 3336,
+        "size": "47.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-119",
+      "filenameId": "SP-CT014/119",
+      "node": 29506,
+      "knownNode": 29506,
+      "source": "https://images.bbtmedia.com/node/29506",
+      "reportedMaster": {
+        "width": 5009,
+        "height": 3358,
+        "size": "48.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-120",
+      "filenameId": "SP-CT014/120",
+      "node": 29254,
+      "knownNode": 29254,
+      "source": "https://images.bbtmedia.com/node/29254",
+      "reportedMaster": {
+        "width": 5038,
+        "height": 3452,
+        "size": "49.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-122",
+      "filenameId": "SP-CT014/122",
+      "node": 29255,
+      "knownNode": 29255,
+      "source": "https://images.bbtmedia.com/node/29255",
+      "reportedMaster": {
+        "width": 5120,
+        "height": 3466,
+        "size": "50.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-130",
+      "filenameId": "SP-CT014/130",
+      "node": 29205,
+      "knownNode": 29205,
+      "source": "https://images.bbtmedia.com/node/29205",
+      "reportedMaster": {
+        "width": 5166,
+        "height": 3444,
+        "size": "50.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-156",
+      "filenameId": "SP-CT014/156",
+      "node": 29507,
+      "knownNode": 29507,
+      "source": "https://images.bbtmedia.com/node/29507",
+      "reportedMaster": {
+        "width": 5000,
+        "height": 3364,
+        "size": "48.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-162",
+      "filenameId": "SP-CT014/162",
+      "node": 29508,
+      "knownNode": 29508,
+      "source": "https://images.bbtmedia.com/node/29508",
+      "reportedMaster": {
+        "width": 4985,
+        "height": 3355,
+        "size": "47.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-163",
+      "filenameId": "SP-CT014/163",
+      "node": 29509,
+      "knownNode": 29509,
+      "source": "https://images.bbtmedia.com/node/29509",
+      "reportedMaster": {
+        "width": 4985,
+        "height": 3339,
+        "size": "47.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-165",
+      "filenameId": "SP-CT014/165",
+      "node": 29510,
+      "knownNode": 29510,
+      "source": "https://images.bbtmedia.com/node/29510",
+      "reportedMaster": {
+        "width": 4974,
+        "height": 3340,
+        "size": "47.50 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-176",
+      "filenameId": "SP-CT014/176",
+      "node": 28985,
+      "knownNode": 28985,
+      "source": "https://images.bbtmedia.com/node/28985",
+      "reportedMaster": {
+        "width": 5073,
+        "height": 3375,
+        "size": "49.00 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-179",
+      "filenameId": "SP-CT014/179",
+      "node": 28986,
+      "knownNode": 28986,
+      "source": "https://images.bbtmedia.com/node/28986",
+      "reportedMaster": {
+        "width": 5091,
+        "height": 3379,
+        "size": "49.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-188",
+      "filenameId": "SP-CT014/188",
+      "node": 29511,
+      "knownNode": 29511,
+      "source": "https://images.bbtmedia.com/node/29511",
+      "reportedMaster": {
+        "width": 4896,
+        "height": 3368,
+        "size": "47.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-190",
+      "filenameId": "SP-CT014/190",
+      "node": 29512,
+      "knownNode": 29512,
+      "source": "https://images.bbtmedia.com/node/29512",
+      "reportedMaster": {
+        "width": 4916,
+        "height": 3378,
+        "size": "47.50 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-197",
+      "filenameId": "SP-CT014/197",
+      "node": 29513,
+      "knownNode": 29513,
+      "source": "https://images.bbtmedia.com/node/29513",
+      "reportedMaster": {
+        "width": 4988,
+        "height": 3386,
+        "size": "48.30 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    },
+    {
+      "code": "CT14-198",
+      "filenameId": "SP-CT014/198",
+      "node": 29514,
+      "knownNode": 29514,
+      "source": "https://images.bbtmedia.com/node/29514",
+      "reportedMaster": {
+        "width": 4986,
+        "height": 3354,
+        "size": "47.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "group": {
+        "date": "1976",
+        "datePrecision": "year",
+        "place": "New York",
+        "credit": "Visakha",
+        "sourceScope": "series-range",
+        "journalRow": 48,
+        "journal": "https://yoga.krishna.com/sp/_index.pdf#page=1"
+      },
+      "catalogueSourcePlace": "New York",
+      "catalogueSourceDate": "1976",
+      "individualDate": null,
+      "individualPhotographer": null,
+      "replaceExisting": false
+    }
+  ],
+  "eligibleForDisplayOrReplacement": 0,
+  "reason": "catalogue dimension claims, no actual bytes, checksum or derivative generation; do not replace CT14/CT08."
+}

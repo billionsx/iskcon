@@ -1,0 +1,987 @@
+{
+  "schema": 1,
+  "totalCards": 54,
+  "uniqueCodes": 28,
+  "reasonCounts": {
+    "multiple-card-variants": 52,
+    "unresolved-filename-format": 1,
+    "imagefolio-identity-conflict": 1
+  },
+  "held": [
+    {
+      "code": "CT01-040",
+      "filenameId": "SP-CT001/040",
+      "node": 29274,
+      "knownNode": 29321,
+      "source": "https://images.bbtmedia.com/node/29274",
+      "reportedMaster": {
+        "width": 4850,
+        "height": 3285,
+        "size": "45.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT01-040",
+      "filenameId": "SP-CT001/040",
+      "node": 29321,
+      "knownNode": 29321,
+      "source": "https://images.bbtmedia.com/node/29321",
+      "reportedMaster": {
+        "width": 4892,
+        "height": 3264,
+        "size": "45.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT04-122",
+      "filenameId": "SP-CT004/122",
+      "node": 28194,
+      "knownNode": 29231,
+      "source": "https://images.bbtmedia.com/node/28194",
+      "reportedMaster": {
+        "width": 755,
+        "height": 1113,
+        "size": "51.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT04-122",
+      "filenameId": "SP-CT004/122",
+      "node": 29231,
+      "knownNode": 29231,
+      "source": "https://images.bbtmedia.com/node/29231",
+      "reportedMaster": {
+        "width": 755,
+        "height": 1113,
+        "size": "51.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT13-047",
+      "filenameId": "SP-CT013-047",
+      "node": 29447,
+      "knownNode": 29447,
+      "source": "https://images.bbtmedia.com/node/29447",
+      "reportedMaster": {
+        "width": 5056,
+        "height": 3383,
+        "size": "48.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "unresolved-filename-format"
+    },
+    {
+      "code": "CT14-050",
+      "filenameId": "SP-CT014/050",
+      "node": 29487,
+      "knownNode": 29487,
+      "source": "https://images.bbtmedia.com/node/29487",
+      "reportedMaster": {
+        "width": 4942,
+        "height": 3334,
+        "size": "47.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "imagefolio-identity-conflict"
+    },
+    {
+      "code": "CT15-001",
+      "filenameId": "SP-CT015/001",
+      "node": 28508,
+      "knownNode": 29014,
+      "source": "https://images.bbtmedia.com/node/28508",
+      "reportedMaster": {
+        "width": 4964,
+        "height": 3358,
+        "size": "47.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT15-001",
+      "filenameId": "SP-CT015/001",
+      "node": 29014,
+      "knownNode": 29014,
+      "source": "https://images.bbtmedia.com/node/29014",
+      "reportedMaster": {
+        "width": 4980,
+        "height": 3368,
+        "size": "48.00 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT15-215",
+      "filenameId": "SP-CT015/215",
+      "node": 28509,
+      "knownNode": 29017,
+      "source": "https://images.bbtmedia.com/node/28509",
+      "reportedMaster": {
+        "width": 4930,
+        "height": 3360,
+        "size": "47.40 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT15-215",
+      "filenameId": "SP-CT015/215",
+      "node": 29017,
+      "knownNode": 29017,
+      "source": "https://images.bbtmedia.com/node/29017",
+      "reportedMaster": {
+        "width": 4958,
+        "height": 3396,
+        "size": "48.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT16-094",
+      "filenameId": "SP-CT016/94",
+      "node": 28959,
+      "knownNode": 29633,
+      "source": "https://images.bbtmedia.com/node/28959",
+      "reportedMaster": {
+        "width": 5092,
+        "height": 3444,
+        "size": "50.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT16-094",
+      "filenameId": "SP-CT016/094",
+      "node": 29633,
+      "knownNode": 29633,
+      "source": "https://images.bbtmedia.com/node/29633",
+      "reportedMaster": {
+        "width": 4990,
+        "height": 3371,
+        "size": "48.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT17-154",
+      "filenameId": "SP-CT017/154",
+      "node": 29816,
+      "knownNode": 30179,
+      "source": "https://images.bbtmedia.com/node/29816",
+      "reportedMaster": {
+        "width": 3341,
+        "height": 4950,
+        "size": "47.30 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT17-154",
+      "filenameId": "SP-CT017/154",
+      "node": 30179,
+      "knownNode": 30179,
+      "source": "https://images.bbtmedia.com/node/30179",
+      "reportedMaster": {
+        "width": 3341,
+        "height": 4950,
+        "size": "47.30 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT17-169",
+      "filenameId": "SP-CT017/169",
+      "node": 29817,
+      "knownNode": 30180,
+      "source": "https://images.bbtmedia.com/node/29817",
+      "reportedMaster": {
+        "width": 3333,
+        "height": 4935,
+        "size": "47.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT17-169",
+      "filenameId": "SP-CT017/169",
+      "node": 30180,
+      "knownNode": 30180,
+      "source": "https://images.bbtmedia.com/node/30180",
+      "reportedMaster": {
+        "width": 3333,
+        "height": 4935,
+        "size": "47.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT19-029",
+      "filenameId": "SP-CT019/029",
+      "node": 29819,
+      "knownNode": 30181,
+      "source": "https://images.bbtmedia.com/node/29819",
+      "reportedMaster": {
+        "width": 4953,
+        "height": 3306,
+        "size": "46.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT19-029",
+      "filenameId": "SP-CT019/029",
+      "node": 30181,
+      "knownNode": 30181,
+      "source": "https://images.bbtmedia.com/node/30181",
+      "reportedMaster": {
+        "width": 4953,
+        "height": 3306,
+        "size": "46.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT19-110",
+      "filenameId": "SP-CT019/110",
+      "node": 28961,
+      "knownNode": 29803,
+      "source": "https://images.bbtmedia.com/node/28961",
+      "reportedMaster": {
+        "width": 5092,
+        "height": 3420,
+        "size": "49.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT19-110",
+      "filenameId": "SP-CT019/110",
+      "node": 29803,
+      "knownNode": 29803,
+      "source": "https://images.bbtmedia.com/node/29803",
+      "reportedMaster": {
+        "width": 4954,
+        "height": 3302,
+        "size": "46.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT24-115",
+      "filenameId": "SP-CT024/115",
+      "node": 29827,
+      "knownNode": 30182,
+      "source": "https://images.bbtmedia.com/node/29827",
+      "reportedMaster": {
+        "width": 4945,
+        "height": 3371,
+        "size": "47.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT24-115",
+      "filenameId": "SP-CT024/115",
+      "node": 30182,
+      "knownNode": 30182,
+      "source": "https://images.bbtmedia.com/node/30182",
+      "reportedMaster": {
+        "width": 4945,
+        "height": 3371,
+        "size": "47.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT25-158",
+      "filenameId": "SP-CT025/158",
+      "node": 29835,
+      "knownNode": 29859,
+      "source": "https://images.bbtmedia.com/node/29835",
+      "reportedMaster": {
+        "width": 5025,
+        "height": 3315,
+        "size": "47.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT25-158",
+      "filenameId": "SP-CT025/158",
+      "node": 29859,
+      "knownNode": 29859,
+      "source": "https://images.bbtmedia.com/node/29859",
+      "reportedMaster": {
+        "width": 5000,
+        "height": 3342,
+        "size": "47.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT27-083",
+      "filenameId": "SP-CT027/83",
+      "node": 28963,
+      "knownNode": 29957,
+      "source": "https://images.bbtmedia.com/node/28963",
+      "reportedMaster": {
+        "width": 3446,
+        "height": 5143,
+        "size": "50.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT27-083",
+      "filenameId": "SP-CT027/083",
+      "node": 29957,
+      "knownNode": 29957,
+      "source": "https://images.bbtmedia.com/node/29957",
+      "reportedMaster": {
+        "width": 3338,
+        "height": 4979,
+        "size": "47.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT34-063",
+      "filenameId": "SP-CT034/63",
+      "node": 28964,
+      "knownNode": 28964,
+      "source": "https://images.bbtmedia.com/node/28964",
+      "reportedMaster": {
+        "width": 5042,
+        "height": 3448,
+        "size": "49.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT34-063",
+      "filenameId": "SP-CT034/063",
+      "node": 29056,
+      "knownNode": 28964,
+      "source": "https://images.bbtmedia.com/node/29056",
+      "reportedMaster": {
+        "width": 5094,
+        "height": 3518,
+        "size": "51.30 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT41-098",
+      "filenameId": "SP-CT041/98",
+      "node": 29208,
+      "knownNode": 31005,
+      "source": "https://images.bbtmedia.com/node/29208",
+      "reportedMaster": {
+        "width": 3470,
+        "height": 5146,
+        "size": "51.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT41-098",
+      "filenameId": "SP-CT041/098",
+      "node": 31005,
+      "knownNode": 31005,
+      "source": "https://images.bbtmedia.com/node/31005",
+      "reportedMaster": {
+        "width": 3372,
+        "height": 5074,
+        "size": "49.00 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT56-062",
+      "filenameId": "SP-CT056/62",
+      "node": 28973,
+      "knownNode": 30426,
+      "source": "https://images.bbtmedia.com/node/28973",
+      "reportedMaster": {
+        "width": 3400,
+        "height": 5058,
+        "size": "49.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT56-062",
+      "filenameId": "SP-CT056/062",
+      "node": 30426,
+      "knownNode": 30426,
+      "source": "https://images.bbtmedia.com/node/30426",
+      "reportedMaster": {
+        "width": 3368,
+        "height": 4990,
+        "size": "48.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT56-109",
+      "filenameId": "SP-CT056/109",
+      "node": 29105,
+      "knownNode": 30494,
+      "source": "https://images.bbtmedia.com/node/29105",
+      "reportedMaster": {
+        "width": 3447,
+        "height": 5167,
+        "size": "51.00 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT56-109",
+      "filenameId": "SP-CT056/109",
+      "node": 30494,
+      "knownNode": 30494,
+      "source": "https://images.bbtmedia.com/node/30494",
+      "reportedMaster": {
+        "width": 3320,
+        "height": 4970,
+        "size": "47.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT57-109",
+      "filenameId": "SP-CT057/109",
+      "node": 30563,
+      "knownNode": 30580,
+      "source": "https://images.bbtmedia.com/node/30563",
+      "reportedMaster": {
+        "width": 4967,
+        "height": 3364,
+        "size": "47.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT57-109",
+      "filenameId": "SP-CT057/109",
+      "node": 30580,
+      "knownNode": 30580,
+      "source": "https://images.bbtmedia.com/node/30580",
+      "reportedMaster": {
+        "width": 4999,
+        "height": 3367,
+        "size": "48.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT82-144",
+      "filenameId": "SP-CT082/144",
+      "node": 30347,
+      "knownNode": 30394,
+      "source": "https://images.bbtmedia.com/node/30347",
+      "reportedMaster": {
+        "width": 3308,
+        "height": 4976,
+        "size": "47.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT82-144",
+      "filenameId": "SP-CT082/144",
+      "node": 30394,
+      "knownNode": 30394,
+      "source": "https://images.bbtmedia.com/node/30394",
+      "reportedMaster": {
+        "width": 3294,
+        "height": 4969,
+        "size": "46.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT83-044",
+      "filenameId": "SP-CT083/044",
+      "node": 28871,
+      "knownNode": 30374,
+      "source": "https://images.bbtmedia.com/node/28871",
+      "reportedMaster": {
+        "width": 3475,
+        "height": 5153,
+        "size": "51.20 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT83-044",
+      "filenameId": "SP-CT083/044",
+      "node": 30374,
+      "knownNode": 30374,
+      "source": "https://images.bbtmedia.com/node/30374",
+      "reportedMaster": {
+        "width": 3378,
+        "height": 5010,
+        "size": "48.40 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT83-070",
+      "filenameId": "SP-CT083/070",
+      "node": 30385,
+      "knownNode": 30428,
+      "source": "https://images.bbtmedia.com/node/30385",
+      "reportedMaster": {
+        "width": 3342,
+        "height": 5008,
+        "size": "47.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT83-070",
+      "filenameId": "SP-CT083/070",
+      "node": 30428,
+      "knownNode": 30428,
+      "source": "https://images.bbtmedia.com/node/30428",
+      "reportedMaster": {
+        "width": 3350,
+        "height": 4972,
+        "size": "47.70 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT83-072",
+      "filenameId": "SP-CT083/072",
+      "node": 30386,
+      "knownNode": 30429,
+      "source": "https://images.bbtmedia.com/node/30386",
+      "reportedMaster": {
+        "width": 3444,
+        "height": 4932,
+        "size": "48.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT83-072",
+      "filenameId": "SP-CT083/072",
+      "node": 30429,
+      "knownNode": 30429,
+      "source": "https://images.bbtmedia.com/node/30429",
+      "reportedMaster": {
+        "width": 3350,
+        "height": 4938,
+        "size": "47.30 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT83-182",
+      "filenameId": "SP-CT083/182",
+      "node": 28893,
+      "knownNode": 30553,
+      "source": "https://images.bbtmedia.com/node/28893",
+      "reportedMaster": {
+        "width": 3471,
+        "height": 5112,
+        "size": "50.80 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT83-182",
+      "filenameId": "SP-CT083/182",
+      "node": 30553,
+      "knownNode": 30553,
+      "source": "https://images.bbtmedia.com/node/30553",
+      "reportedMaster": {
+        "width": 3338,
+        "height": 4950,
+        "size": "47.30 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT84-012",
+      "filenameId": "SP-CT084/012",
+      "node": 28835,
+      "knownNode": 30588,
+      "source": "https://images.bbtmedia.com/node/28835",
+      "reportedMaster": {
+        "width": 5118,
+        "height": 3483,
+        "size": "51.00 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT84-012",
+      "filenameId": "SP-CT084/012",
+      "node": 30588,
+      "knownNode": 30588,
+      "source": "https://images.bbtmedia.com/node/30588",
+      "reportedMaster": {
+        "width": 4892,
+        "height": 3332,
+        "size": "46.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT84-033",
+      "filenameId": "SP-CT084/033",
+      "node": 29196,
+      "knownNode": 30590,
+      "source": "https://images.bbtmedia.com/node/29196",
+      "reportedMaster": {
+        "width": 5108,
+        "height": 3498,
+        "size": "51.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT84-033",
+      "filenameId": "SP-CT084/033",
+      "node": 30590,
+      "knownNode": 30590,
+      "source": "https://images.bbtmedia.com/node/30590",
+      "reportedMaster": {
+        "width": 4937,
+        "height": 3333,
+        "size": "47.10 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT84-056",
+      "filenameId": "SP-CT084/056",
+      "node": 29197,
+      "knownNode": 30594,
+      "source": "https://images.bbtmedia.com/node/29197",
+      "reportedMaster": {
+        "width": 5088,
+        "height": 3535,
+        "size": "51.50 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT84-056",
+      "filenameId": "SP-CT084/056",
+      "node": 30594,
+      "knownNode": 30594,
+      "source": "https://images.bbtmedia.com/node/30594",
+      "reportedMaster": {
+        "width": 4927,
+        "height": 3329,
+        "size": "46.90 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT91-011",
+      "filenameId": "SP-CT091/011",
+      "node": 29143,
+      "knownNode": 29152,
+      "source": "https://images.bbtmedia.com/node/29143",
+      "reportedMaster": {
+        "width": 3480,
+        "height": 5171,
+        "size": "51.50 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    },
+    {
+      "code": "CT91-011",
+      "filenameId": "SP-CT091/011",
+      "node": 29152,
+      "knownNode": 29152,
+      "source": "https://images.bbtmedia.com/node/29152",
+      "reportedMaster": {
+        "width": 3491,
+        "height": 5168,
+        "size": "51.60 MB",
+        "bytes": null
+      },
+      "inventory": "unverified",
+      "reason": "multiple-card-variants"
+    }
+  ],
+  "variantPairs": [
+    {
+      "id": "CT01-040",
+      "known_node": 29321,
+      "additional_node": 29274,
+      "area_relation": "additional-smaller"
+    },
+    {
+      "id": "CT04-122",
+      "known_node": 29231,
+      "additional_node": 28194,
+      "area_relation": "equal-area"
+    },
+    {
+      "id": "CT15-001",
+      "known_node": 29014,
+      "additional_node": 28508,
+      "area_relation": "additional-smaller"
+    },
+    {
+      "id": "CT15-215",
+      "known_node": 29017,
+      "additional_node": 28509,
+      "area_relation": "additional-smaller"
+    },
+    {
+      "id": "CT16-094",
+      "known_node": 29633,
+      "additional_node": 28959,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT17-154",
+      "known_node": 30179,
+      "additional_node": 29816,
+      "area_relation": "equal-area"
+    },
+    {
+      "id": "CT17-169",
+      "known_node": 30180,
+      "additional_node": 29817,
+      "area_relation": "equal-area"
+    },
+    {
+      "id": "CT19-029",
+      "known_node": 30181,
+      "additional_node": 29819,
+      "area_relation": "equal-area"
+    },
+    {
+      "id": "CT19-110",
+      "known_node": 29803,
+      "additional_node": 28961,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT24-115",
+      "known_node": 30182,
+      "additional_node": 29827,
+      "area_relation": "equal-area"
+    },
+    {
+      "id": "CT25-158",
+      "known_node": 29859,
+      "additional_node": 29835,
+      "area_relation": "additional-smaller"
+    },
+    {
+      "id": "CT27-083",
+      "known_node": 29957,
+      "additional_node": 28963,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT34-063",
+      "known_node": 28964,
+      "additional_node": 29056,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT41-098",
+      "known_node": 31005,
+      "additional_node": 29208,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT56-062",
+      "known_node": 30426,
+      "additional_node": 28973,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT56-109",
+      "known_node": 30494,
+      "additional_node": 29105,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT57-109",
+      "known_node": 30580,
+      "additional_node": 30563,
+      "area_relation": "additional-smaller"
+    },
+    {
+      "id": "CT82-144",
+      "known_node": 30394,
+      "additional_node": 30347,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT83-044",
+      "known_node": 30374,
+      "additional_node": 28871,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT83-070",
+      "known_node": 30428,
+      "additional_node": 30385,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT83-072",
+      "known_node": 30429,
+      "additional_node": 30386,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT83-182",
+      "known_node": 30553,
+      "additional_node": 28893,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT84-012",
+      "known_node": 30588,
+      "additional_node": 28835,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT84-033",
+      "known_node": 30590,
+      "additional_node": 29196,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT84-056",
+      "known_node": 30594,
+      "additional_node": 29197,
+      "area_relation": "additional-larger"
+    },
+    {
+      "id": "CT91-011",
+      "known_node": 29152,
+      "additional_node": 29143,
+      "area_relation": "additional-smaller"
+    }
+  ],
+  "identityConflict": {
+    "code": "CT14-050",
+    "node": 29487,
+    "source": "https://yoga.krishna.com/cgi-bin/ImageFolio42/imageFolio.cgi?action=view&image=CT14-050.jpg&img=40&link=Prabhupada_Photos&tt=",
+    "note": "same card heading uses CT13-050; BBT filename CT14-050; no merge until disambiguation"
+  },
+  "permission": "unverified"
+}
