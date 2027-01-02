@@ -367,3 +367,15 @@ EL: отметки в системе подрядчика, не над уров�
 | photo.mainDrum.bottomEL | Нижняя видимая граница барабана, привязка EL | 31.9 | 1.28 | 8 | PRear, PFront, PSW |
 | photo.mainDrum.bandEL | Нижняя граница верхнего декоративного пояса барабана, привязка EL | 44.6 | 1.5 | 7 | PRear, PFront, PSW |
 | photo.main.chakraTopEL | Проверка верхушки чакры, привязка EL; НЕ замена 113 м | 109.3 | 0.83 | 8 | PRear, PFront, PSW |
+
+## Часть 3 · дополнительные фотооценки для грубого объёма
+
+| ID | Что измерено | м | Разброс, м | Допуск ±м | Снимки |
+|---|---|---:|---:|---:|---|
+| photo.innerChhatri.eaveEL | Нижняя видимая граница кровли внутренних чхатри, EL | 41 | 1.46 | 9 | PRear, PFront, PSW |
+| photo.outerChhatri.eaveEL | Нижняя видимая граница кровли наружных чхатри, EL | 34.2 | 3.5 | 10 | PRear, PFront, PSW |
+| photo.sideDrum.bottomEL | Медиана видимой нижней границы барабана крыльев, EL | 25.1 | 1.08 | 9 | PRear, PFront, PSW |
+| photo.mainShell.upperDiameter | Диаметр условного усечения оболочки у верхнего воротника | 14.1 | 2.35 | 5 | PRear, PFront, PSW |
+| photo.sideShell.upperDiameter | Объединённая оценка диаметра усечения у воротника крыльев | 7.7 | 1.81 | 4 | PRear, PFront, PSW |
+| photo.mainShell.fitCenterX | Координата X центра по трём подгонкам профиля | 0.9 | 5.38 | 12 | PRear, PFront, PSW |
+| photo.mainShell.fitCenterY | Координата Y центра по трём подгонкам профиля | 2.1 | 11.08 | 13 | PRear, PFront, PSW |
