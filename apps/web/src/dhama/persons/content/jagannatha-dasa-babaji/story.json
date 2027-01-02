@@ -601,8 +601,8 @@
     "block": "pl-lila",
     "two": true,
     "chapter": {
-      "en": "Vraja",
-      "ru": "Врадж"
+      "en": "Bhajana in Vraja",
+      "ru": "Бхаджана во Врадже"
     },
     "title": {
       "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja in Vraja",
@@ -614,22 +614,22 @@
     },
     "own": {
       "tab": {
-        "en": "Vraja",
-        "ru": "Врадж"
+        "en": "Bhajana in Vraja",
+        "ru": "Бхаджана во Врадже"
       },
       "items": [
         {
           "title": {
-            "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja performs bhajana at Sūrya-kuṇḍa in Vraja",
-            "ru": "Шрила Джаганнатха дас Бабаджи Махарадж совершает бхаджану у Сурья-кунды во Врадже"
+            "en": "Bhajana at Sūrya-kuṇḍa in Vraja",
+            "ru": "Бхаджана у Сурья-кунды во Врадже"
           },
           "where": {
             "en": "Sūrya-kuṇḍa, Vraja",
             "ru": "Сурья-кунда, Врадж"
           },
           "text": {
-            "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja performs bhajana at Sūrya-kuṇḍa in Vraja. In 1927 Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda spoke of the life of Śrīla Jagannātha dāsa Bābājī Mahārāja in Vraja.",
-            "ru": "Шрила Джаганнатха дас Бабаджи Махарадж совершает бхаджану у Сурья-кунды, во Врадже. О жизни Шрилы Джаганнатхи даса Бабаджи Махараджа во Врадже в 1927 году рассказал Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+            "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda spoke in 1927 of the bhajana of Śrīla Jagannātha dāsa Bābājī Mahārāja at Sūrya-kuṇḍa.",
+            "ru": "О бхаджане Шрилы Джаганнатхи даса Бабаджи Махараджа у Сурья-кунды рассказал в 1927 году Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
           },
           "ref": {
             "en": "Address at Śrī Caitanya Maṭha · Māyāpur · December 21, 1927",
@@ -638,14 +638,14 @@
           "read": "sources",
           "media": "kusum",
           "cap": {
-            "en": "Kusuma-sarovara near Govardhana in Vraja, the 1860s. Photograph: William Henry Baker, British Library, public domain.",
-            "ru": "Кусума-саровара у Говардхана во Врадже, 1860-е годы. Снимок: Уильям Генри Бейкер, Британская библиотека, общественное достояние."
+            "en": "Kusuma-sarovara near Govardhana in Vraja, the 1860s.",
+            "ru": "Кусума-саровара у Говардхана во Врадже, 1860-е годы."
           }
         },
         {
           "title": {
-            "en": "Śrīla Bhaktivinoda Ṭhākura sees Śrīla Jagannātha dāsa Bābājī Mahārāja for the first time in Vṛndāvana in 1881",
-            "ru": "Шрила Бхактивинода Тхакур впервые видит Шрилу Джаганнатху даса Бабаджи Махараджа во Вриндаване в 1881 году"
+            "en": "The first meeting with Śrīla Bhaktivinoda Ṭhākura, Vṛndāvana, 1881",
+            "ru": "Первая встреча со Шрилой Бхактивинодой Тхакуром, Вриндаван, 1881 год"
           },
           "where": {
             "en": "Vṛndāvana, Vraja",
@@ -674,73 +674,57 @@
   },
   {
     "id": "calcutta",
-    "block": "pl-lila",
+    "block": "pl-who",
     "two": true,
     "chapter": {
       "en": "1882–1890",
       "ru": "1882–1890 годы"
     },
     "title": {
-      "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja in Calcutta and in Kuliyā, 1882–1890",
-      "ru": "Шрила Джаганнатха дас Бабаджи Махарадж в Калькутте и в Кулии, 1882–1890 годы"
+      "en": "In Calcutta and in Kuliyā, 1882–1890",
+      "ru": "В Калькутте и в Кулии, 1882–1890 годы"
     },
     "text": {
-      "en": "Bhakti Bhavan, the house of Śrīla Bhaktivinoda Ṭhākura in Calcutta, and the bhajana-kuṭīra in Kuliyā, Navadvīpa.",
-      "ru": "Бхакти Бхаван, дом Шрилы Бхактивиноды Тхакура в Калькутте, и бхаджана-кутир в Кулии, в Навадвипе."
+      "en": "The house of Śrīla Bhaktivinoda Ṭhākura in Calcutta and the bhajana-kuṭīra of Śrīla Jagannātha dāsa Bābājī Mahārāja in Kuliyā, Navadvīpa.",
+      "ru": "Дом Шрилы Бхактивиноды Тхакура в Калькутте и бхаджана-кутир Шрилы Джаганнатхи даса Бабаджи Махараджа в Кулии, в Навадвипе."
     },
     "own": {
       "tab": {
         "en": "Calcutta and Kuliyā",
         "ru": "Калькутта и Кулия"
       },
-      "items": [
+      "facts": [
         {
-          "title": {
-            "en": "The servant Śrī Bihārī dāsa carries Śrīla Jagannātha dāsa Bābājī Mahārāja on the shoulders to the house Bhakti Bhavan in Calcutta",
-            "ru": "Слуга Шри Бихари дас приносит Шрилу Джаганнатху даса Бабаджи Махараджа на плечах в дом Бхакти Бхаван в Калькутте"
-          },
-          "where": {
-            "en": "Calcutta, the house was bought in 1882",
-            "ru": "Калькутта, дом куплен в 1882 году"
+          "label": {
+            "en": "1882",
+            "ru": "1882 год"
           },
           "text": {
-            "en": "In 1882 the house Bhakti Bhavan is bought in Calcutta. Śrīla Jagannātha dāsa Bābājī Mahārāja is carried here on the shoulders of the servant Śrī Bihārī dāsa.",
-            "ru": "В 1882 году в Калькутте куплен дом Бхакти Бхаван. Шрилу Джаганнатху даса Бабаджи Махараджа приносит сюда на плечах слуга, Шри Бихари дас."
+            "en": "The house Bhakti Bhavan is bought in Calcutta. Śrīla Jagannātha dāsa Bābājī Mahārāja is carried here on the shoulders of the servant Śrī Bihārī dāsa.",
+            "ru": "В Калькутте куплен дом Бхакти Бхаван. Шрилу Джаганнатху даса Бабаджи Махараджа приносит сюда на плечах слуга, Шри Бихари дас."
           },
-          "ref": {
-            "en": "the autobiography of Śrīla Bhaktivinoda Ṭhākura",
-            "ru": "автобиография Шрилы Бхактивиноды Тхакура"
+          "src": {
+            "en": "Autobiography Svalikhita-jīvanī",
+            "ru": "Автобиография «Свалкхита-дживани»"
           },
-          "read": "sources"
+          "edition": "auto"
         },
         {
-          "title": {
-            "en": "A paved veranda is built for Śrīla Jagannātha dāsa Bābājī Mahārāja at the bhajana-kuṭīra in Kuliyā in May 1890",
-            "ru": "Каменную веранду для Шрилы Джаганнатхи даса Бабаджи Махараджа строят у бхаджана-кутира в Кулии в мае 1890 года"
-          },
-          "where": {
-            "en": "Kuliyā, Navadvīpa, May 1890",
-            "ru": "Кулия, Навадвипа, май 1890 года"
+          "label": {
+            "en": "May 1890",
+            "ru": "Май 1890 года"
           },
           "text": {
-            "en": "In May 1890 a paved veranda is built for Śrīla Jagannātha dāsa Bābājī Mahārāja at the bhajana-kuṭīra in Kuliyā.",
-            "ru": "В мае 1890 года у бхаджана-кутира в Кулии для Шрилы Джаганнатхи даса Бабаджи Махараджа строят каменную веранду."
+            "en": "A paved veranda is built for Śrīla Jagannātha dāsa Bābājī Mahārāja at the bhajana-kuṭīra in Kuliyā.",
+            "ru": "У бхаджана-кутира в Кулии для Шрилы Джаганнатхи даса Бабаджи Махараджа строят каменную веранду."
           },
-          "ref": {
-            "en": "the autobiography of Śrīla Bhaktivinoda Ṭhākura",
-            "ru": "автобиография Шрилы Бхактивиноды Тхакура"
+          "src": {
+            "en": "Autobiography Svalikhita-jīvanī",
+            "ru": "Автобиография «Свалкхита-дживани»"
           },
-          "read": "sources"
+          "edition": "auto"
         }
-      ],
-      "versesLabel": {
-        "en": "Where it is told",
-        "ru": "Где сказано"
-      },
-      "toScene": {
-        "en": "To the instruction",
-        "ru": "К наставлению"
-      }
+      ]
     }
   },
   {
@@ -752,12 +736,12 @@
       "ru": "1892 год"
     },
     "title": {
-      "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja at the opening of the prapanna-āśrama in Āmalājoḍā, March 1892",
-      "ru": "Шрила Джаганнатха дас Бабаджи Махарадж на открытии прапанна-ашрама в Амаладжоре, март 1892 года"
+      "en": "The night of Ekādaśī and kīrtana in Āmalājoḍā, March 1892",
+      "ru": "Ночь Экадаши и киртан в Амаладжоре, март 1892 года"
     },
     "text": {
-      "en": "The night of Ekādaśī without sleep, the order about the work of the āśrama and the kīrtana at eight in the morning.",
-      "ru": "Ночь Экадаши без сна, распоряжение о служении ашрама и киртан в восемь утра."
+      "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja at the opening of the prapanna-āśrama: the night of Ekādaśī without sleep, the order about the work of the āśrama and the kīrtana at eight in the morning.",
+      "ru": "Шрила Джаганнатха дас Бабаджи Махарадж на открытии прапанна-ашрама: ночь Экадаши без сна, распоряжение о служении ашрама и киртан в восемь утра."
     },
     "cites": [
       "lion",
@@ -771,8 +755,8 @@
       "items": [
         {
           "title": {
-            "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja and Śrīla Bhaktivinoda Ṭhākura stay awake through the whole night of Ekādaśī in Āmalājoḍā",
-            "ru": "Шрила Джаганнатха дас Бабаджи Махарадж и Шрила Бхактивинода Тхакур не спят всю ночь Экадаши в Амаладжоре"
+            "en": "The night of Ekādaśī awake with Śrīla Bhaktivinoda Ṭhākura",
+            "ru": "Ночь Экадаши без сна со Шрилой Бхактивинодой Тхакуром"
           },
           "where": {
             "en": "Āmalājoḍā, March 1892",
@@ -791,8 +775,8 @@
         },
         {
           "title": {
-            "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja dances in kīrtana in Āmalājoḍā at eight in the morning after the night of Ekādaśī",
-            "ru": "Шрила Джаганнатха дас Бабаджи Махарадж танцует в киртане в Амаладжоре в восемь утра после ночи Экадаши"
+            "en": "Dancing in kīrtana at eight in the morning after the night of Ekādaśī",
+            "ru": "Танец в киртане в восемь утра после ночи Экадаши"
           },
           "where": {
             "en": "Āmalājoḍā, March 1892",
@@ -811,8 +795,8 @@
         },
         {
           "title": {
-            "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja sings about Nityānanda Prabhu in the kīrtana in Āmalājoḍā",
-            "ru": "Шрила Джаганнатха дас Бабаджи Махарадж поёт о Нитьянанде Прабху в киртане в Амаладжоре"
+            "en": "The song about Nityānanda Prabhu in the kīrtana in Āmalājoḍā",
+            "ru": "Песня о Нитьянанде Прабху в киртане в Амаладжоре"
           },
           "where": {
             "en": "Āmalājoḍā, March 1892",
@@ -849,12 +833,12 @@
       "ru": "1893 год"
     },
     "title": {
-      "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja at the festival of the appearance of Gaurāṅga Mahāprabhu in Māyāpur, March 2, 1893",
-      "ru": "Шрила Джаганнатха дас Бабаджи Махарадж на празднике явления Гауранги Махапрабху в Маяпуре, 2 марта 1893 года"
+      "en": "The appearance festival of Gaurāṅga Mahāprabhu, Māyāpur, March 2, 1893",
+      "ru": "Праздник явления Гауранги Махапрабху в Маяпуре, 2 марта 1893 года"
     },
     "text": {
-      "en": "The coming to Surabhi-kuñja in Godruma, the crossing of the Gaṅgā from Navadvīpa and the dancing at the place where Gaurāṅga Mahāprabhu appeared.",
-      "ru": "Приход в Сурабхи-кундж в Годруме, переправа через Гангу из Навадвипы и танец на месте явления Гауранги Махапрабху."
+      "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja comes to Surabhi-kuñja in Godruma, crosses the Gaṅgā from Navadvīpa and dances at the place where Gaurāṅga Mahāprabhu appeared.",
+      "ru": "Шрила Джаганнатха дас Бабаджи Махарадж приходит в Сурабхи-кундж в Годруме, переправляется через Гангу из Навадвипы и танцует на месте явления Гауранги Махапрабху."
     },
     "cites": [
       "ganga",
@@ -868,8 +852,8 @@
       "items": [
         {
           "title": {
-            "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja and the Vaiṣṇavas cross the Gaṅgā from Navadvīpa in three boats on March 2, 1893",
-            "ru": "Шрила Джаганнатха дас Бабаджи Махарадж и вайшнавы переправляются через Гангу из Навадвипы на трёх лодках 2 марта 1893 года"
+            "en": "The crossing of the Gaṅgā from Navadvīpa in three boats, March 2, 1893",
+            "ru": "Переправа через Гангу из Навадвипы на трёх лодках, 2 марта 1893 года"
           },
           "where": {
             "en": "Godruma, Navadvīpa, the Gaṅgā",
@@ -887,14 +871,14 @@
           "cite": "ganga",
           "media": "boat",
           "cap": {
-            "en": "The Gaṅgā at Navadvīpa today. Photograph: Apurv013, CC0.",
-            "ru": "Ганга у Навадвипы сегодня. Снимок: Apurv013, CC0."
+            "en": "The Gaṅgā at Navadvīpa today.",
+            "ru": "Ганга у Навадвипы сегодня."
           }
         },
         {
           "title": {
-            "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja and the devotees dance at the place where Gaurāṅga Mahāprabhu appeared, Māyāpur, March 2, 1893",
-            "ru": "Шрила Джаганнатха дас Бабаджи Махарадж и преданные танцуют на месте явления Гауранги Махапрабху в Маяпуре 2 марта 1893 года"
+            "en": "The dance at the place where Gaurāṅga Mahāprabhu appeared, Māyāpur",
+            "ru": "Танец на месте явления Гауранги Махапрабху в Маяпуре"
           },
           "where": {
             "en": "Māyāpur, March 2, 1893",
@@ -913,8 +897,8 @@
           "href": "#words",
           "media": "yogapitha",
           "cap": {
-            "en": "The temple of the Yogapīṭha in Māyāpur today. Photograph: Cinosaur, CC BY-SA 3.0.",
-            "ru": "Храм Йогапитхи в Маяпуре сегодня. Снимок: Cinosaur, CC BY-SA 3.0."
+            "en": "The temple of the Yogapīṭha in Māyāpur today.",
+            "ru": "Храм Йогапитхи в Маяпуре сегодня."
           }
         }
       ],
@@ -937,12 +921,8 @@
       "ru": "Уход"
     },
     "title": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura on the disappearance of Śrīla Jagannātha dāsa Bābājī Mahārāja, 1895",
-      "ru": "Шрила Бхактивинода Тхакур об уходе Шрилы Джаганнатхи даса Бабаджи Махараджа, 1895 год"
-    },
-    "text": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura wrote these words in the magazine Sajjana-toṣaṇī, in the article “A New Year”.",
-      "ru": "Эти слова Шрила Бхактивинода Тхакур написал в журнале «Саджджана-тошани», в статье «Новый год»."
+      "en": "The disappearance in 1895: the words of Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Уход в 1895 году: слова Шрилы Бхактивиноды Тхакура"
     },
     "cites": [
       "general",
@@ -1019,16 +999,16 @@
       "items": [
         {
           "title": {
-            "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja orders that the work of the prapanna-āśrama in Āmalājoḍā start on the day it opened, March 1892",
-            "ru": "Шрила Джаганнатха дас Бабаджи Махарадж велит начать служение прапанна-ашрама в Амаладжоре в день открытия, март 1892 года"
+            "en": "The order about the work of the āśrama in Āmalājoḍā, March 1892",
+            "ru": "Распоряжение о служении ашрама в Амаладжоре, март 1892 года"
           },
           "where": {
             "en": "Āmalājoḍā, March 1892",
             "ru": "Амаладжора, март 1892 года"
           },
           "text": {
-            "en": "The order is given at the opening of the prapanna-āśrama in Āmalājoḍā. Śrīla Bhaktivinoda Ṭhākura wrote it down and calls Śrīla Jagannātha dāsa Bābājī Mahārāja “Bābājī Mahāśaya”.",
-            "ru": "Распоряжение дано на открытии прапанна-ашрама в Амаладжоре. Записал Шрила Бхактивинода Тхакур, называя Шрилу Джаганнатху даса Бабаджи Махараджа «Бабаджи Махашая»."
+            "en": "The order is given at the opening of the prapanna-āśrama in Āmalājoḍā. “Bābājī Mahāśaya” here is Śrīla Jagannātha dāsa Bābājī Mahārāja.",
+            "ru": "Распоряжение дано на открытии прапанна-ашрама в Амаладжоре. «Бабаджи Махашая» здесь Шрила Джаганнатха дас Бабаджи Махарадж."
           },
           "ref": {
             "en": "Sajjana-toṣaṇī, “The Inauguration of a Prapannāśrama in Āmalājoḍā”\nvolume 4 · issue 2 · 1892",
@@ -1039,16 +1019,16 @@
         },
         {
           "title": {
-            "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja names the Deities for the place where Gaurāṅga Mahāprabhu appeared, Māyāpur, March 2, 1893",
-            "ru": "Шрила Джаганнатха дас Бабаджи Махарадж называет Божества для места явления Гауранги Махапрабху в Маяпуре, 2 марта 1893 года"
+            "en": "The Deities for the place where Gaurāṅga Mahāprabhu appeared, 1893",
+            "ru": "Божества для места явления Гауранги Махапрабху, Маяпур, 1893 год"
           },
           "where": {
             "en": "Māyāpur, March 2, 1893",
             "ru": "Маяпур, 2 марта 1893 года"
           },
           "text": {
-            "en": "The words are spoken at the festival of the appearance of Gaurāṅga Mahāprabhu. Śrīla Bhaktivinoda Ṭhākura printed them in the magazine Sajjana-toṣaṇī.",
-            "ru": "Слова сказаны на празднике явления Гауранги Махапрабху. Шрила Бхактивинода Тхакур напечатал эти слова в журнале «Саджджана-тошани»."
+            "en": "The words are spoken at the festival of the appearance of Gaurāṅga Mahāprabhu on March 2, 1893. Śrīla Bhaktivinoda Ṭhākura printed them.",
+            "ru": "Слова сказаны на празднике явления Гауранги Махапрабху 2 марта 1893 года. Шрила Бхактивинода Тхакур напечатал эти слова."
           },
           "ref": {
             "en": "Sajjana-toṣaṇī, “The Lord’s Appearance Festival”\nvolume 4 · issue 12 · 1893",
@@ -1059,8 +1039,8 @@
         },
         {
           "title": {
-            "en": "In Kuliyā Śrīla Jagannātha dāsa Bābājī Mahārāja gives two men who came only to chant the Name the service of watering pumpkins; Śrīla Bhaktivinoda Ṭhākura answers their complaint",
-            "ru": "В Кулии Шрила Джаганнатха дас Бабаджи Махарадж поручает двоим, пришедшим только повторять Имя, поливать тыквы; на жалобу отвечает Шрила Бхактивинода Тхакур"
+            "en": "The answer of Śrīla Bhaktivinoda Ṭhākura about service, Kuliyā",
+            "ru": "Ответ Шрилы Бхактивиноды Тхакура о служении, Кулия"
           },
           "where": {
             "en": "Kuliyā, Navadvīpa",
@@ -1097,12 +1077,12 @@
       "ru": "Места на карте"
     },
     "title": {
-      "en": "The path of Śrīla Jagannātha dāsa Bābājī Mahārāja: from Vraja to Calcutta, Navadvīpa and Māyāpur",
-      "ru": "Путь Шрилы Джаганнатхи даса Бабаджи Махараджа: от Враджа до Калькутты, Навадвипы и Маяпура"
+      "en": "The path from Vraja to Calcutta, Navadvīpa and Māyāpur",
+      "ru": "Путь от Враджа до Калькутты, Навадвипы и Маяпура"
     },
     "text": {
-      "en": "Six places in the order of the years.",
-      "ru": "Шесть мест по порядку лет."
+      "en": "Six places of Śrīla Jagannātha dāsa Bābājī Mahārāja in the order of the years.",
+      "ru": "Шесть мест Шрилы Джаганнатхи даса Бабаджи Махараджа по порядку лет."
     },
     "cites": [
       "vraja",
@@ -1283,8 +1263,8 @@
       "ru": "В беспрецедентной волне"
     },
     "title": {
-      "en": "The place where Gaurāṅga Mahāprabhu appeared, confirmed by Śrīla Jagannātha dāsa Bābājī Mahārāja: the Yogapīṭha in Māyāpur",
-      "ru": "Место явления Гауранги Махапрабху, которое подтвердил Шрила Джаганнатха дас Бабаджи Махарадж: Йогапитха в Маяпуре"
+      "en": "Confirming the place where Gaurāṅga Mahāprabhu appeared in Māyāpur",
+      "ru": "Подтверждение места явления Гауранги Махапрабху в Маяпуре"
     },
     "cites": [
       "confirmed",
@@ -1302,8 +1282,8 @@
             "ru": "Подтверждение"
           },
           "text": {
-            "en": "Śrīla Bhaktivinoda Ṭhākura found the place where Gaurāṅga Mahāprabhu appeared and showed it to Śrīla Jagannātha dāsa Bābājī Mahārāja. Śrīla Jagannātha dāsa Bābājī Mahārāja confirmed the place.",
-            "ru": "Шрила Бхактивинода Тхакур нашёл место явления Гауранги Махапрабху и показал Шриле Джаганнатхе дасу Бабаджи Махараджу. Шрила Джаганнатха дас Бабаджи Махарадж подтвердил это место."
+            "en": "Śrīla Bhaktivinoda Ṭhākura found the place where Gaurāṅga Mahāprabhu appeared; Acyutānanda Swami writes of the confirmation.",
+            "ru": "Шрила Бхактивинода Тхакур нашёл место явления Гауранги Махапрабху; о подтверждении пишет Ачьютананда Свами."
           },
           "cite": "confirmed"
         },
@@ -1313,8 +1293,8 @@
             "ru": "1976 год"
           },
           "text": {
-            "en": "On February 21, 1976, in Māyāpur, Śrīla Prabhupāda told the disciples that the present Yogapīṭha was ascertained under the direction of Śrīla Jagannātha dāsa Bābājī Mahārāja.",
-            "ru": "21 февраля 1976 года в Маяпуре Шрила Прабхупада рассказал ученикам, что нынешняя Йогапитха установлена по указанию Шрилы Джаганнатхи даса Бабаджи Махараджа."
+            "en": "The words of Śrīla Prabhupāda to the disciples in Māyāpur.",
+            "ru": "Слова Шрилы Прабхупады ученикам в Маяпуре."
           },
           "cite": "yogapitha"
         },
@@ -1336,8 +1316,8 @@
     "block": "pl-ties",
     "two": true,
     "chapter": {
-      "en": "Ties",
-      "ru": "Связи"
+      "en": "Ties in the paramparā",
+      "ru": "Связи в парампаре"
     },
     "title": {
       "en": "With whom Śrīla Jagannātha dāsa Bābājī Mahārāja is connected",
@@ -1352,8 +1332,8 @@
         "me": "jagannatha"
       },
       "tab": {
-        "en": "Ties",
-        "ru": "Связи"
+        "en": "Ties in the paramparā",
+        "ru": "Связи в парампаре"
       },
       "items": [
         {
@@ -1541,8 +1521,8 @@
         },
         {
           "book": {
-            "en": "Lecture on the appearance day of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-            "ru": "Лекция в день явления Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
+            "en": "Lecture in Māyāpur, February 21, 1976",
+            "ru": "Лекция в Маяпуре, 21 февраля 1976 года"
           },
           "by": {
             "en": "Śrīla Prabhupāda",
@@ -1553,9 +1533,10 @@
             "ru": "Как было установлено место явления Гауранги Махапрабху в Маяпуре."
           },
           "ref": {
-            "en": "Māyāpur · February 21, 1976",
-            "ru": "Маяпур · 21 февраля 1976 года"
-          }
+            "en": "The appearance day of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+            "ru": "День явления Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
+          },
+          "edition": "sp7476"
         }
       ]
     }

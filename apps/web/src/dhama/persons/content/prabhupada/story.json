@@ -207,7 +207,7 @@
    "bn": "সংখ্যায়"
   },
   "title": {
-   "en": "The temples, books, lectures and letters of Śrīla Prabhupāda in numbers",
+   "en": "Temples, books, lectures and letters of Śrīla Prabhupāda in numbers",
    "ru": "Храмы, книги, лекции и письма Шрилы Прабхупады в числах",
    "hi": "श्रील प्रभुपाद के मन्दिर, पुस्तकें, व्याख्यान और पत्र संख्याओं में",
    "bn": "সংখ্যায় শ্রীল প্রভুপাদের মন্দির, গ্রন্থ, প্রবচন ও চিঠি"
@@ -303,7 +303,7 @@
    "bn": "1896–1965"
   },
   "title": {
-   "en": "The life of Śrīla Prabhupāda from the appearance to the voyage to America, 1896–1965",
+   "en": "Life of Śrīla Prabhupāda before the voyage to America, 1896–1965",
    "ru": "Жизнь Шрилы Прабхупады от явления до отплытия в Америку: 1896–1965",
    "hi": "आविर्भाव से अमेरिका-यात्रा तक श्रील प्रभुपाद का जीवन: 1896–1965",
    "bn": "আবির্ভাব থেকে আমেরিকা-যাত্রা পর্যন্ত শ্রীল প্রভুপাদের জীবন: 1896–1965"
@@ -334,7 +334,8 @@
       "ru": "Астролог предсказал, что в семьдесят лет Абхай Чаран Де пересечёт океан, станет великим проповедником и откроет 108 храмов.",
       "hi": "गौर मोहन और रजनी के घर अभय चरण डे का जन्म हुआ। एक ज्योतिषी ने भविष्यवाणी की कि सत्तर वर्ष की आयु में अभय चरण महासागर पार करेंगे, महान प्रचारक बनेंगे और 108 मन्दिर खोलेंगे।",
       "bn": "গৌরমোহন ও রজনীর ঘরে অভয়চরণ দে-র জন্ম। এক জ্যোতিষী ভবিষ্যদ্বাণী করেন যে, সত্তর বছর বয়সে অভয়চরণ মহাসাগর পার হবেন, মহান প্রচারক হবেন এবং 108টি মন্দির খুলবেন।"
-     }
+     },
+     "place": "place-calcutta"
     },
     {
      "n": {
@@ -354,7 +355,8 @@
       "ru": "Абхай Чаран попросил у отца собственное Божество. Каждого садху, который приходил в дом, Гоур Мохан просил: «Пожалуйста, благословите моего сына, чтобы Шримати Радхарани была им довольна».",
       "hi": "अभय चरण ने पिता से अपने लिए श्रीविग्रह माँगे। घर आने वाले प्रत्येक साधु से गौर मोहन कहते थे: “कृपया मेरे पुत्र को आशीर्वाद दीजिए कि श्रीमती राधारानी उससे प्रसन्न हों।”",
       "bn": "অভয়চরণ পিতার কাছে নিজের জন্য শ্রীবিগ্রহ চান। বাড়িতে যত সাধু আসতেন, সকলকেই গৌরমোহন বলতেন: “কৃপা করে আমার পুত্রকে আশীর্বাদ করুন, যেন শ্রীমতী রাধারাণী তার প্রতি প্রসন্ন হন।”"
-     }
+     },
+     "place": "place-calcutta"
     },
     {
      "n": {
@@ -374,7 +376,8 @@
       "ru": "При первой встрече Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада попросил Абхая Чарана нести послание Гауранги Махапрабху всему миру.",
       "hi": "पहली ही भेंट में श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद ने अभय चरण से गौरांग महाप्रभु का सन्देश सारे संसार तक पहुँचाने को कहा।",
       "bn": "প্রথম সাক্ষাতেই শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ অভয়চরণকে গৌরাঙ্গ মহাপ্রভুর বাণী সারা জগতে পৌঁছে দিতে বলেন।"
-     }
+     },
+     "place": "place-calcutta"
     },
     {
      "n": {
@@ -434,7 +437,8 @@
       "ru": "Первый номер журнала «Назад к Богу». Абхай Чаранаравинда сам написал номер и сам напечатал на машинке, дома.",
       "hi": "Back to Godhead का पहला अंक। अभय चरणारविन्द ने उसे घर पर स्वयं लिखा और स्वयं टाइप किया।",
       "bn": "Back to Godhead-এর প্রথম সংখ্যা। বাড়িতে বসে অভয়চরণারবিন্দ নিজেই তা লেখেন, নিজেই টাইপ করেন।"
-     }
+     },
+     "place": "place-calcutta"
     },
     {
      "n": {
@@ -474,7 +478,8 @@
       "ru": "Шрила Прабхупада поднялся на борт «Джаладуты». Шестьдесят девять лет исполнилось уже в море.",
       "hi": "श्रील प्रभुपाद जलदूत पर सवार हुए और समुद्र में ही उनहत्तर वर्ष के हुए।",
       "bn": "শ্রীল প্রভুপাদ জলদূতে ওঠেন। সমুদ্রেই উনসত্তর বছর পূর্ণ হয়।"
-     }
+     },
+     "place": "place-calcutta"
     }
    ],
    "go": {
@@ -501,7 +506,7 @@
    "bn": "আমেরিকার পথ নিয়ে চলচ্চিত্র"
   },
   "title": {
-   "en": "The film “Messenger of the Water” about the voyage of Śrīla Prabhupāda to America",
+   "en": "The film “Messenger of the Water” about the voyage to America",
    "ru": "Фильм «Посланник воды» о пути Шрилы Прабхупады в Америку",
    "hi": "जल का दूत",
    "bn": "জলের দূত"
@@ -536,8 +541,8 @@
     "bn": "voda2-en"
    },
    "tab": {
-    "en": "Film",
-    "ru": "Фильм",
+    "en": "Film “Messenger of the Water”",
+    "ru": "Фильм «Посланник воды»",
     "hi": "फ़िल्म",
     "bn": "চলচ্চিত্র"
    }
@@ -578,7 +583,7 @@
    "ru": "Пури, Нью-Йорк"
   },
   "cites": [
-   "letter",
+   "confident",
    "bench"
   ],
   "own": {
@@ -589,8 +594,8 @@
    "items": [
     {
      "title": {
-      "en": "The last letter from Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-      "ru": "Последнее письмо от Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
+      "en": "The last letter of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Последнее письмо Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
      },
      "where": {
       "en": "Purī, December 13, 1936",
@@ -605,12 +610,12 @@
       "ru": "«Шрила Прабхупада-лиламрита», том 1, глава 4"
      },
      "read": "sources",
-     "cite": "letter"
+     "cite": "confident"
     },
     {
      "title": {
-      "en": "The words of Śrīla Prabhupāda about temples and books on a park bench in New York",
-      "ru": "Слова Шрилы Прабхупады о храмах и книгах на скамейке в парке Нью-Йорка"
+      "en": "The words of Śrīla Prabhupāda on a park bench in New York",
+      "ru": "Слова Шрилы Прабхупады на скамейке в парке Нью-Йорка"
      },
      "where": {
       "en": "New York, 1965",
@@ -654,7 +659,7 @@
    "bn": "26 সেকেন্ড অ্যাভিনিউ, নিউ ইয়র্ক, জুলাই 1966"
   },
   "title": {
-   "en": "The seven purposes of the International Society for Krishna Consciousness",
+   "en": "Seven purposes of the International Society for Krishna Consciousness",
    "ru": "Семь целей Международного общества сознания Кришны",
    "hi": "अन्तर्राष्ट्रीय कृष्णभावनामृत संघ के सात उद्देश्य",
    "bn": "আন্তর্জাতিক কৃষ্ণভাবনামৃত সংঘের সাতটি উদ্দেশ্য"
@@ -914,8 +919,8 @@
       "bn": "সান ফ্রান্সিসকো"
      },
      "text": {
-      "en": "Golden Gate Park, February 1967",
-      "ru": "Парк Золотые Ворота, февраль 1967",
+      "en": "With Lord Jagannātha in Golden Gate Park, February 1967",
+      "ru": "С Господом Джаганнатхой в парке Золотые Ворота, февраль 1967 года",
       "hi": "गोल्डन गेट पार्क, फ़रवरी 1967",
       "bn": "গোল্ডেন গেট পার্ক, ফেব্রুয়ারি 1967"
      }
@@ -928,8 +933,8 @@
       "bn": "মস্কো"
      },
      "text": {
-      "en": "Red Square, June 1971",
-      "ru": "Красная площадь, июнь 1971",
+      "en": "On Red Square, June 1971",
+      "ru": "На Красной площади, июнь 1971 года",
       "hi": "रेड स्क्वेयर, जून 1971",
       "bn": "রেড স্কোয়ার, জুন 1971"
      }
@@ -942,8 +947,8 @@
       "bn": "আমস্টারডাম"
      },
      "text": {
-      "en": "Schiphol Airport, July 28, 1972",
-      "ru": "Аэропорт Схипхол, 28 июля 1972",
+      "en": "Meeting the press at Schiphol Airport, July 28, 1972",
+      "ru": "Разговор с журналистами в аэропорту Схипхол, 28 июля 1972 года",
       "hi": "शिफ़ोल हवाई अड्डा, 28 जुलाई 1972",
       "bn": "স্কিপোল বিমানবন্দর, 28 জুলাই 1972"
      }
@@ -957,7 +962,7 @@
      },
      "text": {
       "en": "A morning walk with disciples, June 1974",
-      "ru": "Утренняя прогулка с учениками, июнь 1974",
+      "ru": "Утренняя прогулка с учениками, июнь 1974 года",
       "hi": "शिष्यों के साथ प्रातःकालीन भ्रमण, जून 1974",
       "bn": "শিষ্যদের সঙ্গে প্রাতঃভ্রমণ, জুন 1974"
      }
@@ -970,8 +975,8 @@
     "bn": "চোদ্দোবার পৃথিবী পরিক্রমা"
    },
    "tab": {
-    "en": "Journeys",
-    "ru": "Поездки",
+    "en": "Journeys, 1967–1974",
+    "ru": "Поездки 1967–1974 годов",
     "hi": "यात्राएँ",
     "bn": "যাত্রা"
    }
@@ -1121,8 +1126,7 @@
    "ru": "Книги Шрилы Прабхупады"
   },
   "cites": [
-   "night",
-   "law"
+   "night"
   ],
   "own": {
    "clock": {
@@ -1156,8 +1160,8 @@
     "ru": "Читать и слушать книги Шрилы Прабхупады"
    },
    "tab": {
-    "en": "Books",
-    "ru": "Книги"
+    "en": "Books of Śrīla Prabhupāda",
+    "ru": "Книги Шрилы Прабхупады"
    }
   }
  },
@@ -1175,7 +1179,7 @@
    "studio"
   ],
   "title": {
-   "en": "The recording of the mahā-mantra with fifteen students in December 1966",
+   "en": "Recording of the mahā-mantra with fifteen students, December 1966",
    "ru": "Запись маха-мантры с пятнадцатью учениками в декабре 1966 года",
    "hi": "दिसंबर 1966 में पन्द्रह विद्यार्थियों के साथ महामन्त्र की रिकॉर्डिंग",
    "bn": "1966 সালের ডিসেম্বরে পনেরোজন ছাত্রের সঙ্গে মহামন্ত্রের রেকর্ডিং"
@@ -1269,6 +1273,30 @@
   }
  },
  {
+  "id": "words",
+  "block": "pl-chapter",
+  "two": true,
+  "chapter": {
+   "en": "The answer about the books, 1975",
+   "ru": "Ответ о книгах, 1975 год"
+  },
+  "title": {
+   "en": "The answer of Śrīla Prabhupāda to a reporter in Berkeley, July 1975",
+   "ru": "Ответ Шрилы Прабхупады репортёру в Беркли, июль 1975 года"
+  },
+  "text": {
+   "en": "A reporter asks: “What will happen to the movement in the United States when you die?”",
+   "ru": "Репортёр спрашивает: «Что случится с вашим Движением в Соединенных Штатах, когда вы умрете?»"
+  },
+  "cite": "never",
+  "own": {
+   "tab": {
+    "en": "The answer about the books, 1975",
+    "ru": "Ответ о книгах, 1975 год"
+   }
+  }
+ },
+ {
   "id": "departure",
   "block": "pl-lila",
   "two": true,
@@ -1314,86 +1342,9 @@
      "cite": "breath",
      "media": "samadhi",
      "cap": {
-      "en": "The samādhi of Śrīla Prabhupāda at the Krishna-Balaram Mandir in Vṛndāvana",
-      "ru": "Самадхи Шрилы Прабхупады у храма Кришны-Баларамы во Вриндаване"
+      "en": "The samādhi of Śrīla Prabhupāda at the Krishna-Balaram Mandir in Vṛndāvana today",
+      "ru": "Самадхи Шрилы Прабхупады у храма Кришны-Баларамы во Вриндаване сегодня"
      }
-    }
-   ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
-   "toScene": {
-    "en": "To the instruction",
-    "ru": "К наставлению"
-   }
-  }
- },
- {
-  "id": "words",
-  "block": "pl-lila",
-  "two": true,
-  "chapter": {
-   "en": "Instructions",
-   "ru": "Наставления"
-  },
-  "title": {
-   "en": "The instructions of Śrīla Prabhupāda",
-   "ru": "Наставления Шрилы Прабхупады"
-  },
-  "text": {
-   "en": "Berkeley, New Delhi",
-   "ru": "Беркли, Нью-Дели"
-  },
-  "cites": [
-   "never",
-   "wish"
-  ],
-  "own": {
-   "tab": {
-    "en": "Instructions",
-    "ru": "Наставления"
-   },
-   "items": [
-    {
-     "title": {
-      "en": "The answer of Śrīla Prabhupāda to a reporter about the future of the movement",
-      "ru": "Ответ Шрилы Прабхупады репортёру о будущем Движения"
-     },
-     "where": {
-      "en": "Berkeley, a press conference, July 1975",
-      "ru": "Беркли, пресс-конференция, июль 1975 года"
-     },
-     "text": {
-      "en": "A reporter asks: “What will happen to the movement in the United States when you die?” Śrīla Prabhupāda answers about the books.",
-      "ru": "Репортёр спрашивает: «Что случится с вашим Движением в Соединенных Штатах, когда вы умрете?» Шрила Прабхупада отвечает о книгах."
-     },
-     "ref": {
-      "en": "Śrīla Prabhupāda-līlāmṛta, Volume 2, Chapter 46",
-      "ru": "«Шрила Прабхупада-лиламрита», том 2, глава 46"
-     },
-     "read": "sources",
-     "cite": "never"
-    },
-    {
-     "title": {
-      "en": "The letter of Śrīla Prabhupāda to Tuṣṭa Kṛṣṇa Swami on the law of disciplic succession",
-      "ru": "Письмо Шрилы Прабхупады Тушта Кришне Свами о законе ученической преемственности"
-     },
-     "where": {
-      "en": "New Delhi, December 2, 1975",
-      "ru": "Нью-Дели, 2 декабря 1975 года"
-     },
-     "text": {
-      "en": "Śrīla Prabhupāda writes to Tuṣṭa Kṛṣṇa Swami about the time when disciples accept disciples of their own.",
-      "ru": "Шрила Прабхупада пишет Тушта Кришне Свами о том, когда ученики сами принимают учеников."
-     },
-     "ref": {
-      "en": "the letter to Tuṣṭa Kṛṣṇa Swami, December 2, 1975",
-      "ru": "письмо Тушта Кришне Свами, 2 декабря 1975 года"
-     },
-     "read": "sources",
-     "cite": "wish"
     }
    ],
    "versesLabel": {
@@ -1420,7 +1371,8 @@
   },
   "cites": [
    "general",
-   "aim4"
+   "law",
+   "succession"
   ],
   "own": {
    "steps": [
@@ -1453,8 +1405,7 @@
      "text": {
       "en": "Among the seven purposes of the International Society for Krishna Consciousness stands the saṅkīrtana movement taught by Gaurāṅga Mahāprabhu.",
       "ru": "Среди семи целей Международного общества сознания Кришны записано движение санкиртаны, которому учил Гауранга Махапрабху."
-     },
-     "cite": "aim4"
+     }
     },
     {
      "label": {
@@ -1464,7 +1415,19 @@
      "text": {
       "en": "Bhagavad-gītā As It Is, The Nectar of Devotion, Śrī Caitanya-caritāmṛta and Śrīmad-Bhāgavatam came out from 1962 to 1977.",
       "ru": "«Бхагавад-гита как она есть», «Нектар преданности», «Шри Чайтанья-чаритамрита» и «Шримад-Бхагаватам» вышли с 1962 по 1977 год."
-     }
+     },
+     "cite": "law"
+    },
+    {
+     "label": {
+      "en": "New Delhi, December 2, 1975",
+      "ru": "Нью-Дели, 2 декабря 1975 года"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda writes to Tuṣṭa Kṛṣṇa Swami about the time when disciples accept disciples of their own.",
+      "ru": "Шрила Прабхупада пишет Тушта Кришне Свами о том, когда ученики сами принимают учеников."
+     },
+     "cite": "succession"
     },
     {
      "label": {
@@ -1551,8 +1514,8 @@
     }
    },
    "tab": {
-    "en": "Ties",
-    "ru": "Связи"
+    "en": "Spiritual master and disciples",
+    "ru": "Учитель и ученики"
    },
    "items": [
     {
@@ -1719,6 +1682,18 @@
     "ru": "Жизнь по дням",
     "hi": "जीवन, दिन प्रतिदिन",
     "bn": "জীবন, দিনের পর দিন"
+   }
+  }
+ },
+ {
+  "id": "photos",
+  "block": "sp-photos",
+  "own": {
+   "tab": {
+    "en": "Photo archive",
+    "ru": "Фотоархив",
+    "hi": "फ़ोटो संग्रह",
+    "bn": "আলোকচিত্রের সংগ্রহ"
    }
   }
  },
