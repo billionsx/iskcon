@@ -15,7 +15,7 @@ const heads = (html: string) => html.replace(/<h([1-4])\b[^>]*>[\s\S]*?<\/h\1>|<
 /** Две цитаты подряд из одного источника: источник стоит один раз, под второй цитатой. Слово владельца 1 января 2027: «зачем в одном блоке два раза один и тот же источник?» */
 const once = (html: string) => { for (let was = ""; was !== html;) { was = html; html = html.replace(/(<footer class="by">(?:(?!<\/footer>)[\s\S])*<\/footer>)(<\/blockquote>(?:<\/div>)?(?:<div[^>]*>)?<blockquote class="verse"><p>(?:(?!<\/p>)[\s\S])*<\/p>)\1/g, "$2$1"); } return html; };
 const glue = (html: string) => html.replace(/ (—|–) /g, "\u00a0$1 ").replace(/(<(a|span|button) class="pl-nm[^>]*>[^<]*)(<\/\2>)\u2060?((?:’s)?[.,;:!?»)]+|’s)/g, "$1$4$3").replace(/([\s>(«])(и|в|к|с|о|у|а|на|по|из|от|до|за|не|для|со|во|the|a|an|of|to|in|and|by) (<(?:a|span|button) class="pl-nm)/g, "$1$2\u00a0$3").replace(/(<\/(?:a|span)>)(?=[.,;:!?»)])/g, "$1\u2060").replace(/(^|[\s>(«\u00a0])([А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без|of|in|to|by|on|at) (?=<(?:a|span) class="pl-nm)/g, "$1$2\u00a0");
-import { BLOCKS, set, sourced, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
+import { BLOCKS, fileOf, set, sourced, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
 import { ORIGIN, ROOTS, ROUTES } from "../../routes";
@@ -94,7 +94,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
   const chapters = story.filter((s) => s.chapter), cites = [...new Set(story.flatMap(citesOf))], eds = [...new Set(cites.map((k) => p.sources[k].edition))];
   /* одно издание называется один раз: если короткая строка целиком стоит внутри более полной, остаётся полная */
   const all = eds.map((k) => p.editions[k]), books = all.filter((v) => !all.some((x) => x !== v && x[lang].includes(v[lang].replace(/\.$/, ""))));
-  const share = ORIGIN + shareOf(h, lang), home = siteAt(lang), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
+  const share = ORIGIN + shareOf(h, lang), home = siteAt(lang), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${fileOf(p, p.story[0].media!)}-${x}.webp ${x}w`).join(", ");
   const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
   /* меню одно на весь сайт: ../menu/ */
