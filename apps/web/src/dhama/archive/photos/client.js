@@ -324,7 +324,7 @@ async function wirePhotos() {
   if(layoutW!==grid.clientWidth)layout();
   const find=()=>grid.querySelector('[data-photo="'+current.id+'"]');
   const r=find()?.getBoundingClientRect();
-  if(!r||r.bottom<=84||r.top>=innerHeight)scrollToIndex(idx);
+  if(!r||r.bottom<=stickyBottom()||r.top>=innerHeight)scrollToIndex(idx);
   return find();
  }
  function tileTransform(el){
