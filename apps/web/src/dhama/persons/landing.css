@@ -537,7 +537,7 @@ a.pl-place { cursor: pointer; }
   .pl-chain li { grid-template-rows: var(--l-sign) auto auto; }   /* у первого звена слова о связи нет: имена всё равно стоят на одной строке */
   .pl-chain li > b { grid-row: 2; } .pl-chain li > small { grid-row: 3; }
 }
-@media (min-width: 735px) and (max-width: 1068px) { .pl-chain b { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+@media (min-width: 735px) and (max-width: 1068px) { .pl-chain > ol { gap: var(--sp-2); } .pl-chain b { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 
 /* чтение: главы строками на чёрном, стихи открываются тут же без рамки в рамке */
 .pl-read { margin-top: var(--sp-content); background: none; border-radius: 0; overflow: visible; border-block: 1px solid var(--line); }
@@ -588,7 +588,7 @@ a.pl-ed-go { display: inline-flex; align-items: center; min-height: 44px; paddin
 .pl-whos li > a.pl-place { padding-block: 0; margin-block: 0; text-decoration: underline dotted; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 3px; }
 
 /* картина из книги: целиком, без обрезки и без движения */
-.pl-lilas .pl-lila-pic.pl-plate > div { aspect-ratio: auto; border-radius: 12px; max-width: 820px; }
+.pl-lilas .pl-lila-pic.pl-plate > div { aspect-ratio: auto; border-radius: 12px; max-width: var(--plate, 820px); max-height: none; }
 .pl-plate picture { height: auto; margin: 0; transform: none; }
 .pl-plate img { height: auto; object-fit: contain; }
 
@@ -645,7 +645,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
   .b-works .wk-head .verse p, .b-works .wk-find { margin-inline: 0; }
   .b-works .wk-tabs { justify-content: flex-start; }
 }
-.pl-shelf h3 { font-family: var(--display); font-style: normal; font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: pretty; overflow-wrap: normal; }
+.pl-shelf h3 { font-family: var(--display); font-style: normal; font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: balance; overflow-wrap: normal; }
 .pl-shelf h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; }
 .pl-shelf h3 + .pl-where { margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 .pl-src summary { align-items: baseline; }
