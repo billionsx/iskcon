@@ -11,7 +11,7 @@
 })();
 /* Вся жизнь Шрилы Прабхупады по дням: год, месяц, день и поиск. Данные приходят одним файлом, когда человек подошёл к хронологии. */
 (() => {
-  const box = document.querySelector(".lf"); if (!box) return;
+  const box = document.querySelector(".pl-life"); if (!box) return;
   const $ = (s) => box.querySelector(s), L = document.documentElement.lang.slice(0, 2), ru = L === "ru", bn = L === "bn", own = L === "hi" || bn, say = JSON.parse(box.dataset.say), loc = ru ? "ru" : own ? "en-IN" : "en-US", calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pick = $(".lf-year"), range = $(".lf-wave input"), hits = $(".lf-hits"), field = $(".lf-ask input"), clear = $(".lf-ask button"), bars = [...box.querySelectorAll(".lf-wave rect")];
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;"), glue = (s) => esc(s).replace(/(^|[\s«(])(?!(?:же|ли|бы) )([А-Яа-яёЁ]{1,2}|для|при|под|the|a|of|to|in|at)(?= )/g, "$1$2\u2063").replace(/\u2063 /g, "\u00a0").replace(/[\p{L}\d]+(?:-[\p{L}\d]+)+/gu, (w) => (w.length <= 18 ? w.replace(/-/g, "\u2011") : w)), num = (n) => n.toLocaleString(loc);

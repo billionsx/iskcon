@@ -731,3 +731,70 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .pl-view .vw-info dt { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
 .pl-view .vw-top p span { display: block; } .pl-view .vw-top p span:nth-child(2) { font-weight: 400; color: var(--ink-2); }
 .pl-view .vw-info svg { display: block; width: 100%; height: auto; margin-bottom: var(--sp-4); border-radius: 12px; background: var(--ground); } .pl-view .vw-info circle { fill: var(--gold); }
+
+/* ── Вся жизнь по годам (разметка страниц: pl-life) ── поиск, волна лет, год со стрелками, строка месяцев или видов, дни. Образец: apple.com/newsroom/archive: отбор строкой, месяц заголовком, дата слева, текст справа. Один вид на все страницы */
+.pl-life { --lf-bg: var(--s-1, #000); padding: var(--sp-1) var(--side) var(--gap); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
+.lf-ask { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: var(--sp-3); height: 48px; padding: 0 var(--sp-4); border-radius: 24px; background: var(--plate); }
+.lf-ask svg { width: 20px; color: var(--ink-2); }
+.lf-ask input { appearance: none; -webkit-appearance: none; border: 0; background: none; color: inherit; width: 100%; height: 48px; outline: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lf-ask input::placeholder { color: var(--ink-2); } .lf-ask input::-webkit-search-cancel-button { display: none; }
+.lf-ask:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lf-ask button { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); min-height: 44px; }
+.lf-wave { position: relative; height: 132px; margin-top: var(--sp-8); }
+.lf-wave svg { width: 100%; height: 100%; display: block; overflow: visible; fill: var(--ink-2); }
+.lf-wave rect { transition: fill .2s; opacity: .7; } .lf-wave rect.on { fill: var(--gold); opacity: 1; }
+.lf-wave input { position: absolute; inset: -8px 0; width: 100%; height: calc(100% + 16px); margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+.lf-wave:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.lf-marks { position: relative; height: 26px; margin-top: var(--sp-2); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lf-marks span { position: absolute; transform: translateX(-50%); } .lf-marks span:first-child { transform: none; margin-left: calc(-1 * var(--sp-1)); } .lf-marks span:last-child { transform: translateX(-100%); margin-left: var(--sp-1); }
+.lf-year { min-height: 60svh; }
+.lf-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin-top: var(--sp-5); }
+.lf-head h3 { text-align: center; font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); font-variant-numeric: tabular-nums; }
+.lf-head button { width: 44px; height: 44px; border-radius: 50%; background: var(--plate); display: grid; place-items: center; } .lf-head button:disabled { opacity: .3; }
+.lf-head svg { width: 20px; }
+.lf-sum { text-align: center; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: var(--sp-2); text-wrap: balance; }
+.lf-main { margin-top: var(--sp-6); }
+.lf-main li { padding: var(--sp-row) 0; border-top: .5px solid var(--line); }
+.lf-main i, .lf-all i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); }
+.lf-main span { display: block; margin-top: var(--sp-1); font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
+.lf-months { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin: calc(-1 * var(--sp-5)) calc(-1 * var(--side)) 0; padding: var(--sp-16) var(--side) var(--sp-3); position: sticky; top: 0; z-index: 2; background: linear-gradient(var(--lf-bg) 92%, transparent); }
+.lf-months::-webkit-scrollbar { display: none; }
+.lf-months button { flex: none; min-height: 44px; padding: 0 var(--sp-4); border-radius: 22px; background: var(--s-2, rgb(38, 38, 40)); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); white-space: nowrap; }
+.lf-months button:is([aria-current], [aria-pressed="true"]) { background: var(--ink); color: var(--s-1, #000); }
+.lf-days { margin-top: var(--sp-2); } .lf-days > li:first-child { border-top: 0; }
+.lf-sum + .lf-list .lf-days { margin-top: var(--sp-6); } .lf-main li:last-child { border-bottom: .5px solid var(--line); }
+.lf-days > li { padding: var(--sp-4) 0 var(--sp-5); border-top: .5px solid var(--line); }
+.lf-days > li.hit { animation: lf-hit 2.4s var(--curve) both; }
+@keyframes lf-hit { 0%, 40% { background: rgba(244, 214, 122, .16); box-shadow: 0 0 0 12px rgba(244, 214, 122, .16); } }
+.lf-days time { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lf-days time small, .lf-days p small { display: block; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
+.lf-days p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); text-wrap: pretty; }
+.lf-days .big1 { font-weight: 600; }
+.lf-days .lf-rec { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
+.lf-next { margin-top: var(--sp-6); } .lf-next .pill, .lf-hits .pill, .lf-all summary .pill { background: var(--plate); }
+.lf-hits { margin-top: var(--sp-6); } .lf-hits[hidden] { display: none; }
+.lf-hits > p { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-bottom: var(--sp-2); }
+.lf-hits li button { display: block; width: 100%; text-align: left; padding: var(--sp-4) 0; border-top: .5px solid var(--line); }
+.lf-hits i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); }
+.lf-hits span { display: block; margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.lf-hits .more { margin-top: var(--sp-5); }
+.pl-life.asking .lf-pick, .pl-life.asking .lf-all { display: none; }
+.lf-all { margin-top: var(--sp-12); } .lf-all summary { list-style: none; cursor: pointer; width: max-content; max-width: 100%; margin-inline: auto; } .lf-all summary::-webkit-details-marker { display: none; }
+.lf-all section { padding-top: var(--sp-6); } .lf-all h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-variant-numeric: tabular-nums; }
+.lf-all li { padding: var(--sp-3) 0; border-bottom: .5px solid var(--line); } .lf-all li i:empty { display: none; }
+.lf-all li > span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+@media (min-width: 735px) {
+  .lf-wave { height: 200px; }
+  .lf-main li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); align-items: baseline; padding: var(--sp-row) 0; } .lf-main span { margin: 0; }
+  .lf-days > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); } .lf-days p:first-child { margin-top: 0; }
+  .lf-all section { display: grid; grid-template-columns: 200px minmax(0, 1fr); } .lf-all section { border-top: .5px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-5); } .lf-all li:last-child { border: 0; }
+  .lf-next { text-align: center; }
+}
+/* MacBook: «Весь год» и двенадцать месяцев стоят одной строкой; на iPad и iPhone та же строка листается вбок. */
+@media (min-width: 1069px) {
+  .lf-months { gap: var(--sp-1); margin-inline: 0; padding-inline: 0; overflow: visible; justify-content: center; }
+  .lf-months button { padding: 0 var(--sp-2); }
+}
+@media (min-width: 1069px) { .pl-life { max-width: 980px; padding-inline: 0; } }
+.lf-list h3, .lf-more h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; } .lf-list h3 { margin-top: var(--sp-8); }
+.lf-more { margin-top: var(--sp-8); border-block: .5px solid var(--line); } .lf-more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 64px; } .lf-more summary h3 { margin: 0; } .lf-more .pl-plus { flex: none; }
