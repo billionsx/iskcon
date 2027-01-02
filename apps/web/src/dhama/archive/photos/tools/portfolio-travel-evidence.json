@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "scope": "Source-backed historical events and travel bounds; not photo capture dates; no changes to lifecycle or public archive",
+  "photoEventCandidates": [
+    {
+      "id": "ct38-112",
+      "portfolio": "https://images.bbtmedia.com/node/29989",
+      "event": "Meeting a chemist from Toronto at Washington departure gate",
+      "eventRu": "Встреча с химиком из Торонто перед вылетом из Вашингтона",
+      "date": "1976-07-09",
+      "datePrecision": "day",
+      "location": "Washington, D.C. (airport unspecified)",
+      "sources": [
+        {
+          "url": "https://prabhupadavani.org/bio/transcendental-diary/volume-3/chapter-2/",
+          "locator": "July 9th 1976, lines 1117–1124"
+        }
+      ],
+      "status": "pending accepted portfolio-title source kind; event day direct, not direct photo capture date",
+      "exclude": "No participant ID for unnamed chemist; no airport name; no Jayo pictured inference"
+    },
+    {
+      "ids": [
+        "ct13-162",
+        "ct13-190",
+        "ct13-193"
+      ],
+      "portfolio": [
+        "https://images.bbtmedia.com/node/29494",
+        "https://images.bbtmedia.com/node/29518",
+        "https://images.bbtmedia.com/node/29013"
+      ],
+      "event": "Tour of Gita Nagari farm and cow barn",
+      "eventRu": "Осмотр фермы и коровника Гита-Нагари",
+      "date": "1976-07-15",
+      "datePrecision": "day",
+      "location": "Gita Nagari near Port Royal",
+      "sources": [
+        {
+          "url": "https://prabhupadavani.org/bio/transcendental-diary/volume-3/chapter-3/",
+          "locator": "July 15 1976, lines 781–808; July 16 line 817 return by car"
+        },
+        {
+          "url": "https://vedabase.io/en/library/transcripts/760715cvny/",
+          "locator": "dated ride to Gita-nagari farm"
+        }
+      ],
+      "status": "event day direct, candidate association after portfolio-title acceptance; not direct photo dates"
+    },
+    {
+      "id": "ct24-131",
+      "portfolio": "https://images.bbtmedia.com/node/29778",
+      "event": "Taking prasada on Rādhā-Dāmodara bus",
+      "status": "possible contextual match only; diary July 15 breakfast on bus and July 16 car return, portfolio title does not name route",
+      "sources": [
+        {
+          "url": "https://prabhupadavani.org/bio/transcendental-diary/volume-3/chapter-3/",
+          "locator": "July 15 1976, lines 763–770; July 16 line 817"
+        }
+      ],
+      "datePrecision": "year",
+      "date": "1976"
+    },
+    {
+      "id": "ct37-104",
+      "portfolio": "https://images.bbtmedia.com/node/29062",
+      "event": "Recording in Germany",
+      "status": "month visit context; multiple morning sessions; title does not identify specific day or venue",
+      "date": "1974-06",
+      "datePrecision": "month",
+      "sources": [
+        {
+          "url": "https://bbtmedia.com/ebook/en_spde/",
+          "locator": "BBT description of two German visits, second June 1974"
+        },
+        {
+          "url": "https://yoga.krishna.com/en/pdf/vyasapuja/2024/SP-Vyasa-puja-book-2024.pdf#page=67",
+          "locator": "Bhakti Gauravani Goswami first-person remembrance, indexed text snippet; document not opened"
+        },
+        {
+          "url": "https://vedabase.io/en/library/transcripts/740616bgger/",
+          "locator": "Germany June 16"
+        },
+        {
+          "url": "https://vedabase.io/en/library/transcripts/740623bgger/",
+          "locator": "Germany June 23"
+        }
+      ]
+    },
+    {
+      "id": "ct25-133",
+      "portfolio": "https://images.bbtmedia.com/node/29857",
+      "event": "On a Nairobi airport bus",
+      "status": "arrival or departure not stated, two possible travel boundaries; no precise day",
+      "date": "1975",
+      "datePrecision": "year",
+      "sources": [
+        {
+          "url": "https://vedabase.io/en/library/transcripts/751026mwmau/",
+          "locator": "Mauritius Oct 26 morning"
+        },
+        {
+          "url": "https://vedabase.io/en/library/transcripts/751026sbnai/",
+          "locator": "Nairobi Oct 26 lecture"
+        },
+        {
+          "url": "https://vedabase.io/en/library/transcripts/751102mwnai/",
+          "locator": "Nairobi Nov 2 morning; airport arrival recalled but not bus"
+        }
+      ]
+    }
+  ],
+  "chronologyConflicts": [
+    {
+      "date": "1974-06-21",
+      "factId": "lf-56228b72c53796a3effab2ba",
+      "current": "Melbourne exact event and day w",
+      "opposingSources": [
+        "https://vedabase.io/en/library/transcripts/740621mwger/",
+        "https://vedabase.io/en/library/transcripts/740623bgger/",
+        "https://vedabase.io/en/library/transcripts/740625bgmel/"
+      ],
+      "conclusion": "Hold place/date of Melbourne quotation; Germany dated walkthrough confirmed. Do not automatically redate to June 25."
+    },
+    {
+      "date": "1974-06-18",
+      "factId": "lf-59efd192d78846b8d3de10c9",
+      "current": "Frankfurt arrival procession on June 18",
+      "opposingSources": [
+        "https://vedabase.io/en/library/transcripts/740615r1par/",
+        "https://vedabase.io/en/library/transcripts/740616bgger/"
+      ],
+      "conclusion": "Germany visit already on June 16. Arrival procession exact date unresolved, not automatically move."
+    },
+    {
+      "date": "1976-07-15/16",
+      "current": "Vedabase evening lecture Port Royal July 16",
+      "opposingSources": [
+        "https://vedabase.io/en/library/transcripts/760716lepr/",
+        "https://prabhupadavani.org/bio/transcendental-diary/volume-3/chapter-3/",
+        "https://vedabase.io/en/library/transcripts/760715cvny/"
+      ],
+      "conclusion": "Eyewitness diary places evening lecture July 15 and car departure 5 am July 16, transcript index July16. Hold date; no overwrite."
+    },
+    {
+      "date": "1975-11-01",
+      "factId": "lf-f88918298ed58eef974b33e4",
+      "current": "Bombay arrival at 1am and w",
+      "opposingSources": [
+        "https://vedabase.io/en/library/transcripts/751101bgnai/",
+        "https://vedabase.io/en/library/transcripts/751102mwnai/",
+        "https://vedabase.io/en/library/transcripts/751102lebom/"
+      ],
+      "conclusion": "Nairobi 1 Nov and early on 2 Nov, Bombay lecture 2 Nov. Arrival exact date unresolved; hold rather than guess."
+    }
+  ],
+  "notImported": true
+}
