@@ -1,0 +1,26 @@
+full Vite b99+2 runtime files exit 0, 692 modules, offline tracked fallback.
+СТАНДАРТ: все размеры взяты из standard.css
+STANDARD:0
+✓ css-vars-lint: объявлены все переменные (525)
+CSS:0
+Гейт поверхности (ЗКН-Д014 · Д005 · Д015 · Д018 · Д019 · Н088): чисто.
+SURFACE:0
+СВЯЗЬ СТРАНИЦ: 190 страниц на языках en, ru, hi, bn, ar, es, fr, id, ja, ko, pt-br, vi, zh-hans, zh-hant, пар в одно нажатие 5008, в два 4750, больше двух нет
+LINKS:0
+::warning::живые данные не отвечают, сверяется только код сцен
+русских надписей в коде 362
+ДВА ЯЗЫКА: одно и то же
+LANGS:0
+
+laws-lint exit0
+ХРАПОВИК ДОЛГА (ISKCON Design):
+  = magic_font_size    25  (база держится)
+  = gates_removed      -54  (база держится)
+  = long_union         0  (база держится)
+  = type_errors        0  (база держится)
+  = bare_urlopen       23  (база держится)
+  = hardcoded_hex      387  (база держится)
+  = tracked_big_binary 37  (база держится)
+
+ЛИНТЕР ЗАКОНОВ: нарушений нет ✓
+  правил: 21 + проза (Т002) + пол 11px (Д006) + храповик (Д001)
