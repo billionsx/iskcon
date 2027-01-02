@@ -198,6 +198,7 @@
 @media (min-width: 735px) { :is(.tv-eras, .tv-list) li { grid-template-columns: 190px minmax(0, 1fr); gap: var(--sp-8); align-items: baseline; } }
 .tv-full { margin-top: var(--sp-8); } .tv-full .wk-find { max-width: 420px; margin: var(--sp-6) 0 0; }
 .tv-chips { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin: var(--sp-4) calc(-1 * var(--side)) 0; padding-inline: var(--side); } .tv-chips::-webkit-scrollbar { display: none; }
+.tv-chips[hidden] { display: none; }
 .tv-chips button { flex: none; height: 44px; padding: 0 var(--sp-4); border-radius: 980px; background: var(--ground-2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-variant-numeric: tabular-nums; } .tv-chips button[aria-pressed="true"] { background: var(--ink); color: #000; }
 .tv-list { margin-top: var(--sp-5); min-height: 50svh; }
 .tv-line > div { display: grid; gap: var(--sp-2); } .tv-line blockquote { display: grid; gap: var(--sp-2); margin: 0; } .tv-line .pl-ref { margin: 0; } .tv-line blockquote p { font-family: var(--text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); text-wrap: pretty; } .tv-by-who { color: var(--ink-2); }
