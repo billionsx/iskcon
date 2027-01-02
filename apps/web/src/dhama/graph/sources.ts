@@ -297,6 +297,10 @@ for (const [s, p] of nameOf) {
   if (h) continue;
   put({ key: `page:${s || "home"}`, kind: "page", ru: part?.title[1] ?? p.name[1], en: part?.title[0] ?? p.name[0], lineRu: say?.[1], lineEn: say?.[0], names: part ? [part.name[0], part.name[1]] : undefined, href: s ? `/${s}` : "/", img: part?.image, rank: 75, src: "pages.ts" });
 }
+/* разделы приложения, открытые на сайте: прежний поиск их находил */
+for (const m of readFileSync(path(WEB, "src/searchStatic.ts"), "utf8").matchAll(/\{ id: "(calendar|japa|darshan|verse|prasadam|cookbook|offering|dhama|centers|kirtans|katha)", title: "([^"]+)", subtitle: "([^"]+)", keywords: "([^"]*)", href: "?([^"\s}]+)"? \}/g)) {
+  const href = m[5].startsWith("/") ? m[5] : undefined; if (href) put({ key: `page:app-${m[1]}`, kind: "page", ru: m[2], en: m[2], lineRu: m[3].includes("алтар") ? undefined : m[3], extra: m[4], href, ruOnly: true, rank: 50, src: "searchStatic.ts" });
+}
 for (const h of HEADS as any[]) {
   if (h.status !== "live") continue; const dir = path(D, "persons/content", h.id), story = json<any[]>(path(dir, "story.json")), per = `person:${h.id}`;
   let src: Record<string, any> = {}; try { src = json(path(dir, "sources.json")); } catch { /* страница без источников */ }

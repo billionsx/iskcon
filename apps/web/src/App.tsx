@@ -1883,7 +1883,7 @@ const RESERVED: readonly string[] = [
             onFavorites={() => navigate("/favorites")}
             onDonate={openDonate}
             onOpenPath={navigate}
-            onSearch={() => navigate(searchPath("ru"))} />
+            onSearch={() => window.location.assign(searchPath("ru"))} />
         )}
         </Suspense>
         </CardActionsProvider>
