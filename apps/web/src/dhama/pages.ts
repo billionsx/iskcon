@@ -30,19 +30,51 @@ export const DHAMA_PARTS: readonly DhamaPart[] = [
 ];
 export const DHAMA_NAME = "Mahābhāva Dhāma";
 
-/** Раздел сайта: пункт верхнего меню. Семь частей презентации и «Книги». slug — страница, которая открывается с этого пункта. */
-export interface Section { id: string; slug: string; name: Pair; title: Pair; spa: boolean }
+/**
+ * Раздел сайта: lead-страница и страницы под ней. Семь частей презентации, «Шрила Прабхупада» и «Книги». slug — страница, которая открывается с раздела.
+ * Закон карты сайта: docs/dhama/site-map.md. index — имя lead-страницы в указателе, где имя раздела повторило бы заголовок столбца. near — разделы меню, где о lead-странице тоже уместно напомнить.
+ */
+export interface Section { id: string; slug: string; name: Pair; title: Pair; spa: boolean; index?: Pair; near?: readonly string[] }
+const INDEX: Record<string, Pair> = { lineage: ["The paramparā and the waves", "Парампара и волны"], home: ["Goloka Dhāma", "Голока Дхама"], everyone: ["Sampradāyas", "Сампрадаи"] };
 export const SECTIONS: readonly Section[] = [
-  ...DHAMA_PARTS.map((x) => ({ id: x.id, slug: x.slug, name: x.name, title: x.title, spa: true })),
-  { id: "books", slug: "prabhupada-books", name: ["Books", "Книги"], title: ["Books by Śrīla Prabhupāda", "Книги Шрилы Прабхупады"], spa: false },
+  ...DHAMA_PARTS.map((x) => ({ id: x.id, slug: x.slug, name: x.name, title: x.title, spa: true, index: INDEX[x.id] })),
+  // Полный титул: docs/dhama/names.md.
+  { id: "prabhupada", slug: "srila-prabhupada", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], title: ["Śrīla Prabhupāda", "Шрила Прабхупада"], spa: false },
+  { id: "books", slug: "prabhupada-books", name: ["Books", "Книги"], title: ["Books by Śrīla Prabhupāda", "Книги Шрилы Прабхупады"], spa: false, near: ["prabhupada"] },
 ];
+/**
+ * Пункты верхнего меню и столбцы подвала: один список на оба. Слово владельца 02.01.2027: «Махабхава Дхама — это один храм. Главная страница посвящена
+ * полностью МД»; «единая система меню, которая динамически работает на всех уровнях проекта, и единая динамическая система подвала».
+ * sections — разделы пункта по порядку чтения. col — столбец подвала. most — сколько страниц раздела показывает подвал: остальные стоят на lead-странице.
+ * Новый пункт добавляется только по слову владельца.
+ */
+export interface MenuGroup { id: string; name: Pair; sections: readonly string[]; col: number; most?: number }
+export const MENU_GROUPS: readonly MenuGroup[] = [
+  { id: "dhama", name: ["Mahābhāva Dhāma", "Махабхава Дхама"], sections: ["dhama", "unprecedented"], col: 0 },
+  { id: "lila", name: ["Gaurāṅga Līlā", "Гауранга Лила"], sections: ["now", "home", "everyone"], col: 1 },
+  { id: "parampara", name: ["Paramparā", "Парампара"], sections: ["lineage"], col: 1 },
+  { id: "prabhupada", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], sections: ["prabhupada"], col: 2 },
+  { id: "persons", name: ["Personalities", "Личности"], sections: ["here"], col: 2, most: 6 },
+  { id: "books", name: ["Books", "Книги"], sections: ["books"], col: 3 },
+];
+/** Сколько страниц раздела показывает подвал, если у пункта нет своего most. */
+export const FOOT_MOST = 8;
+/**
+ * Вид страницы. По нему сами наполняются каталоги и столбцы: story — рассказ, acharya — ачарья Парампары, person — личность Махабхава Дхамы,
+ * book — книга, reader — читалка, catalogue — полка или перечень, archive — архив, note — заметка, service — служебный экран.
+ */
+export type Kind = "story" | "acharya" | "person" | "book" | "reader" | "catalogue" | "archive" | "note" | "service";
 /** Страница внутри раздела. */
 export interface SitePage {
   /** Адрес на английском без первой черты; по-русски перед ним стоит /ru. */
   slug: string;
-  /** Раздел, в котором она стоит: id из SECTIONS. Порядок строк — порядок чтения внутри раздела. */
+  /** Раздел, в котором она стоит: id из SECTIONS. Ровно один. Порядок строк — порядок чтения внутри раздела. От раздела адрес не зависит. */
   under: string;
   name: Pair;
+  /** Вид страницы. Ставится у каждой строки: проверяет tools/dhama/site_links.cjs. */
+  kind?: Kind;
+  /** Короткое имя для указателя внизу. */
+  short?: Pair;
   /** Другие разделы, где о ней тоже уместно напомнить. */
   near?: readonly string[];
   /** Открывается внутри презентации без перезагрузки. */
@@ -55,32 +87,38 @@ export const LEVELS = "what-is-mahabhava";
 /** Хронология Парампары со всеми источниками (chrono/): страница, открытая сразу на 14 вариантах языков. */
 export const CHRONO = "parampara-chronology";
 export const SITE_PAGES: readonly SitePage[] = [
-  { slug: LEVELS, under: "dhama", name: ["What mahābhāva is", "Что такое махабхава"], near: ["now", "home"], spa: true },
-  { slug: CHRONO, under: "lineage", name: ["The chronology of the paramparā", "Хронология Парампары"], near: ["now"] },
-  { slug: "jagannatha-das-babaji", under: "lineage", name: ["Śrīla Jagannātha dāsa Bābājī Mahārāja", "Шрила Джаганнатха дас Бабаджи Махарадж"] },
-  { slug: "bhaktivinoda", under: "lineage", name: ["Śrīla Bhaktivinoda Ṭhākura", "Шрила Бхактивинода Тхакур"], near: ["now"] },
-  { slug: "gaurakishora-das-babaji", under: "lineage", name: ["Śrīla Gaurakiśora dāsa Bābājī Mahārāja", "Шрила Гаура Кишора дас Бабаджи Махарадж"] },
-  { slug: "bhaktisiddhanta", under: "lineage", name: ["Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"], near: ["now"] },
-  { slug: "srila-prabhupada", under: "lineage", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], near: ["now", "books", "everyone"] },
-  { slug: "srila-prabhupada/photos", under: "lineage", name: ["Śrīla Prabhupāda Photo Archive", "Фотоархив Шрилы Прабхупады"], minor: true },
-  { slug: "movement", under: "lineage", name: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], near: ["dhama", "unprecedented", "everyone", "books"], spa: true },
-  ...noteSlugs.map(slug => ({ slug: "dasa/" + slug, under: "unprecedented", name: ["dāsa", "dāsa"] as Pair, minor: true as const })),
-  { slug: "dasa", under: "unprecedented", name: ["dāsa", "dāsa"], near: ["books"] },
-  { slug: "disciples", under: "lineage", name: ["Disciples of Śrīla Prabhupāda", "Ученики Шрилы Прабхупады"] },
-  { slug: "praudha-maya", under: "here", name: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"], near: ["now", "unprecedented"] },
-  { slug: "ramananda-ray", under: "here", name: ["Śrīla Rāmānanda Rāya", "Шрила Рамананда Рай"] },
-  { slug: "s-class", under: "books", name: ["To Heaven in an S-Class", "В рай на S-class’e"], near: ["unprecedented"] },
-  { slug: "gauranga-book", under: "books", name: ["GAURANGA! The book", "Книга GAURANGA!"], near: ["dhama", "home"] },
-  { slug: "gauranga-book/read", under: "books", name: ["Read GAURANGA!", "Читать GAURANGA!"], minor: true },
-  { slug: "prabhupada-books/search", under: "books", name: ["Search the books", "Поиск по книгам"], minor: true },
-  { slug: "prabhupada-books/favorites", under: "books", name: ["Favorites", "Избранное"], minor: true },
-  { slug: "prabhupada-books/notes", under: "books", name: ["Notes", "Заметки"], minor: true },
-  { slug: "acharya-books", under: "books", name: ["Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Книги Шрилы Бхактивиноды Тхакура и Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"], near: ["lineage"] },
-  { slug: "acharya-books/works", under: "books", name: ["All works of the acharyas", "Все труды ачарьев"], near: ["lineage"], minor: true },
+  // Махабхава Дхама
+  { slug: LEVELS, under: "dhama", kind: "story", name: ["What mahābhāva is", "Что такое махабхава"], near: ["now", "home"], spa: true },
+  ...noteSlugs.map(slug => ({ slug: "dasa/" + slug, under: "unprecedented", kind: "note" as const, name: ["dāsa", "dāsa"] as Pair, minor: true as const })),
+  { slug: "dasa", under: "unprecedented", kind: "story", name: ["dāsa", "dāsa"] },
+  // Парампара
+  { slug: CHRONO, under: "lineage", kind: "archive", name: ["The chronology of the paramparā", "Хронология Парампары"], near: ["now"] },
+  { slug: "jagannatha-das-babaji", under: "lineage", kind: "acharya", name: ["Śrīla Jagannātha dāsa Bābājī Mahārāja", "Шрила Джаганнатха дас Бабаджи Махарадж"], near: ["here"] },
+  { slug: "bhaktivinoda", under: "lineage", kind: "acharya", name: ["Śrīla Bhaktivinoda Ṭhākura", "Шрила Бхактивинода Тхакур"], near: ["now", "here"] },
+  { slug: "gaurakishora-das-babaji", under: "lineage", kind: "acharya", name: ["Śrīla Gaurakiśora dāsa Bābājī Mahārāja", "Шрила Гаура Кишора дас Бабаджи Махарадж"], near: ["here"] },
+  { slug: "bhaktisiddhanta", under: "lineage", kind: "acharya", name: ["Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"], near: ["now", "here"] },
+  // Шрила Прабхупада. Первая строка — lead-страница раздела: по ней Парампара и другие разделы напоминают о ней через near.
+  { slug: "srila-prabhupada", under: "prabhupada", kind: "acharya", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], near: ["lineage", "now", "everyone", "here"] },
+  { slug: "srila-prabhupada/photos", under: "prabhupada", kind: "archive", name: ["Śrīla Prabhupāda Photo Archive", "Фотоархив Шрилы Прабхупады"], minor: true },
+  { slug: "movement", under: "prabhupada", kind: "story", name: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], near: ["dhama"], spa: true },
+  { slug: "disciples", under: "prabhupada", kind: "catalogue", name: ["Disciples of Śrīla Prabhupāda", "Ученики Шрилы Прабхупады"] },
+  // Личности
+  { slug: "praudha-maya", under: "here", kind: "person", name: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"], near: ["now", "unprecedented"] },
+  { slug: "ramananda-ray", under: "here", kind: "person", name: ["Śrīla Rāmānanda Rāya", "Шрила Рамананда Рай"] },
+  // Книги
+  { slug: "acharya-books", under: "books", kind: "catalogue", name: ["Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Книги Шрилы Бхактивиноды Тхакура и Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"], short: ["Books by the ācāryas", "Книги ачарьев"], near: ["lineage"] },
+  { slug: "acharya-books/works", under: "books", kind: "catalogue", name: ["All works of the acharyas", "Все труды ачарьев"], near: ["lineage"], minor: true },
+  { slug: "gauranga-book", under: "books", kind: "book", name: ["GAURANGA! The book", "Книга GAURANGA!"], near: ["dhama", "home"] },
+  { slug: "gauranga-book/read", under: "books", kind: "reader", name: ["Read GAURANGA!", "Читать GAURANGA!"], minor: true },
+  { slug: "s-class", under: "books", kind: "book", name: ["To Heaven in an S-Class", "В рай на S-class’e"], near: ["unprecedented"] },
+  { slug: "prabhupada-books/search", under: "books", kind: "service", name: ["Search the books", "Поиск по книгам"], minor: true },
+  { slug: "prabhupada-books/favorites", under: "books", kind: "service", name: ["Favorites", "Избранное"], minor: true },
+  { slug: "prabhupada-books/notes", under: "books", kind: "service", name: ["Notes", "Заметки"], minor: true },
 ];
 export const sitePage = (slug: string): SitePage | undefined => SITE_PAGES.find((x) => x.slug === slug);
-/** Страницы раздела по порядку, без служебных. */
-export const pagesOf = (id: string): SitePage[] => SITE_PAGES.filter((x) => x.under === id && !x.minor);
+/** Страницы раздела по порядку, без служебных и без lead-страницы раздела: она стоит первой сама. */
+export const isLead = (slug: string): boolean => SECTIONS.some((s) => s.slug === slug);
+export const pagesOf = (id: string): SitePage[] => SITE_PAGES.filter((x) => x.under === id && !x.minor && !isLead(x.slug));
 /** Раздел, которому принадлежит адрес. */
 export const sectionOf = (slug: string): Section | undefined => { const under = SITE_PAGES.find((x) => x.slug === slug)?.under; return SECTIONS.find((x) => x.slug === slug || x.id === under); };
 /** Все страницы в порядке чтения: раздел, за ним его страницы. С последней дорога ведёт на главную. */

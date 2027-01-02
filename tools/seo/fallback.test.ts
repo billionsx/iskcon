@@ -4,10 +4,10 @@ import { Database } from "bun:sqlite";
 import { allCanonicalPaths, ROUTES } from "../../apps/web/src/routes";
 import { appScreen, LOOKUP, missingPage, type Match } from "../../apps/web/src/seo/fallback";
 
-const known = ["/search", ...allCanonicalPaths(), ROUTES.puja(), ROUTES.privacy(), ROUTES.center("example"),
+const known = ["/search", "/ru/search", ...allCanonicalPaths(), ROUTES.puja(), ROUTES.privacy(), ROUTES.center("example"),
   ROUTES.book("bhagavad-gita", "2", "13"), ROUTES.darshanArchive(), "/note/example", "/practice/japa"];
 for (const path of known) assert(appScreen(new URL(path, "https://example.test").pathname), path);
-for (const path of ["/missing-example", "/ru/no-such-page", "/about/unknown", "/unknown/article"]) {
+for (const path of ["/missing-example", "/ru/no-such-page", "/search/unknown", "/ru/search/unknown", "/about/unknown", "/unknown/article"]) {
   assert(!appScreen(path), path);
 }
 const db = new Database(":memory:");
@@ -43,10 +43,10 @@ for (const lang of ["ru", "en"]) {
   assert(body.includes('src="/seo/menu.js"') && body.includes('href="/seo/menu.css"'));
   assert(body.includes('<a class="t-body" href="' + (lang === "ru" ? "/ru" : "/") + '">'));
   assert.equal(body.match(/<h1 /g)?.length, 1);
-  assert(body.includes('action="/search" method="get" role="search"'));
+  assert(body.includes('action="' + (lang === "ru" ? '/ru/search' : '/search') + '" method="get" role="search"'));
   assert(body.includes('for="missing-query"') && body.includes('id="missing-query" type="search" name="q" maxlength="120" required'));
   assert(body.includes('type="submit"') && body.includes('src="/seo/missing-search.js"'));
-  assert.equal(body.includes('Search results currently open in Russian.'), lang === "en");
+  assert.equal(body.includes('Results and linked materials may be in their original languages.'), lang === "en");
   assert.match(response.headers.get("Content-Security-Policy")!, /form-action 'self'/);
   assert(!((await missingPage(path + '?q=%3Cscript%3E', false).text()).includes('%3Cscript%3E')));
   assert(body.includes('/assets/standard-test.css') && !body.includes("external.css"));

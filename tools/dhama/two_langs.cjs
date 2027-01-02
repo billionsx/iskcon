@@ -14,12 +14,12 @@ const RU = /[А-Яа-яЁё]/, js = (f) => ts.transpileModule(fs.readFileSync(D 
 const load = (code, req) => { const m = { exports: {} }; new Function("module", "exports", "require", code)(m, m.exports, req); return m.exports; };
 const json = (f) => JSON.parse(fs.readFileSync(D + f, "utf8")), EN = json("en.json"), DICT = { en: EN, hi: json("hi.json"), bn: json("bn.json") };
 /* langs.ts читается как есть, кроме одного: здесь страницы хинди и бенгали открыты все, чтобы сверить их до выхода */
-const LS = load(js("langs.ts"), (n) => json(n.replace("./", ""))), PG = load(js("pages.ts"), () => LS), MENU = load(js("menu/menu.ts"), (n) => (n.includes("langs") ? LS : PG)), TYPE = load(js("type.ts"), () => ({}));
+const LS = load(js("langs.ts"), (n) => json(n.replace("./", ""))), PG = load(js("pages.ts"), () => LS), HM = load(js("home.ts"), () => LS), MENU = load(js("menu/menu.ts"), (n) => (n.includes("langs") ? LS : /\/home$/.test(n) ? HM : PG)), TYPE = load(js("type.ts"), () => ({}));
 const set = (l) => {
   if (l === true || l === false) l = l ? "en" : "ru"; global.location = { pathname: LS.at(l), search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined;
   const lang = load(js("lang.ts"), (n) => (/(en|hi|bn)\.json/.test(n) ? { __esModule: true, default: DICT[/(en|hi|bn)\.json/.exec(n)[1]] } : n.includes("langs") ? { ...LS, isOpen: () => true } : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }));
   const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : n.includes("type") ? TYPE : {})); const any = new Proxy({}, { get: () => () => 1 });
-  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/langs") ? LS : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any)); lang.readLang(); return { lang, canon, show };
+  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/langs") ? LS : n.includes("/lang") ? lang : n.includes("/pages") ? PG : /\/home$/.test(n) ? HM : n.includes("menu/menu") && !n.includes("client") ? MENU : any)); lang.readLang(); return { lang, canon, show };
 };
 /** На экране всегда одна надпись («Косяк», владелец, 29.12.2026: титул лежал поверх стиха). Смена слов проигрывается с рваными кадрами и прыжками прокрутки. */
 function oneWord() {
@@ -97,12 +97,25 @@ function accepted(scenes) {
   if (parts.length !== 7) out.push(`частей должно быть семь, а не ${parts.length}`);
   if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
 }
-/** Короткая главная: у каждой части есть вход на её страницу, каждый блок главной целиком стоит на странице части, а то, что владелец хвалил, на виду. */
+/** Главная о самой Махабхава Дхаме. Слово владельца 02.01.2027: «это должна быть страница о Самом алтаре Махабхава Дхамы, а оттуда уже связи со всем остальным
+ *  и с ИСККОН и с Прабхупадой и с Гауранга Лидой»; «Махабхава Дхама — это один храм. Главная страница посвящена полностью МД». Этим снят прежний закон от 28.12.2026
+ *  «главная начинается с определения с лианами»: лианы и лиана бхакти остаются на главной рядом, но стоят в главе «Что такое махабхава», после самой Дхамы.
+ *  Главы главной идут по src/dhama/home.ts; каждый блок главной целиком стоит на странице части; на каждую часть с главной ведёт ссылка или карточка раздела;
+ *  ссылку называет страница, а не «Подробнее о…» («мы ни к кому не обращаемся», 01.01.2027); сцены о Гауранга Лиле вообще, Голоке и одном древе на главной не стоят;
+ *  то, что владелец хвалил, на виду. */
 function short(a) {
-  const out = [], key = (s) => `${s.t}|${s.fx ?? ""}|${s.images?.[0] ?? s.src ?? s.title ?? s.text ?? s.parts?.[0]?.text ?? ""}`, whole = new Set(a.scenes.slice(0, a.book.reduce((x, y) => x + y, 0)).map(key)), own = new Set(["enter", "chronicle", "instagram", "beyond", "bridge"]);
-  for (const x of PG.DHAMA_PARTS) if (!a.home.some((s) => s.t === "enter" && s.slug === x.slug)) out.push(`на главной нет входа в /${x.slug}`);
+  const out = [], key = (s) => `${s.t}|${s.fx ?? ""}|${s.images?.[0] ?? s.src ?? s.title ?? s.text ?? s.parts?.[0]?.text ?? ""}`, whole = new Set(a.scenes.slice(0, a.book.reduce((x, y) => x + y, 0)).map(key)), own = new Set(["enter", "chronicle", "instagram", "beyond", "bridge", "sections"]);
+  const doors = new Set(a.home.flatMap((s) => (s.t === "sections" ? s.cards.map((c) => c.to) : [])));
+  for (const x of PG.DHAMA_PARTS) if (!a.home.some((s) => s.t === "enter" && s.slug === x.slug) && !doors.has(x.id)) out.push(`с главной нет пути в /${x.slug}: ни ссылки, ни карточки раздела`);
+  for (const id of doors) if (!PG.SECTIONS.some((x) => x.id === id)) out.push(`карточка главной ведёт в раздел «${id}», а такого в pages.ts нет`);
+  if (!a.home.some((s) => s.t === "beyond")) out.push("на главной нет карточек о Шриле Прабхупаде и ИСККОН");
   for (const s of a.home) if (!own.has(s.t) && !whole.has(key(s))) out.push(`блок стоит только на главной: ${key(s).slice(0, 120)}`);
-  const k = a.home.findIndex((s) => s.fx === "vines"); if (k !== 0 || a.home[1]?.t !== "path") out.push("главная начинается с определения с лианами, сразу за ним лиана бхакти");
+  const ids = HM.HOME_CHAPTERS.map((x) => x.id), got = a.home.filter((s) => s.t === "bridge" && s.id).map((s) => s.id), free = new Set(["feed", "instagram"]);   // ленты и Instagram нет, пока в базе нет их блоков
+  if (got.join() !== ids.filter((x) => got.includes(x)).join()) out.push(`главы главной стоят не по порядку home.ts: ${got.join(", ")}`);
+  for (const id of ids) if (!got.includes(id) && !free.has(id)) out.push(`на главной нет главы «${id}» из home.ts`);
+  if (a.home[0]?.id !== "dhama" || a.home[1]?.t !== "figure") out.push("главная начинается с самой Махабхава Дхамы: первой стоит глава «dhama» и снимок всей Дхамы");
+  const k = a.home.findIndex((s) => s.fx === "vines"); if (k < 0 || a.home[k + 1]?.t !== "path") out.push("на главной нет определения с лианами или сразу за ним не стоит лиана бхакти");
+  for (const s of a.home) { if (s.t === "enter" && /^Подробнее/.test(s.text)) out.push(`ссылка главной обращается к читателю: ${s.text}`); if (s.t === "wave" || ["wait", "union", "goloka", "one"].includes(s.fx)) out.push(`на главной стоит сцена не о самой Махабхава Дхаме: ${s.fx ?? s.t}`); }
   const way = a.home.find((s) => s.t === "path")?.only; if (way) for (let j = 0; j < 9; j++) if (!way.includes(j)) out.push(`в лиане бхакти на главной нет ступени ${j + 1} из девяти, от шраддхи до премы`);   // слово владельца 29.12.2026
   const names = [...fs.readFileSync(D + "path.tsx", "utf8").matchAll(/^  \{ name: "([^"]+)"/gm)].map((m) => m[1]).join(", ");   // «Бхава пропущена в лиане», 29.12.2026: Мадхья 23.9–13 и 23.42, все по порядку
   if (names !== "śraddhā, sādhu-saṅga, bhajana-kriyā, anartha-nivṛtti, niṣṭhā, ruci, āsakti, bhāva, prema, sneha, māna, praṇaya, rāga, anurāga, bhāva, mahābhāva, mahābhāva") out.push("в лиане бхакти пропущена или сместилась ступень: " + names);

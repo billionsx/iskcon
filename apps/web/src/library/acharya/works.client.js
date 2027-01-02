@@ -73,33 +73,64 @@
     return [n, q.length > 0];
   };
   // Состояние только у текущей записи истории: не меняем URL, не создаём запись и не храним запросы глобально.
-  let returnLink = null;
-  document.querySelector(".works").addEventListener("click", e => {
-    const a = e.target.closest(".list li a");
-    returnLink = a && e.detail === 0 && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey
-      && a.origin === location.origin && (!a.target || a.target === "_self") && !a.hasAttribute("download")
-      ? a : null;
-  });
-  const restoreFocus = marker => {
-    if (!marker || typeof marker.href !== "string" || typeof marker.group !== "string") return;
-    if (document.activeElement !== document.body && document.activeElement !== document.documentElement) return;
+  const earlyReturn = language === "ru" || language === "en";
+  let returnLink = null, returnRow = null, clickedSaved = false;
+  const rowMarker = a => a ? { group: key(a.closest("details")), href: a.getAttribute("href") } : null;
+  const resolveRow = marker => {
+    if (!marker || typeof marker.href !== "string" || typeof marker.group !== "string") return null;
     const g = groups.find(g => key(g) === marker.group && g.open && !g.hidden);
-    const a = g && [...g.querySelectorAll("li:not([hidden]) a")].find(a => a.getAttribute("href") === marker.href);
-    a?.focus({ preventScroll: true });
+    const hits = g && [...g.querySelectorAll("li:not([hidden]) a")].filter(a => a.getAttribute("href") === marker.href);
+    return hits?.length === 1 ? hits[0] : null;
+  };
+  const restoreFocus = marker => {
+    if (document.activeElement !== document.body && document.activeElement !== document.documentElement) return;
+    resolveRow(marker)?.focus({ preventScroll: true });
   };
   const save = () => { try {
-    const s = history.state; if (s !== null && (typeof s !== "object" || Array.isArray(s))) return;
-    history.replaceState({ ...s, worksIndexSearch: { value: field.value, open: opened(), before, focus: returnLink === document.activeElement && returnLink ? { group: key(returnLink.closest("details")), href: returnLink.getAttribute("href") } : null } }, "");
-  } catch {} };
-  const restore = () => {
+    const s = history.state; if (s !== null && (typeof s !== "object" || Array.isArray(s))) return false;
+    const marker = rowMarker(returnRow);
+    const place = !earlyReturn ? undefined : marker ? { ...marker, top: returnRow.getBoundingClientRect().top, y: window.scrollY } : { y: window.scrollY };
+    history.replaceState({ ...s, worksIndexSearch: { value: field.value, open: opened(), before, place, focus: returnLink === document.activeElement ? rowMarker(returnLink) : null } }, "");
+    return true;
+  } catch { return false; } };
+  document.querySelector(".works").addEventListener("click", e => {
+    const a = e.target.closest(".list li a");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey
+      || a.origin !== location.origin || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    returnRow = a;
+    returnLink = e.detail === 0 && a === document.activeElement ? a : null;
+    // Safari may deny history writes in pagehide when crossing to the library shell.
+    // Commit to the *outgoing* history entry while its link still has the user gesture.
+    if (earlyReturn) clickedSaved = save();
+  });
+  let restoredPlace = false;
+  const restorePlace = marker => {
+    if (restoredPlace || !marker || !Number.isFinite(marker.y)) return;
+    restoredPlace = true;
+    let cancelled = false;
+    const cancel = () => { cancelled = true; };
+    const types = ["wheel", "touchstart", "pointerdown", "keydown"];
+    for (const t of types) window.addEventListener(t, cancel, { capture: true, once: true });
+    requestAnimationFrame(() => {
+      for (const t of types) window.removeEventListener(t, cancel, true);
+      if (cancelled) return;
+      const row = resolveRow(marker);
+      const y = row && Number.isFinite(marker.top) ? window.scrollY + row.getBoundingClientRect().top - marker.top : marker.y;
+      if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+    });
+  };
+  const restore = back => {
     const s = history.state?.worksIndexSearch;
     if (s && typeof s.value === "string" && list(s.open) && (s.before === null || list(s.before))) {
       field.value = s.value; before = s.before; run(s.open);
-      if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") restoreFocus(s.focus);
+      if (back) { restoreFocus(s.focus); if (earlyReturn) restorePlace(s.place); }
     } else if (field.value) run();
   };
-  field.addEventListener("input", () => announce(...run()));
-  window.addEventListener("pagehide", () => { clearTimeout(announceTimer); save(); });
-  window.addEventListener("pageshow", e => { if (!e.persisted) restore(); else restoreFocus(history.state?.worksIndexSearch?.focus); returnLink = null; });
-  restore();
+  field.addEventListener("input", () => { returnLink = returnRow = null; clickedSaved = false; announce(...run()); });
+  window.addEventListener("pagehide", () => { clearTimeout(announceTimer); if (!clickedSaved) save(); restoredPlace = false; });
+  window.addEventListener("pageshow", e => {
+    const back = e.persisted || performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+    restore(back); returnLink = returnRow = null; clickedSaved = false;
+  });
+  restore(performance.getEntriesByType("navigation")[0]?.type === "back_forward");
 })();

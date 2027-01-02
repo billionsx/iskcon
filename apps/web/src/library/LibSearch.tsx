@@ -19,11 +19,11 @@ function Place({ hit, q, phrase, onOpen }: { hit: Hit; q: string[]; phrase: bool
   const [settled, setSettled] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const key = String(phrase) + ":" + q.join(" ");
-  useEffect(() => { const ac = new AbortController(); if (phrase) { setF(null); setSettled(false); } open(hit, q, ac.signal, phrase).then((x) => { if (!ac.signal.aborted) setF(x); }).catch(() => undefined).finally(() => { if (!ac.signal.aborted) setSettled(true); }); return () => ac.abort(); }, [hit.unit, key, attempt]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const ac = new AbortController(); setF(null); setSettled(false); open(hit, q, ac.signal, phrase, attempt > 0).then((x) => { if (!ac.signal.aborted) setF(x); }).catch(() => undefined).finally(() => { if (!ac.signal.aborted) setSettled(true); }); return () => ac.abort(); }, [hit.unit, key, attempt]);   // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <button type="button" className="lib-hit" data-search-work={hit.work} data-search-unit={hit.unit} data-search-settled={settled} onClick={() => { if (f) onOpen([bookPath(hit.work), ...f.path].join("/"), f.block, hit); else if (phrase && settled) setAttempt(n => n + 1); }}>
-      <b>{f?.label ?? (phrase && settled ? tx("Не удалось загрузить отрывок.") : "\u00a0")}</b>
-      <span>{f ? marks(f.text, q, phrase).map((m, i) => (m.on ? <mark key={i}>{m.t}</mark> : m.t)) : phrase && settled ? tx("Повторить загрузку отрывка") : "\u00a0"}</span>
+    <button type="button" className="lib-hit" data-search-work={hit.work} data-search-unit={hit.unit} data-search-settled={settled} aria-busy={!settled} onClick={() => { if (f) onOpen([bookPath(hit.work), ...f.path].join("/"), f.block, hit); else if (settled) setAttempt(n => n + 1); }}>
+      <b>{f?.label ?? (settled ? tx("Не удалось загрузить отрывок.") : "\u00a0")}</b>
+      <span>{f ? marks(f.text, q, phrase).map((m, i) => (m.on ? <mark key={i}>{m.t}</mark> : m.t)) : settled ? tx("Повторить загрузку отрывка") : "\u00a0"}</span>
     </button>
   );
 }

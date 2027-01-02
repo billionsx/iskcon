@@ -14,9 +14,10 @@ import { HEADS } from "../persons/heads";
 import { pathOf } from "../persons/address";
 import { sitePage } from "../pages";
 import { isOpen } from "../langs";
+import anchors from "../../../../../docs/dhama/disciples-history/anchors.json";
 import originalExtras from "../../../../../docs/data/dhama/original-extras.json";
 import { ORIGIN } from "../../routes";
-import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, type Menu } from "../menu/menu";
 import { hotIn, typeset } from "../type";
 import { LANGS, at as siteAt, cited, langsOf, type Lang } from "../langs";
 import { native } from "../translit";
@@ -25,7 +26,7 @@ import { profilesFor } from "./profiles";
 import { makeView } from "./view";
 
 type Words = Record<Lang, string>;
-interface More { dhama?: string; e?: Record<string, { u: string[]; p?: number }>; day?: 1; q?: 1; b?: string; l?: string; s2?: [string, string]; s3?: [string, string, string, string] }
+interface More { id: string; dhama?: string; e?: Record<string, { u: string[]; p?: number }>; day?: 1; q?: 1; b?: string; l?: string; s2?: [string, string]; s3?: [string, string, string, string] }
 /** имя латиницей, имя по-русски, окончание: m — дас, f — деви даси, d — даси; дата; место; подробности */
 type Row = [en: string, ru: string, end: string, date: string, at: number, more: More];
 interface Data { places: [string, string, string, string][]; people: Row[] }
@@ -39,12 +40,15 @@ const LENS = I(`<circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/>`
 
 function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
   const bad: string[] = [], day = /^(19(53|6[6-9]|7[0-7])(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?)?$/;
-  const publicIds = new Set(originalExtras.roster.flatMap(g => g.items.flatMap(i => "id" in i && i.id ? [i.id] : []))), marked = new Set<string>();
+  const publicIds = new Set(originalExtras.roster.flatMap(g => g.items.flatMap(i => "id" in i && i.id ? [i.id] : []))), marked = new Set<string>(), ids = new Set<string>(), sp = anchors.sp as Record<string, string>;
   d.people.forEach((p, i) => {
     const say = (s: string) => bad.push(`ученик ${i + 1}, ${p[0]}: ${s}`), x = p[5];
     if (!p[0] || !p[1]) say("нет имени"); if (/[А-Яа-яЁё]/.test(p[0]) || /[A-Za-z]/.test(p[1])) say("имя не на своём языке"); if (!["m", "f", "d", ""].includes(p[2])) say("непонятное окончание");
     if (!day.test(p[3])) say(`дата «${p[3]}»`); if ((p[3].length === 10) !== !!x.day) say("день показан без обряда или обряд без дня"); if (p[4] >= d.places.length) say("нет такого места");
-    for (const k of Object.keys(x)) if (!["day", "q", "b", "l", "s2", "s3", "e", "dhama"].includes(k)) say(`лишнее поле «${k}»: о человеке здесь только посвящения`);
+    for (const k of Object.keys(x)) if (!["day", "q", "b", "l", "s2", "s3", "e", "dhama", "id"].includes(k)) say(`лишнее поле «${k}»: о человеке здесь только посвящения`);
+    const anchor = createHash("sha256").update(JSON.stringify([p[0], p[3], p[4], x.l ?? null])).digest("hex").slice(0, 24);
+    if (!/^sp-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x.id) || x.id !== sp[anchor] || ids.has(x.id)) say("постоянный ID не совпадает с утверждённой картой");
+    ids.add(x.id);
     if (x.dhama !== undefined) { if (!publicIds.has(x.dhama) || marked.has(x.dhama)) say("неподтверждённая или повторная связь с публичным составом Дхамы"); marked.add(x.dhama); }
     for (const [step,e] of Object.entries(x.e || {})) {
       if (!["1","2","3"].includes(step) || (step !== "1" && !x[step === "2" ? "s2" : "s3"])) say("источник неизвестной ступени");
@@ -52,6 +56,7 @@ function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
       if (e.p !== undefined && (!Number.isInteger(e.p) || e.p < 0 || e.p >= d.places.length || step === "1")) say("неверное место ступени");
     }
   });
+  if (ids.size !== Object.keys(sp).length) bad.push("карта постоянных ID не покрывает реестр");
   for (const p of d.places) for (const l of ALL) if (!p[COL[l]]) bad.push(`место «${p[0]}»: нет имени на языке «${l}»`);
   if (d.people.length < 4000) bad.push(`в списке только ${d.people.length} имён`); if (d.people[0]?.[3] !== "1953") bad.push("первым стоит не Ачарья Прабхакара");
   for (const [k, v] of Object.entries(ui)) { for (const l of ALL) if (!v[l]) bad.push(`ui.${k}: нет текста на языке «${l}»`); if (/[А-Яа-яЁё]/.test(v.en)) bad.push(`ui.${k}: в английском тексте русские буквы`); }
@@ -63,7 +68,7 @@ function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
 const pack = (d: Data, l: Lang, u: (k: string) => string) => {
   const ru = l === "ru", k = ru ? 1 : 0, name = (en: string, r: string) => (ru ? r : l === "en" ? en : own(en, l)), END: Record<string, number> = { "": 0, m: 1, f: 2, d: 3 };
   const p = d.people.map(([en, rus, end, date, place, x]) => { const y: More = { ...x }; delete y.b; if (x.s3) y.s3 = [x.s3[0], x.s3[1], name(x.s3[2], x.s3[3]), x.s3[3 - k]]; const other = ru || l !== "en" ? en : rus; return [name(en, rus), END[end], date, place, y, [other, x.b].filter(Boolean).join(" "), x.b ? other.length : 0]; });
-  const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next", "initiations", "stepFilter", "stepAll", "stepFirst", "stepSecond", "stepThird", "orderAll", "orderFirst", "orderSecond", "orderThird", "byLetter", "noEventYear", "byLetterOn", "letterTo", "stepExact", "allPlaces", "stepDhama", "orderDhama", "manifested", "manifestedF"].map((x) => [x, u(x)]));
+  const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next", "initiations", "stepFilter", "stepAll", "stepFirst", "stepSecond", "stepThird", "orderAll", "orderFirst", "orderSecond", "orderThird", "byLetter", "noEventYear", "byLetterOn", "letterTo", "stepExact", "allPlaces", "stepDhama", "orderDhama", "manifested", "manifestedF", "cardMissing", "cardOutside"].map((x) => [x, u(x)]));
   const dhamaPages = Object.fromEntries(HEADS.filter(h => h.status === "live" && sitePage(h.slug) && isOpen(l, h.slug) && d.people.some(row => row[5].dhama === h.id)).map(h => [h.id, pathOf(h, l)]));
   return { l, w, dhamaPages, profiles: profilesFor(d.people, l), at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
 };
@@ -94,7 +99,7 @@ ${globalBar(menu)}${localBar(menu)}
 <main>
 <section class="hero"><h1>${esc(u("title")).replace(/(Śrīla|Шрилы) \S+$|^(?:श्रील प्रभुपाद|শ্রীল প্রভুপাদের)/, '<span class="sp">$&</span>')}</h1><p class="founder">${t("founder")}</p>
 <form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form>
-<div id="catalogue-state" hidden data-loading="${a("catalogueLoading")}" data-error="${a("catalogueError")}"><p id="catalogue-status" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="pill" id="catalogue-retry" hidden>${a("catalogueRetry")}</button></div></section>
+<div id="catalogue-state" hidden data-loading="${a("catalogueLoading")}" data-error="${a("catalogueError")}"><p id="catalogue-status" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="pill" id="catalogue-retry" hidden>${a("catalogueRetry")}</button></div><p id="card-address-status" class="sum" role="status" tabindex="-1" hidden></p></section>
 <div id="hits" hidden></div>
 ${quote(words[0], l)}
 <section id="years" data-mode="y"><h2 class="total" aria-live="polite">${V.num(n)} ${V.many(n)} ${a("orderAll")}</h2>
@@ -108,7 +113,7 @@ ${quote(words[0], l)}
 </main>
 <div id="rail" data-mode="y"><div class="r-y">${C.ry}</div><div class="r-p">${C.rp}</div></div>
 <dialog id="who" tabindex="-1" autofocus aria-labelledby="who-name"><div id="who-close"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button></div><div id="who-in"></div></dialog>
-${nextBar(menu)}${footBar(menu, notes)}
+${footBar(menu, notes)}
 <script src="${js}" defer></script>
 </body>
 </html>

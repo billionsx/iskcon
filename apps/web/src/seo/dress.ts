@@ -47,14 +47,14 @@ function road(bare: string, l: Lang, title: string): [name: string, bare: string
     return [[say(l, books.name), "/" + books.slug], [say(l, all.name), "/" + all.slug], ...(up ? [[titleOf(up, l), `/acharya-books/works/${up.id}`] as [string, string]] : []), ...(one ? [[titleOf(one, l), bare] as [string, string]] : [])];
   }
   const slug = bare.slice(1), sec = sectionOf(slug), page = sitePage(slug); if (!sec) return [[short(title), bare]];
-  const own: [string, string] = [page ? say(l, page.name) : say(l, sec.name), bare], up = slug.includes("/") ? sitePage(slug.split("/")[0]) : undefined;
+  const own: [string, string] = [page ? say(l, page.name) : say(l, sec.name), bare], head = slug.includes("/") ? sitePage(slug.split("/")[0]) : undefined, up = head?.slug === sec.slug ? undefined : head;
   return sec.slug === slug ? [own] : [[say(l, sec.name), "/" + sec.slug], ...(up ? [[say(l, up.name), "/" + up.slug] as [string, string]] : []), own];
 }
 /** О чём страница: личность, книга, труд. Книги библиотеки ставят свои данные сами (library/seo.ts). */
 function subject(path: string, l: Lang, s: Seen): Ld | null {
   const hit = personaAt(path); if (hit?.kind === "page") {
     const h = hit.head, names = [...new Set(Object.values(h.name).concat(Object.values(h.short)))].filter((x) => x !== h.name[hit.lang]);
-    return { "@type": sitePage(h.slug)?.under === "lineage" ? "Person" : "Thing", name: h.name[hit.lang], alternateName: names, image: s.image, url: abs(path), description: s.about };
+    return { "@type": sitePage(h.slug)?.kind === "acharya" ? "Person" : "Thing", name: h.name[hit.lang], alternateName: names, image: s.image, url: abs(path), description: s.about };
   }
   if (path === join(l, "/dasa")) return { "@type": "Person", name: "dāsa", url: abs(path), description: s.about };
   if (path.startsWith(join(l, "/dasa/")) && bookAt(path)?.page) return { "@type": "Article", author: person("dāsa", "dasa", l), url: abs(path), description: s.about };

@@ -457,11 +457,11 @@ export function Toggle({ on, busy, onToggle, tint = "var(--color-gold)" }: {
  * капсула высотой 38, врезка 20 от края, заливка цвета карточки, БЕЗ обводки,
  * читается мягкой тенью; лупа 14 слева на отступе 13; подпись 17 серым.
  */
-export function SearchField({ value, onChange, placeholder, inputRef, onKeyDown, onClear, autoFocus }: {
+export function SearchField({ value, onChange, placeholder, inputRef, onKeyDown, onClear, autoFocus, inputLabel, clearLabel }: {
   value: string; onChange: (v: string) => void; placeholder: string;
   inputRef?: (el: HTMLInputElement | null) => void;
   onKeyDown?: (e: KeyboardEvent<HTMLInputElement>) => void;
-  onClear?: () => void; autoFocus?: boolean;
+  onClear?: () => void; autoFocus?: boolean; inputLabel?: string; clearLabel?: string;
 }) {
   return (
     <div style={{
@@ -479,12 +479,12 @@ export function SearchField({ value, onChange, placeholder, inputRef, onKeyDown,
       </svg>
       <input
         ref={inputRef} value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={onKeyDown}
-        placeholder={placeholder} inputMode="search" autoFocus={autoFocus}
+        placeholder={placeholder} aria-label={inputLabel} inputMode="search" autoFocus={autoFocus}
         style={{
           flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontFamily: 'var(--font-text)', fontSize: 'var(--text-body)', lineHeight: 'var(--lh-body)', letterSpacing: 'var(--ls-body)', color: INK, padding: 0,
         }} />
       {value && onClear && (
-        <button type="button" aria-label={tx("Очистить")} onClick={onClear}
+        <button type="button" aria-label={clearLabel ?? tx("Очистить")} onClick={onClear}
           style={{ flexShrink: 0, display: "grid", placeItems: "center", width: 18, height: 18, padding: 0,
             border: "none", borderRadius: "50%", background: "var(--color-label-3)",
             color: "var(--color-card)", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>

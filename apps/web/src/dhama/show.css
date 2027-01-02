@@ -81,7 +81,10 @@
 @media (prefers-reduced-motion: reduce) { .mds-cut, .mds-cut.on { transition: none; } }
 .mds-hero h1.mds-hero-logo, .mds-hero .h1.mds-hero-logo { margin: 0; line-height: 0; text-shadow: none; }
 .mds-hero-logo img { width: clamp(132px, min(32vw, 17.5svh), 184px); height: auto; }
-.mds-hero-logo + .mds-hero-slogan { margin-top: 26px; }
+/* Знак, слово и описание стоят на одном шаге (--hero-gap, из шкалы --sp-* в standard.css): между знаком и словом столько же, сколько между словом и описанием.
+   Слово владельца 02.01.2027: «логотип и надписи все равно криво сверстаны, расстояния между элементами разные!» Шаг меняется только вместе с экраном, и сразу для обоих. */
+.mds-hero { --hero-gap: var(--sp-6); }
+.mds-hero .mds-hero-logo + .mds-hero-slogan, .mds-hero .mds-hero-slogan + .mds-hero-lead { margin-top: var(--hero-gap); }
 
 .mds-outro { text-align: center; padding-bottom: calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); }
 .mds-outro .mds-headline { max-width: 15em; margin: 16px auto 0; }
@@ -109,9 +112,9 @@
   .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(24px, 4.4svh, 60px)); }
   .mds .mds-hero { min-height: min(160vw, 720px); }   /* низкий iPhone: первый экран выше окна, знак и слова не поднимаются на лики Божеств */
   .mds-hero .mds-hero-logo img { width: clamp(118px, min(35vw, 17.6svh), 184px); }
-  .mds-hero .mds-hero-slogan { margin-top: clamp(14px, 2.4svh, 22px); } .mds-hero .mds-hero-slogan + .mds-hero-lead { margin-top: 12px; }
+  .mds-hero { --hero-gap: var(--sp-4); }
 }
-@media (max-aspect-ratio: 4/5) and (max-height: 760px) { .mds-hero .mds-hero-logo img { width: 88px; } .mds-hero .mds-hero-slogan { margin-top: 12px; } .mds-hero .mds-hero-slogan + .mds-hero-lead { margin-top: 8px; } .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); } }
+@media (max-aspect-ratio: 4/5) and (max-height: 760px) { .mds-hero .mds-hero-logo img { width: 88px; } .mds-hero { --hero-gap: var(--sp-3); } .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); } }
 /* Широкий экран: вертикальный снимок стоит справа в свою полную чёткость, слева на чёрном — знак и слова. «Фото не качественное
    на главной» (снимок владельца с Мака 28.12.2026): прежний кадр в 2000 точек растягивался на экран в 2880. */
 @media (min-aspect-ratio: 4/5) {
@@ -119,8 +122,9 @@
   .mds-hero-side ~ .mds-hero-veil { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 14%); }
   .mds-hero-side ~ .mds-hero-copy { top: 0; right: 46vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 52px 0 0 var(--gutter) !important; text-align: left; }
   .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-logo img { width: clamp(132px, 23svh, 214px); }
-  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-slogan { margin: clamp(24px, 4.2svh, 42px) 0 0 -0.05em; }
-  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-lead { max-width: min(25em, 38vw); margin: 16px 0 0; }
+  .mds-hero { --hero-gap: var(--sp-8); }
+  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-slogan { margin: var(--hero-gap) 0 0 -0.05em; }
+  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-lead { max-width: min(25em, 38vw); margin: var(--hero-gap) 0 0; }
 }
 .mds-hero-copy {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 11svh, 120px));
@@ -308,8 +312,7 @@ html.first .mds:not(#first) :is(.mds-hero-pin picture, .mds-hero h1, .mds-hero-s
 
 /* ── слоган: имя храма — строкой, слово «Беспрецедентно» — во всю ширину кадра ── */
 .mds-hero-slogan { margin: 6px calc(-1 * var(--mds-gutter) + 14px) 0; font-family: var(--font-display); font-size: var(--t-slogan); line-height: var(--l-slogan); letter-spacing: var(--k-slogan); font-weight: 600; white-space: nowrap; color: var(--mds-ink); animation: mds-rise 0.9s 0.1s var(--mds-ease) both; }
-.mds-hero-slogan + .mds-hero-lead { margin-top: 18px; }
-@media (min-width: 1069px) { .mds-hero .mds-hero-lead { max-width: 44em; margin-top: 12px; } .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(44px, 7svh, 84px)); } }   /* лотос знака не заходит на Божеств в середине снимка */
+@media (min-width: 1069px) { .mds-hero .mds-hero-lead { max-width: 44em; } .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(44px, 7svh, 84px)); } }   /* лотос знака не заходит на Божеств в середине снимка */
 
 /* ── слово даса из канала и @mahabhava: прямой шрифт, а не курсив писаний ── */
 .mds-by { margin-top: clamp(20px, 3vw, 32px); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--mds-ink-2); }

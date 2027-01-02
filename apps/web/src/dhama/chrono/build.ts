@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { ORIGIN } from "../../routes";
 import { at, tongueOf, tonguesOf, twins, type AnyLang } from "../langs";
-import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, type Menu } from "../menu/menu";
 import { CHRONO } from "../pages";
 import { check, SOULS } from "./data";
 import { chart, differs, type Voice, type Words } from "./view";
@@ -37,7 +37,7 @@ function page(v: Voice, css: string, js: string): string {
 <body class="dhs chr-page-own">
 ${globalBar(menu)}${localBar(menu)}
 <main><section class="chr" id="chrono">${chart(v, { tag: "h1" })}</section><div id="differ">${differs(v)}</div></main>
-${nextBar(menu)}${footBar(menu)}
+${footBar(menu)}
 <script src="${js}" defer></script>
 </body>
 </html>

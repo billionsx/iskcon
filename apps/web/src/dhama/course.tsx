@@ -12,12 +12,15 @@ import { homePath, openPage, pageNow, t, tongue, type Lang, type Page } from "./
 import { rememberNavState, replaceAnchor } from "../nav";
 import { say } from "./langs";
 import { DHAMA_PARTS, LEVELS, sitePage } from "./pages";
+import { HOME_CHAPTERS, HOME_WAS, HOME_YET } from "./home";
 import { footBar, globalBar, localBar, nextBar, type Link, type Menu } from "./menu/menu";
 import { wireFoot, wireMenu, type MenuControl } from "./menu/menu.client";
 import { calm } from "./stage";
 
 /** Части по порядку: место на главной и короткое имя для строки на Маке. Полные имена — заголовки самих страниц. */
 const PARTS = DHAMA_PARTS.map((x) => [x.id, x.label] as const);
+/** Главы главной (home.ts): их адреса и порядок. Пока в базе прежняя главная из семи частей, она идёт по PARTS. */
+const HOME = HOME_CHAPTERS.map((x) => [x.id, x.name[1]] as const);
 /** Где стоит читатель: блок страницы и доля его высоты. «Назад» возвращает ровно туда. */
 interface Place { v: number; i: number; f: number }
 const placeOf = (el: HTMLElement | null): Place | null => { const kids = [...(el?.querySelector(".mds-main")?.children ?? [])], i = kids.findIndex((n) => n.getBoundingClientRect().bottom > 80); if (!el || i < 0 || el.scrollTop < el.clientHeight * 0.5) return null; const r = kids[i].getBoundingClientRect(); return { v: kids.length, i, f: (80 - r.top) / Math.max(1, r.height) }; };
@@ -50,9 +53,9 @@ function menuOf(l: Lang, here: string, exit = false, own = ""): Menu {
 /** Конец страницы: переход к следующей (кроме главной) и подвал (menu/menu.ts → nextBar, footBar). Ссылки и раскрытие связывает Course. */
 export function Foot({ page, own }: { page: string; own: boolean }) { const en = tongue(), here = pageNow(), html = useMemo(() => (page === "wait" ? "" : (own ? nextBar(menuOf(en, here)) : "") + footBar(menuOf(en, here))), [en, here, own, page]); return <div dangerouslySetInnerHTML={{ __html: html }} />; }
 
-/** Меню страницы: part — номер открытой части (0 — главная), parts — места страницы о Шриле Прабхупаде и ИСККОН. */
-export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own }: { root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: (to: Lang) => void; part?: number; parts?: Names }) {
-  const NAMES: Names = own ?? PARTS, here1 = pageNow(), names = useRef<Names>(NAMES); names.current = NAMES;
+/** Меню страницы: part — номер открытой части (0 — главная), parts — места страницы о Шриле Прабхупаде и ИСККОН, chapters — главная стоит по главам home.ts. */
+export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own, chapters = false }: { root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: (to: Lang) => void; part?: number; parts?: Names; chapters?: boolean }) {
+  const NAMES: Names = own ?? (chapters ? HOME : PARTS), here1 = pageNow(), names = useRef<Names>(NAMES); names.current = NAMES;
   const menu = useRef<HTMLDivElement>(null), ctl = useRef<MenuControl | null>(null), acts = useRef<{ onBack?: () => void; onLang: (to: Lang) => void }>({ onBack, onLang }); acts.current = { onBack, onLang };
   const veil = useRef<HTMLDivElement>(null), flying = useRef<number>(0), seek = useRef<(hash: string) => HTMLElement | null>(() => null);
   const en = tongue(), exit = !!onBack, own1 = own ? own.map((x) => x.join("\u0001")).join("\u0002") : "";
@@ -64,6 +67,9 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
     const land = () => {
       if (!to) { el.scrollTop = 0; return; } const room = to.closest<HTMLElement>(".mds-main > *") ?? to; room.style.removeProperty("content-visibility"); room.style.removeProperty("height");
       const r = to.getBoundingClientRect(); if (f) { el.scrollTop += r.top + r.height * f - 80; return; }
+      /* глава главной начинается пустой меткой: встаём к первым словам её блока, под строку страницы, а закреплённая сцена, как и прежде, встаёт в самый верх */
+      const lead = to.matches(".mds-mark[id]") ? (to.nextElementSibling as HTMLElement | null) : null;
+      if (lead && !lead.matches(".mds-pin")) { lead.style.removeProperty("content-visibility"); lead.style.removeProperty("height"); el.scrollTop += lead.getBoundingClientRect().top + (parseFloat(getComputedStyle(lead).paddingTop) || 0) - Math.min(150, el.clientHeight * 0.17); return; }
       const head = to.matches(".mds-pin") ? null : to.querySelector<HTMLElement>(".mds-headline, .mds-eyebrow, .mds-bare p"); el.scrollTop += (head ?? to).getBoundingClientRect().top - (head ? Math.min(150, el.clientHeight * 0.17) : -2);
     };
     const mine = ++flying.current, quiet = calm(); if (v) { v.style.transitionDuration = now || quiet ? "0s" : ""; v.classList.add("on"); }
@@ -99,12 +105,15 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
     const el = root.current; const main = el?.querySelector(".mds-main"); if (!el || !main || page === "wait") return;
     const m = chart(el); if (!m.parts.length) return; const kids = [...main.children] as HTMLElement[]; const room = (x: HTMLElement) => kids.findIndex((k) => k === x || k.contains(x)); const starts = m.parts.map((x) => room(x.el));
     const partOf = (i: number) => starts.reduce((k, s, j) => (s <= i ? j : k), -1); let here = -1, part = -1, idle = 0;
-    const find = (hash: string): Stop | null => { if (open1) return m.parts[0]?.inner[Number(hash.slice(1)) - 1] ?? null; const j = names.current.findIndex((x) => `#${x[0]}` === hash); return j < 0 ? m.tail.find((x) => x.el.dataset.at && `#${x.el.dataset.at}` === hash) ?? null : m.parts.find((x) => x.n === j + 1) ?? null; };
+    /* на главной старый адрес (/#now) и адрес главы, которой на прежней главной ещё нет (/#deities), приводят к ближайшему месту, а не в никуда */
+    const find = (hash: string, again = true): Stop | null => { if (open1) return m.parts[0]?.inner[Number(hash.slice(1)) - 1] ?? null; const j = names.current.findIndex((x) => `#${x[0]}` === hash); const hit = j < 0 ? m.tail.find((x) => x.el.dataset.at && `#${x.el.dataset.at}` === hash) ?? null : m.parts.find((x) => x.n === j + 1) ?? null; const other = hit || !again || here1 !== "" ? undefined : (names.current === HOME ? HOME_WAS : HOME_YET)[hash.slice(1)]; return other ? find("#" + other, false) : hit; };
+    /* какой пункт строки страницы светится: на главной меню называет главы home.ts, поэтому прежняя главная отмечает ту главу, чей адрес совпал с её частью */
+    const lit = (p: Part | undefined) => (!p ? -1 : here1 === "" && names.current !== HOME ? HOME.findIndex((x) => x[0] === names.current[p.n - 1]?.[0]) : p.n - 1);
     seek.current = (hash) => find(hash)?.el ?? null; const mark = (k: number) => ctl.current?.place(k);
     const line = new IntersectionObserver((es) => {
       const e = es.filter((x) => x.isIntersecting).pop(); if (!e) { if (el.scrollTop < el.clientHeight * 0.5) { here = part = -1; mark(-1); } return; }
       here = kids.indexOf(e.target as HTMLElement); part = partOf(here);
-      const p = m.parts[part]; mark(open1 ? (p ? p.inner.filter((x) => room(x.el) <= here).length - 1 : -1) : part);
+      const p = m.parts[part]; mark(open1 ? (p ? p.inner.filter((x) => room(x.el) <= here).length - 1 : -1) : lit(p));
     }, { root: el, rootMargin: "-42% 0px -57.8% 0px" }); kids.forEach((k) => line.observe(k));
     /* строка страницы парит всегда, как у Apple. Адрес пишется, когда страница встала */
     const note = () => {
