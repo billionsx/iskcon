@@ -1,0 +1,7 @@
+
+══ /ru 390 · экранов 40.2 · находок 3 · 54 с
+  снимок мягкий: 2
+    /media/persona/ramananda-raya/hero-640.webp ×1 | ab.ab-white > IMG 0.54
+    /media/persona/jayapataka-swami/hero-640.webp ×1 | ab.ab-white > IMG 0.90
+  пустота: 1
+    после «mds-pin.mds-earth > mds-pin.mds-earth» ×1 | 294 точек, дальше «dāsa» [снизу ; сверху mds-scene:60; внутри mds-words=192 mds-head=64 SPAN=33 SPAN=33]
