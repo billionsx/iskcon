@@ -15,7 +15,7 @@ import { rememberNavState } from "./nav";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { api } from "./api";
 import { BOOKS, type CatalogBook } from "./books";
-import { useCatalog, catalogNow } from "./bookCatalog";
+import { useCatalog, catalogNow, canonicalCatalogScriptures } from "./bookCatalog";
 import { searchBooks } from "./bookSearch";
 import { loadCityDocs, searchStatic, type StaticHit, type CityDoc, type LocCity } from "./searchStatic";
 import type { PlaceItem } from "./placesShared";
@@ -393,7 +393,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   };
 
   // труды ачарьев, у которых есть карточка, но нет в каталоге книг: показываем в «Книгах» следом за каталогом
-  const scriptRows: Person[] = (r.scriptures ?? []).filter((x) => !bookHits.some((b) => b.id === x.id || (b.title || "").toLowerCase() === (x.name_ru || "").toLowerCase()));
+  const scriptRows: Person[] = canonicalCatalogScriptures(r.scriptures ?? [], catalog).filter((x) => !bookHits.some((b) => b.id === x.id || (b.title || "").toLowerCase() === (x.name_ru || "").toLowerCase()));
   // «Святые места»: карточки мест из библиотеки и места раздела «Дхама» (у тех свой адрес /dhama/<дхама>/<место>)
   const placeRows: Person[] = [...r.places, ...(r.tirthas ?? []).map((t) => ({ id: t.dhama + "/" + t.id, type: "tirtha", name_ru: t.name_ru, name_iast: t.name_iast }))];
   const goPlace = (p: Person) => (p.type === "tirtha" ? goNav("/dhama/" + p.id) : goEntity(p.id, p.type));
