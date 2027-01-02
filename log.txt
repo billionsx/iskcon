@@ -1,0 +1,16 @@
+  окно place-puri: 118…844 из 844
+
+══ /ru/gaurakishora-das-babaji 390 · экранов 28.1 · находок 1 · 39 с
+  слово разорвано по дефису: 1
+    b-gk-words > P ×1 | prema- / ratana-dhana
+
+══ /hi/bhaktivinoda 390 · экранов 32.6 · находок 2 · 35 с
+  слово разорвано по дефису: 2
+    b-pl-hero > pl-hero-line ×1 | आविर्भाव- / स्थान
+    b-bv-voice > pl-lead ×1 | आविर्भाव- / दिवस
+  окно place-puri: 161…844 из 844
+  окно ed-tlc: 218…844 из 844
+
+══ /ramananda-ray 390 · экранов 59.2 · находок 1 · 65 с
+  снимок мягкий: 1
+    /media/persona/ramananda-raya/hero-640.webp ×1 | pl-hero-pic > IMG 0.60
