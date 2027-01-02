@@ -4,6 +4,7 @@
  */
 import type { Browser } from "@cloudflare/puppeteer";
 import catalog from "./catalog.json";
+import type { CatalogSubject } from "./catalog-schema";
 import readyJson from "./ready.json";
 import acharyaCatalog from "./acharya/catalog.json";
 import acharyaReady from "./acharya/ready.json";
@@ -11,7 +12,7 @@ import { at as addressOf, isOpen as openIn, langAt, twins as twinsAt, type Lang 
 
 type Lang = "en" | "ru";
 type Pair = Record<Lang, string>;
-export interface LibBook { id: string; slug: string; title: Pair; seoTitle?: Partial<Pair>; about: Pair; year?: Pair; by?: string }
+export interface LibBook extends CatalogSubject { id: string; slug: string; title: Pair; seoTitle?: Partial<Pair>; about: Pair; year?: Pair; by?: string }
 export interface Side { root: string; books: LibBook[]; ready: Record<Lang, Record<string, { rev: string; in?: string }>>; name: Pair; image: string }
 /** Полки: у каждой свой корень, каталог и счёт готовых книг. */
 const SIDES: Side[] = [
