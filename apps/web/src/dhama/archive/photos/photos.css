@@ -55,3 +55,10 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
 @media(min-width:1069px) { .ph-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 
 .ph-image-stage .ph-loading, .ph-image-stage .ph-error { margin: 0; padding: var(--gutter); text-align: center; color: var(--ink); max-width: 30em; }
+
+/* Series headings use the same typography and grid as the accepted CT14 archive. */
+.ph-groups { margin: 0 0 20px; padding: 0; list-style: none; color: var(--ink-2); }
+.ph-groups li { margin: 4px 0; }
+.ph-series { grid-column: 1 / -1; margin: 8px 0 0; }
+.ph-series h3, .ph-series p { margin: 0; }
+.ph-series p { color: var(--ink-2); }
