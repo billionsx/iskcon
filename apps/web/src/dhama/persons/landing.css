@@ -431,6 +431,7 @@
 .pl-lila-pic figcaption { padding: 0 var(--side); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
 .b-pl-lila:has(> .pl-lila-pic) { padding-top: 0; }
 .b-pl-lila > .pl-lila-pic + .wrap { padding-top: var(--sp-10); }
+.pl-lila-head h2, .pl-chapter h2 { overflow-wrap: break-word; }
 .pl-lila-head h2 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
 .pl-lilas { position: relative; max-width: 860px; margin: var(--sp-content) auto 0; padding-left: calc(var(--sp-6) + 2px); text-align: left; }
 .pl-lilas::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 2px; border-radius: 1px; background: linear-gradient(to bottom, var(--gold) calc(var(--p, 0) * 130% - 15%), var(--line) calc(var(--p, 0) * 130% - 15%)); }
