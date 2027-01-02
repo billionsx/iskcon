@@ -1,0 +1,13 @@
+  окно place-puri: 118…844 из 844
+
+══ /ru/srila-prabhupada 390 · экранов 33.5 · находок 7 · 45 с
+  слово разорвано посередине: 5
+    b-pl-who > pl-io.wide ×1 | Ученики / Ученики Шрилы
+    b-sp-library > LI ×1 | Свет Бхагаваты / написана в 1961
+    b-pl-ties > LI ×4 | Бабаджи Махарадж / уход 1915
+    b-pl-ties > me ×1 | Посвящение / Абхай Чаранаравинда
+    b-sp-life > LI ×149 | Около января / Напечатан третий том
+  снимок крупнее своей чёткости: 2
+    /media/persona/prabhupada/moscow-1268.webp ×1 | b-sp-lands > IMG 838 на экране, чёткий до 834
+    /media/persona/prabhupada/walk-1162.webp ×1 | b-sp-lands > IMG 467 на экране, чёткий до 465
+  помеха: картинок без снимка 3 (/media/sp-archive/small/ct60-106.webp грузится, /media/sp-archive/small/ct05-182.webp грузится, /media/sp-archive/small/ct14-003.webp грузится); с сайта не пришло 0 ()
