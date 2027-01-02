@@ -298,6 +298,7 @@
       "hi": "उला",
       "bn": "উলা"
      },
+     "place": "place-ula",
      "text": {
       "en": "The place of appearance.",
       "ru": "Место явления.",
@@ -322,6 +323,7 @@
       "hi": "कटक",
       "bn": "কটক"
      },
+     "place": "place-kataka",
      "text": {
       "en": "A teacher in the schools of Orissa and Midnapore.",
       "ru": "Учитель в школах Ориссы и Миднапура.",
@@ -346,6 +348,7 @@
       "hi": "छपरा",
       "bn": "ছাপরা"
      },
+     "place": "place-chapra",
      "text": {
       "en": "Government service begins. The same year, the first pilgrimage to Vṛndāvana.",
       "ru": "Начало государственной службы. В том же году первое паломничество во Вриндаван.",
@@ -370,6 +373,7 @@
       "hi": "दिनाजपुर",
       "bn": "দিনাজপুর"
      },
+     "place": "place-dinajpur",
      "text": {
       "en": "Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta come to hand.",
       "ru": "В руки приходят «Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита».",
@@ -394,6 +398,7 @@
       "hi": "पुरी",
       "bn": "পুরী"
      },
+     "place": "place-puri",
      "text": {
       "en": "Care of the temple of Lord Jagannātha.",
       "ru": "Надзор за порядком в храме Господа Джаганнатхи.",
@@ -418,6 +423,7 @@
       "hi": "नड़ाइल",
       "bn": "নড়াইল"
      },
+     "place": "place-narail",
      "text": {
       "en": "Śrī Kṛṣṇa-saṁhitā, Kalyāṇa-kalpataru and dīkṣā.",
       "ru": "«Шри Кришна-самхита», «Кальяна-калпатару» и дикша.",
@@ -438,10 +444,11 @@
      },
      "name": {
       "en": "Serampore",
-      "ru": "Шрирампур",
+      "ru": "Серампур",
       "hi": "श्रीरामपुर",
       "bn": "শ্রীরামপুর"
      },
+     "place": "place-serampore",
      "text": {
       "en": "Across the river from Calcutta, near the house Bhakti Bhavan.",
       "ru": "Недалеко от Калькутты, где стоит дом Бхакти Бхаван.",
@@ -466,6 +473,7 @@
       "hi": "कृष्णनगर",
       "bn": "কৃষ্ণনগর"
      },
+     "place": "place-krishnanagar",
      "text": {
       "en": "Every Saturday, a journey to Navadvīpa.",
       "ru": "Каждую субботу поездка в Навадвипу.",
@@ -490,6 +498,7 @@
       "hi": "मायापुर",
       "bn": "মায়াপুর"
      },
+     "place": "place-mayapur",
      "text": {
       "en": "The Deities of Gaurāṅga Mahāprabhu are installed. Government service is left.",
       "ru": "Установлены Мурти Гауранги Махапрабху. Государственная служба оставлена.",
@@ -2030,6 +2039,33 @@
   }
  },
  {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "cite": "pranama",
+  "own": {
+   "mantras": [
+    {
+     "sa": [
+      "namo bhaktivinodāya",
+      "sac-cid-ānanda-nāmine",
+      "gaura-śakti-svarūpāya",
+      "rūpānuga-varāya te"
+     ],
+     "script": {
+      "hi": "नमो भक्तिविनोदाय\nसच्चिदानन्दनामिने\nगौरशक्तिस्वरूपाय\nरूपानुगवराय ते",
+      "bn": "নমো ভক্তিবিনোদায়\nসচ্চিদানন্দনামিনে\nগৌরশক্তিস্বরূপায়\nরূপানুগবরায় তে"
+     }
+    }
+   ],
+   "tab": {
+    "en": "Praṇāma-mantra",
+    "ru": "Пранама-мантра",
+    "hi": "प्रणाम-मन्त्र",
+    "bn": "প্রণাম-মন্ত্র"
+   }
+  }
+ },
+ {
   "id": "voice",
   "block": "bv-voice",
   "title": {
@@ -2277,7 +2313,7 @@
      },
      "text": {
       "en": "Serampore.",
-      "ru": "Шрирампур.",
+      "ru": "Серампур.",
       "hi": "श्रीरामपुर।",
       "bn": "শ্রীরামপুর।"
      }

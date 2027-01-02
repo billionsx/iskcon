@@ -2081,6 +2081,11 @@
       "en": "Dacca",
       "ru": "Дакка"
      },
+     "at": [
+      90.3889,
+      23.7644
+     ],
+     "place": "place-dacca",
      "year": {
       "en": "October 1921",
       "ru": "Октябрь 1921 года"
@@ -2093,7 +2098,8 @@
       "en": "the chronologies of the Gauḍīya Maṭhas",
       "ru": "хронологии Гаудия Матхов"
      },
-     "read": "sources"
+     "read": "sources",
+     "side": "right"
     },
     {
      "name": {
@@ -2347,6 +2353,45 @@
      "to": "prabhupada"
     }
    ]
+  }
+ },
+ {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "cite": "pranama",
+  "own": {
+   "mantras": [
+    {
+     "sa": [
+      "nama oṁ viṣṇu-pādāya",
+      "kṛṣṇa-preṣṭhāya bhū-tale",
+      "śrīmate bhaktisiddhānta-",
+      "sarasvatīti nāmine"
+     ],
+     "script": {
+      "hi": "नम ॐ विष्णुपादाय\nकृष्णप्रेष्ठाय भूतले\nश्रीमते भक्तिसिद्धान्त-\nसरस्वतीति नामिने",
+      "bn": "নম ওঁ বিষ্ণুপাদায়\nকৃষ্ণপ্রেষ্ঠায় ভূতলে\nশ্রীমতে ভক্তিসিদ্ধান্ত-\nসরস্বতীতি নামিনে"
+     }
+    },
+    {
+     "sa": [
+      "śrī-vārṣabhānavī-devī-",
+      "dayitāya kṛpābdhaye",
+      "kṛṣṇa-sambandha-vijñāna-",
+      "dāyine prabhave namaḥ"
+     ],
+     "script": {
+      "hi": "श्रीवार्षभानवीदेवी-\nदयिताय कृपाब्धये\nकृष्णसम्बन्धविज्ञान-\nदायिने प्रभवे नमः",
+      "bn": "শ্রীবার্ষভানবীদেবী-\nদয়িতায় কৃপাব্ধয়ে\nকৃষ্ণসম্বন্ধবিজ্ঞান-\nদায়িনে প্রভবে নমঃ"
+     }
+    }
+   ],
+   "tab": {
+    "en": "Praṇāma-mantra",
+    "ru": "Пранама-мантра",
+    "hi": "प्रणाम-मन्त्र",
+    "bn": "প্রণাম-মন্ত্র"
+   }
   }
  },
  {

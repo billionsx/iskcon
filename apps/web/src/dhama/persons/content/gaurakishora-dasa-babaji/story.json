@@ -1609,6 +1609,33 @@
   }
  },
  {
+  "id": "pranama",
+  "block": "pl-pranama",
+  "cite": "pranama",
+  "own": {
+   "mantras": [
+    {
+     "sa": [
+      "namo gaura-kiśorāya",
+      "sākṣād-vairāgya-mūrtaye",
+      "vipralambha-rasāmbhodhe",
+      "pādāmbujāya te namaḥ"
+     ],
+     "script": {
+      "hi": "नमो गौरकिशोराय\nसाक्षाद्वैराग्यमूर्तये\nविप्रलम्भरसाम्भोधे\nपादाम्बुजाय ते नमः",
+      "bn": "নমো গৌরকিশোরায়\nসাক্ষাদ্বৈরাগ্যমূর্তয়ে\nবিপ্রলম্ভরসাম্ভোধে\nপাদাম্বুজায় তে নমঃ"
+     }
+    }
+   ],
+   "tab": {
+    "en": "Praṇāma-mantra",
+    "ru": "Пранама-мантра",
+    "hi": "प्रणाम-मन्त्र",
+    "bn": "প্রণাম-মন্ত্র"
+   }
+  }
+ },
+ {
   "id": "read-sources",
   "block": "pl-books",
   "two": true,

@@ -212,5 +212,75 @@
   "id": "place-paris",
   "ru": "Париж(?:а|е|у|ем)?(?![а-яё])",
   "en": "Paris(?![a-z])"
+ },
+ {
+  "id": "place-dinajpur",
+  "ru": "Динаджпур(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Dinajpur"
+ },
+ {
+  "id": "place-narail",
+  "ru": "Нараил(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Narail"
+ },
+ {
+  "id": "place-serampore",
+  "ru": "(?:Серампур|Шрирампур)(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Serampore"
+ },
+ {
+  "id": "place-tarakeshwar",
+  "ru": "Таракешвар(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Tarakeshwar"
+ },
+ {
+  "id": "place-ula",
+  "ru": "(?<![А-Яа-яЁё])Ул(?:а|ы|е|у|ой)(?![а-яё])|Бирнагар(?:а|е|у|ом)?(?![а-яё])",
+  "en": "(?<![A-Za-z])Ulā(?![a-zāī])|Birnagar(?![a-z])"
+ },
+ {
+  "id": "place-krishnanagar",
+  "ru": "Кришнанагар(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Krishnanagar"
+ },
+ {
+  "id": "place-chapra",
+  "ru": "Чхапр(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Chh?apra(?![a-z])"
+ },
+ {
+  "id": "place-bhadrak",
+  "ru": "Бхадрак(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Bhadraka?(?![a-zā])"
+ },
+ {
+  "id": "place-midnapore",
+  "ru": "Миднапур(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Midnapore"
+ },
+ {
+  "id": "place-dacca",
+  "ru": "Дакк(?:а|и|е|у|ой)(?![а-яё])",
+  "en": "Dacca"
+ },
+ {
+  "id": "place-kasimbazar",
+  "ru": "Касимбазар(?:а|е|у|ом)?(?![а-яё])",
+  "en": "Kasimbazar"
+ },
+ {
+  "id": "place-new-delhi",
+  "ru": "Нью[-‐‑]Дели(?![а-яё])",
+  "en": "New[  ]Delhi"
+ },
+ {
+  "id": "place-berkeley",
+  "ru": "Беркли(?![а-яё])",
+  "en": "Berkeley"
+ },
+ {
+  "id": "place-vrajapattana",
+  "ru": "Враджапаттан(?:а|ы|е|у|ой)(?![а-яё])",
+  "en": "Vrajapattana"
  }
 ]

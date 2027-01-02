@@ -13,7 +13,7 @@ import mapBhaktisiddhanta from "../content/bhaktisiddhanta/map.json";
 import mapGaurakishora from "../content/gaurakishora-dasa-babaji/map.json";
 import mapJagannatha from "../content/jagannatha-dasa-babaji/map.json";
 import { HEADS, type Words } from "../heads";
-import { by, esc, flat, go as toVerse, picture, quoted, set, sourced, sourcedFree, verse, verseId, w, widthsOf, type Block, type Ctx, type Scene } from "../kit";
+import { by, esc, flat, go as toVerse, picture, quoted, set, sourced, sourcedFree, verse, verseId, w, widthsOf, type Block, type Ctx, type Scene, sung } from "../kit";
 import { near } from "../../langs";
 import { SOULS } from "../../chrono/data";
 import { years } from "../../chrono/view";
@@ -113,7 +113,7 @@ const more = (c: Ctx, keys: string[], label?: Words) => (keys.length ? `<details
 
 /** Остановка пути. at: долгота и широта из данных сайта; без них место стоит в списке без точки на карте. year: когда (в сцене с датами); place: запись места в ../places.json, имя открывает её окно;
     cite: источник из sources.json; ref и read: источник своей строкой, ведёт в раздел чтения страницы, как у лилы. */
-interface Stop { name: Words; at?: [number, number]; year?: Words; place?: string; text: Words; cite?: string; ref?: Words; read?: string; now?: Words; map?: string }
+interface Stop { name: Words; at?: [number, number]; year?: Words; place?: string; text: Words; cite?: string; ref?: Words; read?: string; now?: Words; map?: string; /** side: "right" ставит подпись справа от точки и у восточного края карты, когда слева стоит подпись соседней точки. */ side?: "right" }
 export interface MapData { w: number; h: number; box: number[]; k: number; land: string; rivers: string }
 /** Точки остановок на карте. Остановка без координат точки не имеет. Остановки ближе NEAR единиц холста друг к другу (Навадвипа и Маяпур на карте страны) стоят одной точкой:
     host называет остановку, чья это точка. Линия идёт по порядку остановок от точки к точке и стоит только там, где порядок известен. */
@@ -136,7 +136,7 @@ export const pathBlock = (m: MapData): Block => (c, s) => {
   const many = (i: number) => host.filter((h) => h === i).length > 1;
   /* две точки рядом по высоте: подпись северной стоит над точкой, южной под точкой; у точки с несколькими местами подпись длиннее, ей нужно больше места */
   const lift = (p: number[], i: number) => { const k = pts.findIndex((o, j) => !!o && j !== i && host[j] === j && Math.abs(o[0] - p[0]) < 250 && Math.abs(o[1] - p[1]) < (many(i) || many(j) ? 70 : 45)); return k < 0 ? "" : p[1] < pts[k]![1] ? " up" : " down"; };
-  const pin = (p: number[] | null, i: number) => (p && host[i] === i ? `<b class="pl-pin${p[0] > m.w * .62 ? " left" : ""}${lift(p, i)}" style="left:${(p[0] / m.w * 100).toFixed(2)}%;top:${(p[1] / m.h * 100).toFixed(2)}%">${[...new Set(stops.filter((_, k) => host[k] === i).map((x) => w(c, x.name)))].join(" · ")}</b>` : `<b class="pl-pin" hidden></b>`);
+  const pin = (p: number[] | null, i: number) => (p && host[i] === i ? `<b class="pl-pin${p[0] > m.w * .62 && stops[i].side !== "right" ? " left" : ""}${lift(p, i)}" style="left:${(p[0] / m.w * 100).toFixed(2)}%;top:${(p[1] / m.h * 100).toFixed(2)}%">${[...new Set(stops.filter((_, k) => host[k] === i).map((x) => w(c, x.name)))].join(" · ")}</b>` : `<b class="pl-pin" hidden></b>`);
   const src = (x: Stop) => (x.cite ? ref(c, x.cite) : x.ref ? `<p class="pl-links"><a href="#read-${(x.read ?? "sources").replace("/", "-")}" data-open>${says ? `${w(c, says)}: ` : ""}${w(c, x.ref)}</a></p>` : "");
   return `<div class="wrap">${head(c, s)}</div><div class="pl-trip${stops.length > 6 ? " pl-many" : ""}" data-pin style="--n:${stops.length}"><div class="pl-trip-in"><figure class="pl-map rise" style="--ar:${(m.w / m.h).toFixed(4)}">${chart(m, stops, s.title![c.lang], 7, true, s.own?.route !== false)}${pts.map(pin).join("")}${((s.own?.labels ?? []) as { name: Words; x: number; y: number }[]).map((l) => `<span class="pl-geo" style="left:${l.x}%;top:${l.y}%">${w(c, l.name)}</span>`).join("")}</figure><div class="wrap pl-under"><ol class="pl-stops">${stops.map((x, i) => `<li class="rise"><span class="pl-n">${i + 1}</span>${x.year ? `<p class="pl-when">${w(c, x.year)}</p>` : ""}<h3>${name(x)}</h3><p>${w(c, x.text)}</p>${x.now ? `<p class="pl-now">${w(c, x.now)}</p>` : ""}${x.map ? `<p class="pl-links"><a href="${x.map}" target="_blank" rel="noopener">${w(c, s.own!.mapLabel as Words)}</a></p>` : ""}${src(x)}</li>`).join("")}</ol></div></div></div>`;
 };
@@ -193,6 +193,9 @@ export const blocks: Record<string, Block> = {
   /** В двух лилах: имя в Гауранга Лиле и имя в Радха Кришна Лиле сходятся; слова тех, кто говорит иначе, открываются по нажатию. */
   "pl-two": (c, s) => { const o = s.own as Record<string, Words>; return `<div class="wrap"><div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2 class="pl-hide">${w(c, s.title)}</h2></div><div class="pl-pair"><p class="pl-a"><span>${w(c, o.hereIn)}</span><b>${w(c, o.here)}</b></p><p class="pl-b"><span>${w(c, o.thereIn)}</span><b>${w(c, o.there)}</b></p></div><blockquote class="pl-pull"><p>${keyOf(c, s.cite!)}</p>${by(c, s.cite!)}</blockquote>${more(c, [s.cite!, ...(s.cites ?? [])], o.other)}</div>`; },
   /** Конец страницы плиткой: место в Махабхава Дхаме и святой день. */
+  /** Пранама-мантра личности: строки санскрита как в источнике и под ними строка источника. Смысла своими словами нет: слова писания стоят только из источника.
+      own.mantras: стихи по порядку, у каждого sa (строки латиницей, знак в знак по источнику) и script (те же строки деванагари и бенгальским письмом для хинди и бенгали). Сцена без пометок: стоит на всех языках страницы. */
+  "pl-pranama": (c, s) => `<div class="wrap pl-bow">${((s.own?.mantras ?? []) as { sa: string[]; script?: Record<string, string> }[]).map((m) => sung(c, m.sa.join("\n"), "p", "", "sa", m.script?.[c.lang])).join("")}<div class="rise">${by(c, s.cite!)}</div></div>`,
   "pl-end": (c, s) => { const o = s.own as Record<string, Words>; return `<div class="wrap"><ul class="pl-bento pl-last"><li class="rise wide pl-in"><a href="${esc(go(c, String(s.own?.href)))}"><figure>${picture(c, s.media!, "(max-width: 734px) 40vw, 300px")}</figure><span class="pl-eye">${w(c, s.chapter)}</span><b>${w(c, s.title)}</b><p class="pl-note">${w(c, s.text)}</p><i class="pl-plus" aria-hidden="true"></i></a></li><li class="rise wide big" id="day"><div>${dayOf(c, String(s.own?.event), o.dayLabel)}<p class="pl-note">${w(c, o.tithi)}</p><p class="pl-note">${w(c, o.note)}</p></div></li></ul></div>`; },
   /** «Кто он»: один абзац и плитка ответов; числа стоят цифрами. */
   "pl-who": (c, s) => { const tiles = (s.own?.tiles ?? []) as (Tile & { num?: boolean })[]; return `<div class="wrap">${head(c, s)}${facts(c, s)}${tiles.length ? `<ul class="pl-bento">${tiles.map((t) => { const v = `<span class="pl-eye">${w(c, t.label)}</span><b>${t.href ? w(c, t.value) : named(c, w(c, t.value))}</b>${t.note ? `<p class="pl-note">${w(c, t.note)}</p>` : ""}${t.cite ? ref(c, t.cite, !!t.href) : ""}${t.href ? `<i class="pl-plus" aria-hidden="true"></i>` : ""}`; return `<li class="pl-io${t.wide ? " wide" : ""}${t.big ? " big" : ""}${t.num ? " num" : ""}">${t.href ? `<a href="${esc(go(c, t.href))}">${v}</a>` : `<div>${v}</div>`}</li>`; }).join("")}</ul>` : ""}</div>`; },

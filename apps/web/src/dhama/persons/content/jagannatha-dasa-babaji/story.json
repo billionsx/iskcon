@@ -1387,18 +1387,22 @@
   },
   {
     "id": "pranama",
-    "block": "jd-pranama",
+    "block": "pl-pranama",
     "cite": "pranama",
     "own": {
-      "script": {
-        "hi": "गौराविर्भावभूमेस्त्वं\nनिर्देष्टा सज्जनप्रियः\nवैष्णवसार्वभौमः\nश्रीजगन्नाथाय ते नमः",
-        "bn": "গৌরাবির্ভাবভূমেস্ত্বং\nনির্দেষ্টা সজ্জনপ্রিয়ঃ\nবৈষ্ণবসার্বভৌমঃ\nশ্রীজগন্নাথায় তে নমঃ"
-      },
-      "sa": [
-        "gaurāvirbhāva-bhūmes tvaṁ",
-        "nirdeṣṭā saj-jana-priyaḥ",
-        "vaiṣṇava-sārvabhaumaḥ",
-        "śrī-jagannāthāya te namaḥ"
+      "mantras": [
+        {
+          "sa": [
+            "gaurāvirbhāva-bhūmes tvaṁ",
+            "nirdeṣṭā saj-jana-priyaḥ",
+            "vaiṣṇava-sārvabhaumaḥ",
+            "śrī-jagannāthāya te namaḥ"
+          ],
+          "script": {
+            "hi": "गौराविर्भावभूमेस्त्वं\nनिर्देष्टा सज्जनप्रियः\nवैष्णवसार्वभौमः\nश्रीजगन्नाथाय ते नमः",
+            "bn": "গৌরাবির্ভাবভূমেস্ত্বং\nনির্দেষ্টা সজ্জনপ্রিয়ঃ\nবৈষ্ণবসার্বভৌমঃ\nশ্রীজগন্নাথায় তে নমঃ"
+          }
+        }
       ],
       "tab": {
         "en": "Praṇāma-mantra",
