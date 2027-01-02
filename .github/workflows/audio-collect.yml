@@ -1,0 +1,36 @@
+name: Записи Шрилы Прабхупады · сбор сведений
+# Только читает: указатель vedabase.io и свои же записи на archive.org. На сайт ничего не выкладывает.
+# Итог: ветка audio-data, по одному файлу на работу.
+on:
+  push: { branches: [claude/zvuk-sbor], paths: [".github/workflows/audio-collect.yml", "tools/audio/index_vedabase.py", "tools/audio/listen.py"] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q beautifulsoup4 && python tools/audio/index_vedabase.py
+      - uses: actions/upload-artifact@v4
+        with: { name: index, path: index.json }
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q faster-whisper && python tools/audio/listen.py ${{ matrix.part }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "heard-${{ matrix.part }}", path: "heard-*.json" }
+  save:
+    needs: [index, listen]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - env: { TOKEN: "${{ github.token }}" }
+        run: |
+          cd out && ls -la && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Записи: сведения [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/audio-data
