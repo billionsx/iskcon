@@ -40,7 +40,7 @@ _SCRIPT_HEADS = tuple(eq(s).casefold() for s in ("Бенгальский", "Де
 
 def has_body(value):
     v = eq(value)
-    return v.casefold() not in _SERVICE and any(c.isalpha() for c in v)
+    return v.casefold().rstrip(":：.。—–-") not in _SERVICE and any(c.isalpha() for c in v)
 
 
 def check_layers(fields, side, ref, errors, blocks=None):

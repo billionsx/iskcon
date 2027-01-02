@@ -155,8 +155,8 @@ function SectionTitle({ children }: { children: ReactNode }) {
 function KeyVal({ k, v, last }: { k: string; v: string; last?: boolean }) {
   return (
     <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 14, padding: "12px 0", borderBottom: last ? "none" : `0.5px solid ${LINE}` }}>
-      <span style={{ fontSize: "var(--text-subhead)", color: INK2, flexShrink: 0 }}>{k}</span>
-      <span style={{ fontSize: "var(--text-subhead)", fontWeight: 600, color: INK, textAlign: "right" }}>{v}</span>
+      {k && <span style={{ fontSize: "var(--text-subhead)", color: INK2, flexShrink: 0 }}>{k}</span>}
+      <span style={{ fontSize: "var(--text-subhead)", fontWeight: 600, color: INK, textAlign: k ? "right" : "left" }}>{v}</span>
     </div>
   );
 }
@@ -279,7 +279,7 @@ function GenericOverview({ book }: { book: BookData }) {
         <SectionTitle>{tx("Кратко")}</SectionTitle>
         <div>
           {book.chips.map((c, i) => (
-            <KeyVal key={i} k={[tx("Объём"), tx("Источник"), tx("Эпоха")][i] ?? "—"} v={c} last={i === book.chips.length - 1 && false} />
+            <KeyVal key={i} k={[tx("Объём"), LANG === "ru" ? "" : tx("Источник"), tx("Эпоха")][i] ?? "—"} v={c} last={i === book.chips.length - 1 && false} />
           ))}
           <KeyVal k={tx("Издатель")} v="Bhaktivedanta Book Trust" last />
         </div>
@@ -634,7 +634,7 @@ export function Author() {
 function Review({ text, name, role, last }: { text: string; name: string; role: string; last?: boolean }) {
   return (
     <div style={{ padding: "20px 0", borderBottom: last ? "none" : `0.5px solid ${LINE}` }}>
-      <span aria-hidden style={{ display: "block", color: GOLD, fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "var(--text-display)", lineHeight: 1, height: 18 }}>“</span>
+      <span aria-hidden style={{ display: "block", color: GOLD, fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "var(--text-display)", lineHeight: 1, height: 18 }}>{LANG === "ru" ? "«" : "“"}</span>
       <p style={{ margin: "2px 0 0", fontSize: "var(--text-body)", lineHeight: 1.55, color: INK }}>{text}</p>
       <div style={{ marginTop: 12 }}>
         <div style={{ fontSize: "var(--text-subhead)", fontWeight: 700, color: INK }}>{name}</div>
@@ -954,7 +954,7 @@ function NodOverview({ book }: { book: BookData }) {
         <SectionTitle>Кратко</SectionTitle>
         <div>
           <KeyVal k="Жанр" v="Наука преданного служения (бхакти-шастра)" />
-          <KeyVal k="Первоисточник" v="«Бхакти-расамрита-синдху» Рупы Госвами" />
+          <KeyVal k={LANG === "ru" ? "" : "Первоисточник"} v="«Бхакти-расамрита-синдху» Рупы Госвами" />
           <KeyVal k="Автор изложения" v="А. Ч. Бхактиведанта Свами Шрила Прабхупада" />
           <KeyVal k="Объём" v="Предисловие, вступление и 51 глава" />
           <KeyVal k="Сквозная тема" v="Как развить чистую любовь к Богу" />

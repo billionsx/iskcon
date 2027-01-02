@@ -22,6 +22,13 @@ def run(mode="normal", comparator=compare):
         v["translation"]=t["translation"]="Перевод"
         v["translit"]=base["translit"]="Текст"
         v["words"]=" — ";base["tokens"]=[["",""]]
+    if mode=="punctuated_labels":
+        v["translation"]=t["translation"]="Перевод:"
+        v["translit"]=base["translit"]="Текст."
+        v["words"]="Синонимы: — ";base["tokens"]=[["Синонимы:",""]]
+        v["blocks"]=[["p","Комментарий:"]];t["purport"]="Комментарий:"
+    if mode=="colophon_only":
+        v["blocks"]=[["v","КОНЕЦ УСЛОВНОЙ ГЛАВЫ"]];t["purport"]="КОНЕЦ УСЛОВНОЙ ГЛАВЫ"
     if mode=="script":
         v["devanagari"]=base["devanagari"]="Artificial heading"
     if mode=="script_prefix":
@@ -42,6 +49,8 @@ def run(mode="normal", comparator=compare):
     terms={"artificial","meaning","heading","body","closing"}
     if mode=="empty_optional": terms={"artificial","meaning"}
     elif mode=="labels": terms={"перевод","текст","heading","body","closing"}
+    elif mode=="punctuated_labels": terms={"перевод","текст","синонимы","комментарий"}
+    elif mode=="colophon_only": terms={"artificial","meaning","конец","условной","главы"}
     elif mode=="heading": terms={"artificial","meaning","heading"}
     elif mode=="purport_label": terms={"artificial","meaning","комментарий"}
     elif mode=="label_only": terms={"artificial","meaning","комментарий","перевод"}
@@ -81,6 +90,16 @@ class Test(unittest.TestCase):
         for side in ("base","compiled"): self.assert_flag(r,side+"_commentary_without_body")
     def test_commentary_only_labels(self):
         self.assert_flag(run("label_only"),"compiled_commentary_without_body")
+    def test_punctuated_service_labels(self):
+        r=run("punctuated_labels")
+        self.assertEqual(r["differences_without_spaces"],{})
+        for side in ("base","compiled"):
+            for field in ("translation","translit","words"): self.assert_flag(r,side+"_empty_or_label_"+field)
+            self.assert_flag(r,side+"_commentary_without_body")
+    def test_colophon_only_is_not_heading(self):
+        r=run("colophon_only")
+        self.assertEqual(r["structural"],{})
+        self.assertEqual(r["differences_without_spaces"],{})
     def test_duplicate_chapter_drops_format(self):
         r=run("chapter_kind")
         self.assertEqual(r["structural"]["chapter_content"]["keys"],["c/"+REF])

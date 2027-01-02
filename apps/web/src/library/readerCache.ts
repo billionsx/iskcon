@@ -1,8 +1,10 @@
 /** Только неизменяемые JSON читалки из собственного хранилища.
  * Раздел, стихи и меню обращаются к одному URL; независимые читатели
  * получают независимые Response, а их отмена не отменяет соседний вызов. */
+import { elki } from "../dhama/elki";
 type Saved = { text: string; status: number; statusText: string; headers: Headers };
 const prefix = /^\/media\/library\/app\/[^/]+\/[^/]+\/[^/]+\/(?:toc\.json|[lv]\/[^/?#]+\.json)$/;
+const prefixRu = /^\/media\/library\/app\/(?:[^/]+\/)+ru\//;
 let scope = "", cache = new Map<string, Promise<Saved>>();
 export function clearReadingCache(): void { scope = ""; cache = new Map(); }
 /** Invalid verified identity must not make a retry read the same bad record. */
@@ -20,7 +22,7 @@ export function readingFetch(url: string, init?: RequestInit): Promise<Response>
   let promise = own.get(url);
   if (!promise) {
     promise = Promise.resolve().then(() => fetch(url, reload ? { cache: "reload" } : undefined)).then(async res => {
-      const text = await res.text(), saved = { text, status: res.status, statusText: res.statusText, headers: new Headers(res.headers) };
+      const text = prefixRu.test(url) ? elki(await res.text()) : await res.text(), saved = { text, status: res.status, statusText: res.statusText, headers: new Headers(res.headers) };
       if (res.ok) JSON.parse(text);  // ошибочный JSON не закрепляем в кеше
       else if (own.get(url) === promise) own.delete(url);
       return saved;

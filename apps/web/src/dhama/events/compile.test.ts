@@ -1,0 +1,81 @@
+import {test} from "bun:test";
+import assert from "node:assert/strict";
+import {join} from "node:path";
+import {gzipSync} from "node:zlib";
+import {compile, loadPublicSource, eventFiles, type Event} from "./compile";
+
+const root=join(import.meta.dir,"..");
+const data=loadPublicSource(root);
+test("all public dates retain provenance and do not broaden precision",()=>{
+  const s=data.stats;
+  assert.equal(s.stages,s.exactStages+s.partialStages+s.letterOnlyExcluded+s.undatedExcluded+s.boundExcluded);
+  assert.equal(s.exactStages+s.partialStages,data.events.reduce((n,e)=>n+(e.members?.length||0),0));
+  assert.equal(new Set(data.events.map(e=>e.id)).size,data.events.length);
+  assert.equal(s.dayEventCount+s.chronicleEventCount,data.events.length);
+  const memberIds=new Set<string>();
+  for(const e of data.events){
+    assert.ok(e.ru&&e.en&&e.source.length&&e.page&&e.who.length);
+    assert.equal(e.tithi,null);
+    if(e.dayEligible){assert.equal(e.precision,"day");assert.equal(e.calendar,"gregorian");assert.ok(!e.approximate&&!e.to&&!e.conflict);}
+    if(e.members){
+      assert.equal(e.members.length,e.count);
+      for(const m of e.members){
+        const key=m.id+":"+e.step;
+        assert.ok(!memberIds.has(key));memberIds.add(key);
+        assert.ok(m.page.endsWith("#"+m.id));
+      }
+    }
+    if(e.place)assert.match(e.place,/^place-[a-z0-9-]+$/);
+  }
+});
+test("independent day payloads, no duplicated events or dangling year-index entries",()=>{
+  const files=new Map(eventFiles(root));
+  const occurrences=new Map<string,number>(), days=new Map<string,Event[]>();
+  let max=0,maxGzip=0;
+  for(const [name,json] of files){
+    if(name.startsWith("events-years/"))continue;
+    const value=JSON.parse(json);
+    for(const e of value.events)occurrences.set(e.id,(occurrences.get(e.id)||0)+1);
+    if(name.startsWith("events-days/")){
+      assert.equal(name,"events-days/"+value.date+".json");
+      for(const e of value.events)assert.ok(e.dayEligible&&e.iso===value.date);
+      days.set(value.date,value.events);
+      max=Math.max(max,Buffer.byteLength(json));maxGzip=Math.max(maxGzip,gzipSync(json).length);
+    }else for(const e of value.events)assert.equal(e.dayEligible,false);
+  }
+  for(const [name,json] of files)if(name.startsWith("events-years/")){
+    const value=JSON.parse(json);
+    for(const [date, ids] of Object.entries(value.days))assert.deepEqual(ids,days.get(date)?.map(e=>e.id));
+    for(const p of value.partial)assert.equal(JSON.parse(files.get(p.file)!).events.length,p.count);
+  }
+  assert.equal(occurrences.size,data.events.length);
+  for(const e of data.events)assert.equal(occurrences.get(e.id),1);
+  assert.ok(max<=30000,"day payload currently exceeds 30,000 bytes; assess bounded splitting before deployment");
+  console.log({stats:data.stats,files:files.size,maxDayBytes:max,maxDayGzipBytes:maxGzip});
+});
+test("reviewed first ceremony merged, disputed rites never forced to exact day",()=>{
+  const day=data.days["1966-09-09"];
+  const first=day.find(e=>e.kind==="initiation"&&e.step===1&&e.place==="place-new-york")!;
+  assert.equal(first.count,11);assert.equal(first.sourceEntries,1);assert.equal(first.context?.length,1);
+  assert.ok(first.source.some(s=>s.urls?.some(u=>u.includes("backtogodhead.in"))));
+  assert.equal(day.filter(e=>e.kind==="initiation-summary").length,0);
+  const held=data.events.filter(e=>e.conflict);
+  assert.equal(held.reduce((n,e)=>n+(e.count||0),0),7);
+  assert.ok(held.every(e=>!e.dayEligible));
+  assert.ok(data.days["1966-09-22"].some(e=>e.kind==="recording"));
+  assert.ok(data.days["1975-12-06"].some(e=>e.kind==="recording"));
+});
+test("synthetic invalid/partial/approximate dates and record order",()=>{
+  const people={places:[],people:[]};
+  const fx:[number,string,string]=[0,"Пример","Example"];
+  const rows=[{d:"2024-02-29",e:[fx]},{d:"2024-03-01",a:1 as const,e:[fx]},{d:"2024-04-01",to:"2024-04-03",e:[fx]},{d:"2024-05",e:[fx]}];
+  const result=compile({"2024":rows},people,{});
+  assert.deepEqual(Object.keys(result.days),["2024-02-29"]);
+  assert.equal(result.events.filter(e=>!e.dayEligible).length,3);
+  assert.deepEqual(compile({"2024":[...rows].reverse()},people,{}).events,result.events);
+  assert.throws(()=>compile({"2027":[{d:"2027-02-29",e:[fx]}]},people,{}));
+  assert.throws(()=>compile({"2026":[{d:"2027-01-01",e:[fx]}]},people,{}));
+  assert.equal(compile({"1486":[{d:"1486-02-18",e:[fx]}]},people,{}).events[0].calendar,null);
+  assert.equal(compile({"2024":[{d:"2024-01-01",w:["Место","Place"],e:[fx],l:2}]},people,{"place-a":{name:{ru:"Место",en:"Place"},where:{ru:"",en:""}}}).events.every(e=>!e.place),true);
+});
+

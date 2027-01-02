@@ -302,7 +302,7 @@ async function loadCard(ctype: string, cid: string, album: string, track: string
       if (t.lila) body.push("Лила\n" + t.lila);
       if (t.persons && t.persons.length) body.push("Связанные личности: " + t.persons.map((p) => p.name).join(", "));
       return { kind: "card", header: `${d.name} · святое место`, title: t.name, subtitle: t.iast || undefined, rows, body,
-        footer: `Источник: редакция ${SITE_HOST} · координаты приблизительны` };
+        footer: `Редакция ${SITE_HOST} · координаты приблизительны` };
     }
     if (ctype === "place" || ctype === "restaurant") {
       const wrap = await (await fetch(`/api/places/${encodeURIComponent(cid)}`)).json() as { place?: Record<string, string | null> };
@@ -319,7 +319,7 @@ async function loadCard(ctype: string, cid: string, album: string, track: string
       if (p.website) rows.push(["Сайт", String(p.website)]);
       return { kind: "card", header: ctype === "restaurant" ? "Вегетарианские рестораны ИСККОН" : "Центры и храмы ИСККОН",
         title: String(p.nameRu), subtitle: p.name && p.name !== p.nameRu ? String(p.name) : undefined, rows,
-        footer: p.source ? `Источник: ${p.source}` : undefined };
+        footer: p.source || undefined };
     }
     if (ctype === "entity") {
       const e = await (await fetch(`/api/entities/${encodeURIComponent(cid)}`)).json() as {
