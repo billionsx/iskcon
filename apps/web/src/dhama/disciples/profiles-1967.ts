@@ -11,12 +11,12 @@ export function profiles1967(): Profile[] {
       "В августе 1968 года он отправился в Лондон с пятью другими учениками Шрилы Прабхупады, чтобы открыть там центр.",
       "अगस्त 1968 में वे श्रील प्रभुपाद के पाँच अन्य शिष्यों के साथ केन्द्र खोलने के लिए लन्दन गए।",
       "1968 সালের আগস্টে শ্রীল প্রভুপাদের আরও পাঁচজন শিষ্যের সঙ্গে কেন্দ্র খুলতে তিনি লন্ডনে যান।")]]],
-    ["Mālatī", "1967-02", [["service", yamuna, words(
+    ["Mālatī", "1967", [["service", yamuna, words(
       "She was one of the six disciples who went to London in 1968. She later served on ISKCON’s Governing Body Commission.",
       "В 1968 году она была в числе шести учеников, отправившихся в Лондон. Позже вошла в Руководящий совет ИСККОН.",
       "वे 1968 में लन्दन जाने वाले छह शिष्यों में से एक थीं। बाद में उन्होंने इस्कॉन की शासी परिषद में सेवा की।",
       "1968 সালে যে ছয়জন শিষ্য লন্ডন যান, তিনি তাঁদের অন্যতম। পরে তিনি ইসকনের পরিচালনা পর্ষদে সেবা করেন।")]]],
-    ["Śyāmasundara", "1967-02", [
+    ["Śyāmasundara", "1967", [
       ["service", syamasundara, words("He served as Śrīla Prabhupāda’s personal secretary.", "Он служил личным секретарём Шрилы Прабхупады.", "उन्होंने श्रील प्रभुपाद के निजी सचिव के रूप में सेवा की।", "তিনি শ্রীল প্রভুপাদের ব্যক্তিগত সচিব হিসেবে সেবা করেন।")],
       ["book", syamasundara, words("Chasing Rhinos with the Swami", "Chasing Rhinos with the Swami", "Chasing Rhinos with the Swami", "Chasing Rhinos with the Swami")],
     ]],
