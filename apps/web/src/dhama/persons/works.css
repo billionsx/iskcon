@@ -20,7 +20,7 @@
 .wk-group li { border-top: .5px solid var(--line); }
 .wk-group li > * { display: block; position: relative; padding: 13px 28px 14px 0; text-decoration: none; }
 .wk-group b { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: balance; }
-.wk-group small { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-top: 2px; }
+.wk-group small { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: 2px; }
 .wk-group a::after { content: ""; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border: solid var(--ink-2); border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
 .wk-more { margin-top: 18px; }
 .wk-none { margin-top: 36px; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); }

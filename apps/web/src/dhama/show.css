@@ -165,7 +165,7 @@
 
 /* путь бхакти */
 .mds-path { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.55em; margin: clamp(22px, 3.4vw, 40px) 0 0; padding: 0; list-style: none;
-  font-family: var(--font-scripture); font-style: italic; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--mds-ink); }
+  font-family: var(--font-scripture); font-style: normal; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--mds-ink); }
 .mds-path li { opacity: clamp(0.16, calc(var(--p, 0) * (var(--n) + 2.5) - var(--i)), 1); }
 .mds-path li::after { content: "→"; margin-left: 0.55em; font-style: normal; font-family: var(--font-text); color: var(--mds-ink-3); }
 .mds-path li:last-child::after { content: none; }
@@ -226,7 +226,7 @@
 /* цитата из писаний */
 .mds-quote { max-width: 860px; margin: 0 auto; text-align: center; }
 .mds-quote::before { content: ""; display: block; width: 44px; height: 2px; margin: 0 auto clamp(26px, 4vw, 44px); border-radius: 1px; background: linear-gradient(90deg, var(--mds-gold-c), var(--mds-gold-a)); }
-.mds-quote blockquote { margin: 0; font-family: var(--font-scripture); font-style: italic; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--mds-ink); text-wrap: balance; }
+.mds-quote blockquote { margin: 0; font-family: var(--font-scripture); font-style: normal; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--mds-ink); text-wrap: balance; }
 .mds-quote blockquote.long { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
 
 /* эссе гостя */
@@ -554,7 +554,7 @@ html.first .mds:not(#first) :is(.mds-hero-pin picture, .mds-hero h1, .mds-hero-s
 .mds-src i + i { margin-top: 1px; } .mds-src i span { display: inline-block; white-space: normal; } .mds-src i span:not(:last-child)::after { content: "·"; margin: 0 0.5em; color: var(--mds-ink-3); }   /* точка остаётся в конце строки, а не начинает новую */
 .mds-src small, .mds-earth .mds-src small { display: block; margin: 0; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-weight: 400; color: rgb(134, 134, 139); }
 .mds-gloss { display: grid; gap: 4px; width: fit-content; max-width: 100%; margin: 18px 0 0; padding: 12px 16px; border-radius: var(--radius-s); background: rgba(244, 214, 122, 0.09); text-align: left; }
-.mds-gloss dt { font-family: var(--font-scripture); font-style: italic; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--mds-gold-a); }
+.mds-gloss dt { font-family: var(--font-scripture); font-style: normal; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--mds-gold-a); }
 .mds-gloss dd { margin: 0; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--mds-ink-2); }
 .mds-quote .mds-gloss, .mds-proof-grid.one .mds-gloss { margin-left: auto; margin-right: auto; text-align: center; }
 .mds-proof-grid.many .mds-src { margin-top: 20px; }
@@ -1168,5 +1168,5 @@ html.first .mds:not(#first) :is(.mds-hero-pin picture, .mds-hero h1, .mds-hero-s
 .mds :is(.mds-by a, .mds-dasa:not(p *, blockquote *, h2 *, h3 *), .mds-card-more, .ab-more-link, .ab-white a[href*="t.me/"]:not(.ab-btn, .mds-dasa), .mds-credit a, .mds-signs-pic figcaption a)::after { content: ""; position: absolute; inset: 50% -8px auto; height: 44px; transform: translateY(-50%); }
 .mds [style*="--text-footnote"][style*="tabular-nums"] { font-size: var(--t-card) !important; line-height: var(--l-card); letter-spacing: var(--k-card); }   /* время записи */
 /* Голос писания: системный шрифт Apple с засечками (New York), где его нет — Georgia. Знаки санскрита проверены на macOS: r, s, t с точкой, долгие гласные, кириллица с диакритикой. */
-.mds { --font-scripture: ui-serif, Georgia, "Gentium Book Plus", "Times New Roman", serif; }
+.mds { --font-scripture: var(--font-text); }   /* закон В90: на сайте одна гарнитура, как на apple.com */
 .mds [style*="Georgia"] { font-family: var(--font-scripture) !important; }
