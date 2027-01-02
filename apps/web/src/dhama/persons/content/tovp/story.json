@@ -291,41 +291,69 @@
     "en": "Ācāryas",
     "ru": "Ачарьи"
    },
-   "rows": [
+   "who": [
     {
-     "year": "1885",
-     "text": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura writes of the day when devotees of many countries will chant the holy name.",
-      "ru": "Шрила Бхактивинода Тхакур пишет о дне, когда преданные разных стран будут вместе петь святое имя."
+     "photo": {
+      "src": "bhaktivinoda/portrait",
+      "w": 915,
+      "h": 1202
      },
-     "cite": "bvt1885",
-     "href": "/acharya-books/works/sri-sajjana-tosani"
+     "href": "/bhaktivinoda",
+     "cap": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura, about 1910",
+      "ru": "Шрила Бхактивинода Тхакур, около 1910 года"
+     },
+     "rows": [
+      {
+       "year": "1885",
+       "text": {
+        "en": "Śrīla Bhaktivinoda Ṭhākura writes of the day when devotees of many countries will chant the holy name.",
+        "ru": "Шрила Бхактивинода Тхакур пишет о дне, когда преданные разных стран будут вместе петь святое имя."
+       },
+       "cite": "bvt1885",
+       "href": "/acharya-books/works/sri-sajjana-tosani"
+      },
+      {
+       "year": "1887",
+       "text": {
+        "en": "In Navadvīpa, at ten o’clock on a dark night, Śrīla Bhaktivinoda Ṭhākura saw from a roof a light on the other bank. There the place of the appearance of Gaurāṅga Mahāprabhu was found.",
+        "ru": "В Навадвипе, в десять часов тёмной ночи, Шрила Бхактивинода Тхакур увидел с крыши свет на другом берегу. Там было найдено место явления Гауранги Махапрабху."
+       },
+       "cite": "bvt1887"
+      },
+      {
+       "year": "1891",
+       "text": {
+        "en": "Śrīla Bhaktivinoda Ṭhākura writes of the revival of the city at the place where Gaurāṅga Mahāprabhu appeared.",
+        "ru": "Шрила Бхактивинода Тхакур пишет о возрождении города на месте явления Гауранги Махапрабху."
+       },
+       "cite": "bvt1891",
+       "href": "/acharya-books/works/sri-visnupriya-patrika"
+      }
+     ]
     },
     {
-     "year": "1887",
-     "text": {
-      "en": "In Navadvīpa, at ten o’clock on a dark night, Śrīla Bhaktivinoda Ṭhākura saw from a roof a light on the other bank. There the place of the appearance of Gaurāṅga Mahāprabhu was found.",
-      "ru": "В Навадвипе, в десять часов тёмной ночи, Шрила Бхактивинода Тхакур увидел с крыши свет на другом берегу. Там было найдено место явления Гауранги Махапрабху."
+     "photo": {
+      "src": "bhaktisiddhanta/portrait",
+      "w": 1038,
+      "h": 1592
      },
-     "cite": "bvt1887"
-    },
-    {
-     "year": "1891",
-     "text": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura writes of the revival of the city at the place where Gaurāṅga Mahāprabhu appeared.",
-      "ru": "Шрила Бхактивинода Тхакур пишет о возрождении города на месте явления Гауранги Махапрабху."
+     "href": "/bhaktisiddhanta",
+     "cap": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
      },
-     "cite": "bvt1891",
-     "href": "/acharya-books/works/sri-visnupriya-patrika"
-    },
-    {
-     "year": "1930",
-     "text": {
-      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda held a spiritual exhibition in Māyāpur. The order of the worlds was shown by globes: the fourteen worlds, the river Virajā, Vaikuṇṭha and Goloka.",
-      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада открыл в Маяпуре духовную выставку. Устройство миров показали глобусами: четырнадцать миров, река Вираджа, Вайкунтха и Голока."
-     },
-     "cite": "expo1930",
-     "href": "/acharya-books/works/the-harmonist-shree-sajjanatoshani"
+     "rows": [
+      {
+       "year": "1930",
+       "text": {
+        "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda held a spiritual exhibition in Māyāpur. The order of the worlds was shown by globes: the fourteen worlds, the river Virajā, Vaikuṇṭha and Goloka.",
+        "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада открыл в Маяпуре духовную выставку. Устройство миров показали глобусами: четырнадцать миров, река Вираджа, Вайкунтха и Голока."
+       },
+       "cite": "expo1930",
+       "href": "/acharya-books/works/the-harmonist-shree-sajjanatoshani"
+      }
+     ]
     }
    ]
   }

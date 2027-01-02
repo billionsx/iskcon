@@ -60,7 +60,7 @@ export const blocks: Record<string, Block> = {
   },
 
   /** Желания ачарьев: год, что произошло, подлинные слова. */
-  "pl-tv-will": (c, s) => `<div class="wrap">${head(c, s)}<ol class="tv-will">${own<{ year: string; text: Words; cite: string; href?: string }[]>(s, "rows").map((r) => `<li class="pl-io"><p class="tv-year">${r.year}</p><div><p class="tv-tell">${w(c, r.text)}</p><blockquote><p>${quoted(c, r.cite)}</p>${book(c, r.cite, r.href)}</blockquote></div></li>`).join("")}</ol></div>`,
+  "pl-tv-will": (c, s) => `<div class="wrap">${head(c, s)}${own<{ photo: { src: string; w: number; h: number }; href: string; cap: Words; rows: { year: string; text: Words; cite: string; href?: string }[] }[]>(s, "who").map((a) => `<div class="tv-will"><figure class="pl-io"><a href="${esc(near(c.lang, a.href))}"><img src="/media/persona/${a.photo.src}-640.webp" srcset="/media/persona/${a.photo.src}-640.webp 640w, /media/persona/${a.photo.src}-${a.photo.w}.webp ${a.photo.w}w" sizes="(max-width: 734px) 100vw, 320px" width="${a.photo.w}" height="${a.photo.h}" alt="${esc(a.cap[c.lang])}" loading="lazy" decoding="async"></a><figcaption>${w(c, a.cap)}</figcaption></figure><ol>${a.rows.map((r) => `<li class="pl-io"><p class="tv-year">${r.year}</p><p class="tv-tell">${w(c, r.text)}</p><blockquote><p>${quoted(c, r.cite)}</p>${book(c, r.cite, r.href)}</blockquote></li>`).join("")}</ol></div>`).join("")}</div>`,
 
   /** Макет и основание: три подлинных снимка, рассказ и слова того дня. */
   "pl-tv-stone": (c, s) => {
