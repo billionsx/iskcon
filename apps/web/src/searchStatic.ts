@@ -21,6 +21,7 @@
 import { RECIPES, CATEGORIES, DIETS } from "./prasad/prasad";
 import { KIRTAN_ARTISTS, KIRTAN_ALBUMS } from "./kirtans";
 import { loadCalendarLocations } from "./calendarLocations";
+import { SEARCH_TOOL_EN, type SearchLang } from "./searchLocale";
 
 export type StaticGroup = "cities" | "recipes" | "kirtans" | "tools";
 
@@ -147,6 +148,13 @@ const TOOL_DOCS: Doc[] = TOOLS.map((t) => ({
   nav: { kind: "path", href: t.href },
 }));
 
+const TOOL_DOCS_EN = TOOL_DOCS.map(doc => {
+  const translated = SEARCH_TOOL_EN[doc.id];
+  if (!translated) return doc;
+  const [title, subtitle] = translated;
+  return { ...doc, title, subtitle, titleFold: fold(title), hay: mkHay(doc.hay, title, subtitle) };
+});
+
 /* ───────────────────────── города календаря (async) ─────────────────────── */
 
 let cityCache: CityDoc[] | null = null;
@@ -192,12 +200,12 @@ const PER_GROUP = 30;
  * загружен, передавайте []). Возвращает плоский список совпадений, отсортированных
  * по убыванию релевантности внутри каждой группы (порядок групп задаёт UI).
  */
-export function searchStatic(query: string, cities: CityDoc[] = []): StaticHit[] {
+export function searchStatic(query: string, cities: CityDoc[] = [], lang: SearchLang = "ru"): StaticHit[] {
   const fullQ = fold(query.trim());
   const toks = tokensOf(query);
   if (!fullQ || !toks.length) return [];
 
-  const pools: Doc[][] = [cityDocsToIndex(cities), RECIPE_DOCS, KIRTAN_DOCS, TOOL_DOCS];
+  const pools: Doc[][] = [cityDocsToIndex(cities), RECIPE_DOCS, KIRTAN_DOCS, lang === "en" ? TOOL_DOCS_EN : TOOL_DOCS];
   const byGroup = new Map<StaticGroup, { doc: Doc; s: number }[]>();
   for (const pool of pools) {
     for (const doc of pool) {
