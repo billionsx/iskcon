@@ -390,9 +390,11 @@ if (existsSync(REC)) for (const f of readdirSync(REC).filter((x) => x.endsWith("
 }
 /** Ключ или имя словами → сущность. */
 const find = (v: string, kind?: Kind): string | undefined => { if (!v) return; if (/^[a-z]+:[^\s]/.test(v) && nodes.has(real(v))) return real(v); const p = placeBy.get(nameKey(v)); if (p && kind !== "person") return p; const a = byCore.get(core(v)); if (a?.length === 1 && kind !== "place") return a[0]; if (kind === "place") return spots(v, v, "records")[0]; return; };
+const TOVP = "place:navadvipa-tovp"; /* храм называют по-разному: «TOVP, Sridham Mayapur», «строящийся TOVP»; это одно место */
 for (const [k, r, S] of later) {
-  const at = r.place && find(r.place, "place"); if (at) { nodes.get(k)!.place ??= at; tie(k, k.startsWith("place:") ? "within" : "at", at, S, { sure: r.sure }); }
+  const at = r.place && (/\bTOVP\b|Vedic Planetarium|Ведического Планетария/i.test(r.place) && nodes.has(real(TOVP)) ? real(TOVP) : find(r.place, "place")); if (at) { nodes.get(k)!.place ??= at; tie(k, k.startsWith("place:") ? "within" : "at", at, S, { sure: r.sure }); }
   for (const w of r.who ?? []) { const p = find(typeof w === "string" ? w : w.key ?? w.name, "person"); if (p) tie(k, k.startsWith("photo:") ? "shown" : "who", p, S, { sure: r.sure, note: w.role }); else miss(`${S}: личность «${typeof w === "string" ? w : w.key ?? w.name}»`); }
+  if (S === "records/tovp.jsonl" && at !== real(TOVP) && k !== real(TOVP) && nodes.has(real(TOVP))) tie(k, /TOVP|Planetarium|Планетари|temple|храм/i.test(`${r.ru} ${r.en}`) ? "about" : "see", real(TOVP), S, { sure: r.sure }); /* записи собраны об этом храме */
   for (const l of r.links ?? []) { const t = find(l.to); if (t) tie(k, (l.rel in RELS ? l.rel : "see") as Rel, t, S, { sure: r.sure }); else miss(`${S}: связь с «${l.to}»`); }
 }
 
@@ -404,8 +406,8 @@ for (const x of nodes.values()) {
   if ((x.lineRu ?? "").length < 12 && x.kind === "place" && x.type === "holy") x.lineRu = undefined;
 }
 /* как имя говорят вслух и пишут коротко: источник такого написания не даёт, а ищут так */
-const SPOKEN: Record<string, { names: string[]; en?: string }> = { "person:jayapataka-swami": { names: ["Джай Патака", "Джай Патака Свами"] }, "place:navadvipa-tovp": { names: ["TOVP", "ТОВП", "Temple of the Vedic Planetarium", "Адбхута Мандир"], en: "Temple of the Vedic Planetarium, ISKCON" } };
-for (const [k, v] of Object.entries(SPOKEN)) { const n = nodes.get(real(k)); if (!n) { miss(`написание без личности: ${k}`); continue; } n.names = [...new Set([...(n.names ?? []), ...v.names])]; if (v.en) n.en = v.en; }
+const SPOKEN: Record<string, { names: string[]; en?: string; href?: string }> = { "person:jayapataka-swami": { names: ["Джай Патака", "Джай Патака Свами"] }, "place:navadvipa-tovp": { names: ["TOVP", "ТОВП", "Temple of the Vedic Planetarium", "Адбхута Мандир"], en: "Temple of the Vedic Planetarium, ISKCON", href: "/tovp" } };
+for (const [k, v] of Object.entries(SPOKEN)) { const n = nodes.get(real(k)); if (!n) { miss(`написание без личности: ${k}`); continue; } n.names = [...new Set([...(n.names ?? []), ...v.names])]; if (v.en) n.en = v.en; if (v.href) { n.href = v.href; n.ruOnly = undefined; } }
 /* личность, у которой в источнике есть только русское имя: простая запись латиницей, без диакритики, которой источник не даёт */
 const LATIN: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "yo", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "ph", х: "h", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
 const latin = (t: string) => t.replace(/Дж/g, "J").replace(/дж/g, "j").replace(/Свами/g, "Swami").replace(/[А-Яа-яЁё]/g, (c) => { const v = LATIN[c.toLowerCase()]; return c === c.toLowerCase() ? v : v.replace(/^./, (x) => x.toUpperCase()); });
