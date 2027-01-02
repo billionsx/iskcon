@@ -105,11 +105,14 @@
     && p.startsWith(language === "ru" ? "/ru/acharya-books/" : "/acharya-books/");
   const validState = s => !!s && typeof s.value === "string" && list(s.open) && (s.before === null || list(s.before));
   let resumed = null;
+  // A consumed, validated reader reserve proves the current document was reached by Back.
+  // A subsequent ordinary click replaces that forward entry instead of increasing history.length.
+  let forwardFromReader = null;
   const prepareReserve = a => {
     discardReserve();
     if (!earlyReturn || !/^\/(?:ru\/)?acharya-books\/works$/.test(location.pathname) || !isReader(a.pathname)
       || a.search || a.hash || !field.value.trim() || field.value.length > 256 || !plain(field.value)) return;
-    const reserve={version:1,source:source(),language,destination:a.pathname,expected:history.length+1,expires:Date.now()+30*60*1000,memory:snapshot()};
+    const reserve={version:1,source:source(),language,destination:a.pathname,expected:history.length+(forwardFromReader?.source===source()&&forwardFromReader.length===history.length?0:1),expires:Date.now()+30*60*1000,memory:snapshot()};
     try {sessionStorage.setItem(reserveKey,JSON.stringify(reserve));}catch{}
   };
   const takeReserve = back => {
@@ -127,6 +130,7 @@
       const indexed=rows.find(([el])=>el.contains(hits[0]))?.[1];
       if(!indexed||!plain(m.value).split(" ").filter(Boolean).every(word=>indexed.includes(word)))return null;
       if(m.focus&&(m.focus.href!==m.place.href||m.focus.group!==m.place.group))return null;
+      forwardFromReader={source:source(),length:history.length};
       return m;
     } catch {return null;}
   };
@@ -158,7 +162,7 @@
   };
   const restore = back => {
     let s = history.state?.worksIndexSearch;
-    if(validState(s)) { if(earlyReturn) discardReserve(); }
+    if(validState(s)) { if(earlyReturn) { if(back) takeReserve(true); else discardReserve(); } }
     else if(earlyReturn) { s=resumed??takeReserve(back); if(s) {resumed=s;try {history.replaceState({...history.state,worksIndexSearch:s},"");}catch{}} }
     if (validState(s)) {
       field.value = s.value; before = s.before; run(s.open);
@@ -166,10 +170,10 @@
     } else if (field.value) run();
   };
   field.addEventListener("input", () => { returnLink = returnRow = null; clickedSaved = false; resumed=null; if(earlyReturn)discardReserve();announce(...run()); });
-  window.addEventListener("pagehide", () => { clearTimeout(announceTimer); if (!clickedSaved) save(); restoredPlace = false; });
+  window.addEventListener("pagehide", () => { clearTimeout(announceTimer); if (!clickedSaved) save(); restoredPlace = false; forwardFromReader = null; });
   window.addEventListener("pageshow", e => {
     const back = e.persisted || performance.getEntriesByType("navigation")[0]?.type === "back_forward";
-    restore(back); returnLink = returnRow = null; clickedSaved = false; reserve=resumed=null;
+    restore(back); returnLink = returnRow = null; clickedSaved = false; resumed=null;
   });
   restore(performance.getEntriesByType("navigation")[0]?.type === "back_forward");
 })();
