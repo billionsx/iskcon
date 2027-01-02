@@ -84,7 +84,16 @@
    "gauranga",
    "rupa",
    "jagannatha-dasa-babaji"
-  ]
+  ],
+  "lat": 27.58105,
+  "lng": 77.69662,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1253079/",
+  "photo": {
+   "aliases": [
+    "Vrndavana"
+   ]
+  }
  },
  "place-remuna": {
   "name": {
@@ -259,7 +268,16 @@
    "jagannatha-dasa-babaji",
    "bhaktisiddhanta",
    "prabhupada"
-  ]
+  ],
+  "lat": 22.56263,
+  "lng": 88.36304,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1275004/",
+  "photo": {
+   "aliases": [
+    "Calcutta"
+   ]
+  }
  },
  "place-kurukshetra": {
   "name": {
@@ -356,7 +374,21 @@
   "apple": "https://maps.apple.com/?q=New%20York&ll=40.71,-74.0",
   "who": [
    "prabhupada"
-  ]
+  ],
+  "lat": 40.71427,
+  "lng": -74.00597,
+  "precision": "city",
+  "coords": "https://www.geonames.org/5128581/",
+  "photo": {
+   "aliases": [
+    "New York"
+   ],
+   "exclude": [
+    "ct13-077",
+    "ct13-196",
+    "ct14-050"
+   ]
+  }
  },
  "place-moscow": {
   "name": {
@@ -413,7 +445,20 @@
   "apple": "https://maps.apple.com/?q=Paris&ll=48.86,2.35",
   "who": [
    "prabhupada"
-  ]
+  ],
+  "lat": 48.85341,
+  "lng": 2.3488,
+  "precision": "city",
+  "coords": "https://www.geonames.org/2988507/",
+  "photo": {
+   "aliases": [
+    "Paris"
+   ],
+   "exclude": [
+    "ct05-070",
+    "ct05-071"
+   ]
+  }
  },
  "place-simantadvipa": {
   "name": {
@@ -715,5 +760,821 @@
   "who": [
    "bhaktisiddhanta"
   ]
+ },
+ "place-baltimore": {
+  "name": {
+   "en": "Baltimore",
+   "ru": "Балтимор"
+  },
+  "where": {
+   "en": "United States",
+   "ru": "США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=39.29038%2C-76.61219",
+  "apple": "https://maps.apple.com/?q=Baltimore&ll=39.29038,-76.61219",
+  "who": [],
+  "lat": 39.29038,
+  "lng": -76.61219,
+  "precision": "city",
+  "coords": "https://www.geonames.org/4347778/",
+  "photo": {
+   "aliases": [
+    "Baltimore"
+   ]
+  }
+ },
+ "place-amsterdam": {
+  "name": {
+   "en": "Amsterdam",
+   "ru": "Амстердам"
+  },
+  "where": {
+   "en": "Netherlands",
+   "ru": "Нидерланды"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=52.37403%2C4.88969",
+  "apple": "https://maps.apple.com/?q=Amsterdam&ll=52.37403,4.88969",
+  "who": [],
+  "lat": 52.37403,
+  "lng": 4.88969,
+  "precision": "city",
+  "coords": "https://www.geonames.org/2759794/",
+  "photo": {
+   "aliases": [
+    "Amsterdam"
+   ],
+   "exclude": [
+    "ct18-112"
+   ]
+  }
+ },
+ "place-boston": {
+  "name": {
+   "en": "Boston",
+   "ru": "Бостон"
+  },
+  "where": {
+   "en": "United States",
+   "ru": "США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=42.35843%2C-71.05977",
+  "apple": "https://maps.apple.com/?q=Boston&ll=42.35843,-71.05977",
+  "who": [],
+  "lat": 42.35843,
+  "lng": -71.05977,
+  "precision": "city",
+  "coords": "https://www.geonames.org/4930956/",
+  "photo": {
+   "aliases": [
+    "Boston"
+   ]
+  }
+ },
+ "place-butler-pa": {
+  "name": {
+   "en": "Butler, PA",
+   "ru": "Батлер, Пенсильвания"
+  },
+  "where": {
+   "en": "Pennsylvania, United States",
+   "ru": "Пенсильвания, США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=40.86118%2C-79.89533",
+  "apple": "https://maps.apple.com/?q=Butler%2C%20PA&ll=40.86118,-79.89533",
+  "who": [],
+  "lat": 40.86118,
+  "lng": -79.89533,
+  "precision": "city",
+  "coords": "https://www.geonames.org/5182534/",
+  "photo": {
+   "aliases": [
+    "Butler, PA"
+   ]
+  }
+ },
+ "place-tokyo": {
+  "name": {
+   "en": "Tokyo",
+   "ru": "Токио"
+  },
+  "where": {
+   "en": "Japan",
+   "ru": "Япония"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=35.6895%2C139.69171",
+  "apple": "https://maps.apple.com/?q=Tokyo&ll=35.6895,139.69171",
+  "who": [],
+  "lat": 35.6895,
+  "lng": 139.69171,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1850147/",
+  "photo": {
+   "aliases": [
+    "Tokyo"
+   ]
+  }
+ },
+ "place-chicago": {
+  "name": {
+   "en": "Chicago",
+   "ru": "Чикаго"
+  },
+  "where": {
+   "en": "United States",
+   "ru": "США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=41.85003%2C-87.65005",
+  "apple": "https://maps.apple.com/?q=Chicago&ll=41.85003,-87.65005",
+  "who": [],
+  "lat": 41.85003,
+  "lng": -87.65005,
+  "precision": "city",
+  "coords": "https://www.geonames.org/4887398/",
+  "photo": {
+   "aliases": [
+    "Chicago"
+   ]
+  }
+ },
+ "place-denver": {
+  "name": {
+   "en": "Denver",
+   "ru": "Денвер"
+  },
+  "where": {
+   "en": "United States",
+   "ru": "США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=39.73915%2C-104.9847",
+  "apple": "https://maps.apple.com/?q=Denver&ll=39.73915,-104.9847",
+  "who": [],
+  "lat": 39.73915,
+  "lng": -104.9847,
+  "precision": "city",
+  "coords": "https://www.geonames.org/5419384/",
+  "photo": {
+   "aliases": [
+    "Denver"
+   ]
+  }
+ },
+ "place-philadelphia": {
+  "name": {
+   "en": "Philadelphia",
+   "ru": "Филадельфия"
+  },
+  "where": {
+   "en": "Pennsylvania, United States",
+   "ru": "Пенсильвания, США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=39.95238%2C-75.16362",
+  "apple": "https://maps.apple.com/?q=Philadelphia&ll=39.95238,-75.16362",
+  "who": [],
+  "lat": 39.95238,
+  "lng": -75.16362,
+  "precision": "city",
+  "coords": "https://www.geonames.org/4560349/",
+  "photo": {
+   "aliases": [
+    "Philadelphia"
+   ]
+  }
+ },
+ "place-san-diego": {
+  "name": {
+   "en": "San Diego",
+   "ru": "Сан-Диего"
+  },
+  "where": {
+   "en": "United States",
+   "ru": "США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=32.71571%2C-117.16472",
+  "apple": "https://maps.apple.com/?q=San%20Diego&ll=32.71571,-117.16472",
+  "who": [],
+  "lat": 32.71571,
+  "lng": -117.16472,
+  "precision": "city",
+  "coords": "https://www.geonames.org/5391811/",
+  "photo": {
+   "aliases": [
+    "San Diego"
+   ]
+  }
+ },
+ "place-caracas": {
+  "name": {
+   "en": "Caracas",
+   "ru": "Каракас"
+  },
+  "where": {
+   "en": "Venezuela",
+   "ru": "Венесуэла"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=10.48801%2C-66.87919",
+  "apple": "https://maps.apple.com/?q=Caracas&ll=10.48801,-66.87919",
+  "who": [],
+  "lat": 10.48801,
+  "lng": -66.87919,
+  "precision": "city",
+  "coords": "https://www.geonames.org/3646738/",
+  "photo": {
+   "aliases": [
+    "Caracas"
+   ]
+  }
+ },
+ "place-detroit": {
+  "name": {
+   "en": "Detroit",
+   "ru": "Детройт"
+  },
+  "where": {
+   "en": "United States",
+   "ru": "США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=42.33143%2C-83.04575",
+  "apple": "https://maps.apple.com/?q=Detroit&ll=42.33143,-83.04575",
+  "who": [],
+  "lat": 42.33143,
+  "lng": -83.04575,
+  "precision": "city",
+  "coords": "https://www.geonames.org/4990729/",
+  "photo": {
+   "aliases": [
+    "Detroit"
+   ]
+  }
+ },
+ "place-nairobi": {
+  "name": {
+   "en": "Nairobi",
+   "ru": "Найроби"
+  },
+  "where": {
+   "en": "Kenya",
+   "ru": "Кения"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=-1.28333%2C36.81667",
+  "apple": "https://maps.apple.com/?q=Nairobi&ll=-1.28333,36.81667",
+  "who": [],
+  "lat": -1.28333,
+  "lng": 36.81667,
+  "precision": "city",
+  "coords": "https://www.geonames.org/184745/",
+  "photo": {
+   "aliases": [
+    "Nairobi"
+   ]
+  }
+ },
+ "place-stockholm": {
+  "name": {
+   "en": "Stockholm",
+   "ru": "Стокгольм"
+  },
+  "where": {
+   "en": "Sweden",
+   "ru": "Швеция"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=59.32938%2C18.06871",
+  "apple": "https://maps.apple.com/?q=Stockholm&ll=59.32938,18.06871",
+  "who": [],
+  "lat": 59.32938,
+  "lng": 18.06871,
+  "precision": "city",
+  "coords": "https://www.geonames.org/2673730/",
+  "photo": {
+   "aliases": [
+    "Stockholm"
+   ]
+  }
+ },
+ "place-allahabad": {
+  "name": {
+   "en": "Allahabad",
+   "ru": "Аллахабад"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=25.44478%2C81.84322",
+  "apple": "https://maps.apple.com/?q=Allahabad&ll=25.44478,81.84322",
+  "who": [],
+  "lat": 25.44478,
+  "lng": 81.84322,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1278994/",
+  "photo": {
+   "aliases": [
+    "Allahabad"
+   ]
+  }
+ },
+ "place-bhubaneswar": {
+  "name": {
+   "en": "Bhubaneswar",
+   "ru": "Бхубанешвар"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=20.27241%2C85.83385",
+  "apple": "https://maps.apple.com/?q=Bhubaneswar&ll=20.27241,85.83385",
+  "who": [],
+  "lat": 20.27241,
+  "lng": 85.83385,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1275817/",
+  "photo": {
+   "aliases": [
+    "Bhubaneswar"
+   ]
+  }
+ },
+ "place-tehran": {
+  "name": {
+   "en": "Tehran",
+   "ru": "Тегеран"
+  },
+  "where": {
+   "en": "Iran",
+   "ru": "Иран"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=35.69439%2C51.42151",
+  "apple": "https://maps.apple.com/?q=Tehran&ll=35.69439,51.42151",
+  "who": [],
+  "lat": 35.69439,
+  "lng": 51.42151,
+  "precision": "city",
+  "coords": "https://www.geonames.org/112931/",
+  "photo": {
+   "aliases": [
+    "Tehran"
+   ]
+  }
+ },
+ "place-dallas": {
+  "name": {
+   "en": "Dallas",
+   "ru": "Даллас"
+  },
+  "where": {
+   "en": "United States",
+   "ru": "США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=32.78306%2C-96.80667",
+  "apple": "https://maps.apple.com/?q=Dallas&ll=32.78306,-96.80667",
+  "who": [],
+  "lat": 32.78306,
+  "lng": -96.80667,
+  "precision": "city",
+  "coords": "https://www.geonames.org/4684888/",
+  "photo": {
+   "aliases": [
+    "Dallas"
+   ]
+  }
+ },
+ "place-new-vrindaban": {
+  "name": {
+   "en": "New Vrindaban",
+   "ru": "Нью-Вриндаван"
+  },
+  "where": {
+   "en": "West Virginia, United States",
+   "ru": "Западная Виргиния, США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=39.94063%2C-80.62174",
+  "apple": "https://maps.apple.com/?q=New%20Vrindaban&ll=39.94063,-80.62174",
+  "who": [],
+  "lat": 39.94063,
+  "lng": -80.62174,
+  "precision": "city",
+  "coords": "https://www.geonames.org/4816561/",
+  "photo": {
+   "aliases": [
+    "New Vrindaban"
+   ],
+   "exclude": [
+    "ct33-118"
+   ]
+  }
+ },
+ "place-washington-dc": {
+  "name": {
+   "en": "Washington, D.C.",
+   "ru": "Вашингтон"
+  },
+  "where": {
+   "en": "District of Columbia, United States",
+   "ru": "Округ Колумбия, США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=38.89511%2C-77.03637",
+  "apple": "https://maps.apple.com/?q=Washington%2C%20D.C.&ll=38.89511,-77.03637",
+  "who": [],
+  "lat": 38.89511,
+  "lng": -77.03637,
+  "precision": "city",
+  "coords": "https://www.geonames.org/4140963/",
+  "photo": {
+   "aliases": [
+    "Washington, DC",
+    "Washington, D.C."
+   ]
+  }
+ },
+ "place-montreal": {
+  "name": {
+   "en": "Montreal",
+   "ru": "Монреаль"
+  },
+  "where": {
+   "en": "Canada",
+   "ru": "Канада"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=45.50884%2C-73.58781",
+  "apple": "https://maps.apple.com/?q=Montreal&ll=45.50884,-73.58781",
+  "who": [],
+  "lat": 45.50884,
+  "lng": -73.58781,
+  "precision": "city",
+  "coords": "https://www.geonames.org/6077243/",
+  "photo": {
+   "aliases": [
+    "Montreal"
+   ]
+  }
+ },
+ "place-geneva": {
+  "name": {
+   "en": "Geneva",
+   "ru": "Женева"
+  },
+  "where": {
+   "en": "Switzerland",
+   "ru": "Швейцария"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=46.20222%2C6.14569",
+  "apple": "https://maps.apple.com/?q=Geneva&ll=46.20222,6.14569",
+  "who": [],
+  "lat": 46.20222,
+  "lng": 6.14569,
+  "precision": "city",
+  "coords": "https://www.geonames.org/2660646/",
+  "photo": {
+   "aliases": [
+    "Geneva"
+   ]
+  }
+ },
+ "place-bombay": {
+  "name": {
+   "en": "Bombay",
+   "ru": "Бомбей"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=19.07283%2C72.88261",
+  "apple": "https://maps.apple.com/?q=Bombay&ll=19.07283,72.88261",
+  "who": [],
+  "lat": 19.07283,
+  "lng": 72.88261,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1275339/",
+  "photo": {
+   "aliases": [
+    "Bombay"
+   ]
+  }
+ },
+ "place-toronto": {
+  "name": {
+   "en": "Toronto",
+   "ru": "Торонто"
+  },
+  "where": {
+   "en": "Canada",
+   "ru": "Канада"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=43.65333%2C-79.38389",
+  "apple": "https://maps.apple.com/?q=Toronto&ll=43.65333,-79.38389",
+  "who": [],
+  "lat": 43.65333,
+  "lng": -79.38389,
+  "precision": "city",
+  "coords": "https://www.geonames.org/6167865/",
+  "photo": {
+   "aliases": [
+    "Toronto"
+   ]
+  }
+ },
+ "place-delhi": {
+  "name": {
+   "en": "Delhi",
+   "ru": "Дели"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=28.65195%2C77.23149",
+  "apple": "https://maps.apple.com/?q=Delhi&ll=28.65195,77.23149",
+  "who": [],
+  "lat": 28.65195,
+  "lng": 77.23149,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1273294/",
+  "photo": {
+   "aliases": [
+    "Delhi"
+   ],
+   "exclude": [
+    "ct48-201"
+   ]
+  }
+ },
+ "place-san-francisco": {
+  "name": {
+   "en": "San Francisco",
+   "ru": "Сан-Франциско"
+  },
+  "where": {
+   "en": "United States",
+   "ru": "США"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=37.77493%2C-122.41942",
+  "apple": "https://maps.apple.com/?q=San%20Francisco&ll=37.77493,-122.41942",
+  "who": [],
+  "lat": 37.77493,
+  "lng": -122.41942,
+  "precision": "city",
+  "coords": "https://www.geonames.org/5391959/",
+  "photo": {
+   "aliases": [
+    "San Francisco"
+   ]
+  }
+ },
+ "place-mathura": {
+  "name": {
+   "en": "Mathura",
+   "ru": "Матхура"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=27.5035%2C77.67215",
+  "apple": "https://maps.apple.com/?q=Mathura&ll=27.5035,77.67215",
+  "who": [],
+  "lat": 27.5035,
+  "lng": 77.67215,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1263364/",
+  "photo": {
+   "aliases": [
+    "Mathura"
+   ]
+  }
+ },
+ "place-modi-nagar": {
+  "name": {
+   "en": "Modi Nagar",
+   "ru": "Моди-Нагар"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=28.83059%2C77.57295",
+  "apple": "https://maps.apple.com/?q=Modi%20Nagar&ll=28.83059,77.57295",
+  "who": [],
+  "lat": 28.83059,
+  "lng": 77.57295,
+  "precision": "city",
+  "coords": "https://www.geonames.org/8440756/",
+  "photo": {
+   "aliases": [
+    "Modi Nagar"
+   ]
+  }
+ },
+ "place-hyderabad": {
+  "name": {
+   "en": "Hyderabad",
+   "ru": "Хайдарабад"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=17.38405%2C78.45636",
+  "apple": "https://maps.apple.com/?q=Hyderabad&ll=17.38405,78.45636",
+  "who": [],
+  "lat": 17.38405,
+  "lng": 78.45636,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1269843/",
+  "photo": {
+   "aliases": [
+    "Hyderabad"
+   ]
+  }
+ },
+ "place-nellore": {
+  "name": {
+   "en": "Nellore",
+   "ru": "Неллор"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=14.44992%2C79.98697",
+  "apple": "https://maps.apple.com/?q=Nellore&ll=14.44992,79.98697",
+  "who": [],
+  "lat": 14.44992,
+  "lng": 79.98697,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1261529/",
+  "photo": {
+   "aliases": [
+    "Nellore"
+   ]
+  }
+ },
+ "place-surat": {
+  "name": {
+   "en": "Surat",
+   "ru": "Сурат"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=21.19594%2C72.83023",
+  "apple": "https://maps.apple.com/?q=Surat&ll=21.19594,72.83023",
+  "who": [],
+  "lat": 21.19594,
+  "lng": 72.83023,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1255364/",
+  "photo": {
+   "aliases": [
+    "Surat"
+   ]
+  }
+ },
+ "place-visakhapatnam": {
+  "name": {
+   "en": "Visakhapatnam",
+   "ru": "Вишакхапатнам"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The archive names this city; the exact location of the photograph is not recorded here.",
+   "ru": "В архиве указан этот населённый пункт; точное место съёмки здесь не указано."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=17.68009%2C83.20161",
+  "apple": "https://maps.apple.com/?q=Visakhapatnam&ll=17.68009,83.20161",
+  "who": [],
+  "lat": 17.68009,
+  "lng": 83.20161,
+  "precision": "city",
+  "coords": "https://www.geonames.org/1253102/",
+  "photo": {
+   "aliases": [
+    "Visakhapatnam"
+   ]
+  }
  }
 }
