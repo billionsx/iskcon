@@ -1,0 +1,28 @@
+{
+ "sel": "button[aria-label*=Next]",
+ "label": "Next, iPhone family",
+ "anim": [
+  "opacity | 300 | 0 | cubic-bezier(0, 0, 0.5, 1) | [object SVGAnimatedString]",
+  "--chapternav-items-mask-start-color | 150 | 0 | cubic-bezier(0, 0, 0.5, 1) | chapternav with-paddles chapternav-intro",
+  "opacity | 150 | 0 | cubic-bezier(0, 0, 0.5, 1) | chapternav-paddle chapternav-paddle-left",
+  "--chapternav-items-mask-end-color | 150 | 0 | cubic-bezier(0, 0, 0.5, 1) | chapternav with-paddles chapternav-intro",
+  "color | 300 | 0 | cubic-bezier(0, 0, 0.5, 1) | chapternav-link",
+  "scale | 300 | 0 | cubic-bezier(0, 0, 0.5, 1) | chapternav-icon",
+  "opacity | 150 | 0 | cubic-bezier(0, 0, 0.5, 1) | chapternav-paddle chapternav-paddle-righ",
+  "opacity | 207 | 0 | cubic-bezier(0, 0, 0.5, 1) | [object SVGAnimatedString]",
+  "aap-animate-progress | 6150 | 0 | linear | dotnav-link current"
+ ],
+ "open": {
+  "dlg": [],
+  "foc": "Previous, iPhone family",
+  "y": 0,
+  "lock": "visible/visible"
+ },
+ "url": "тот же",
+ "esc": {
+  "dlg": [],
+  "foc": "Previous, iPhone family",
+  "y": 0,
+  "lock": "visible/visible"
+ }
+}

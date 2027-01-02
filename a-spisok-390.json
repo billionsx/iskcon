@@ -1,0 +1,23 @@
+{
+ "sel": "button[aria-expanded=false][class*=accordion]",
+ "label": "Alabama",
+ "anim": [
+  "transform | 300 | 0 | ease | icon icon-chevrondown",
+  "opacity | 100 | 0 | ease | address-lines",
+  "transform | 300 | 0 | ease | address-lines",
+  "expandStoreAddress | 700 | 0 | linear | store-address hcard_US"
+ ],
+ "open": {
+  "dlg": [],
+  "foc": "Alabama",
+  "y": 0,
+  "lock": "visible/visible"
+ },
+ "url": "тот же",
+ "esc": {
+  "dlg": [],
+  "foc": "Alabama",
+  "y": 0,
+  "lock": "visible/visible"
+ }
+}

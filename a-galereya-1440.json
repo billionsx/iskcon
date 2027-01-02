@@ -1,0 +1,5 @@
+{
+ "sel": "button[aria-label*=Next]",
+ "label": "Next, iPhone family",
+ "a-galereya сорвалось": "TimeoutError: locator.click: Timeout 8000ms exceeded."
+}

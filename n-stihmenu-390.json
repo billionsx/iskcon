@@ -1,0 +1,25 @@
+{
+ "sel": "button[aria-label*=Ещё]",
+ "label": "Ещё",
+ "anim": [
+  "opacity | 350 | 0 | cubic-bezier(0.32, 0.72, 0, 1) | IMG"
+ ],
+ "open": {
+  "dlg": [
+   "ln-card,10,10,370,824,32px",
+   "lib-bms,0,503,390,341,28px"
+  ],
+  "foc": "В заметки",
+  "y": 0,
+  "lock": "visible/hidden"
+ },
+ "url": "тот же",
+ "esc": {
+  "dlg": [
+   "ln-card,10,10,370,824,32px"
+  ],
+  "foc": "Ещё",
+  "y": 0,
+  "lock": "visible/hidden"
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "sel": "main button[aria-expanded]",
+ "label": "Alabama",
+ "a-spisok сорвалось": "TimeoutError: locator.click: Timeout 8000ms exceeded."
+}

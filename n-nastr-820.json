@@ -1,0 +1,22 @@
+{
+ "sel": "summary",
+ "label": "Настройки чтения",
+ "anim": [],
+ "open": {
+  "dlg": [
+   "ln-card,10,-62,800,1160,32px"
+  ],
+  "foc": "Настройки чтения",
+  "y": 0,
+  "lock": "visible/clip visible"
+ },
+ "url": "тот же",
+ "esc": {
+  "dlg": [
+   "ln-card,10,-62,800,1160,32px"
+  ],
+  "foc": "Настройки чтения",
+  "y": 0,
+  "lock": "visible/clip visible"
+ }
+}

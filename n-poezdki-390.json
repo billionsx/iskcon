@@ -1,0 +1,22 @@
+{
+ "sel": "[data-view=trips]",
+ "label": "Поездки",
+ "anim": [],
+ "open": {
+  "dlg": [
+   "ln-card,10,-62,370,824,32px"
+  ],
+  "foc": "Поездки",
+  "y": 248,
+  "lock": "visible/visible"
+ },
+ "url": "/ru/srila-prabhupada/photos?view=trips",
+ "esc": {
+  "dlg": [
+   "ln-card,10,-62,370,824,32px"
+  ],
+  "foc": "Поездки",
+  "y": 248,
+  "lock": "visible/visible"
+ }
+}

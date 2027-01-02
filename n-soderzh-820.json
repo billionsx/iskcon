@@ -1,0 +1,29 @@
+{
+ "sel": "button:has-text('Содержание')",
+ "label": "Содержание",
+ "anim": [
+  "background-color | 100 | 0 | linear | ln-open",
+  "clip-path | 400 | 0 | ease-out | ln-card",
+  "opacity | 100 | 0 | ease-out | ln-card",
+  "opacity | 250 | 150 | ease-out | ln-in",
+  "opacity | 400 | 0 | cubic-bezier(0.32, 0.72, 0, 1) | ln-veil",
+  "opacity | 350 | 0 | cubic-bezier(0.32, 0.72, 0, 1) | IMG"
+ ],
+ "open": {
+  "dlg": [
+   "ln-card,10,10,800,1160,32px"
+  ],
+  "foc": "Закрыть",
+  "y": 0,
+  "lock": "visible/hidden"
+ },
+ "url": "тот же",
+ "esc": {
+  "dlg": [
+   "ln-card,10,10,800,1160,32px"
+  ],
+  "foc": "Содержание",
+  "y": 0,
+  "lock": "visible/hidden"
+ }
+}

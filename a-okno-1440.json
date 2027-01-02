@@ -1,0 +1,23 @@
+{
+ "sel": "[data-modal-open]",
+ "label": "Read more, Apple Trade In",
+ "anim": [
+  "transform | 300 | 0 | cubic-bezier(0, 0, 0.5, 1) | card tile card-hover tile-rounded",
+  "opacity | 200 | 0 | ease-out | scroll-gallery-paddlenav paddlenav paddl"
+ ],
+ "open": {
+  "dlg": [
+   "ric-modal-overlay,312,210,816,481,28px"
+  ],
+  "foc": "Apple Trade In\nTrade in your e",
+  "y": 2231,
+  "lock": "hidden/visible"
+ },
+ "url": "тот же",
+ "esc": {
+  "dlg": [],
+  "foc": "Read more, Apple Trade In",
+  "y": 2231,
+  "lock": "visible/visible"
+ }
+}

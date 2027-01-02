@@ -1,0 +1,22 @@
+{
+ "sel": "summary",
+ "label": "Годы и места\n1966",
+ "anim": [],
+ "open": {
+  "dlg": [
+   "ln-card,10,-62,800,1160,32px"
+  ],
+  "foc": "Годы и места\n1966",
+  "y": 0,
+  "lock": "visible/clip visible"
+ },
+ "url": "тот же",
+ "esc": {
+  "dlg": [
+   "ln-card,10,-62,800,1160,32px"
+  ],
+  "foc": "Годы и места\n1966",
+  "y": 0,
+  "lock": "visible/clip visible"
+ }
+}

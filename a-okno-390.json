@@ -1,0 +1,22 @@
+{
+ "sel": "[data-modal-open]",
+ "label": "Read more, Apple Trade In",
+ "anim": [
+  "opacity | 200 | 0 | ease-out | scroll-gallery-paddlenav paddlenav paddl"
+ ],
+ "open": {
+  "dlg": [
+   "ric-modal-overlay,10,189,370,467,28px"
+  ],
+  "foc": "Apple Trade In\nTrade in your e",
+  "y": 1644,
+  "lock": "hidden/visible"
+ },
+ "url": "тот же",
+ "esc": {
+  "dlg": [],
+  "foc": "Read more, Apple Trade In",
+  "y": 1644,
+  "lock": "visible/visible"
+ }
+}

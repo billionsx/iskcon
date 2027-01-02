@@ -1,0 +1,26 @@
+{
+ "sel": ".ph-tile",
+ "label": "Открыть фотографию, Батлер, Пенсильвания",
+ "anim": [
+  "js | 300 | 0 | cubic-bezier(0, 0, 0.5, 1) | ph-scrim",
+  "js | 300 | 0 | cubic-bezier(0, 0, 0.5, 1) | ph-frame"
+ ],
+ "open": {
+  "dlg": [
+   "ln-card,10,-62,370,824,32px",
+   "ph-dialog ph-pointer,0,0,390,844,0px"
+  ],
+  "foc": "Закрыть",
+  "y": 0,
+  "lock": "hidden/visible"
+ },
+ "url": "/ru/srila-prabhupada/photos?view=photos#ct18-194",
+ "esc": {
+  "dlg": [
+   "ln-card,10,-62,370,824,32px"
+  ],
+  "foc": "Открыть фотографию, Батлер, Пе",
+  "y": 0,
+  "lock": "visible/visible"
+ }
+}

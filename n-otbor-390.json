@@ -1,0 +1,23 @@
+{
+ "sel": "button:has-text('Отбор')",
+ "label": "Отбор",
+ "anim": [],
+ "open": {
+  "dlg": [
+   "ln-card,10,-62,370,824,32px",
+   "ph-filter-dialog,0,561,390,283,28px"
+  ],
+  "foc": "Готово",
+  "y": 0,
+  "lock": "visible/visible"
+ },
+ "url": "тот же",
+ "esc": {
+  "dlg": [
+   "ln-card,10,-62,370,824,32px"
+  ],
+  "foc": "Отбор",
+  "y": 0,
+  "lock": "visible/visible"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "sel": ".g li button",
+ "label": "Ачарья Прабхакара дас",
+ "anim": [
+  "up | 320 | 0 | linear | DIALOG",
+  "dim | 240 | 0 | linear | DIALOG"
+ ],
+ "open": {
+  "dlg": [
+   "ln-card,10,-62,370,824,32px",
+   ",0,286,390,558,28px"
+  ],
+  "foc": "Ачарья Прабхакара дас\nПосвящен",
+  "y": 0,
+  "lock": "visible/clip visible"
+ },
+ "url": "/ru/disciples#1966~sp-a668eb3f04b0ef8f3ef62260",
+ "esc": {
+  "dlg": [
+   "ln-card,10,-62,370,824,32px"
+  ],
+  "foc": "Ачарья Прабхакара дас",
+  "y": 0,
+  "lock": "visible/clip visible"
+ }
+}
