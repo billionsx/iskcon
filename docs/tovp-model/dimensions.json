@@ -1,0 +1,2207 @@
+{
+  "schema": 1,
+  "subject": "TOVP · Маяпур",
+  "asOf": "2027-01-02",
+  "unit": "m",
+  "modelAuthorized": false,
+  "reading": {
+    "datum": "EL: отметки в системе подрядчика, не над уровнем моря. Связь с землёй не установлена.",
+    "uncertainty_m": "null = не опубликована или неизвестна, не ноль. Точный перевод единиц не повышает точность исходных данных.",
+    "m": "null = не найден. Ссылки в этих строках фиксируют область поиска, а не доказательство отсутствия размера.",
+    "sources": "Ключи к реестру: тип, дата, точное место и URL. У веб-статей вместо номера листа указан абзац или раздел. Даты относятся к публикациям.",
+    "drawings": "Для PDF доступны индексированные сведения, не оригиналы в разрешении чертежа. Все подписи из графики требуют сверки. Фотоизмерений нет.",
+    "units": {
+      "ft": 0.3048,
+      "in": 0.0254,
+      "mm": 0.001
+    }
+  },
+  "states": {
+    "structure": "конструкция",
+    "installed": "монтаж",
+    "reference": "справочно",
+    "design": "проект",
+    "drawingHold": "проверить лист",
+    "prototype": "образец",
+    "historic": "прежнее",
+    "unknown": "не найден"
+  },
+  "counts": [
+    {
+      "id": "dome",
+      "n": 3,
+      "sources": [
+        "G46",
+        "DD"
+      ],
+      "note": "Основные купола. Два боковых не входят в восемь малых."
+    },
+    {
+      "id": "chhatri",
+      "n": 8,
+      "sources": [
+        "G46",
+        "CH"
+      ],
+      "note": "Малые купола с чхатри, не две группы по восемь."
+    },
+    {
+      "id": "chhatri.large.covers",
+      "n": 4,
+      "sources": [
+        "KC"
+      ],
+      "note": "Партия крупных покрытий; распределение по осям не установлено."
+    },
+    {
+      "id": "main.columns",
+      "n": 24,
+      "sources": [
+        "G47"
+      ],
+      "note": "Опоры кольца главного купола."
+    },
+    {
+      "id": "side.columns",
+      "n": 16,
+      "sources": [
+        "G47"
+      ],
+      "note": "Опоры бокового пояса по описанию NT/PT. Раскладку сверить по плану."
+    },
+    {
+      "id": "pillars",
+      "n": 108,
+      "sources": [
+        "PE"
+      ],
+      "note": "Внутренние колонны. Не суммировать с опорами поясов."
+    },
+    {
+      "id": "pillars.entry",
+      "n": 10,
+      "sources": [
+        "PE"
+      ],
+      "note": "В составе 108, с внутренней стороны входа."
+    },
+    {
+      "id": "ribs",
+      "n": 12,
+      "sources": [
+        "G48",
+        "G49"
+      ],
+      "note": "Конструктивные рёбра по периметру в статье. Не назначены всем куполам."
+    },
+    {
+      "id": "side.rings",
+      "n": 4,
+      "sources": [
+        "DB"
+      ],
+      "note": "По проекту на каждый боковой купол."
+    },
+    {
+      "id": "side.segments",
+      "n": 8,
+      "sources": [
+        "DB"
+      ],
+      "note": "По проекту на каждое кольцо бокового купола."
+    },
+    {
+      "id": "side.kalash.layers",
+      "n": 3,
+      "sources": [
+        "KS"
+      ],
+      "note": "Каркас каждой боковой калаши."
+    },
+    {
+      "id": "main.kalash.petals",
+      "n": 24,
+      "sources": [
+        "KO"
+      ],
+      "note": "Лепестки в проекте макета центральной калаши."
+    },
+    {
+      "id": "main.brackets",
+      "n": 24,
+      "sources": [
+        "KB"
+      ],
+      "note": "Кронштейны центральной калаши по проекту."
+    },
+    {
+      "id": "side.brackets",
+      "n": 16,
+      "sources": [
+        "KB"
+      ],
+      "note": "Кронштейны на каждую боковую калашу по проекту."
+    },
+    {
+      "id": "steps",
+      "n": 108,
+      "sources": [
+        "ST"
+      ],
+      "note": "Заявлено кампанией. Деление 58 + 40 + 10 не определяет число маршей."
+    }
+  ],
+  "views": [
+    {
+      "id": "front",
+      "view": "Передний фасад",
+      "sources": [
+        "A9",
+        "A17",
+        "A11"
+      ],
+      "frame": null,
+      "camera": null,
+      "note": "Фасад в портфолио, входные колонны, лестница. Нужен общий кадр с краями обоих крыльев."
+    },
+    {
+      "id": "rear",
+      "view": "Задний фасад",
+      "sources": [
+        "A15"
+      ],
+      "frame": null,
+      "camera": null,
+      "note": "Показан фрагмент навеса, не вся задняя стена. Нужны полный фасад и узлы примыкания."
+    },
+    {
+      "id": "east",
+      "view": "Восток",
+      "sources": [
+        "EA",
+        "DE",
+        "JA"
+      ],
+      "frame": null,
+      "camera": null,
+      "note": "Восточное крыло: отдельные детали снаружи. Нужны боковой вид, привязки лестничной башни и малых куполов."
+    },
+    {
+      "id": "west",
+      "view": "Запад",
+      "sources": [
+        "DW",
+        "CW",
+        "FW"
+      ],
+      "frame": null,
+      "camera": null,
+      "note": "Планетарий: рёбра, чакра и испытание флага. Нужны боковой вид и основание крыла."
+    },
+    {
+      "id": "top",
+      "view": "Сверху",
+      "sources": [
+        "TA",
+        "DR",
+        "G49"
+      ],
+      "frame": null,
+      "camera": null,
+      "note": "Съёмка 2015 года до окончания работ, анонс съёмки ноября 2026 и схема кранов. Нет калиброванного вида строго сверху."
+    }
+  ],
+  "milestones": {
+    "built": [
+      {
+        "sources": [
+          "DD"
+        ],
+        "note": "Забетонированы три главные оболочки."
+      },
+      {
+        "sources": [
+          "G46",
+          "CH"
+        ],
+        "note": "Построены восемь чхатри."
+      },
+      {
+        "sources": [
+          "CW",
+          "DA"
+        ],
+        "note": "Западная чакра установлена 10.08.2017. Позднее TOVP описывает завершения на всех трёх куполах."
+      },
+      {
+        "sources": [
+          "DK",
+          "DW"
+        ],
+        "note": "Купола: плитка, окраска рёбер и золочёные полосы. Чхатри: белый мрамор и элементы из стеклофибробетона."
+      },
+      {
+        "sources": [
+          "TR",
+          "JA"
+        ],
+        "note": "Верхние террасы, каменные балюстрады и решётка восточной лестничной башни показаны в отчётах о работах."
+      },
+      {
+        "sources": [
+          "FA"
+        ],
+        "note": "Установлены новая мачта и молниеотвод."
+      }
+    ],
+    "designOnly": [
+      {
+        "sources": [
+          "A17"
+        ],
+        "note": "Проект конкретных капителей с фигурами слонов: на листе фото колонн и рисунок замысла различны. Монтаж именно этого варианта не подтверждён."
+      },
+      {
+        "sources": [
+          "JA"
+        ],
+        "note": "Распространение восточной решётки на все остальные башни."
+      },
+      {
+        "sources": [
+          "CG"
+        ],
+        "note": "Благоустройство перед храмом на проектной графике. Это не съёмка и не габарит здания."
+      }
+    ],
+    "partial": [
+      {
+        "sources": [
+          "A15"
+        ],
+        "note": "Работы над задним навесом. Итоговые сечения не подтверждены."
+      },
+      {
+        "sources": [
+          "A13",
+          "CF",
+          "CI"
+        ],
+        "note": "Изготовление внутренних кессонов не доказывает монтаж последней панели."
+      },
+      {
+        "sources": [
+          "A10",
+          "KM",
+          "DK",
+          "G46",
+          "DA"
+        ],
+        "note": "Золотистый цвет не определяет материал. Упоминаются нитрид титана, окраска и позолоченная сталь; описание цельного титана расходится с данными о покрытии. Нужны спецификации по деталям."
+      },
+      {
+        "sources": [
+          "DR"
+        ],
+        "note": "Новостной текст о съёмке не подтверждает точность размеров или состояние каждого фасада на дату сверки."
+      }
+    ]
+  },
+  "rearAnnotations": {
+    "source": "A15",
+    "state": "drawingHold",
+    "uncertainty_m": null,
+    "upper_m": {
+      "edge": [
+        0.45,
+        0.45
+      ],
+      "upperLeft": 0.15,
+      "vertical": 5.25,
+      "panels": [
+        1.424,
+        1.052
+      ],
+      "base": [
+        2.244,
+        1.977
+      ]
+    },
+    "lower_m": {
+      "upper": [
+        1.25,
+        0.45
+      ],
+      "opening": [
+        4.65,
+        3
+      ]
+    },
+    "note": "Выноски заднего навеса, только для сверки. Не размер здания. Не установлены обе точки каждой линии. Число 0,35 без явной единицы исключено."
+  },
+  "sources": {
+    "G46": {
+      "type": "Gammon · статья инженера",
+      "date": "2020-03",
+      "locator": "Sameer S Malvankar, CE&CR, с. 46, табл. 1; основные параметры и устройство чхатри",
+      "url": "https://fliphtml5.com/gsfeu/dhep/March_Issue_2020/"
+    },
+    "G47": {
+      "type": "Gammon · статья инженера",
+      "date": "2020-03",
+      "locator": "Sameer S Malvankar, CE&CR, с. 47, табл. 2, рис. 4–6; пояс и сечение",
+      "url": "https://fliphtml5.com/gsfeu/dhep/March_Issue_2020/"
+    },
+    "G48": {
+      "type": "Gammon · статья инженера",
+      "date": "2020-03",
+      "locator": "Sameer S Malvankar, CE&CR, с. 48, рёбра и монтаж калаши",
+      "url": "https://fliphtml5.com/gsfeu/dhep/March_Issue_2020/"
+    },
+    "G49": {
+      "type": "Gammon · статья инженера",
+      "date": "2020-03",
+      "locator": "Sameer S Malvankar, CE&CR, с. 49, рис. 12, расположение кранов; рёбра",
+      "url": "https://fliphtml5.com/gsfeu/dhep/March_Issue_2020/"
+    },
+    "G50": {
+      "type": "Gammon · статья инженера",
+      "date": "2020-03",
+      "locator": "Sameer S Malvankar, CE&CR, с. 50, допуск опалубки",
+      "url": "https://fliphtml5.com/gsfeu/dhep/March_Issue_2020/"
+    },
+    "GA": {
+      "type": "Gammon · подрядчик",
+      "date": "2018",
+      "locator": "Отчёт 2017/18, печ. с. 19 • описание трёх крыльев",
+      "url": "https://www.gammonengineers.com/investors/pdfs/GECPL%20-%20Notice%20of%204th%20AGM%20along%20with%20Annual%20Report.pdf#page=25"
+    },
+    "A9": {
+      "type": "TOVP · архитекторы",
+      "date": "2020-03",
+      "locator": "PDF 9, Sandarbh Rajput, 6–8: разрез, фасад, арка",
+      "url": "https://cdn.tovp.org/wp-content/uploads/2020/04/2020-03-23-Architects-Report.pdf#page=9"
+    },
+    "A4": {
+      "type": "TOVP · архитекторы",
+      "date": "2021-04",
+      "locator": "PDF 4, Delibrated Proportional Prominence",
+      "url": "https://cdn.tovp.org/wp-content/uploads/2021/06/2021-05-24-Architectural-Language-at-TOVP.pdf#page=4"
+    },
+    "A10": {
+      "type": "TOVP · архитекторы",
+      "date": "2021-04",
+      "locator": "PDF 10, Pink и Gold; рисунок навершия",
+      "url": "https://cdn.tovp.org/wp-content/uploads/2021/06/2021-05-24-Architectural-Language-at-TOVP.pdf#page=10"
+    },
+    "A15": {
+      "type": "TOVP · архитекторы",
+      "date": "2022-03",
+      "locator": "PDF 15, Rear Canopy: верхний фасад, нижний вид сбоку и фото монтажа",
+      "url": "https://cdn.tovp.org/wp-content/uploads/2022/03/2022-03-16-architectural-report-tovp.pdf#page=15"
+    },
+    "A17": {
+      "type": "TOVP · архитекторы",
+      "date": "2022-03",
+      "locator": "PDF 17, Elephant Columns: две фотографии вверху, проект внизу",
+      "url": "https://cdn.tovp.org/wp-content/uploads/2022/03/2022-03-16-architectural-report-tovp.pdf#page=17"
+    },
+    "A11": {
+      "type": "TOVP · архитекторы",
+      "date": "2022-07",
+      "locator": "PDF 11, An Effort Towards Comfort: четыре размера лестницы",
+      "url": "https://cdn.tovp.org/wp-content/uploads/2022/07/tovp-arch-dept-report-july-2022.pdf#page=11"
+    },
+    "A13": {
+      "type": "TOVP · архитекторы",
+      "date": "2022-07",
+      "locator": "PDF 13, Coffered Ceiling: разрез и фотография панелей",
+      "url": "https://cdn.tovp.org/wp-content/uploads/2022/07/tovp-arch-dept-report-july-2022.pdf#page=13"
+    },
+    "TP": {
+      "type": "TOVP",
+      "date": "2026-11-23",
+      "locator": "TOVP Story 2026, проект книги, с. 25, пп. 1, 3–7, 12–13",
+      "url": "https://online.flippingbook.com/view/790798097/25/"
+    },
+    "DR": {
+      "type": "TOVP",
+      "date": "2026-11-23",
+      "locator": "Ноябрьская съёмка с дрона и с земли, анонс",
+      "url": "https://tovp.org/inspiration/tovp-update-video-november-2026/"
+    },
+    "FA": {
+      "type": "TOVP",
+      "date": "2022-07-10",
+      "locator": "Новая мачта и молниеотвод, абз. 1–3",
+      "url": "https://tovp.org/construction/new-tovp-flagpole-installed/"
+    },
+    "FB": {
+      "type": "TOVP",
+      "date": "2018-04-26",
+      "locator": "Старая мачта и флаг, абз. 1–2",
+      "url": "https://tovp.org/construction/raising-of-the-flagpole-and-new-flag/"
+    },
+    "FW": {
+      "type": "TOVP",
+      "date": "2017-07-22",
+      "locator": "Пробный монтаж флага, абз. 1–2",
+      "url": "https://tovp.org/construction/second-planetarium-dome-chakra-test-run-installation/"
+    },
+    "CW": {
+      "type": "TOVP",
+      "date": "2017-08-16",
+      "locator": "Первая чакра, установка 10 августа и рассказ о диаметре",
+      "url": "https://tovp.org/construction/tovp-chakra-installation-milestone-event/"
+    },
+    "CA": {
+      "type": "TOVP",
+      "date": "2017-10-06",
+      "locator": "Сравнение центральной и боковых чакр, абз. 2",
+      "url": "https://tovp.org/art-architecture-design/chakra-size-comparison/"
+    },
+    "CB": {
+      "type": "TOVP",
+      "date": "2018-02-04",
+      "locator": "Сборка центральной чакры, абз. 2",
+      "url": "https://tovp.org/art-architecture-design/main-chakra-prepared-installation/"
+    },
+    "DA": {
+      "type": "TOVP",
+      "date": "2024-12-12",
+      "locator": "The Adbhuta Mandir?, пп. о куполе и центральной чакре",
+      "url": "https://tovp.org/educational/tovp-the-adbhuta-mandir/"
+    },
+    "DB": {
+      "type": "TOVP",
+      "date": "2014-12-25",
+      "locator": "Три купола, абз. 1–3",
+      "url": "https://tovp.org/construction/lord-nrsimhadevas-dome-rising/"
+    },
+    "DC": {
+      "type": "TOVP",
+      "date": "2012-10-11",
+      "locator": "Главный купол, высота от последнего кольца, абз. 2",
+      "url": "https://tovp.org/construction/main-dome-update/"
+    },
+    "DD": {
+      "type": "TOVP",
+      "date": "2017-02-24",
+      "locator": "Бетонирование трёх куполов и облицовка рёбер, абз. 1–2",
+      "url": "https://tovp.org/construction/cladding-the-dome-ribs/"
+    },
+    "DE": {
+      "type": "TOVP",
+      "date": "2021-01-26",
+      "locator": "Наружные работы восточного крыла, описание съёмки",
+      "url": "https://tovp.org/es/construction/tovp-nrsimha-dome-progress-january-2021/"
+    },
+    "DW": {
+      "type": "TOVP",
+      "date": "2017-10-20",
+      "locator": "Рёбра западного купола, абз. 1–2",
+      "url": "https://tovp.org/construction/decorating-west-wing-dome-ribs/"
+    },
+    "DK": {
+      "type": "TOVP",
+      "date": "2021-06-24",
+      "locator": "Наружная отделка куполов и чхатри, абз. 1–3",
+      "url": "https://tovp.org/art-architecture-design/tovp-domes-and-chatris-external-progress/"
+    },
+    "KM": {
+      "type": "TOVP",
+      "date": "2016-08-03",
+      "locator": "Размеры центральной калаши и замысел чакры, абз. 1 и 4",
+      "url": "https://tovp.org/art-architecture-design/tovp-kalashes-one-kind/"
+    },
+    "KO": {
+      "type": "TOVP",
+      "date": "2015-08-01",
+      "locator": "Натурный макет, абзац под рисунком",
+      "url": "https://tovp.org/art-architecture-design/real-size-scale-of-the-kalash-mock-up/"
+    },
+    "KS": {
+      "type": "TOVP",
+      "date": "2016-09-26",
+      "locator": "Каркас боковой калаши, абз. 2–3",
+      "url": "https://tovp.org/construction/kalash-frame-small-dome-complete/"
+    },
+    "KB": {
+      "type": "TOVP",
+      "date": "2017-01-19",
+      "locator": "Боковой кронштейн, абз. 2. Дата в тексте 17.12.2017 не совпадает с шапкой",
+      "url": "https://tovp.org/construction/side-dome-kalash-bracket/"
+    },
+    "KX": {
+      "type": "TOVP",
+      "date": "2015-08-21",
+      "locator": "Натурный образец кронштейна, абз. 2",
+      "url": "https://tovp.org/construction/kalash-support-structure/"
+    },
+    "KC": {
+      "type": "TOVP",
+      "date": "2016-07-21",
+      "locator": "Покрытия крупных чхатри, абз. 2",
+      "url": "https://tovp.org/construction/chatri-kalash-coverings/"
+    },
+    "CH": {
+      "type": "TOVP",
+      "date": "2015-03-24",
+      "locator": "Гидроизоляция восьми чхатри, абз. 1–2",
+      "url": "https://tovp.org/construction/waterproofing-the-chatris/"
+    },
+    "TR": {
+      "type": "TOVP",
+      "date": "2022-07-28",
+      "locator": "Верхние террасы и балюстрады, абз. 1–2",
+      "url": "https://tovp.org/art-architecture-design/tovp-terraces-balusters-and-chatris/"
+    },
+    "ST": {
+      "type": "TOVP",
+      "date": "2020-01-09",
+      "locator": "Кампания по ступеням, абз. 1–2",
+      "url": "https://tovp.org/fundraising/tovp-steps-of-surrender-campaign/"
+    },
+    "JA": {
+      "type": "TOVP",
+      "date": "2022-03-08",
+      "locator": "Решётка лестничной башни, абз. 1–2",
+      "url": "https://tovp.org/art-architecture-design/tovp-construction-update-march-2022-staircase-sandstone-jali-panels-stone-ornamental-screen/"
+    },
+    "PE": {
+      "type": "TOVP",
+      "date": "2019-01-26",
+      "locator": "Внутренние колонны, абз. 1",
+      "url": "https://tovp.org/fundraising/pillar-work-progress/"
+    },
+    "EA": {
+      "type": "TOVP",
+      "date": "2021-11-26",
+      "locator": "Назначение восточного крыла, абз. 1",
+      "url": "https://tovp.org/art-architecture-design/manu-murti-now-completed-for-the-nrsimha-wing/"
+    },
+    "CG": {
+      "type": "TOVP",
+      "date": "2022-07-08",
+      "locator": "Благоустройство перед входом: визуализации, абз. 2–3",
+      "url": "https://tovp.org/art-architecture-design/tovp-gorgeous-temple-grounds/"
+    },
+    "TA": {
+      "type": "TOVP",
+      "date": "2015-09-07",
+      "locator": "Съёмка с воздуха, абз. 1–2",
+      "url": "https://tovp.org/construction/tovp-cinematic-aerial-footage-mayapur-sep-2015/"
+    },
+    "CF": {
+      "type": "TOVP",
+      "date": "2019-07-08",
+      "locator": "Натурный образец внутренней панели, фото 1",
+      "url": "https://tovp.org/construction/coffered-ceiling-mock-up-panel-for-domes/"
+    },
+    "CI": {
+      "type": "TOVP",
+      "date": "2018-10-24",
+      "locator": "Материал внутренних кессонов, абз. 2",
+      "url": "https://tovp.org/art-architecture-design/coffered-ceiling-progress-report/"
+    }
+  },
+  "dimensions": [
+    {
+      "id": "height.tip",
+      "part": "Храм",
+      "measure": "До молниеотвода",
+      "m": 118,
+      "state": "installed",
+      "uncertainty_m": null,
+      "sources": [
+        "FA"
+      ],
+      "alternatives": [
+        {
+          "source": "FA",
+          "m": 118.872,
+          "note": "390 ft, округление"
+        },
+        {
+          "source": "TP",
+          "m": 113,
+          "note": "без прибавки 5 м"
+        },
+        {
+          "source": "A4",
+          "m": 106.68,
+          "note": "350 ft, верхняя точка не указана"
+        }
+      ],
+      "note": "Приблизительно. TOVP назвал новую общую высоту после монтажа. Не высота одной чакры."
+    },
+    {
+      "id": "height.chakra",
+      "part": "Храм",
+      "measure": "До установки нового молниеотвода",
+      "m": 113,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "TP",
+        "FA"
+      ],
+      "alternatives": [
+        {
+          "source": "G46",
+          "m": 112.776,
+          "note": "370 ft"
+        },
+        {
+          "source": "A4",
+          "m": 106.68,
+          "note": "350 ft, точка не определена"
+        }
+      ],
+      "note": "Согласуется с 118 − 5. Округлённое значение до верха чакры, не исполнительная отметка EL."
+    },
+    {
+      "id": "plan.width",
+      "part": "Храм",
+      "measure": "Полная ширина в осях и по отделке",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "G47",
+        "G49"
+      ],
+      "note": "Нужна привязка осей. Площадь участка и сумма диаметров её не заменяют."
+    },
+    {
+      "id": "plan.depth",
+      "part": "Храм",
+      "measure": "Глубина по отделке",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "G47",
+        "G49"
+      ],
+      "note": "Нужна привязка осей. Площадь участка и сумма диаметров её не заменяют."
+    },
+    {
+      "id": "plan.outline",
+      "part": "Храм",
+      "measure": "Координаты переломов плана",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "G47",
+        "G49"
+      ],
+      "note": "Нужна привязка осей. Площадь участка и сумма диаметров её не заменяют."
+    },
+    {
+      "id": "plan.eastAxis",
+      "part": "Храм",
+      "measure": "Ось восточного крыла относительно центральной",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "G47",
+        "G49"
+      ],
+      "note": "Нужна привязка осей. Площадь участка и сумма диаметров её не заменяют."
+    },
+    {
+      "id": "plan.westAxis",
+      "part": "Храм",
+      "measure": "Ось западного крыла относительно центральной",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "G47",
+        "G49"
+      ],
+      "note": "Нужна привязка осей. Площадь участка и сумма диаметров её не заменяют."
+    },
+    {
+      "id": "plan.datum",
+      "part": "Храм",
+      "measure": "Связь EL 0 с уровнем грунта",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "G47",
+        "G49"
+      ],
+      "note": "Нужна привязка осей. Площадь участка и сумма диаметров её не заменяют."
+    },
+    {
+      "id": "el.utility",
+      "part": "Ярусы",
+      "measure": "Технический нижний, EL",
+      "m": 1.5,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Проектная отметка, не высота помещения."
+    },
+    {
+      "id": "el.pujari",
+      "part": "Ярусы",
+      "measure": "Пуджари, EL",
+      "m": 5.15,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Проектная отметка, не высота помещения."
+    },
+    {
+      "id": "el.temple",
+      "part": "Ярусы",
+      "measure": "Храмовый зал, EL",
+      "m": 10.55,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Проектная отметка, не высота помещения."
+    },
+    {
+      "id": "el.museum1",
+      "part": "Ярусы",
+      "measure": "Музей I, EL",
+      "m": 16.55,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Проектная отметка, не высота помещения."
+    },
+    {
+      "id": "el.museum2",
+      "part": "Ярусы",
+      "measure": "Музей II, EL",
+      "m": 22.55,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Проектная отметка, не высота помещения."
+    },
+    {
+      "id": "el.museum3",
+      "part": "Ярусы",
+      "measure": "Музей III, EL",
+      "m": 28.55,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Проектная отметка, не высота помещения."
+    },
+    {
+      "id": "el.service",
+      "part": "Ярусы",
+      "measure": "Служебный, EL",
+      "m": 34.55,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Проектная отметка, не высота помещения."
+    },
+    {
+      "id": "el.chhatri",
+      "part": "Ярусы",
+      "measure": "Уровень постройки восьми чхатри, EL",
+      "m": 39,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Не высота наверший."
+    },
+    {
+      "id": "el.support",
+      "part": "Ярусы",
+      "measure": "Предыдущий уровень опоры балок при монтаже, EL",
+      "m": 46.6,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "note": "Не приравнивать к чистому полу."
+    },
+    {
+      "id": "el.columns",
+      "part": "Ярусы",
+      "measure": "Верх колонн перед устройством кольца, EL",
+      "m": 49.75,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "note": "Не вычитать из EL кольца для определения высоты его сечения."
+    },
+    {
+      "id": "el.ring",
+      "part": "Ярусы",
+      "measure": "Кольцо, EL",
+      "m": 50.55,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "note": "Указано в описании монтажа; отдельные отметки боковых колец не приведены."
+    },
+    {
+      "id": "shell.liner",
+      "part": "Оболочки",
+      "measure": "Лист нержавеющей стали",
+      "m": 0.002,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "G47"
+      ],
+      "original": "2 mm",
+      "note": "Все три купола."
+    },
+    {
+      "id": "shell.rc",
+      "part": "Оболочки",
+      "measure": "Железобетон поверх каркаса",
+      "m": 0.2,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "G47",
+        "GA"
+      ],
+      "original": "200 mm",
+      "note": "Не включает плитку."
+    },
+    {
+      "id": "shell.formTolerance",
+      "part": "Оболочки",
+      "measure": "Допуск кривизны опалубки, абсолютное значение",
+      "m": 0.015,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "G50"
+      ],
+      "original": "15 mm",
+      "note": "Не погрешность диаметра, всего объекта или съёмки."
+    },
+    {
+      "id": "main.diameter",
+      "part": "Главный купол",
+      "measure": "Диаметр конструкции",
+      "m": 54.9,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "alternatives": [
+        {
+          "source": "GA",
+          "m": 54,
+          "note": "отчёт 2018"
+        },
+        {
+          "source": "G46",
+          "m": 55,
+          "note": "округлённо"
+        },
+        {
+          "source": "DA",
+          "m": 54,
+          "note": "сводка TOVP"
+        },
+        {
+          "source": "TP",
+          "m": 54,
+          "note": "177 ft ≈ 53,95 м"
+        }
+      ],
+      "note": "Табл. 2 для конкретного крыла; не диаметр по плитке."
+    },
+    {
+      "id": "main.rise",
+      "part": "Главный купол",
+      "measure": "Подъём оболочки",
+      "m": 34,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "G46",
+        "GA"
+      ],
+      "alternatives": [
+        {
+          "source": "DA",
+          "m": 35,
+          "note": "обзор"
+        },
+        {
+          "source": "DC",
+          "m": 35,
+          "note": "ранний проект от кольца"
+        },
+        {
+          "source": "DB",
+          "m": 58,
+          "note": "без точек отсчёта"
+        },
+        {
+          "source": "TP",
+          "m": 35,
+          "note": "обзор"
+        }
+      ],
+      "note": "Приоритет табл. 2 подрядчика, не высота всего завершения."
+    },
+    {
+      "id": "main.beam1",
+      "part": "Главный купол",
+      "measure": "Кольцевая балка, сечение A",
+      "m": 0.75,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "original": "750 mm",
+      "note": "Без предположения о развороте профиля."
+    },
+    {
+      "id": "main.beam2",
+      "part": "Главный купол",
+      "measure": "Кольцевая балка, сечение B",
+      "m": 0.9,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "original": "900 mm",
+      "note": "Без предположения о развороте профиля."
+    },
+    {
+      "id": "main.column",
+      "part": "Главный купол",
+      "measure": "Опора пояса, сторона квадрата",
+      "m": 0.9,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "original": "900 mm",
+      "note": "Железобетон; облицовка отдельно."
+    },
+    {
+      "id": "main.drum",
+      "part": "Главный купол",
+      "measure": "Барабан: диаметр, высота и выносы",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "A9",
+        "DK"
+      ]
+    },
+    {
+      "id": "main.curve",
+      "part": "Главный купол",
+      "measure": "Координаты профиля и диаметр усечения у калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "G47",
+        "A9"
+      ],
+      "note": "Слово «параболический» не задаёт верхнее сечение и переходы."
+    },
+    {
+      "id": "main.outer",
+      "part": "Главный купол",
+      "measure": "Габарит по плитке и рёбрам",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "DD",
+        "DK"
+      ]
+    },
+    {
+      "id": "main.rib",
+      "part": "Главный купол",
+      "measure": "Рёбра: шаг, ширина и вылет",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G48",
+        "G49",
+        "DD"
+      ],
+      "note": "Ширина щита опалубки не ширина ребра."
+    },
+    {
+      "id": "east.diameter",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Диаметр конструкции",
+      "m": 27.8,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "alternatives": [
+        {
+          "source": "G46",
+          "m": 28,
+          "note": "округлённо"
+        },
+        {
+          "source": "GA",
+          "m": 27,
+          "note": "второе крыло"
+        }
+      ],
+      "note": "Табл. 2 для конкретного крыла; не диаметр по плитке."
+    },
+    {
+      "id": "east.rise",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Подъём оболочки",
+      "m": 17,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "G46",
+        "GA"
+      ],
+      "alternatives": [
+        {
+          "source": "DB",
+          "m": 30,
+          "note": "без точек отсчёта"
+        }
+      ],
+      "note": "Приоритет табл. 2 подрядчика, не высота всего завершения."
+    },
+    {
+      "id": "east.beam1",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Кольцевая балка, сечение A",
+      "m": 0.75,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "original": "750 mm",
+      "note": "Без предположения о развороте профиля."
+    },
+    {
+      "id": "east.beam2",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Кольцевая балка, сечение B",
+      "m": 0.75,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "original": "750 mm",
+      "note": "Без предположения о развороте профиля."
+    },
+    {
+      "id": "east.column",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Опора пояса, диаметр сечения",
+      "m": 0.75,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "original": "750 mm",
+      "note": "Железобетон; облицовка отдельно."
+    },
+    {
+      "id": "east.ringEL",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Индивидуальная отметка кольца, EL",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "A9"
+      ]
+    },
+    {
+      "id": "east.drum",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Барабан: диаметр, высота и выносы",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "A9",
+        "DK"
+      ]
+    },
+    {
+      "id": "east.curve",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Координаты профиля и диаметр усечения у калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "G47",
+        "A9"
+      ],
+      "note": "Слово «параболический» не задаёт верхнее сечение и переходы."
+    },
+    {
+      "id": "east.outer",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Габарит по плитке и рёбрам",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "DD",
+        "DK"
+      ]
+    },
+    {
+      "id": "east.rib",
+      "part": "Восток · храм Прахлада Нрсимхадева",
+      "measure": "Рёбра: шаг, ширина и вылет",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G48",
+        "G49",
+        "DD"
+      ],
+      "note": "Ширина щита опалубки не ширина ребра."
+    },
+    {
+      "id": "west.diameter",
+      "part": "Запад · планетарий",
+      "measure": "Диаметр конструкции",
+      "m": 27.8,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "alternatives": [
+        {
+          "source": "G46",
+          "m": 28,
+          "note": "округлённо"
+        }
+      ],
+      "note": "Табл. 2 для конкретного крыла; не диаметр по плитке."
+    },
+    {
+      "id": "west.rise",
+      "part": "Запад · планетарий",
+      "measure": "Подъём оболочки",
+      "m": 17,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "G46"
+      ],
+      "alternatives": [
+        {
+          "source": "DB",
+          "m": 30,
+          "note": "без точек отсчёта"
+        }
+      ],
+      "note": "Приоритет табл. 2 подрядчика, не высота всего завершения."
+    },
+    {
+      "id": "west.beam1",
+      "part": "Запад · планетарий",
+      "measure": "Кольцевая балка, сечение A",
+      "m": 0.75,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "original": "750 mm",
+      "note": "Без предположения о развороте профиля."
+    },
+    {
+      "id": "west.beam2",
+      "part": "Запад · планетарий",
+      "measure": "Кольцевая балка, сечение B",
+      "m": 0.75,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "original": "750 mm",
+      "note": "Без предположения о развороте профиля."
+    },
+    {
+      "id": "west.column",
+      "part": "Запад · планетарий",
+      "measure": "Опора пояса, диаметр сечения",
+      "m": 0.75,
+      "state": "structure",
+      "uncertainty_m": null,
+      "sources": [
+        "G47"
+      ],
+      "original": "750 mm",
+      "note": "Железобетон; облицовка отдельно."
+    },
+    {
+      "id": "west.ringEL",
+      "part": "Запад · планетарий",
+      "measure": "Индивидуальная отметка кольца, EL",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "A9"
+      ]
+    },
+    {
+      "id": "west.drum",
+      "part": "Запад · планетарий",
+      "measure": "Барабан: диаметр, высота и выносы",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "A9",
+        "DK"
+      ]
+    },
+    {
+      "id": "west.curve",
+      "part": "Запад · планетарий",
+      "measure": "Координаты профиля и диаметр усечения у калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "G47",
+        "A9"
+      ],
+      "note": "Слово «параболический» не задаёт верхнее сечение и переходы."
+    },
+    {
+      "id": "west.outer",
+      "part": "Запад · планетарий",
+      "measure": "Габарит по плитке и рёбрам",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G47",
+        "DD",
+        "DK"
+      ]
+    },
+    {
+      "id": "west.rib",
+      "part": "Запад · планетарий",
+      "measure": "Рёбра: шаг, ширина и вылет",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G48",
+        "G49",
+        "DD"
+      ],
+      "note": "Ширина щита опалубки не ширина ребра."
+    },
+    {
+      "id": "main.kalash.bottom",
+      "part": "Калаши",
+      "measure": "Центр, высота основания над землёй",
+      "m": 84,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "KM"
+      ],
+      "alternatives": [
+        {
+          "source": "KO",
+          "m": 80,
+          "note": "макет, приблизительно"
+        },
+        {
+          "source": "KM",
+          "m": 84.1248,
+          "note": "276 ft"
+        }
+      ],
+      "note": "Проект от земли, не EL; не использовать для привязки осей."
+    },
+    {
+      "id": "main.kalash.height",
+      "part": "Калаши",
+      "measure": "Центр, высота",
+      "m": 23,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "KM"
+      ],
+      "alternatives": [
+        {
+          "source": "KO",
+          "m": 15,
+          "note": "от показанного уровня макета"
+        },
+        {
+          "source": "KM",
+          "m": 22.86,
+          "note": "75 ft"
+        }
+      ],
+      "note": "Последующее описание целой калаши. У макета не совпадает нижняя точка."
+    },
+    {
+      "id": "main.kalash.width",
+      "part": "Калаши",
+      "measure": "Центр, ширина",
+      "m": 19,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "KM"
+      ],
+      "alternatives": [
+        {
+          "source": "KM",
+          "m": 18.8976,
+          "note": "62 ft"
+        }
+      ],
+      "note": "Не принимать за диаметр отверстия купола."
+    },
+    {
+      "id": "main.kalash.lift",
+      "part": "Калаши",
+      "measure": "Высота монтажа калаши",
+      "m": 103,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "G48"
+      ],
+      "note": "Высота монтажных работ; не отметка верха."
+    },
+    {
+      "id": "bracket.prototype.height",
+      "part": "Калаши",
+      "measure": "Кронштейн образца, высота",
+      "m": 4.5,
+      "state": "prototype",
+      "uncertainty_m": null,
+      "sources": [
+        "KX"
+      ],
+      "alternatives": [
+        {
+          "source": "KX",
+          "m": 4.2672,
+          "note": "14 ft"
+        }
+      ],
+      "note": "Основная метрическая запись как справочная; расхождение 0,2328 м не устранено."
+    },
+    {
+      "id": "bracket.prototype.thickness",
+      "part": "Калаши",
+      "measure": "Каркас образца, толщина",
+      "m": 0.01905,
+      "state": "prototype",
+      "uncertainty_m": null,
+      "sources": [
+        "KX"
+      ],
+      "original": "0.75 in",
+      "alternatives": [
+        {
+          "source": "KX",
+          "m": 0.019,
+          "note": "1,9 см"
+        }
+      ],
+      "note": "Первичная дюймовая запись."
+    },
+    {
+      "id": "side.bracket.width",
+      "part": "Калаши",
+      "measure": "Кронштейн каждого бокового купола, ширина",
+      "m": 2.3,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "KB"
+      ],
+      "alternatives": [
+        {
+          "source": "KB",
+          "m": 2.2606,
+          "note": "7 ft 5 in"
+        }
+      ],
+      "note": "Номинал по сообщению о первом монтаже; не переносить на центр."
+    },
+    {
+      "id": "side.bracket.height",
+      "part": "Калаши",
+      "measure": "Кронштейн каждого бокового купола, высота",
+      "m": 2.8,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "KB"
+      ],
+      "alternatives": [
+        {
+          "source": "KB",
+          "m": 2.794,
+          "note": "9 ft 2 in"
+        }
+      ],
+      "note": "Метрический номинал."
+    },
+    {
+      "id": "main.bracket",
+      "part": "Калаши",
+      "measure": "Установленный центральный кронштейн: ширина и высота",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "KB",
+        "KX"
+      ]
+    },
+    {
+      "id": "east.kalash",
+      "part": "Калаши",
+      "measure": "Восточная калаша: высота, диаметр и три сечения",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "KS",
+        "KB"
+      ],
+      "note": "Три слоя каркаса, размеров нет. Не делить центральную пополам."
+    },
+    {
+      "id": "west.kalash",
+      "part": "Калаши",
+      "measure": "Западная калаша: высота, диаметр и три сечения",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "KS",
+        "KB"
+      ],
+      "note": "Три слоя каркаса, размеров нет. Не делить центральную пополам."
+    },
+    {
+      "id": "main.chakra.diameter",
+      "part": "Чакры и флаги",
+      "measure": "Центральная чакра, диаметр",
+      "m": 7,
+      "state": "installed",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "CA",
+        "DA",
+        "TP"
+      ],
+      "alternatives": [
+        {
+          "source": "CB",
+          "m": 6,
+          "note": "перед монтажом"
+        },
+        {
+          "source": "CA",
+          "m": 7.0104,
+          "note": "23 ft"
+        }
+      ],
+      "note": "Инженерное описание и поздняя сводка TOVP совпали. Уточнить границы орнамента. KM даёт лишь нижнюю оценку более 5 м."
+    },
+    {
+      "id": "main.chakra.height",
+      "part": "Чакры и флаги",
+      "measure": "Центральная чакра, высота в статье",
+      "m": 5.5,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Не подменять диаметром; точки привязки не показаны."
+    },
+    {
+      "id": "east.chakra.diameter",
+      "part": "Чакры и флаги",
+      "measure": "Восточная чакра, диаметр",
+      "m": 3.5,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "CA",
+        "TP"
+      ],
+      "alternatives": [
+        {
+          "source": "G46",
+          "m": 3,
+          "note": "обзор подрядчика"
+        },
+        {
+          "source": "CA",
+          "m": 3.5052,
+          "note": "11,5 ft"
+        }
+      ],
+      "note": "Сравнение TOVP для обеих; прямое подтверждение при монтаже есть для западной."
+    },
+    {
+      "id": "east.flag",
+      "part": "Чакры и флаги",
+      "measure": "Восток, действующие флаг и флагшток: длины и отметки",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "CA",
+        "TP"
+      ],
+      "note": "Пробный флаг не доказательство текущего размера."
+    },
+    {
+      "id": "west.chakra.diameter",
+      "part": "Чакры и флаги",
+      "measure": "Западная чакра, диаметр",
+      "m": 3.5,
+      "state": "installed",
+      "uncertainty_m": null,
+      "sources": [
+        "CW",
+        "CA"
+      ],
+      "alternatives": [
+        {
+          "source": "G46",
+          "m": 3,
+          "note": "обзор подрядчика"
+        },
+        {
+          "source": "CA",
+          "m": 3.5052,
+          "note": "11,5 ft"
+        }
+      ],
+      "note": "Сравнение TOVP для обеих; прямое подтверждение при монтаже есть для западной."
+    },
+    {
+      "id": "west.flag",
+      "part": "Чакры и флаги",
+      "measure": "Запад, действующие флаг и флагшток: длины и отметки",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "CW",
+        "FW"
+      ],
+      "note": "Пробный флаг не доказательство текущего размера."
+    },
+    {
+      "id": "side.chakra.height",
+      "part": "Чакры и флаги",
+      "measure": "Малая чакра, высота в статье",
+      "m": 2.5,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "G46"
+      ],
+      "note": "Крыло не указано. Не подменять диаметром."
+    },
+    {
+      "id": "chakra.detail",
+      "part": "Чакры и флаги",
+      "measure": "Ступицы, сечение обода, лучи, пламя и места крепления",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "CA",
+        "CB",
+        "CW"
+      ]
+    },
+    {
+      "id": "main.pole",
+      "part": "Чакры и флаги",
+      "measure": "Новая мачта, полная высота",
+      "m": 9,
+      "state": "installed",
+      "uncertainty_m": null,
+      "sources": [
+        "FA"
+      ],
+      "alternatives": [
+        {
+          "source": "FA",
+          "m": 9.144,
+          "note": "30 ft"
+        },
+        {
+          "source": "FB",
+          "m": 20,
+          "note": "от калаши в 2018"
+        },
+        {
+          "source": "FB",
+          "m": 18.288,
+          "note": "60 ft в 2018"
+        }
+      ],
+      "note": "Установка 2022 года. Старая высота от калаши не длина новой трубы."
+    },
+    {
+      "id": "main.pole.above",
+      "part": "Чакры и флаги",
+      "measure": "Молниеотвод над чакрой",
+      "m": 5,
+      "state": "installed",
+      "uncertainty_m": null,
+      "sources": [
+        "FA"
+      ],
+      "alternatives": [
+        {
+          "source": "FA",
+          "m": 5.1816,
+          "note": "17 ft"
+        }
+      ],
+      "note": "Не добавлять ещё 9 м к высоте здания."
+    },
+    {
+      "id": "main.flag.old",
+      "part": "Чакры и флаги",
+      "measure": "Полотнище 2018 года, длина",
+      "m": 9,
+      "state": "historic",
+      "uncertainty_m": null,
+      "sources": [
+        "FB"
+      ],
+      "alternatives": [
+        {
+          "source": "FB",
+          "m": 9.144,
+          "note": "30 ft"
+        }
+      ],
+      "note": "Не подтверждено для новой мачты."
+    },
+    {
+      "id": "west.flag.trial",
+      "part": "Чакры и флаги",
+      "measure": "Пробное полотнище, длина",
+      "m": 5,
+      "state": "prototype",
+      "uncertainty_m": null,
+      "sources": [
+        "FW"
+      ],
+      "alternatives": [
+        {
+          "source": "FW",
+          "m": 4.8768,
+          "note": "16 ft"
+        }
+      ],
+      "note": "До окончательной установки."
+    },
+    {
+      "id": "main.flag",
+      "part": "Чакры и флаги",
+      "measure": "Полотнище на мачте 2022 года: размеры, контур и место крепления",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "FA",
+        "FB"
+      ]
+    },
+    {
+      "id": "chhatri.large.kalash.height",
+      "part": "Чхатри и малые купола",
+      "measure": "Калаша крупной чхатри, высота",
+      "m": 3.5,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "KC"
+      ],
+      "note": "Четыре покрытия в изготовлении, не восемь."
+    },
+    {
+      "id": "chhatri.large.kalash.diameter",
+      "part": "Чхатри и малые купола",
+      "measure": "Калаша крупной чхатри, диаметр",
+      "m": 2.4,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "KC"
+      ],
+      "note": "Не диаметр малого купола."
+    },
+    {
+      "id": "chhatri.1",
+      "part": "Чхатри и малые купола",
+      "measure": "Чхатри 1 из 8: ось, профиль, диаметр, высота, тип калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "CH",
+        "KC",
+        "TR"
+      ],
+      "note": "Порядковое место учёта, пока без географического номера."
+    },
+    {
+      "id": "chhatri.2",
+      "part": "Чхатри и малые купола",
+      "measure": "Чхатри 2 из 8: ось, профиль, диаметр, высота, тип калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "CH",
+        "KC",
+        "TR"
+      ],
+      "note": "Порядковое место учёта, пока без географического номера."
+    },
+    {
+      "id": "chhatri.3",
+      "part": "Чхатри и малые купола",
+      "measure": "Чхатри 3 из 8: ось, профиль, диаметр, высота, тип калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "CH",
+        "KC",
+        "TR"
+      ],
+      "note": "Порядковое место учёта, пока без географического номера."
+    },
+    {
+      "id": "chhatri.4",
+      "part": "Чхатри и малые купола",
+      "measure": "Чхатри 4 из 8: ось, профиль, диаметр, высота, тип калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "CH",
+        "KC",
+        "TR"
+      ],
+      "note": "Порядковое место учёта, пока без географического номера."
+    },
+    {
+      "id": "chhatri.5",
+      "part": "Чхатри и малые купола",
+      "measure": "Чхатри 5 из 8: ось, профиль, диаметр, высота, тип калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "CH",
+        "KC",
+        "TR"
+      ],
+      "note": "Порядковое место учёта, пока без географического номера."
+    },
+    {
+      "id": "chhatri.6",
+      "part": "Чхатри и малые купола",
+      "measure": "Чхатри 6 из 8: ось, профиль, диаметр, высота, тип калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "CH",
+        "KC",
+        "TR"
+      ],
+      "note": "Порядковое место учёта, пока без географического номера."
+    },
+    {
+      "id": "chhatri.7",
+      "part": "Чхатри и малые купола",
+      "measure": "Чхатри 7 из 8: ось, профиль, диаметр, высота, тип калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "CH",
+        "KC",
+        "TR"
+      ],
+      "note": "Порядковое место учёта, пока без географического номера."
+    },
+    {
+      "id": "chhatri.8",
+      "part": "Чхатри и малые купола",
+      "measure": "Чхатри 8 из 8: ось, профиль, диаметр, высота, тип калаши",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "G46",
+        "CH",
+        "KC",
+        "TR"
+      ],
+      "note": "Порядковое место учёта, пока без географического номера."
+    },
+    {
+      "id": "chhatri.detail",
+      "part": "Чхатри и малые купола",
+      "measure": "Сечение и шаг колонн, мотивы павлинов",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "DK",
+        "CH"
+      ]
+    },
+    {
+      "id": "jali.h",
+      "part": "Фасады и террасы",
+      "measure": "Решётка восточной лестничной башни, высота",
+      "m": 14,
+      "state": "installed",
+      "uncertainty_m": null,
+      "sources": [
+        "JA"
+      ],
+      "alternatives": [
+        {
+          "source": "JA",
+          "m": 14.0208,
+          "note": "46 ft"
+        }
+      ],
+      "note": "Приблизительно, остальным башням не присвоено."
+    },
+    {
+      "id": "jali.w",
+      "part": "Фасады и террасы",
+      "measure": "Решётка восточной лестничной башни, ширина",
+      "m": 7,
+      "state": "installed",
+      "uncertainty_m": null,
+      "sources": [
+        "JA"
+      ],
+      "alternatives": [
+        {
+          "source": "JA",
+          "m": 7.0104,
+          "note": "23 ft"
+        }
+      ],
+      "note": "Приблизительно."
+    },
+    {
+      "id": "facade.columns",
+      "part": "Фасады и террасы",
+      "measure": "Входные колонны: оси, облицовка, капители",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A17",
+        "PE"
+      ]
+    },
+    {
+      "id": "facade.arch",
+      "part": "Фасады и террасы",
+      "measure": "Арки: стрела, пролёт, профиль",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "A15",
+        "A10"
+      ]
+    },
+    {
+      "id": "facade.cornice",
+      "part": "Фасады и террасы",
+      "measure": "Карнизы: вынос, профили и высоты",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A15",
+        "TP"
+      ]
+    },
+    {
+      "id": "facade.baluster",
+      "part": "Фасады и террасы",
+      "measure": "Балюстрады: шаг, высота, сечение",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "TR",
+        "A11"
+      ]
+    },
+    {
+      "id": "facade.window",
+      "part": "Фасады и террасы",
+      "measure": "Окна: размеры по типам и привязка",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "A10",
+        "A15"
+      ]
+    },
+    {
+      "id": "facade.door",
+      "part": "Фасады и террасы",
+      "measure": "Наружные двери: высота, ширина, свод",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "A17"
+      ]
+    },
+    {
+      "id": "facade.terrace",
+      "part": "Фасады и террасы",
+      "measure": "Террасы: отметки и контур",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "TR",
+        "A9"
+      ]
+    },
+    {
+      "id": "facade.base",
+      "part": "Фасады и террасы",
+      "measure": "Цоколь: отметки, уступы, профиль",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A9",
+        "G46"
+      ]
+    },
+    {
+      "id": "facade.coffer",
+      "part": "Фасады и террасы",
+      "measure": "Внутренние кессоны: шаг, размеры, глубина",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A13",
+        "CF",
+        "CI"
+      ]
+    },
+    {
+      "id": "facade.canopy",
+      "part": "Фасады и террасы",
+      "measure": "Задний навес: общий габарит и опорные оси",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "A15"
+      ]
+    },
+    {
+      "id": "stairs.edge",
+      "part": "Парадная лестница",
+      "measure": "Длина одной ступени по кампании",
+      "m": 15.24,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "ST"
+      ],
+      "original": "50 ft",
+      "note": "Не суммировать в прямой марш. Нет разбивки по пролётам."
+    },
+    {
+      "id": "stairs.rise",
+      "part": "Парадная лестница",
+      "measure": "Высота на листе",
+      "m": 5.2,
+      "state": "drawingHold",
+      "uncertainty_m": null,
+      "sources": [
+        "A11"
+      ],
+      "original": "5200 mm",
+      "note": "Извлечение размерной подписи; до проверки растра не брать в сборку."
+    },
+    {
+      "id": "stairs.riser",
+      "part": "Парадная лестница",
+      "measure": "Подступенок",
+      "m": 0.15,
+      "state": "drawingHold",
+      "uncertainty_m": null,
+      "sources": [
+        "A11"
+      ],
+      "original": "150 mm",
+      "note": "Извлечение размерной подписи; до проверки растра не брать в сборку."
+    },
+    {
+      "id": "stairs.nose",
+      "part": "Парадная лестница",
+      "measure": "Выступ",
+      "m": 0.0125,
+      "state": "drawingHold",
+      "uncertainty_m": null,
+      "sources": [
+        "A11"
+      ],
+      "original": "12.5 mm",
+      "note": "Извлечение размерной подписи; до проверки растра не брать в сборку."
+    },
+    {
+      "id": "stairs.landing",
+      "part": "Парадная лестница",
+      "measure": "Площадка",
+      "m": 2.27,
+      "state": "drawingHold",
+      "uncertainty_m": null,
+      "sources": [
+        "A11"
+      ],
+      "original": "2270 mm",
+      "note": "Извлечение размерной подписи; до проверки растра не брать в сборку."
+    },
+    {
+      "id": "stairs.run",
+      "part": "Парадная лестница",
+      "measure": "Проступь, число подъёмов по маршам, начало и конец лестницы",
+      "m": null,
+      "state": "unknown",
+      "uncertainty_m": null,
+      "sources": [
+        "ST",
+        "A11",
+        "G46"
+      ],
+      "note": "5200 / 150 не целое. 108 × 0,15 = 16,20 м. Нельзя приравнять к EL 10,55 или одному маршу."
+    }
+  ]
+}
