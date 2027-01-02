@@ -1,10 +1,24 @@
 /* Страница учеников: годы, места, поиск и карточка. Разметку списка даёт view.ts, данные приходят одним файлом. */
 (() => {
   const $ = (s) => document.querySelector(s), body = document.body, list = $("#list"), q = $("#q"), hits = $("#hits"), rail = $("#rail"), who = $("#who"), stage = $("#years"), calm = matchMedia("(prefers-reduced-motion: reduce)");
-  let D = null, V = null, search = null, mode = "y", now = "1966", selected = 0, shown = 60, found = [];
+  let D = null, V = null, rowById = new Map(), search = null, mode = "y", now = "1966", selected = 0, shown = 60, found = [];
   // A pending history scroll/focus must not override a new user action or input.
   let userIntent = 0, queryRevision = 0; for (const type of ["pointerdown","keydown","input","wheel","touchstart"]) document.addEventListener(type, () => { userIntent++; }, { capture:true, passive:true });
 
+  // Public card addresses use only issued stable keys. The context hash remains compatible with previous releases.
+  const idOK = id => typeof id === "string" && id.length <= 64 && /^sp-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
+  const contextOK = h => /^(?:m?19\d{2}(?:-\d{2})?|undated|p-?\d+)$/.test(h);
+  const parts = () => {
+    let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch { return {base:"",id:null,card:location.hash.includes("~")||location.hash.includes("sp-")}; }
+    const [base,id,...extra] = h.split("~");
+    if (id !== undefined) return {base:contextOK(base)?base:"",id:!extra.length&&contextOK(base)&&idOK(id)?id:null,card:true};
+    if (h.startsWith("sp-")) return {base:"",id:idOK(h)?h:null,card:true};
+    return {base:contextOK(h)?h:"",id:null,card:false};
+  };
+  const contextHash = () => mode === "p" ? "p"+now : now || "undated";
+  const cardUrl = id => { const u=new URL(location.href); u.hash=(parts().base||contextHash())+"~"+id; return u.pathname+u.search+u.hash; };
+  const withoutCard = () => { const u=new URL(location.href);u.hash=parts().base||contextHash();return u.pathname+u.search+u.hash; };
+  const addressStatus = (bad, focus=false) => { const el=$("#card-address-status");el.hidden=!bad;el.textContent=bad?D.w.cardMissing:"";if(bad&&focus){el.focus({preventScroll:true});requestAnimationFrame(()=>{if(!el.hidden&&document.activeElement===el)el.scrollIntoView({block:"center",behavior:"instant"});});} };
   let ready, loading = false;
   const notice = $("#catalogue-state"), status = $("#catalogue-status"), retry = $("#catalogue-retry");
   const load = async (again) => {
@@ -15,7 +29,9 @@
       const deadline = new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error("catalogue timeout")); }, 12000); });
       const d = await Promise.race([request, deadline]);
       if (!d || !Array.isArray(d.p) || !d.p.length || !Array.isArray(d.at) || !Array.isArray(d.at2) || !d.w || d.l !== document.documentElement.lang) throw new Error("catalogue format");
-      const view = makeView(d); D = d; V = view; return d;
+      const entries=d.p.map((p,i)=>[p?.[4]?.id,i]), keys=new Map(entries);
+      if(entries.some(([id])=>!idOK(id))||keys.size!==d.p.length)throw new Error("stable catalogue IDs");
+      const view = makeView(d); rowById=keys; D = d; V = view; return d;
     } catch { return null; } finally { clearTimeout(timer); }
   };
   const disableCatalogue = off => {
@@ -32,10 +48,10 @@
   const facet = m => { pick(m); rail.dataset.mode=m; };
   /* History contains the selected stage, year/place, focus and scroll. */
   const catalogueVersion=body.dataset.list;
-  const focusKey = () => { const el=document.activeElement; if(!el)return ""; for(const k of ["y","p","i"])if(el.dataset[k]!==undefined)return '[data-'+k+'="'+el.dataset[k]+'"]'; if(el.name==="facet")return '#facet input[value="'+el.value+'"]'; if(el.name==="initiation-step")return '#step-filter input[value="'+el.value+'"]'; if(el.id)return '#'+el.id; return ""; };
-  const step = (state, url) => { try { history.replaceState({ ...history.state, y: scrollY, focus: focusKey(), focusData:catalogueVersion, q: q.value }, ""); history.pushState(state, "", url); } catch(e) { /* address unavailable */ } };
+  const focusKey = () => { const el=document.activeElement; if(!el)return ""; for(const k of ["y","p","sp","i"])if(el.dataset[k]!==undefined)return '[data-'+k+'="'+el.dataset[k]+'"]'; if(el.name==="facet")return '#facet input[value="'+el.value+'"]'; if(el.name==="initiation-step")return '#step-filter input[value="'+el.value+'"]'; if(el.id)return '#'+el.id; return ""; };
+  const step = (state, url) => { try { history.replaceState({ ...history.state, y: scrollY, focus: focusKey(), focusData:catalogueVersion, q: q.value }, ""); history.pushState(state, "", url); return true; } catch(e) { return false; } };
   const stageAt = () => { const n=new URL(location.href).searchParams.get("step"); return ["1","2","3","4"].includes(n)?+n:0; };
-  const urlOf = (n,m,v) => { const u=new URL(location.href); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step"); u.hash=m==="y"?(v||"undated"):"p"+v;return u.pathname+u.search+u.hash; };
+  const urlOf = (n,m,v,id=null) => { const u=new URL(location.href); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step"); u.hash=(m==="y"?(v||"undated"):"p"+v)+(id?"~"+id:"");return u.pathname+u.search+u.hash; };
   // The open picker is UI state, not a different year/place result or URL.
   const rememberPicker = (capture=false) => { try { history.replaceState({...history.state,placeBrowse:{version:catalogueVersion,step:selected,mode:stage.dataset.mode,expanded:$("#at").classList.contains("whole")},...(capture?{focus:focusKey(),focusData:catalogueVersion,y:scrollY}:{})},""); }catch{} };
   const restorePicker = () => { const s=history.state?.placeBrowse, valid=s?.version===catalogueVersion&&s.step===selected&&["y","p"].includes(s.mode), expanded=valid&&s.expanded===true;
@@ -49,13 +65,13 @@
   };
   const show = async (m,v,go,quiet,n=selected) => { if (!await ready) return;
     const change=n!==selected; if(change){selected=n;V=makeView(D,n);search=null;}
-    if(m==="p"&&!V.byPlace.has(+v)||m==="y"&&!V.byYear.has(v)){m="y";v=V.DEFAULT;if(quiet)try{history.replaceState(history.state,"",urlOf(n,m,v));}catch(e){}}
-    if(!quiet&&(change||m!==mode||v!==now))step({},urlOf(n,m,v));
+    if(m==="p"&&!V.byPlace.has(+v)||m==="y"&&!V.byYear.has(v)){m="y";v=V.DEFAULT;if(quiet&&!parts().card)try{history.replaceState(history.state,"",urlOf(n,m,v));}catch(e){}else if(quiet&&parts().id)try{history.replaceState(history.state,"",urlOf(n,m,v,parts().id));}catch(e){}}
+    if(!quiet){addressStatus(false);if(change||m!==mode||v!==now||parts().card)step({},urlOf(n,m,v));}
     mode=m;now=v;if(change)renderControls();facet(m);list.innerHTML=m==="y"?V.year(v):V.place(+v);mark();if(!quiet)rememberPicker();
     if(change&&q.value)await ask();
     if(go){const h=(m==="y"&&v?list.querySelector('[data-year-head="'+v+'"] h2'):null)||list.querySelector("h2"); if(h){window.scrollTo({top:h.getBoundingClientRect().top+scrollY-96,behavior:"instant"});h.focus({preventScroll:true});}}
   };
-  document.addEventListener("click",async e=>{const b=e.target.closest("[data-y], [data-p]");if(b){e.preventDefault();show(b.dataset.y!==undefined?"y":"p",b.dataset.y??b.dataset.p,true);return;}const n=e.target.closest("[data-i]");if(n){if (!await ready) return;if(!V.ids.includes(+n.dataset.i))return;step({card:+n.dataset.i,cardData:catalogueVersion,q:q.value,resultPage:q.value.trim()?pageState():undefined});open(+n.dataset.i);}});
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-y], [data-p]");if(b){e.preventDefault();show(b.dataset.y!==undefined?"y":"p",b.dataset.y??b.dataset.p,true);return;}const n=e.target.closest("[data-i]");if(n){if (!await ready) return;const id=n.dataset.sp,i=rowById.get(id);if(i===undefined||i!==+n.dataset.i||!V.ids.includes(i))return;if(parts().card)try{history.replaceState(history.state,"",withoutCard());}catch{}const from=location.pathname+location.search+location.hash;if(step({cardId:id,cardPush:true,cardFrom:from,q:q.value,resultPage:q.value.trim()?pageState():undefined},cardUrl(id))){addressStatus(false);open(id);}else addressStatus(true,true);}});
   document.querySelectorAll("#facet input").forEach(x=>x.addEventListener("change",()=>{pick(x.value);rememberPicker(true);}));
   const stepFilter=$("#step-filter");
   stepFilter.addEventListener("keydown",e=>{if(e.target.matches("input")&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," ","Home","End"].includes(e.key))stepFilter.dataset.keyboard="true";});
@@ -97,34 +113,69 @@
   });
 
   /* ── карточка ── */
-  let back = null; const keepClose = () => { if (who.open && who.scrollHeight > who.clientHeight + 1) who.classList.add("long-card"); };
+  let back = null, closingRequested = false; const keepClose = () => { if (who.open && who.scrollHeight > who.clientHeight + 1) who.classList.add("long-card"); };
   if (typeof ResizeObserver === "function") { const cardSize = new ResizeObserver(keepClose); cardSize.observe(who); cardSize.observe($("#who-in")); }
   addEventListener("resize", keepClose);
-  const returnContext=()=>{const saved=history.state?.contextReturn,link=who.querySelector(".context-person");if(!saved||!link||!who.open)return;requestAnimationFrame(()=>{if(!who.open)return;link.focus({preventScroll:true});who.scrollTop=saved.scroll;});};const open = async (i) => { if (!await ready) return; const saved=history.state?.contextReturn;if(saved&&q.value!==saved.q){q.value=saved.q;await ask();} back = document.activeElement; who.classList.remove("long-card"); $("#who-in").innerHTML = V.card(i); who.showModal(); who.scrollTop = 0; keepClose(); returnContext(); };
+  const returnContext=()=>{const saved=history.state?.contextReturn,link=who.querySelector(".context-person");if(!saved||!link||!who.open)return;requestAnimationFrame(()=>{if(!who.open)return;link.focus({preventScroll:true});who.scrollTop=saved.scroll;});};const open = async (id) => {
+    if (!await ready || parts().id!==id || !rowById.has(id)) return;
+    const i=rowById.get(id),saved=history.state?.contextReturn;
+    if(saved&&q.value!==saved.q){q.value=saved.q;await ask();if(parts().id!==id)return;}
+    const row=[...document.querySelectorAll('[data-sp="'+id+'"]')].find(el=>el.getClientRects().length), box=row?.getBoundingClientRect();
+    back=box&&box.bottom>0&&box.top<innerHeight?row:document.activeElement;who.dataset.sp=id;who.classList.remove("long-card");
+    const outside=!V.ids.includes(i)||(q.value.trim()?!find(q.value).includes(i):!row);
+    $("#who-in").innerHTML=V.card(i,outside);
+    if(!who.open)who.showModal();who.scrollTop=0;keepClose();returnContext();
+  };
   who.addEventListener("click",e=>{if(e.target.closest(".context-person")&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){try{history.replaceState({...history.state,contextReturn:{q:q.value,scroll:who.scrollTop}},"");}catch{}}});
   addEventListener("pageshow",e=>{if(e.persisted)returnContext();});
-  const hide = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); }, shut = () => { if (!who.open || who.classList.contains("bye")) return; if (history.state && history.state.card !== undefined) history.back(); else hide(); };
-  who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => { if (back) back.focus({ preventScroll: true }); });
+  const hide = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); }, shut = () => {
+    if (!who.open || who.classList.contains("bye") || closingRequested) return;
+    const state=history.state||{},id=who.dataset.sp;
+    if(history.length>1&&state.cardPush===true&&state.cardId===id&&parts().id===id&&typeof state.cardFrom==="string"){
+      try{const from=new URL(state.cardFrom,location.href);if(from.origin===location.origin&&from.pathname===location.pathname&&from.search===location.search&&!from.hash.includes("~")&&!from.hash.startsWith("#sp-")){closingRequested=true;history.back();return;}}catch{}
+    }
+    // Copied addresses and legacy states have no proven preceding list entry.
+    const {cardId,cardPush,cardFrom,card,cardData,contextReturn,...rest}=state;
+    try{history.replaceState({...rest,q:q.value},"",withoutCard());}catch{}hide();
+  };
+  who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => {
+    const onScreen=el=>{if(!el?.getClientRects().length)return false;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
+    const id=who.dataset.sp, visible=id&&[...document.querySelectorAll('[data-sp="'+id+'"]')].find(onScreen);
+    const target=back!==body&&onScreen(back)?back:visible||(q.value.trim()?q:list.querySelector("h2"));
+    if(target)target.focus({preventScroll:true});delete who.dataset.sp;back=null;closingRequested=false;
+  });
 
   /* ── year, place and stage from address ── */
-  const place=()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}const m=/^m?(19\d{2})(?:-\d\d)?$/.exec(h);return m?["y",m[1]]:h==="undated"?["y",""]:/^p-?\d+$/.test(h)?["p",h.slice(1)]:["y",null];};
-  const month=()=>{const h=location.hash.slice(1),e=h[0]==="m"&&document.getElementById(h);if(e)e.scrollIntoView({behavior:"instant"});};
+  const place=()=>{const h=parts().base;const m=/^m?(19\d{2})(?:-\d\d)?$/.exec(h);return m?["y",m[1]]:h==="undated"?["y",""]:/^p-?\d+$/.test(h)?["p",h.slice(1)]:["y",null];};
+  const month=()=>{const h=parts().base,e=h[0]==="m"&&document.getElementById(h);if(e)e.scrollIntoView({behavior:"instant"});};
   const langMemory = "mds-disciples-language";
   const arrivingQuery = () => { try { const item=sessionStorage.getItem(langMemory);sessionStorage.removeItem(langMemory);const saved=item&&JSON.parse(item);return saved?.to===location.pathname+location.search+location.hash&&typeof saved.q==="string"&&typeof saved.at==="number"&&Date.now()-saved.at>=0&&Date.now()-saved.at<60000?saved.q:null; }catch{return null;} };
-  // History row indices are scoped to the exact content-hashed catalogue. A legacy or different catalogue cannot prove identity.
-  const safeState=()=>{const s=history.state||{};if(s.card===undefined||s.cardData===catalogueVersion&&Number.isInteger(s.card)&&D.p[s.card])return s;
-    const {card,cardData,contextReturn,...rest}=s,q0=typeof rest.q==="string"?rest.q:contextReturn?.q;
-    const clean={...rest,q:typeof q0==="string"?q0:"",focus:q0?"#q":"#list h2",focusData:catalogueVersion};try{history.replaceState(clean,"");}catch{}return clean;};
+  // A hash is authoritative. An old index may migrate only with its exact catalogue version.
+  const safeState=()=>{
+    const s=history.state||{},a=parts(),{card,cardData,cardId,cardPush,cardFrom,contextReturn,...rest}=s;
+    let id=a.id&&rowById.has(a.id)?a.id:null,migrated=false;
+    if(!a.card&&card!==undefined&&cardData===catalogueVersion&&Number.isInteger(card)&&D.p[card]){
+      id=D.p[card][4].id;try{history.replaceState(rest,"",cardUrl(id));migrated=true;}catch{id=null;}
+    }
+    const same=!!id&&s.cardId===id,contextOK=typeof contextReturn?.q==="string"&&Number.isFinite(contextReturn?.scroll)&&contextReturn.scroll>=0,
+      q0=typeof rest.q==="string"?rest.q:contextOK?contextReturn.q:undefined;
+    const clean={...rest,...(id?{cardId:id}:{}),
+      ...(same&&cardPush===true&&typeof cardFrom==="string"?{cardPush:true,cardFrom}:{}),...((same||migrated)&&contextOK?{contextReturn}:{})};
+    if(typeof q0==="string")clean.q=q0;else delete clean.q;
+    if(card!==undefined&&!migrated&&typeof rest.focus==="string"&&rest.focus.startsWith("[data-i=")){clean.focus=q0?"#q":"#list h2";clean.focusData=catalogueVersion;}
+    if(card!==undefined||cardData!==undefined||clean.cardId!==cardId||clean.cardPush!==cardPush||clean.cardFrom!==cardFrom||clean.contextReturn!==contextReturn||clean.q!==rest.q||clean.focus!==rest.focus)try{history.replaceState(clean,"");}catch{}
+    return clean;
+  };
   const safeFocus=s=>typeof s.focus==="string"&&s.focus.startsWith("[data-i=")&&s.focusData!==catalogueVersion?(q.value?"#q":"#list h2"):s.focus;
   const restoreList = async () => {const state=safeState(), incoming=arrivingQuery(), value=incoming??state.q;if(typeof value==="string"&&q.value!==value){q.value=value;await ask();}
     if(incoming!==null){try{history.replaceState({...history.state,q:incoming},"");}catch{}return;}
-    if(state.card===undefined&&state.focus){const intent=userIntent, active=document.activeElement, restore=()=>{if(intent!==userIntent||active!==document.activeElement)return;try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});if(typeof state.y==="number")window.scrollTo({top:state.y,behavior:"instant"});}catch{}};requestAnimationFrame(()=>requestAnimationFrame(restore));}
+    if(state.cardId===undefined&&state.focus){const intent=userIntent, active=document.activeElement, restore=()=>{if(intent!==userIntent||active!==document.activeElement)return;try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});if(typeof state.y==="number")window.scrollTo({top:state.y,behavior:"instant"});}catch{}};requestAnimationFrame(()=>requestAnimationFrame(restore));}
   };
 
   const initialise = async () => {
     const [m,v]=place(), n=stageAt(); if(n||v!==null||m!=="y")await show(m,v??makeView(D,n).DEFAULT,true,true,n);
     restorePicker(); month(); await restoreList(); if(q.value.trim()&&hits.hidden)await ask();
-    const state=safeState(); if(state.card!==undefined&&V.data[state.card])await open(state.card);
+    const state=safeState();addressStatus(parts().card&&!state.cardId,true);if(state.cardId)await open(state.cardId);
   };
   const begin = again => {
     if (loading) return;
@@ -152,16 +203,30 @@
   retry.addEventListener("click", () => begin(true)); begin(false);
 
   const closeForHistory = () => who.open ? new Promise(resolve => { who.addEventListener("close",resolve,{once:true});hide(); }) : Promise.resolve();
-  addEventListener("popstate",async()=>{if (!await ready) return;const state=safeState(),[m,v0]=place(),n=stageAt(),v=v0??makeView(D,n).DEFAULT;
+  // A same-page card link uses native history, so remember its actual departure point,
+  // not the older scroll position saved when the search or filter was last changed.
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.hasAttribute("download")||(a.target&&a.target!=="_self")||!D||who.open)return;
+    let u,h;try{u=new URL(a.href,location.href);h=decodeURIComponent(u.hash.slice(1));}catch{return;}
+    if(u.origin!==location.origin||u.pathname!==location.pathname||u.search!==location.search||u.hash===location.hash)return;
+    const terms=h.split("~"),id=terms.length===1?h:terms.length===2&&contextOK(terms[0])?terms[1]:null;
+    if(!idOK(id)||!rowById.has(id))return;
+    try{history.replaceState({...history.state,y:scrollY,focus:focusKey(),focusData:catalogueVersion,q:q.value,resultPage:q.value.trim()?pageState():undefined},"");}catch{}
+  });
+
+  let navigationRevision=0; addEventListener("popstate",async()=>{const navigation=++navigationRevision;if (!await ready||navigation!==navigationRevision) return;const state=safeState(),[m,v0]=place(),n=stageAt(),v=v0??makeView(D,n).DEFAULT;
     const changed=m!==mode||v!==now||n!==selected, closing=who.open, intent=userIntent, rev=queryRevision;
     if(closing)await closeForHistory();
-    if(state.card!==undefined){
+    if(navigation!==navigationRevision)return;const missing=parts().card&&!state.cardId;addressStatus(missing,missing);
+    if(state.cardId){
       if(changed)await show(m,v,false,true,n);
+      if(navigation!==navigationRevision)return;
       if(intent===userIntent)restorePicker();
       if(rev===queryRevision){if(typeof state.q==="string"&&q.value!==state.q){q.value=state.q;await ask();}else restoreLimit();}
-      if(V.data[state.card])open(state.card);return;
+      if(navigation===navigationRevision&&parts().id===state.cardId)open(state.cardId);return;
     }
     if(changed)await show(m,v,state.y===undefined,true,n);
+    if(navigation!==navigationRevision)return;
     if(intent===userIntent)restorePicker();
     if(rev===queryRevision){if(q.value!==(state.q||"")){q.value=state.q||"";await ask();}else restoreLimit();}
     if(!changed&&!closing)return;
@@ -177,7 +242,7 @@
     const u=new URL(a.href,location.href);
     if(u.origin===location.origin && /^\/(?:(?:ru|hi|bn)\/)?disciples\/?$/.test(u.pathname)){
       const n=stageAt(); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step");
-      const h=location.hash; if(/^#(?:m?19\d{2}(?:-\d{2})?|undated|p-?\d+)$/.test(h))u.hash=h;
+      const a0=parts();if(a0.id&&rowById.has(a0.id))u.hash=(a0.base?a0.base+"~":"")+a0.id;else if(a0.base)u.hash=a0.base;
       a.href=u.href;
       if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==="_self")){try{const state=history.state||{},current=q.value;history.replaceState({...state,q:current,focus:state.q===current&&state.focus?state.focus:"#q",y:state.q===current&&typeof state.y==="number"?state.y:scrollY},"");sessionStorage.setItem(langMemory,JSON.stringify({to:u.pathname+u.search+u.hash,q:current,at:Date.now()}));}catch{}}
     }
