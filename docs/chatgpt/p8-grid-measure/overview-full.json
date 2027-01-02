@@ -1,0 +1,757 @@
+{
+  "profiles": [
+    {
+      "w": 390,
+      "lang": "ru",
+      "initial": [
+        {
+          "label": "1965\nБатлер, Пенсильвания",
+          "year": "1965",
+          "visible": true
+        },
+        {
+          "label": "1968\nСан-Франциско",
+          "year": "1968",
+          "visible": true
+        },
+        {
+          "label": "1969\nБостон",
+          "year": "1969",
+          "visible": true
+        }
+      ],
+      "metrics": {
+        "title": {
+          "size": "45.240002px",
+          "line": "52px",
+          "weight": "600",
+          "spacing": "-0.144px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 341.25,
+          "height": 156,
+          "x": 24.375,
+          "y": 80
+        },
+        "search": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 257.125,
+          "height": 44,
+          "x": 24.375,
+          "y": 256
+        },
+        "filter": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 76.125,
+          "height": 44,
+          "x": 289.5,
+          "y": 256
+        },
+        "nav": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "600",
+          "spacing": "-0.374px",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgb(245, 245, 247)",
+          "radius": "980px",
+          "width": 64.984375,
+          "height": 44,
+          "x": 63.46875,
+          "y": 792
+        },
+        "year": {
+          "size": "27.183001px",
+          "line": "32px",
+          "weight": "600",
+          "spacing": "0.196px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 170.5,
+          "height": 32,
+          "x": 12,
+          "y": 486.5
+        },
+        "place": {
+          "size": "14px",
+          "line": "18px",
+          "weight": "400",
+          "spacing": "-0.224px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 170.5,
+          "height": 18,
+          "x": 12,
+          "y": 520.5
+        },
+        "overview": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 390,
+          "height": 1172,
+          "x": 0,
+          "y": 356
+        },
+        "gap": "1px"
+      },
+      "photoMetrics": {
+        "w": 129.328125,
+        "h": 129.328125,
+        "round": "0px",
+        "gap": "1px",
+        "left": 0,
+        "right": 390
+      },
+      "yearTripBack": true,
+      "filter": true
+    },
+    {
+      "w": 390,
+      "lang": "en",
+      "initial": [
+        {
+          "label": "1965\nButler, PA",
+          "year": "1965",
+          "visible": true
+        },
+        {
+          "label": "1968\nSan Francisco",
+          "year": "1968",
+          "visible": true
+        },
+        {
+          "label": "1969\nBoston",
+          "year": "1969",
+          "visible": true
+        }
+      ],
+      "metrics": {
+        "title": {
+          "size": "45.240002px",
+          "line": "52px",
+          "weight": "600",
+          "spacing": "-0.144px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 341.25,
+          "height": 156,
+          "x": 24.375,
+          "y": 80
+        },
+        "search": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 267.21875,
+          "height": 44,
+          "x": 24.375,
+          "y": 256
+        },
+        "filter": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 66.03125,
+          "height": 44,
+          "x": 299.59375,
+          "y": 256
+        },
+        "nav": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "600",
+          "spacing": "-0.374px",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgb(245, 245, 247)",
+          "radius": "980px",
+          "width": 68.8125,
+          "height": 44,
+          "x": 75.609375,
+          "y": 792
+        },
+        "year": {
+          "size": "27.183001px",
+          "line": "32px",
+          "weight": "600",
+          "spacing": "0.196px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 170.5,
+          "height": 32,
+          "x": 12,
+          "y": 486.5
+        },
+        "place": {
+          "size": "14px",
+          "line": "18px",
+          "weight": "400",
+          "spacing": "-0.224px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 170.5,
+          "height": 18,
+          "x": 12,
+          "y": 520.5
+        },
+        "overview": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 390,
+          "height": 1172,
+          "x": 0,
+          "y": 356
+        },
+        "gap": "1px"
+      },
+      "photoMetrics": {
+        "w": 129.328125,
+        "h": 129.328125,
+        "round": "0px",
+        "gap": "1px",
+        "left": 0,
+        "right": 390
+      },
+      "yearTripBack": true,
+      "filter": true
+    },
+    {
+      "w": 820,
+      "lang": "ru",
+      "initial": [
+        {
+          "label": "1965\nБатлер, Пенсильвания",
+          "year": "1965",
+          "visible": true
+        },
+        {
+          "label": "1968\nСан-Франциско",
+          "year": "1968",
+          "visible": true
+        },
+        {
+          "label": "1969\nБостон",
+          "year": "1969",
+          "visible": true
+        }
+      ],
+      "metrics": {
+        "title": {
+          "size": "64px",
+          "line": "68px",
+          "weight": "600",
+          "spacing": "-0.576px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 717.5,
+          "height": 136,
+          "x": 51.25,
+          "y": 80
+        },
+        "search": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 493.875,
+          "height": 44,
+          "x": 51.25,
+          "y": 236
+        },
+        "filter": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 76.125,
+          "height": 44,
+          "x": 553.125,
+          "y": 236
+        },
+        "nav": {
+          "size": "14px",
+          "line": "18px",
+          "weight": "600",
+          "spacing": "-0.374px",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgb(245, 245, 247)",
+          "radius": "980px",
+          "width": 58.1875,
+          "height": 44,
+          "x": 537.859375,
+          "y": 286
+        },
+        "year": {
+          "size": "32px",
+          "line": "36px",
+          "weight": "600",
+          "spacing": "0.128px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 248.65625,
+          "height": 36,
+          "x": 12,
+          "y": 537.65625
+        },
+        "place": {
+          "size": "17px",
+          "line": "21px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 248.65625,
+          "height": 21,
+          "x": 12,
+          "y": 575.65625
+        },
+        "overview": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 820,
+          "height": 1093.6875,
+          "x": 0,
+          "y": 336
+        },
+        "gap": "1px"
+      },
+      "photoMetrics": {
+        "w": 163.1875,
+        "h": 163.1875,
+        "round": "0px",
+        "gap": "1px",
+        "left": 0,
+        "right": 820
+      },
+      "yearTripBack": true,
+      "filter": true
+    },
+    {
+      "w": 820,
+      "lang": "en",
+      "initial": [
+        {
+          "label": "1965\nButler, PA",
+          "year": "1965",
+          "visible": true
+        },
+        {
+          "label": "1968\nSan Francisco",
+          "year": "1968",
+          "visible": true
+        },
+        {
+          "label": "1969\nBoston",
+          "year": "1969",
+          "visible": true
+        }
+      ],
+      "metrics": {
+        "title": {
+          "size": "64px",
+          "line": "68px",
+          "weight": "600",
+          "spacing": "-0.576px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 717.5,
+          "height": 136,
+          "x": 51.25,
+          "y": 80
+        },
+        "search": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 503.96875,
+          "height": 44,
+          "x": 51.25,
+          "y": 236
+        },
+        "filter": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 66.03125,
+          "height": 44,
+          "x": 563.21875,
+          "y": 236
+        },
+        "nav": {
+          "size": "14px",
+          "line": "18px",
+          "weight": "600",
+          "spacing": "-0.374px",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgb(245, 245, 247)",
+          "radius": "980px",
+          "width": 61.28125,
+          "height": 44,
+          "x": 557.90625,
+          "y": 286
+        },
+        "year": {
+          "size": "32px",
+          "line": "36px",
+          "weight": "600",
+          "spacing": "0.128px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 248.65625,
+          "height": 36,
+          "x": 12,
+          "y": 537.65625
+        },
+        "place": {
+          "size": "17px",
+          "line": "21px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 248.65625,
+          "height": 21,
+          "x": 12,
+          "y": 575.65625
+        },
+        "overview": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 820,
+          "height": 1093.6875,
+          "x": 0,
+          "y": 336
+        },
+        "gap": "1px"
+      },
+      "photoMetrics": {
+        "w": 163.1875,
+        "h": 163.1875,
+        "round": "0px",
+        "gap": "1px",
+        "left": 0,
+        "right": 820
+      },
+      "yearTripBack": true,
+      "filter": true
+    },
+    {
+      "w": 1440,
+      "lang": "ru",
+      "initial": [
+        {
+          "label": "1965\nБатлер, Пенсильвания",
+          "year": "1965",
+          "visible": true
+        },
+        {
+          "label": "1968\nСан-Франциско",
+          "year": "1968",
+          "visible": true
+        },
+        {
+          "label": "1969\nБостон",
+          "year": "1969",
+          "visible": true
+        }
+      ],
+      "metrics": {
+        "title": {
+          "size": "80px",
+          "line": "84px",
+          "weight": "600",
+          "spacing": "-1.2px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 1260,
+          "height": 84,
+          "x": 90,
+          "y": 76
+        },
+        "search": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 493.875,
+          "height": 44,
+          "x": 90,
+          "y": 180
+        },
+        "filter": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 76.125,
+          "height": 44,
+          "x": 591.875,
+          "y": 180
+        },
+        "nav": {
+          "size": "14px",
+          "line": "18px",
+          "weight": "600",
+          "spacing": "-0.374px",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgb(245, 245, 247)",
+          "radius": "980px",
+          "width": 58.1875,
+          "height": 44,
+          "x": 1119.109375,
+          "y": 230
+        },
+        "year": {
+          "size": "40px",
+          "line": "44px",
+          "weight": "600",
+          "spacing": "normal",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 335.25,
+          "height": 44,
+          "x": 12,
+          "y": 560.25
+        },
+        "place": {
+          "size": "17px",
+          "line": "21px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 335.25,
+          "height": 21,
+          "x": 12,
+          "y": 606.25
+        },
+        "overview": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 1440,
+          "height": 1079.75,
+          "x": 0,
+          "y": 280
+        },
+        "gap": "1px"
+      },
+      "photoMetrics": {
+        "w": 239.15625,
+        "h": 239.15625,
+        "round": "0px",
+        "gap": "1px",
+        "left": 0,
+        "right": 1440
+      },
+      "yearTripBack": true,
+      "filter": true
+    },
+    {
+      "w": 1440,
+      "lang": "en",
+      "initial": [
+        {
+          "label": "1965\nButler, PA",
+          "year": "1965",
+          "visible": true
+        },
+        {
+          "label": "1968\nSan Francisco",
+          "year": "1968",
+          "visible": true
+        },
+        {
+          "label": "1969\nBoston",
+          "year": "1969",
+          "visible": true
+        }
+      ],
+      "metrics": {
+        "title": {
+          "size": "80px",
+          "line": "84px",
+          "weight": "600",
+          "spacing": "-1.2px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 1260,
+          "height": 84,
+          "x": 90,
+          "y": 76
+        },
+        "search": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 503.96875,
+          "height": 44,
+          "x": 90,
+          "y": 180
+        },
+        "filter": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgb(29, 29, 31)",
+          "radius": "980px",
+          "width": 66.03125,
+          "height": 44,
+          "x": 601.96875,
+          "y": 180
+        },
+        "nav": {
+          "size": "14px",
+          "line": "18px",
+          "weight": "600",
+          "spacing": "-0.374px",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgb(245, 245, 247)",
+          "radius": "980px",
+          "width": 61.28125,
+          "height": 44,
+          "x": 1139.15625,
+          "y": 230
+        },
+        "year": {
+          "size": "40px",
+          "line": "44px",
+          "weight": "600",
+          "spacing": "normal",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 335.25,
+          "height": 44,
+          "x": 12,
+          "y": 560.25
+        },
+        "place": {
+          "size": "17px",
+          "line": "21px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 335.25,
+          "height": 21,
+          "x": 12,
+          "y": 606.25
+        },
+        "overview": {
+          "size": "17px",
+          "line": "25px",
+          "weight": "400",
+          "spacing": "-0.374px",
+          "color": "rgb(245, 245, 247)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "width": 1440,
+          "height": 1079.75,
+          "x": 0,
+          "y": 280
+        },
+        "gap": "1px"
+      },
+      "photoMetrics": {
+        "w": 239.15625,
+        "h": 239.15625,
+        "round": "0px",
+        "gap": "1px",
+        "left": 0,
+        "right": 1440
+      },
+      "yearTripBack": true,
+      "filter": true
+    }
+  ],
+  "count": 11138,
+  "external": 0,
+  "js": 0
+}
