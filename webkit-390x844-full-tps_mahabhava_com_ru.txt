@@ -1,0 +1,35 @@
+https://mahabhava.com/ru · webkit 390x844 сеть без ограничений
+{"первый экран в странице":222,"меню в странице":222,"меню видно":349,"приложение встало":690,"живая страница":2309,"есть что прокручивать":2309,"первый экран убран":2948,"nav":{"ttfb":135,"dcl":679,"load":692},"прокрутка работает":2318,"загрузок страницы":2,"с начала, мс":5343}
+запросов 40, всего 7.29 МБ
+   168 →    217 мс      3 КБ script /assets/menu.client-SWO-JQ3D.js
+   169 →    375 мс     82 КБ script /assets/index-DQnFkb-6.js
+   170 →    221 мс      6 КБ stylesheet /assets/menu-97_0AbIW.css
+   170 →    228 мс     21 КБ script /assets/styles-tddEOOsx.js
+   170 →    232 мс      7 КБ stylesheet /assets/styles-CyiNjzpE.css
+   170 →    369 мс     59 КБ script /assets/react-vendor-CCZBWZg_.js
+   170 →    386 мс     77 КБ script /assets/pdf-BDmQw7AY.js
+   172 →    371 мс      2 КБ stylesheet /assets/standard-Cb_31GKk.css
+   172 →    386 мс     33 КБ stylesheet /assets/ContentDetailPage-BK1-1p0O.css
+   173 →    422 мс    446 КБ image /media/t1280/chronicle/anudasa-857.webp
+   233 →    390 мс      0 КБ script /assets/voice-DixhVLTJ.js
+   233 →    390 мс      7 КБ script /assets/menu-BZmgwGWZ.js
+   233 →    391 мс    151 КБ script /assets/ContentDetailPage-BFqAIQol.js
+   234 →    393 мс      6 КБ script /assets/Skt-CAZ4eDFm.js
+   679 →   2050 мс     72 КБ fetch /api/content/detail?slug=mahabhava
+  2086 →   2772 мс    181 КБ image /media/t640/chronicle/anudasa-857.jpg
+  2214 →   2794 мс     91 КБ font /assets/GentiumBookPlus-Italic.sub-BdcGvksp.woff2
+  2325 →   2778 мс     12 КБ image /who/s/baladeva.webp
+  2325 →   2778 мс     13 КБ image /who/s/svarupa.webp
+  2325 →   2778 мс     13 КБ image /who/s/madhavendra.webp
+  2325 →   2781 мс     13 КБ image /who/s/jahnava.webp
+  2325 →   2781 мс     11 КБ image /who/s/ramananda.webp
+  2325 →   2786 мс     13 КБ image /who/s/yamuna.webp
+  2326 →   2800 мс     80 КБ image /media/t640/guests/anudasa-560-poster.jpg
+  2326 →   2801 мс     11 КБ image /who/s/sacinandana.webp
+  2326 →   2801 мс     68 КБ image /media/t640/guests/anudasa-984-poster.jpg
+  2326 →   2803 мс      9 КБ image /who/s/bhakti-tirtha.webp
+  2326 →   2806 мс     13 КБ image /who/s/raghunatha-dasa.webp
+  2327 →   2802 мс    178 КБ image /media/t640/guests/anudasa-926-poster.jpg
+  2440 →   2805 мс    356 КБ image /assets/flora-Sb_-_6NB.webp
+  3372 →   3482 мс    505 КБ fetch /assets/creeper-B4M0uv0m.webp
+  4733 →   5023 мс   4463 КБ fetch /assets/creeper-B_dG9sHM.mp4
