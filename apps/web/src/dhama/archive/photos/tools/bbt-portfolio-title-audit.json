@@ -1,0 +1,1104 @@
+{
+  "schema": 1,
+  "scope": "Public BBT text metadata only; no image bytes, no visual identification, no rights. Title field is NOT formal caption. No production data.",
+  "basis": "d96884ec4f4b7a901c8bc39a53abe4ea78c7f3b8",
+  "index": {
+    "imageFolio": {
+      "source": "https://krishna.com/photos/",
+      "declared": 511,
+      "accepted": 379,
+      "outsidePublished": 120,
+      "hold": 12
+    },
+    "portfolio": {
+      "source": "https://images.bbtmedia.com/images?qt-galleries=1",
+      "pages": 26,
+      "nodes": 2567,
+      "exactCtNodeLabels": 2298,
+      "exactCtCodes": 2272,
+      "publishedCodes": 1477,
+      "publishedNodes": 1491,
+      "publishedCodeVariants": 14,
+      "uncoveredPublishedCodes": 1363
+    },
+    "taxonomy2017": {
+      "source": "https://images.bbtmedia.com/taxonomy/term/5925",
+      "declared": 132,
+      "newActiveChecked": 45,
+      "formalCaptions": 0,
+      "titleCandidates": 35,
+      "holds": 10
+    },
+    "taxonomyOld": {
+      "source": "https://images.bbtmedia.com/taxonomy/term/1298",
+      "declared": 85,
+      "additionalCardsChecked": 13,
+      "formalCaptions": 0,
+      "titleCandidates": 0
+    }
+  },
+  "holdsPrevious": {
+    "notResolved": true,
+    "alternatePortfolio": [
+      {
+        "id": "ct13-196",
+        "node": 29521,
+        "result": "Exact filename but no title or caption; existing conflict unchanged"
+      },
+      {
+        "id": "ct14-050",
+        "node": 29487,
+        "result": "Previously held identity conflict; no repeated card request"
+      },
+      {
+        "id": "ct18-112",
+        "node": 29723,
+        "result": "Exact filename but no title or caption; existing conflict unchanged"
+      }
+    ],
+    "otherNine": "No exact node label in the full Prabhupada Catalog index; absence is not proof of absence elsewhere."
+  },
+  "rows": [
+    {
+      "id": "ct32-213",
+      "node": 31168,
+      "source": "https://images.bbtmedia.com/node/31168",
+      "file": "x192/SP-CT032/213",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 150,
+        "year": "1976",
+        "place": "New Vrindaban"
+      },
+      "activity": "Bhāgavata-dharma discourses",
+      "activityRu": "Беседы о бхагавата-дхарме",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct37-104",
+      "node": 29062,
+      "source": "https://images.bbtmedia.com/node/29062",
+      "file": "x007/SP-CT037/104",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1974",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 173,
+        "year": "1974",
+        "place": "Germany"
+      },
+      "activity": "Playing mṛdaṅga in a German recording studio",
+      "activityRu": "Играет на мриданге в немецкой студии звукозаписи",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct22-118",
+      "node": 29708,
+      "source": "https://images.bbtmedia.com/node/29708",
+      "file": "x078/SP-CT022/118",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 91,
+        "year": "1976",
+        "place": "Detroit"
+      },
+      "activity": "Speaking in the garden at ISKCON Detroit",
+      "activityRu": "Беседует в саду центра ИСККОН в Детройте",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct42-084",
+      "node": 11345,
+      "source": "https://images.bbtmedia.com/node/11345",
+      "file": "0232/SP-CT042/084",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 188,
+        "year": "",
+        "place": "Bombay"
+      },
+      "activity": "With Giriraja and Bhagavan",
+      "activityRu": "Вместе с Гирираджем и Бхагаваном",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [
+        "Giriraja",
+        "Bhagavan"
+      ],
+      "doNotAutoLink": true,
+      "registryCandidates": [
+        {
+          "name": "Girirāja",
+          "id": "sp-3f40ba96bcaf0f807b2322d8",
+          "source": "https://sp.krishna.com/disciples_g",
+          "status": "pending-source-kind-acceptance"
+        },
+        {
+          "name": "Bhagavān",
+          "id": "sp-629e2168356c8a2b3e92b9c8",
+          "source": "https://vedabase.io/en/library/transcripts/690604in-new-vrindavan/",
+          "status": "pending-source-kind-acceptance"
+        }
+      ]
+    },
+    {
+      "id": "ct32-179",
+      "node": 31161,
+      "source": "https://images.bbtmedia.com/node/31161",
+      "file": "x191/SP-CT032/179",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 150,
+        "year": "1976",
+        "place": "New Vrindaban"
+      },
+      "activity": "Bhāgavata-dharma discourses",
+      "activityRu": "Беседы о бхагавата-дхарме",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct24-131",
+      "node": 29778,
+      "source": "https://images.bbtmedia.com/node/29778",
+      "file": "x085/SP-CT024/131",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 97,
+        "year": "1976",
+        "place": "R-Damodar bus"
+      },
+      "activity": "Taking prasāda on a Rādhā-Dāmodara bus",
+      "activityRu": "Принимает прасад в автобусе Радха-Дамодары",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct32-197",
+      "node": 31162,
+      "source": "https://images.bbtmedia.com/node/31162",
+      "file": "x191/SP-CT032/197",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 150,
+        "year": "1976",
+        "place": "New Vrindaban"
+      },
+      "activity": "Bhāgavata-dharma discourses",
+      "activityRu": "Беседы о бхагавата-дхарме",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct25-133",
+      "node": 29857,
+      "source": "https://images.bbtmedia.com/node/29857",
+      "file": "x091/SP-CT025/133",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1975",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 108,
+        "year": "1975",
+        "place": "Nairobi"
+      },
+      "activity": "On a bus at Nairobi airport",
+      "activityRu": "В автобусе аэропорта Найроби",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-137",
+      "node": 31062,
+      "source": "https://images.bbtmedia.com/node/31062",
+      "file": "x183/SP-CT043/137",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 197,
+        "year": "1972",
+        "place": "Bombay"
+      },
+      "activity": "Receiving a massage on a rooftop in Bombay",
+      "activityRu": "Принимает массаж на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct06-195",
+      "node": 29368,
+      "source": "https://images.bbtmedia.com/node/29368",
+      "file": "x052/SP-CT006/195",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 14,
+        "year": "1974",
+        "place": "Paris"
+      },
+      "activity": "Morning walk with Satsvarupa dasa Goswami",
+      "activityRu": "Утренняя прогулка с Сатсварупой дасом Госвами",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [
+        "Satsvarupa dasa Goswami"
+      ],
+      "doNotAutoLink": true,
+      "registryCandidates": [
+        {
+          "name": "Satsvarūpa dāsa Gosvāmī",
+          "id": "sp-cea25e9e995db02209c9c569",
+          "source": "https://vedabase.io/en/library/transcripts/720527inla/",
+          "status": "pending-source-kind-acceptance"
+        }
+      ]
+    },
+    {
+      "id": "ct38-112",
+      "node": 29989,
+      "source": "https://images.bbtmedia.com/node/29989",
+      "file": "x101/SP-CT038/112",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 179,
+        "year": "1976",
+        "place": "Washington, D.C."
+      },
+      "activity": "Meeting a chemist from Toronto in Washington, D.C.",
+      "activityRu": "Встреча с химиком из Торонто в Вашингтоне",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-179",
+      "node": 31076,
+      "source": "https://images.bbtmedia.com/node/31076",
+      "file": "x185/SP-CT043/179",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct33-086",
+      "node": 31223,
+      "source": "https://images.bbtmedia.com/node/31223",
+      "file": "x196/SP-CT033/86",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 152,
+        "year": "1974",
+        "place": "New Vrindaban"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "in-flight title vs journal New Vrindaban; actual location not established",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct09-201",
+      "node": 29401,
+      "source": "https://images.bbtmedia.com/node/29401",
+      "file": "x055/SP-CT009/201",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 25,
+        "year": "1974",
+        "place": "New York"
+      },
+      "activity": "Watching a play from a rocking chair in New York",
+      "activityRu": "Смотрит спектакль, сидя в кресле-качалке, Нью-Йорк",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-182",
+      "node": 31077,
+      "source": "https://images.bbtmedia.com/node/31077",
+      "file": "x185/SP-CT043/182",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-183",
+      "node": 31078,
+      "source": "https://images.bbtmedia.com/node/31078",
+      "file": "x185/SP-CT043/183",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct33-089",
+      "node": 31224,
+      "source": "https://images.bbtmedia.com/node/31224",
+      "file": "x196/SP-CT033/89",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 152,
+        "year": "1974",
+        "place": "New Vrindaban"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "in-flight title vs journal New Vrindaban; actual location not established",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct11-020",
+      "node": 29392,
+      "source": "https://images.bbtmedia.com/node/29392",
+      "file": "x054/SP-CT011/020",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 29,
+        "year": "",
+        "place": "New York"
+      },
+      "activity": "Jahnava shows a drawing to Śrīla Prabhupāda in his room",
+      "activityRu": "Джахнава показывает рисунок Шриле Прабхупаде в его комнате",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [
+        "Jahnava"
+      ],
+      "doNotAutoLink": true,
+      "registryCandidates": [
+        {
+          "name": "Jāhnavā Devi Dasi",
+          "id": "sp-64d77ccd936de612df185d86",
+          "source": "https://vedabase.io/en/library/letters/letter-to-jahnava/",
+          "context": [
+            "https://images.bbtmedia.com/node/11603",
+            "https://satsvarupadasagoswami.com/sdgbook/free-write-journal-192/"
+          ],
+          "status": "pending-source-kind-acceptance"
+        }
+      ]
+    },
+    {
+      "id": "ct43-187",
+      "node": 31079,
+      "source": "https://images.bbtmedia.com/node/31079",
+      "file": "x185/SP-CT043/187",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-192",
+      "node": 31080,
+      "source": "https://images.bbtmedia.com/node/31080",
+      "file": "x185/SP-CT043/192",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct13-162",
+      "node": 29494,
+      "source": "https://images.bbtmedia.com/node/29494",
+      "file": "x062/SP-CT013/162",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 45,
+        "year": "1976",
+        "place": "Gita Nagari"
+      },
+      "activity": "Touring Gita Nagari",
+      "activityRu": "Осмотр Гита-Нагари",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-193",
+      "node": 31081,
+      "source": "https://images.bbtmedia.com/node/31081",
+      "file": "x185/SP-CT043/193",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct60-057",
+      "node": 29159,
+      "source": "https://images.bbtmedia.com/node/29159",
+      "file": "x020/SP-CT060/057",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 317,
+        "year": "1975",
+        "place": "Vrndavana"
+      },
+      "activity": "Seated on the vyāsāsana at ISKCON Vṛndāvana",
+      "activityRu": "На вьясасане в центре ИСККОН во Вриндаване",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct13-190",
+      "node": 29518,
+      "source": "https://images.bbtmedia.com/node/29518",
+      "file": "x059/SP-CT013/190",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 46,
+        "year": "1976",
+        "place": "Gita Nagari"
+      },
+      "activity": "Touring the Gita Nagari barn",
+      "activityRu": "Осматривает коровник в Гита-Нагари",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-197",
+      "node": 31082,
+      "source": "https://images.bbtmedia.com/node/31082",
+      "file": "x185/SP-CT043/197",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct22-111",
+      "node": 29542,
+      "source": "https://images.bbtmedia.com/node/29542",
+      "file": "x065/SP-CT022/111",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 91,
+        "year": "1976",
+        "place": "Detroit"
+      },
+      "activity": "Speaking in the garden at ISKCON Detroit",
+      "activityRu": "Беседует в саду центра ИСККОН в Детройте",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-202",
+      "node": 31083,
+      "source": "https://images.bbtmedia.com/node/31083",
+      "file": "x185/SP-CT043/202",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct04-116",
+      "node": 28977,
+      "source": "https://images.bbtmedia.com/node/28977",
+      "file": "x042/SP-CT004/116",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 8,
+        "year": "",
+        "place": "Paris"
+      },
+      "activity": "Seated on the vyāsāsana at ISKCON Paris",
+      "activityRu": "На вьясасане в центре ИСККОН в Париже",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct41-133",
+      "node": 29207,
+      "source": "https://images.bbtmedia.com/node/29207",
+      "file": "x040/SP-CT041/133",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1975",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 187,
+        "year": "1975",
+        "place": "Bombay"
+      },
+      "activity": "Morning walk on Juhu Beach",
+      "activityRu": "Утренняя прогулка по пляжу Джуху",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct20-001",
+      "node": 29559,
+      "source": "https://images.bbtmedia.com/node/29559",
+      "file": "x067/SP-CT020/001",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1974",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 75,
+        "year": "",
+        "place": "Chicago"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "source title San Francisco vs journal Chicago",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-194",
+      "node": 31100,
+      "source": "https://images.bbtmedia.com/node/31100",
+      "file": "x186/SP-CT043/194",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct10-088",
+      "node": 28984,
+      "source": "https://images.bbtmedia.com/node/28984",
+      "file": "x042/SP-CT010/88",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 27,
+        "year": "1973",
+        "place": "New York"
+      },
+      "activity": "Seated on the vyāsāsana at ISKCON New York",
+      "activityRu": "На вьясасане в центре ИСККОН в Нью-Йорке",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct20-118",
+      "node": 29604,
+      "source": "https://images.bbtmedia.com/node/29604",
+      "file": "x070/SP-CT020/118",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1972",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 78,
+        "year": "1975",
+        "place": "Denver"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "source title Melbourne 1972 vs journal Denver 1975",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct43-195",
+      "node": 31101,
+      "source": "https://images.bbtmedia.com/node/31101",
+      "file": "x186/SP-CT043/195",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 198,
+        "year": "1974",
+        "place": "Bombay"
+      },
+      "activity": "Rooftop darśana in Bombay",
+      "activityRu": "Даршан на крыше в Бомбее",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct15-065",
+      "node": 29239,
+      "source": "https://images.bbtmedia.com/node/29239",
+      "file": "x003/SP-CT015/065",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 50,
+        "year": "1971",
+        "place": "New York"
+      },
+      "activity": "Being interviewed",
+      "activityRu": "Даёт интервью",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct20-140",
+      "node": 29574,
+      "source": "https://images.bbtmedia.com/node/29574",
+      "file": "x068/SP-CT020/140",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1972",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 78,
+        "year": "1975",
+        "place": "Denver"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "source title Melbourne vs journal Denver; Year 1972 in legal metadata",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct32-085",
+      "node": 31152,
+      "source": "https://images.bbtmedia.com/node/31152",
+      "file": "x190/SP-CT032/85",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 147,
+        "year": "1974",
+        "place": "New Vrindaban"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "legal Year 1976 vs journal 1974; not capture proof",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct13-193",
+      "node": 29013,
+      "source": "https://images.bbtmedia.com/node/29013",
+      "file": "SP-CT013/193",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 46,
+        "year": "1976",
+        "place": "Gita Nagari"
+      },
+      "activity": "Touring the Gita Nagari farm",
+      "activityRu": "Осматривает ферму Гита-Нагари",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct20-144",
+      "node": 29576,
+      "source": "https://images.bbtmedia.com/node/29576",
+      "file": "x068/SP-CT020/144",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1972",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 78,
+        "year": "1975",
+        "place": "Denver"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "source title Melbourne vs journal Denver; Year 1972 in legal metadata",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct34-211",
+      "node": 31130,
+      "source": "https://images.bbtmedia.com/node/31130",
+      "file": "x189/SP-CT034/211",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 159,
+        "year": "1976",
+        "place": "New Vrindaban"
+      },
+      "activity": "Seated on an outdoor vyāsāsana at New Vrindaban",
+      "activityRu": "На вьясасане под открытым небом в Нью-Вриндаване",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct16-202",
+      "node": 29019,
+      "source": "https://images.bbtmedia.com/node/29019",
+      "file": "SP-CT016/202",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 56,
+        "year": "1973",
+        "place": "New York"
+      },
+      "activity": "Sitting in a rocking chair in New York",
+      "activityRu": "Сидит в кресле-качалке в Нью-Йорке",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct20-148",
+      "node": 29577,
+      "source": "https://images.bbtmedia.com/node/29577",
+      "file": "x068/SP-CT020/148",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1972",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 78,
+        "year": "1975",
+        "place": "Denver"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "source title Melbourne vs journal Denver; Year 1972 in legal metadata",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct32-205",
+      "node": 31167,
+      "source": "https://images.bbtmedia.com/node/31167",
+      "file": "x192/SP-CT032/205",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1976",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 150,
+        "year": "1976",
+        "place": "New Vrindaban"
+      },
+      "activity": "Bhāgavata-dharma discourses",
+      "activityRu": "Беседы о бхагавата-дхарме",
+      "status": "candidate-title",
+      "reason": null,
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct20-128",
+      "node": 29571,
+      "source": "https://images.bbtmedia.com/node/29571",
+      "file": "x068/SP-CT020/128",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": "1972",
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 78,
+        "year": "1975",
+        "place": "Denver"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "source title Melbourne vs journal Denver; Year 1972 in legal metadata",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    },
+    {
+      "id": "ct33-075",
+      "node": 31221,
+      "source": "https://images.bbtmedia.com/node/31221",
+      "file": "x196/SP-CT033/75",
+      "sourceKind": "portfolio-title-not-caption",
+      "captionTableEmpty": true,
+      "yearField": null,
+      "yearScope": "legal-metadata-not-capture-date",
+      "journal": {
+        "row": 152,
+        "year": "1974",
+        "place": "New Vrindaban"
+      },
+      "activity": null,
+      "activityRu": null,
+      "status": "hold",
+      "reason": "in-flight title vs journal New Vrindaban; actual location not established",
+      "picturedNames": [],
+      "doNotAutoLink": true
+    }
+  ],
+  "oldKeywordNoText": [
+    {
+      "node": 11350,
+      "filename": "0232/SP-CT042/100"
+    },
+    {
+      "node": 11351,
+      "filename": "0232/SP-CT042/189"
+    },
+    {
+      "node": 11352,
+      "filename": "0232/SP-CT043/063"
+    },
+    {
+      "node": 11353,
+      "filename": "0232/SP-CT043/066"
+    },
+    {
+      "node": 11354,
+      "filename": "0232/SP-CT043/067"
+    },
+    {
+      "node": 11355,
+      "filename": "0232/SP-CT043/071"
+    },
+    {
+      "node": 11356,
+      "filename": "0232/SP-CT043/073"
+    },
+    {
+      "node": 11124,
+      "filename": "0180/SP-CT049/064"
+    },
+    {
+      "node": 11343,
+      "filename": "0231/SP-CT043/154"
+    },
+    {
+      "node": 11344,
+      "filename": "0232/SP-CT042/083"
+    },
+    {
+      "node": 11346,
+      "filename": "0232/SP-CT042/086"
+    },
+    {
+      "node": 11348,
+      "filename": "0232/SP-CT042/092"
+    },
+    {
+      "node": 11349,
+      "filename": "0232/SP-CT042/098"
+    }
+  ],
+  "acceptance": "35 descriptive title candidates only, not 35 accepted captions. No new formal captions. Existing captions.json remains 379; no media or rights. Stable ID candidates pending Claude's source-kind acceptance."
+}
