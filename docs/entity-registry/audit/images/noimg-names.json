@@ -728,13 +728,6 @@
 "dataset": "Гуру ИСККОН (GBC)"
 },
 {
-"id": "bihari-das-babaji",
-"en": "Bihari Das Babaji",
-"iast": null,
-"ru": "Бихари дас Бабаджи Махарадж",
-"dataset": "Махабхава Дхама"
-},
-{
 "id": "bilvamangala",
 "en": "Bilvamangala Thakura",
 "iast": "Bilvamaṅgala Ṭhākura",
@@ -3024,13 +3017,6 @@
 "dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
 },
 {
-"id": "narayan-bhattacharya-das-babaji",
-"en": "Narayan Bhattacharya Das Babaji",
-"iast": null,
-"ru": "Нараян Бхаттачарья дас Бабаджи",
-"dataset": "Махабхава Дхама"
-},
-{
 "id": "narayana",
 "en": "Narayana",
 "iast": "Nārāyaṇa",
@@ -3155,13 +3141,6 @@
 "iast": "Nṛsiṁhānanda Tīrtha",
 "ru": "Нрисимхананда Тиртха",
 "dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
-},
-{
-"id": "om-tat-sat-das",
-"en": "Om Tat Sat Das",
-"iast": null,
-"ru": "Ом Тат Сат дас",
-"dataset": "Махабхава Дхама"
 },
 {
 "id": "padmanabha-tirtha",
@@ -4354,13 +4333,6 @@
 "dataset": "Ядро"
 },
 {
-"id": "subhadra-devi-dasi-radhakunda",
-"en": "Subhadra Devi Dasi",
-"iast": null,
-"ru": "Субхадра Деви Даси",
-"dataset": "Махабхава Дхама"
-},
-{
 "id": "subhaga-swami",
 "en": "Subhaga Swami Maharaja",
 "iast": "Subhaga Svāmī Mahārāja",
@@ -4585,13 +4557,6 @@
 "dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
 },
 {
-"id": "tarun-krishna-das-babaji",
-"en": "Tarun Krishna Das Babaji",
-"iast": null,
-"ru": "Тарун Кришна дас Бабаджи",
-"dataset": "Махабхава Дхама"
-},
-{
 "id": "tinkadi-goswami",
 "en": "Tinkadi Goswami",
 "iast": null,
@@ -4744,13 +4709,6 @@
 "iast": "Vaṁśīdāsa Bābājī",
 "ru": "Вамшидас Бабаджи",
 "dataset": "Гаудия-вайшнавы"
-},
-{
-"id": "van-bihari-das-babaji",
-"en": "Van Bihari Das Babaji",
-"iast": null,
-"ru": "Ван Бихари дас Бабаджи Махарадж",
-"dataset": "Махабхава Дхама"
 },
 {
 "id": "vanamala-pandit",

@@ -16,7 +16,7 @@
 .sp-hold { padding: var(--gap) var(--side); }
 .b-sp-bench blockquote { margin: 0; }
 .b-sp-bench blockquote > p { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); max-width: 22em; text-wrap: balance; }
-.sp-none { margin-top: var(--sp-10); font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); }
+.sp-none { margin-top: var(--sp-10); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); }
 @media (min-width: 735px) { .b-sp-bench { text-align: center; } .b-sp-bench blockquote > p { margin-inline: auto; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .b-sp-bench { view-timeline: --bench; height: 190svh; }
@@ -28,21 +28,8 @@
 @keyframes sp-lit { from { opacity: .16; } }
 
 /* ── двенадцать лет спустя ── */
-.sp-ledger { padding: var(--pad) var(--side) var(--gap); max-width: calc(1180px + 2 * var(--side)); margin-inline: auto; }
-.sp-ledger dl { margin-top: var(--sp-6); }
-.sp-ledger dl > div { padding: var(--sp-6) 0 var(--sp-6); border-top: .5px solid var(--line); }
-/* число здесь картина: оно занимает строку целиком, чем оно длиннее, тем мельче знак */
-.sp-ledger dt { font-family: var(--display); font-weight: 600; font-size: min(calc(132vw / var(--n)), var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: -.03em; }
-.sp-ledger dd { margin: var(--sp-3) 0 0; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
 @media (min-width: 735px) {
-  .sp-ledger .head { text-align: center; }
-  .sp-ledger dl > div { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: clamp(var(--sp-8), 4vw, var(--sp-16)); padding: var(--sp-8) 0; }
-  .sp-ledger dt { font-size: min(calc(76vw / var(--n)), var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); } .sp-ledger dd { margin: 0; }
 }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  .sp-ledger dt { animation: sp-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; transform-origin: 0 60%; }
-} }
-@keyframes sp-grow { from { opacity: .14; transform: scale(.62); } }
 
 /* ── до корабля: счёт возрастом ── */
 .b-sp-ages { padding-bottom: var(--gap); }
@@ -51,10 +38,10 @@
 .sp-road li:first-child { border-top: 0; }
 .sp-age b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; }
 .sp-age span { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
-.sp-road h3 { font-family: var(--text); font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); padding-top: var(--sp-3); text-wrap: balance; }
+.sp-road h3 { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); padding-top: var(--sp-3); text-wrap: balance; }
 .sp-road div > p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); text-wrap: pretty; }
 @media (max-width: 734px) { .sp-road li { grid-template-columns: 92px minmax(0, 1fr); } }
-@media (min-width: 735px) { .sp-road li { grid-template-columns: 240px minmax(0, 1fr); padding: var(--sp-8) 0; } .sp-age { text-align: right; padding-right: var(--sp-8); } .sp-road div > p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); } }
+@media (min-width: 735px) { .sp-road li { grid-template-columns: 240px minmax(0, 1fr); padding: var(--sp-8) 0; } .sp-age { text-align: right; padding-right: var(--sp-8); } .sp-road div > p { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .sp-age b { animation: sp-lit linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
 } }
@@ -85,7 +72,7 @@ dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-rat
 .b-sp-letter { padding: var(--pad) var(--side) var(--gap); overflow: clip; }
 .sp-sheet { background: var(--plate); border-radius: var(--r); padding: var(--sp-8) var(--sp-6) var(--sp-8); max-width: 860px; margin-inline: auto; }
 .sp-sheet .verse p { text-wrap: pretty; }
-.sp-after { max-width: 860px; margin: var(--sp-6) auto 0; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); text-wrap: balance; }
+.sp-after { max-width: 860px; margin: var(--sp-6) auto 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: balance; }
 @media (min-width: 735px) { .sp-sheet { padding: var(--sp-16) clamp(var(--sp-12), 8vw, var(--sp-28)); } .sp-after { text-align: center; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .sp-sheet { animation: sp-near linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; transform-origin: 50% 0; } } }
 @keyframes sp-near { from { transform: perspective(1400px) rotateX(16deg) scale(.9); opacity: .4; } }
@@ -100,10 +87,10 @@ dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-rat
 .sp-aims > li:first-child { border-top: 0; padding-top: 0; }
 .sp-aims > li:last-child { padding-bottom: 0; }
 .sp-n { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); color: var(--gold); }
-.sp-aim { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); margin-top: var(--sp-kicker); text-wrap: pretty; max-width: 34em; }
+.sp-aim { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); margin-top: var(--sp-kicker); text-wrap: pretty; max-width: 34em; }
 .sp-aims .by { text-align: left; }   /* источник: под текстом целей, на его оси, с шагом --sp-source (вид строки дан в landing.css) */
 .sp-aims ul { margin-top: var(--sp-quote); display: grid; gap: var(--sp-row); }
-.sp-aims ul i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
+.sp-aims ul i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 .sp-aims ul span { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; margin-top: 2px; }
 @media (min-width: 735px) {
   .sp-aims > li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(var(--sp-8), 5vw, var(--sp-16)); padding: var(--sp-12) 0; }
@@ -168,12 +155,12 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 /* ── книги ── */
 .sp-night { padding: var(--pad) var(--side); }
 /* час здесь картина во всю ширину, как время на странице Праудха Майи */
-.sp-hour { font-family: var(--display); font-weight: 600; font-size: var(--t-poster); line-height: var(--l-poster); letter-spacing: var(--k-poster); font-variant-numeric: tabular-nums; margin-left: -.04em; }
+.sp-hour { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); font-variant-numeric: tabular-nums; }
 .sp-night .verse { margin-top: var(--sp-quote); }
 .sp-night .verse p, .sp-law .verse p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
 .sp-shelf { padding: 0 var(--side) !important; max-width: calc(980px + 2 * var(--side)); margin: var(--sp-3) auto 0; }
 .sp-shelf li { display: grid; gap: 2px; padding: var(--sp-row) 0; border-top: .5px solid var(--line); }
-.sp-shelf i { font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); font-variant-numeric: tabular-nums; }
+.sp-shelf i { font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); font-variant-numeric: tabular-nums; }
 .sp-shelf b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
 .b-sp-books { padding-bottom: var(--gap); overflow: clip; }
 @media (min-width: 735px) { .sp-night { text-align: center; } .sp-night .verse p { margin-inline: auto; } .sp-shelf li { grid-template-columns: 180px 1fr; align-items: baseline; } }
@@ -215,81 +202,18 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 /* ── вопрос и ответ ── */
 .sp-talk { padding: var(--pad) var(--side) var(--gap); max-width: calc(1180px + 2 * var(--side)); margin-inline: auto; }
 .sp-talk blockquote { margin: 0; }
-.sp-ask { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
+.sp-ask { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
 .sp-ask small { display: block; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); margin-bottom: var(--sp-2); }
 /* ответ здесь слоган его собственными словами */
 .sp-big { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); margin-top: var(--sp-8); text-wrap: balance; }
 .sp-rest { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: var(--sp-6); max-width: 20em; text-wrap: balance; }
+@keyframes sp-grow { from { opacity: .14; transform: scale(.62); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .sp-big { animation: sp-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 46%; transform-origin: 0 50%; } } }
 
 /* ── ученики ── */
 .sp-jewel { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); text-wrap: balance; margin-bottom: var(--sp-10); }
 .b-sp-next { padding-bottom: var(--gap); } .b-sp-next .sp-flow { padding-top: 0; } .sp-flow .rise { margin-top: var(--sp-6); }
 .b-sp-next .verse p { text-wrap: pretty; }
-
-/* ── вся жизнь по дням ── */
-.lf { --lf-bg: var(--s-1, #000); padding: var(--sp-1) var(--side) var(--gap); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
-.lf-ask { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: var(--sp-3); height: 48px; padding: 0 var(--sp-4); border-radius: 24px; background: var(--plate); }
-.lf-ask svg { width: 20px; color: var(--ink-2); }
-.lf-ask input { appearance: none; -webkit-appearance: none; border: 0; background: none; color: inherit; width: 100%; height: 48px; outline: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
-.lf-ask input::placeholder { color: var(--ink-2); } .lf-ask input::-webkit-search-cancel-button { display: none; }
-.lf-ask:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
-.lf-ask button { font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); min-height: 44px; }
-.lf-wave { position: relative; height: 132px; margin-top: var(--sp-8); }
-.lf-wave svg { width: 100%; height: 100%; display: block; overflow: visible; fill: var(--ink-2); }
-.lf-wave rect { transition: fill .2s; opacity: .7; } .lf-wave rect.on { fill: var(--gold); opacity: 1; }
-.lf-wave input { position: absolute; inset: -8px 0; width: 100%; height: calc(100% + 16px); margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
-.lf-wave:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
-.lf-marks { position: relative; height: 26px; margin-top: var(--sp-2); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.lf-marks span { position: absolute; transform: translateX(-50%); } .lf-marks span:first-child { transform: none; margin-left: calc(-1 * var(--sp-1)); } .lf-marks span:last-child { transform: translateX(-100%); margin-left: var(--sp-1); }
-.lf-year { min-height: 60svh; }
-.lf-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin-top: var(--sp-5); }
-.lf-head h3 { text-align: center; font-family: var(--display); font-weight: 600; font-size: min(24vw, var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; }   /* год здесь картина */
-.lf-head button { width: 44px; height: 44px; border-radius: 50%; background: var(--plate); display: grid; place-items: center; } .lf-head button:disabled { opacity: .3; }
-.lf-head svg { width: 20px; }
-.lf-sum { text-align: center; font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-top: var(--sp-2); text-wrap: balance; }
-.lf-main { margin-top: var(--sp-6); }
-.lf-main li { padding: var(--sp-row) 0; border-top: .5px solid var(--line); }
-.lf-main i, .lf-all i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); }
-.lf-main span { display: block; margin-top: var(--sp-1); font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
-.lf-months { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin: calc(-1 * var(--sp-5)) calc(-1 * var(--side)) 0; padding: var(--sp-16) var(--side) var(--sp-3); position: sticky; top: 0; z-index: 2; background: linear-gradient(var(--lf-bg) 92%, transparent); }
-.lf-months::-webkit-scrollbar { display: none; }
-.lf-months button { flex: none; min-height: 44px; padding: 0 var(--sp-4); border-radius: 22px; background: var(--s-2, rgb(38, 38, 40)); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); white-space: nowrap; }
-.lf-months button[aria-current] { background: var(--ink); color: var(--s-1, #000); }
-.lf-days { margin-top: var(--sp-2); } .lf-days > li:first-child { border-top: 0; }
-.lf-sum + .lf-list .lf-days { margin-top: var(--sp-6); } .lf-main li:last-child { border-bottom: .5px solid var(--line); }
-.lf-days > li { padding: var(--sp-4) 0 var(--sp-5); border-top: .5px solid var(--line); }
-.lf-days > li.hit { animation: lf-hit 2.4s var(--curve) both; }
-@keyframes lf-hit { 0%, 40% { background: rgba(244, 214, 122, .16); box-shadow: 0 0 0 12px rgba(244, 214, 122, .16); } }
-.lf-days time { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
-.lf-days time small, .lf-days p small { display: block; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
-.lf-days p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); text-wrap: pretty; }
-.lf-days .big1 { font-weight: 600; }
-.lf-days .lf-rec { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
-.lf-next { margin-top: var(--sp-6); } .lf-next .pill, .lf-hits .pill, .lf-all summary .pill { background: var(--plate); }
-.lf-hits { margin-top: var(--sp-6); } .lf-hits[hidden] { display: none; }
-.lf-hits > p { font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-bottom: var(--sp-2); }
-.lf-hits li button { display: block; width: 100%; text-align: left; padding: var(--sp-4) 0; border-top: .5px solid var(--line); }
-.lf-hits i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); }
-.lf-hits span { display: block; margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
-.lf-hits .more { margin-top: var(--sp-5); }
-.lf.asking .lf-pick, .lf.asking .lf-all { display: none; }
-.lf-all { margin-top: var(--sp-12); } .lf-all summary { list-style: none; cursor: pointer; width: max-content; max-width: 100%; margin-inline: auto; } .lf-all summary::-webkit-details-marker { display: none; }
-.lf-all section { padding-top: var(--sp-6); } .lf-all h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-variant-numeric: tabular-nums; }
-.lf-all li { padding: var(--sp-3) 0; border-bottom: .5px solid var(--line); } .lf-all li i:empty { display: none; }
-.lf-all li > span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
-@media (min-width: 735px) {
-  .lf-wave { height: 200px; }
-  .lf-main li { display: grid; grid-template-columns: 180px 1fr; column-gap: var(--sp-5); align-items: baseline; padding: var(--sp-row) 0; } .lf-main span { margin: 0; }
-  .lf-days > li { display: grid; grid-template-columns: 180px 1fr; column-gap: var(--sp-5); } .lf-days p:first-child { margin-top: 0; }
-  .lf-all section { display: grid; grid-template-columns: 180px 1fr; } .lf-all section { border-top: .5px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-5); } .lf-all li:last-child { border: 0; }
-  .lf-next { text-align: center; }
-}
-/* MacBook: «Весь год» и двенадцать месяцев стоят одной строкой; на iPad и iPhone та же строка листается вбок. */
-@media (min-width: 1069px) {
-  .lf-months { gap: var(--sp-1); margin-inline: 0; padding-inline: 0; overflow: visible; justify-content: center; }
-  .lf-months button { padding: 0 var(--sp-2); }
-}
 
 /* Вход в фотоархив: три снимка в ряд, на iPhone один под другим; подпись под снимком, ниже вход на страницу архива. */
 .sp-door .sp-sum { margin-top: var(--sp-para); font-family: var(--text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
@@ -301,71 +225,27 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 @media (min-width: 735px) { .sp-door ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); } .sp-door .head { text-align: left; } }
 @media (min-width: 1069px) { .sp-door { max-width: 980px; margin-inline: auto; padding-inline: 0; } }
 
-/* Фототека: естественный формат, подпись под снимком, отдельный просмотр. */
-.sp-photos { width:min(980px,87.5%);margin:var(--section) auto 0;scroll-margin-top:90px;text-align:center }
-.sp-photos [hidden] { display:none }
-.sp-photos .sp-enter,.sp-photos .sp-controls { margin-block:var(--sp-8) }
-.sp-controls,.sp-photos .sp-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4) }
-.sp-controls :is(input,select) { min-width:0;min-height:48px;border:none;border-radius:var(--radius-s);background:var(--plate);color:var(--ink);padding-inline:var(--sp-4);font:inherit }
-.sp-photos .sp-grid { margin-block:var(--sp-8);row-gap:var(--sp-8) }
-.sp-grid button { width:100%;display:block;color:inherit;text-align:start }
-.sp-grid .sp-frame { display:grid;place-items:center;aspect-ratio:4/3 }
-.sp-grid .sp-frame img { height:100%;width:100%;object-fit:contain;min-height:0 }
-.sp-grid .sp-frame { grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) }
-.sp-grid .sp-note { display:block;text-align:start;font-weight:600;font-size:var(--t-note);line-height:var(--l-note);font-family:var(--text);letter-spacing:var(--k-note);margin-top:var(--sp-4);color:var(--ink-2);overflow-wrap:anywhere }
-/* Просмотр снимка: во весь экран, снимок по центру в своём размере, стрелки по краям, закрытие справа сверху, подпись снизу. */
-.sp-view { position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;box-sizing:border-box;background:var(--ground);color:var(--ink);overflow:hidden }
-.sp-view[open] { display:grid;grid-template-rows:minmax(0,1fr) auto }
-.sp-view::backdrop { background:var(--ground) }
-.sp-view .sp-stage { display:grid;place-items:center;min-height:0;padding:var(--sp-16) var(--sp-20) 0 }
-.sp-view .sp-large { display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 68px - 148px);object-fit:contain }
-.sp-view .sp-cap { width:min(816px,100% - 48px);margin-inline:auto;padding:var(--sp-5) 0 calc(var(--sp-6) + env(safe-area-inset-bottom));text-align:center;font-family:var(--text);font-size:var(--t-note);line-height:var(--l-note);letter-spacing:var(--k-note) }
-.sp-view .sp-cap p { margin:0 }
-.sp-view .sp-where { font-weight:600;color:var(--ink) }
-.sp-view .sp-credit,.sp-view .sp-count { color:var(--ink-2) }
-.sp-view .sp-count { font-variant-numeric:tabular-nums }
-.sp-view button { position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--plate);color:var(--ink);cursor:pointer }
-.sp-view .sp-x { top:12px;right:12px }
-.sp-view .sp-pad { top:calc(50% - 74px);transform:translateY(-50%) }
-.sp-view .sp-prev { left:20px }
-.sp-view .sp-next { right:20px }
-.sp-photos label,.sp-photos .sp-catalog a { display:inline-flex;align-items:center;min-height:44px;gap:var(--sp-2);color:var(--ink) }
-.sp-view a { display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none }
-.sp-view a:hover { text-decoration:underline }
-.sp-view button:disabled { opacity:.35 }
-.sp-photos .sp-catalog { grid-column:1/-1;text-align:start }
-.sp-photos .sp-catalog a { text-decoration:underline }
-.sp-photos :focus-visible,.sp-view :focus-visible { outline:2px solid currentColor;outline-offset:3px }
-@media(max-width:1068px){.sp-photos .sp-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }.sp-grid .sp-note { margin-top:var(--sp-3) }}
-@media(max-width:734px){.sp-photos .sp-grid,.sp-controls { grid-template-columns:minmax(0,1fr);gap:var(--sp-3) }.sp-photos .sp-grid{row-gap:var(--sp-8)}.sp-view .sp-stage { padding:var(--sp-16) 0 0 }.sp-view .sp-large { max-height:calc(100dvh - 68px - 216px) }.sp-view .sp-cap { padding-bottom:calc(var(--sp-20) + env(safe-area-inset-bottom)) }.sp-view .sp-pad { top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:none }.sp-view .sp-prev { left:16px }.sp-view .sp-next { right:16px }}
-@media(prefers-reduced-motion:no-preference){.sp-view[open]{animation:sp-appear .3s var(--ease-ios)}@keyframes sp-appear{from{opacity:0}to{opacity:1}}}
 
 /* ── одна левая линия страницы (В67, слово владельца 1 января 2027, «косяк верстки», «кривая верстка») ──
    MacBook: каждый блок стоит в колонке 980 (--col-side: ../landing.css): левая колонка на линии страницы, правая на одной вертикали внутри колонки.
    Список «метка и значение»: метка 200, как у .pl-facts. Заголовок над списком, набранным от левого края, стоит на той же левой линии.
    Фильм, страны и жизнь по дням стоят по середине: всё их содержимое набрано по середине. */
 @media (min-width: 735px) {
-  .sp-ledger .head { text-align: left; }
   .b-sp-ages > .narrow { text-align: left; max-width: none; }
   .b-sp-ages > .narrow .head { margin-inline: 0; }
   .b-sp-ages .sp-go { text-align: left; }
   .sp-road li { grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-6); }
   .sp-age { text-align: left; padding-right: 0; }
-  .lf-main li, .lf-days > li { grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); }
-  .lf-all section { grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); }
 }
 @media (min-width: 1069px) {
   .b-sp-library { padding-inline: var(--col-side); }
-  .sp-ledger, .sp-road, .sp-aims, .b-sp-seven > .wrap, .b-sp-ages > .narrow, .lf { max-width: 980px; padding-inline: 0 !important; }
+  .sp-road, .sp-aims, .b-sp-seven > .wrap, .b-sp-ages > .narrow { max-width: 980px; padding-inline: 0 !important; }
   .b-sp-ages > .narrow { margin-inline: auto; }
   .b-sp-ages > .narrow .head { max-width: 720px; }
   .b-sp-ages .sp-go { padding-inline: var(--col-side); }
   .sp-road div > p { max-width: 720px; }
-  .sp-ledger dl > div { gap: var(--sp-16); }
-  .sp-ledger dt { font-size: min(calc(820px / var(--n)), var(--t-figure)); }
   .sp-aims > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-16); }
   .sp-reel { width: 980px; }
   .sp-sing { grid-template-columns: 458px minmax(0, 1fr); padding-left: var(--col-side); }
   .sp-rec { padding-right: var(--col-side); margin-left: var(--sp-16); }
-  .sp-photos { width: 980px; }
 }

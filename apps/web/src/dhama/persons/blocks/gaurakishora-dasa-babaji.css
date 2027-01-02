@@ -3,7 +3,6 @@
 .ln { --m-strip: rgb(18, 18, 18); } :root:not([data-theme="dark"]) .ln.lit { --m-strip: rgb(255, 255, 255); }
 .ln-strip { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* имя в полосе целиком, в две строки: титул в конце не обрезается */
-@media (max-width: 734px) { .ln .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 [class*="b-gk-"] { --plate: var(--s-2, var(--ground-2)); overflow: clip; }
 .b-gk-river { overflow: visible; }
 [class*="b-gk-"] figure { margin: 0; }
@@ -25,7 +24,7 @@
 .gk-banks { padding-top: 0; } .gk-banks .head { margin-top: var(--sp-10); }
 .gk-banks ol { list-style: none; padding: 0; margin-top: var(--sp-8); display: grid; gap: var(--sp-8); }
 .gk-banks h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--gold); }
-.gk-banks li p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); margin-top: var(--sp-2); text-wrap: pretty; }
+.gk-banks li p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); text-wrap: pretty; }
 @media (min-width: 1069px) { .gk-banks ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-12); margin-top: var(--sp-12); } }
 
 /* ── песня ── */
@@ -53,7 +52,7 @@
 .gk-three { list-style: none; padding: 0; margin: var(--sp-8) 0 var(--sp-10); display: grid; gap: var(--sp-card-gap); }
 .gk-three li { background: var(--plate); border-radius: var(--r); padding: var(--sp-6) var(--sp-6) var(--sp-8); }
 .gk-three h3 { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); margin-bottom: var(--sp-3); }
-.gk-three .verse p { text-wrap: pretty; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.gk-three .verse p { text-wrap: pretty; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .gk-door { margin-top: var(--sp-6); } .gk-door .pill { height: auto; min-height: 44px; padding-block: var(--sp-2); text-wrap: balance; background: var(--plate); max-width: 100%; white-space: normal; }
 @media (min-width: 1069px) { .gk-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-card-gap); margin: var(--sp-14) 0 var(--sp-20); } .gk-three li { min-height: 340px; padding: var(--sp-8); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gk-three li { animation: gk-day linear both; animation-timeline: view(); animation-range: entry 10% cover 34%; } @media (min-width: 1069px) { .gk-three li:nth-child(2) { animation-range: entry 40% cover 42%; } .gk-three li:nth-child(3) { animation-range: entry 70% cover 50%; } } } }
@@ -64,7 +63,7 @@
 .gk-dark picture, .gk-dark img { position: absolute; width: 100%; height: 100%; }
 .gk-dark picture { inset: 0; } .gk-dark img { object-fit: cover; }
 @media (max-width: 734px) { .gk-dark picture { top: 14%; height: 46%; } }
-.gk-two { position: absolute; z-index: 1; left: 0; right: 0; top: 24%; text-align: center; font-family: var(--display); font-weight: 600; font-size: var(--t-poster); line-height: var(--l-poster); letter-spacing: var(--k-poster); color: #f5f5f7; font-variant-numeric: tabular-nums; }
+.gk-two { position: absolute; z-index: 1; left: 0; right: 0; top: 24%; text-align: center; font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); color: #f5f5f7; font-variant-numeric: tabular-nums; }
 .b-gk-river .step-words { color: #f5f5f7; } .b-gk-river .step-words :is(.dim em, .by cite) { color: #f5f5f7; }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .b-gk-river { view-timeline: --night; }
@@ -80,7 +79,7 @@
 .gk-gifts { list-style: none; padding: 0; margin: var(--sp-8) 0 0; }
 .gk-gifts li { padding: var(--sp-6) 0; border-top: .5px solid var(--line); }
 .gk-gifts li:last-child { border-bottom: .5px solid var(--line); }
-.gk-gifts p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); text-wrap: balance; }
+.gk-gifts p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: balance; }
 .gk-gifts b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: var(--sp-2); text-wrap: balance; }
 .gk-gifts i { display: none; }
 @media (min-width: 735px) { .gk-gifts { margin-top: var(--sp-14); } .gk-gifts li { display: grid; grid-template-columns: 1fr clamp(60px, 14vw, 200px) 1fr; gap: var(--sp-8); align-items: center; padding: var(--sp-8) 0; } .gk-gifts i { display: block; height: 2px; background: var(--gold); transform-origin: 0 50%; } .gk-gifts b { margin: 0; } }
@@ -91,7 +90,7 @@
 /* ── дворец и берег ── */
 .gk-hut { display: grid; gap: var(--sp-8); }
 .gk-hut .verse { border-left: 2px solid var(--gold); padding-left: var(--sp-6); }
-.gk-hut .verse p { text-wrap: pretty; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.gk-hut .verse p { text-wrap: pretty; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 @media (min-width: 735px) { .gk-hut { grid-template-columns: 1fr 1fr; gap: clamp(var(--sp-10), 6vw, var(--sp-24)); align-items: center; } .gk-hut .verse { padding-left: var(--sp-10); } }
 
 /* ── праздник ── */

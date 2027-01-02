@@ -1,4 +1,4 @@
-:root { --display: "SF Pro Display", -apple-system, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, system-ui, sans-serif; --line: rgba(255,255,255,.18); }
+:root { --display: -apple-system, system-ui, sans-serif; --text: -apple-system, system-ui, sans-serif; --line: rgba(255,255,255,.18); }
 * { box-sizing: border-box; margin: 0; }
 html { background: #000; color-scheme: dark; scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
 body { color: var(--ink); font: 400 var(--t-body)/var(--l-body) var(--text); letter-spacing: var(--k-body); }

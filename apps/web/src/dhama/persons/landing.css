@@ -15,9 +15,9 @@
 
 /* заголовок главы: малая строка цветом, крупное название, одна фраза */
 .pl-head { max-width: 860px; }
-.pl-kick { font-family: var(--text); font-weight: 600; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--gold); margin-bottom: var(--sp-kicker); }
+.pl-kick { font-family: var(--display); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--gold); margin-bottom: var(--sp-eyebrow); }
 .pl-head h2, .pl-bar h2 { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
-.pl-lead { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: var(--sp-lead); text-wrap: pretty; max-width: 620px; }
+.pl-lead { font-family: var(--display); font-weight: 600; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: var(--sp-lead); text-wrap: pretty; max-width: 620px; }
 @media (min-width: 735px) { .pl-head { text-align: center; margin-inline: auto; } .pl-lead { margin-inline: auto; text-wrap: balance; } }
 
 /* крупная цитата главы */
@@ -51,6 +51,7 @@
 .pl-hero-in { min-width: 0; animation: rise-in .9s .1s var(--soft) both; }
 .pl-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); text-wrap: balance; overflow-wrap: break-word; }
 .pl-hero h1 span { display: inline; white-space: normal; }
+@media (max-width: 734px) { .pl-hero h1.long { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }   /* слово длиннее 13 букв на iPhone стоит следующей ступенью шкалы и не рвётся */
 .pl-hero-line, .pl-line > p:first-child { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); margin-top: var(--sp-lead); max-width: 620px; text-wrap: pretty; }
 .pl-hero-sign { padding-bottom: var(--sp-10); }
 .pl-hero-sign i { display: block; width: min(64vw, 100%, 330px); background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
@@ -131,9 +132,9 @@
 @media (min-width: 1069px) { .pl-card { width: 372px; } .pl-card a { height: 520px; padding: var(--sp-card); } .pl-row > ol { gap: var(--sp-card-gap); } }
 
 /* ── коротко и конец страницы: плитка ── */
-.pl-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-card-gap); margin-top: var(--sp-content); }
-.pl-bento > li { min-width: 0; display: flex; }
-.pl-bento > li.wide { grid-column: 1 / -1; }
+/* карточки по образцу apple.com/iphone (.section-incentive): на iPhone одна в ряд, на iPad две, на MacBook три; последняя добирает ширину ряда */
+.pl-bento { display: flex; flex-wrap: wrap; gap: var(--sp-card-gap); margin-top: var(--sp-content); }
+.pl-bento > li { min-width: 0; display: flex; flex: 1 1 100%; }
 .pl-bento > li > :is(a, div) { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 148px; padding: var(--sp-card-s); border-radius: var(--r); background: var(--ground-2); text-decoration: none; }
 .pl-bento b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: var(--sp-kicker); text-wrap: balance; }
 .pl-bento .big b { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
@@ -141,7 +142,7 @@
 .pl-bento .pl-plus { position: absolute; right: 14px; bottom: 14px; }
 .pl-bento a:has(.pl-plus) { padding-bottom: var(--sp-12); }
 .pl-bento li:first-child > :is(a, div) { background: linear-gradient(140deg, rgb(52, 40, 18), rgb(22, 22, 24) 75%); }
-@media (min-width: 735px) { .pl-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-card-gap); max-width: 1060px; margin-inline: auto; margin-top: var(--sp-content); } .pl-bento > li.wide { grid-column: span 2; } .pl-bento > li > :is(a, div) { min-height: 200px; padding: var(--sp-card-s); } }
+@media (min-width: 735px) { .pl-bento { max-width: 1060px; margin-inline: auto; margin-top: var(--sp-content); } .pl-bento > li { flex-basis: 300px; } .pl-bento > li > :is(a, div) { min-height: 200px; padding: var(--sp-card-s); } }
 .pl-in figure { width: 120px; margin: calc(-1 * var(--sp-1)) 0 var(--sp-4); }
 .pl-in img { width: 100%; height: auto; border-radius: 20px; }
 .pl-last { margin-top: 0; }
@@ -219,7 +220,7 @@
 .pl-pair p { margin: 0; }
 .pl-pair span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-bottom: var(--sp-kicker); }
 .pl-pair b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
-.pl-pair .pl-b b { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
+.pl-pair .pl-b b { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
 .pl-b b { background: linear-gradient(100deg, rgb(255, 226, 214), rgb(240, 150, 150) 50%, rgb(226, 106, 136)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (min-width: 735px) { .pl-pair { text-align: center; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
@@ -242,7 +243,7 @@
 .pl-io { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .7s var(--soft), transform .7s var(--soft); }
 .pl-io.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .pl-io { opacity: 1; transform: none; transition: none; } }
-.pl-bento .num b { font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); font-variant-numeric: tabular-nums; background: linear-gradient(100deg, rgb(255, 240, 190), var(--gold) 45%, rgb(214, 150, 70)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-top: 2px; }
+.pl-bento .num b { font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; order: -1; margin-top: 0; }
 .pl-bento li:nth-child(2).pl-io { transition-delay: .08s; } .pl-bento li:nth-child(3).pl-io { transition-delay: .16s; }
 
 /* ── жизнь по главам ── */
@@ -278,8 +279,8 @@
 
 /* ── беседа лестницей ── */
 .pl-ask { margin: var(--sp-content) auto 0; max-width: 720px; }
-.pl-ask > p:first-child { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); text-wrap: pretty; }
-.pl-ask em { font-style: italic; color: var(--ink); }
+.pl-ask > p:first-child { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; }
+.pl-ask em { font-style: normal; color: var(--ink); }
 .pl-ladder { margin: var(--sp-6) auto 0; max-width: 720px; display: flex; flex-direction: column-reverse; gap: var(--sp-2); }
 .pl-ladder > li { width: calc(52% + 48% * var(--at)); margin-left: auto; border-radius: 20px; background: linear-gradient(90deg, rgba(244, 214, 122, calc(.10 + .22 * var(--at))), var(--ground-2) 82%); transition-delay: calc(.5s * (1 - var(--at))); }
 .pl-ladder summary { position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: var(--sp-3) var(--sp-12) var(--sp-3) var(--sp-4); cursor: pointer; list-style: none; }
@@ -382,7 +383,7 @@
 .pl-sons .me b { font-family: var(--display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 .pl-sons small { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--gold); }
 .pl-tree blockquote { margin-top: var(--sp-quote); }
-.pl-tree blockquote > p:first-child { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: balance; }
+.pl-tree blockquote > p:first-child { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: balance; }
 .pl-tree .pl-ref { margin-top: var(--sp-source); }
 @media (min-width: 735px) { .pl-sons { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pl-tree { padding: var(--sp-card); } }
 
@@ -414,7 +415,7 @@
 .pl-read details[open] > summary { position: sticky; top: 104px; z-index: 1; background: var(--ground-2); }
 .pl-verses { display: grid; gap: var(--sp-6); padding: var(--sp-2) var(--sp-5) var(--sp-1); background: #000; margin: 0 var(--sp-2); border-radius: 18px; padding-block: var(--sp-5); }
 .pl-verses li span { font-family: var(--text); font-weight: 600; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--gold); font-variant-numeric: tabular-nums; }
-.pl-verses li p { font-family: var(--scripture); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-1); text-wrap: pretty; max-width: 68ch; }
+.pl-verses li p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-1); text-wrap: pretty; max-width: 68ch; }
 .pl-read .pl-links { padding: var(--sp-1) var(--sp-6) var(--sp-5); }
 @media (min-width: 735px) { .pl-verses { padding-inline: var(--sp-8); } }
 @media (prefers-reduced-motion: reduce) { .pl-sons li, .pl-trunk { opacity: 1; transform: none; transition: none; } .pl-ladder > li { background-size: 100% 100%; } }
@@ -437,7 +438,7 @@
 .b-pl-lila:has(> .pl-lila-pic) { padding-top: 0; }
 .b-pl-lila > .pl-lila-pic + .wrap { padding-top: var(--sp-10); }
 .pl-lila-head h2, .pl-chapter h2 { overflow-wrap: break-word; }
-.pl-lila-head h2 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
+.pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 .pl-lilas { position: relative; max-width: 860px; margin: var(--sp-content) auto 0; padding-left: calc(var(--sp-6) + 2px); text-align: left; }
 .pl-lilas::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 2px; border-radius: 1px; background: linear-gradient(to bottom, var(--gold) calc(var(--p, 0) * 130% - 15%), var(--line) calc(var(--p, 0) * 130% - 15%)); }
 .pl-lilas > li { position: relative; padding: 0 0 var(--sp-10); }
@@ -445,7 +446,7 @@
 .pl-lilas > li::before { content: ""; position: absolute; left: -26px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--ground); }
 .pl-lilas h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 2px; text-wrap: balance; }
 .pl-said { margin: var(--sp-quote) 0 0; padding: var(--sp-4) var(--sp-5); border-radius: 20px; background: var(--ground-2); }
-.pl-said > p:first-child { font-family: var(--scripture); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.pl-said > p:first-child { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 .pl-lilas .pl-lila-pic { margin: var(--sp-quote) 0 0; }
 .pl-lilas .pl-lila-pic > div { border-radius: 20px; aspect-ratio: 3 / 2; }
 .pl-lilas .pl-lila-pic figcaption { padding-inline: 0; }
@@ -454,14 +455,10 @@
 @media (min-width: 735px) { .pl-lila-pic > div { aspect-ratio: 21 / 9; max-height: 620px; width: 100%; } .pl-lila-pic figcaption { text-align: center; } .pl-lilas .pl-lila-pic > div { aspect-ratio: 16 / 9; } .pl-lilas > li { padding-bottom: var(--sp-14); } }
 .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 @media (max-width: 734px) { .pl-lilas h3 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
-@media (min-width: 735px) { .pl-lila-head h2 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
+@media (min-width: 735px) { .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 
 /* ════ седьмая сборка: числа в широких строках, ссылки на стих, имена и места, другие книги ════ */
-.pl-bento .num > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-5); align-items: center; }
-.pl-bento .num b { grid-column: 1; grid-row: 1 / span 3; margin: 0; min-width: 2ch; }
-.pl-bento .num .pl-eye, .pl-bento .num .pl-note, .pl-bento .num .pl-ref { grid-column: 2; }
-.pl-bento .num .pl-eye { color: var(--ink); text-wrap: balance; }
-.pl-bento .num .pl-ref { margin-top: var(--sp-source); padding-top: 0; }
+.pl-bento .num .pl-eye { margin-top: var(--sp-2); color: var(--ink); text-wrap: balance; }
 .pl-ref a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; }
 .pl-ref a:hover { text-decoration-color: currentColor; }
 a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; } /* В53: линия ссылки цветом текста, без золота */
@@ -470,7 +467,7 @@ a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: cur
 .pl-shelf { max-width: 860px; margin: var(--sp-content) auto 0; text-align: left; }
 .pl-shelf > li { padding: var(--sp-6) 0; border-top: 1px solid var(--line); }
 .pl-shelf > li:last-child { border-bottom: 1px solid var(--line); }
-.pl-shelf h3 { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--gold); text-wrap: balance; }
+.pl-shelf h3 { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--gold); text-wrap: balance; }
 .pl-shelf .pl-ref { margin-top: var(--sp-source); }
 
 /* места: имя места открывает окно с картами и связями */
@@ -494,7 +491,7 @@ a.pl-place { cursor: pointer; }
 
 /* ── Шкала расстояний между строками разных видов: один набор на все блоки ──
    подпись или надзаголовок → своё имя или заголовок; заголовок → текст; слова → источник; соседние пункты; шапка сцены → её тело */
-.pl-kick, .pl-when { margin-bottom: var(--sp-kicker); }
+.pl-kick { margin-bottom: var(--sp-eyebrow); } .pl-when { margin-bottom: var(--sp-kicker); }
 .pl-lead { margin-top: var(--sp-lead); }
 .pl-ept, .pl-wave blockquote { margin-top: var(--sp-para); }
 .pl-where { margin-top: var(--sp-kicker); }
@@ -599,7 +596,7 @@ a.pl-nm, .pl-ref a { text-decoration-line: underline; text-decoration-style: sol
 a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotted; text-decoration-thickness: 1px; }
 /* В21, В51, В53: строка источника — ссылка цветом текста. К стиху или книге ведёт тонкая сплошная линия, окно об издании открывает тонкий пунктир.
    Части строки стоят блоками (.pl-ref span, .by i span), а линия ссылки в блок не переходит, поэтому она задана и самим частям. */
-.pl-full { font-family: var(--display, var(--text)); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); margin-top: var(--sp-para); text-wrap: pretty; }
+.pl-full { font-family: var(--display); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); margin-top: var(--sp-para); text-wrap: pretty; }
 .pl-full:empty { display: none; }
 .pl-full + .pl-ept { color: var(--ink-2); }
 
@@ -660,9 +657,9 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 @media (min-width: 1069px) { .end { max-width: 980px; margin-inline: auto; padding-inline: 0; } }
 /* Пранама-мантра (pl-pranama): строки санскрита по центру, под ними строка источника. Несколько стихов стоят один под другим с отступом. */
 .pl-bow { text-align: center; }
-.pl-bow > p { font-family: var(--scripture); font-weight: 400; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--ink); margin-bottom: var(--sp-8); }
+.pl-bow > p { font-family: var(--text); font-weight: 400; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--ink); margin-bottom: var(--sp-8); }
 .pl-bow > p span { display: block; }
-@media (max-width: 734px) { .pl-bow > p { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); overflow-wrap: anywhere; } }
+@media (max-width: 734px) { .pl-bow > p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); overflow-wrap: anywhere; } }
 @keyframes pl-bow-in { from { opacity: .16; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .pl-bow > p span { animation: pl-bow-in linear both; animation-timeline: view(); animation-range: entry 40% cover 40%; } } }
 
@@ -676,3 +673,129 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
   .then { max-width: min(980px, var(--sharp, 980px)); }
   .reel { max-width: min(860px, var(--sharp, 860px)); }
 }
+
+/* ── Хронология (kit.ts: dates, datesShort) ── образец: вопросы apple.com/apple-music (строка периода), архив apple.com/newsroom (дата серым 14/18 600), таблица характеристик iPhone (две колонки с iPad) */
+.pl-dates { margin-top: var(--sp-content); }
+.pl-dates > details:not(.pl-rest) { border-top: 1px solid var(--line); } .pl-dates > details:not(.pl-rest):last-child { border-bottom: 1px solid var(--line); }
+.pl-dates summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-4); padding: var(--sp-row) 0; } .pl-dates summary::-webkit-details-marker { display: none; }
+.pl-dates summary b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-variant-numeric: tabular-nums; }
+.pl-dates summary small { display: block; margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; }
+.pl-dates details[open] > summary .pl-plus { transform: rotate(45deg); }
+.pl-dates dl { margin: 0; padding-bottom: var(--sp-row); } .pl-dates dl > div { padding: var(--sp-3) 0; }
+.pl-dates dt { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pl-dates dt a { position: relative; } .pl-dates dt a::after { content: ""; position: absolute; inset: -14px 0; }
+.pl-dates dd { margin: var(--sp-1) 0 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.pl-rest > summary { display: inline-block; padding: 0; } .pl-rest[open] > summary { display: none; } .pl-dates > dl:has(+ .pl-rest[open]) { padding-bottom: 0; }
+@media (min-width: 735px) { .pl-dates dl > div { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: var(--sp-8); align-items: baseline; } .pl-dates dd { margin: 0; max-width: 720px; } }
+@media (min-width: 1069px) { .pl-dates dl > div { grid-template-columns: 216px minmax(0, 1fr); column-gap: var(--sp-8); } }
+/* Длинное имя в строке страницы на iPhone стоит целиком, в две строки: одно правило на все страницы */
+@media (max-width: 734px) { .ln .ln-strip.full .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+
+/* ── Числа с подписью (kit.ts: nums) ── образец: apple.com/iphone-18-pro, #battery: число 48/48 600, подпись 14/18 · 17/21 · 17/21 серым */
+.pl-nums { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10) var(--sp-5); margin-top: var(--sp-content); } .pl-nums.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pl-nums a { display: block; color: inherit; text-decoration: none; }
+.pl-nums b { display: block; white-space: nowrap; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; color: var(--ink); }
+.pl-nums span { display: block; max-width: 24em; margin-top: var(--sp-2); font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: pretty; }
+@media (min-width: 735px) { .pl-nums, .pl-nums.pair { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-12) var(--sp-8); } }
+@media (min-width: 735px) and (max-width: 1068px) { .pl-nums:not(.pair) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── Фотографии страницы (kit.ts: gallery) ── образец: приложение «Фото» Apple, docs/dhama/galereya.md: плотная сетка квадратов без подписей, просмотр вырастает из своей плитки */
+.pl-photos { margin-top: var(--sp-content); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding-bottom: var(--pad); }
+.pl-photos button { position: relative; aspect-ratio: 1; overflow: hidden; } .pl-photos img { width: 100%; height: 100%; object-fit: cover; }
+.pl-photos button:focus-visible { outline-offset: -4px; border-radius: 0; }
+@media (min-width: 735px) { .pl-photos { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1069px) { .pl-photos { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 980px; margin-inline: auto; } }
+/* просмотр */
+.pl-view { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; background: #000; color: var(--ink); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pl-view[open] { display: block; } .pl-view::backdrop { background: none; }
+.pl-view .vw-track { position: absolute; inset: 0; }
+.pl-view .vw-slide { position: absolute; inset: 0; display: grid; place-items: center; }
+.pl-view .vw-slide img { position: absolute; left: 50%; top: 50%; max-width: none; transform-origin: 50% 50%; background-size: cover; }
+.pl-view :is(.vw-top, .vw-strip, .vw-side) { transition: opacity .25s; } .pl-view.bare :is(.vw-top, .vw-strip, .vw-side) { opacity: 0; pointer-events: none; }
+.pl-view .vw-top { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: calc(var(--sp-3) + env(safe-area-inset-top, 0px)) var(--sp-4) var(--sp-3); }
+.pl-view .vw-top p { padding: var(--sp-2) var(--sp-4); border-radius: 980px; background: rgba(40, 40, 43, .78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); text-align: center; font-variant-numeric: tabular-nums; }
+.pl-view button { position: static; width: 44px; height: 44px; flex: none; border-radius: 50%; background: rgba(40, 40, 43, .78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); display: grid; place-items: center; } .pl-view button svg { width: 20px; height: 20px; }
+.pl-view .vw-side { position: absolute; z-index: 3; top: 50%; margin-top: calc(-1 * var(--sp-6)); display: none; } .pl-view .vw-prev { left: var(--sp-5); } .pl-view .vw-next { right: var(--sp-5); }
+@media (hover: hover) and (min-width: 735px) { .pl-view .vw-side { display: grid; } }
+.pl-view .vw-strip { position: absolute; z-index: 3; inset: auto 0 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: var(--sp-3) 50vw calc(var(--sp-4) + env(safe-area-inset-bottom, 0px)); touch-action: pan-x; } .pl-view .vw-strip::-webkit-scrollbar { display: none; }
+.pl-view .vw-strip button { width: 30px; height: 44px; border-radius: 3px; overflow: hidden; background: none; transition: width .25s var(--soft), margin .25s var(--soft); } .pl-view .vw-strip button[aria-current] { width: 44px; margin-inline: var(--sp-2); } .pl-view .vw-strip img { width: 100%; height: 100%; object-fit: cover; }
+.pl-view .vw-info { position: absolute; z-index: 4; inset: auto 0 0; padding: var(--sp-6) var(--side) calc(var(--sp-8) + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; background: var(--ground-2); transform: translate3d(0, 102%, 0); visibility: hidden; transition: transform .45s var(--soft), visibility 0s .45s; touch-action: auto; }
+.pl-view.told .vw-info { transform: none; visibility: visible; transition: transform .45s var(--soft); }
+.pl-view .vw-info h3 { text-wrap: pretty; }
+.pl-view .vw-info dl { margin: var(--sp-5) 0 0; display: grid; gap: var(--sp-3); } .pl-view .vw-info dt { color: var(--ink-2); } .pl-view .vw-info dd { margin: 0; }
+@media (min-width: 735px) { .pl-view .vw-info { inset: var(--sp-16) var(--sp-5) auto auto; width: 340px; border-radius: 28px; padding: var(--sp-6); transform: translate3d(0, -16px, 0); opacity: 0; transition: opacity .25s, transform .25s, visibility 0s .25s; } .pl-view.told .vw-info { opacity: 1; transition: opacity .25s, transform .25s; } }
+@media (prefers-reduced-motion: reduce) { .pl-view * { transition: none !important; } }
+.pl-view .vw-info h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.pl-view .vw-top p { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.pl-view .vw-info dd { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.pl-view .vw-info dt { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
+.pl-view .vw-top p span { display: block; } .pl-view .vw-top p span:nth-child(2) { font-weight: 400; color: var(--ink-2); }
+.pl-view .vw-info svg { display: block; width: 100%; height: auto; margin-bottom: var(--sp-4); border-radius: 12px; background: var(--ground); } .pl-view .vw-info circle { fill: var(--gold); }
+
+/* ── Вся жизнь по годам (разметка страниц: pl-life) ── поиск, волна лет, год со стрелками, строка месяцев или видов, дни. Образец: apple.com/newsroom/archive: отбор строкой, месяц заголовком, дата слева, текст справа. Один вид на все страницы */
+.pl-life { --lf-bg: var(--s-1, #000); padding: var(--sp-1) var(--side) var(--gap); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
+.lf-ask { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: var(--sp-3); height: 48px; padding: 0 var(--sp-4); border-radius: 24px; background: var(--plate); }
+.lf-ask svg { width: 20px; color: var(--ink-2); }
+.lf-ask input { appearance: none; -webkit-appearance: none; border: 0; background: none; color: inherit; width: 100%; height: 48px; outline: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lf-ask input::placeholder { color: var(--ink-2); } .lf-ask input::-webkit-search-cancel-button { display: none; }
+.lf-ask:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lf-ask button { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); min-height: 44px; }
+.lf-wave { position: relative; height: 132px; margin-top: var(--sp-8); }
+.lf-wave svg { width: 100%; height: 100%; display: block; overflow: visible; fill: var(--ink-2); }
+.lf-wave rect { transition: fill .2s; opacity: .7; } .lf-wave rect.on { fill: var(--gold); opacity: 1; }
+.lf-wave input { position: absolute; inset: -8px 0; width: 100%; height: calc(100% + 16px); margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+.lf-wave:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.lf-marks { position: relative; height: 26px; margin-top: var(--sp-2); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.lf-marks span { position: absolute; transform: translateX(-50%); } .lf-marks span:first-child { transform: none; margin-left: calc(-1 * var(--sp-1)); } .lf-marks span:last-child { transform: translateX(-100%); margin-left: var(--sp-1); }
+.lf-year { min-height: 60svh; }
+.lf-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin-top: var(--sp-5); }
+.lf-head h3 { text-align: center; font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); font-variant-numeric: tabular-nums; }
+.lf-head button { width: 44px; height: 44px; border-radius: 50%; background: var(--plate); display: grid; place-items: center; } .lf-head button:disabled { opacity: .3; }
+.lf-head svg { width: 20px; }
+.lf-sum { text-align: center; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: var(--sp-2); text-wrap: balance; }
+.lf-main { margin-top: var(--sp-6); }
+.lf-main li { padding: var(--sp-row) 0; border-top: .5px solid var(--line); }
+.lf-main i, .lf-all i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); }
+.lf-main span { display: block; margin-top: var(--sp-1); font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
+.lf-months { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin: calc(-1 * var(--sp-5)) calc(-1 * var(--side)) 0; padding: var(--sp-16) var(--side) var(--sp-3); position: sticky; top: 0; z-index: 2; background: linear-gradient(var(--lf-bg) 92%, transparent); }
+.lf-months::-webkit-scrollbar { display: none; }
+.lf-months button { flex: none; min-height: 44px; padding: 0 var(--sp-4); border-radius: 22px; background: var(--s-2, rgb(38, 38, 40)); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); white-space: nowrap; }
+.lf-months button:is([aria-current], [aria-pressed="true"]) { background: var(--ink); color: var(--s-1, #000); }
+.lf-days { margin-top: var(--sp-2); } .lf-days > li:first-child { border-top: 0; }
+.lf-sum + .lf-list .lf-days { margin-top: var(--sp-6); } .lf-main li:last-child { border-bottom: .5px solid var(--line); }
+.lf-days > li { padding: var(--sp-4) 0 var(--sp-5); border-top: .5px solid var(--line); }
+.lf-days > li.hit { animation: lf-hit 2.4s var(--curve) both; }
+@keyframes lf-hit { 0%, 40% { background: rgba(244, 214, 122, .16); box-shadow: 0 0 0 12px rgba(244, 214, 122, .16); } }
+.lf-days time { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lf-days time small, .lf-days p small { display: block; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
+.lf-days p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: var(--sp-2); text-wrap: pretty; }
+.lf-days .big1 { font-weight: 600; }
+.lf-days .lf-rec { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
+.lf-next { margin-top: var(--sp-6); } .lf-next .pill, .lf-hits .pill, .lf-all summary .pill { background: var(--plate); }
+.lf-hits { margin-top: var(--sp-6); } .lf-hits[hidden] { display: none; }
+.lf-hits > p { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-bottom: var(--sp-2); }
+.lf-hits li button { display: block; width: 100%; text-align: left; padding: var(--sp-4) 0; border-top: .5px solid var(--line); }
+.lf-hits i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); }
+.lf-hits span { display: block; margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.lf-hits .more { margin-top: var(--sp-5); }
+.pl-life.asking .lf-pick, .pl-life.asking .lf-all { display: none; }
+.lf-all { margin-top: var(--sp-12); } .lf-all summary { list-style: none; cursor: pointer; width: max-content; max-width: 100%; margin-inline: auto; } .lf-all summary::-webkit-details-marker { display: none; }
+.lf-all section { padding-top: var(--sp-6); } .lf-all h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-variant-numeric: tabular-nums; }
+.lf-all li { padding: var(--sp-3) 0; border-bottom: .5px solid var(--line); } .lf-all li i:empty { display: none; }
+.lf-all li > span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+@media (min-width: 735px) {
+  .lf-wave { height: 200px; }
+  .lf-main li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); align-items: baseline; padding: var(--sp-row) 0; } .lf-main span { margin: 0; }
+  .lf-days > li { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); } .lf-days p:first-child { margin-top: 0; }
+  .lf-all section { display: grid; grid-template-columns: 200px minmax(0, 1fr); } .lf-all section { border-top: .5px solid var(--line); margin-top: var(--sp-5); padding-top: var(--sp-5); } .lf-all li:last-child { border: 0; }
+  .lf-next { text-align: center; }
+}
+/* MacBook: «Весь год» и двенадцать месяцев стоят одной строкой; на iPad и iPhone та же строка листается вбок. */
+@media (min-width: 1069px) {
+  .lf-months { gap: var(--sp-1); margin-inline: 0; padding-inline: 0; overflow: visible; justify-content: center; }
+  .lf-months button { padding: 0 var(--sp-2); }
+}
+@media (min-width: 1069px) { .pl-life { max-width: 980px; padding-inline: 0; } }
+.lf-list h3, .lf-more h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; } .lf-list h3 { margin-top: var(--sp-8); }
+.lf-more { margin-top: var(--sp-8); border-block: .5px solid var(--line); } .lf-more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 64px; } .lf-more summary h3 { margin: 0; } .lf-more .pl-plus { flex: none; }
+.lf-days small button { position: relative; letter-spacing: var(--k-note); } .lf-days small button::after { content: ""; position: absolute; inset: -14px -8px; }
