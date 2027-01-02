@@ -202,7 +202,7 @@
 .pl-pair p { margin: 0; }
 .pl-pair span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-bottom: var(--sp-kicker); }
 .pl-pair b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
-@media (max-width: 734px) { .pl-pair .pl-a b { font-size: var(--t-local); line-height: var(--l-local); letter-spacing: var(--k-local); } }   /* полное имя стоит одной строкой */
+@media (max-width: 734px) { .pl-pair .pl-a b { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }   /* полное имя стоит одной строкой */
 .pl-pair .pl-b b { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
 .pl-b b { background: linear-gradient(100deg, rgb(255, 240, 190), var(--gold) 45%, rgb(214, 150, 70)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (min-width: 735px) { .pl-pair { text-align: center; } }
