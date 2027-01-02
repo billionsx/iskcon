@@ -35,6 +35,65 @@ function run(books,catalog,paths,search) {
  assert.equal(paths.parseBookPath("/bhagavad-gita/2/13").work,"bg");passed++;
  return passed;
 }
+function noteRun(a,read,ts) {
+ const src=read("apps/web/src/notes.ts"), start=src.indexOf("export function bookNoteRef("), end=src.indexOf("/* ─────────────────────────── серверная синхронизация",start);
+ assert.ok(start>=0&&end>start);
+ const code=ts.transpileModule(src.slice(start,end),{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS}}).outputText;
+ let current=[];
+ const m=new Function("exports","canonicalCatalogWork","readAll","useNotes","EMPTY",code+"return exports;")({},a.books.canonicalCatalogWork,()=>current,()=>current,[]);
+ const fav=read("apps/web/src/FavoritesScreen.tsx");
+ assert.ok(fav.includes('it.type === "book" ? bookNotes.get(bookNoteRef(it.key)) : notesByRef.get(it.key)'));
+ assert.ok(fav.includes("useMemo(() => bookNotesByRef(notes), [notes])"));
+ const sectionStart=fav.indexOf("function Section("),sectionEnd=fav.indexOf("const EMPTY_NOTES:",sectionStart);
+ const sectionCode=ts.transpileModule(fav.slice(sectionStart,sectionEnd),{compilerOptions:{target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.React}}).outputText;
+ const Row=Symbol("Row"), React={createElement:(type,props,...children)=>({type,props,children})};
+ const Section=new Function("React","Row","EMPTY_NOTES","INK2","LINE","bookNoteRef",sectionCode+"return Section;")(React,Row,[],"","",m.bookNoteRef);
+ const rowsOf=(node)=>Array.isArray(node)?node.flatMap(rowsOf):!node||typeof node!=="object"?[]:node.type===Row?[node.props]:rowsOf(node.children);
+
+ let passed=0;
+ for(const [old,id] of pairs) {
+  const key="book:"+id, prev="book:"+old;
+  const n=(id,kind,ref)=>Object.freeze({id,kind,ref,title:"Neutral",body:"",plain:"",pinned:false,createdAt:1,updatedAt:2});
+  const oldNote=n("a","book",prev), newNote=n("b","book",key), aliasDuplicate=n("a","book",key);
+  const otherKind=n("c","entity",prev), chapter=n("d","chapter","chapter:"+old+"/1"), verse=n("e","verse","verse:"+old+"/1.1");
+  const deep=n("f","book",prev+"/1"), unrelated=n("g","book","book:unrelated");
+  current=Object.freeze([oldNote,newNote,aliasDuplicate,otherKind,chapter,verse,deep,unrelated]);
+  const snapshot=JSON.stringify(current);
+  for(const ref of [prev,key]) {
+   assert.deepEqual(m.selectNotesForRef(current,"book",ref),[oldNote,newNote]);
+   assert.deepEqual(m.notesForRef("book",ref),[oldNote,newNote]);
+   assert.deepEqual(m.useNotesForRef("book",ref),[oldNote,newNote]);
+   assert.deepEqual(m.bookNotesByRef(current).get(m.bookNoteRef(ref)),[oldNote,newNote]);passed+=4;
+  }
+  const items=[{type:"book",key:prev},{type:"book",key},{type:"entity",key:prev},{type:"chapter",key:chapter.ref}];
+  const exact=new Map([[prev,[oldNote,otherKind]],[key,[aliasDuplicate,newNote]],[chapter.ref,[chapter]]]);
+  const rendered=rowsOf(Section({items,notesByRef:exact,bookNotes:m.bookNotesByRef(current),onNavigate(){},onRemove(){}}));
+  assert.deepEqual(rendered.map(r=>r.notes),[[oldNote,newNote],[oldNote,newNote],[oldNote,otherKind],[chapter]]);
+  passed++;
+  assert.deepEqual(m.selectNotesForRef(current,"entity",prev),[otherKind]);
+  assert.deepEqual(m.selectNotesForRef(current,"entity",key),[]);
+  assert.deepEqual(m.selectNotesForRef(current,"chapter","chapter:"+id+"/1"),[]);
+  assert.deepEqual(m.selectNotesForRef(current,"chapter",chapter.ref),[chapter]);
+  assert.deepEqual(m.selectNotesForRef(current,"verse","verse:"+id+"/1.1"),[]);
+  assert.deepEqual(m.selectNotesForRef(current,"verse",verse.ref),[verse]);
+  assert.deepEqual(m.selectNotesForRef(current,"book",prev+"/1"),[deep]);
+  assert.deepEqual(m.selectNotesForRef(current,"book",key+"/1"),[]);
+  assert.deepEqual(m.selectNotesForRef(current,"book",unrelated.ref),[unrelated]);
+  assert.deepEqual(m.selectNotesForRef(current,undefined,key),[]);
+  assert.equal(JSON.stringify(current),snapshot);passed+=11;
+  // A separate synthetic input may contain the same ID. Never retain results
+  // from the previous input, even upon switching back to an empty collection.
+  const independent=Object.freeze([n("a","book",key)]);
+  current=independent;
+  assert.deepEqual(m.useNotesForRef("book",prev),independent);
+  assert.deepEqual(m.notesForRef("book",key),independent);
+  current=Object.freeze([]);
+  assert.deepEqual(m.useNotesForRef("book",key),[]);
+  assert.deepEqual(m.notesForRef("book",prev),[]);
+  assert.equal(JSON.stringify(independent),JSON.stringify([n("a","book",key)]));passed+=5;
+ }
+ return passed;
+}
 async function browserRun(a,read,ts,playwright){
  const opts={target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX};
  const app=read("apps/web/src/App.tsx"),start=app.indexOf("  function applyPath(path: string) {"),end=app.indexOf("    readLang();",start);
@@ -45,7 +104,7 @@ async function browserRun(a,read,ts,playwright){
  const favFn=ts.transpileModule(src.slice(f,e),{compilerOptions:opts}).outputText;
  const hrefFor=new Function("BOOKS","bookPath",favFn+"return hrefFor;")(a.books.BOOKS,a.paths.bookPath);
  assert.ok(read("apps/web/src/NoteDetail.tsx").includes("if (note.srcHref) onNavigate(note.srcHref)"));
- const notes=read("apps/web/src/notes.ts"),nf=notes.indexOf("export function notesForRef("),ne=notes.indexOf("\n}\n",nf)+2;
+ const notes=read("apps/web/src/notes.ts"),nf=notes.indexOf("export function bookNoteRef("),ne=notes.indexOf("export function useNotesForRef(",nf);
  const noteFn=ts.transpileModule(notes.slice(nf,ne),{compilerOptions:opts}).outputText;
  const aliases=Object.fromEntries(pairs),slim=Object.fromEntries(Object.entries(a.books.BOOKS).map(([id,b])=>[id,{hierarchical:b.hierarchical,slug:b.slug,work:b.work}]));
  const funcs=[a.books.canonicalCatalogWork,a.books.bookSlug,a.books.bookWork,a.books.catalogAliasPath,a.paths.isHierBook,a.paths.parseBookPath].map(x=>x.toString()).join("\n");
@@ -57,8 +116,8 @@ async function browserRun(a,read,ts,playwright){
    await p.route("**/*",r=>r.request().url().startsWith("http://fixture.test/")?r.fulfill({contentType:"text/html",body:"<!doctype html><title>Neutral fixture</title>"}):r.abort());
    await p.goto("http://fixture.test/favorites");await p.addScriptTag({content:js});
    const favorite={type:"book",id:old},legacy={type:"entity",id:old,href:"/"+old+"?saved=1#fixture"},note={id:"neutral-note",kind:"book",ref:"book:"+old,srcHref:"/entity/"+old+"?saved=2#fixture"};
-   const lookup=new Function("exports","readAll",noteFn+"return notesForRef;")({},()=>[note]);
-   assert.equal(lookup("book",note.ref).length,1);assert.equal(lookup("book","book:"+id).length,0);boundary++;
+   const lookup=new Function("exports","readAll","canonicalCatalogWork",noteFn+"return notesForRef;")({},()=>[note],a.books.canonicalCatalogWork);
+   assert.equal(lookup("book",note.ref).length,1);assert.equal(lookup("book","book:"+id).length,1);boundary++;
    const raw=JSON.stringify({favorite,legacy,note});
    const size=await p.evaluate(v=>{localStorage.setItem("qa-neutral",v);return history.length},raw);
    for(const [from,href,suffix] of [["/favorites",hrefFor(favorite),""],["/favorites",hrefFor(legacy),"?saved=1#fixture"],["/note/fixture",note.srcHref,"?saved=2#fixture"]]){
@@ -77,7 +136,7 @@ async function browserRun(a,read,ts,playwright){
  }finally{await br.close()}
  return {passed,boundary};
 }
-module.exports={run,pairs,browserRun};
+module.exports={run,pairs,browserRun,noteRun};
 if(require.main===module){
  const fs=require("node:fs"),path=require("node:path"),Module=require("node:module"),req=Module.createRequire(path.join(process.cwd(),"package.json")),ts=req("typescript");
  const opts={target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,esModuleInterop:true,jsx:ts.JsxEmit.ReactJSX};
@@ -86,6 +145,7 @@ if(require.main===module){
  Module._load=function(q,parent,isMain){if(q==="./api"&&parent?.filename.endsWith("/bookCatalog.ts"))return {api:()=>{throw Error("API should not be used")}};return originalLoad.call(this,q,parent,isMain)};
  try{const a={books:req("./apps/web/src/books.ts"),catalog:req("./apps/web/src/bookCatalog.ts"),paths:req("./apps/web/src/bookPath.ts"),search:req("./apps/web/src/bookSearch.ts")};
   console.log("Catalog aliases: "+run(a.books,a.catalog,a.paths,a.search)+" passed");
+  console.log("Book note aliases: "+noteRun(a,p=>fs.readFileSync(p,"utf8"),ts)+" passed");
   if(process.argv.includes("--webkit"))browserRun(a,p=>fs.readFileSync(p,"utf8"),ts,req("playwright")).then(r=>console.log("WebKit aliases: "+JSON.stringify(r)),e=>{console.error(e);process.exitCode=1});
  }finally{Module._load=originalLoad}
 }
