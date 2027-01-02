@@ -1,0 +1,1001 @@
+{
+  "engineRef": "6dc0dc7bf6f2f82346ad3812309a6629a9ed8807",
+  "tzdata": "2026c",
+  "places": {
+    "Vrindavan": {
+      "lat": 27.565,
+      "lng": 77.6593,
+      "tz": "Asia/Kolkata",
+      "source": "vaisnava-locations.json: Vrindavan [India]"
+    },
+    "Mayapur": {
+      "lat": 23.4248,
+      "lng": 88.3882,
+      "tz": "Asia/Kolkata",
+      "source": "vaisnava-locations.json: Mayapur [India]"
+    },
+    "Puri": {
+      "lat": 19.7982,
+      "lng": 85.8249,
+      "tz": "Asia/Kolkata",
+      "source": "vaisnava-locations.json: Puri [India]"
+    },
+    "London": {
+      "lat": 51.5085,
+      "lng": -0.1257,
+      "tz": "Europe/London",
+      "source": "vaisnava-locations.json: London [United Kingdom]"
+    },
+    "Calcutta": {
+      "lat": 22.5626,
+      "lng": 88.363,
+      "tz": "Asia/Kolkata",
+      "source": "vaisnava-locations.json: Calcutta [India]"
+    },
+    "Bombay": {
+      "lat": 19.0728,
+      "lng": 72.8826,
+      "tz": "Asia/Kolkata",
+      "source": "vaisnava-locations.json: Bombay [India]"
+    },
+    "Hyderabad": {
+      "lat": 17.384,
+      "lng": 78.4564,
+      "tz": "Asia/Kolkata",
+      "source": "vaisnava-locations.json: Hyderabad [India]"
+    },
+    "Montreal": {
+      "lat": 45.5088,
+      "lng": -73.5878,
+      "tz": "America/Toronto",
+      "source": "vaisnava-locations.json: Montreal [Canada]"
+    },
+    "Atlanta": {
+      "lat": 33.749,
+      "lng": -84.388,
+      "tz": "America/New_York",
+      "source": "vaisnava-locations.json: Atlanta [United States of America]"
+    },
+    "Boston": {
+      "lat": 42.3584,
+      "lng": -71.0598,
+      "tz": "America/New_York",
+      "source": "vaisnava-locations.json: Boston [United States of America]"
+    },
+    "Honolulu": {
+      "lat": 21.3069,
+      "lng": -157.8583,
+      "tz": "Pacific/Honolulu",
+      "source": "vaisnava-locations.json: Honolulu [United States of America]"
+    },
+    "Los Angeles": {
+      "lat": 34.0522,
+      "lng": -118.2437,
+      "tz": "America/Los_Angeles",
+      "source": "vaisnava-locations.json: Los Angeles [United States of America]"
+    },
+    "New York City": {
+      "lat": 40.7143,
+      "lng": -74.006,
+      "tz": "America/New_York",
+      "source": "vaisnava-locations.json: New York City [United States of America]"
+    },
+    "Seattle": {
+      "lat": 47.6062,
+      "lng": -122.3321,
+      "tz": "America/Los_Angeles",
+      "source": "vaisnava-locations.json: Seattle [United States of America]"
+    },
+    "Hamburg": {
+      "lat": 53.549999,
+      "lng": 10,
+      "tz": "Europe/Berlin",
+      "source": "gcal/hamburg-germany.json (coords); city IANA Europe/Berlin"
+    },
+    "Bhubaneswar": {
+      "lat": 20.2724,
+      "lng": 85.8339,
+      "tz": "Asia/Kolkata",
+      "source": "https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=new+york+city&nation=United+States&place=&subjectid=1074816"
+    },
+    "Birnagar (Ula)": {
+      "lat": 23.247777777777777,
+      "lng": 88.5611111111111,
+      "tz": "Asia/Kolkata",
+      "source": "https://sudawb.org/uploads/digitaldoc/PMAY/DPR/BIRNAGAR%202019-2020/CP_01.pdf#page=6"
+    },
+    "New Vrindavan": {
+      "lat": 39.940631,
+      "lng": -80.621745,
+      "tz": "America/New_York",
+      "source": "https://www.topoquest.com/place/west-virginia/populated-place/new-vrindaban/1717344 (GNIS derivative; not exact temple spot)"
+    }
+  },
+  "rows": [
+    {
+      "date": "1486-02-18",
+      "place": "Mayapur",
+      "comparisonMasa": 10,
+      "comparisonTithi": 29,
+      "description": "Gaurāṅga appearance, evening, Julian candidate",
+      "source": "https://vedabase.io/en/library/cc/adi/13/89/",
+      "corroboration": "https://eclipse.gsfc.nasa.gov/phase/phases1401.html",
+      "evidence": "julian-candidate",
+      "calendar": "julian-candidate",
+      "expectedEngine": {
+        "masa": 10,
+        "tithi": 29,
+        "sunset": 29,
+        "arunodaya": 29,
+        "gaurabda": -1,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.891111111111111
+      }
+    },
+    {
+      "date": "1838-09-02",
+      "place": "Birnagar (Ula)",
+      "comparisonMasa": 4,
+      "comparisonTithi": 27,
+      "description": "Bhaktivinoda appearance",
+      "source": "https://www.bbtirtha.org/EN/text/1334/8",
+      "corroboration": null,
+      "evidence": "explicit",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 27,
+        "sunset": 27,
+        "arunodaya": 27,
+        "gaurabda": 352,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.891111111111111
+      }
+    },
+    {
+      "date": "1874-02-06",
+      "place": "Puri",
+      "comparisonMasa": 9,
+      "comparisonTithi": 4,
+      "description": "Bhaktisiddhanta appearance, 15:30",
+      "source": "https://bbtirtha.org/EN/text/1334",
+      "corroboration": "https://www.bbtirtha.org/EN/text/1516",
+      "evidence": "explicit",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 10,
+        "tithi": 4,
+        "sunset": 4,
+        "arunodaya": 4,
+        "gaurabda": 387,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.352777777777778
+      }
+    },
+    {
+      "date": "1896-09-01",
+      "place": "Calcutta",
+      "comparisonMasa": 4,
+      "comparisonTithi": 8,
+      "description": "Prabhupāda appearance Nandotsava",
+      "source": "https://vedabase.io/en/library/spl/1/1/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 8,
+        "sunset": 8,
+        "arunodaya": 7,
+        "gaurabda": 410,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.352777777777778
+      }
+    },
+    {
+      "date": "1914-06-23",
+      "place": "Calcutta",
+      "comparisonMasa": 2,
+      "comparisonTithi": 14,
+      "description": "Bhaktivinoda departure, Gadadhara disappearance day",
+      "source": "https://bbtirtha.org/EN/text/1334",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 2,
+        "tithi": 14,
+        "sunset": 14,
+        "arunodaya": 14,
+        "gaurabda": 428,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1937-01-01",
+      "place": "Calcutta",
+      "comparisonMasa": 8,
+      "comparisonTithi": 3,
+      "description": "Bhaktisiddhanta departure, 05:30 before sunrise",
+      "source": "https://www.bbtirtha.org/EN/text/1516",
+      "corroboration": null,
+      "evidence": "explicit-time",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 8,
+        "tithi": 4,
+        "sunset": 4,
+        "arunodaya": 4,
+        "gaurabda": 450,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1966-09-08",
+      "place": "New York City",
+      "comparisonMasa": 4,
+      "comparisonTithi": 7,
+      "description": "Janmastami before first initiation",
+      "source": "https://www.backtogodhead.in/the-first-initiation-srila-prabhupada-opens-the-door-by-hayagriva-dasa-adhikari/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 7,
+        "sunset": 8,
+        "arunodaya": 7,
+        "gaurabda": 480,
+        "offset": -4,
+        "ianaOffsetNoon": -4
+      }
+    },
+    {
+      "date": "1966-09-09",
+      "place": "New York City",
+      "comparisonMasa": 4,
+      "comparisonTithi": 8,
+      "description": "First initiation, Vyasa-puja/Nandotsava",
+      "source": "https://prabhupadabooks.com/y/srila-prabhupada-s/srila-prabhupada-s-little-red-address-book",
+      "corroboration": "https://www.backtogodhead.in/the-first-initiation-srila-prabhupada-opens-the-door-by-hayagriva-dasa-adhikari/",
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 8,
+        "sunset": 9,
+        "arunodaya": 8,
+        "gaurabda": 480,
+        "offset": -4,
+        "ianaOffsetNoon": -4
+      }
+    },
+    {
+      "date": "1966-09-23",
+      "place": "New York City",
+      "comparisonMasa": 4,
+      "comparisonTithi": 22,
+      "description": "Second initiation date contested (22/23), Radhastami participant testimony",
+      "source": "https://satsvarupadasagoswami.com/sdgbook/free-write-journal-57/",
+      "corroboration": "https://prabhupadabooks.com/diaries/beginning/3/3/thursday_22_september",
+      "evidence": "date-conflict",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 24,
+        "sunset": 24,
+        "arunodaya": 24,
+        "gaurabda": 480,
+        "offset": -4,
+        "ianaOffsetNoon": -4
+      }
+    },
+    {
+      "date": "1968-08-16",
+      "place": "Montreal",
+      "comparisonMasa": 4,
+      "comparisonTithi": 7,
+      "description": "Janmastami",
+      "source": "https://vedabase.io/en/library/transcripts/680816jm-montreal/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 7,
+        "sunset": 8,
+        "arunodaya": 7,
+        "gaurabda": 482,
+        "offset": -4,
+        "ianaOffsetNoon": -4
+      }
+    },
+    {
+      "date": "1968-08-17",
+      "place": "Montreal",
+      "comparisonMasa": 4,
+      "comparisonTithi": 8,
+      "description": "Vyasa-puja",
+      "source": "https://vedabase.io/en/library/transcripts/680817vp-montreal/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 8,
+        "sunset": 9,
+        "arunodaya": 8,
+        "gaurabda": 482,
+        "offset": -4,
+        "ianaOffsetNoon": -4
+      }
+    },
+    {
+      "date": "1968-08-30",
+      "place": "Montreal",
+      "comparisonMasa": 4,
+      "comparisonTithi": 22,
+      "description": "Radhastami",
+      "source": "https://vedabase.io/en/library/transcripts/680830ad-montreal/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 21,
+        "sunset": 22,
+        "arunodaya": 21,
+        "gaurabda": 482,
+        "offset": -4,
+        "ianaOffsetNoon": -4
+      }
+    },
+    {
+      "date": "1969-02-07",
+      "place": "Los Angeles",
+      "comparisonMasa": 10,
+      "comparisonTithi": 4,
+      "description": "Bhaktisiddhanta appearance observance",
+      "source": "https://vedabase.io/en/library/transcripts/690207ba-los-angeles/",
+      "corroboration": "https://bbtirtha.org/EN/text/1334",
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 10,
+        "tithi": 4,
+        "sunset": 5,
+        "arunodaya": 4,
+        "gaurabda": 482,
+        "offset": -8,
+        "ianaOffsetNoon": -8
+      }
+    },
+    {
+      "date": "1969-03-27",
+      "place": "Honolulu",
+      "comparisonMasa": 11,
+      "comparisonTithi": 23,
+      "description": "Rama Navami",
+      "source": "https://vedabase.io/en/library/transcripts/690327rn-hawaii/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 11,
+        "tithi": 24,
+        "sunset": 24,
+        "arunodaya": 23,
+        "gaurabda": 483,
+        "offset": -10,
+        "ianaOffsetNoon": -10
+      }
+    },
+    {
+      "date": "1969-05-01",
+      "place": "Boston",
+      "comparisonMasa": 0,
+      "comparisonTithi": 28,
+      "description": "Nrsimha Caturdasi",
+      "source": "https://vedabase.io/en/library/transcripts/690501na-boston/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 0,
+        "tithi": 29,
+        "sunset": 29,
+        "arunodaya": 29,
+        "gaurabda": 483,
+        "offset": -4,
+        "ianaOffsetNoon": -4
+      }
+    },
+    {
+      "date": "1969-09-05",
+      "place": "Hamburg",
+      "comparisonMasa": 4,
+      "comparisonTithi": 8,
+      "description": "Vyasa-puja conclusion",
+      "source": "https://vedabase.io/en/library/transcripts/690905vp-hamburg/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 8,
+        "sunset": 9,
+        "arunodaya": 8,
+        "gaurabda": 483,
+        "offset": 1,
+        "ianaOffsetNoon": 1
+      }
+    },
+    {
+      "date": "1970-02-18",
+      "place": "Los Angeles",
+      "comparisonMasa": 9,
+      "comparisonTithi": 26,
+      "description": "Varaha appearance",
+      "source": "https://vedabase.io/en/library/transcripts/700218va-los-angeles/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 9,
+        "tithi": 27,
+        "sunset": 27,
+        "arunodaya": 27,
+        "gaurabda": 483,
+        "offset": -8,
+        "ianaOffsetNoon": -8
+      }
+    },
+    {
+      "date": "1971-08-29",
+      "place": "London",
+      "comparisonMasa": 4,
+      "comparisonTithi": 22,
+      "description": "Radhastami",
+      "source": "https://vedabase.io/en/library/transcripts/710829ra-london/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 22,
+        "sunset": 23,
+        "arunodaya": 22,
+        "gaurabda": 485,
+        "offset": 1,
+        "ianaOffsetNoon": 1
+      }
+    },
+    {
+      "date": "1971-09-01",
+      "place": "London",
+      "comparisonMasa": 4,
+      "comparisonTithi": 27,
+      "description": "Bhaktivinoda appearance, transcript metadata contradicts filename Sept3",
+      "source": "https://vedabase.io/en/library/transcripts/710903ba-london/",
+      "corroboration": "https://www.bbtirtha.org/EN/text/1334/8",
+      "evidence": "date-conflict",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 25,
+        "sunset": 26,
+        "arunodaya": 25,
+        "gaurabda": 485,
+        "offset": 1,
+        "ianaOffsetNoon": 1
+      }
+    },
+    {
+      "date": "1972-02-29",
+      "place": "Mayapur",
+      "comparisonMasa": 10,
+      "comparisonTithi": 29,
+      "description": "Gaura Purnima",
+      "source": "https://vedabase.io/en/library/transcripts/720229gpmay/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 10,
+        "tithi": 29,
+        "sunset": 0,
+        "arunodaya": 29,
+        "gaurabda": 485,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1972-09-02",
+      "place": "New Vrindavan",
+      "comparisonMasa": 4,
+      "comparisonTithi": 8,
+      "description": "Vyasa-puja",
+      "source": "https://vedabase.io/en/library/transcripts/720902vpnv/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 9,
+        "sunset": 10,
+        "arunodaya": 9,
+        "gaurabda": 486,
+        "offset": -4,
+        "ianaOffsetNoon": -4
+      }
+    },
+    {
+      "date": "1973-08-21",
+      "place": "London",
+      "comparisonMasa": 4,
+      "comparisonTithi": 7,
+      "description": "Janmastami",
+      "source": "https://vedabase.io/en/library/transcripts/730821jmlon/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 7,
+        "sunset": 7,
+        "arunodaya": 7,
+        "gaurabda": 487,
+        "offset": 1,
+        "ianaOffsetNoon": 1
+      }
+    },
+    {
+      "date": "1973-08-22",
+      "place": "London",
+      "comparisonMasa": 4,
+      "comparisonTithi": 8,
+      "description": "Vyasa-puja",
+      "source": "https://vedabase.io/en/library/transcripts/730822vplon/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 8,
+        "sunset": 8,
+        "arunodaya": 8,
+        "gaurabda": 487,
+        "offset": 1,
+        "ianaOffsetNoon": 1
+      }
+    },
+    {
+      "date": "1973-12-13",
+      "place": "Los Angeles",
+      "comparisonMasa": 8,
+      "comparisonTithi": 3,
+      "description": "Bhaktisiddhanta departure observance",
+      "source": "https://vedabase.io/en/library/transcripts/731213dbla/",
+      "corroboration": "https://www.bbtirtha.org/EN/text/1516",
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 8,
+        "tithi": 4,
+        "sunset": 4,
+        "arunodaya": 4,
+        "gaurabda": 487,
+        "offset": -8,
+        "ianaOffsetNoon": -8
+      }
+    },
+    {
+      "date": "1974-02-11",
+      "place": "Vrindavan",
+      "comparisonMasa": 10,
+      "comparisonTithi": 4,
+      "description": "Bhaktisiddhanta appearance observance",
+      "source": "https://vedabase.io/en/library/transcripts/740211bavrn/",
+      "corroboration": "https://bbtirtha.org/EN/text/1334",
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 10,
+        "tithi": 4,
+        "sunset": 5,
+        "arunodaya": 4,
+        "gaurabda": 487,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1974-05-05",
+      "place": "Bombay",
+      "comparisonMasa": 0,
+      "comparisonTithi": 28,
+      "description": "Nrsimha Caturdasi",
+      "source": "https://vedabase.io/en/library/transcripts/740505nabom/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 0,
+        "tithi": 28,
+        "sunset": 29,
+        "arunodaya": 28,
+        "gaurabda": 488,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1974-08-11",
+      "place": "Vrindavan",
+      "comparisonMasa": 4,
+      "comparisonTithi": 7,
+      "description": "Janmastami, transcript dated Aug11",
+      "source": "https://vedabase.io/en/library/transcripts/740811bgvrn/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 7,
+        "sunset": 7,
+        "arunodaya": 7,
+        "gaurabda": 488,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1974-09-23",
+      "place": "Calcutta",
+      "comparisonMasa": 4,
+      "comparisonTithi": 22,
+      "description": "Radhastami",
+      "source": "https://vedabase.io/en/library/transcripts/740923bgcal/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 22,
+        "sunset": 22,
+        "arunodaya": 22,
+        "gaurabda": 488,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1975-03-02",
+      "place": "Atlanta",
+      "comparisonMasa": 10,
+      "comparisonTithi": 4,
+      "description": "Bhaktisiddhanta appearance observance",
+      "source": "https://vedabase.io/en/library/transcripts/750302baatl/",
+      "corroboration": "https://bbtirtha.org/EN/text/1334",
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 10,
+        "tithi": 5,
+        "sunset": 5,
+        "arunodaya": 5,
+        "gaurabda": 488,
+        "offset": -4,
+        "ianaOffsetNoon": -4
+      }
+    },
+    {
+      "date": "1975-12-22",
+      "place": "Bombay",
+      "comparisonMasa": 8,
+      "comparisonTithi": 3,
+      "description": "Bhaktisiddhanta departure observance",
+      "source": "https://vedabase.io/en/library/transcripts/751222dbbom/",
+      "corroboration": "https://www.bbtirtha.org/EN/text/1516",
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 8,
+        "tithi": 3,
+        "sunset": 4,
+        "arunodaya": 3,
+        "gaurabda": 489,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1976-02-21",
+      "place": "Mayapur",
+      "comparisonMasa": 10,
+      "comparisonTithi": 4,
+      "description": "Bhaktisiddhanta appearance observance",
+      "source": "https://vedabase.io/en/library/transcripts/760221bamay/",
+      "corroboration": "https://bbtirtha.org/EN/text/1334",
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 10,
+        "tithi": 6,
+        "sunset": 6,
+        "arunodaya": 6,
+        "gaurabda": 489,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1976-08-19",
+      "place": "Hyderabad",
+      "comparisonMasa": 4,
+      "comparisonTithi": 8,
+      "description": "Vyasa-puja",
+      "source": "https://vedabase.io/en/library/transcripts/760819vphyd/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 4,
+        "tithi": 8,
+        "sunset": 8,
+        "arunodaya": 8,
+        "gaurabda": 490,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1976-12-10",
+      "place": "Hyderabad",
+      "comparisonMasa": 8,
+      "comparisonTithi": 3,
+      "description": "Bhaktisiddhanta departure observance",
+      "source": "https://vedabase.io/en/library/transcripts/761210dbhyd/",
+      "corroboration": "https://www.bbtirtha.org/EN/text/1516",
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 8,
+        "tithi": 3,
+        "sunset": 3,
+        "arunodaya": 3,
+        "gaurabda": 490,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1977-01-31",
+      "place": "Bhubaneswar",
+      "comparisonMasa": 9,
+      "comparisonTithi": 26,
+      "description": "Varaha Dvadasi",
+      "source": "https://vedabase.io/en/library/transcripts/770131vabhu/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 9,
+        "tithi": 25,
+        "sunset": 26,
+        "arunodaya": 25,
+        "gaurabda": 490,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1977-02-02",
+      "place": "Bhubaneswar",
+      "comparisonMasa": 9,
+      "comparisonTithi": 27,
+      "description": "Nityananda Trayodasi",
+      "source": "https://vedabase.io/en/library/transcripts/770202nabhu/",
+      "corroboration": null,
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 9,
+        "tithi": 27,
+        "sunset": 28,
+        "arunodaya": 27,
+        "gaurabda": 490,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1977-02-08",
+      "place": "Mayapur",
+      "comparisonMasa": 10,
+      "comparisonTithi": 4,
+      "description": "Bhaktisiddhanta appearance observance",
+      "source": "https://vedabase.io/en/library/transcripts/770208bamay/",
+      "corroboration": "https://bbtirtha.org/EN/text/1334",
+      "evidence": "festival",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 10,
+        "tithi": 4,
+        "sunset": 4,
+        "arunodaya": 4,
+        "gaurabda": 490,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    },
+    {
+      "date": "1977-11-14",
+      "place": "Vrindavan",
+      "comparisonMasa": 6,
+      "comparisonTithi": 18,
+      "description": "Prabhupada departure, 19:30",
+      "source": "https://vedabase.io/en/library/spl/2/55/",
+      "corroboration": "https://www.drikpanchang.com/iskcon/acharya/prabhupada/shrila-prabhupada-disappearance.html?year=1971",
+      "evidence": "explicit-time+independent",
+      "calendar": "gregorian",
+      "expectedEngine": {
+        "masa": 6,
+        "tithi": 18,
+        "sunset": 18,
+        "arunodaya": 18,
+        "gaurabda": 491,
+        "offset": 5.5,
+        "ianaOffsetNoon": 5.5
+      }
+    }
+  ],
+  "adjacent": [
+    {
+      "date": "1936-12-31",
+      "place": "Calcutta",
+      "masa": 8,
+      "tithi": 3
+    },
+    {
+      "date": "1966-09-21",
+      "place": "New York City",
+      "masa": 4,
+      "tithi": 22
+    },
+    {
+      "date": "1966-09-22",
+      "place": "New York City",
+      "masa": 4,
+      "tithi": 23
+    },
+    {
+      "date": "1968-08-31",
+      "place": "Montreal",
+      "masa": 4,
+      "tithi": 22
+    },
+    {
+      "date": "1969-03-26",
+      "place": "Honolulu",
+      "masa": 11,
+      "tithi": 23
+    },
+    {
+      "date": "1970-02-17",
+      "place": "Los Angeles",
+      "masa": 9,
+      "tithi": 26
+    },
+    {
+      "date": "1971-09-03",
+      "place": "London",
+      "masa": 4,
+      "tithi": 27
+    },
+    {
+      "date": "1972-09-01",
+      "place": "New Vrindavan",
+      "masa": 4,
+      "tithi": 8
+    },
+    {
+      "date": "1975-03-01",
+      "place": "Atlanta",
+      "masa": 10,
+      "tithi": 4
+    },
+    {
+      "date": "1976-02-19",
+      "place": "Mayapur",
+      "masa": 10,
+      "tithi": 3
+    },
+    {
+      "date": "1976-02-20",
+      "place": "Mayapur",
+      "masa": 10,
+      "tithi": 4
+    },
+    {
+      "date": "1977-02-01",
+      "place": "Bhubaneswar",
+      "masa": 9,
+      "tithi": 26
+    }
+  ],
+  "moments": [
+    {
+      "date": "1937-01-01 05:30",
+      "place": "Calcutta",
+      "tithi": 4,
+      "previous": {
+        "year": 1937,
+        "month": 1,
+        "day": 1,
+        "hour": 3,
+        "minute": 45,
+        "second": 0,
+        "offset": 5.5
+      },
+      "next": {
+        "year": 1937,
+        "month": 1,
+        "day": 2,
+        "hour": 4,
+        "minute": 1,
+        "second": 59,
+        "offset": 5.5
+      }
+    },
+    {
+      "date": "1874-02-06 15:30",
+      "place": "Puri",
+      "tithi": 4,
+      "previous": {
+        "year": 1874,
+        "month": 2,
+        "day": 6,
+        "hour": 1,
+        "minute": 16,
+        "second": 32,
+        "offset": 5.352777777777778
+      },
+      "next": {
+        "year": 1874,
+        "month": 2,
+        "day": 7,
+        "hour": 3,
+        "minute": 59,
+        "second": 14,
+        "offset": 5.352777777777778
+      }
+    },
+    {
+      "date": "1977-11-14 19:30",
+      "place": "Vrindavan",
+      "tithi": 18,
+      "previous": {
+        "year": 1977,
+        "month": 11,
+        "day": 14,
+        "hour": 2,
+        "minute": 7,
+        "second": 15,
+        "offset": 5.5
+      },
+      "next": {
+        "year": 1977,
+        "month": 11,
+        "day": 14,
+        "hour": 22,
+        "minute": 52,
+        "second": 27,
+        "offset": 5.5
+      }
+    }
+  ]
+}
