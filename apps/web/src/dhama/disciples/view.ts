@@ -50,7 +50,7 @@ export function makeView(D, selected = 0) {
     const rp = places.slice(0,24).map(([k]) => `<button type="button" data-p="${k}"${on("p",k)}>${esc(placeName(k))}</button>`).join("");
     return {bars, at, ry, rp};
   };
-  const dhamaMark = p => { const id=p[4].dhama; if(!id)return ""; const href=D.dhamaPages?.[id], text=esc(p[1]==="f"?W.manifestedF:W.manifested); return href?`<a class="dhama-mark" href="${esc(href)}">${text}</a>`:`<span class="dhama-mark">${text}</span>`; };
+  const dhamaMark = p => { const id=p[4].dhama; if(!id)return ""; const href=D.dhamaPages?.[id], text=esc(p[1]>1?W.manifestedF:W.manifested); return href?`<a class="dhama-mark" href="${esc(href)}">${text}</a>`:`<span class="dhama-mark">${text}</span>`; };
   const name = (i) => { const p = D.p[i]; return `<li><button type="button" data-i="${i}">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</button>${dhamaMark(p)}</li>`; };
   const cmp = new Intl.Collator(L, { sensitivity: "base" }).compare;
   const block = (head, side, ids, h) => `<div class="g"><div class="w">${head ? `<${h}>${esc(head)}</${h}>` : ""}${side ? `<span>${esc(side)}</span>` : ""}</div><ul>${ids.map(name).join("")}</ul></div>`;
