@@ -14,6 +14,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { plural } from "./ui/primitives";
 import { validLibraryToc, publishLibraryToc } from "./library/tocState";
+import { loadProseEntry, restoreProseEntry, useProseEntryPosition } from "./library/proseEntry";
 import { loadChapterAnchor, restoreChapterAnchor, useChapterReadingAnchor, chapterLayoutReady, chapterProgressAllowed, type ChapterAnchor, type ChapterLayout } from "./library/chapterAnchor";
 import { splitInsets } from "./ui/verseInset";
 
@@ -2382,10 +2383,13 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
   }, [printing, chapter.id, chapter.number, chapter.title_ru, work, numbered, bookTitle]);
 
   const resumeAnchor = useRef<{ ref: string; frac: number } | null>(null);
+  const resumeEntry = useRef<ReturnType<typeof loadProseEntry>>(null);
+  const captureEntry = useRef<() => void>(() => {});
   const restoredRef = useRef(false), proseResumeIdentity = useRef<string | null>(null);
   if (resumeAnchor.current === null || (LIB && proseResumeIdentity.current !== chapter.id)) {
     const r = getReading(work);
     proseResumeIdentity.current = chapter.id;
+    resumeEntry.current = LIB ? loadProseEntry(work, chapter.id, prHref) : null;
     restoredRef.current = false;
     resumeAnchor.current = r && r.ref === chapter.id ? { ref: chapter.id, frac: r.posFrac || 0 } : { ref: "", frac: 0 };
   }
@@ -2395,21 +2399,25 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
   useEffect(() => {
     if (paras === null || restoredRef.current || (LIB && (!activeLayer || proseLoadedIdentity.current !== chapter.id || !paras.length || (blocks && !blocks.length)))) return;
     const a = resumeAnchor.current;
-    if (!a || a.ref !== chapter.id || a.frac <= (LIB ? 0 : 0.02)) { restoredRef.current = true; return; }
+    const entry = resumeEntry.current;
+    if (!entry && (!a || a.ref !== chapter.id || a.frac <= (LIB ? 0 : 0.02))) { restoredRef.current = true; return; }
     let r1 = 0;
     let r2 = 0;
     r1 = requestAnimationFrame(() => {
       r2 = requestAnimationFrame(() => {
         const el = scrollRef.current;
         if (el) {
-          const denom = el.scrollHeight - el.clientHeight;
-          if (denom > 4) el.scrollTop = Math.min(denom, a.frac * denom);
+          if (!(LIB && entry && restoreProseEntry(el, entry)) && a?.ref === chapter.id) {
+            const denom = el.scrollHeight - el.clientHeight;
+            if (denom > 4) el.scrollTop = Math.min(denom, a.frac * denom);
+          }
         }
         restoredRef.current = true;
       });
     });
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
   }, [paras, chapter.id, activeLayer]);
+  useProseEntryPosition({ work, chapter: chapter.id, href: prHref, node: scrollRef, ready: activeLayer && proseLoadedIdentity.current === chapter.id && !!paras?.length && (!blocks || !!blocks.length), restored: restoredRef, capture: captureEntry });
 
   const idx = chapters ? chapters.findIndex((c) => c.id === chapter.id) : -1;
   const prev = chapters && idx > 0 ? chapters[idx - 1] : null;
@@ -2430,15 +2438,15 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
 
   const nextBar = (
     <nav className={LIB ? "rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
-        <NavAction arrow="prev" disabled={!prev} onClick={() => prev && onOpenChapter(prev)}>{tx("Назад#глава")}</NavAction>
-        <NavAction onClick={() => onToContents(chapter.id)}>{tx("К содержанию")}</NavAction>
-        <NavAction arrow="next" disabled={!next} onClick={() => next && onOpenChapter(next)}>{tx("Вперёд#глава")}</NavAction>
+        <NavAction arrow="prev" disabled={!prev} onClick={() => { if (prev) { if (LIB) captureEntry.current(); onOpenChapter(prev); } }}>{tx("Назад#глава")}</NavAction>
+        <NavAction onClick={() => { if (LIB) captureEntry.current(); onToContents(chapter.id); }}>{tx("К содержанию")}</NavAction>
+        <NavAction arrow="next" disabled={!next} onClick={() => { if (next) { if (LIB) captureEntry.current(); onOpenChapter(next); } }}>{tx("Вперёд#глава")}</NavAction>
       </nav>
   );
 
   const header = (
     <header style={chapterBar ? undefined : { flexShrink: 0, height: 56, display: "flex", alignItems: "center", gap: 4, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${collapsed ? LINE : "transparent"}`, transition: "border-color .2s", zIndex: 2 }}>
-        <NavBtn ariaLabel={tx("Назад")} onClick={onBack}><BackIcon size={22} /></NavBtn>
+        <NavBtn ariaLabel={tx("Назад")} onClick={() => { if (LIB) captureEntry.current(); onBack(); }}><BackIcon size={22} /></NavBtn>
         {chapterBar ? (
           <div className="lib-chapter-title"><button type="button" aria-label={chapter.title_ru} onClick={() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; }}>{chNo(chapter.number) || renderTitle(chapter.title_ru)}</button></div>
         ) : <div style={{ flex: 1, minWidth: 0, textAlign: "center", opacity: collapsed ? 1 : 0, transform: collapsed ? "none" : "translateY(3px)", transition: "opacity .2s, transform .2s" }}>
@@ -2455,7 +2463,7 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
     <div className="rd-page rd-chapter" style={{ background: PAPER, ...(splitReader ? { left: 0, right: "auto", width: 380, maxWidth: 380, margin: 0 } : {}) }}>
       {chapterBar ? createPortal(header, chapterBar) : header}
 
-      <div data-read-scroll="" ref={scrollRef} onScroll={(e) => setCollapsed((e.target as HTMLDivElement).scrollTop > 56)}
+      <div data-read-scroll="" data-prose-chapter={LIB ? chapter.id : undefined} ref={scrollRef} onScroll={(e) => setCollapsed((e.target as HTMLDivElement).scrollTop > 56)}
         style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
         <div style={{ margin: "0 auto", padding: "16px 24px calc(48px + env(safe-area-inset-bottom) + var(--player-extra))" }}>
           <div style={{ textAlign: "center", marginBottom: 2 }}>
