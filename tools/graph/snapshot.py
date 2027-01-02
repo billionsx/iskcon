@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Снимок открытых таблиц базы для сборки сводки связей: python3 tools/graph/snapshot.py <папка>. Только чтение."""
-import json, sys
+"""Снимок открытых таблиц базы для сводки связей: python3 tools/graph/snapshot.py apps/web/src/dhama/graph/base.json.gz. Базу только читает.
+
+Сборка сайта берёт личности, святые места, центры, молитвы, записи и рецепты прежней базы из этого файла (sources.ts). Обновляет его graph-probe.yml."""
+import gzip, json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import d1
@@ -13,9 +15,8 @@ TABLES = {
     "prayers": ("slug,name,author_slug,author_name,substr(text,1,4000) AS text", "lang='ru'"), "recipes": ("slug,title,subtitle", "1=1"), "recipe_deities": ("recipe_slug,entity_id", "1=1"),
     "kirtan_artists": ("slug,name,role,era,entity_id", "1=1"), "kirtan_albums": ("id,artist_slug,title,year,type", "1=1"), "kirtan_tracks": ("id,artist_slug,title,duration", "broken=0"),
     "katha_speakers": ("slug,name,role", "1=1"), "katha_albums": ("id,speaker_slug,title,year,note", "1=1"), "katha_tracks": ("id,album_id,title,duration", "1=1"),
-    "feed_media": ("id,source_label,url,thumb,published_at,title_en,title_ru,summary_ru", "status='published'"), "quotes": ("id,personality_slug,speaker,text,source", "lang='ru'"),
-}
-out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
+    }
+out, snap = Path(sys.argv[1]), {}
 
 
 # Закрытое: личности, чьё место в Махабхава Дхаме ещё только готовится. В сводку, в поиск и в открытый снимок они не попадают.
@@ -29,10 +30,12 @@ def one(t):
     cols = ",".join(c for c in cols.split(",") if not c.isidentifier() or c in have) if "(" not in cols else cols
     rows = d1.rows(t, cols, where)
     rows = [r for r in rows if not ({r.get("entity_id"), r.get("from_id"), r.get("to_id"), r.get("id") if t == "entities" else None} & CLOSED)]
-    (out / f"{t}.json").write_text(json.dumps(rows, ensure_ascii=False))
+    snap[t] = rows
     return f"{t} {len(rows)}"
 
 
 with ThreadPoolExecutor(6) as p:
     for line in p.map(one, TABLES):
         print(line)
+out.write_bytes(gzip.compress(json.dumps({k: snap[k] for k in sorted(snap)}, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
+print(out, out.stat().st_size // 1024, "КБ")

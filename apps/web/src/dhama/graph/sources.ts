@@ -1,36 +1,42 @@
 /**
- * Сводка связей всего сайта: bun tools/graph/build.ts <снимок базы> <куда>. Закон: docs/dhama/svyazi.md.
+ * Сводка связей всего сайта: что есть на сайте и как одно связано с другим. Закон: docs/dhama/svyazi.md.
  *
- * Читает то, что уже есть (файлы сайта и снимок открытых таблиц базы, tools/graph/snapshot.py), и складывает сущности и связи к одному виду:
- * nodes.jsonl, edges.jsonl, words.json. Источники не меняет. Одна сущность из нескольких источников сходится к одному ключу: join() ниже.
- * Закрытое не входит: о составе Махабхава Дхамы говорит только открытый список original-extras.json, у личностей из базы берётся только опубликованное.
+ * Читает то, что уже есть (файлы сайта и снимок открытых таблиц базы, base.json.gz), и приводит сущности и связи к одному виду. Источники не меняет.
+ * Одна сущность из нескольких источников сходится к одному ключу. Закрытое не входит: о составе Махабхава Дхамы говорит только открытый список
+ * original-extras.json, личностей, чьё место ещё готовится, нет уже в снимке. Указатель для поиска из сводки делает pack.ts.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { join as path } from "node:path";
-import { KINDS, RELS, type Edge, type Kind, type Node, type Rel, type Sure } from "../../apps/web/src/dhama/graph/model";
-import { core, forms, index, near, split } from "../../apps/web/src/dhama/graph/words";
-import { HEADS } from "../../apps/web/src/dhama/persons/heads";
-import { SITE_ORDER, SITE_PAGES, DHAMA_PARTS, LEVELS, sayOf, DHAMA_SLUGS } from "../../apps/web/src/dhama/pages";
-import { ETERNAL, ETERNAL_RU, REFS, SOULS } from "../../apps/web/src/dhama/chrono/data";
-import { captionFact, compileCatalogue, code } from "../../apps/web/src/dhama/archive/photos/catalogue";
+import { KINDS, RELS, type Edge, type Kind, type Node, type Rel, type Sure } from "./model";
+import { core, forms, index, near, split } from "./words";
+import { HEADS } from "../persons/heads";
+import { SITE_ORDER, SITE_PAGES, DHAMA_PARTS, LEVELS, sayOf, DHAMA_SLUGS } from "../pages";
+import { ETERNAL, ETERNAL_RU, REFS, SOULS } from "../chrono/data";
+import { thumbFor } from "../../personaGallery";
+import { captionFact, compileCatalogue, code } from "../archive/photos/catalogue";
 
-const ROOT = path(import.meta.dirname, "../.."), WEB = path(ROOT, "apps/web"), D = path(WEB, "src/dhama"), SNAP = process.argv[2], OUT = process.argv[3];
-if (!SNAP || !OUT) { console.error("bun tools/graph/build.ts <снимок базы> <куда>"); process.exit(1); }
-const json = <T = any>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T, db = <T = any>(t: string): T[] => json<T[]>(path(SNAP, t + ".json"));
+export interface Entry extends Node { /** Слова, по которым ищут, но которые не показывают. */ extra?: string }
+export interface Graph { nodes: Map<string, Entry>; edges: Map<string, Edge>; alias: Map<string, string>; lost: [string, number][]; merged: string[]; counts: { inDhama: number; life: number; photos: number; records: number } }
 type P2 = { en: string; ru: string };
 
-const nodes = new Map<string, Node>(), edges = new Map<string, Edge>(), alias = new Map<string, string>(), lost = new Map<string, number>();
+/** web — папка apps/web. */
+export function collect(web: string): Graph {
+const ROOT = path(web, "../.."), WEB = web, D = path(WEB, "src/dhama"), HERE = path(D, "graph");
+const json = <T = any>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T, BASE = JSON.parse(gunzipSync(readFileSync(path(HERE, "base.json.gz"))).toString("utf8")) as Record<string, any[]>, db = <T = any>(t: string): T[] => BASE[t] as T[];
+
+const nodes = new Map<string, Entry>(), edges = new Map<string, Edge>(), alias = new Map<string, string>(), lost = new Map<string, number>();
 const real = (k: string): string => { let n = 0; while (alias.has(k) && n++ < 5) k = alias.get(k)!; return k; };
 const miss = (what: string) => lost.set(what, (lost.get(what) ?? 0) + 1);
 const cut = (s: string | undefined | null, n: number) => { const t = (s ?? "").replace(/\s+/g, " ").trim(); if (t.length <= n) return t; const c = t.slice(0, n), at = c.lastIndexOf(" "); return c.slice(0, at > n * 0.6 ? at : n).replace(/[\s,;:.–-]+$/, "") + "…"; };
 /** Новая сущность или дополнение к той, что уже есть: заполненное не затирается, имена и тексты складываются. */
-function put(n: Node): string {
+function put(n: Entry): string {
   const key = real(n.key), old = nodes.get(key);
   if (!old) { nodes.set(key, { ...n, key }); return key; }
   for (const k of ["type", "ru", "en", "lineRu", "lineEn", "href", "img", "date", "to", "place", "lat", "lng", "dhama", "sure"] as const) if ((old[k] === undefined || old[k] === "") && n[k] !== undefined) (old as any)[k] = n[k];
   old.rank = Math.max(old.rank, n.rank); old.names = [...new Set([...(old.names ?? []), ...(n.names ?? []), n.ru, n.en])].filter(Boolean);
-  if ((n as any).extra) (old as any).extra = [(old as any).extra, (n as any).extra].filter(Boolean).join("\n");
+  if (n.extra) old.extra = [old.extra, n.extra].filter(Boolean).join("\n");
   for (const k of ["textRu", "textEn"] as const) if (n[k] && !(old[k] ?? "").includes(n[k]!)) old[k] = [old[k], n[k]].filter(Boolean).join("\n");
   return key;
 }
@@ -59,7 +65,7 @@ const km = (a: number, b: number, c: number, d: number) => { const r = Math.PI /
 const placeBy = new Map<string, string>();   // имя места в нижнем регистре → ключ
 const nameKey = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC").toLowerCase().replace(/ё/g, "е").replace(/[‐‑–—-]/g, "-").trim();
 const know = (name: string, key: string) => { const k = nameKey(name); if (k && !placeBy.has(k)) placeBy.set(k, key); };
-for (const line of readFileSync(path(import.meta.dirname, "cities.txt"), "utf8").split("\n")) {
+for (const line of readFileSync(path(HERE, "cities.txt"), "utf8").split("\n")) {
   if (!line || line.startsWith("#")) continue;
   const [id, en, ru, where, at, also = ""] = line.split("|"), [lat, lng] = at ? at.split(",").map(Number) : [], key = `place:${id}`, names = also.split(";").filter(Boolean), sea = where === "-", part = where.startsWith("~");
   put({ key, kind: "place", type: sea ? "sea" : part ? "region" : "city", ru, en, lat, lng, rank: 40, names, src: "cities" });
@@ -112,14 +118,13 @@ for (const n of NAMES as any[]) { if (n.kind === "canonical") (canon.get(n.entit
 const entKind = new Map<string, string>();
 /** О ком сайт рассказывает сам: тексты прежней базы о них не показываются, по ним только ищут. */
 const told = new Set([...HEADS.map((h) => `person:${h.id}`), ...["chaitanya", "svarupa-damodara-goswami", "sarvabhauma-bhattacharya", "rupa-goswami", "prataparudra", "bhavananda-raya", "pradyumna-mishra"].map((x) => `person:${x}`)]), own = (k: string) => told.has(k);
-const { thumbFor } = await import("../../apps/web/src/personaGallery");
 const KIND: Record<string, Kind> = { personality: "person", place: "place", scripture: "work" };
 for (const e of ENT as any[]) {
   const c = canon.get(e.id) ?? {}, kind = KIND[e.type]; if (!kind) { miss(`вид сущности ${e.type}`); continue; }
   let key = kind === "person" ? personKey(e.id) : `${kind}:${e.id}`; const ru = c.ru ?? c.en ?? e.id, en = c.iast ?? c.en ?? ru, p = PROF.get(e.id) as any;
   if (kind === "place") { const same = placeBy.get(nameKey(ru)) ?? placeBy.get(nameKey(en)); if (same) { alias.set(key, same); key = same; } }
   entKind.set(e.id, key); const full = [p?.summary, p?.biography, p?.contribution].filter(Boolean).join("\n"), lila = kind === "person" ? LILA.find(([x]) => CATS.get(e.id)?.includes(x)) : undefined;
-  put({ key, kind, type: kind === "place" ? "holy" : undefined, ru, en, lineRu: cut(law(e.note) || law(p?.summary), 150) || lila?.[1], lineEn: lila?.[2], img: kind === "person" ? thumbFor(e.id, IMG.get(e.id) as string) ?? undefined : undefined, names: others.get(e.id), extra: full, ...(own(key) ? {} : { textRu: law(full) || undefined }), rank: 30, src: `entities/${e.id}` } as Node);
+  put({ key, kind, type: kind === "place" ? "holy" : undefined, ru, en, lineRu: cut(law(e.note) || law(p?.summary), 150) || lila?.[1], lineEn: lila?.[2], img: kind === "person" ? thumbFor(e.id, IMG.get(e.id) as string) ?? undefined : undefined, names: others.get(e.id), extra: full, ...(own(key) ? {} : { textRu: law(full) || undefined }), rank: 30, src: `entities/${e.id}` });
   if (kind === "place") for (const n of others.get(e.id) ?? []) know(n, real(key));
 }
 /** Страницы личностей. */
@@ -162,7 +167,7 @@ for (const d of db("dhamas") as any[]) dhamaKey[d.id] = placeBy.get(nameKey(d.na
 const tirtha = new Map<string, string>();
 for (const t of db("tirthas") as any[]) {
   const same = placeBy.get(nameKey(t.name)) ?? (t.iast ? placeBy.get(nameKey(t.iast)) : undefined), key = same ?? `place:${t.dhama_id}-${t.id}`;
-  const k = put({ key, kind: "place", type: "holy", ru: t.name, en: t.iast || t.name, lineRu: cut(law(t.blurb), 150) || undefined, textRu: law([t.blurb, t.about].filter(Boolean).join("\n")) || undefined, extra: [t.blurb, t.about].filter(Boolean).join("\n"), lat: t.lat ?? undefined, lng: t.lng ?? undefined, img: t.hero_image || undefined, rank: 35, href: `/dhama/${t.dhama_id}/${t.id}`, ruOnly: 1, src: `tirthas/${t.id}` } as Node);
+  const k = put({ key, kind: "place", type: "holy", ru: t.name, en: t.iast || t.name, lineRu: cut(law(t.blurb), 150) || undefined, textRu: law([t.blurb, t.about].filter(Boolean).join("\n")) || undefined, extra: [t.blurb, t.about].filter(Boolean).join("\n"), lat: t.lat ?? undefined, lng: t.lng ?? undefined, img: t.hero_image || undefined, rank: 35, href: `/dhama/${t.dhama_id}/${t.id}`, ruOnly: 1, src: `tirthas/${t.id}` });
   tirtha.set(t.id, k); tirtha.set(`${t.dhama_id}/${t.id}`, k); tie(k, "within", dhamaKey[t.dhama_id], "tirthas");
 }
 for (const r of db("tirtha_persons") as any[]) { const k = r.entity_id && entKind.get(r.entity_id); if (k) tie(k, k.startsWith("person:") ? "was-at" : "see", tirtha.get(r.tirtha_id), "tirtha_persons", { sure: "secondary" }); }
@@ -235,7 +240,7 @@ for (const s of SOULS) for (const t of s.ties) tie(soul.get(s.id), TK[t.kind], s
 remember();
 
 /* ── дни явления и ухода ── */
-const CALN = json<Record<string, [string, string, string?]>>(path(import.meta.dirname, "calendar.json"));
+const CALN = json<Record<string, [string, string, string?]>>(path(HERE, "calendar.json"));
 const cal = json<any>(path(WEB, "public/data/vaisnava-calendar.json")).events as { date: string; title: string; orig: string; type: string }[];
 const dayOf = new Map<string, string>(); for (const [id, d] of Object.entries(json<Record<string, any>>(path(D, "persons/days.json")))) if (id !== "_") for (const w of ["appearance", "disappearance"]) if (d[w]?.event) dayOf.set(d[w].event, resolvePerson(id));
 /** Личность календаря: о прежних временах, поэтому однофамильцы из списка учеников не подходят. */
@@ -337,27 +342,10 @@ for (const [k, r, S] of later) {
 
 /* ── проверка и выпуск ── */
 for (const [k, e] of [...edges]) { const a = real(e.from), b = real(e.to); if (!nodes.has(a) || !nodes.has(b)) { edges.delete(k); miss(`связь без конца: ${e.rel} ${nodes.has(a) ? b : a}`); } else if (a !== e.from || b !== e.to) { edges.delete(k); if (a !== b) edges.set(`${a}|${e.rel}|${b}`, { ...e, from: a, to: b }); } }
-const deg = new Map<string, number>(); for (const e of edges.values()) { deg.set(e.from, (deg.get(e.from) ?? 0) + 1); deg.set(e.to, (deg.get(e.to) ?? 0) + 1); }
-const around = new Map<string, Set<string>>(); const CONTEXT: Rel[] = ["at", "within", "who", "made-by", "author-of", "disciple-of", "about", "is-in-krishna-lila", "initiated-at"];
-for (const e of edges.values()) if (CONTEXT.includes(e.rel)) { const big = (k: string) => (deg.get(k) ?? 0) > 400; (around.get(e.from) ?? around.set(e.from, new Set()).get(e.from)!).add(e.to); if (e.rel === "author-of" && !big(e.to)) (around.get(e.to) ?? around.set(e.to, new Set()).get(e.to)!).add(e.from); }
-const CITY = new Map<string, string>(); for (const e of edges.values()) if (e.rel === "within") CITY.set(e.from, e.to);
-mkdirSync(OUT, { recursive: true }); const rows: string[] = [], vocab = new Map<string, number>(); let n = 0;
-const UA = (u?: string) => (u && /^(\/|https:\/\/)/.test(u) ? u : undefined);
-for (const x of [...nodes.values()].sort((a, b) => a.key.localeCompare(b.key))) {
+for (const x of nodes.values()) {
   for (const l of ["ru", "en"] as const) if (/[<>]/.test(x[l])) x[l] = x[l].replace(/<[^>]*>/g, "");
   if (x.kind === "person") { x.ru = x.ru.replace(/ Деви Даси(?= |$)/, " деви даси").replace(/ Дас(а?)(?= |$)/g, " дас$1"); x.en = x.en.replace(/ Dev[īi] Dās[īi](?= |$)/, " devī dāsī").replace(/ Dāsa(?= |$)/g, " dāsa"); }
   if ((x.lineRu ?? "").length < 12 && x.kind === "place" && x.type === "holy") x.lineRu = undefined;
-  const ctx = [...(around.get(x.key) ?? [])].slice(0, 24).flatMap((k) => { const y = nodes.get(k)!, up = y.kind === "place" ? nodes.get(CITY.get(k) ?? "") : undefined; return [y.ru, y.en, ...(y.kind === "place" ? y.names ?? [] : []), up?.ru, up?.en]; });
-  const name = index(x.ru, x.en, ...(x.names ?? [])), about = index(x.lineRu, x.lineEn, x.date?.slice(0, 4), KINDS[x.kind].word, ...ctx), body = index(x.textRu, x.textEn, (x as any).extra);
-  if (x.kind !== "photo" && x.kind !== "event") for (const w of name.split(" ")) if (/^[a-z]{4,}$/.test(w)) vocab.set(w, (vocab.get(w) ?? 0) + 1);
-  const rank = Math.round(x.rank + Math.min(15, Math.log2(1 + (deg.get(x.key) ?? 0)) * 1.5)), place = x.place ?? (x.kind === "place" ? x.key : undefined);
-  const row = [x.key, x.kind, x.type ?? null, x.ru, x.en, x.lineRu || null, x.lineEn || null, UA(x.href) ?? null, x.ruOnly ?? 0, UA(x.img) ?? null, x.date ?? null, x.to ?? null, x.date ? +x.date.slice(0, 4) : null, place ?? null, x.lat ?? null, x.lng ?? null, rank, x.dhama ?? 0, x.sure ?? null, x.src, x.textRu ? cut(x.textRu, 8000) : null, x.textEn ? cut(x.textEn, 8000) : null, name, about, body];
-  rows.push(JSON.stringify([createHash("sha256").update(JSON.stringify(row)).digest("hex").slice(0, 16), ...row])); n++;
 }
-writeFileSync(path(OUT, "nodes.jsonl"), rows.join("\n") + "\n");
-writeFileSync(path(OUT, "edges.jsonl"), [...edges.values()].sort((a, b) => (a.from + a.rel + a.to).localeCompare(b.from + b.rel + b.to)).map((e) => JSON.stringify([e.from, e.rel, e.to, e.note ?? null, e.sure ?? null, e.src])).join("\n") + "\n");
-writeFileSync(path(OUT, "alias.json"), JSON.stringify([...alias.keys()].map((k) => [k, real(k)]).filter(([a, b]) => a !== b && nodes.has(b)))); writeFileSync(path(OUT, "typo.json"), JSON.stringify([...vocab.keys()].flatMap((w) => near(w).map((d) => [d, w]))));
-const tally = (xs: Iterable<string>) => Object.fromEntries([...[...xs].reduce((m, k) => m.set(k, (m.get(k) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]));
-const stats = { nodes: n, edges: edges.size, kinds: tally([...nodes.values()].map((x) => x.kind)), rels: tally([...edges.values()].map((e) => e.rel)), sources: tally([...edges.values()].map((e) => e.src.split("/")[0])), alone: [...nodes.keys()].filter((k) => !deg.get(k)).length, inDhama, merged: merged.length, life: lifeN, photos: photoN, records: recN, words: vocab.size };
-writeFileSync(path(OUT, "stats.json"), JSON.stringify(stats, null, 1)); writeFileSync(path(OUT, "lost.txt"), [...lost].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v}\t${k}`).join("\n")); writeFileSync(path(OUT, "merged.txt"), merged.join("\n"));
-console.log(JSON.stringify(stats, null, 1)); console.log(`не разобрано: ${lost.size} (lost.txt)`);
+return { nodes, edges, alias: new Map([...alias.keys()].map((k) => [k, real(k)] as [string, string]).filter(([a, b]) => a !== b && nodes.has(b))), lost: [...lost].sort((a, b) => b[1] - a[1]), merged, counts: { inDhama, life: lifeN, photos: photoN, records: recN } };
+}
