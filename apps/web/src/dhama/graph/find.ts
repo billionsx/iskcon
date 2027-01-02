@@ -53,7 +53,7 @@ export class Index {
   /** Слова указателя, подходящие слову запроса: точные и, если можно, начинающиеся с него. */
   async words(t: Term, prefix: boolean): Promise<[exact: boolean, postings: number[][]][]> {
     const out: [boolean, number[][]][] = [], seen = new Set<string>();
-    for (const f of t.forms) { const s = await this.json<Record<string, number[][]>>(`t/${f.slice(0, 2)}.json`); if (!s) continue; if (Object.hasOwn(s, f) && !seen.has(f)) { seen.add(f); out.push([true, s[f]]); } if (prefix && f.length > 1 && !/^\d/.test(f)) for (const w in s) if (w !== f && w.startsWith(f) && !seen.has(w)) { seen.add(w); out.push([false, s[w]]); } }
+    for (const f of t.forms) { const s = await this.json<Record<string, number[][]>>(`t/${f.slice(0, 2)}.json`); if (!s) continue; if (Object.prototype.hasOwnProperty.call(s, f) && !seen.has(f)) { seen.add(f); out.push([true, s[f]]); } if (prefix && f.length > 1 && !/^\d/.test(f)) for (const w in s) if (w !== f && w.startsWith(f) && !seen.has(w)) { seen.add(w); out.push([false, s[w]]); } }
     return out;
   }
 }

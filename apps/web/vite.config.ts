@@ -8,6 +8,9 @@ import { build as buildWorks } from "./src/library/acharya/works.build";
 import { build as buildShelves } from "./src/library/shelf.build";
 import { build as buildBook } from "./src/dhama/book/build";
 import { build as buildDisciples } from "./src/dhama/disciples/build";
+import { build as buildSearch } from "./src/dhama/search/build";
+import { pack as packGraph } from "./src/dhama/graph/pack";
+import { collect as collectGraph, type Graph } from "./src/dhama/graph/sources";
 import { build as buildPhotos } from "./src/dhama/archive/photos/build";
 import { build as buildChrono } from "./src/dhama/chrono/build";
 
@@ -86,6 +89,12 @@ function photos(): Plugin {
   return { name: "photos", apply: "build", buildStart() { buildPhotos(root, null); }, closeBundle() { buildPhotos(root, resolve(process.cwd(), "dist")); } };
 }
 
+/** Связи и поиск (src/dhama/graph, src/dhama/search): сводка всего сайта, её указатель для воркера и страница поиска. */
+function search(): Plugin {
+  const web = process.cwd(); let g: Graph;
+  return { name: "search", apply: "build", buildStart() { g = collectGraph(web); }, closeBundle() { const dist = resolve(web, "dist"); console.log(packGraph(g, dist).join("\n")); buildSearch(resolve(web, "src/dhama/search"), dist, g); } };
+}
+
 /** Хронология Парампары (src/dhama/chrono): готовая страница на 14 вариантах языков. */
 function chrono(): Plugin {
   const root = resolve(process.cwd(), "src/dhama/chrono");
@@ -118,7 +127,7 @@ function guard(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), photos(), chrono(), works(), shelves(), words()],
+  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), photos(), search(), chrono(), works(), shelves(), words()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

@@ -45,7 +45,7 @@ export function pack(g: Graph, out: string): string[] {
     f.forEach((s, k) => { const w = s ? s.split(" ") : []; total += w.length; for (const v of w) say(v, k as 0 | 1 | 2, i); }); len[i] = Math.min(65535, total);
     if (x.kind !== "photo" && x.kind !== "event") for (const w of f[0].split(" ")) if (/^[a-z]{4,}$/.test(w)) vocab.add(w);
     const url = (u?: string) => (u && /^(\/|https:\/\/)/.test(u) ? u : 0), same = x.en === x.ru;
-    rows.push([x.key, x.type ?? 0, x.ru, same ? 0 : x.en, x.lineRu || 0, x.lineEn || 0, url(x.href), url(x.img), x.date ?? 0, x.to ?? 0, x.lat ?? 0, x.lng ?? 0, (x.dhama ? 1 : 0) | (x.ruOnly ? 2 : 0) | (x.textRu || x.textEn ? 4 : 0), x.sure && x.sure !== "primary" && x.sure !== "witness" ? x.sure : 0]);
+    rows.push([x.key, x.type ?? 0, x.ru, same ? 0 : x.en, x.lineRu || 0, x.lineEn || 0, url(x.href), x.img?.startsWith("/") ? x.img : 0, x.date ?? 0, x.to ?? 0, x.lat ?? 0, x.lng ?? 0, (x.dhama ? 1 : 0) | (x.ruOnly ? 2 : 0) | (x.textRu || x.textEn ? 4 : 0), x.sure && x.sure !== "primary" && x.sure !== "witness" ? x.sure : 0]);
     texts.push([cut(x.textRu ?? "", 8000), cut(x.textEn ?? "", 8000)]);
   });
   for (let i = 0; i < n; i += CHUNK) put(`n/${i / CHUNK}.json`, rows.slice(i, i + CHUNK)); for (let i = 0; i < n; i += TEXTS) put(`x/${i / TEXTS}.json`, texts.slice(i, i + TEXTS).map(([a, b]) => (a || b ? [a, b] : 0)));
