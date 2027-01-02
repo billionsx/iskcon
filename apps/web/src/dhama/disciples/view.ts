@@ -53,7 +53,8 @@ export function makeView(D, selected = 0) {
   const cmp = new Intl.Collator(L, { sensitivity: "base" }).compare;
   const block = (head, side, ids, h) => `<div class="g"><div class="w">${head ? `<${h}>${esc(head)}</${h}>` : ""}${side ? `<span>${esc(side)}</span>` : ""}</div><ul>${ids.map(name).join("")}</ul></div>`;
   /** Месяцы внутри выбранных имён; внутри месяца сначала обряды по дням, за ними места по алфавиту. */
-  const months = (listIds, one, level) => {
+  const heightHint = counts => `--h:${counts.reduce((n,c)=>n+68+Math.ceil(c/2)*46,48)}px;--h2:${counts.reduce((n,c)=>n+45+Math.ceil(c/2)*46,52)}px;--h3:${counts.reduce((n,c)=>n+45+Math.ceil(c/3)*46,60)}px`;
+  const months = (listIds, one, level, counts) => {
     const by = new Map(); for (const i of listIds) { const k = data[i].order.slice(0,7); (by.get(k) || by.set(k, []).get(k)).push(i); }
     return [...by].sort(([a],[b]) => (a||"9999").localeCompare(b||"9999")).map(([k,list]) => {
       // Day of a letter never appears as the day of a ceremony.
@@ -61,8 +62,9 @@ export function makeView(D, selected = 0) {
       const rows = [...sets].map(([key,xs]) => { const a=data[xs[0]]; return { day: a.kind === "c" || selected>1 && a.kind==="l" && a.date.length===10 ? a.date : "", at: where(a) || W.noPlace, last: a.at < 0, q: a.q, note: selected > 1 && a.kind === "l" ? W.byLetter : "", xs }; });
       rows.sort((a,b) => a.day && b.day ? a.day.localeCompare(b.day) || cmp(a.at,b.at) : a.day ? -1 : b.day ? 1 : a.last-b.last || cmp(a.at,b.at) || Number(!!a.q)-Number(!!b.q));
       const title = k.length === 7 ? (one ? MON[k.slice(5)-1] : say(k)) : k ? (one ? W.noMonth : say(k)) : yearCaption("");
+      if (counts) counts.push(...rows.map(r=>r.xs.length));
       const lines = level === "place" ? rows.map(r => block(r.day ? dayOf(r.day) : k ? title : "", r.note || (r.q ? W.unsure : ""), r.xs, "h3")) : rows.map(r => block(r.at, r.day ? [r.note,dayOf(r.day)].filter(Boolean).join(" · ") : r.note || (r.q ? W.unsure : ""), r.xs, "h4"));
-      return level === "place" ? lines.join("") : `<section class="m" id="m${k}" style="--h:${rows.reduce((n,r)=>n+68+Math.ceil(r.xs.length/2)*46,48)}px;--h2:${rows.reduce((n,r)=>n+45+Math.ceil(r.xs.length/2)*46,52)}px;--h3:${rows.reduce((n,r)=>n+45+Math.ceil(r.xs.length/3)*46,60)}px"><h3>${esc(title)}</h3>${lines.join("")}</section>`;
+      return level === "place" ? lines.join("") : `<section class="m" id="m${k}" style="${heightHint(rows.map(r=>r.xs.length))}"><h3>${esc(title)}</h3>${lines.join("")}</section>`;
     }).join("");
   };
   const head = (title,n,extra,y) => `<header${y ? ' data-year-head="' + y + '"' : ""}><h2 tabindex="-1">${esc(title)}</h2><p>${num(n)} ${many(n)}</p>${extra||""}</header>`;
@@ -83,7 +85,7 @@ export function makeView(D, selected = 0) {
   };
   const place = k => {
     const chosen=ids.filter(i=>data[i].at===k), ys=[...new Set(chosen.map(i=>data[i].order.slice(0,4)))].sort((a,b)=>(a||"9999").localeCompare(b||"9999"));
-    return head(placeName(k),chosen.length)+ys.map(y=>`<section class="m" style="--h:300px"><h3>${esc(yearCaption(y))}</h3>${months(chosen.filter(i=>data[i].order.slice(0,4)===y),true,"place")}</section>`).join("");
+    return head(placeName(k),chosen.length)+ys.map(y=>{const counts=[],lines=months(chosen.filter(i=>data[i].order.slice(0,4)===y),true,"place",counts);return `<section class="m" style="${heightHint(counts)}"><h3>${esc(yearCaption(y))}</h3>${lines}</section>`;}).join("");
   };
   const line = (p, i) => { const a=data[i] || initiation(p,selected||1); return a ? [summary(a),where(a)+(a.q?", "+W.unsure:""),selected>1 && a.kind==="l"?W.byLetter:""].filter(x=>x&&!x.startsWith(",")).join(" · ") : ""; };
   const hit = i => `<li><button type="button" data-i="${i}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i],i))}</span></button></li>`;
