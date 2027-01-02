@@ -511,7 +511,12 @@
       "ru": "«Шри Бхактисиддханта Вайбхава», том 1"
      },
      "read": "sources",
-     "cite": "will-dhama"
+     "cite": "will-dhama",
+     "media": "family",
+     "cap": {
+      "en": "The family of Śrīla Bhaktivinoda Ṭhākura, about 1900. In the top row, first from the left, the son, Siddhānta Sarasvatī.",
+      "ru": "Семья Шрилы Бхактивиноды Тхакура, около 1900 года. В верхнем ряду первый слева сын, Сиддханта Сарасвати."
+     }
     },
     {
      "title": {
@@ -750,6 +755,26 @@
   }
  },
  {
+  "id": "article",
+  "block": "pl-chapter",
+  "two": true,
+  "chapter": {
+   "en": "The journal Sajjana-toṣaṇī, volume 19",
+   "ru": "Журнал «Саджджана-тошани», том 19"
+  },
+  "title": {
+   "en": "The article of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda about the spiritual master, Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
+   "ru": "Статья Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады о духовном учителе, Шриле Гаура Кишоре дасе Бабаджи Махарадже"
+  },
+  "cite": "yours",
+  "own": {
+   "tab": {
+    "en": "The article on the spiritual master",
+    "ru": "Статья о духовном учителе"
+   }
+  }
+ },
+ {
   "id": "sannyasa-1918",
   "block": "pl-lila",
   "two": true,
@@ -975,7 +1000,12 @@
       "en": "the chronologies of the Gauḍīya Maṭhas",
       "ru": "хронологии Гаудия Матхов"
      },
-     "read": "sources"
+     "read": "sources",
+     "media": "desk",
+     "cap": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda at the writing desk.",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада за письменным столом."
+     }
     },
     {
      "title": {
@@ -1684,78 +1714,21 @@
  },
  {
   "id": "words",
-  "block": "pl-lila",
+  "block": "pl-chapter",
   "two": true,
   "chapter": {
-   "en": "Instructions",
-   "ru": "Наставления"
+   "en": "The last instructions",
+   "ru": "Последние наставления"
   },
   "title": {
-   "en": "The instructions of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-   "ru": "Наставления Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
+   "en": "The last instructions of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda to the disciples, Bagbazar, Calcutta, December 23, 1936",
+   "ru": "Последние наставления Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады ученикам, Багбазар, Калькутта, 23 декабря 1936 года"
   },
-  "text": {
-   "en": "The journal Sajjana-toṣaṇī; Bagbazar, Calcutta",
-   "ru": "Журнал «Саджджана-тошани»; Багбазар, Калькутта"
-  },
-  "cites": [
-   "yours",
-   "united"
-  ],
+  "cite": "united",
   "own": {
    "tab": {
-    "en": "Instructions",
-    "ru": "Наставления"
-   },
-   "items": [
-    {
-     "title": {
-      "en": "The instruction about the glory of the spiritual master",
-      "ru": "Наставление о славе духовного учителя"
-     },
-     "where": {
-      "en": "The journal Sajjana-toṣaṇī, volume 19",
-      "ru": "Журнал «Саджджана-тошани», том 19"
-     },
-     "text": {
-      "en": "The article of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda is devoted to the spiritual master, Śrīla Gaurakiśora dāsa Bābājī Mahārāja.",
-      "ru": "Статья Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады посвящена духовному учителю, Шриле Гаура Кишоре дасу Бабаджи Махараджу."
-     },
-     "ref": {
-      "en": "“My Master and His Teachings”, Sajjana-toṣaṇī",
-      "ru": "«Саджджана-тошани», том 19"
-     },
-     "read": "sources",
-     "cite": "yours"
-    },
-    {
-     "title": {
-      "en": "The last instructions to the disciples, Bagbazar, December 23, 1936",
-      "ru": "Последние наставления ученикам, Багбазар, 23 декабря 1936 года"
-     },
-     "where": {
-      "en": "Bagbazar, Calcutta, December 23, 1936",
-      "ru": "Багбазар, Калькутта, 23 декабря 1936 года"
-     },
-     "text": {
-      "en": "On December 23, 1936, in the maṭha at Bagbazar, Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda gathers the disciples and gives the last instructions.",
-      "ru": "23 декабря 1936 года в матхе на Багбазаре Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада собирает учеников и даёт последние наставления."
-     },
-     "ref": {
-      "en": "the last instructions, December 1936",
-      "ru": "последние наставления, декабрь 1936 года"
-     },
-     "read": "sources",
-     "cite": "united"
-    }
-   ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
-   "toScene": {
-    "en": "To the instruction",
-    "ru": "К наставлению"
+    "en": "The last instructions",
+    "ru": "Последние наставления"
    }
   }
  },

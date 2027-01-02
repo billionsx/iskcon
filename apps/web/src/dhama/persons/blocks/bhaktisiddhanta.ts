@@ -4,7 +4,7 @@
  * Ученики, матхи и ветви лежат в content/bhaktisiddhanta: disciples.json, maths.json, branches.json. Поправить имя или дату можно там, код не трогая.
  */
 import type { Words } from "../heads";
-import { by, date, esc, picture, quoted, set, verse, w, type Block, type Ctx, type Scene } from "../kit";
+import { by, date, esc, go, picture, quoted, set, verse, w, type Block, type Ctx, type Scene } from "../kit";
 import { closed, near, opening } from "../../langs";
 import people from "../content/bhaktisiddhanta/disciples.json";
 import maths from "../content/bhaktisiddhanta/maths.json";
@@ -16,13 +16,15 @@ interface Photo { name: string; type: string; href: string }
 interface Person { id: string; year?: number; name: Words; was?: Words | null; when?: Words; where?: Words | null; path?: Words | null; src: string[] }
 const rows = (o?: Record<string, unknown>) => (o?.rows ?? []) as Row[];
 const note = (c: Ctx, t?: Words) => (t ? `<figcaption>${w(c, t)}</figcaption>` : "");
-const SAY = { was: { en: "Name before", ru: "Прежнее имя", hi: "पहले का नाम", bn: "আগের নাম" }, src: { en: "Source", ru: "Источник", hi: "स्रोत", bn: "সূত্র" }, founder: { en: "Founder", ru: "Основатель", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, founders: { en: "Founders", ru: "Основатели", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, after: { en: "After him", ru: "После него", hi: "उनके बाद", bn: "তাঁর পরে" }, line: { en: "Ācāryas", ru: "Ачарьи", hi: "आचार्य", bn: "আচার্য" }, photo: { en: "Photo", ru: "Фото", hi: "फ़ोटो", bn: "ছবি" }, cut: { en: "cropped", ru: "кадрировано", hi: "काटी हुई", bn: "ছাঁটা" } } satisfies Record<string, Words>;
+const SAY = { was: { en: "Name before", ru: "Прежнее имя", hi: "पहले का नाम", bn: "আগের নাম" }, src: { en: "Source", ru: "Источник", hi: "स्रोत", bn: "সূত্র" }, founder: { en: "Founder", ru: "Основатель", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, founders: { en: "Founders", ru: "Основатели", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, after: { en: "After the founder", ru: "После основателя", hi: "उनके बाद", bn: "তাঁর পরে" }, line: { en: "Ācāryas", ru: "Ачарьи", hi: "आचार्य", bn: "আচার্য" }, photo: { en: "Photo", ru: "Фото", hi: "फ़ोटो", bn: "ছবি" }, cut: { en: "cropped", ru: "кадрировано", hi: "काटी हुई", bn: "ছাঁটা" } } satisfies Record<string, Words>;
 /** Подпись под сегодняшним снимком: что на нём, чей он и по какой лицензии открыт. */
 const credit = (c: Ctx, s: Scene) => { const p = s.own!.photo as Photo; return `<figcaption>${w(c, s.note)} <span class="bs-credit">${w(c, SAY.photo)}: <a href="${p.href}" target="_blank" rel="license noopener noreferrer">${esc(p.name)}, ${esc(p.type).replace(/ /g, "\u00a0")}</a>, ${w(c, SAY.cut)}</span></figcaption>`; };
-const books = people.sources as Record<string, Words>;
+const books = people.sources as Record<string, Words & { edition?: string }>;
+/** Источник ученика: где издание записано в content/editions.json (поле edition у источника в disciples.json), строка открывает окно об издании. */
+const book = (c: Ctx, k: string) => go(c, books[k].en, books[k].edition, w(c, books[k]));
 const PLUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 /** Строка ученика: имя, когда и где; по нажатию прежнее имя, путь и источник. */
-const person = (c: Ctx, p: Person) => `<li><details id="d-${p.id}"><summary><span><b>${w(c, p.name)}</b>${p.when ? `<i>${w(c, p.when)}${p.where ? `. ${w(c, p.where)}` : ""}</i>` : ""}</span>${PLUS}</summary><div>${p.was ? `<p><small>${w(c, SAY.was)}</small>${w(c, p.was)}</p>` : ""}${p.path ? `<p>${w(c, p.path)}</p>` : ""}<p class="bs-src"><small>${w(c, SAY.src)}</small>${p.src.map((k) => w(c, books[k])).join("; ")}</p></div></details></li>`;
+const person = (c: Ctx, p: Person) => `<li><details id="d-${p.id}"><summary><span><b>${w(c, p.name)}</b>${p.when ? `<i>${w(c, p.when)}${p.where ? `. ${w(c, p.where)}` : ""}</i>` : ""}</span>${PLUS}</summary><div>${p.was ? `<p><small>${w(c, SAY.was)}</small>${w(c, p.was)}</p>` : ""}${p.path ? `<p>${w(c, p.path)}</p>` : ""}<p class="bs-src"><small>${w(c, SAY.src)}</small>${p.src.map((k) => book(c, k)).join("; ")}</p></div></details></li>`;
 
 export const blocks: Record<string, Block> = {
   /** Колесница: снимок едет вслед за прокруткой и останавливается; тогда проступают три дня. */

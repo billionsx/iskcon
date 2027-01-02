@@ -23,8 +23,8 @@
     "bn": "মায়াপুর"
    },
    "path": {
-    "en": "Named by the biographies as his first disciple.",
-    "ru": "Жизнеописания называют его первым учеником.",
+    "en": "Named by the biographies as the first disciple.",
+    "ru": "По жизнеописаниям, первый ученик.",
     "hi": "जीवनियाँ उन्हें प्रथम शिष्य कहती हैं।",
     "bn": "জীবনীগুলি তাঁকে প্রথম শিষ্য বলে।"
    },
@@ -61,8 +61,8 @@
     "bn": "মায়াপুর"
    },
    "path": {
-    "en": "Founded Śrī Vārṣabhānavī-dayita Gauḍīya Maṭha in Udālā, Orissa. After him the ācārya there was Śrīla Bhaktyāloka Paramahaṁsa Gosvāmī Mahārāja. Departed in 1957.",
-    "ru": "Основал Шри Варшабханави-дайита Гаудия Матх в Удале, Орисса. После него ачарьей там был Шрила Бхактьялока Парамахамса Госвами Махарадж. Ушёл в 1957 году.",
+    "en": "Founded Śrī Vārṣabhānavī-dayita Gauḍīya Maṭha in Udālā, Orissa. The next ācārya there was Śrīla Bhaktyāloka Paramahaṁsa Gosvāmī Mahārāja. Departed in 1957.",
+    "ru": "Основал Шри Варшабханави-дайита Гаудия Матх в Удале, Орисса. Следующим ачарьей там был Шрила Бхактьялока Парамахамса Госвами Махарадж. Ушёл в 1957 году.",
     "hi": "उड़ीसा के उदाला में श्री वार्षभानवी-दयित गौड़ीय मठ की स्थापना की। उनके बाद वहाँ के आचार्य श्रील भक्त्यालोक परमहंस गोस्वामी महाराज हुए। तिरोभाव 1957 में।",
     "bn": "উড়িষ্যার উদালায় শ্রীবার্ষভানবীদয়িত গৌড়ীয় মঠ প্রতিষ্ঠা করেন। তাঁর পরে সেখানকার আচার্য হন শ্রীল ভক্ত্যালোক পরমহংস গোস্বামী মহারাজ। তিরোভাব 1957 সালে।"
    },
@@ -99,7 +99,7 @@
     "bn": "কলকাতা"
    },
    "path": {
-    "en": "Sannyāsa from his guru in Mathurā, 1933. President and ācārya of the Gaudiya Mission from February 16, 1954 to 1982.",
+    "en": "Sannyāsa from the spiritual master in Mathurā, 1933. President and ācārya of the Gaudiya Mission from February 16, 1954 to 1982.",
     "ru": "Санньяса от своего гуру в Матхуре, 1933 год. Президент и ачарья Гаудия Миссии с 16 февраля 1954 года по 1982 год.",
     "hi": "मथुरा में अपने गुरु से संन्यास, 1933। 16 फ़रवरी 1954 से 1982 तक गौड़ीय मिशन के अध्यक्ष और आचार्य।",
     "bn": "মথুরায় নিজের গুরুর কাছে সন্ন্যাস, 1933। 16 ফেব্রুয়ারি 1954 থেকে 1982 পর্যন্ত গৌড়ীয় মিশনের সভাপতি ও আচার্য।"
@@ -152,7 +152,7 @@
     "bn": "কুঞ্জবিহারী বিদ্যাভূষণ"
    },
    "when": {
-    "en": "1915, with his family",
+    "en": "1915, together with the family",
     "ru": "1915 год, вместе с семьёй",
     "hi": "1915, परिवार के साथ",
     "bn": "1915, পরিবারের সঙ্গে"
@@ -197,7 +197,7 @@
     "bn": "মায়াপুর"
    },
    "path": {
-    "en": "Founded Śrī Gauḍīya Vedānta Samiti in 1940. In 1959 in Mathurā he gave sannyāsa to Śrīla Prabhupāda. Departed on October 6, 1968.",
+    "en": "Founded Śrī Gauḍīya Vedānta Samiti in 1940. In 1959 in Mathurā gave sannyāsa to Śrīla Prabhupāda. Departed on October 6, 1968.",
     "ru": "Основал Шри Гаудия Веданта Самити в 1940 году. В 1959 году в Матхуре дал санньясу Шриле Прабхупаде. Ушёл 6 октября 1968 года.",
     "hi": "1940 में श्री गौड़ीय वेदान्त समिति की स्थापना की। 1959 में मथुरा में श्रील प्रभुपाद को संन्यास दिया। तिरोभाव 6 अक्टूबर 1968।",
     "bn": "1940 সালে শ্রীগৌড়ীয় বেদান্ত সমিতি প্রতিষ্ঠা করেন। 1959 সালে মথুরায় শ্রীল প্রভুপাদকে সন্ন্যাস দেন। তিরোভাব 6 অক্টোবর 1968।"
@@ -218,8 +218,8 @@
    },
    "was": null,
    "when": {
-    "en": "March 1918, the day after his guru accepted sannyāsa",
-    "ru": "Март 1918 года, на следующий день после санньясы его гуру",
+    "en": "March 1918, the day after the sannyāsa of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+    "ru": "Март 1918 года, на следующий день после санньясы Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады",
     "hi": "मार्च 1918, अपने गुरु के संन्यास के अगले दिन",
     "bn": "মার্চ 1918, তাঁর গুরুর সন্ন্যাস গ্রহণের পরদিন"
    },
@@ -256,8 +256,8 @@
     "bn": "অনন্ত বাসুদেব ব্রহ্মচারী"
    },
    "when": {
-    "en": "March 1918, the day after his guru accepted sannyāsa",
-    "ru": "Март 1918 года, на следующий день после санньясы его гуру",
+    "en": "March 1918, the day after the sannyāsa of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+    "ru": "Март 1918 года, на следующий день после санньясы Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады",
     "hi": "मार्च 1918, अपने गुरु के संन्यास के अगले दिन",
     "bn": "মার্চ 1918, তাঁর গুরুর সন্ন্যাস গ্রহণের পরদিন"
    },
@@ -328,8 +328,8 @@
     "bn": "দৌলতপুর"
    },
    "path": {
-    "en": "Helped to found Śrī Devānanda Gauḍīya Maṭha in Navadvīpa. The gate of the maṭha bears his name. Departed on January 30, 1948.",
-    "ru": "Помог основать Шри Девананда Гаудия Матх в Навадвипе. Врата матха носят его имя. Ушёл 30 января 1948 года.",
+    "en": "Helped to found Śrī Devānanda Gauḍīya Maṭha in Navadvīpa. The gate of the maṭha bears the name of Śrī Narahari Sevā‑vigraha Prabhu. Departed on January 30, 1948.",
+    "ru": "Помог основать Шри Девананда Гаудия Матх в Навадвипе. Врата матха носят имя Шри Нарахари Сева‑виграхи Прабху. Ушёл 30 января 1948 года.",
     "hi": "नवद्वीप में श्री देवानन्द गौड़ीय मठ की स्थापना में सहायता की। मठ का द्वार उनके नाम पर है। तिरोभाव 30 जनवरी 1948।",
     "bn": "নবদ্বীপে শ্রীদেবানন্দ গৌড়ীয় মঠ প্রতিষ্ঠায় সাহায্য করেন। মঠের তোরণ তাঁর নামে। তিরোভাব 30 জানুয়ারি 1948।"
    },
@@ -399,7 +399,7 @@
    },
    "where": null,
    "path": {
-    "en": "Departed on April 12, 1982. His samādhi is in Nandagrāma, by Pāvana-sarovara.",
+    "en": "Departed on April 12, 1982. Samādhi in Nandagrāma, by Pāvana-sarovara.",
     "ru": "Ушёл 12 апреля 1982 года. Самадхи в Нандаграме, у Павана-саровары.",
     "hi": "तिरोभाव 12 अप्रैल 1982। उनकी समाधि नन्दग्राम में पावन-सरोवर के पास है।",
     "bn": "তিরোভাব 12 এপ্রিল 1982। তাঁর সমাধি নন্দগ্রামে, পাবনসরোবরের পাশে।"
@@ -464,8 +464,8 @@
     "bn": "ফরিদাবাদ"
    },
    "path": {
-    "en": "Later his daughters Aparṇā Devī and Suṣamā Devī also received initiation.",
-    "ru": "Позже посвящение получили и его дочери, Апарна Деви и Сушама Деви.",
+    "en": "Later the daughters, Aparṇā Devī and Suṣamā Devī, also received initiation.",
+    "ru": "Позже посвящение получили и дочери, Апарна Деви и Сушама Деви.",
     "hi": "आगे चलकर उनकी पुत्रियों अपर्णा देवी और सुषमा देवी ने भी दीक्षा ली।",
     "bn": "পরে তাঁর কন্যা অপর্ণা দেবী ও সুষমা দেবীও দীক্ষা নেন।"
    },
@@ -562,7 +562,7 @@
    },
    "where": null,
    "path": {
-    "en": "Sannyāsa from his guru, 1930. Founded Śrī Caitanya Sārasvata Maṭha in Navadvīpa, 1941. Departed on August 12, 1988.",
+    "en": "Sannyāsa from the spiritual master, 1930. Founded Śrī Caitanya Sārasvata Maṭha in Navadvīpa, 1941. Departed on August 12, 1988.",
     "ru": "Санньяса от своего гуру, 1930 год. Основал Шри Чайтанья Сарасват Матх в Навадвипе, 1941 год. Ушёл 12 августа 1988 года.",
     "hi": "अपने गुरु से संन्यास, 1930। नवद्वीप में श्री चैतन्य सारस्वत मठ की स्थापना की, 1941। तिरोभाव 12 अगस्त 1988।",
     "bn": "নিজের গুরুর কাছে সন্ন্যাস, 1930। নবদ্বীপে শ্রীচৈতন্য সারস্বত মঠ প্রতিষ্ঠা করেন, 1941। তিরোভাব 12 আগস্ট 1988।"
@@ -600,7 +600,7 @@
     "bn": "মায়াপুর"
    },
    "path": {
-    "en": "The last to receive sannyāsa from his guru, 1936. With his godbrothers he founded Śrī Śyāmānanda Gauḍīya Maṭha in Medinipur. Departed in 1984.",
+    "en": "The last to receive sannyāsa from the spiritual master, 1936. With godbrothers founded Śrī Śyāmānanda Gauḍīya Maṭha in Medinipur. Departed in 1984.",
     "ru": "Последним принял санньясу от своего гуру, 1936 год. Вместе с духовными братьями основал Шри Шьямананда Гаудия Матх в Мединипуре. Ушёл в 1984 году.",
     "hi": "अपने गुरु से संन्यास पाने वाले अन्तिम शिष्य, 1936। गुरुभाइयों के साथ मेदिनीपुर में श्री श्यामानन्द गौड़ीय मठ की स्थापना की। तिरोभाव 1984 में।",
     "bn": "তাঁর গুরুর কাছ থেকে সন্ন্যাসপ্রাপ্ত শেষ শিষ্য, 1936। গুরুভ্রাতাদের সঙ্গে মেদিনীপুরে শ্রীশ্যামানন্দ গৌড়ীয় মঠ প্রতিষ্ঠা করেন। তিরোভাব 1984 সালে।"
@@ -664,14 +664,14 @@
     "bn": "রামগোপাল"
    },
    "when": {
-    "en": "1928, soon after he came to Māyāpur",
+    "en": "1928, soon after coming to Māyāpur",
     "ru": "1928 год, вскоре после прихода в Маяпур",
     "hi": "1928, मायापुर आने के कुछ ही समय बाद",
     "bn": "1928, মায়াপুরে আসার অল্প পরেই"
    },
    "where": null,
    "path": {
-    "en": "Came to Māyāpur on April 20, 1928. Sannyāsa from his guru, September 1930. Founded maṭhas in Jhargram, Tatanagar and Bolpur.",
+    "en": "Came to Māyāpur on April 20, 1928. Sannyāsa from the spiritual master, September 1930. Founded maṭhas in Jhargram, Tatanagar and Bolpur.",
     "ru": "Пришёл в Маяпур 20 апреля 1928 года. Санньяса от своего гуру, сентябрь 1930 года. Основал матхи в Джхарграме, Татанагаре и Болпуре.",
     "hi": "20 अप्रैल 1928 को मायापुर आए। अपने गुरु से संन्यास, सितंबर 1930। झाड़ग्राम, टाटानगर और बोलपुर में मठ स्थापित किए।",
     "bn": "20 এপ্রিল 1928 মায়াপুরে আসেন। নিজের গুরুর কাছে সন্ন্যাস, সেপ্টেম্বর 1930। ঝাড়গ্রাম, টাটানগর ও বোলপুরে মঠ প্রতিষ্ঠা করেন।"
@@ -704,7 +704,7 @@
    },
    "where": null,
    "path": {
-    "en": "Initiated together with his parents. Founded Śrī Gaurāṅga Gauḍīya Maṭha in Māyāpur. Departed on August 1, 1996.",
+    "en": "Initiated together with the parents. Founded Śrī Gaurāṅga Gauḍīya Maṭha in Māyāpur. Departed on August 1, 1996.",
     "ru": "Посвящение принял вместе с родителями. Основал Шри Гауранга Гаудия Матх в Маяпуре. Ушёл 1 августа 1996 года.",
     "hi": "माता-पिता के साथ दीक्षा ली। मायापुर में श्री गौरांग गौड़ीय मठ की स्थापना की। तिरोभाव 1 अगस्त 1996।",
     "bn": "পিতামাতার সঙ্গে দীক্ষা নেন। মায়াপুরে শ্রীগৌরাঙ্গ গৌড়ীয় মঠ প্রতিষ্ঠা করেন। তিরোভাব 1 আগস্ট 1996।"
@@ -742,7 +742,7 @@
     "bn": "মায়াপুর"
    },
    "path": {
-    "en": "Received the holy name with his wife Ratnamayī Devī and their sons Rādhā-śyāma, Rādhā-vinoda and Rādhā-ramaṇa.",
+    "en": "Received the holy name together with the wife, Ratnamayī Devī, and the sons Rādhā-śyāma, Rādhā-vinoda and Rādhā-ramaṇa.",
     "ru": "Святое имя получил вместе с женой Ратнамайи Деви и сыновьями Радхой Шьямой, Радхой Винодом и Радхой Раманой.",
     "hi": "पत्नी रत्नमयी देवी और पुत्रों राधाश्याम, राधाविनोद तथा राधारमण के साथ पवित्र नाम पाया।",
     "bn": "স্ত্রী রত্নময়ী দেবী এবং পুত্র রাধাশ্যাম, রাধাবিনোদ ও রাধারমণের সঙ্গে পবিত্র নাম পান।"
@@ -903,7 +903,7 @@
     "bn": "মায়াপুর"
    },
    "path": {
-    "en": "Sannyāsa from his guru in Māyāpur, March 1, 1934. Gave sannyāsa to several of his godbrothers. Founded a maṭha in Gaunj, Orissa. Departed on January 22, 1966.",
+    "en": "Sannyāsa from the spiritual master in Māyāpur, March 1, 1934. Gave sannyāsa to several godbrothers. Founded a maṭha in Gaunj, Orissa. Departed on January 22, 1966.",
     "ru": "Санньяса от своего гуру в Маяпуре 1 марта 1934 года. Дал санньясу нескольким духовным братьям. Основал матх в Гаундже, Орисса. Ушёл 22 января 1966 года.",
     "hi": "मायापुर में अपने गुरु से संन्यास, 1 मार्च 1934। अपने कई गुरुभाइयों को संन्यास दिया। उड़ीसा के गौंज में मठ की स्थापना की। तिरोभाव 22 जनवरी 1966।",
     "bn": "মায়াপুরে নিজের গুরুর কাছে সন্ন্যাস, 1 মার্চ 1934। কয়েকজন গুরুভ্রাতাকে সন্ন্যাস দেন। উড়িষ্যার গৌঞ্জে মঠ প্রতিষ্ঠা করেন। তিরোভাব 22 জানুয়ারি 1966।"
@@ -1004,8 +1004,8 @@
     "bn": "Ernst Georg Schulze"
    },
    "when": {
-    "en": "1934, on behalf of his guru",
-    "ru": "1934 год, от имени его гуру",
+    "en": "1934, on behalf of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+    "ru": "1934 год, от имени Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады",
     "hi": "1934, अपने गुरु की ओर से",
     "bn": "1934, তাঁর গুরুর পক্ষ থেকে"
    },
@@ -1016,7 +1016,7 @@
     "bn": "লন্ডন"
    },
    "path": {
-    "en": "A disciple from Germany. Came to India in 1935. Sannyāsa from his godbrother, 1954. Departed in Basel, 1977.",
+    "en": "A disciple from Germany. Came to India in 1935. Sannyāsa from a godbrother, 1954. Departed in Basel, 1977.",
     "ru": "Ученик из Германии. Приехал в Индию в 1935 году. Санньяса от духовного брата, 1954 год. Ушёл в Базеле, 1977 год.",
     "hi": "जर्मनी के शिष्य। 1935 में भारत आए। अपने गुरुभाई से संन्यास, 1954। तिरोभाव बासेल में, 1977।",
     "bn": "জার্মানির শিষ্য। 1935 সালে ভারতে আসেন। গুরুভ্রাতার কাছে সন্ন্যাস, 1954। তিরোভাব বাসেলে, 1977।"
@@ -1189,8 +1189,8 @@
     "bn": "শ্রীল ভক্তিপ্রদীপ তীর্থ গোস্বামী মহারাজ"
    },
    "path": {
-    "en": "The first to receive sannyāsa from him, November 1, 1920. Preached in London from 1933. Ācārya of the Gaudiya Mission. Departed in Purī.",
-    "ru": "Первым принял от него санньясу, 1 ноября 1920 года. Проповедовал в Лондоне с 1933 года. Ачарья Гаудия Миссии. Ушёл в Пури.",
+    "en": "The first to receive sannyāsa from Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, November 1, 1920. Preached in London from 1933. Ācārya of the Gaudiya Mission. Departed in Purī.",
+    "ru": "Первым принял санньясу от Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, 1 ноября 1920 года. Проповедовал в Лондоне с 1933 года. Ачарья Гаудия Миссии. Ушёл в Пури.",
     "hi": "उनसे संन्यास पाने वाले प्रथम शिष्य, 1 नवंबर 1920। 1933 से लन्दन में प्रचार किया। गौड़ीय मिशन के आचार्य। तिरोभाव पुरी में।",
     "bn": "তাঁর কাছ থেকে সন্ন্যাসপ্রাপ্ত প্রথম শিষ্য, 1 নভেম্বর 1920। 1933 থেকে লন্ডনে প্রচার করেন। গৌড়ীয় মিশনের আচার্য। তিরোভাব পুরীতে।"
    },
@@ -1267,8 +1267,8 @@
     "bn": "শ্রীল ভক্তিপ্রকাশ অরণ্য গোস্বামী মহারাজ"
    },
    "path": {
-    "en": "Was beside his guru on the day of his sannyāsa, March 1918. Sannyāsa from his guru. Departed in 1967.",
-    "ru": "Был рядом со своим гуру в день его санньясы, март 1918 года. Санньяса от своего гуру. Ушёл в 1967 году.",
+    "en": "Was beside Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda on the day of the sannyāsa, March 1918. Sannyāsa from the spiritual master. Departed in 1967.",
+    "ru": "Был рядом со Шрилой Бхактисиддхантой Сарасвати Тхакуром Прабхупадой в день санньясы, март 1918 года. Санньяса от своего гуру. Ушёл в 1967 году.",
     "hi": "मार्च 1918 में अपने गुरु के संन्यास के दिन उनके साथ थे। अपने गुरु से संन्यास। तिरोभाव 1967 में।",
     "bn": "মার্চ 1918-এ তাঁর গুরুর সন্ন্যাসের দিনে তাঁর সঙ্গে ছিলেন। নিজের গুরুর কাছে সন্ন্যাস। তিরোভাব 1967 সালে।"
    },
@@ -1305,7 +1305,7 @@
     "bn": "শ্রীল ভক্তিশ্রীরূপ পুরী গোস্বামী মহারাজ"
    },
    "path": {
-    "en": "Sannyāsa from his guru. Departed during the lifetime of his guru.",
+    "en": "Sannyāsa from the spiritual master. Departed during the lifetime of the spiritual master.",
     "ru": "Санньяса от своего гуру. Ушёл при жизни своего гуру.",
     "hi": "अपने गुरु से संन्यास। तिरोभाव गुरु के जीवनकाल में।",
     "bn": "নিজের গুরুর কাছে সন্ন্যাস। তিরোভাব গুরুর জীবদ্দশায়।"
@@ -1324,7 +1324,7 @@
     "bn": "শ্রীল ভক্তিপ্রসূন বোধায়ন গোস্বামী মহারাজ"
    },
    "path": {
-    "en": "Sannyāsa from his guru before September 1934.",
+    "en": "Sannyāsa from the spiritual master before September 1934.",
     "ru": "Санньяса от своего гуру до сентября 1934 года.",
     "hi": "सितंबर 1934 से पहले अपने गुरु से संन्यास।",
     "bn": "সেপ্টেম্বর 1934-এর আগে নিজের গুরুর কাছে সন্ন্যাস।"
@@ -1343,7 +1343,7 @@
     "bn": "শ্রীল ভক্তিবিলাস গভস্তিনেমি গোস্বামী মহারাজ"
    },
    "path": {
-    "en": "Sannyāsa from his guru at Bagbazar. Built Prapannāśrama in the Howrah district. Departed in 1938.",
+    "en": "Sannyāsa from the spiritual master at Bagbazar. Built Prapannāśrama in the Howrah district. Departed in 1938.",
     "ru": "Санньяса от своего гуру на Багбазаре. Построил Прапаннашрам в округе Хаура. Ушёл в 1938 году.",
     "hi": "बागबाज़ार में अपने गुरु से संन्यास। हावड़ा ज़िले में प्रपन्नाश्रम बनाया। तिरोभाव 1938 में।",
     "bn": "বাগবাজারে নিজের গুরুর কাছে সন্ন্যাস। হাওড়া জেলায় প্রপন্নাশ্রম নির্মাণ করেন। তিরোভাব 1938 সালে।"
@@ -1362,7 +1362,7 @@
     "bn": "শ্রীল ভক্তিবিজ্ঞান আশ্রম গোস্বামী মহারাজ"
    },
    "path": {
-    "en": "Sannyāsa from his guru. Departed in Māyāpur on July 22, 1967.",
+    "en": "Sannyāsa from the spiritual master. Departed in Māyāpur on July 22, 1967.",
     "ru": "Санньяса от своего гуру. Ушёл в Маяпуре 22 июля 1967 года.",
     "hi": "अपने गुरु से संन्यास। तिरोभाव मायापुर में, 22 जुलाई 1967।",
     "bn": "নিজের গুরুর কাছে সন্ন্যাস। তিরোভাব মায়াপুরে, 22 জুলাই 1967।"
@@ -1381,7 +1381,7 @@
     "bn": "শ্রীল ভক্তিসম্বল ভাগবত গোস্বামী মহারাজ"
    },
    "path": {
-    "en": "Sannyāsa from his guru.",
+    "en": "Sannyāsa from the spiritual master.",
     "ru": "Санньяса от своего гуру.",
     "hi": "अपने गुरु से संन्यास।",
     "bn": "নিজের গুরুর কাছে সন্ন্যাস।"
@@ -1399,7 +1399,7 @@
     "bn": "শ্রীল ভক্তিসুধীর যাচক গোস্বামী মহারাজ"
    },
    "path": {
-    "en": "Sannyāsa from his guru. A maṭha in Vṛndāvana.",
+    "en": "Sannyāsa from the spiritual master. A maṭha in Vṛndāvana.",
     "ru": "Санньяса от своего гуру. Матх во Вриндаване.",
     "hi": "अपने गुरु से संन्यास। वृन्दावन में मठ।",
     "bn": "নিজের গুরুর কাছে সন্ন্যাস। বৃন্দাবনে মঠ।"
@@ -1527,7 +1527,7 @@
     "bn": "শ্রীল ভক্তিবিজয় সাগর গোস্বামী মহারাজ"
    },
    "path": {
-    "en": "Came to his guru in Māyāpur and received initiation. Sannyāsa in 1948. Śrī Rūpānuga Gauḍīya Maṭha in Māyāpur. Departed on May 18, 2002.",
+    "en": "Came to the spiritual master in Māyāpur and received initiation. Sannyāsa in 1948. Śrī Rūpānuga Gauḍīya Maṭha in Māyāpur. Departed on May 18, 2002.",
     "ru": "Пришёл к своему гуру в Маяпур и получил посвящение. Санньяса в 1948 году. Шри Рупануга Гаудия Матх в Маяпуре. Ушёл 18 мая 2002 года.",
     "hi": "मायापुर में अपने गुरु के पास आए और दीक्षा पाई। 1948 में संन्यास। मायापुर में श्री रूपानुग गौड़ीय मठ। तिरोभाव 18 मई 2002।",
     "bn": "মায়াপুরে তাঁর গুরুর কাছে এসে দীক্ষা পান। 1948 সালে সন্ন্যাস। মায়াপুরে শ্রীরূপানুগ গৌড়ীয় মঠ। তিরোভাব 18 মে 2002।"
@@ -1697,7 +1697,7 @@
     "bn": "শ্রীকৃষ্ণকেশব ব্রহ্মচারী"
    },
    "path": {
-    "en": "Initiated in Māyāpur as a boy, on the same day as his father. Departed in Purī.",
+    "en": "Initiated in Māyāpur as a boy, on the same day as the father. Departed in Purī.",
     "ru": "Посвящение в Маяпуре в детстве, в один день с отцом. Ушёл в Пури.",
     "hi": "बाल्यकाल में मायापुर में दीक्षा, उसी दिन, जिस दिन उनके पिता ने ली। तिरोभाव पुरी में।",
     "bn": "বাল্যকালে মায়াপুরে দীক্ষা, তাঁর পিতার সঙ্গে একই দিনে। তিরোভাব পুরীতে।"
@@ -1790,7 +1790,7 @@
     "bn": "শ্রীআদিকেশব দাস"
    },
    "path": {
-    "en": "Dr. O. B. L. Kapoor. Met his guru in 1931. Departed in Vṛndāvana on April 9, 2001.",
+    "en": "Dr. O. B. L. Kapoor. Met the spiritual master in 1931. Departed in Vṛndāvana on April 9, 2001.",
     "ru": "Доктор О. Б. Л. Капур. Встретил гуру в 1931 году. Ушёл во Вриндаване 9 апреля 2001 года.",
     "hi": "डॉ. ओ. बी. एल. कपूर। 1931 में अपने गुरु से मिले। तिरोभाव वृन्दावन में, 9 अप्रैल 2001।",
     "bn": "ডক্টর ও. বি. এল. কাপুর। 1931 সালে তাঁর গুরুর সাক্ষাৎ পান। তিরোভাব বৃন্দাবনে, 9 এপ্রিল 2001।"
@@ -1944,7 +1944,7 @@
     "bn": "শ্রীবৈষ্ণব দাস"
    },
    "path": {
-    "en": "Came to his guru about 1909. A resident of Ballāl-dīghi.",
+    "en": "Came to the spiritual master about 1909. A resident of Ballāl-dīghi.",
     "ru": "Пришёл к своему гуру около 1909 года. Житель Баллал-дигхи.",
     "hi": "लगभग 1909 में अपने गुरु के पास आए। बल्लाल-दीघी के निवासी।",
     "bn": "প্রায় 1909 সালে তাঁর গুরুর কাছে আসেন। বল্লালদীঘির বাসিন্দা।"
@@ -1981,8 +1981,8 @@
     "bn": "শ্রীভাগবত জনানন্দ দাস ব্রহ্মচারী"
    },
    "path": {
-    "en": "Departed in 1925. The maṭha in Chirulia was named after him.",
-    "ru": "Ушёл в 1925 году. Его именем назван матх в Чирулии.",
+    "en": "Departed in 1925. The maṭha in Chirulia bears the name of Śrī Bhāgavata Janānanda dāsa Brahmacārī.",
+    "ru": "Ушёл в 1925 году. Матх в Чирулии носит имя Шри Бхагаваты Джанананды даса Брахмачари.",
     "hi": "तिरोभाव 1925 में। चिरुलिया का मठ उनके नाम पर रखा गया।",
     "bn": "তিরোভাব 1925 সালে। চিরুলিয়ার মঠ তাঁর নামে।"
    },
@@ -2230,7 +2230,8 @@
    "en": "Śrīla Bhakti Ballabh Tīrtha Gosvāmī Mahārāja, Śrī Caitanya: His Life and Associates, bbtirtha.org",
    "ru": "Шрила Бхакти Баллабх Тиртха Госвами Махарадж, «Шри Чайтанья: Его жизнь и спутники», bbtirtha.org",
    "hi": "श्रील भक्ति बल्लभ तीर्थ गोस्वामी महाराज, “श्री चैतन्य: उनका जीवन और पार्षद”, bbtirtha.org",
-   "bn": "শ্রীল ভক্তিবল্লভ তীর্থ গোস্বামী মহারাজ, “শ্রীচৈতন্য: তাঁর জীবন ও পার্ষদ”, bbtirtha.org"
+   "bn": "শ্রীল ভক্তিবল্লভ তীর্থ গোস্বামী মহারাজ, “শ্রীচৈতন্য: তাঁর জীবন ও পার্ষদ”, bbtirtha.org",
+   "edition": "tirtha"
   },
   "V": {
    "en": "Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, visuddhacaitanyavani.com",
