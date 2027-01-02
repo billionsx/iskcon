@@ -6,7 +6,8 @@ import { ContinueShelf, ReadingGoalCard } from "../BooksHub";
 import { readingMinutesToday, recentReadings } from "../reading";
 import { bookPath, parseBookPath } from "../bookPath";
 import { LANG, baseOf, tx, tie } from "../i18n";
-import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
+import { HubEmpty, HubHeader } from "../ui/HubHeader";
+import { LibraryHubSearch } from "./LibrarySearchField";
 import { FilterChips } from "../ui/nav4";
 import { SHELF_NAME, own, elsewhere, facts, shelf, waiting } from "./shell";
 import { plain } from "./search";
@@ -47,7 +48,7 @@ export default function LibShelf({ onNavigate, onBookMenu, flash, tools, foot, c
     <div ref={memory.root} className={own ? "lib-shelf lib-long" : "lib-shelf"}>
       {tools && <div className="lib-tools">{tools}</div>}
       <HubHeader eyebrow={tx("Библиотека")} title={tie(SHELF_NAME)} />
-      <HubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) { memory.remember({kind:"input"}); onNavigate(bookPath(list[0])); } else if (works[0]) location.href = `${baseOf(LANG)}/works/${works[0].id}`; }} />
+      <LibraryHubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) { memory.remember({kind:"input"}); onNavigate(bookPath(list[0])); } else if (works[0]) location.href = `${baseOf(LANG)}/works/${works[0].id}`; }} />
       {groups.length > 1 && <FilterChips ariaLabel={tx("Разделы")} active={group} onChange={onGroup} items={[{ id: "all", label: tx("Все"), count: all.length + mine.length }, ...groups.map((g) => ({ id: g.group.id, label: g.group.name[LANG], count: g.works.length + mine.filter((x) => x.by === g.group.id).length }))]} />}
       {!w && group === "all" && <div className="lib-today">{recent.length > 0 && <ContinueShelf items={recent} onOpenPath={href => { const work = parseBookPath(href)?.work; if (work) memory.remember({kind:"recent",work}); onNavigate(href); }} />}</div>}
       {w && !list.length && !works.length ? <HubEmpty query={q.trim()} /> : (

@@ -4,7 +4,8 @@ import { BOOKS, bookFullTitle } from "../books";
 import { bookPath } from "../bookPath";
 import { tx, txPlural, LANG } from "../i18n";
 import { plural } from "../ui/primitives";
-import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
+import { HubEmpty, HubHeader } from "../ui/HubHeader";
+import { LibraryHubSearch } from "./LibrarySearchField";
 import { shelf } from "./shell";
 import { beginExactPhrase, beginSearch, marks, open, phraseAvailable, quoted, words, type Found, type Hit, type SearchCursor } from "./search";
 import { useSearchReturn } from "./searchReturn";
@@ -135,7 +136,7 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
   return (
     <div className="lib-shelf">
       <HubHeader eyebrow={tx("Библиотека")} title={tx("Поиск")} />
-      <HubSearch value={q} onChange={change} placeholder={tx("Слово или стих в книгах")} ariaLabel={tx("Поиск по текстам книг")} />
+      <LibraryHubSearch value={q} onChange={change} placeholder={tx("Слово или стих в книгах")} ariaLabel={tx("Поиск по текстам книг")} />
         {!got && !composingPhrase && <section className="lib-hits">
           <h2>{tx("Примеры запросов")}</h2>
           <div className="lib-card">

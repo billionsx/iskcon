@@ -1,0 +1,44 @@
+/* Строка 12: единый вид поля по действующему /search.
+ * Только opt-in .md-search-field; чужие поля приложения не затрагиваются.
+ * 56×r28, 24 лупа, 48 зона очистки, 20 значок, типографика standard.css.
+ * Quiet — точная краска утверждённого /search, не глобальная новая палитра. */
+.md-search-field {
+  --md-search-quiet: rgb(152, 152, 157);
+  box-sizing: border-box;
+  display: flex; align-items: center;
+  width: 100%; min-width: 0; max-width: 680px;
+  min-height: calc(var(--sp-12) + var(--sp-2));
+  border-radius: var(--radius);
+  background: var(--ground-2); color: var(--md-search-quiet);
+}
+.md-search-field:focus-within { box-shadow: 0 0 0 2px var(--md-search-quiet); }
+.md-search-field > svg {
+  flex: none; width: var(--sp-6); height: var(--sp-6); margin-left: var(--sp-5);
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.md-search-field > input {
+  box-sizing: border-box;
+  flex: 1; min-width: 0; height: calc(var(--sp-12) + var(--sp-2));
+  margin: 0; padding: 0 var(--sp-3); border: 0;
+  background: none; color: var(--ink);
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400;
+  outline: none; -webkit-appearance: none; appearance: none; text-overflow: ellipsis;
+}
+.md-search-field > input::placeholder { color: var(--md-search-quiet); opacity: 1; }
+.md-search-field:has(> .md-search-clear) > input::-webkit-search-cancel-button { display: none; }
+.md-search-field > .md-search-clear {
+  box-sizing: border-box; flex: none; display: grid; place-items: center;
+  width: var(--sp-12); height: var(--sp-12); margin: 0 var(--sp-1) 0 0; padding: 0;
+  border: 0; background: none; color: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.md-search-field > .md-search-clear[hidden] { display: none !important; }
+.md-search-field > .md-search-clear:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.md-search-field > .md-search-clear svg {
+  width: var(--sp-5); height: var(--sp-5); margin: 0;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  pointer-events: none;
+}
+.md-search-field.lib-search-field { margin-inline: auto; }
+.lib-hub-search-field { margin-top: var(--sp-3); }
