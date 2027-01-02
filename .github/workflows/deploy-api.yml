@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'apps/api/**'
+      - 'apps/web/src/dhama/closed.ts'   # общий фильтр личной части
       - '.github/workflows/deploy-api.yml'
 
 jobs:

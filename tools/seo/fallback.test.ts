@@ -12,23 +12,26 @@ for (const path of ["/missing-example", "/ru/no-such-page", "/search/unknown", "
 }
 const db = new Database(":memory:");
 db.exec(`
-  CREATE TABLE entities(id TEXT,status TEXT);
+  CREATE TABLE entities(id TEXT,status TEXT,note TEXT);
   CREATE TABLE entity_names(entity_id TEXT,kind TEXT,lang TEXT,value TEXT);
   CREATE TABLE entity_profiles(entity_id TEXT,summary TEXT);
   CREATE TABLE content_items(slug TEXT,type TEXT);
   CREATE TABLE prayers(slug TEXT);
-  INSERT INTO entities VALUES('named','published'),('unnamed','published'),('hidden','draft');
+  INSERT INTO entities VALUES('named','published',NULL),('unnamed','published','заметка'),('hidden','draft',NULL),('closed-note','published','Мурти: ждёт алтарь'),('closed-summary','published',NULL);
+  INSERT INTO entity_profiles VALUES('closed-summary','Личность, которую ждет алтарь.'),('named','Его алтарь стоит в Маяпуре.');
+  INSERT INTO entity_names VALUES('closed-note','canonical','ru','Закрытая'),('closed-summary','canonical','ru','Закрытая');
   INSERT INTO entity_names VALUES('named','canonical','ru','Имя');
   INSERT INTO content_items VALUES('/example/story','article');
   INSERT INTO prayers VALUES('/example-prayer');
 `);
 const statement = db.query<Match, [string, string]>(LOOKUP);
 for (const [slug, expected] of Object.entries({
-  "/named":true, "/unnamed":true, "/hidden":false, "/unknown":false,
+  "/named":true, "/unnamed":true, "/hidden":false, "/unknown":false, "/closed-note":false, "/closed-summary":false,
   "/example/story":true, "/example-prayer":true, "/example/missing":false,
 })) {
   const row = statement.get(slug.slice(1), slug)!;
   assert.equal(!!(row.entity || row.prayer || row.content), expected, slug);
+  if (slug.startsWith("/closed")) assert.equal(row.name ?? row.summary, null, slug);
 }
 db.close();
 for (const lang of ["ru", "en"]) {
