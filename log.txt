@@ -1,0 +1,8 @@
+  окно place-puri: 140…844 из 844
+  окно ed-tlc: 218…844 из 844
+
+══ /ru/ramananda-ray 390 · экранов 61.2 · находок 2 · 68 с
+  нет поля у края: 1
+    b-pl-two > B ×1 | Шрила Рамананда Рай
+  снимок мягкий: 1
+    /media/persona/ramananda-raya/hero-640.webp ×1 | pl-hero-pic > IMG 0.60
