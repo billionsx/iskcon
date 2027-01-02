@@ -1,9 +1,9 @@
-name: graph-probe (опись базы для связей, только чтение)
+name: graph-probe (снимок базы для связей, только чтение)
 on:
   workflow_dispatch:
   push:
     branches: [claude/svyazi-poisk]
-    paths: ['.github/workflows/graph-probe.yml', 'tools/graph/probe.py']
+    paths: ['.github/workflows/graph-probe.yml', 'tools/graph/snapshot.py', 'tools/graph/probe_fts.py']
 permissions:
   contents: write
 jobs:
@@ -12,11 +12,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Опись
+      - name: Снимок
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PYTHONUNBUFFERED: "1"
-        run: python3 tools/graph/probe.py /tmp/out 2>&1 | tee /tmp/log.txt; test ${PIPESTATUS[0]} -eq 0
+        run: |
+          mkdir -p /tmp/out
+          python3 tools/graph/snapshot.py /tmp/out 2>&1 | tee /tmp/log.txt; test ${PIPESTATUS[0]} -eq 0
+          if [ -f tools/graph/probe_fts.py ]; then python3 tools/graph/probe_fts.py 2>&1 | tee -a /tmp/log.txt; fi
       - name: Результат в ветку graph-probe-out
         if: always()
         run: |
