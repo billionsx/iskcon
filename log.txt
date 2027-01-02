@@ -1,0 +1,24 @@
+  окно place-puri: 131…769 из 900
+
+══ /ru/jagannatha-das-babaji 1440 · экранов 24.5 · находок 4 · 47 с
+  слова на словах: 1
+    b-pl-who > B ×2 | Подготовка беспрецедентной волны + Подтвердил место явления
+  знак в начале строки: 1
+    b-pl-lila > P ×1 | В возрасте более ста лет, испытывая блаженство премы, он танцевал, / как лев, и временами восклицал: «О, что з
+  снимок мягкий, крупнее нет: 1
+    /media/persona/jagannatha-dasa-babaji/kusum-439.webp ×1 | pl-lila-pic.pl-plate > IMG 0.57
+  снимок крупнее своей чёткости: 1
+    /media/persona/jagannatha-dasa-babaji/kusum-439.webp ×1 | pl-lila-pic.pl-plate > IMG 1440 на экране, чёткий до 439
+  окно place-puri: 157…743 из 900
+  окно ed-tlc: 144…756 из 900
+
+══ /ru/ramananda-ray 1440 · экранов 48.4 · находок 0 · 76 с
+  окно place-puri: 131…769 из 900
+
+══ /ru/praudha-maya 1440 · экранов 33.6 · находок 1 · 67 с
+  снимок крупнее своей чёткости: 1
+    /media/persona/praudha-maya/shila-v2-1091.webp ×1 | b-birth > IMG 1001 на экране, чёткий до 873
+
+══ /ru/companions 1440 · экранов 36.9 · находок 1 · 74 с
+  пустота: 1
+    после «ab.ab-tiles > BUTTON» ×1 | 545 точек, дальше ««Просто вспоминая имена всех этих вайшнавов, м» [снизу FIGURE:32; сверху mds-scene:116; внутри mds-scene.mds-tight=337 mds-river=337 DIV=67 SPAN=52]
