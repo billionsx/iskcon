@@ -328,3 +328,42 @@ EL: отметки в системе подрядчика, не над уров�
 2020-02-01 | [XVI](https://environmentclearance.nic.in/DownloadPfdFile.aspx?FileName=pmmPGNbyPDbahheC8sjjng2Zd6G%2FacPW8L1jG2I7H06dfq0+6QMoz%2F6%2FctXjU12slcg0DjUC4rasEL7zZCVlunH54wykyTbpV3ToSZNaIog%3D&FilePath=93ZZBm8LWEXfg+HAlQix2fE2t8z%2FpgnoBhDlYdZCxzVPEh4a7F53Cae7tleKGoXIDiA7chYePNgRJpehWx3dLsaLaee8RS5VxBvVdCAnIMg%3D#page=93) ИСККОН · EIA-EMP | Приложение XVI, PDF 93, ливневая канализация, R/VENT/1A/001. Дата отчёта, не самого листа
 
 Чертежи и фотографии в репозиторий не копировались. Ссылки для инженерной сверки не означают разрешения на размещение материалов на сайте.
+
+## Часть 2 · предварительная оценка по фотографиям
+
+Принята [часть 1](https://github.com/billionsx/iskcon/issues/26#issuecomment-8302035403). Ниже **добавлены оценки**, прежние неизвестные исполнительные размеры не подменены. Отдельно [метод, точки, камеры и ограничения](photogrammetry.md), [числовые исходники](photogrammetry.json).
+
+| ID | Что измерено | м | Разброс, м | Консервативный допуск, ±м | Снимки |
+|---|---|---:|---:|---:|---|
+| photo.sideRingBaseline | Расстояние центров видимых колец боковых куполов | 121 | 0.1 | 13 | S2025, S2023, S2020 |
+| photo.chhatri.outer-west-rear.x | outer-west-rear: координата X (на восток) относительно середины боковых колец | -79 | 0.66 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.outer-west-rear.y | outer-west-rear: координата Y (к тылу) относительно середины боковых колец | 20.4 | 1.61 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.outer-west-front.x | outer-west-front: координата X (на восток) относительно середины боковых колец | -78.9 | 0.99 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.outer-west-front.y | outer-west-front: координата Y (к тылу) относительно середины боковых колец | -20 | 3.25 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.inner-west-rear.x | inner-west-rear: координата X (на восток) относительно середины боковых колец | -38.1 | 5 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.inner-west-rear.y | inner-west-rear: координата Y (к тылу) относительно середины боковых колец | 40.1 | 2.35 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.inner-west-front.x | inner-west-front: координата X (на восток) относительно середины боковых колец | -38.9 | 0.96 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.inner-west-front.y | inner-west-front: координата Y (к тылу) относительно середины боковых колец | -39.2 | 4.85 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.inner-east-rear.x | inner-east-rear: координата X (на восток) относительно середины боковых колец | 35.1 | 2.62 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.inner-east-rear.y | inner-east-rear: координата Y (к тылу) относительно середины боковых колец | 38.4 | 3.57 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.inner-east-front.x | inner-east-front: координата X (на восток) относительно середины боковых колец | 37.5 | 2.89 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.inner-east-front.y | inner-east-front: координата Y (к тылу) относительно середины боковых колец | -35.3 | 2.17 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.outer-east-rear.x | outer-east-rear: координата X (на восток) относительно середины боковых колец | 80.4 | 2.7 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.outer-east-rear.y | outer-east-rear: координата Y (к тылу) относительно середины боковых колец | 19 | 2.43 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.outer-east-front.x | outer-east-front: координата X (на восток) относительно середины боковых колец | 81.5 | 1.17 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.outer-east-front.y | outer-east-front: координата Y (к тылу) относительно середины боковых колец | -21.3 | 1.19 | 12 | S2025, S2023, S2020 |
+| photo.chhatri.inner.roofWidth | Внутренняя западная передняя: ширина проекции карниза кровли | 13.7 | 0.33 | 5 | S2025, S2023, S2020 |
+| photo.chhatri.inner.roofDepth | Внутренняя западная передняя: глубина проекции карниза кровли | 14.5 | 1.66 | 5 | S2025, S2023, S2020 |
+| photo.chhatri.outer.roofWidth | Наружная западная передняя: ширина проекции карниза кровли | 10.7 | 0.13 | 5 | S2025, S2023, S2020 |
+| photo.chhatri.outer.roofDepth | Наружная западная передняя: глубина проекции карниза кровли | 12.1 | 0.26 | 5 | S2025, S2023, S2020 |
+| photo.mainRing.x | Центр видимого кольца: X относительно середины боковых колец | -2.8 | 2.58 | 12 | S2025, S2023, S2020 |
+| photo.mainRing.y | Центр видимого кольца: Y относительно середины боковых колец | 4.6 | 0.36 | 12 | S2025, S2023, S2020 |
+| photo.west.ringEL | Видимый нижний пояс синей оболочки, привязка EL | 36.9 | 1.45 | 8 | PRear, PFront, PSW |
+| photo.east.ringEL | Видимый нижний пояс синей оболочки, привязка EL | 36.9 | 1.83 | 9 | PRear, PFront, PSE |
+| photo.west.chakraTopEL | Верх видимого диска/навершия чакры, привязка EL | 67.1 | 1.97 | 8 | PRear, PFront, PSW |
+| photo.east.chakraTopEL | Верх видимого диска/навершия чакры, привязка EL | 67.7 | 0.33 | 8 | PRear, PFront, PSW |
+| photo.innerChhatri.tipEL | Медиана верхушек видимых внутренних чхатри, привязка EL | 49.4 | 2 | 10 | PRear, PFront, PSW |
+| photo.outerChhatri.tipEL | Медиана верхушек видимых крайних чхатри, привязка EL | 40.7 | 0.54 | 10 | PRear, PFront, PSW |
+| photo.mainDrum.bottomEL | Нижняя видимая граница барабана, привязка EL | 31.9 | 1.28 | 8 | PRear, PFront, PSW |
+| photo.mainDrum.bandEL | Нижняя граница верхнего декоративного пояса барабана, привязка EL | 44.6 | 1.5 | 7 | PRear, PFront, PSW |
+| photo.main.chakraTopEL | Проверка верхушки чакры, привязка EL; НЕ замена 113 м | 109.3 | 0.83 | 8 | PRear, PFront, PSW |
