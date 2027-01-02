@@ -1,12 +1,12 @@
 async function wirePhotos() {
- const {first,films,total,indexUrl,u,l}=JSON.parse(document.getElementById("ph-data").textContent);
+ const {first,films,total,indexUrl,u,l,cities,mapUrl,placeCssUrl}=JSON.parse(document.getElementById("ph-data").textContent);
  const $=s=>document.querySelector(s),grid=$(".ph-grid"),form=$(".ph-filter"),dialog=$(".ph-dialog"),stage=$(".ph-image-stage"),count=$("#ph-count"),reset=form.querySelector('[type=reset]');
  const toolbar=$(".ph-toolbar"),period=$("#ph-period"),tools=$(".ph-grid-tools"),crop=$(".ph-crop");
  const status=$("#ph-address-status"),indexError=$("#ph-index-error"),retry=$("#ph-retry");
  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
  const num=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
  const photoURL=(p,kind)=>"/media/sp-archive/"+kind+"/"+p.id+(kind==="o"?".jpg":".webp");
- const fields=["q","year","place","author","film","month"];
+ const fields=["q","year","place","author","film","month","city"];
  const loc=g=>l==="ru"?g.placeRu:g.place,credit=g=>l==="ru"?g.authorRu:g.author;
  const facts=p=>p.caption?{...p.fact,year:p.caption.year||p.fact.year,place:p.caption.place||p.fact.place,placeRu:p.caption.placeRu||p.fact.placeRu,author:p.caption.author||p.fact.author,authorRu:p.caption.authorRu||p.fact.authorRu}:p.fact;
  const description=p=>p.caption?[l==="ru"?p.caption.activityRu:p.caption.activity,l==="ru"?p.caption.eventRu:p.caption.event].filter(Boolean).join(" · "):"";
@@ -15,17 +15,25 @@ async function wirePhotos() {
  const norm=s=>String(s||"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[-‐‑‒–—−_]/g," ").trim().replace(/\s+/g," ");
  const filmBy=new Map(films.map(f=>[f.id,f])),firstBy=new Map(first.map(p=>[p.id,p]));
  const overview=$(".ph-overview"),views=$(".ph-view-bar"),filterDialog=$(".ph-filter-dialog"),filterButton=$(".ph-open-filters");
- let viewMode="years";
+ let viewMode="years",pendingMap=null;
+ const mapSection=$(".ph-map-section"),cityFilter=$(".ph-city-filter");
+ const maps=wirePhotoMap({cities,mapUrl,placeCssUrl,u,l,photoURL,facts,localFetch,openCity,showLocation:fromPhotoToMap});
+ function cityMatches(p,city){if(!city)return true;const c=maps.cityFor(p);return city==="unknown"?!facts(p).place:city==="unmapped"?!!facts(p).place&&!c:c?.id===city;}
+ function openCity(id){if(id!=="unknown"&&id!=="unmapped"&&!maps.byId.has(id))return;nav("photos",{city:id,mapPlace:""});views.querySelector('[data-view="photos"]').focus({preventScroll:true});}
+ function fromPhotoToMap(id){if(!current||!dialog.open)return;pendingMap=id;dialog.close();}
+ function syncCity(){const key=form.elements.city.value,c=maps.byId.get(key);cityFilter.hidden=!key;cityFilter.textContent=key?(c?.name[l]||(key==="unknown"?u.noPlace:u.noCity))+" ×":"";if(key)cityFilter.setAttribute("aria-label",u.removeFilter+": "+cityFilter.textContent.slice(0,-2));}
+ if("ResizeObserver" in window)new ResizeObserver(()=>$(".ph-library").style.setProperty("--ph-view-h",views.offsetHeight+"px")).observe(views);
+
  const monthFor=p=>p.caption?.date?.slice(0,7)||(p.personLink?.month&&p.personLink.year?p.personLink.year+"-"+p.personLink.month:"");
  function viewFromURL(){
   const params=new URLSearchParams(location.search),v=params.get("view");
   if(/^#ct\d{2}-\d{3}$/i.test(location.hash))return "photos";
-  return ["years","trips","photos"].includes(v)?v:fields.some(k=>params.get(k))?"photos":"years";
+  return ["years","trips","photos","map"].includes(v)?v:fields.some(k=>params.get(k))?"photos":"years";
  }
- function useView(v){viewMode=v;grid.hidden=v!=="photos";overview.hidden=v==="photos";tools.hidden=v!=="photos";overview.setAttribute("aria-label",v==="years"?u.years:u.trips);for(const b of views.querySelectorAll("[data-view]"))b.setAttribute("aria-pressed",String(b.dataset.view===v));}
+ function useView(v){const prev=viewMode;viewMode=v;grid.hidden=v!=="photos";overview.hidden=v==="photos"||v==="map";mapSection.hidden=v!=="map";tools.hidden=v!=="photos";overview.setAttribute("aria-label",v==="years"?u.years:u.trips);for(const b of views.querySelectorAll("[data-view]"))b.setAttribute("aria-pressed",String(b.dataset.view===v));if(v==="map"&&prev!=="map"){period.textContent=u.map;maps.activate(true,filtered);}else if(prev==="map"&&v!=="map")maps.activate(false,[]);syncCity();}
  function nav(v,values={}){
   history.replaceState({...history.state,phReturn:{top:scrollY,focus:document.activeElement?.dataset?.overviewKey||""}},"",location.href);
-  const params=new URLSearchParams(location.search);params.set("view",v);
+  const params=new URLSearchParams(location.search);params.set("view",v);if(v!=="map")params.delete("mapPlace");
   for(const [k,value] of Object.entries(values)){if(value)params.set(k,value);else params.delete(k);}
   history.pushState(null,"",location.pathname+"?"+params);hash();
   window.scrollTo({top:Math.max(0,scrollY+$(".ph-library").getBoundingClientRect().top-stickyBottom()+toolbar.offsetHeight),behavior:"instant"});
@@ -53,10 +61,10 @@ async function wirePhotos() {
   overview.replaceChildren(...nodes);
   period.textContent=viewMode==="years"?u.years:u.trips;
  }
- views.addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b||!ready||b.dataset.view===viewMode)return;nav(b.dataset.view,b.dataset.view==="years"?{year:"",place:"",month:""}:b.dataset.view==="trips"?{place:"",month:""}:{});});
+ views.addEventListener("click",e=>{const b=e.target.closest("[data-view],.ph-city-filter");if(!b||!ready)return;if(b===cityFilter){form.elements.city.value="";save();apply(true);return;}if(b.dataset.view===viewMode)return;nav(b.dataset.view,b.dataset.view==="years"?{year:"",place:"",month:"",city:""}:b.dataset.view==="trips"?{place:"",month:"",city:""}:{});});
  if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>views.classList.toggle("ph-nav-away",!entries[0].isIntersecting));observer.observe($(".ph-library"));}
  function syncFacets(){
-  const q=query(),n=["year","place","author","month"].filter(k=>q[k]).length;filterButton.textContent=u.filter+(n?" · "+n:"");filterButton.setAttribute("aria-pressed",String(n>0));const monthButton=$(".ph-remove-month");monthButton.hidden=!q.month;monthButton.textContent=q.month?(q.month==="unknown"?u.unknownMonth:new Intl.DateTimeFormat(l==="ru"?"ru-RU":"en-US",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(q.month+"-01T00:00:00Z")))+" ×":"";
+  const q=query(),n=["year","place","author","month","city"].filter(k=>q[k]).length;filterButton.textContent=u.filter+(n?" · "+n:"");filterButton.setAttribute("aria-pressed",String(n>0));const monthButton=$(".ph-remove-month");monthButton.hidden=!q.month;monthButton.textContent=q.month?(q.month==="unknown"?u.unknownMonth:new Intl.DateTimeFormat(l==="ru"?"ru-RU":"en-US",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(q.month+"-01T00:00:00Z")))+" ×":"";
   for(const facet of filterDialog.querySelectorAll("[data-facet]")){const k=facet.dataset.facet,select=form.elements[k],v=select.value;facet.querySelector("summary b").textContent=select.selectedOptions[0]?.textContent||"";for(const b of facet.querySelectorAll("[data-value]"))b.setAttribute("aria-pressed",String(b.dataset.value===v));}
  }
  filterButton.addEventListener("click",()=>{if(!ready)return;syncFacets();filterDialog.showModal();filterDialog.querySelector(".ph-filter-done").focus();});
@@ -290,23 +298,23 @@ async function wirePhotos() {
  grid.addEventListener("gestureend",endPinch);
  function query(){return Object.fromEntries(fields.map(k=>[k,form.elements[k].value]));}
  function matches(p,q){
-  const g=facts(p);if(q.author&&(q.author==="unknown"?!!g.author:g.author!==q.author)||q.month&&(q.month==="unknown"?!!monthFor(p):monthFor(p)!==q.month))return false;if(q.film&&p.film!==q.film||q.year&&(q.year==="unknown"?!!g.year:g.year!==q.year)||q.place&&(q.place==="unknown"?!!g.place:g.place!==q.place))return false;
+  const g=facts(p);if(!cityMatches(p,q.city))return false;if(q.author&&(q.author==="unknown"?!!g.author:g.author!==q.author)||q.month&&(q.month==="unknown"?!!monthFor(p):monthFor(p)!==q.month))return false;if(q.film&&p.film!==q.film||q.year&&(q.year==="unknown"?!!g.year:g.year!==q.year)||q.place&&(q.place==="unknown"?!!g.place:g.place!==q.place))return false;
   let text=q.q,dayTokens=[...text.matchAll(/(?:^|\s)(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})(?=\s|$)/g)];
   for(const match of dayTokens){const raw=match[1],day=raw.includes(".")?raw.split(".").reverse().join("-"):raw;if(p.caption?.date!==day)return false;text=text.replace(raw," ");}
   const terms=norm(text).split(" ").filter(Boolean),words=[p.id,g.year,g.place,g.placeRu,g.author,g.authorRu,p.caption?.activity,p.caption?.activityRu,p.caption?.event,p.caption?.eventRu,p.journalEvent?.event,p.journalEvent?.eventRu,p.personLink?.name,p.personLink?.nameRu,p.personLink?.description,p.personLink?.descriptionRu].map(norm),frame=p.id.split("-")[1];
   for(let i=0;i<terms.length;i++){let t=terms[i];if(/^ct\d{2}$/.test(t)&&/^\d{1,6}$/.test(terms[i+1]||"")){let n=terms[++i];if(p.film!==t||!(n.length<3?frame.startsWith(n):Number(n)===Number(frame)))return false;}else if(/^\d{1,6}$/.test(t)){if(t!==g.year&&Number(t)!==Number(frame))return false;}else if(!words.some(w=>w.includes(t)))return false;}return true;
  }
- function save(){const p=new URLSearchParams(location.search);for(const k of fields){const v=form.elements[k].value;if(v)p.set(k,v);else p.delete(k);}p.set("view",fields.some(k=>form.elements[k].value)?"photos":viewMode);useView(p.get("view"));history.replaceState(history.state,"",location.pathname+(p.size?"?"+p:"")+location.hash);}
+ function save(){const p=new URLSearchParams(location.search);for(const k of fields){const v=form.elements[k].value;if(v)p.set(k,v);else p.delete(k);}p.set("view",viewMode==="map"?"map":fields.some(k=>form.elements[k].value)?"photos":viewMode);useView(p.get("view"));history.replaceState(history.state,"",location.pathname+(p.size?"?"+p:"")+location.hash);}
  function apply(moveTop=false){
   const q=query();filtered=photos.filter(p=>matches(p,q));position=new Map(filtered.map((p,i)=>[p.id,i]));
   count.textContent=filtered.length?num(filtered.length)+" "+(filtered.length===1?u.one:u.result):u.empty;reset.hidden=!fields.some(k=>q[k]);
-  syncFacets();if(viewMode!=="photos"){renderOverview();return;}
+  syncFacets();syncCity();if(viewMode==="map"){maps.update(filtered);return;}if(viewMode!=="photos"){renderOverview();return;}
   leading=unknownLeading=0;if(moveTop&&scrollY>gridTop())window.scrollTo({top:Math.max(0,gridTop()-readingTop()),behavior:"instant"});layout();renderWindow();
  }
  form.addEventListener("submit",e=>e.preventDefault());
  form.addEventListener("input",()=>{if(ready){save();apply(true);}});
  form.addEventListener("change",e=>{if(ready&&e.target.matches("select")){save();apply(true);}});
- form.addEventListener("reset",()=>requestAnimationFrame(()=>{if(ready){form.elements.film.value=form.elements.month.value="";save();apply(true);form.elements.q.focus();}}));
+ form.addEventListener("reset",()=>requestAnimationFrame(()=>{if(ready){form.elements.film.value=form.elements.month.value=form.elements.city.value="";save();apply(true);form.elements.q.focus();}}));
  grid.addEventListener("keydown",e=>{if(e.key!=="Tab"||!ready||dialog.open)return;const p=document.activeElement?.dataset?.photo||focusCode,idx=position.get(p),next=idx+(e.shiftKey?-1:1);if(idx!==undefined&&next>=0&&next<filtered.length&&(document.activeElement===grid||!grid.querySelector('[data-photo="'+filtered[next].id+'"]'))){e.preventDefault();focusIndex(next);}});
  grid.addEventListener("focusin",e=>{if(e.target.dataset.photo)focusCode=e.target.dataset.photo;});
  // The tile, not the scroll offset of the first photo, anchors the return.
@@ -363,7 +371,7 @@ async function wirePhotos() {
  function info(open){
   if(open)quiet(false);
   infoButton.setAttribute("aria-expanded",String(open));
-  panel.hidden=!open;paint();
+  panel.hidden=!open;maps.info(open);paint();
   if(open){
    $(".ph-info-body").scrollTop=0;
    $(".ph-done").focus({preventScroll:true});
@@ -449,6 +457,7 @@ async function wirePhotos() {
   const activity=$(".ph-activity"),evidence=$(".ph-caption-source");activity.textContent=description(p);activity.hidden=!activity.textContent;$(".ph-title b").textContent=$("#ph-caption").textContent;$(".ph-title span").textContent=[activity.textContent,p.personLink?(l==="ru"?p.personLink.nameRu+" дас":p.personLink.name+" dāsa"):""].filter(Boolean).join(" · ");evidence.hidden=!p.caption;if(p.caption)evidence.href=p.caption.source;else evidence.removeAttribute("href");
   const group=p.journalEvent,context=$(".ph-journal-context");context.hidden=!group||!!p.caption?.event&&p.caption.event===group.event;context.textContent=group?u.journalContext+": "+(l==="ru"?group.eventRu:group.event):"";
   for(const [cls,url] of [["journal",group?.source],["event",p.caption?.eventSource||group?.corroboration],["date",p.caption?.dateSource===(p.caption?.eventSource||group?.corroboration)?null:p.caption?.dateSource]]){const a=$(".ph-"+cls+"-source");a.hidden=!url;if(url)a.href=url;else a.removeAttribute("href");}
+  maps.photo(p,!panel.hidden);
   const person=p.personLink,personRow=$(".ph-people");personRow.replaceChildren();personRow.hidden=!person;
   $(".ph-person-source")?.remove();
   if(person){const link=document.createElement("a");link.className="ph-person";link.href=(l==="ru"?"/ru":"")+"/disciples#"+person.person;link.textContent=l==="ru"?person.nameRu+" дас":person.name+" dāsa";const description=document.createElement("span");description.textContent=" · "+(l==="ru"?person.descriptionRu:person.description);personRow.append(link,description);const source=document.createElement("a");source.className="ph-person-source";source.href=person.source;source.target="_blank";source.rel="noopener";source.textContent=(l==="ru"?person.sourceAuthorRu:person.sourceAuthor)+" ↗︎";$(".ph-links").append(source);}
@@ -533,11 +542,12 @@ async function wirePhotos() {
   interrupt();clearMedia();resetGesture();clearTaps();
   document.documentElement.style.overflow="";closing=false;ownHistory=false;
   dialog.classList.remove("ph-quiet","ph-zoomed");
-  panel.hidden=true;infoButton.setAttribute("aria-expanded","false");
+  panel.hidden=true;maps.photo(null,false);infoButton.setAttribute("aria-expanded","false");
   for(const el of [preview,$(".ph-before"),$(".ph-after")])fillPreview(el,null);
   const same=innerWidth===openerW&&innerHeight===openerH&&current.id===openerCode;
   if(same)window.scrollTo({top:openerY,behavior:"instant"});
   const a=positionTile();current=null;delete dialog.dataset.current;
+  if(pendingMap){const id=pendingMap;pendingMap=null;nav("map",{q:"",film:"",year:"",place:"",author:"",month:"",city:"",mapPlace:id});views.querySelector('[data-view="map"]').focus({preventScroll:true});return;}
   if(!a){form.elements.q.focus({preventScroll:true});return;}
   a.focus({preventScroll:true});focusCode=a.dataset.photo;
   const top=scrollY;
@@ -647,17 +657,18 @@ async function wirePhotos() {
  function restorePersonFocus(){const marker=history.state?.personReturn,link=$(".ph-person");if(!marker||!dialog.open||current?.id!==marker.frame||current.personLink?.person!==marker.person||!link?.hasAttribute("href"))return;const state={...history.state};delete state.personReturn;history.replaceState(state,"",location.href);if(panel.hidden)info(true);link.focus({preventScroll:true});}
  dialog.addEventListener("click",e=>{const link=e.target.closest(".ph-person");if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||!current?.personLink)return;history.replaceState({...history.state,personReturn:{frame:current.id,person:current.personLink.person}},"",location.href);});
  window.addEventListener("pageshow",e=>{if(e.persisted)requestAnimationFrame(()=>restorePersonFocus());});
- function fromURL(keepEarly=false){const params=new URLSearchParams(location.search);let changed=false;for(const k of fields){let v=params.get(k)||"";if(k==="month"&&v!=="unknown"&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(v))v="";if(keepEarly&&form.elements[k].value&&form.elements[k].value!==v){params.set(k,form.elements[k].value);changed=true;}else form.elements[k].value=v;}if(changed)history.replaceState(history.state,"",location.pathname+"?"+params+location.hash);}
+ function fromURL(keepEarly=false){const params=new URLSearchParams(location.search);let changed=false;for(const k of fields){let v=params.get(k)||"";if(k==="city"&&v!=="unknown"&&v!=="unmapped"&&!maps.byId.has(v))v="";if(k==="month"&&v!=="unknown"&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(v))v="";if(keepEarly&&form.elements[k].value&&form.elements[k].value!==v){params.set(k,form.elements[k].value);changed=true;}else form.elements[k].value=v;}if(changed)history.replaceState(history.state,"",location.pathname+"?"+params+location.hash);}
  function hash(){
-  if(!ready)return;
+  if(!ready)return;maps.closeSheets();
   const old=JSON.stringify(query()),before=viewMode;fromURL();useView(viewFromURL());
   if(JSON.stringify(query())!==old||before!==viewMode)apply();
+  if(viewMode==="map"){const key=new URLSearchParams(location.search).get("mapPlace");if(key)maps.focusCity(key);}
   const raw=location.hash.slice(1),isPhoto=/^ct\d{2}-\d{3}$/i.test(raw),id=isPhoto?raw.toLowerCase():raw;
   if(byId.has(id)){if(!dialog.open){const i=position.get(id);if(i!==undefined)scrollToIndex(i);}show(id,false);}
   else{if(dialog.open){dialog.close();ownHistory=false;}status.textContent=isPhoto?u.unknownAddress:"";}
  }
  window.addEventListener("popstate",()=>{hash();const r=history.state?.phReturn;if(r&&!dialog.open){requestAnimationFrame(()=>{window.scrollTo({top:r.top,behavior:"instant"});if(r.focus)[...overview.querySelectorAll("[data-overview-key]")].find(b=>b.dataset.overviewKey===r.focus)?.focus({preventScroll:true});});}});window.addEventListener("hashchange",hash);
- function restoreModalFocus(){if(dialog.open&&document.hasFocus()&&!dialog.contains(document.activeElement))(dialog.classList.contains("ph-quiet")?dialog:$(".ph-close")).focus({preventScroll:true});}
+ function restoreModalFocus(){if(dialog.open&&!document.querySelector("dialog.pl-sheet[open]")&&document.hasFocus()&&!dialog.contains(document.activeElement))(dialog.classList.contains("ph-quiet")?dialog:$(".ph-close")).focus({preventScroll:true});}
  dialog.addEventListener("focusout",()=>{setTimeout(restoreModalFocus,0);requestAnimationFrame(restoreModalFocus);});window.addEventListener("pageshow",()=>requestAnimationFrame(()=>requestAnimationFrame(restoreModalFocus)));
  async function init(){
   if(initBusy||ready)return;initBusy=true;indexError.hidden=true;
