@@ -66,9 +66,9 @@ export const isSongPage = (id: string): boolean => BY_ID.get(id)?.kind === "song
 
 /** Имена ачарьев полностью и адрес страницы каждого. */
 export const ACHARYAS: Record<string, { name: Words; slug: string }> = {
-  bvt: { name: { en: "Śrīla Saccidānanda Bhaktivinoda Ṭhākura", ru: "Шрила Саччидананда Бхактивинода Тхакур", hi: "श्रील सच्चिदानन्द भक्तिविनोद ठाकुर", bn: "শ্রীল সচ্চিদানন্দ ভক্তিবিনোদ ঠাকুর" }, slug: "bhaktivinoda" },
+  bvt: { name: { en: "Śrīla Bhaktivinoda Ṭhākura", ru: "Шрила Бхактивинода Тхакур", hi: "श्रील सच्चिदानन्द भक्तिविनोद ठाकुर", bn: "শ্রীল সচ্চিদানন্দ ভক্তিবিনোদ ঠাকুর" }, slug: "bhaktivinoda" },
   bst: { name: { en: "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", ru: "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада", hi: "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद", bn: "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ" }, slug: "bhaktisiddhanta" },
-  gkdb: { name: { en: "Śrīla Gaura Kiśora dāsa Bābājī Mahārāja", ru: "Шрила Гаура Кишора дас Бабаджи Махарадж", hi: "श्रील गौरकिशोर दास बाबाजी महाराज", bn: "শ্রীল গৌরকিশোর দাস বাবাজী মহারাজ" }, slug: "gaurakishora-das-babaji" },
+  gkdb: { name: { en: "Śrīla Gaurakiśora dāsa Bābājī Mahārāja", ru: "Шрила Гаура Кишора дас Бабаджи Махарадж", hi: "श्रील गौरकिशोर दास बाबाजी महाराज", bn: "শ্রীল গৌরকিশোর দাস বাবাজী মহারাজ" }, slug: "gaurakishora-das-babaji" },
   jdb: { name: { en: "Śrīla Jagannātha dāsa Bābājī Mahārāja", ru: "Шрила Джаганнатха дас Бабаджи Махарадж", hi: "श्रील जगन्नाथ दास बाबाजी महाराज", bn: "শ্রীল জগন্নাথ দাস বাবাজী মহারাজ" }, slug: "jagannatha-das-babaji" },
 };
 const shareOf = (by: string, l: Lang) => { const id = HEADS.find((h) => h.slug === ACHARYAS[by].slug)!.id; return indic(l) ? `/share/persons/${id}-${l}.jpg` : `/media/persona/${id}/share-${l}.jpg`; };
