@@ -21,7 +21,7 @@ const show = (c: Ctx, phrase: Pair) => set(c.lang === "ru" ? phrase.ru : phrase.
 const strip = (s: string) => s.replace(" · ", "\n");
 
 /** Диапазон открывается с первой группы. На закрытом языке не направлять к английской книге. */
-function source(c: Ctx, entry: Source): string {
+export function source(c: Ctx, entry: Source): string {
   const lang = c.lang === "ru" ? "ru" : "en", label = show(c, entry);
   if (entry.work !== "cc") return label;
   const [part, chapter] = entry.ref.split(".");
