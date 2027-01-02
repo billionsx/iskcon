@@ -12,6 +12,8 @@ export interface CitationKey {
   from?: string;
   to?: string;
   mark?: string;
+  /** Точный адрес слитого стиха, а не смысловой диапазон. */
+  exactGroup?: boolean;
 }
 export interface Citation { line: string; cut: boolean; text: string; rev: string; href: string; ref: string }
 interface Verse {
@@ -87,6 +89,10 @@ export function libraryReader(load: (path: string) => Promise<unknown>): ReadVer
   return read;
 }
 
+function hasBody(blocks: [string, string][] | undefined): boolean {
+  return !!blocks?.some(([kind, body]) => ["p", "i", "v", "c", "e"].includes(kind) && !!plain(body).trim());
+}
+
 export async function resolveCitation(key: CitationKey, lang: Language, read: ReadVerse): Promise<Citation | null> {
   const id = key.work === "brs" ? "nod" : key.work;
   const side = libSides.find(s => s.books.some(b => b.id === id));
@@ -105,6 +111,8 @@ export async function resolveCitation(key: CitationKey, lang: Language, read: Re
     const index = id === "cc" ? ["adi", "madhya", "antya"].indexOf(section) + 1 : Number(section);
     if (index > parts && index <= parts + soon) return null;
   }
+  if (typeof edition.rev !== "string" || !edition.rev.trim()) throw error("нет версии книги");
+  if (key.exactGroup && (prose || !/^(?:[\w-]+\.)*\d+-\d+$/.test(ref))) throw error("ожидается точная группа стихов");
   const work = id === "nod" ? "brs" : id;
   const root = libBase(side, lang) + "/" + book.slug;
   if (prose) {
@@ -112,7 +120,7 @@ export async function resolveCitation(key: CitationKey, lang: Language, read: Re
     if (!row || row.id !== work + "." + local) throw error("нет раздела в открытой книге");
     const blocks = key.part === "intro" ? row.intro : row.blocks;
     const body = blocks?.map(b => plain(b[1])).join("\n");
-    if (!body?.trim() || !row.title?.trim()) throw error("нет текста или названия раздела");
+    if (!hasBody(blocks) || !body?.trim() || !row.title?.trim()) throw error("нет текста или названия раздела");
     const tail = chapterTail(work, { divisionId: row.id, number: row.number });
     if (!tail) throw error("нет адреса раздела");
     const line = [book.title[lang], row.kick, row.title].filter(Boolean).join(" · ");
@@ -125,16 +133,18 @@ export async function resolveCitation(key: CitationKey, lang: Language, read: Re
   if (range && +range[2] >= +range[3]) throw error("границы диапазона");
   let target = ref;
   let v = await read(lang, id, edition.rev, target);
-  if (!v && range) {
+  if (!v && range && !key.exactGroup) {
     target = range[1] + range[2];
     v = await read(lang, id, edition.rev, target);
   }
   if (!v) throw error("нет стиха в открытой книге");
+  if (key.exactGroup && v.ref !== ref) throw error("нет точной группы стихов");
   if (!covers(v.ref, target) || !v.division.startsWith(work + ".")) throw error("другая запись");
   const path = versePath(work, { divisionId: v.division, number: v.division_number },
     v.ref, root);
   if (!path) throw error("нет адреса");
   const part = key.part;
+  if (part === "purport" && v.blocks?.length && !hasBody(v.blocks)) throw error("нет тела комментария");
   const source = part === "verse" ? v.devanagari
     : part === "synonyms" ? plain(v.words ?? "")
     : part === "purport" ? (v.blocks?.length ? v.blocks.map(b => plain(b[1])).join("\n") : v.purport)
