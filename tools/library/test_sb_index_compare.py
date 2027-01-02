@@ -21,7 +21,7 @@ def sample(canto,old,expected):
         selected=marked|set(sorted(labels-marked)[:comments-len(marked)])
         for n in spans:
             ref=key+"."+n
-            verses.append({"id":ref,"division_id":key,"devanagari":"" if ref in old.NO_SCRIPT[canto] else "D","translit":"T","tokens":[["a","b"]],"texts":[{"edition_id":"sb-ru","translation":"T","purport":"P" if ref in selected else ""}]})
+            verses.append({"id":ref,"division_id":key,"devanagari":"" if ref in old.NO_SCRIPT[canto] else "अ","translit":"T","tokens":[["a","b"]],"texts":[{"edition_id":"sb-ru","translation":"T","purport":"P" if ref in selected else ""}]})
     return {"work":"sb","verses":verses}
 
 def run(oldpath,comparepath,mappath):
@@ -36,7 +36,7 @@ def run(oldpath,comparepath,mappath):
         verses=[]
         for (n,ch),(p,s,refs) in e.items():
             if n!=canto:continue
-            for ref in refs:verses.append({"id":ref,"division_id":ref.rsplit(".",1)[0],"devanagari":"D","translit":"T","tokens":[["a","b"]],"texts":[{"edition_id":"sb-ru","translation":"T","purport":"P" if int(ref.split(".")[-1].split("-")[0])%2 else ""}]})
+            for ref in refs:verses.append({"id":ref,"division_id":ref.rsplit(".",1)[0],"devanagari":"अ","translit":"T","tokens":[["a","b"]],"texts":[{"edition_id":"sb-ru","translation":"T","purport":"P" if int(ref.split(".")[-1].split("-")[0])%2 else ""}]})
         return {"work":"sb","verses":verses}
     for canto in range(1,13):
         r=new.check(fixture(canto),canto,old,e)
@@ -45,6 +45,15 @@ def run(oldpath,comparepath,mappath):
         assert bool(r["pending_RU_href"])==(canto==5)
         if canto>=3:assert r["legacy_errors"]==["no independent per-chapter/commentary counts: obtain where report"],r["legacy_errors"]
         else:assert r["legacy_errors"]==[]
+    # The newly reviewed #122 variant reports contaminated originals separately.
+    # The previously pinned audit remains usable, but cannot certify this layer.
+    d=fixture(3);d["verses"][0]["devanagari"]="Деванагари।"
+    rr=new.check(d,3,old,e)
+    assert rr["blocked"] and not rr["exact_reference_errors"]
+    if hasattr(old,"original_state"):
+        assert rr["legacy_original_diagnostics"]["mixed_heading"]["keys"]==[d["verses"][0]["id"]]
+    else:
+        assert rr["legacy_original_diagnostics"] is None
     def replace(d,src,dst,newdiv=False):
         v=next(v for v in d["verses"] if v["id"]==src);v["id"]=dst
         if newdiv:v["division_id"]=dst.rsplit(".",1)[0]
