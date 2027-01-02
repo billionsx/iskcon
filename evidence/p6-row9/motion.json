@@ -1,0 +1,74 @@
+[
+  {
+    "mode": "exact-dist",
+    "w": 390,
+    "l": "en",
+    "duration": "0.32s",
+    "timing": "cubic-bezier(0.4, 0, 0.6, 1)",
+    "property": "background-color",
+    "frames": 30,
+    "slow": 1,
+    "max": 36,
+    "disclosure": null
+  },
+  {
+    "mode": "exact-dist",
+    "w": 390,
+    "l": "ru",
+    "duration": "0.32s",
+    "timing": "cubic-bezier(0.4, 0, 0.6, 1)",
+    "property": "background-color",
+    "frames": 31,
+    "slow": 0,
+    "max": 22,
+    "disclosure": null
+  },
+  {
+    "mode": "exact-dist",
+    "w": 820,
+    "l": "en",
+    "duration": "0.32s",
+    "timing": "cubic-bezier(0.4, 0, 0.6, 1)",
+    "property": "background-color",
+    "frames": 27,
+    "slow": 2,
+    "max": 48,
+    "disclosure": null
+  },
+  {
+    "mode": "exact-dist",
+    "w": 820,
+    "l": "ru",
+    "duration": "0.32s",
+    "timing": "cubic-bezier(0.4, 0, 0.6, 1)",
+    "property": "background-color",
+    "frames": 24,
+    "slow": 4,
+    "max": 84,
+    "disclosure": null
+  },
+  {
+    "mode": "exact-dist",
+    "w": 1440,
+    "l": "en",
+    "duration": "0.32s",
+    "timing": "cubic-bezier(0.4, 0, 0.6, 1)",
+    "property": "background-color",
+    "frames": 26,
+    "slow": 1,
+    "max": 61,
+    "disclosure": null
+  },
+  {
+    "mode": "exact-dist",
+    "w": 1440,
+    "l": "ru",
+    "duration": "0.32s",
+    "timing": "cubic-bezier(0.4, 0, 0.6, 1)",
+    "property": "background-color",
+    "frames": 29,
+    "slow": 1,
+    "max": 42,
+    "disclosure": null
+  }
+]
