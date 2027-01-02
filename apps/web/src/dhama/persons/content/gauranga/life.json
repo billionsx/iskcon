@@ -1,0 +1,2359 @@
+[
+ {
+  "id": "gauranga-appearance",
+  "order": 1,
+  "kind": "appearance",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "day",
+  "saka": 1407,
+  "tithi": {
+   "month": "Phālguna",
+   "paksa": "śukla",
+   "name": "Pūrṇimā",
+   "time": "evening"
+  },
+  "ru": "В Навадвипе, вечером в полнолуние месяца пхалгуна, явился Гауранга Махапрабху. Во время лунного затмения повсюду звучало святое имя.",
+  "en": "Gaurāṅga Mahāprabhu appeared in Navadvīpa on the full-moon evening of Phālguna. The holy name rang out during a lunar eclipse.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.13.8-9",
+    "part": "translation",
+    "first": "8",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · тексты 8–9",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Texts 8–9",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/13/8/",
+     "en": "https://vedabase.io/en/library/cc/adi/13/8/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.13.19-20",
+    "part": "translation",
+    "first": "19",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · тексты 19–20",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Texts 19–20",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/13/19/",
+     "en": "https://vedabase.io/en/library/cc/adi/13/19/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.13.89",
+    "part": "translation",
+    "first": "89",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 89",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 89",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/13/89/",
+     "en": "https://vedabase.io/en/library/cc/adi/13/89/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "Caitanya Mahāprabhu was born in Māyāpur,",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "civilEvidence": {
+   "printed": "1486-02-18",
+   "calendar": null,
+   "source": "tlc.12",
+   "candidate": "julian",
+   "crossCheck": "https://eclipse.gsfc.nasa.gov/phase/phases1401.html"
+  },
+  "page": {
+   "ru": "/ru/gauranga#gauranga-appearance",
+   "en": "/gauranga#gauranga-appearance"
+  }
+ },
+ {
+  "id": "gauranga-name",
+  "order": 2,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "На празднике наречения прозвучало имя Вишвамбхара: тот, кто поддерживает весь мир.",
+  "en": "At the naming ceremony the child received the name Viśvambhara, the one who sustains the world.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.18-20",
+    "part": "translation",
+    "first": "18",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · тексты 18–20",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Texts 18–20",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/18/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/18/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-name",
+   "en": "/gauranga#gauranga-name"
+  }
+ },
+ {
+  "id": "gauranga-child",
+  "order": 3,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Когда ребёнок плакал, женщины начинали петь святые имена. Гауранга Махапрабху улыбался.",
+  "en": "When the child cried, the women would sing the holy names. Gaurāṅga Mahāprabhu would smile.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.22",
+    "part": "translation",
+    "first": "22",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · текст 22",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Text 22",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/22/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/22/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-child",
+   "en": "/gauranga#gauranga-child"
+  }
+ },
+ {
+  "id": "gauranga-clay",
+  "order": 4,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Маленький Гауранга Махапрабху ел землю. Шачи-деви объяснила на примере глиняного горшка, чем земля отличается от того, что из неё сделано.",
+  "en": "When the young Gaurāṅga Mahāprabhu ate earth, Śacīdevī used a clay pot to explain the difference between earth and what people make from it.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.14.25-34",
+    "part": "translation",
+    "first": "25",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 14 · тексты 25–34",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 14 · Texts 25–34",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/14/25/",
+     "en": "https://vedabase.io/en/library/cc/adi/14/25/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-clay",
+   "en": "/gauranga#gauranga-clay"
+  }
+ },
+ {
+  "id": "gauranga-school",
+  "order": 5,
+  "kind": "teaching",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Ганганагар",
+   "en": "Gaṅgānagara"
+  },
+  "site": "ganganagara",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Грамматике Гауранга Махапрабху учился у Гангадаса Пандита.",
+  "en": "Gaurāṅga Mahāprabhu studied grammar with Gaṅgādāsa Paṇḍita.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.15.5",
+    "part": "translation",
+    "first": "5",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 15 · текст 5",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 15 · Text 5",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/15/5/",
+     "en": "https://vedabase.io/en/library/cc/adi/15/5/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "In His eighth year, He was",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "age": {
+   "year": 8,
+   "period": "during"
+  },
+  "page": {
+   "ru": "/ru/gauranga#gauranga-school",
+   "en": "/gauranga#gauranga-school"
+  }
+ },
+ {
+  "id": "gauranga-brother",
+  "order": 6,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "После ухода Вишварупы в отречение Гауранга Махапрабху пообещал заботиться о родителях.",
+  "en": "When Viśvarūpa renounced family life, Gaurāṅga Mahāprabhu promised to care for the parents.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.15.13-15",
+    "part": "translation",
+    "first": "13",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 15 · тексты 13–15",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 15 · Texts 13–15",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/15/13/",
+     "en": "https://vedabase.io/en/library/cc/adi/15/13/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-brother",
+   "en": "/gauranga#gauranga-brother"
+  }
+ },
+ {
+  "id": "gauranga-father",
+  "order": 7,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "После ухода Джаганнатхи Мишры друзья и родные пришли утешить Шачи-деви и Гаурангу Махапрабху.",
+  "en": "When Jagannātha Miśra passed away, friends and relatives came to comfort Śacīdevī and Gaurāṅga Mahāprabhu.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.15.23-24",
+    "part": "translation",
+    "first": "23",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 15 · тексты 23–24",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 15 · Texts 23–24",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/15/23/",
+     "en": "https://vedabase.io/en/library/cc/adi/15/23/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-father",
+   "en": "/gauranga#gauranga-father"
+  }
+ },
+ {
+  "id": "gauranga-marriage",
+  "order": 8,
+  "kind": "marriage",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "По желанию Шачи-деви Ванамали устроил брак Гауранги Махапрабху и Лакшмидеви.",
+  "en": "At Śacīdevī’s request, Vanamālī arranged the marriage of Gaurāṅga Mahāprabhu and Lakṣmīdevī.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.15.29-30",
+    "part": "translation",
+    "first": "29",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 15 · тексты 29–30",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 15 · Texts 29–30",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/15/29/",
+     "en": "https://vedabase.io/en/library/cc/adi/15/29/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "It was at the age of",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "age": {
+   "min": 14,
+   "max": 15
+  },
+  "page": {
+   "ru": "/ru/gauranga#gauranga-marriage",
+   "en": "/gauranga#gauranga-marriage"
+  }
+ },
+ {
+  "id": "gauranga-students",
+  "order": 9,
+  "kind": "teaching",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "К молодому учителю Гауранге Махапрабху пришло множество учеников.",
+  "en": "Many students came to study with the young teacher Gaurāṅga Mahāprabhu.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.16.5",
+    "part": "translation",
+    "first": "5",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · текст 5",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Text 5",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/5/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/5/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-students",
+   "en": "/gauranga#gauranga-students"
+  }
+ },
+ {
+  "id": "gauranga-east",
+  "order": 10,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Восточная Бенгалия",
+   "en": "East Bengal"
+  },
+  "site": "east-bengal",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Восточной Бенгалии Гауранга Махапрабху распространял санкиртану. Тапане Мишре Гауранга Махапрабху объяснил цель жизни и велел отправиться в Варанаси.",
+  "en": "Gaurāṅga Mahāprabhu spread saṅkīrtana in East Bengal, explained the aim of life to Tapana Miśra and asked Tapana Miśra to go to Vārāṇasī.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.16.8-9",
+    "part": "translation",
+    "first": "8",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · тексты 8–9",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Texts 8–9",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/8/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/8/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.16.14-17",
+    "part": "translation",
+    "first": "14",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · тексты 14–17",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Texts 14–17",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/14/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/14/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-east",
+   "en": "/gauranga#gauranga-east"
+  }
+ },
+ {
+  "id": "gauranga-laksmi",
+  "order": 11,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Пока Гауранга Махапрабху был в Восточной Бенгалии, Лакшмидеви покинула этот мир в разлуке с супругом.",
+  "en": "While Gaurāṅga Mahāprabhu was in East Bengal, Lakṣmīdevī left this world in separation from her husband.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.16.20-21",
+    "part": "translation",
+    "first": "20",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · тексты 20–21",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Texts 20–21",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/20/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/20/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-laksmi",
+   "en": "/gauranga#gauranga-laksmi"
+  }
+ },
+ {
+  "id": "gauranga-visnupriya",
+  "order": 12,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Вернувшись, Гауранга Махапрабху продолжил преподавать и женился на Вишнуприе.",
+  "en": "Gaurāṅga Mahāprabhu resumed teaching on returning home and married Viṣṇupriyā.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.16.24-25",
+    "part": "translation",
+    "first": "24",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · тексты 24–25",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Texts 24–25",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/24/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/24/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-visnupriya",
+   "en": "/gauranga#gauranga-visnupriya"
+  }
+ },
+ {
+  "id": "gauranga-scholar",
+  "order": 13,
+  "kind": "teaching",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Ганга",
+   "en": "Ganges"
+  },
+  "site": "ganga",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "На берегу Ганги Гауранга Махапрабху повторил по памяти один из ста стихов, которые только что сочинил Кешава Кашмири.",
+  "en": "On the bank of the Ganges, Gaurāṅga Mahāprabhu recited from memory one of the hundred verses just composed by Keśava Kāśmīrī.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.16.28-29",
+    "part": "translation",
+    "first": "28",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · тексты 28–29",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Texts 28–29",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/28/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/28/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.16.39-40",
+    "part": "translation",
+    "first": "39",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · тексты 39–40",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Texts 39–40",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/39/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/39/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-scholar",
+   "en": "/gauranga#gauranga-scholar"
+  }
+ },
+ {
+  "id": "gauranga-initiation",
+  "order": 14,
+  "kind": "initiation",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Гая",
+   "en": "Gayā"
+  },
+  "site": "gaya",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Гае Гауранга Махапрабху встретил Шрилу Ишвару Пури и получил посвящение. Сразу проявились признаки любви к Богу.",
+  "en": "In Gayā, Gaurāṅga Mahāprabhu met Śrīla Īśvara Purī and received initiation. Signs of love of God appeared at once.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.8-9",
+    "part": "translation",
+    "first": "8",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 8–9",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 8–9",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/8/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/8/"
+    }
+   },
+   {
+    "work": "cb",
+    "ref": "adi.17.112",
+    "part": "translation",
+    "ru": "«Шри Чайтанья-бхагавата» · Ади-кханда · глава 17 · текст 112",
+    "en": "Śrī Caitanya-bhāgavata · Ādi-khaṇḍa · Chapter 17 · Text 112",
+    "urls": {
+     "en": "https://www.wisdomlib.org/hinduism/book/chaitanya-bhagavata/d/doc1098602.html"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "It was at the age of",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "age": {
+   "min": 16,
+   "max": 17
+  },
+  "page": {
+   "ru": "/ru/gauranga#gauranga-initiation",
+   "en": "/gauranga#gauranga-initiation"
+  }
+ },
+ {
+  "id": "gauranga-nityananda",
+  "order": 15,
+  "kind": "meeting",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Нитьянанде Прабху Гауранга Махапрабху открыл сначала шестирукий облик, затем четырёхрукий и, наконец, облик Кришны с флейтой.",
+  "en": "Gaurāṅga Mahāprabhu revealed to Nityānanda Prabhu a six-armed form, a four-armed form and finally the form of Kṛṣṇa playing the flute.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.12-15",
+    "part": "translation",
+    "first": "12",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 12–15",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 12–15",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/12/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/12/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-nityananda",
+   "en": "/gauranga#gauranga-nityananda"
+  }
+ },
+ {
+  "id": "gauranga-brothers",
+  "order": 16,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху спас двух братьев, Джагая и Мадхая.",
+  "en": "Gaurāṅga Mahāprabhu delivered the brothers Jagāi and Mādhāi.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.17",
+    "part": "translation",
+    "first": "17",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · текст 17",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Text 17",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/17/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/17/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-brothers",
+   "en": "/gauranga#gauranga-brothers"
+  }
+ },
+ {
+  "id": "gauranga-kirtana",
+  "order": 17,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-navadvipa",
+  "rawPlace": {
+   "ru": "Навадвипа",
+   "en": "Navadvīpa"
+  },
+  "site": "navadvipa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Когда Кази запретил киртан на улицах, Гауранга Махапрабху возглавил шествие к дому Кази. После беседы Кази завещал потомкам не препятствовать санкиртане.",
+  "en": "When the Kazi forbade street kīrtana, Gaurāṅga Mahāprabhu led a procession to the Kazi’s door. After their conversation the Kazi charged future generations of the family never to obstruct saṅkīrtana.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.121-127",
+    "part": "translation",
+    "first": "121",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 121–127",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 121–127",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/121/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/121/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.17.133-139",
+    "part": "translation",
+    "first": "133",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 133–139",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 133–139",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/133/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/133/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.17.221-224",
+    "part": "translation",
+    "first": "221",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 221–224",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 221–224",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/221/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/221/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-kirtana",
+   "en": "/gauranga#gauranga-kirtana"
+  }
+ },
+ {
+  "id": "gauranga-sannyasa",
+  "order": 18,
+  "kind": "sannyasa",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Катва",
+   "en": "Katwa"
+  },
+  "site": "katwa",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "age": {
+   "year": 24,
+   "period": "end"
+  },
+  "month": "Māgha",
+  "paksa": "śukla",
+  "ru": "В конце двадцать четвёртого года жизни, на растущей луне месяца магха, Гауранга Махапрабху принял санньясу от Кешавы Бхарати в Катве.",
+  "en": "At the close of the twenty-fourth year, during the waxing moon of Māgha, Gaurāṅga Mahāprabhu accepted sannyāsa from Keśava Bhāratī at Katwa.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.17.272-273",
+    "part": "translation",
+    "first": "272",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 17 · тексты 272–273",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 17 · Texts 272–273",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/17/272/",
+     "en": "https://vedabase.io/en/library/cc/adi/17/272/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.3.3",
+    "part": "translation",
+    "first": "3",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 3 · текст 3",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 3 · Text 3",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/3/3/",
+     "en": "https://vedabase.io/en/library/cc/madhya/3/3/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "He then resolved to be a",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-sannyasa",
+   "en": "/gauranga#gauranga-sannyasa"
+  }
+ },
+ {
+  "id": "gauranga-santipura",
+  "order": 19,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Шантипур",
+   "en": "Śāntipura"
+  },
+  "site": "santipura",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Шантипуре Шачи-деви предложила Гауранге Махапрабху жить в Джаганнатха Пури. Паломники из Навадвипы могли бы привозить вести.",
+  "en": "In Śāntipura, Śacīdevī asked Gaurāṅga Mahāprabhu to live in Jagannātha Purī. Pilgrims travelling between the two towns could bring news to Navadvīpa.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.3.1",
+    "part": "translation",
+    "first": "1",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 3 · текст 1",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 3 · Text 1",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/3/1/",
+     "en": "https://vedabase.io/en/library/cc/madhya/3/1/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.3.182-183",
+    "part": "translation",
+    "first": "182",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 3 · тексты 182–183",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 3 · Texts 182–183",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/3/182/",
+     "en": "https://vedabase.io/en/library/cc/madhya/3/182/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-santipura",
+   "en": "/gauranga#gauranga-santipura"
+  }
+ },
+ {
+  "id": "gauranga-departure",
+  "order": 20,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Чхатрабхога",
+   "en": "Chatrabhoga"
+  },
+  "site": "chatrabhoga",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Дорога к Джаганнатхе вела через Чхатрабхогу, мимо храма Гопинатхи в Ремуне и храма Сакши-Гопалы в Катаке.",
+  "en": "The road to Jagannātha led through Chatrabhoga, past the temple of Gopīnātha at Remuṇā and the shrine of Sākṣi-gopāla at Kaṭaka.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.3.216",
+    "part": "translation",
+    "first": "216",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 3 · текст 216",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 3 · Text 216",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/3/216/",
+     "en": "https://vedabase.io/en/library/cc/madhya/3/216/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.4.12-17",
+    "part": "translation",
+    "first": "12",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 4 · тексты 12–17",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 4 · Texts 12–17",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/4/12/",
+     "en": "https://vedabase.io/en/library/cc/madhya/4/12/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.5.5",
+    "part": "translation",
+    "first": "5",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 5 · текст 5",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 5 · Text 5",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/5/5/",
+     "en": "https://vedabase.io/en/library/cc/madhya/5/5/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-departure",
+   "en": "/gauranga#gauranga-departure"
+  }
+ },
+ {
+  "id": "gauranga-staff",
+  "order": 21,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": null,
+  "site": null,
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Нитьянанда Прабху сломал посох Гауранги Махапрабху. Шрила Кришнадас Кавирадж Госвами помещает это событие у Камалапура, а Шрила Вриндаван дас Тхакур рассказывает о нём после омовения в Суварнарекхе, до Джалешвары.",
+  "en": "Nityānanda Prabhu broke the staff of Gaurāṅga Mahāprabhu. Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī places the episode near Kamalapura. Śrīla Vṛndāvana dāsa Ṭhākura relates it after the bath in the Suvarṇarekhā, before Jaleśvara.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.5.141-143",
+    "part": "translation",
+    "first": "141",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 5 · тексты 141–143",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 5 · Texts 141–143",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/5/141/",
+     "en": "https://vedabase.io/en/library/cc/madhya/5/141/"
+    }
+   },
+   {
+    "work": "cb",
+    "ref": "antya.2.190",
+    "part": "translation",
+    "ru": "«Шри Чайтанья-бхагавата» · Антья-кханда · глава 2 · текст 190",
+    "en": "Śrī Caitanya-bhāgavata · Antya-khaṇḍa · Chapter 2 · Text 190",
+    "urls": {
+     "en": "https://www.wisdomlib.org/hinduism/book/chaitanya-bhagavata/d/doc1109342.html"
+    }
+   },
+   {
+    "work": "cb",
+    "ref": "antya.2.191",
+    "part": "translation",
+    "ru": "«Шри Чайтанья-бхагавата» · Антья-кханда · глава 2 · текст 191",
+    "en": "Śrī Caitanya-bhāgavata · Antya-khaṇḍa · Chapter 2 · Text 191",
+    "urls": {
+     "en": "https://www.wisdomlib.org/hinduism/book/chaitanya-bhagavata/d/doc1109343.html"
+    }
+   },
+   {
+    "work": "cb",
+    "ref": "antya.2.203-204",
+    "part": "translation",
+    "ru": "«Шри Чайтанья-бхагавата» · Антья-кханда · глава 2 · тексты 203–204",
+    "en": "Śrī Caitanya-bhāgavata · Antya-khaṇḍa · Chapter 2 · Texts 203–204",
+    "urls": {
+     "en": "https://www.wisdomlib.org/hinduism/book/chaitanya-bhagavata/d/doc1109355.html"
+    }
+   },
+   {
+    "work": "cb",
+    "ref": "antya.2.208",
+    "part": "translation",
+    "ru": "«Шри Чайтанья-бхагавата» · Антья-кханда · глава 2 · текст 208",
+    "en": "Śrī Caitanya-bhāgavata · Antya-khaṇḍa · Chapter 2 · Text 208",
+    "urls": {
+     "en": "https://www.wisdomlib.org/hinduism/book/chaitanya-bhagavata/d/doc1109359.html"
+    }
+   },
+   {
+    "work": "cb",
+    "ref": "antya.2.220",
+    "part": "translation",
+    "ru": "«Шри Чайтанья-бхагавата» · Антья-кханда · глава 2 · текст 220",
+    "en": "Śrī Caitanya-bhāgavata · Antya-khaṇḍa · Chapter 2 · Text 220",
+    "urls": {
+     "en": "https://www.wisdomlib.org/hinduism/book/chaitanya-bhagavata/d/doc1109371.html"
+    }
+   },
+   {
+    "work": "cb",
+    "ref": "antya.2.237",
+    "part": "translation",
+    "ru": "«Шри Чайтанья-бхагавата» · Антья-кханда · глава 2 · текст 237",
+    "en": "Śrī Caitanya-bhāgavata · Antya-khaṇḍa · Chapter 2 · Text 237",
+    "urls": {
+     "en": "https://www.wisdomlib.org/hinduism/book/chaitanya-bhagavata/d/doc1109388.html"
+    }
+   }
+  ],
+  "variantSites": [
+   "kamalapura",
+   "suvarna"
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-staff",
+   "en": "/gauranga#gauranga-staff"
+  }
+ },
+ {
+  "id": "gauranga-first-puri",
+  "order": 22,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "sarvabhauma"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В месяце пхалгуна Гауранга Махапрабху пришёл в Пури. При виде Джаганнатхи Гауранга Махапрабху потерял сознание. Сарвабхаума Бхаттачарья остановил стражника.",
+  "en": "Gaurāṅga Mahāprabhu reached Purī in Phālguna and fainted at the sight of Jagannātha. Sārvabhauma Bhaṭṭācārya intervened when a guard threatened to strike.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.7.4",
+    "part": "translation",
+    "first": "4",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 7 · текст 4",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 7 · Text 4",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/7/4/",
+     "en": "https://vedabase.io/en/library/cc/madhya/7/4/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.6.3-5",
+    "part": "translation",
+    "first": "3",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 6 · тексты 3–5",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 6 · Texts 3–5",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/6/3/",
+     "en": "https://vedabase.io/en/library/cc/madhya/6/3/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-first-puri",
+   "en": "/gauranga#gauranga-first-puri"
+  }
+ },
+ {
+  "id": "gauranga-south",
+  "order": 23,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "sarvabhauma"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Перед дорогой на юг Сарвабхаума Бхаттачарья рассказал Гауранге Махапрабху о Шриле Рамананде Рае, наместнике в Видьянагаре на Годавари.",
+  "en": "Before the journey south, Sārvabhauma Bhaṭṭācārya told Gaurāṅga Mahāprabhu about Śrīla Rāmānanda Rāya, a governor at Vidyānagara on the Godāvarī.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.7.6",
+    "part": "translation",
+    "first": "6",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 7 · текст 6",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 7 · Text 6",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/7/6/",
+     "en": "https://vedabase.io/en/library/cc/madhya/7/6/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.7.62",
+    "part": "translation",
+    "first": "62",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 7 · текст 62",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 7 · Text 62",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/7/62/",
+     "en": "https://vedabase.io/en/library/cc/madhya/7/62/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-south",
+   "en": "/gauranga#gauranga-south"
+  }
+ },
+ {
+  "id": "gauranga-kurma",
+  "order": 24,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Дом Курмы",
+   "en": "Kūrma’s house"
+  },
+  "site": "kurma-house",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Брахману Курме Гауранга Махапрабху велел остаться дома и рассказывать о Кришне. К Васудеве, который опоздал на встречу, Гауранга Махапрабху вернулся сам.",
+  "en": "Gaurāṅga Mahāprabhu asked Kūrma to stay home and speak about Kṛṣṇa. When Vāsudeva arrived too late, Gaurāṅga Mahāprabhu came back to meet Vāsudeva.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.7.127-129",
+    "part": "translation",
+    "first": "127",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 7 · тексты 127–129",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 7 · Texts 127–129",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/7/127/",
+     "en": "https://vedabase.io/en/library/cc/madhya/7/127/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.7.138-141",
+    "part": "translation",
+    "first": "138",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 7 · тексты 138–141",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 7 · Texts 138–141",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/7/138/",
+     "en": "https://vedabase.io/en/library/cc/madhya/7/138/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-kurma",
+   "en": "/gauranga#gauranga-kurma"
+  }
+ },
+ {
+  "id": "gauranga-ramananda",
+  "order": 25,
+  "kind": "meeting",
+  "who": [
+   "gauranga",
+   "ramananda-raya"
+  ],
+  "place": "place-godavari",
+  "rawPlace": {
+   "ru": "Годавари",
+   "en": "Godāvarī"
+  },
+  "site": "godavari",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "На Годавари Гауранга Махапрабху спросил Шрилу Рамананду Рая о высшей цели жизни. В ходе бесед Шрила Рамананда Рай увидел Расараджа и Махабхаву в одном облике.",
+  "en": "On the Godāvarī, Gaurāṅga Mahāprabhu asked Śrīla Rāmānanda Rāya about the highest goal of life. In the course of their talks Śrīla Rāmānanda Rāya saw Rasarāja and Mahābhāva united in one form.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.8.10-19",
+    "part": "translation",
+    "first": "10",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 8 · тексты 10–19",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 8 · Texts 10–19",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/8/10/",
+     "en": "https://vedabase.io/en/library/cc/madhya/8/10/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.8.57",
+    "part": "translation",
+    "first": "57",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 8 · текст 57",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 8 · Text 57",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/8/57/",
+     "en": "https://vedabase.io/en/library/cc/madhya/8/57/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.8.282",
+    "part": "translation",
+    "first": "282",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 8 · текст 282",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 8 · Text 282",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/8/282/",
+     "en": "https://vedabase.io/en/library/cc/madhya/8/282/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-ramananda",
+   "en": "/gauranga#gauranga-ramananda"
+  }
+ },
+ {
+  "id": "gauranga-caturmasya",
+  "order": 26,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Шри Рангакшетра",
+   "en": "Śrī Raṅga-kṣetra"
+  },
+  "site": "rangaksetra",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Во время Чатурмасьи в Шри Рангакшетре Гауранга Махапрабху обнял брахмана, над чтением которого смеялись. Читая «Бхагавад-гиту», брахман видел Кришну с вожжами в руках на колеснице Арджуны.",
+  "en": "During Cāturmāsya in Śrī Raṅga-kṣetra, Gaurāṅga Mahāprabhu embraced a brāhmaṇa whose recitation drew ridicule. As the brāhmaṇa read the Bhagavad-gītā, Kṛṣṇa appeared before him holding the reins of Arjuna’s chariot.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.9.84-87",
+    "part": "translation",
+    "first": "84",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 9 · тексты 84–87",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 9 · Texts 84–87",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/9/84/",
+     "en": "https://vedabase.io/en/library/cc/madhya/9/84/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.9.93-103",
+    "part": "translation",
+    "first": "93",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 9 · тексты 93–103",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 9 · Texts 93–103",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/9/93/",
+     "en": "https://vedabase.io/en/library/cc/madhya/9/93/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-caturmasya",
+   "en": "/gauranga#gauranga-caturmasya"
+  }
+ },
+ {
+  "id": "gauranga-manuscript",
+  "order": 27,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Южная Матхура",
+   "en": "Southern Mathurā"
+  },
+  "site": "madurai",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Из Рамешвары Гауранга Махапрабху принёс Рамадасу Випре листы «Курма-пураны» с рассказом о Ситадеви.",
+  "en": "From Rāmeśvara, Gaurāṅga Mahāprabhu brought Rāmadāsa Vipra leaves from the Kūrma Purāṇa telling the story of Sītādevī.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.9.199-210",
+    "part": "translation",
+    "first": "199",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 9 · тексты 199–210",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 9 · Texts 199–210",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/9/199/",
+     "en": "https://vedabase.io/en/library/cc/madhya/9/199/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-manuscript",
+   "en": "/gauranga#gauranga-manuscript"
+  }
+ },
+ {
+  "id": "gauranga-books",
+  "order": 28,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "ramananda-raya"
+  ],
+  "place": "place-vidyanagara",
+  "rawPlace": {
+   "ru": "Видьянагар",
+   "en": "Vidyānagara"
+  },
+  "site": "vidyanagara",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Вновь встретившись в Видьянагаре, Гауранга Махапрабху рассказал Шриле Рамананде Раю о двух находках: «Брахма-самхите» и «Кришна-карнамрите».",
+  "en": "Back at Vidyānagara, Gaurāṅga Mahāprabhu told Śrīla Rāmānanda Rāya about two discoveries: the Brahma-saṁhitā and the Kṛṣṇa-karṇāmṛta.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.9.237",
+    "part": "translation",
+    "first": "237",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 9 · текст 237",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 9 · Text 237",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/9/237/",
+     "en": "https://vedabase.io/en/library/cc/madhya/9/237/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.9.304-306",
+    "part": "translation",
+    "first": "304",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 9 · тексты 304–306",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 9 · Texts 304–306",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/9/304/",
+     "en": "https://vedabase.io/en/library/cc/madhya/9/304/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.9.318-323",
+    "part": "translation",
+    "first": "318",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 9 · тексты 318–323",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 9 · Texts 318–323",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/9/318/",
+     "en": "https://vedabase.io/en/library/cc/madhya/9/318/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-books",
+   "en": "/gauranga#gauranga-books"
+  }
+ },
+ {
+  "id": "gauranga-home",
+  "order": 29,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "sarvabhauma"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Спутники вышли навстречу Гауранге Махапрабху. Вместе все отправились в храм Джаганнатхи.",
+  "en": "The companions came out to welcome Gaurāṅga Mahāprabhu. Together they went to the temple of Jagannātha.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.9.338-345",
+    "part": "translation",
+    "first": "338",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 9 · тексты 338–345",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 9 · Texts 338–345",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/9/338/",
+     "en": "https://vedabase.io/en/library/cc/madhya/9/338/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "Caitanya visited numerous places in southern",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "Upon His return to Purī, Rāja",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "age": {
+   "years": 27
+  },
+  "page": {
+   "ru": "/ru/gauranga#gauranga-home",
+   "en": "/gauranga#gauranga-home"
+  }
+ },
+ {
+  "id": "gauranga-ratha",
+  "order": 30,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "На Ратха-ятре в каждой из семи групп киртана преданные видели Гаурангу Махапрабху рядом с собой.",
+  "en": "At Ratha-yātrā the devotees in each of the seven kīrtana groups saw Gaurāṅga Mahāprabhu in their midst.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.13.51-53",
+    "part": "translation",
+    "first": "51",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 13 · тексты 51–53",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 13 · Texts 51–53",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/13/51/",
+     "en": "https://vedabase.io/en/library/cc/madhya/13/51/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-ratha",
+   "en": "/gauranga#gauranga-ratha"
+  }
+ },
+ {
+  "id": "gauranga-bengal",
+  "order": 31,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-kuliya",
+  "rawPlace": {
+   "ru": "Кулия",
+   "en": "Kuliyā"
+  },
+  "site": "kuliya",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "После семи дней в Кулии Гауранга Махапрабху снова встретился с Шачи-деви в Шантипуре.",
+  "en": "After seven days at Kuliyā, Gaurāṅga Mahāprabhu met Śacīdevī again in Śāntipura.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.16.207-210",
+    "part": "translation",
+    "first": "207",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 16 · тексты 207–210",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 16 · Texts 207–210",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/16/207/",
+     "en": "https://vedabase.io/en/library/cc/madhya/16/207/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "Upon His return to Purī, Rāja",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "age": {
+   "year": 28,
+   "period": "during"
+  },
+  "page": {
+   "ru": "/ru/gauranga#gauranga-bengal",
+   "en": "/gauranga#gauranga-bengal"
+  }
+ },
+ {
+  "id": "gauranga-ramakeli",
+  "order": 32,
+  "kind": "meeting",
+  "who": [
+   "gauranga",
+   "rupa"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Рамакели",
+   "en": "Rāmakeli"
+  },
+  "site": "ramakeli",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Рамакели состоялась встреча со Шрилой Рупой Госвами и Шрилой Санатаной Госвами. От Канаи-Наташалы Гауранга Махапрабху вернулся в Шантипур.",
+  "en": "At Rāmakeli, Gaurāṅga Mahāprabhu met Śrīla Rūpa Gosvāmī and Śrīla Sanātana Gosvāmī. From Kānāi Nāṭaśālā the journey led back to Śāntipura.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.1.166-167",
+    "part": "translation",
+    "first": "166",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 1 · тексты 166–167",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 1 · Texts 166–167",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/1/166/",
+     "en": "https://vedabase.io/en/library/cc/madhya/1/166/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.16.211-215",
+    "part": "translation",
+    "first": "211",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 16 · тексты 211–215",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 16 · Texts 211–215",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/16/211/",
+     "en": "https://vedabase.io/en/library/cc/madhya/16/211/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-ramakeli",
+   "en": "/gauranga#gauranga-ramakeli"
+  }
+ },
+ {
+  "id": "gauranga-raghunatha",
+  "order": 33,
+  "kind": "meeting",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Шантипур",
+   "en": "Śāntipura"
+  },
+  "site": "santipura",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Шриле Рагхунатхе дасу Госвами Гауранга Махапрабху посоветовал не выставлять отречение напоказ и хранить верность Кришне в сердце.",
+  "en": "Gaurāṅga Mahāprabhu advised Śrīla Raghunātha dāsa Gosvāmī to avoid making a show of renunciation and to remain faithful to Kṛṣṇa at heart.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.16.231",
+    "part": "translation",
+    "first": "231",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 16 · текст 231",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 16 · Text 231",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/16/231/",
+     "en": "https://vedabase.io/en/library/cc/madhya/16/231/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.16.237-242",
+    "part": "translation",
+    "first": "237",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 16 · тексты 237–242",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 16 · Texts 237–242",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/16/237/",
+     "en": "https://vedabase.io/en/library/cc/madhya/16/237/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-raghunatha",
+   "en": "/gauranga#gauranga-raghunatha"
+  }
+ },
+ {
+  "id": "gauranga-forest",
+  "order": 34,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Джхарикханда",
+   "en": "Jhārikhaṇḍa"
+  },
+  "site": "jharikhanda",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Выйдя из Пури до рассвета, Гауранга Махапрабху избрал лесную дорогу. Холмы Джхарикханды напоминали Говардхан.",
+  "en": "Leaving Purī before dawn, Gaurāṅga Mahāprabhu chose a forest road. The hills of Jhārikhaṇḍa brought Govardhana to mind.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.17.21-24",
+    "part": "translation",
+    "first": "21",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 17 · тексты 21–24",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 17 · Texts 21–24",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/17/21/",
+     "en": "https://vedabase.io/en/library/cc/madhya/17/21/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.17.53-55",
+    "part": "translation",
+    "first": "53",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 17 · тексты 53–55",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 17 · Texts 53–55",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/17/53/",
+     "en": "https://vedabase.io/en/library/cc/madhya/17/53/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-forest",
+   "en": "/gauranga#gauranga-forest"
+  }
+ },
+ {
+  "id": "gauranga-tapan",
+  "order": 35,
+  "kind": "meeting",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Каши",
+   "en": "Kāśī"
+  },
+  "site": "varanasi",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Варанаси, как и было обещано в Бенгалии, Гауранга Махапрабху снова встретил Тапану Мишру.",
+  "en": "As promised in Bengal, Gaurāṅga Mahāprabhu met Tapana Miśra again in Vārāṇasī.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.17.82-87",
+    "part": "translation",
+    "first": "82",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 17 · тексты 82–87",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 17 · Texts 82–87",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/17/82/",
+     "en": "https://vedabase.io/en/library/cc/madhya/17/82/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "adi.16.17",
+    "part": "translation",
+    "first": "17",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 16 · текст 17",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 16 · Text 17",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/16/17/",
+     "en": "https://vedabase.io/en/library/cc/adi/16/17/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-tapan",
+   "en": "/gauranga#gauranga-tapan"
+  }
+ },
+ {
+  "id": "gauranga-mathura",
+  "order": 36,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Матхура",
+   "en": "Mathurā"
+  },
+  "site": "mathura",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Из Матхуры, совершив омовение у двадцати четырёх гхатов Ямуны, Гауранга Махапрабху отправился по лесам Вриндавана.",
+  "en": "After bathing at twenty-four ghāṭas along the Yamunā, Gaurāṅga Mahāprabhu set out from Mathurā to visit the forests of Vṛndāvana.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.17.155-156",
+    "part": "translation",
+    "first": "155",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 17 · тексты 155–156",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 17 · Texts 155–156",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/17/155/",
+     "en": "https://vedabase.io/en/library/cc/madhya/17/155/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.17.190-193",
+    "part": "translation",
+    "first": "190",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 17 · тексты 190–193",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 17 · Texts 190–193",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/17/190/",
+     "en": "https://vedabase.io/en/library/cc/madhya/17/190/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-mathura",
+   "en": "/gauranga#gauranga-mathura"
+  }
+ },
+ {
+  "id": "gauranga-ponds",
+  "order": 37,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Арит-грам",
+   "en": "Āriṭ-grāma"
+  },
+  "site": "arit",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Арит-граме среди рисовых полей Гауранга Махапрабху нашёл Радха-кунду и Шьяма-кунду.",
+  "en": "In the rice fields of Āriṭ-grāma, Gaurāṅga Mahāprabhu discovered Rādhā-kuṇḍa and Śyāma-kuṇḍa.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.18.3-6",
+    "part": "translation",
+    "first": "3",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · тексты 3–6",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · Texts 3–6",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/18/3/",
+     "en": "https://vedabase.io/en/library/cc/madhya/18/3/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-ponds",
+   "en": "/gauranga#gauranga-ponds"
+  }
+ },
+ {
+  "id": "gauranga-gopala",
+  "order": 38,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Гантхули",
+   "en": "Gāṅṭhuli"
+  },
+  "site": "ganthuli",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху не хотел ступать на Говардхан. Гопалу перенесли к подножию холма, и три дня Гауранга Махапрабху видел Гопалу в деревне Гантхули.",
+  "en": "Gaurāṅga Mahāprabhu would not climb Govardhana. Gopāla came down from the hill and for three days Gaurāṅga Mahāprabhu saw Gopāla at Gāṅṭhuli.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.18.23-25",
+    "part": "translation",
+    "first": "23",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · тексты 23–25",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · Texts 23–25",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/18/23/",
+     "en": "https://vedabase.io/en/library/cc/madhya/18/23/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.18.35-41",
+    "part": "translation",
+    "first": "35",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · тексты 35–41",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · Texts 35–41",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/18/35/",
+     "en": "https://vedabase.io/en/library/cc/madhya/18/35/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-gopala",
+   "en": "/gauranga#gauranga-gopala"
+  }
+ },
+ {
+  "id": "gauranga-tamarind",
+  "order": 39,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Тентули-тала",
+   "en": "Teṅtulī-talā"
+  },
+  "site": "tentuli",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Под старым тамариндом над Ямуной Гауранга Махапрабху повторял святое имя. В полдень путь лежал обратно к Акрура-тиртхе.",
+  "en": "Gaurāṅga Mahāprabhu chanted the holy name beneath an old tamarind overlooking the Yamunā and returned to Akrūra-tīrtha at noon.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.18.75-78",
+    "part": "translation",
+    "first": "75",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · тексты 75–78",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · Texts 75–78",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/18/75/",
+     "en": "https://vedabase.io/en/library/cc/madhya/18/75/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-tamarind",
+   "en": "/gauranga#gauranga-tamarind"
+  }
+ },
+ {
+  "id": "gauranga-rupa",
+  "order": 40,
+  "kind": "teaching",
+  "who": [
+   "gauranga",
+   "rupa"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Праяг",
+   "en": "Prayāga"
+  },
+  "site": "prayaga",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Праяге Гауранга Махапрабху десять дней наставлял Шрилу Рупу Госвами. Для бесед Гауранга Махапрабху выбрал Дашашвамедха-гхат.",
+  "en": "For ten days in Prayāga, Gaurāṅga Mahāprabhu instructed Śrīla Rūpa Gosvāmī. Their meeting place was Daśāśvamedha-ghāṭa.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.19.114-115",
+    "part": "translation",
+    "first": "114",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 19 · тексты 114–115",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 19 · Texts 114–115",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/19/114/",
+     "en": "https://vedabase.io/en/library/cc/madhya/19/114/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.19.135",
+    "part": "translation",
+    "first": "135",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 19 · текст 135",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 19 · Text 135",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/19/135/",
+     "en": "https://vedabase.io/en/library/cc/madhya/19/135/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-rupa",
+   "en": "/gauranga#gauranga-rupa"
+  }
+ },
+ {
+  "id": "gauranga-sanatana",
+  "order": 41,
+  "kind": "teaching",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Каши",
+   "en": "Kāśī"
+  },
+  "site": "varanasi",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Варанаси Гауранга Махапрабху объяснил Шриле Санатане Госвами вечную природу души: служить Кришне.",
+  "en": "In Vārāṇasī, Gaurāṅga Mahāprabhu explained to Śrīla Sanātana Gosvāmī that the soul’s eternal nature is to serve Kṛṣṇa.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.20.45-55",
+    "part": "translation",
+    "first": "45",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 20 · тексты 45–55",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 20 · Texts 45–55",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/20/45/",
+     "en": "https://vedabase.io/en/library/cc/madhya/20/45/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.20.108-109",
+    "part": "translation",
+    "first": "108-109",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 20 · тексты 108–109",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 20 · Texts 108–109",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/20/108-109/",
+     "en": "https://vedabase.io/en/library/cc/madhya/20/108-109/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "There He resided in the house",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-sanatana",
+   "en": "/gauranga#gauranga-sanatana"
+  }
+ },
+ {
+  "id": "gauranga-return",
+  "order": 42,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "По лесной дороге Гауранга Махапрабху вернулся в Пури с Балабхадрой Бхаттачарьей. Каждый год сюда приезжали преданные из Бенгалии.",
+  "en": "Gaurāṅga Mahāprabhu returned to Purī through the forest with Balabhadra Bhaṭṭācārya. Devotees came from Bengal every year.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.25.222-228",
+    "part": "translation",
+    "first": "222",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 25 · тексты 222–228",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 25 · Texts 222–228",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/25/222/",
+     "en": "https://vedabase.io/en/library/cc/madhya/25/222/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.1.249-250",
+    "part": "translation",
+    "first": "249",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 1 · тексты 249–250",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 1 · Texts 249–250",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/1/249/",
+     "en": "https://vedabase.io/en/library/cc/madhya/1/249/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-return",
+   "en": "/gauranga#gauranga-return"
+  }
+ },
+ {
+  "id": "gauranga-puri",
+  "order": 43,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Восемнадцать лет Гауранга Махапрабху оставался в Пури. Последние двенадцать лет прошли в переживании разлуки с Кришной.",
+  "en": "Gaurāṅga Mahāprabhu remained in Purī for eighteen years. The final twelve were spent in separation from Kṛṣṇa.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "madhya.1.22-24",
+    "part": "translation",
+    "first": "22",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 1 · тексты 22–24",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 1 · Texts 22–24",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/1/22/",
+     "en": "https://vedabase.io/en/library/cc/madhya/1/22/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "madhya.1.51",
+    "part": "translation",
+    "first": "51",
+    "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 1 · текст 51",
+    "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 1 · Text 51",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/madhya/1/51/",
+     "en": "https://vedabase.io/en/library/cc/madhya/1/51/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "From this time, that is, from",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "age": {
+   "year": 31,
+   "period": "during"
+  },
+  "page": {
+   "ru": "/ru/gauranga#gauranga-puri",
+   "en": "/gauranga#gauranga-puri"
+  }
+ },
+ {
+  "id": "gauranga-instructions",
+  "order": 44,
+  "kind": "teaching",
+  "who": [
+   "gauranga",
+   "svarupa-damodara",
+   "ramananda-raya"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Со Шрилой Сварупой Дамодарой Госвами и Шрилой Раманандой Раем Гауранга Махапрабху погружался в смысл восьми стихов «Шикшаштаки».",
+  "en": "In the company of Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya, Gaurāṅga Mahāprabhu relished the meaning of the eight verses of the Śikṣāṣṭaka.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.20.4",
+    "part": "translation",
+    "first": "4",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 20 · текст 4",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 20 · Text 4",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/20/4/",
+     "en": "https://vedabase.io/en/library/cc/antya/20/4/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.20.64",
+    "part": "translation",
+    "first": "64",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 20 · текст 64",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 20 · Text 64",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/20/64/",
+     "en": "https://vedabase.io/en/library/cc/antya/20/64/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.20.69",
+    "part": "translation",
+    "first": "69",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 20 · текст 69",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 20 · Text 69",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/20/69/",
+     "en": "https://vedabase.io/en/library/cc/antya/20/69/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-instructions",
+   "en": "/gauranga#gauranga-instructions"
+  }
+ },
+ {
+  "id": "gauranga-disappearance",
+  "order": 45,
+  "kind": "disappearance",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "year",
+  "saka": 1455,
+  "tithi": null,
+  "ru": "В 1455 году эры Шака завершились сорок восемь лет явленных игр Гауранги Махапрабху.",
+  "en": "The forty-eight years of Gaurāṅga Mahāprabhu’s manifest pastimes came to a close in Śaka 1455.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "adi.13.8-13",
+    "part": "translation",
+    "first": "8",
+    "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · тексты 8–13",
+    "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Texts 8–13",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/adi/13/8/",
+     "en": "https://vedabase.io/en/library/cc/adi/13/8/"
+    }
+   },
+   {
+    "work": "tlc",
+    "ref": "prologue",
+    "locator": "From this time, that is, from",
+    "part": "prose",
+    "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
+    "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
+    "urls": {
+     "en": "https://vedabase.io/en/library/tlc/prologue/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-disappearance",
+   "en": "/gauranga#gauranga-disappearance"
+  }
+ }
+]
