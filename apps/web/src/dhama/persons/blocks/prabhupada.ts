@@ -14,15 +14,17 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { nums, by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, type Block, type Ctx, sharp } from "../kit";
+import { go as toBook, signed, nums, by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, type Block, type Ctx, sharp } from "../kit";
 import { sitePage } from "../../pages";
 import { typeset } from "../../type";
 import { at, cited, closed, indic, langsOf, MONTHS, near, opening } from "../../langs";
 
-interface Row { label?: Words; text: Words; n?: Words; /** place: запись места в ../places.json; название места в строке открывает её окно (В26, В71). */ place?: string }
+interface Row { label?: Words; text: Words; n?: Words; /** place: запись места в ../places.json; название места в строке открывает её окно (В26, В71). */ place?: string; /** src: том и глава «Шрила Прабхупада-лиламриты» либо строка источника словами. */ src?: [number, number] | Words }
 const PLACES = placesData as unknown as Record<string, { name: Words }>;
 /** Строка с местом: название места из записи становится ссылкой на окно места, остальное стоит как было. */
 const placed = (c: Ctx, r: Row) => { const t = w(c, r.label), n = r.place && PLACES[r.place]?.name[c.lang] ? set(PLACES[r.place].name[c.lang], c.lang) : ""; return n && t.includes(n) ? t.replace(n, `<a class="pl-nm pl-place" href="#${r.place}" data-place="${r.place}" aria-haspopup="dialog">${n}</a>`) : t; };
+/** Источник под событием жизни: та же строка и то же окно, что в «Основных сведениях». Только английский и русский: вид хинди и бенгали прежний (В69). */
+const sourceOf = (c: Ctx, r: Row) => { if (!r.src || indic(c.lang)) return ""; const s = Array.isArray(r.src) ? { en: `Śrīla Prabhupāda-līlāmṛta · Volume ${r.src[0]} · Chapter ${r.src[1]}`, ru: `«Шрила Прабхупада-лиламрита» · том ${r.src[0]} · глава ${r.src[1]}` } : r.src, ed = Array.isArray(r.src) ? "spl" : undefined; return `<p class="pl-ref">${signed(c, s.en, c.lang === "ru" ? s.ru : s.en, (x) => toBook(c, s.en, ed, x))}</p>`; };
 const own = <T,>(o: Record<string, unknown> | undefined, k: string) => o?.[k] as T;
 /** Книга из каталога библиотеки сайта: открытая (id, slug, group) или та, что ждёт текста (life: вышла при Шриле Прабхупаде или после). */
 interface Tome { id?: string; slug?: string; group?: string; life?: boolean; title: Record<"en" | "ru", string>; year?: string | Record<"en" | "ru", string> }
@@ -74,7 +76,7 @@ export const blocks: Record<string, Block> = {
   /** Двенадцать лет спустя: каждое число во всю ширину, следующая строка мельче. */
   "sp-twelve": (c, s) => `<div class="wrap"><h2 class="head">${w(c, s.title)}</h2>${nums(own<Row[]>(s.own, "rows").map((r) => ({ n: set(r.n![c.lang], c.lang), text: w(c, r.text) })))}</div>`,
   /** До корабля: счёт идёт его возрастом. */
-  "sp-ages": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-road">${own<Row[]>(s.own, "rows").map((r) => `<li><p class="sp-age"><b>${r.n![c.lang]}</b><span>${c.lang === "ru" && /[^1][2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}</span></p><div><h3>${placed(c, r)}</h3><p>${w(c, r.text)}</p></div></li>`).join("")}</ol>${go(c, "movement", own<Words>(s.own, "go"))}`,
+  "sp-ages": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-road">${own<Row[]>(s.own, "rows").map((r) => `<li><p class="sp-age"><b>${r.n![c.lang]}</b><span>${c.lang === "ru" && /[^1][2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}</span></p><div><h3>${placed(c, r)}</h3><p>${w(c, r.text)}</p>${sourceOf(c, r)}</div></li>`).join("")}</ol>${go(c, "movement", own<Words>(s.own, "go"))}`,
   /** Фильм: рассвет в океане стоит кадром и тихо движется, нажатие открывает проигрыватель. data-best берёт prabhupada.client.js, если экран и браузер его тянут. */
   "sp-film": (c, s) => {
     const f = own<Record<Lang, string>>(s.own, "files")[c.lang], play = own<Words>(s.own, "play"), m = c.p.media[s.clip!];
@@ -89,16 +91,16 @@ export const blocks: Record<string, Block> = {
     return `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-aims">${s.cites!.map((k, i) => { const t = whole(typeset(c.p.sources[k].text[c.lang], c.lang)); return `<li><b class="sp-n">${i + 1}</b><p class="sp-aim">${esc(t)}</p>${i === last ? by(c, s.cites![0]) : ""}<ul>${did[i].map((r) => `<li><i>${w(c, r.label)}</i><span>${w(c, r.text)}</span></li>`).join("")}</ul></li>`; }).join("")}</ol>`;
   },
   /** Поездки: каждый следующий снимок накрывает прежний, как карточка в руках. Подпись стоит под своим снимком (В65). */
-  "sp-lands": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.chapter)}</h2></div><div class="sp-deck">${s.pics!.map((p, i) => { const n = own<Row[]>(s.own, "notes")[i]; return `<figure style="${sharp(c.p.media[p])};--ar:${((c.p.media[p].w ?? 3) / (c.p.media[p].h ?? 2)).toFixed(3)}">${picture(c, p, cover(c.p.media[p]))}<figcaption><b>${w(c, n.label)}</b> <span>${w(c, n.text)}</span></figcaption></figure>`; }).join("")}</div>${go(c, "movement", own<Words>(s.own, "go"))}`,
+  "sp-lands": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.chapter)}</h2>${s.text ? `<p class="lead">${w(c, s.text)}</p>` : ""}</div><div class="sp-deck">${s.pics!.map((p, i) => { const n = own<Row[]>(s.own, "notes")[i]; return `<figure style="${sharp(c.p.media[p])};--ar:${((c.p.media[p].w ?? 3) / (c.p.media[p].h ?? 2)).toFixed(3)}">${picture(c, p, cover(c.p.media[p]))}<figcaption><b>${w(c, n.label)}</b> <span>${w(c, n.text)}</span></figcaption></figure>`; }).join("")}</div>${go(c, "movement", own<Words>(s.own, "go"))}`,
   /** Книги: час ночи, под ним полка по годам. Прежний блок, остаётся на хинди и бенгали. */
   "sp-books": (c, s) => `<div class="sp-night"><p class="sp-hour" aria-hidden="true">${own<Words>(s.own, "clock")[c.lang]}</p><div class="rise">${verse(c, s.cites![0])}</div></div><ol class="sp-shelf">${own<Row[]>(s.own, "rows").map((r) => `<li><i>${w(c, r.label)}</i><b>${w(c, r.text)}</b></li>`).join("")}</ol><div class="wrap narrow rise sp-law">${verse(c, s.cites![1])}</div>${go(c, "prabhupada-books", own<Words>(s.own, "go"))}`,
-  /** Все книги: полный перечень из каталога библиотеки сайта (library/catalog.json: открытые книги и те, что ждут текста), годы оттуда же.
+  /** Все книги: наверху крупное число из слов о книгах (own.clock) и сами слова; ниже полный перечень из каталога библиотеки сайта (library/catalog.json: открытые книги и те, что ждут текста), годы оттуда же.
       Ссылка стоит у книги, у которой на сайте есть страница (library/ready.json); если текста на языке страницы нет, ссылки нет: страница не уводит на другой язык.
       Две первые группы открыты, длинные сложены. Всё стоит на одной левой оси в колонке 980. */
   "sp-library": (c, s) => {
     const l = c.lang === "ru" ? "ru" : "en", names = own<Record<string, Words>>(s.own, "groups"), only = own<Words>(s.own, "english");
     const year = (b: Tome) => (typeof b.year === "string" ? b.year : b.year?.[l]) ?? "", first = (b: Tome) => Number(/\d{4}/.exec(year(b))?.[0] ?? 9999);
-    const row = (b: Tome) => { const on = b.id && b.slug && READY[l][b.id] ? l : "", t = set(b.title[l], c.lang), y = year(b);
+    const row = (b: Tome) => { const on = b.id && b.slug && READY[l][b.id] ? l : "", t = set(c.lang === "ru" && /[А-Яа-я]/.test(b.title.ru) ? `«${b.title.ru}»` : b.title[l], c.lang), y = year(b);
       return `<li><b>${on ? `<a class="pl-nm" href="${at(on, `prabhupada-books/${b.slug}`)}"${on !== l ? ` hreflang="en"` : ""}>${t}</a>` : t}${on && on !== l ? ` <small>${w(c, only)}</small>` : ""}</b>${y ? `<span>${set(y, c.lang)}</span>` : ""}</li>`; };
     const groups = catalog.groups.map(({ id }, i) => { const mine = TOMES.filter((b) => (b.group ?? (b.life ? "life" : "later")) === id), rows = i < 2 ? mine : [...mine].sort((a, b) => first(a) - first(b));
       return `<details${i < 2 ? " open" : ""}><summary><h3>${w(c, names[id])}</h3><em>${rows.length}</em><i class="pl-plus" aria-hidden="true"></i></summary><ol class="sp-titles">${rows.map(row).join("")}</ol></details>`; }).join("");
