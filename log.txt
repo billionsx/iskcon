@@ -1,0 +1,21 @@
+
+══ /ru 390 · экранов 34.5 · находок 4 · 48 с
+  слова на словах: 1
+    mds-gold > mds-gold ×1 | ∞ + Встреч с гостями Махабхава Дхамы
+  снимок мягкий: 2
+    /media/persona/ramananda-raya/hero-640.webp ×1 | ab.ab-white > IMG 0.54
+    /media/persona/jayapataka-swami/hero-640.webp ×1 | ab.ab-white > IMG 0.90
+  пустота: 1
+    после «mds-pin.mds-earth > mds-pin.mds-earth» ×1 | 294 точек, дальше «dāsa» [снизу ; сверху mds-scene:60; внутри mds-words=192 mds-head=64 SPAN=34 SPAN=34]
+
+══ /ru/about 390 · экранов 20.4 · находок 1 · 26 с
+  слова на словах: 1
+    mds-gold > mds-gold ×1 | ∞ + Встреч с гостями Махабхава Дхамы
+
+══ /ru/history 390 · экранов 50.6 · находок 1 · 57 с
+  пустота: 1
+    после «Через Шрилу Прабхупаду милость Гауранги Махапр» ×1 | 603 точек, дальше ««Миссия Господа Чайтаньи —» [снизу mds-open:28; сверху mds-reveal.in:24 mds-scene.mds-proofs:64 ab.ab-tone.ab-white:112; внутри LI=72 A=72 LI=47 A=47]
+
+══ /ru/companions 390 · экранов 45.2 · находок 1 · 57 с
+  пустота: 1
+    после «ab.ab-tiles > BUTTON» ×1 | 405 точек, дальше ««Просто вспоминая имена всех этих вайшнавов, м» [снизу FIGURE:48; сверху mds-scene:84; внутри mds-scene.mds-tight=231 mds-river=231 DIV=46 SPAN=36]
