@@ -82,7 +82,11 @@ function page(o, blocks, slug, l) {
   /* главная по главам (src/dhama/home.ts): имя главы стоит заголовком, кроме ленты и Instagram, чьих снимков здесь нет; карточки разделов называют страницы их именами и ведут на них */
   const silent = new Set(["feed", "instagram"]), chapter = (s) => { const c = HM.HOME_CHAPTERS.find((y) => y.id === s.id); return c && !silent.has(c.id) ? `<h2>${w(LS.say(l, c.name))}</h2>` : ""; };
   const doors = (s) => `<ul>${s.cards.map((c) => { const sec = PG.SECTIONS.find((y) => y.id === c.to), part = PG.DHAMA_PARTS.find((y) => y.id === c.to); return sec ? `<li><a href="${esc(lang.homePath(sec.slug))}">${w(LS.say(l, sec.name))}</a>. ${w(LS.say(l, part ? part.say : sec.title))}</li>` : ""; }).join("")}</ul>`;
-  const body = made.scenes.filter((s) => s.t !== "enter" && s.t !== "instagram").map((s) => (s.t === "chronicle" ? "" : s.t === "bridge" && s.id ? chapter(s) : s.t === "sections" ? doors(s) : go(s, "", 0)));
+  /* личности со своей страницей: те же имена и строки, что в ряду на главной (blocks.tsx → Persons; список пишет сборка страниц личностей) */
+  const persons = () => { const cards = json("persons/cards.json"), rows = PG.SITE_PAGES.flatMap((p) => { const c = p.kind === "acharya" || p.kind === "person" ? cards.find((y) => y.slug === p.slug) : null; return c && LS.isOpen(l, p.slug) ? [`<li><a href="${esc(lang.homePath(p.slug))}">${w(LS.say(l, p.name))}</a>${c.line?.[l] ? `. ${w(c.line[l])}` : ""}</li>`] : []; }); return rows.length ? `<ul>${rows.join("")}</ul>` : ""; };
+  /* линия лет: год и первая фраза вехи, как на главной (blocks.tsx → firstOf); целиком вехи стоят на странице «История» */
+  const firstOf = (s) => /^([\s\S]{20,220}?[а-яёa-zāīūṛṣṇṅñṭḍśṁ0-9»”)\u0900-\u09ff][.!?।])\s+[\s\S]+$/.exec(s)?.[1] ?? s, miles = (s) => `<ul>${s.items.map((m) => `<li>${w(m.year)}. ${w(firstOf(m.text))}</li>`).join("")}</ul>`;
+  const body = made.scenes.filter((s) => s.t !== "enter" && s.t !== "instagram").map((s) => (s.t === "chronicle" ? "" : s.t === "bridge" && s.id ? chapter(s) : s.t === "sections" ? doors(s) : s.t === "persons" ? persons() : s.t === "miles" ? miles(s) : go(s, "", 0)));
   if (slug === "companions" && x.visitors) body.push(go(x.visitors, "visitors", 0));
   /* вступление стоит в <header>: на первом экране эти же слова уже видны, и под ним они второй раз не показываются (show.css → .mds-pre) */
   return `<header><h1>${w(h1)}</h1>${String(say ?? "").split("\n").filter(Boolean).map((s) => `<p>${w(s)}</p>`).join("")}</header>${body.join("")}`;

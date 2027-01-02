@@ -17,8 +17,8 @@ import type { Shot } from "./life";
 /** to — страница, на которую ведёт карточка (без неё — глава id страницы /movement); away — страница вне презентации. */
 export interface Card { id: string; name: string; text?: string; photo?: Shot; books?: Shot[]; world?: "pillars"; quote?: string; by?: string; to?: string; away?: boolean }
 export interface Beyond { title: string; say: string; cards: Card[] }
-/** Карточка раздела на главной, как она записана в данных: раздел (id из pages.ts) и его снимок. */
-export interface Door { to: string; photo?: Shot }
+/** Карточка раздела на главной, как она записана в данных: раздел (id из pages.ts) и его снимок либо обложки книг. */
+export interface Door { to: string; photo?: Shot; books?: Shot[] }
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 const lazy = { loading: "lazy", decoding: "async" } as const;
 const way = (d: string) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;

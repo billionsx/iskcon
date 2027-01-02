@@ -127,9 +127,25 @@ ${nextBar(menu)}${footBar(menu, notes)}
 }
 
 
-export function build(root: string, out: string | null, repo?: string): string[] {
+/**
+ * Карточка личности для главной (../blocks/blocks.tsx → Persons): портрет и строка первого экрана её же страницы. Слово владельца 02.01.2027: главная
+ * есть «страница о Самом алтаре Махабхава Дхамы, а оттуда уже связи со всем остальным». Список лежит в cards.json и пишется отсюда: новая открытая
+ * страница личности встаёт на главную сама. Строка: слова первого экрана, а где их нет, имя первой главы или подпись снимка. Нарисованный снимок на карточку не идёт.
+ */
+export interface PersonCard { slug: string; id: string; photo?: { src: string; set: string; ar: [number, number]; at?: string }; alt?: Partial<Words>; line?: Partial<Words> }
+export function cardsOf(ps: Persona[]): PersonCard[] {
+  return ps.filter((p) => p.head.status === "live").map((p): PersonCard => {
+    const hero = p.story.find((s) => s.block === "pl-hero") ?? p.story[0], m = hero?.media ? p.media[hero.media] : undefined, ws = m?.kind === "image" && !m.drawn && m.w && m.h ? widthsOf(m) : [], file = (x: number) => `${mediaBase(p.head)}/${hero.media}-${x}.webp`;
+    return { slug: p.head.slug, id: p.head.id, ...(ws.length && m ? { photo: { src: file([...ws].reverse().find((x) => x <= 960) ?? ws[0]), set: ws.map((x) => `${file(x)} ${x}w`).join(", "), ar: [m.w!, m.h!], ...(m.focus ? { at: m.focus } : {}) }, alt: m.alt } : {}), line: hero?.text ?? hero?.chapter ?? hero?.note };
+  });
+}
+export const CARDS_FILE = "cards.json";
+
+/** fix — записать cards.json, если он отстал от страниц; проверка (--check) вместо этого останавливается. */
+export function build(root: string, out: string | null, repo?: string, fix = true): string[] {
   const ps = load(root), ui = read<Record<string, Words>>(join(root, "ui.json")), bad = check(ps, repo);
   for (const [k, v] of Object.entries(ui)) for (const l of new Set(ps.flatMap((p) => openOf(p.head)))) if (!v[l]) bad.push(`ui.${k}: нет текста на языке «${l}»`);
+  { const f = join(root, CARDS_FILE), now = JSON.stringify(cardsOf(ps), null, 1) + "\n"; if (!existsSync(f) || readFileSync(f, "utf8") !== now) { if (fix) writeFileSync(f, now); else bad.push(`${CARDS_FILE}: карточки личностей для главной отстали от страниц. Записать заново: bun apps/web/src/dhama/persons/build.ts`); } }
   if (bad.length) throw new Error(`Страницы личностей не собраны:\n  ${bad.join("\n  ")}`);
   if (!out) return ps.map((p) => p.head.id);
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
@@ -155,5 +171,5 @@ export function build(root: string, out: string | null, repo?: string): string[]
 
 if ((import.meta as unknown as { main?: boolean }).main) {
   const root = import.meta.dirname, to = process.argv[2] === "--check" ? null : process.argv[2] ?? null, repo = join(root, "../../../../..");
-  try { console.log(build(root, to, repo).join("\n")); } catch (e) { console.error((e as Error).message); process.exit(1); }
+  try { console.log(build(root, to, repo, process.argv[2] !== "--check").join("\n")); } catch (e) { console.error((e as Error).message); process.exit(1); }
 }
