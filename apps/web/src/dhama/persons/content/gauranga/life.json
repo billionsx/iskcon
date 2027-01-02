@@ -2272,8 +2272,2653 @@
   }
  },
  {
-  "id": "gauranga-instructions",
+  "id": "gauranga-dog",
   "order": 44,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Пури спутники Шивананды Сена увидели знакомую собаку. Гауранга Махапрабху давал ей мякоть кокоса, и она повторяла имя Кришны.",
+  "en": "In Purī, Śivānanda Sena’s companions saw the dog that had travelled with them. Gaurāṅga Mahāprabhu fed it coconut pulp, and it repeated Kṛṣṇa’s name.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.1.27-32",
+    "part": "translation",
+    "first": "27",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 1 · тексты 27–32",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 1 · Texts 27–32",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/1/27/",
+     "en": "https://vedabase.io/en/library/cc/antya/1/27/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-dog",
+   "en": "/gauranga#gauranga-dog"
+  }
+ },
+ {
+  "id": "gauranga-dramas",
+  "order": 45,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "rupa"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху попросил Шрилу Рупу Госвами в его пьесе не уводить Кришну из Вриндавана.",
+  "en": "Gaurāṅga Mahāprabhu asked Śrīla Rūpa Gosvāmī to keep Kṛṣṇa in Vṛndāvana in his play.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.1.65-67",
+    "part": "translation",
+    "first": "65",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 1 · тексты 65–67",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 1 · Texts 65–67",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/1/65/",
+     "en": "https://vedabase.io/en/library/cc/antya/1/65/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-dramas",
+   "en": "/gauranga#gauranga-dramas"
+  }
+ },
+ {
+  "id": "gauranga-palm",
+  "order": 46,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "rupa"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "На пальмовом листе под кровлей Гауранга Махапрабху прочёл стих Шрилы Рупы Госвами. Он обнял автора, узнав в стихе то, что хранил в сердце.",
+  "en": "On a palm leaf tucked into the roof, Gaurāṅga Mahāprabhu read a verse by Śrīla Rūpa Gosvāmī. Recognising His own innermost thoughts in it, He embraced the poet.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.1.78-85",
+    "part": "translation",
+    "first": "78",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 1 · тексты 78–85",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 1 · Texts 78–85",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/1/78/",
+     "en": "https://vedabase.io/en/library/cc/antya/1/78/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-palm",
+   "en": "/gauranga#gauranga-palm"
+  }
+ },
+ {
+  "id": "gauranga-audience",
+  "order": 47,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "rupa",
+   "ramananda-raya"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху попросил Шрилу Рупу Госвами прочесть стих перед преданными. Шрила Рамананда Рай стал расспрашивать его о пьесе.",
+  "en": "Gaurāṅga Mahāprabhu asked Śrīla Rūpa Gosvāmī to recite his verse before the devotees. Śrīla Rāmānanda Rāya asked him about his play.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.1.110-114",
+    "part": "translation",
+    "first": "110",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 1 · тексты 110–114",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 1 · Texts 110–114",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/1/110/",
+     "en": "https://vedabase.io/en/library/cc/antya/1/110/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.1.123-124",
+    "part": "translation",
+    "first": "123",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 1 · тексты 123–124",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 1 · Texts 123–124",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/1/123/",
+     "en": "https://vedabase.io/en/library/cc/antya/1/123/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-audience",
+   "en": "/gauranga#gauranga-audience"
+  }
+ },
+ {
+  "id": "gauranga-nakula",
+  "order": 48,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": null,
+  "site": null,
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Шивананда Сен хотел удостовериться в присутствии Гауранги Махапрабху в Накуле Брахмачари. Накула назвал мантру, которую Шивананда повторял втайне.",
+  "en": "Śivānanda Sena wished to know whether Gaurāṅga Mahāprabhu was present in Nakula Brahmacārī. Nakula identified the mantra Śivānanda chanted in private.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.2.17-22",
+    "part": "translation",
+    "first": "17",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 2 · тексты 17–22",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 2 · Texts 17–22",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/2/17/",
+     "en": "https://vedabase.io/en/library/cc/antya/2/17/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.2.29-32",
+    "part": "translation",
+    "first": "29",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 2 · тексты 29–32",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 2 · Texts 29–32",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/2/29/",
+     "en": "https://vedabase.io/en/library/cc/antya/2/29/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-nakula",
+   "en": "/gauranga#gauranga-nakula"
+  }
+ },
+ {
+  "id": "gauranga-pausha",
+  "order": 49,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В медитации Нрисимхананда увидел, как Гауранга Махапрабху принял все три подношения. Через год в Пури Гауранга Махапрабху Сам вспомнил об угощении месяца пауша.",
+  "en": "In meditation, Nṛsiṁhānanda saw Gaurāṅga Mahāprabhu accept all three offerings. A year later in Purī, Gaurāṅga Mahāprabhu Himself recalled that meal in the month of Pauṣa.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.2.60-62",
+    "part": "translation",
+    "first": "60",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 2 · тексты 60–62",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 2 · Texts 60–62",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/2/60/",
+     "en": "https://vedabase.io/en/library/cc/antya/2/60/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.2.75-77",
+    "part": "translation",
+    "first": "75",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 2 · тексты 75–77",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 2 · Texts 75–77",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/2/75/",
+     "en": "https://vedabase.io/en/library/cc/antya/2/75/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-pausha",
+   "en": "/gauranga#gauranga-pausha"
+  }
+ },
+ {
+  "id": "gauranga-junior",
+  "order": 50,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Узнав, кто принёс рис для обеда, Гауранга Махапрабху велел Говинде больше не впускать Чхоту Харидаса. Позже Он объяснил преданным, какой строгости ждёт от принявшего отречение.",
+  "en": "On learning who had brought the rice for His meal, Gaurāṅga Mahāprabhu told Govinda not to admit Junior Haridāsa again. He later explained the discipline He expected of a renunciant.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.2.111-113",
+    "part": "translation",
+    "first": "111",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 2 · тексты 111–113",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 2 · Texts 111–113",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/2/111/",
+     "en": "https://vedabase.io/en/library/cc/antya/2/111/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.2.119-125",
+    "part": "translation",
+    "first": "119",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 2 · тексты 119–125",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 2 · Texts 119–125",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/2/119/",
+     "en": "https://vedabase.io/en/library/cc/antya/2/119/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-junior",
+   "en": "/gauranga#gauranga-junior"
+  }
+ },
+ {
+  "id": "gauranga-srivasa",
+  "order": 51,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Шриваса Тхакур рассказал Гауранге Махапрабху о судьбе Чхоты Харидаса в Праяге.",
+  "en": "Śrīvāsa Ṭhākura told Gaurāṅga Mahāprabhu what had become of Junior Haridāsa at Prayāga.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.2.162-165",
+    "part": "translation",
+    "first": "162",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 2 · тексты 162–165",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 2 · Texts 162–165",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/2/162/",
+     "en": "https://vedabase.io/en/library/cc/antya/2/162/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-srivasa",
+   "en": "/gauranga#gauranga-srivasa"
+  }
+ },
+ {
+  "id": "gauranga-damodara",
+  "order": 52,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху послал Дамодару Пандита в Надию, чтобы тот жил рядом с Его матерью и заботился о ней.",
+  "en": "Gaurāṅga Mahāprabhu sent Dāmodara Paṇḍita to Nadia to live with His mother and look after her.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.3.20-24",
+    "part": "translation",
+    "first": "20",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 3 · тексты 20–24",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 3 · Texts 20–24",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/3/20/",
+     "en": "https://vedabase.io/en/library/cc/antya/3/20/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-damodara",
+   "en": "/gauranga#gauranga-damodara"
+  }
+ },
+ {
+  "id": "gauranga-nama",
+  "order": 53,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху спросил Шрилу Харидаса Тхакура о спасении тех, кто далёк от ведической культуры. Шрила Харидас Тхакур рассказал, как благо от громкого воспевания получают даже неподвижные существа.",
+  "en": "Gaurāṅga Mahāprabhu asked Śrīla Haridāsa Ṭhākura about deliverance for people outside Vedic culture. Śrīla Haridāsa Ṭhākura explained how even nonmoving beings benefit from hearing the holy name chanted aloud.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.3.49-52",
+    "part": "translation",
+    "first": "49",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 3 · тексты 49–52",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 3 · Texts 49–52",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/3/49/",
+     "en": "https://vedabase.io/en/library/cc/antya/3/49/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.3.72-73",
+    "part": "translation",
+    "first": "72",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 3 · тексты 72–73",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 3 · Texts 72–73",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/3/72/",
+     "en": "https://vedabase.io/en/library/cc/antya/3/72/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.3.90",
+    "part": "translation",
+    "first": "90",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 3 · текст 90",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 3 · Text 90",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/3/90/",
+     "en": "https://vedabase.io/en/library/cc/antya/3/90/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-nama",
+   "en": "/gauranga#gauranga-nama"
+  }
+ },
+ {
+  "id": "gauranga-sanctuary",
+  "order": 54,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху обнял Шрилу Санатану Госвами, хотя тело того было покрыто язвами. Он поручил ему изложить основы преданного служения и восстановить места игр Кришны.",
+  "en": "Gaurāṅga Mahāprabhu embraced Śrīla Sanātana Gosvāmī despite the sores on his body. He entrusted him with explaining devotional service and recovering the sites of Kṛṣṇa’s pastimes.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.4.17-21",
+    "part": "translation",
+    "first": "17",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 4 · тексты 17–21",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 4 · Texts 17–21",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/4/17/",
+     "en": "https://vedabase.io/en/library/cc/antya/4/17/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.4.76-81",
+    "part": "translation",
+    "first": "76",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 4 · тексты 76–81",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 4 · Texts 76–81",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/4/76/",
+     "en": "https://vedabase.io/en/library/cc/antya/4/76/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-sanctuary",
+   "en": "/gauranga#gauranga-sanctuary"
+  }
+ },
+ {
+  "id": "gauranga-etiquette",
+  "order": 55,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Шрила Санатана Госвами шёл по горячему песку, чтобы не помешать слугам Джаганнатхи у ворот храма. Гауранга Махапрабху похвалил его за уважение к ним.",
+  "en": "Śrīla Sanātana Gosvāmī had walked on hot sand to stay out of the way of Jagannātha’s servants at the temple gate. Gaurāṅga Mahāprabhu praised his consideration for them.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.4.121-130",
+    "part": "translation",
+    "first": "121",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 4 · тексты 121–130",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 4 · Texts 121–130",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/4/121/",
+     "en": "https://vedabase.io/en/library/cc/antya/4/121/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-etiquette",
+   "en": "/gauranga#gauranga-etiquette"
+  }
+ },
+ {
+  "id": "gauranga-cure",
+  "order": 56,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Когда Гауранга Махапрабху вновь обнял Шрилу Санатану Госвами, язвы сразу исчезли.",
+  "en": "When Gaurāṅga Mahāprabhu embraced Śrīla Sanātana Gosvāmī again, the sores disappeared at once.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.4.201-202",
+    "part": "translation",
+    "first": "201",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 4 · тексты 201–202",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 4 · Texts 201–202",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/4/201/",
+     "en": "https://vedabase.io/en/library/cc/antya/4/201/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-cure",
+   "en": "/gauranga#gauranga-cure"
+  }
+ },
+ {
+  "id": "gauranga-dola",
+  "order": 57,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "После Дола-ятры Гауранга Махапрабху дал Шриле Санатане Госвами последние наставления о служении во Вриндаване и простился с ним.",
+  "en": "After Dola-yātrā, Gaurāṅga Mahāprabhu gave Śrīla Sanātana Gosvāmī His parting instructions for his service in Vṛndāvana.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.4.206-208",
+    "part": "translation",
+    "first": "206",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 4 · тексты 206–208",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 4 · Texts 206–208",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/4/206/",
+     "en": "https://vedabase.io/en/library/cc/antya/4/206/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-dola",
+   "en": "/gauranga#gauranga-dola"
+  }
+ },
+ {
+  "id": "gauranga-pradyumna",
+  "order": 58,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "ramananda-raya"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Прадьюмна Мишра хотел услышать о Кришне от Гауранги Махапрабху. Тот дважды направил его к Шриле Рамананде Раю.",
+  "en": "Pradyumna Miśra wished to hear about Kṛṣṇa from Gaurāṅga Mahāprabhu. Twice He sent him to Śrīla Rāmānanda Rāya.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.5.7-11",
+    "part": "translation",
+    "first": "7",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 5 · тексты 7–11",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 5 · Texts 7–11",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/5/7/",
+     "en": "https://vedabase.io/en/library/cc/antya/5/7/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.5.50-54",
+    "part": "translation",
+    "first": "49-50",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 5 · тексты 50–54",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 5 · Texts 50–54",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/5/49-50/",
+     "en": "https://vedabase.io/en/library/cc/antya/5/49-50/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-pradyumna",
+   "en": "/gauranga#gauranga-pradyumna"
+  }
+ },
+ {
+  "id": "gauranga-humility",
+  "order": 59,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "ramananda-raya"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Когда Прадьюмна Мишра вернулся, Гауранга Махапрабху объяснил ему, почему Шрила Рамананда Рай приписал свои слова другому: так проявилось его смирение.",
+  "en": "When Pradyumna Miśra returned, Gaurāṅga Mahāprabhu explained why Śrīla Rāmānanda Rāya had given someone else credit for his words. It was an expression of his humility.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.5.73-78",
+    "part": "translation",
+    "first": "73",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 5 · тексты 73–78",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 5 · Texts 73–78",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/5/73/",
+     "en": "https://vedabase.io/en/library/cc/antya/5/73/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-humility",
+   "en": "/gauranga#gauranga-humility"
+  }
+ },
+ {
+  "id": "gauranga-panihati",
+  "order": 60,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Панихати",
+   "en": "Pānihāṭi"
+  },
+  "site": "panihati",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Панихати Нитьянанда Прабху в медитации пригласил Гаурангу Махапрабху на праздник. Смеясь, Они угощали друг друга плющеным рисом.",
+  "en": "In Pānihāṭi, Nityānanda Prabhu invited Gaurāṅga Mahāprabhu to the festival in meditation. Laughing, They fed each other chipped rice.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.6.77-82",
+    "part": "translation",
+    "first": "77",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 6 · тексты 77–82",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 6 · Texts 77–82",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/6/77/",
+     "en": "https://vedabase.io/en/library/cc/antya/6/77/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-panihati",
+   "en": "/gauranga#gauranga-panihati"
+  }
+ },
+ {
+  "id": "gauranga-svarupa",
+  "order": 61,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "svarupa-damodara"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В Пури Гауранга Махапрабху принял Шрилу Рагхунатху даса Госвами и вверил его заботам Шрилы Сварупы Дамодары Госвами.",
+  "en": "Gaurāṅga Mahāprabhu welcomed Śrīla Raghunātha dāsa Gosvāmī in Purī and placed him in the care of Śrīla Svarūpa Dāmodara Gosvāmī.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.6.190-194",
+    "part": "translation",
+    "first": "190",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 6 · тексты 190–194",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 6 · Texts 190–194",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/6/190/",
+     "en": "https://vedabase.io/en/library/cc/antya/6/190/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.6.201-204",
+    "part": "translation",
+    "first": "201",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 6 · тексты 201–204",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 6 · Texts 201–204",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/6/201/",
+     "en": "https://vedabase.io/en/library/cc/antya/6/201/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-svarupa",
+   "en": "/gauranga#gauranga-svarupa"
+  }
+ },
+ {
+  "id": "gauranga-respect",
+  "order": 62,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Шриле Рагхунатхе дасу Госвами Гауранга Махапрабху велел не искать почёта, уважать других и постоянно повторять святое имя Кришны.",
+  "en": "Gaurāṅga Mahāprabhu told Śrīla Raghunātha dāsa Gosvāmī to seek no honour, respect others and always chant Kṛṣṇa’s holy name.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.6.233-238",
+    "part": "translation",
+    "first": "233",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 6 · тексты 233–238",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 6 · Texts 233–238",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/6/233/",
+     "en": "https://vedabase.io/en/library/cc/antya/6/233/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-respect",
+   "en": "/gauranga#gauranga-respect"
+  }
+ },
+ {
+  "id": "gauranga-sila",
+  "order": 63,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху передал Шриле Рагхунатхе дасу Госвами камень с Говардхана и гирлянду, которые Он хранил три года.",
+  "en": "Gaurāṅga Mahāprabhu gave Śrīla Raghunātha dāsa Gosvāmī a stone from Govardhana and a garland He had kept for three years.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.6.287-295",
+    "part": "translation",
+    "first": "287",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 6 · тексты 287–295",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 6 · Texts 287–295",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/6/287/",
+     "en": "https://vedabase.io/en/library/cc/antya/6/287/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-sila",
+   "en": "/gauranga#gauranga-sila"
+  }
+ },
+ {
+  "id": "gauranga-vallabha",
+  "order": 64,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В разговоре с Валлабхой Бхаттой Гауранга Махапрабху объяснил, что для Него имя Кришны указывает на сына Яшоды, тёмного, как дерево тамала.",
+  "en": "Speaking to Vallabha Bhaṭṭa, Gaurāṅga Mahāprabhu explained that for Him the name Kṛṣṇa meant the son of Yaśodā, dark as a tamāla tree.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.7.83-87",
+    "part": "translation",
+    "first": "83",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 7 · тексты 83–87",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 7 · Texts 83–87",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/7/83/",
+     "en": "https://vedabase.io/en/library/cc/antya/7/83/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-vallabha",
+   "en": "/gauranga#gauranga-vallabha"
+  }
+ },
+ {
+  "id": "gauranga-sridhara",
+  "order": 65,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху посоветовал Валлабхе Бхатте, работая над комментарием к «Шримад-Бхагаватам», следовать Шридхаре Свами.",
+  "en": "Gaurāṅga Mahāprabhu advised Vallabha Bhaṭṭa to follow Śrīdhara Svāmī in writing his commentary on Śrīmad-Bhāgavatam.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.7.131-136",
+    "part": "translation",
+    "first": "131",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 7 · тексты 131–136",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 7 · Texts 131–136",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/7/131/",
+     "en": "https://vedabase.io/en/library/cc/antya/7/131/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-sridhara",
+   "en": "/gauranga#gauranga-sridhara"
+  }
+ },
+ {
+  "id": "gauranga-gadadhara",
+  "order": 66,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Когда Гададхара Пандит пришёл к Нему, Гауранга Махапрабху с улыбкой обнял его и похвалил перед преданными.",
+  "en": "When Gadādhara Paṇḍita came to Him, Gaurāṅga Mahāprabhu smiled, embraced him and praised him before the devotees.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.7.158-161",
+    "part": "translation",
+    "first": "158",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 7 · тексты 158–161",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 7 · Texts 158–161",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/7/158/",
+     "en": "https://vedabase.io/en/library/cc/antya/7/158/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-gadadhara",
+   "en": "/gauranga#gauranga-gadadhara"
+  }
+ },
+ {
+  "id": "gauranga-ants",
+  "order": 67,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Рамачандра Пури увидел муравьёв и заподозрил, что Гауранга Махапрабху ел сладости. После его упрёка Гауранга Махапрабху велел Говинде приносить меньше пищи.",
+  "en": "Rāmacandra Purī saw ants and suspected that Gaurāṅga Mahāprabhu had eaten sweets. After his criticism, Gaurāṅga Mahāprabhu told Govinda to bring less food.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.8.48-54",
+    "part": "translation",
+    "first": "48",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 8 · тексты 48–54",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 8 · Texts 48–54",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/8/48/",
+     "en": "https://vedabase.io/en/library/cc/antya/8/48/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-ants",
+   "en": "/gauranga#gauranga-ants"
+  }
+ },
+ {
+  "id": "gauranga-meals",
+  "order": 68,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "По настойчивой просьбе преданных Гауранга Махапрабху согласился принимать половину прежней порции.",
+  "en": "At the devotees’ insistence Gaurāṅga Mahāprabhu agreed to take half His customary portion.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.8.84-87",
+    "part": "translation",
+    "first": "84",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 8 · тексты 84–87",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 8 · Texts 84–87",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/8/84/",
+     "en": "https://vedabase.io/en/library/cc/antya/8/84/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-meals",
+   "en": "/gauranga#gauranga-meals"
+  }
+ },
+ {
+  "id": "gauranga-prayers",
+  "order": 69,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Когда Гопинатхе Паттанаике грозила казнь, Гауранга Махапрабху предложил преданным вместе молиться Джаганнатхе о его спасении.",
+  "en": "When Gopīnātha Paṭṭanāyaka faced execution, Gaurāṅga Mahāprabhu asked the devotees to pray together to Jagannātha for his life.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.9.40-43",
+    "part": "translation",
+    "first": "40",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 9 · тексты 40–43",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 9 · Texts 40–43",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/9/40/",
+     "en": "https://vedabase.io/en/library/cc/antya/9/40/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-prayers",
+   "en": "/gauranga#gauranga-prayers"
+  }
+ },
+ {
+  "id": "gauranga-revenue",
+  "order": 70,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Пятерым братьям Гауранга Махапрабху велел сначала отдавать всё, что положено царю, а распоряжаться лишь остатком.",
+  "en": "Gaurāṅga Mahāprabhu told the five brothers to pay the king his due before spending any of the balance.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.9.140-143",
+    "part": "translation",
+    "first": "140",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 9 · тексты 140–143",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 9 · Texts 140–143",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/9/140/",
+     "en": "https://vedabase.io/en/library/cc/antya/9/140/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-revenue",
+   "en": "/gauranga#gauranga-revenue"
+  }
+ },
+ {
+  "id": "gauranga-narendra",
+  "order": 71,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "У озера Нарендра Гауранга Махапрабху встретил преданных из Бенгалии. Он поднял каждого, кто склонился перед Ним, и обнял.",
+  "en": "At Lake Narendra, Gaurāṅga Mahāprabhu met the devotees from Bengal. As they bowed before Him, He lifted and embraced each of them.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.10.42-46",
+    "part": "translation",
+    "first": "42",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 10 · тексты 42–46",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 10 · Texts 42–46",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/10/42/",
+     "en": "https://vedabase.io/en/library/cc/antya/10/42/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-narendra",
+   "en": "/gauranga#gauranga-narendra"
+  }
+ },
+ {
+  "id": "gauranga-dancing",
+  "order": 72,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху танцевал, слушая одну строку песни. Заметив, что преданные устали, Он остановил санкиртану.",
+  "en": "Gaurāṅga Mahāprabhu danced as He listened to a single line of a song. When He saw the devotees were tired, He brought the saṅkīrtana to a close.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.10.67-70",
+    "part": "translation",
+    "first": "67",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 10 · тексты 67–70",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 10 · Texts 67–70",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/10/67/",
+     "en": "https://vedabase.io/en/library/cc/antya/10/67/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.10.80",
+    "part": "translation",
+    "first": "80",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 10 · текст 80",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 10 · Text 80",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/10/80/",
+     "en": "https://vedabase.io/en/library/cc/antya/10/80/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-dancing",
+   "en": "/gauranga#gauranga-dancing"
+  }
+ },
+ {
+  "id": "gauranga-doorway",
+  "order": 73,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху лёг поперёк дверного проёма. Говинда переступил через Него ради служения, но не решился сделать это снова, чтобы пойти поесть.",
+  "en": "Gaurāṅga Mahāprabhu lay across the doorway. Govinda stepped over Him to serve Him but would not do so again to go and eat.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.10.85-96",
+    "part": "translation",
+    "first": "85",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 10 · тексты 85–96",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 10 · Texts 85–96",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/10/85/",
+     "en": "https://vedabase.io/en/library/cc/antya/10/85/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-doorway",
+   "en": "/gauranga#gauranga-doorway"
+  }
+ },
+ {
+  "id": "gauranga-offerings",
+  "order": 74,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху сел за трапезу, а Говинда стал подавать Ему одно за другим угощения, которые привезли преданные.",
+  "en": "Gaurāṅga Mahāprabhu sat down to eat. One by one Govinda served Him the preparations the devotees had brought.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.10.113-119",
+    "part": "translation",
+    "first": "113",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 10 · тексты 113–119",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 10 · Texts 113–119",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/10/113/",
+     "en": "https://vedabase.io/en/library/cc/antya/10/113/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-offerings",
+   "en": "/gauranga#gauranga-offerings"
+  }
+ },
+ {
+  "id": "gauranga-final-request",
+  "order": 75,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху навестил ослабевшего Шрилу Харидаса Тхакура и предложил ему уменьшить ежедневное число повторений святого имени.",
+  "en": "Gaurāṅga Mahāprabhu visited Śrīla Haridāsa Ṭhākura as his strength was failing and suggested that he reduce his daily number of repetitions of the holy name.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.11.21-26",
+    "part": "translation",
+    "first": "21",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 11 · тексты 21–26",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 11 · Texts 21–26",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/11/21/",
+     "en": "https://vedabase.io/en/library/cc/antya/11/21/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-final-request",
+   "en": "/gauranga#gauranga-final-request"
+  }
+ },
+ {
+  "id": "gauranga-haridasa",
+  "order": 76,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Окружённый воспевающими преданными, Шрила Харидас Тхакур прижал к груди стопы Гауранги Махапрабху и оставил тело, глядя Ему в лицо.",
+  "en": "Surrounded by chanting devotees, Śrīla Haridāsa Ṭhākura held the feet of Gaurāṅga Mahāprabhu to his chest and left his body gazing at His face.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.11.49-58",
+    "part": "translation",
+    "first": "49",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 11 · тексты 49–58",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 11 · Texts 49–58",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/11/49/",
+     "en": "https://vedabase.io/en/library/cc/antya/11/49/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-haridasa",
+   "en": "/gauranga#gauranga-haridasa"
+  }
+ },
+ {
+  "id": "gauranga-shore",
+  "order": 77,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "На берегу океана Гауранга Махапрабху Своими руками засыпал песком тело Шрилы Харидаса Тхакура.",
+  "en": "On the shore, Gaurāṅga Mahāprabhu used His own hands to cover Śrīla Haridāsa Ṭhākura’s body with sand.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.11.64-69",
+    "part": "translation",
+    "first": "64",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 11 · тексты 64–69",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 11 · Texts 64–69",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/11/64/",
+     "en": "https://vedabase.io/en/library/cc/antya/11/64/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-shore",
+   "en": "/gauranga#gauranga-shore"
+  }
+ },
+ {
+  "id": "gauranga-feast",
+  "order": 78,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху Сам просил у торговцев прасад для праздника в честь ухода Шрилы Харидаса Тхакура.",
+  "en": "Gaurāṅga Mahāprabhu personally begged the shopkeepers for prasādam for the festival honouring Śrīla Haridāsa Ṭhākura’s passing.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.11.73-75",
+    "part": "translation",
+    "first": "73",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 11 · тексты 73–75",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 11 · Texts 73–75",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/11/73/",
+     "en": "https://vedabase.io/en/library/cc/antya/11/73/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.11.88-90",
+    "part": "translation",
+    "first": "88",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 11 · тексты 88–90",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 11 · Texts 88–90",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/11/88/",
+     "en": "https://vedabase.io/en/library/cc/antya/11/88/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-feast",
+   "en": "/gauranga#gauranga-feast"
+  }
+ },
+ {
+  "id": "gauranga-sons",
+  "order": 79,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Шивананда Сен привёл к Гауранге Махапрабху троих сыновей. Ещё до рождения младшего Гауранга Махапрабху выбрал для него имя Пури дас.",
+  "en": "Śivānanda Sena presented his three sons to Gaurāṅga Mahāprabhu. Even before the youngest was born, Gaurāṅga Mahāprabhu had chosen the name Purī dāsa for him.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.12.44-49",
+    "part": "translation",
+    "first": "44",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 12 · тексты 44–49",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 12 · Texts 44–49",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/12/44/",
+     "en": "https://vedabase.io/en/library/cc/antya/12/44/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-sons",
+   "en": "/gauranga#gauranga-sons"
+  }
+ },
+ {
+  "id": "gauranga-farewell",
+  "order": 80,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Прощаясь с Нитьянандой Прабху, Гауранга Махапрабху посоветовал Ему не приезжать так часто и обещал быть с Ним в Бенгалии.",
+  "en": "At their parting, Gaurāṅga Mahāprabhu asked Nityānanda Prabhu not to make the journey so often and promised Him His company in Bengal.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.12.80-82",
+    "part": "translation",
+    "first": "80",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 12 · тексты 80–82",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 12 · Texts 80–82",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/12/80/",
+     "en": "https://vedabase.io/en/library/cc/antya/12/80/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-farewell",
+   "en": "/gauranga#gauranga-farewell"
+  }
+ },
+ {
+  "id": "gauranga-oil",
+  "order": 81,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху отказался от душистого масла, поскольку принял санньясу. Джагадананда Пандит разбил кувшин во дворе.",
+  "en": "Gaurāṅga Mahāprabhu declined to use scented oil because He had taken sannyāsa. Jagadānanda Paṇḍita broke the jug in the courtyard.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.12.112-120",
+    "part": "translation",
+    "first": "112",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 12 · тексты 112–120",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 12 · Texts 112–120",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/12/112/",
+     "en": "https://vedabase.io/en/library/cc/antya/12/112/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-oil",
+   "en": "/gauranga#gauranga-oil"
+  }
+ },
+ {
+  "id": "gauranga-lunch",
+  "order": 82,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху пришёл к Джагадананде Пандиту на обед. Уходя, Он велел Говинде убедиться, что Джагадананда Пандит и сам поел.",
+  "en": "Gaurāṅga Mahāprabhu came to Jagadānanda Paṇḍita for lunch. On leaving, He asked Govinda to make sure that Jagadānanda Paṇḍita ate too.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.12.123-125",
+    "part": "translation",
+    "first": "123",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 12 · тексты 123–125",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 12 · Texts 123–125",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/12/123/",
+     "en": "https://vedabase.io/en/library/cc/antya/12/123/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.12.136",
+    "part": "translation",
+    "first": "136",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 12 · текст 136",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 12 · Text 136",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/12/136/",
+     "en": "https://vedabase.io/en/library/cc/antya/12/136/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.12.144-150",
+    "part": "translation",
+    "first": "144",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 12 · тексты 144–150",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 12 · Texts 144–150",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/12/144/",
+     "en": "https://vedabase.io/en/library/cc/antya/12/144/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-lunch",
+   "en": "/gauranga#gauranga-lunch"
+  }
+ },
+ {
+  "id": "gauranga-bedding",
+  "order": 83,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "svarupa-damodara"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху не принял мягкую постель. Тогда Шрила Сварупа Дамодара Госвами расщепил сухие банановые листья на волокна и сделал из них постель.",
+  "en": "Gaurāṅga Mahāprabhu declined a soft bed. Śrīla Svarūpa Dāmodara Gosvāmī shredded dry banana leaves into fibres and made Him bedding from them.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.13.11-20",
+    "part": "translation",
+    "first": "11",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 13 · тексты 11–20",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 13 · Texts 11–20",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/13/11/",
+     "en": "https://vedabase.io/en/library/cc/antya/13/11/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-bedding",
+   "en": "/gauranga#gauranga-bedding"
+  }
+ },
+ {
+  "id": "gauranga-mathura-journey",
+  "order": 84,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху разрешил Джагадананде Пандиту отправиться в Матхуру и объяснил, как безопасно добраться туда.",
+  "en": "Gaurāṅga Mahāprabhu gave Jagadānanda Paṇḍita leave to go to Mathurā and explained how to travel there safely.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.13.33-39",
+    "part": "translation",
+    "first": "33",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 13 · тексты 33–39",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 13 · Texts 33–39",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/13/33/",
+     "en": "https://vedabase.io/en/library/cc/antya/13/33/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.13.73",
+    "part": "translation",
+    "first": "73",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 13 · текст 73",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 13 · Text 73",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/13/73/",
+     "en": "https://vedabase.io/en/library/cc/antya/13/73/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-mathura-journey",
+   "en": "/gauranga#gauranga-mathura-journey"
+  }
+ },
+ {
+  "id": "gauranga-gita",
+  "order": 85,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Услышав пение «Гита-говинды», Гауранга Махапрабху побежал сквозь колючие заросли на звук голоса. Говинда успел остановить Его.",
+  "en": "Hearing the Gīta-govinda being sung, Gaurāṅga Mahāprabhu ran through thorny hedges towards the voice. Govinda caught up with Him and stopped Him.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.13.78-85",
+    "part": "translation",
+    "first": "78",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 13 · тексты 78–85",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 13 · Texts 78–85",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/13/78/",
+     "en": "https://vedabase.io/en/library/cc/antya/13/78/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-gita",
+   "en": "/gauranga#gauranga-gita"
+  }
+ },
+ {
+  "id": "gauranga-parents",
+  "order": 86,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "После восьми месяцев в Пури Шрила Рагхунатха Бхатта получил от Гауранги Махапрабху наставление вернуться домой и послужить престарелым родителям.",
+  "en": "After eight months in Purī, Śrīla Raghunātha Bhaṭṭa received instructions from Gaurāṅga Mahāprabhu to go home and care for his elderly parents.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.13.105",
+    "part": "translation",
+    "first": "105",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 13 · текст 105",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 13 · Text 105",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/13/105/",
+     "en": "https://vedabase.io/en/library/cc/antya/13/105/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.13.113-115",
+    "part": "translation",
+    "first": "113",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 13 · тексты 113–115",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 13 · Texts 113–115",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/13/113/",
+     "en": "https://vedabase.io/en/library/cc/antya/13/113/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-parents",
+   "en": "/gauranga#gauranga-parents"
+  }
+ },
+ {
+  "id": "gauranga-bhatta",
+  "order": 87,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "rupa"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Во время следующего приезда Шрилы Рагхунатхи Бхатты Гауранга Махапрабху направил его во Вриндаван под опеку Шрилы Рупы и Шрилы Санатаны Госвами.",
+  "en": "On Śrīla Raghunātha Bhaṭṭa’s next visit, Gaurāṅga Mahāprabhu sent him to Vṛndāvana under the care of Śrīla Rūpa and Śrīla Sanātana Gosvāmīs.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.13.119-122",
+    "part": "translation",
+    "first": "119",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 13 · тексты 119–122",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 13 · Texts 119–122",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/13/119/",
+     "en": "https://vedabase.io/en/library/cc/antya/13/119/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-bhatta",
+   "en": "/gauranga#gauranga-bhatta"
+  }
+ },
+ {
+  "id": "gauranga-dream",
+  "order": 88,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Во сне Гауранга Махапрабху увидел танец раса. Утром Говинда разбудил Его.",
+  "en": "Gaurāṅga Mahāprabhu saw the rāsa dance in a dream. In the morning Govinda woke Him.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.14.17-21",
+    "part": "translation",
+    "first": "17",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 14 · тексты 17–21",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 14 · Texts 17–21",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/14/17/",
+     "en": "https://vedabase.io/en/library/cc/antya/14/17/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-dream",
+   "en": "/gauranga#gauranga-dream"
+  }
+ },
+ {
+  "id": "gauranga-shoulder",
+  "order": 89,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Храм Джаганнатхи",
+   "en": "Temple of Jagannātha"
+  },
+  "site": "jagannatha",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В толпе женщина наступила на плечо Гауранге Махапрабху, чтобы увидеть Джаганнатху. Он попросил Говинду не мешать ей и восхитился её жаждой увидеть Джаганнатху.",
+  "en": "In the crowd, a woman stepped on the shoulder of Gaurāṅga Mahāprabhu to see Jagannātha. He asked Govinda not to stop her and marvelled at her eagerness.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.14.24-30",
+    "part": "translation",
+    "first": "24",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 14 · тексты 24–30",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 14 · Texts 24–30",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/14/24/",
+     "en": "https://vedabase.io/en/library/cc/antya/14/24/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-shoulder",
+   "en": "/gauranga#gauranga-shoulder"
+  }
+ },
+ {
+  "id": "gauranga-gate",
+  "order": 90,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Храм Джаганнатхи",
+   "en": "Temple of Jagannātha"
+  },
+  "site": "jagannatha",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Ночью преданные нашли Гаурангу Махапрабху у северной стороны ворот Симха-двара. Они громко повторяли у Его уха имя Кришны.",
+  "en": "At night the devotees found Gaurāṅga Mahāprabhu on the north side of the Siṁha-dvāra gate. They chanted Kṛṣṇa’s name loudly into His ear.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.14.60-64",
+    "part": "translation",
+    "first": "60",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 14 · тексты 60–64",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 14 · Texts 60–64",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/14/60/",
+     "en": "https://vedabase.io/en/library/cc/antya/14/60/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.14.69-72",
+    "part": "translation",
+    "first": "69",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 14 · тексты 69–72",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 14 · Texts 69–72",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/14/69/",
+     "en": "https://vedabase.io/en/library/cc/antya/14/69/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-gate",
+   "en": "/gauranga#gauranga-gate"
+  }
+ },
+ {
+  "id": "gauranga-chataka",
+  "order": 91,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "По дороге к океану Гауранга Махапрабху принял песчаный холм Чатака-парвата за Говардхан и побежал к нему.",
+  "en": "On His way to the sea, Gaurāṅga Mahāprabhu mistook the sand dune Caṭaka-parvata for Govardhana and ran towards it.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.14.84-86",
+    "part": "translation",
+    "first": "84",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 14 · тексты 84–86",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 14 · Texts 84–86",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/14/84/",
+     "en": "https://vedabase.io/en/library/cc/antya/14/84/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.14.100-106",
+    "part": "translation",
+    "first": "100",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 14 · тексты 100–106",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 14 · Texts 100–106",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/14/100/",
+     "en": "https://vedabase.io/en/library/cc/antya/14/100/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-chataka",
+   "en": "/gauranga#gauranga-chataka"
+  }
+ },
+ {
+  "id": "gauranga-senses",
+  "order": 92,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "svarupa-damodara",
+   "ramananda-raya"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху рассказывал, как каждое из пяти чувств влечёт Его к Кришне. Шрила Сварупа Дамодара Госвами и Шрила Рамананда Рай отвечали Ему пением и стихами.",
+  "en": "Gaurāṅga Mahāprabhu described how each of His five senses drew Him towards Kṛṣṇa. Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya responded with songs and verses.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.15.8-12",
+    "part": "translation",
+    "first": "8",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 15 · тексты 8–12",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 15 · Texts 8–12",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/15/8/",
+     "en": "https://vedabase.io/en/library/cc/antya/15/8/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.15.25-27",
+    "part": "translation",
+    "first": "25",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 15 · тексты 25–27",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 15 · Texts 25–27",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/15/25/",
+     "en": "https://vedabase.io/en/library/cc/antya/15/25/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-senses",
+   "en": "/gauranga#gauranga-senses"
+  }
+ },
+ {
+  "id": "gauranga-garden",
+  "order": 93,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В приморском саду Гауранга Махапрабху увидел Вриндаван. В настроении гопи Он спрашивал у деревьев, где Кришна.",
+  "en": "In a seaside garden Gaurāṅga Mahāprabhu saw Vṛndāvana. In the mood of the gopīs He asked the trees where Kṛṣṇa had gone.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.15.28-32",
+    "part": "translation",
+    "first": "28",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 15 · тексты 28–32",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 15 · Texts 28–32",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/15/28/",
+     "en": "https://vedabase.io/en/library/cc/antya/15/28/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.15.51",
+    "part": "translation",
+    "first": "51",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 15 · текст 51",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 15 · Text 51",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/15/51/",
+     "en": "https://vedabase.io/en/library/cc/antya/15/51/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-garden",
+   "en": "/gauranga#gauranga-garden"
+  }
+ },
+ {
+  "id": "gauranga-kalidasa",
+  "order": 94,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Храм Джаганнатхи",
+   "en": "Temple of Jagannātha"
+  },
+  "site": "jagannatha",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Калидас трижды испил воды, которой Гауранга Махапрабху омыл стопы у входа в храм.",
+  "en": "At the temple entrance Kālidāsa drank three handfuls of the water with which Gaurāṅga Mahāprabhu had washed His feet.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.16.42-49",
+    "part": "translation",
+    "first": "42",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 16 · тексты 42–49",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 16 · Texts 42–49",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/16/42/",
+     "en": "https://vedabase.io/en/library/cc/antya/16/42/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-kalidasa",
+   "en": "/gauranga#gauranga-kalidasa"
+  }
+ },
+ {
+  "id": "gauranga-boy",
+  "order": 95,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Маленький Пури дас молчал, когда Гауранга Махапрабху просил его повторить имя Кришны. В другой день по Его просьбе мальчик тут же сочинил стих.",
+  "en": "Young Purī dāsa was silent when Gaurāṅga Mahāprabhu asked him to chant Kṛṣṇa’s name. On another day, at His request, the boy composed a verse on the spot.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.16.65-74",
+    "part": "translation",
+    "first": "65",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 16 · тексты 65–74",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 16 · Texts 65–74",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/16/65/",
+     "en": "https://vedabase.io/en/library/cc/antya/16/65/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-boy",
+   "en": "/gauranga#gauranga-boy"
+  }
+ },
+ {
+  "id": "gauranga-keeper",
+  "order": 96,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": null,
+  "rawPlace": {
+   "ru": "Храм Джаганнатхи",
+   "en": "Temple of Jagannātha"
+  },
+  "site": "jagannatha",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху попросил привратника показать Ему Кришну. Тот повёл Его к Джаганнатхе.",
+  "en": "Gaurāṅga Mahāprabhu asked the gatekeeper to show Him Kṛṣṇa. The gatekeeper led Him to Jagannātha.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.16.80-85",
+    "part": "translation",
+    "first": "80",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 16 · тексты 80–85",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 16 · Texts 80–85",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/16/80/",
+     "en": "https://vedabase.io/en/library/cc/antya/16/80/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-keeper",
+   "en": "/gauranga#gauranga-keeper"
+  }
+ },
+ {
+  "id": "gauranga-nectar",
+  "order": 97,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "ramananda-raya",
+   "sarvabhauma",
+   "svarupa-damodara"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Гауранга Махапрабху разделил со спутниками прасад Джаганнатхи и обратил их внимание на его необыкновенный вкус и аромат.",
+  "en": "Gaurāṅga Mahāprabhu shared Jagannātha’s prasādam with His companions, drawing their attention to its extraordinary taste and fragrance.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.16.96-99",
+    "part": "translation",
+    "first": "96",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 16 · тексты 96–99",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 16 · Texts 96–99",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/16/96/",
+     "en": "https://vedabase.io/en/library/cc/antya/16/96/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.16.105-110",
+    "part": "translation",
+    "first": "105",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 16 · тексты 105–110",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 16 · Texts 105–110",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/16/105/",
+     "en": "https://vedabase.io/en/library/cc/antya/16/105/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-nectar",
+   "en": "/gauranga#gauranga-nectar"
+  }
+ },
+ {
+  "id": "gauranga-cows",
+  "order": 98,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Ночью преданные нашли Гаурангу Махапрабху среди коров. Его руки и ноги втянулись в тело, как у черепахи. Вернувшись в сознание, Он заговорил о флейте Кришны.",
+  "en": "At night the devotees found Gaurāṅga Mahāprabhu among the cows, His arms and legs drawn into His body like a tortoise’s. As He regained consciousness, He spoke of Kṛṣṇa’s flute.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.17.9-18",
+    "part": "translation",
+    "first": "9",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 17 · тексты 9–18",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 17 · Texts 9–18",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/17/9/",
+     "en": "https://vedabase.io/en/library/cc/antya/17/9/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.17.20-24",
+    "part": "translation",
+    "first": "20",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 17 · тексты 20–24",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 17 · Texts 20–24",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/17/20/",
+     "en": "https://vedabase.io/en/library/cc/antya/17/20/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-cows",
+   "en": "/gauranga#gauranga-cows"
+  }
+ },
+ {
+  "id": "gauranga-sea",
+  "order": 99,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "В лунном свете Гауранга Махапрабху принял океан за Ямуну и бросился в воду. Волны понесли Его вдоль берега.",
+  "en": "In the moonlight Gaurāṅga Mahāprabhu took the sea for the Yamunā and leapt in. The waves carried Him along the coast.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.18.27-31",
+    "part": "translation",
+    "first": "27",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 18 · тексты 27–31",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 18 · Texts 27–31",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/18/27/",
+     "en": "https://vedabase.io/en/library/cc/antya/18/27/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-sea",
+   "en": "/gauranga#gauranga-sea"
+  }
+ },
+ {
+  "id": "gauranga-fisherman",
+  "order": 100,
+  "kind": "lila",
+  "who": [
+   "gauranga",
+   "svarupa-damodara"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Шрила Сварупа Дамодара Госвами объяснил рыбаку, Кто попал в его сеть. Преданные сменили мокрую одежду Гауранги Махапрабху и запели у Его уха святое имя.",
+  "en": "Śrīla Svarūpa Dāmodara Gosvāmī explained to the fisherman whom he had caught in his net. The devotees changed the wet clothes of Gaurāṅga Mahāprabhu and chanted the holy name into His ear.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.18.61-65",
+    "part": "translation",
+    "first": "61",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 18 · тексты 61–65",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 18 · Texts 61–65",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/18/61/",
+     "en": "https://vedabase.io/en/library/cc/antya/18/61/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.18.72-76",
+    "part": "translation",
+    "first": "72",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 18 · тексты 72–76",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 18 · Texts 72–76",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/18/72/",
+     "en": "https://vedabase.io/en/library/cc/antya/18/72/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-fisherman",
+   "en": "/gauranga#gauranga-fisherman"
+  }
+ },
+ {
+  "id": "gauranga-message",
+  "order": 101,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "Джагадананда Пандит привёз Гауранге Махапрабху иносказательное послание Адвайты Ачарьи. С того дня переживание разлуки с Кришной стало ещё сильнее.",
+  "en": "Jagadānanda Paṇḍita brought Gaurāṅga Mahāprabhu a message in riddles from Advaita Ācārya. From that day His feelings of separation from Kṛṣṇa grew more intense.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.19.15-24",
+    "part": "translation",
+    "first": "15",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 19 · тексты 15–24",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 19 · Texts 15–24",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/19/15/",
+     "en": "https://vedabase.io/en/library/cc/antya/19/15/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.19.30",
+    "part": "translation",
+    "first": "30",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 19 · текст 30",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 19 · Text 30",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/19/30/",
+     "en": "https://vedabase.io/en/library/cc/antya/19/30/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-message",
+   "en": "/gauranga#gauranga-message"
+  }
+ },
+ {
+  "id": "gauranga-sankara",
+  "order": 102,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": null,
+  "ru": "По ночам Гауранга Махапрабху искал выход из комнаты и ранил лицо о стены. По просьбе преданных Шанкара стал оставаться на ночь у Его стоп.",
+  "en": "At night Gaurāṅga Mahāprabhu searched for a way out of His room and hurt His face against the walls. At the devotees’ request, Śaṅkara began to spend the night at His feet.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.19.57-65",
+    "part": "translation",
+    "first": "57",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 19 · тексты 57–65",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 19 · Texts 57–65",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/19/57/",
+     "en": "https://vedabase.io/en/library/cc/antya/19/57/"
+    }
+   },
+   {
+    "work": "cc",
+    "ref": "antya.19.67-74",
+    "part": "translation",
+    "first": "67",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 19 · тексты 67–74",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 19 · Texts 67–74",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/19/67/",
+     "en": "https://vedabase.io/en/library/cc/antya/19/67/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-sankara",
+   "en": "/gauranga#gauranga-sankara"
+  }
+ },
+ {
+  "id": "gauranga-vasanta",
+  "order": 103,
+  "kind": "lila",
+  "who": [
+   "gauranga"
+  ],
+  "place": "place-puri",
+  "rawPlace": {
+   "ru": "Джаганнатха Пури",
+   "en": "Jagannātha Purī"
+  },
+  "site": "puri",
+  "iso": null,
+  "calendar": null,
+  "precision": "order",
+  "saka": null,
+  "tithi": {
+   "month": "Vaiśākha",
+   "paksa": "śukla",
+   "name": "Pūrṇimā",
+   "time": "night"
+  },
+  "ru": "В полнолуние месяца вайшакха Гауранга Махапрабху вошёл с преданными в сад Джаганнатха-валлабха. Увидев Кришну, Он побежал к Нему, но Кришна улыбнулся и исчез.",
+  "en": "On the full-moon night of Vaiśākha, Gaurāṅga Mahāprabhu entered the Jagannātha-vallabha garden with the devotees. He ran towards Kṛṣṇa, who smiled and disappeared.",
+  "source": [
+   {
+    "work": "cc",
+    "ref": "antya.19.78-87",
+    "part": "translation",
+    "first": "78",
+    "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 19 · тексты 78–87",
+    "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 19 · Texts 78–87",
+    "urls": {
+     "ru": "https://vedabase.io/ru/library/cc/antya/19/78/",
+     "en": "https://vedabase.io/en/library/cc/antya/19/78/"
+    }
+   }
+  ],
+  "page": {
+   "ru": "/ru/gauranga#gauranga-vasanta",
+   "en": "/gauranga#gauranga-vasanta"
+  }
+ },
+ {
+  "id": "gauranga-instructions",
+  "order": 104,
   "kind": "teaching",
   "who": [
    "gauranga",
@@ -2338,7 +4983,7 @@
  },
  {
   "id": "gauranga-disappearance",
-  "order": 45,
+  "order": 105,
   "kind": "disappearance",
   "who": [
    "gauranga"
