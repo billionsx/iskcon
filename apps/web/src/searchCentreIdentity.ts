@@ -2,7 +2,7 @@
  * The search API currently exposes a managed href, not a shared directory ID.
  * The directory result exposes its stable, namespaced ID and its own href.
  */
-import { ORIGIN, canonicalPath } from "./routes";
+import { canonicalPath, ORIGIN } from "./routes";
 type Hit={id:string;href:string};
 /** Exact canonical address, including a query or anchor if one is provided. */
 function key(href:string):string|null{
