@@ -1,0 +1,19 @@
+  окно place-puri: 154…746 из 900
+
+══ /jayapataka-swami-maharaja 1440 · экранов 49.9 · находок 13 · 79 с
+  слова на словах: 11
+    b-jp-years > A ×4 | The first meeting with Śrīla Prabhupāda and an + The day of appearance in 2027
+    b-pl-end > B ×7 | April 17 + First initiation from Śrīla Prabhupāda, the na
+    b-pl-books > H2 ×3 | Sources + The first Navadvīpa-maṇḍala-parikramā with gro
+    b-pl-books > H3 ×7 | Jayapatākā Swami Archives + Acting member of the GBC; Bengal and Orissa
+    b-jp-years > jp-pl ×2 | Śrī Māyāpur + The archives department of H.H. Jayapatākā Svā
+    b-jp-years > TIME ×3 | July 1977 + The day‑by‑day timeline since 1949, lectures, 
+    b-pl-books > pl-nm ×2 | Śrīla Prabhupāda + Lifetime chairman of the Bhaktivedanta Swami C
+    b-pl-books > pl-ept ×4 | The letters to Jayapatākā Svāmī, 1968–1977. + Flood relief in West Bengal: food and supplies
+    b-pl-books > SPAN ×2 | Bhaktivedanta VedaBase, transcripts + Śrī Māyāpur
+    b-jp-years > SMALL ×1 | Malaysia + The official site of H.H. Jayapatākā Svāmī Mah
+    b-pl-books > pl-where ×3 | The Governing Body Commission of ISKCON + The victory flag and the first golden Sudarśan
+  снимок мягкий: 2
+    /media/persona/jayapataka-swami/tovp-air-1920.webp ×1 | jp-wide.tall > IMG 0.94
+    /media/persona/jayapataka-swami/tovp-samadhi-640.webp ×1 |  > IMG 0.77
+  помеха: картинок без снимка 19 ( пусто,  пусто,  пусто,  пусто,  пусто); с сайта не пришло 0 ()
