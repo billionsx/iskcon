@@ -46,10 +46,10 @@ const prilozhenie = async (size) => {
     await p.keyboard.press("ArrowDown"); await p.waitForTimeout(200); await p.keyboard.press("Enter"); await p.waitForTimeout(2500); res["Enter ведёт"] = path(p); await p.goBack(); await p.waitForTimeout(2500); res["назад"] = path(p); res["запрос цел"] = await f.inputValue().catch(() => "нет поля");
   });
   await step("календарь", res, async () => {
-    await p.goto(base + "/calendar", { waitUntil: "load" }); await p.waitForTimeout(4000); await p.getByRole("button", { name: "Праздники" }).first().click(); await p.waitForTimeout(800); await shot(p, `kalendar-${tag}`); res["адрес"] = path(p); res["нажат"] = await p.getByRole("button", { name: "Праздники" }).first().getAttribute("aria-pressed").catch(() => "");
+    await p.goto(base + "/calendar", { waitUntil: "load" }); await p.waitForTimeout(4000); await p.getByRole("tab", { name: "Праздники" }).first().click(); await p.waitForTimeout(800); await shot(p, `kalendar-${tag}`); res["адрес"] = path(p); res["нажат"] = await p.getByRole("tab", { name: "Праздники" }).first().getAttribute("aria-selected").catch(() => "");
+    const ev = p.locator("button").filter({ hasText: /явлени|уход|Явлени|Уход/i }); res["событий"] = await ev.count(); if (await ev.count()) { await ev.first().scrollIntoViewIfNeeded(); await ev.first().click(); await p.waitForTimeout(2500); res["событие ведёт"] = path(p); if (path(p) !== "/calendar") { await p.goBack(); await p.waitForTimeout(3500); res["после назад"] = path(p); res["отбор цел"] = await p.getByRole("tab", { name: "Праздники" }).first().getAttribute("aria-selected"); } }
   });
   if (p.errs.length) res["ошибки"] = p.errs; say(`приложение ${size[0]}: ${JSON.stringify(res)}`); await c.close();
 };
-for (const s of [[390, 844], [820, 1180], [1440, 900]]) await Promise.all([trudy("ru", s), trudy("", s), spisok("ru", s), spisok("", s), prilozhenie(s)]);
-await spisok("ru", [744, 1133]);
+for (const s of [[390, 844], [820, 1180], [1440, 900]]) await Promise.all([prilozhenie(s), spisok("ru", s)]);
 fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close();
