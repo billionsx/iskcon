@@ -12,15 +12,17 @@
 полностью русифицирует его на лету (ruTitle: экадаши, праздники, санкранти,
 посты, вайшнавы в родительном падеже). Внешних рантайм-зависимостей нет.
 
-Запуск (нужен Python-порт gaurabda):
-    pip install "gaurabda @ git+https://github.com/gopa810/gaurabda-calendar.git"
+Запуск (движок и ресурсы из apps/gcal/src в этом checkout):
     python3 scripts/gcal/generate_all_cities.py          # резюмируемо (пропускает готовые)
     python3 scripts/gcal/generate_all_cities.py --force  # перегенерировать всё
 
 slug(key) ОБЯЗАН совпадать с citySlug() в workerCalendar.ts, иначе воркер не
 найдёт фид: lower → [^a-z0-9]+ → '-' → strip('-').
 """
-import gaurabda as gcal, json, re, os, sys, time
+import json, re, os, sys, time
+from local_engine import load_engine
+
+gcal = load_engine()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LOCATIONS = os.path.join(ROOT, "apps/web/public/data/vaisnava-locations.json")
