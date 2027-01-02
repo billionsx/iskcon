@@ -12,7 +12,7 @@ import { core as coreName, forms, near, terms, type Term } from "./words";
 export type L = "en" | "ru";
 /** Откуда берутся файлы указателя: в воркере сборка сайта, в проверке папка. */
 export type Load = (file: string) => Promise<ArrayBuffer | null>;
-interface Row { id: number; key: string; kind: Kind; type?: string; ru: string; en: string; lineRu?: string; lineEn?: string; href?: string; img?: string; date?: string; to?: string; lat?: number; lng?: number; flags: number; sure?: string }
+interface Row { id: number; key: string; kind: Kind; type?: string; ru: string; en: string; lineRu?: string; lineEn?: string; href?: string; img?: string; date?: string; to?: string; lat?: number; lng?: number; flags: number; sure?: string; /** Другие имена без титулов. */ names?: string[] }
 type Mark = [number, number];
 export interface Hit { k: string; kind: Kind; type?: string; t: string; s?: string; x?: string; tm?: Mark[]; xm?: Mark[]; href?: string; img?: string; d?: string; dhama?: 1; note?: string }
 
@@ -41,7 +41,7 @@ export class Index {
   }
   async rows(ids: number[]): Promise<Map<number, Row>> {
     const c = await this.base(), need = [...new Set(ids.map((i) => Math.floor(i / CHUNK)))], got = new Map(await Promise.all(need.map(async (k) => [k, await this.json<any[][]>(`n/${k}.json`)] as const))), out = new Map<number, Row>();
-    for (const id of ids) { const r = got.get(Math.floor(id / CHUNK))?.[id % CHUNK]; if (r) out.set(id, { id, key: r[0], kind: c.kinds[c.kind[id]] as Kind, type: r[1] || undefined, ru: r[2], en: r[3] || r[2], lineRu: r[4] || undefined, lineEn: r[5] || undefined, href: r[6] || undefined, img: r[7] || undefined, date: r[8] || undefined, to: r[9] || undefined, lat: r[10] || undefined, lng: r[11] || undefined, flags: r[12], sure: r[13] || undefined }); }
+    for (const id of ids) { const r = got.get(Math.floor(id / CHUNK))?.[id % CHUNK]; if (r) out.set(id, { id, key: r[0], kind: c.kinds[c.kind[id]] as Kind, type: r[1] || undefined, ru: r[2], en: r[3] || r[2], lineRu: r[4] || undefined, lineEn: r[5] || undefined, href: r[6] || undefined, img: r[7] || undefined, date: r[8] || undefined, to: r[9] || undefined, lat: r[10] || undefined, lng: r[11] || undefined, flags: r[12], sure: r[13] || undefined, names: r[14] ? r[14].split("|") : undefined }); }
     return out;
   }
   async text(ids: number[], l: L): Promise<Map<number, string>> {
@@ -111,7 +111,7 @@ export async function find(x: Index, a: Ask) {
   if (a.tab) ids = top(pool.slice(), skip + Math.max(n, 60)).slice(skip); else { for (const i of pool) { const t = tabOf[c.kind[i]]; (groups.get(t) ?? groups.set(t, []).get(t)!).push(i); } for (const [t, v] of groups) groups.set(t, top(v, SEE)); ids = [...groups.values()].flat(); }
   const rows = await x.rows(ids);
   /* Имя, равное запросу, стоит первым; затем имена, которые с него начинаются. Титулы не мешают: «Рупа» находит Шрилу Рупу Госвами. */
-  if (list.length && !byDate && !skip) { const name = coreName(list.map((t) => t.raw).join(" ")), fixed = close ? list.map((t) => t.forms[0]).join(" ") : name; for (const i of ids) { const r = rows.get(i)!, v = [coreName(r.ru), coreName(r.en)]; s[i] += v.includes(name) || v.includes(fixed) ? 14 : v.some((w) => w.startsWith(name + " ")) ? 3 : 0; } ids.sort(cmp); for (const v of groups.values()) v.sort(cmp); }
+  if (list.length && !byDate && !skip) { const name = coreName(list.map((t) => t.raw).join(" ")), fixed = close ? list.map((t) => t.forms[0]).join(" ") : name; for (const i of ids) { const r = rows.get(i)!, v = [coreName(r.ru), coreName(r.en)]; s[i] += v.includes(name) || v.includes(fixed) ? (r.kind === "person" || r.kind === "place" ? 17 : 14) : r.names?.includes(name) || r.names?.includes(fixed) ? (c.rank[i] > 60 ? 19 : 12) : v.some((w) => w.startsWith(name + " ")) ? 3 : 0; } ids.sort(cmp); for (const v of groups.values()) v.sort(cmp); }
   const MOST: Partial<Record<Tab, number>> = { photo: 12, person: 5, event: 5, place: 4, book: 5, text: 4 }, order = (v: [Tab, number[]][]) => { const i = v.findIndex(([t, x]) => t === "photo" && x.length > 5); if (i > 2) v.splice(2, 0, ...v.splice(i, 1)); return v; }, sections = a.tab ? [] : order( [...groups].sort((p, r) => s[r[1][0]] - s[p[1][0]])).map(([t, v]) => [t, v.slice(0, MOST[t] ?? 3)] as const), shown = a.tab ? ids.slice(0, n) : sections.flatMap(([, v]) => v), hits = new Map(shown.map((i) => [i, hit(rows.get(i)!, l)]));
   const want = new Set(list.flatMap((t) => t.forms)), starts = list.length ? list[list.length - 1].forms : [];
   if (want.size) {
