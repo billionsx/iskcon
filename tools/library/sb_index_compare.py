@@ -6,7 +6,7 @@ from pathlib import Path
 ROW=re.compile(r"^\| \[(\d+)\]\(https://vedabase\.io/ru/library/sb/(\d+)/(\d+)/\) \| (\d+) \| (\d+) \| (.*?) \|$")
 REF=re.compile(r"sb\.(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$")
 MAP_SHA256="ad5cdc3b96dcf0f26b3f38ae8fcb07ff9a3628037ad80bcf419d68c91bc2f0e9"
-EARLY_MAP_SHA256="2e87623060bffce55a7203d1379a09d2c90f3d8bb8137f1da96b2efacd09c4c4"
+EARLY_MAP_SHA256="b511018317cb4fa01e98e3e609ee9ef463615fdc2d06ec04f4b5d176857a33e2"
 AUDIT_SHA256="d55ba1ce4ba9096dc0f3568ffc87a1b785f1df0f5061338a0871123ab3f1fbb2"
 AUDIT_SHA256_WITH_ORIGINAL_DIAGNOSTICS="a186d68badc052773df51d00e0b5b96e8565623d183a3b01352b33025db6adfa"
 # Pin the reviewed map. A new source map requires explicit review of the pin.
@@ -61,6 +61,28 @@ def known_refs(canto,old,expected):
     """Exact numbered metadata, including the RU 5.16 href."""
     return {ch:row[2] for (n,ch),row in expected.items() if n==canto}
 
+INTRO_ORDER=("dedication","introduction","preface")
+
+def check_sb1_intro(rows, has_file):
+    """Only TOC/front matter metadata. Optional synthetic about is not a substitute."""
+    errors={}
+    def add(k,v):errors.setdefault(k,[]).append(v)
+    ids=["sb.1."+n for n in INTRO_ORDER]
+    actual=[row.get("id") for row in rows]
+    known=[k for k in actual if k in ids]
+    if known!=ids:add("sb1_intro_order_or_membership","expected dedication, introduction, preface")
+    first=actual.index("sb.1.1") if "sb.1.1" in actual else len(actual)
+    if any(k in ids for k in actual[first:]):add("sb1_intro_after_chapter_1","wrong position")
+    for row in rows:
+        k=row.get("id")
+        if k not in ids:continue
+        slug=k.rsplit(".",1)[1]
+        if row.get("number")!=slug or type(row.get("prose")) is not int or row["prose"]!=1:
+            add("sb1_intro_shape",k)
+    for slug,k in zip(INTRO_ORDER,ids):
+        if not has_file("1."+slug):add("sb1_intro_missing_read_file",k)
+    return errors
+
 def compare_compiled(root,selected,old,expected,base_refs):
     """Only metadata: filenames, numeric TOC and known source refs; no verse JSON."""
     toc=json.loads((root/"toc.json").read_text(encoding="utf8"))
@@ -93,6 +115,9 @@ def compare_compiled(root,selected,old,expected,base_refs):
     for g in groups:
         c=g.get("slug")
         if g.get("id")!="sb."+str(c):add("toc_canto_id",str(c))
+        if c=="1" and 1 in selected:
+            for kind, ids in check_sb1_intro(g.get("chapters",[]),lambda ref:(root/"l"/(ref+".json")).is_file()).items():
+                for key in ids:add(kind,key)
         for row in g.get("chapters",[]):
             k=row.get("id","")
             m=re.fullmatch(r"sb\.(\d+)\.(\d+)",k) if isinstance(k,str) else None
