@@ -59,6 +59,7 @@ function Library() {
   const [pdf, setPdf] = useState({ pct: 0, title: "" });
   const main = useRef<HTMLElement>(null);
   const captureShelf = useRef<(() => void) | null>(null);
+  const captureVerse = useRef<() => void>(() => {});
   const [verseBar] = useState(() => {
     const slot = document.createElement("div");
     slot.className = "lib-verse-bar";
@@ -68,7 +69,7 @@ function Library() {
   const cancel = useRef(false), abort = useRef<AbortController | null>(null), timer = useRef(0);
 
   const flash = (m: string) => { setToast(m); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setToast(null), 2400); };
-  const go = (href: string) => { const to = onBase(href); if (window.location.pathname !== to) { if (window.location.pathname === BASE) captureShelf.current?.(); pushUrl(to); } else applyRoute(to); };
+  const go = (href: string) => { const to = onBase(href); if (window.location.pathname !== to) { if (window.location.pathname === BASE) captureShelf.current?.(); captureVerse.current(); pushUrl(to); } else applyRoute(to); };
   const back = () => { if (canGoBack()) window.history.back(); else { replaceUrl(BASE); applyRoute(BASE); } };
   const goRef = useRef(go); goRef.current = go;
 
@@ -133,7 +134,7 @@ function Library() {
   const place = placeOf(view.tab, twin(path, slug), view.book ? bookFullTitle(BOOKS[view.book]) : shelfLabel);
   const about = view.book && (LANG === "en" || !["bg", "sb", "cc", "brs"].includes(view.book) && !BOOK_ABOUT[view.book]) ? <About work={view.book} /> : undefined;
   const screen: ReactNode = view.book
-    ? <><BookDetailPage verseBar={verseBar} key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next /></>
+    ? <><BookDetailPage captureVerse={captureVerse} verseBar={verseBar} key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next /></>
     : view.note ? <NoteDetail key={view.note} id={view.note} onBack={back} onNavigate={go} />
     : view.tab === "favorites" ? <FavoritesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} />
