@@ -53,9 +53,11 @@
   const stageAt = () => { const n=new URL(location.href).searchParams.get("step"); return ["1","2","3","4"].includes(n)?+n:0; };
   const urlOf = (n,m,v,id=null) => { const u=new URL(location.href); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step"); u.hash=(m==="y"?(v||"undated"):"p"+v)+(id?"~"+id:"");return u.pathname+u.search+u.hash; };
   // The open picker is UI state, not a different year/place result or URL.
-  const rememberPicker = (capture=false) => { try { history.replaceState({...history.state,placeBrowse:{version:catalogueVersion,step:selected,mode:stage.dataset.mode,expanded:$("#at").classList.contains("whole")},...(capture?{focus:focusKey(),focusData:catalogueVersion,y:scrollY}:{})},""); }catch{} };
+  const browse=$("#browse"),browseToggle=$("#browse-toggle"),browseCurrent=$("#browse-current");
+  const updateBrowse=()=>{browseCurrent.textContent=mode==="p"?V.placeName(+now):now||D.w.undated;};
+  const rememberPicker = (capture=false) => { try { history.replaceState({...history.state,placeBrowse:{version:catalogueVersion,step:selected,mode:stage.dataset.mode,expanded:$("#at").classList.contains("whole"),open:browse.open},...(capture?{focus:focusKey(),focusData:catalogueVersion,y:scrollY}:{})},""); }catch{} };
   const restorePicker = () => { const s=history.state?.placeBrowse, valid=s?.version===catalogueVersion&&s.step===selected&&["y","p"].includes(s.mode), expanded=valid&&s.expanded===true;
-    pick(valid?s.mode:mode); $("#at").classList.toggle("whole",expanded); $("#all-places").hidden=expanded||V.byPlace.size<=24; };
+    browse.open=valid&&s.open===true;pick(valid?s.mode:mode); $("#at").classList.toggle("whole",expanded); $("#all-places").hidden=expanded||V.byPlace.size<=24; };
   const dhamaFilter=$("#dhama-filter");
   const syncStep=()=>{document.querySelectorAll("#step-filter input").forEach(x=>{x.checked=+x.value===selected;});dhamaFilter.setAttribute("aria-pressed",String(selected===4));};
   const renderControls = () => {
@@ -69,11 +71,12 @@
     const change=n!==selected; if(change){selected=n;V=makeView(D,n);search=null;}
     if(m==="p"&&!V.byPlace.has(+v)||m==="y"&&!V.byYear.has(v)){m="y";v=V.DEFAULT;if(quiet&&!parts().card)try{history.replaceState(history.state,"",urlOf(n,m,v));}catch(e){}else if(quiet&&parts().id)try{history.replaceState(history.state,"",urlOf(n,m,v,parts().id));}catch(e){}}
     if(!quiet){addressStatus(false);if(change||m!==mode||v!==now||parts().card)step({},urlOf(n,m,v));}
-    mode=m;now=v;if(change)renderControls();facet(m);list.innerHTML=m==="y"?V.year(v):V.place(+v);mark();if(!quiet)rememberPicker();
+    mode=m;now=v;if(change)renderControls();facet(m);list.innerHTML=m==="y"?V.year(v):V.place(+v);updateBrowse();if(go)browse.open=false;mark();if(!quiet)rememberPicker();
     if(change&&q.value)await ask();
     if(go){const h=(m==="y"&&v?list.querySelector('[data-year-head="'+v+'"] h2'):null)||list.querySelector("h2"); if(h){window.scrollTo({top:h.getBoundingClientRect().top+scrollY-96,behavior:"instant"});h.focus({preventScroll:true});}}
   };
   document.addEventListener("click",async e=>{const b=e.target.closest("[data-y], [data-p]");if(b){e.preventDefault();show(b.dataset.y!==undefined?"y":"p",b.dataset.y??b.dataset.p,true);return;}const n=e.target.closest("[data-i]");if(n){if (!await ready) return;const id=n.dataset.sp,i=rowById.get(id);if(i===undefined||i!==+n.dataset.i||!V.ids.includes(i))return;if(parts().card)try{history.replaceState(history.state,"",withoutCard());}catch{}const from=location.pathname+location.search+location.hash;if(step({cardId:id,cardPush:true,cardFrom:from,q:q.value,resultPage:q.value.trim()?pageState():undefined},cardUrl(id))){addressStatus(false);open(id);}else addressStatus(true,true);}});
+  browseToggle.addEventListener("click",()=>{requestAnimationFrame(()=>rememberPicker(true));});
   document.querySelectorAll("#facet input").forEach(x=>x.addEventListener("change",()=>{pick(x.value);rememberPicker(true);}));
   const stepFilter=$("#step-filter");
   stepFilter.addEventListener("keydown",e=>{if(e.target.matches("input")&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," ","Home","End"].includes(e.key))stepFilter.dataset.keyboard="true";});
@@ -192,7 +195,7 @@
     void ready.then(async d => {
       clearTimeout(wait);
       if (!d) {
-        const oldFocus = document.activeElement, focusLost = oldFocus?.closest("#ask, #facet, #step-filter, #dhama-filter, #pick, #list, #rail");
+        const oldFocus = document.activeElement, focusLost = oldFocus?.closest("#ask, #browse-toggle, #facet, #step-filter, #dhama-filter, #pick, #list, #rail");
         disableCatalogue(true); facet(mode); syncStep();
         if (!q.value && typeof history.state?.q === "string") q.value = history.state.q;
         message(true); retry.disabled = false; loading = false;

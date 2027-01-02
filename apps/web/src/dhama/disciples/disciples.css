@@ -177,3 +177,19 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 a.dhama-mark { display: flex; align-items: center; min-height: 44px; text-decoration: underline; }
 
 
+
+/* Direct catalogue entry: keep the browse controls available without making their chart the first screen. */
+.hero { padding-top: var(--sp-8); }
+.founder { margin-top: var(--sp-3); }
+#ask { margin-top: var(--sp-6); }
+#years { padding-top: var(--sp-6); }
+.total { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+#step-filter { margin-top: var(--sp-3); }
+#browse { margin-top: var(--sp-3); }
+#browse-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 44px; cursor: pointer; color: var(--d-ink); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+#browse-toggle::-webkit-details-marker { display: none; }
+#browse-toggle::before { content: ""; display: block; flex: none; width: var(--sp-2); height: var(--sp-2); border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); }
+#browse[open] #browse-toggle::before { transform: rotate(45deg); }
+#browse-toggle > span:first-of-type { flex: 1; }
+#browse-current { color: var(--d-ink-2); overflow-wrap: anywhere; }
+#list { padding-top: var(--sp-6); }
