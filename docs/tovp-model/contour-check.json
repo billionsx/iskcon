@@ -1,0 +1,2244 @@
+{
+  "schema": 1,
+  "refined": {
+    "model": {
+      "cameraSet": "refined",
+      "closedPrimitiveMeshes": {
+        "Body_Plinth_Levels_TowerEnvelope": true,
+        "Chhatri_outer-west-rear": true,
+        "Chhatri_outer-west-front": true,
+        "Chhatri_inner-west-rear": true,
+        "Chhatri_inner-west-front": true,
+        "Chhatri_inner-east-rear": true,
+        "Chhatri_inner-east-front": true,
+        "Chhatri_outer-east-rear": true,
+        "Chhatri_outer-east-front": true,
+        "Drum_main": true,
+        "Shell_main": true,
+        "Drum_west": true,
+        "Shell_west": true,
+        "Drum_east": true,
+        "Shell_east": true
+      },
+      "meshes": 15,
+      "shells": 3,
+      "chhatri": 8,
+      "annotationPoints": {
+        "main_chakra": [
+          0.9,
+          2.1,
+          113
+        ],
+        "lightning": [
+          0.9,
+          2.1,
+          118
+        ],
+        "west_chakra": [
+          -60.5,
+          0,
+          67.1
+        ],
+        "east_chakra": [
+          60.5,
+          0,
+          67.7
+        ]
+      },
+      "notReadyForPrint": true,
+      "boundingBox": {
+        "x": [
+          -84.3499984741211,
+          86.8499984741211
+        ],
+        "y": [
+          -46.45000076293945,
+          47.349998474121094
+        ],
+        "z": [
+          0,
+          84.55000305175781
+        ]
+      }
+    },
+    "metric": "distance to nearest sampled alpha boundary / projection of 118m height; top 118m/map pixel scale; visible sample points only; no hidden-contour claim",
+    "views": [
+      {
+        "name": "Rear",
+        "source": "PRear",
+        "heightPx": 751.74,
+        "n": 15,
+        "allSamples": 17,
+        "allMixedRmsPct": 4.52,
+        "allMixedMaxPct": 17.69,
+        "meanPct": 0.76,
+        "rmsPct": 0.98,
+        "maxPct": 2.03,
+        "within1pctCount": 11,
+        "points": [
+          {
+            "px": [
+              635,
+              580
+            ],
+            "d_px": 15.3,
+            "pct": 2.03,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              636,
+              642
+            ],
+            "d_px": 2,
+            "pct": 0.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              648,
+              803
+            ],
+            "d_px": 2,
+            "pct": 0.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              666,
+              845
+            ],
+            "d_px": 14.32,
+            "pct": 1.9,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              690,
+              549
+            ],
+            "d_px": 5,
+            "pct": 0.67,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              820,
+              594
+            ],
+            "d_px": 33,
+            "pct": 4.39,
+            "kind": "interior feature",
+            "reason": "near outer-east rear chhatri lies in front of larger side shell"
+          },
+          {
+            "px": [
+              1080,
+              350
+            ],
+            "d_px": 5,
+            "pct": 0.67,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1100,
+              320
+            ],
+            "d_px": 6.4,
+            "pct": 0.85,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1130,
+              292
+            ],
+            "d_px": 11.31,
+            "pct": 1.5,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1333,
+              293
+            ],
+            "d_px": 9.9,
+            "pct": 1.32,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1360,
+              350
+            ],
+            "d_px": 2,
+            "pct": 0.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1386,
+              418
+            ],
+            "d_px": 4,
+            "pct": 0.53,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1178,
+              509
+            ],
+            "d_px": 133,
+            "pct": 17.69,
+            "kind": "interior feature",
+            "reason": "inner-east rear chhatri is inside central drum silhouette"
+          },
+          {
+            "px": [
+              1547,
+              480
+            ],
+            "d_px": 2,
+            "pct": 0.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1645,
+              510
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1680,
+              609
+            ],
+            "d_px": 4,
+            "pct": 0.53,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1684,
+              699
+            ],
+            "d_px": 3,
+            "pct": 0.4,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": [
+          {
+            "point": "M",
+            "observed": [
+              1227,
+              99
+            ],
+            "projected": [
+              1216.06,
+              61.73
+            ],
+            "pct": 5.17,
+            "withinHalfPct": false
+          },
+          {
+            "point": "E",
+            "observed": [
+              879,
+              373
+            ],
+            "projected": [
+              877.25,
+              368.05
+            ],
+            "pct": 0.7,
+            "withinHalfPct": false
+          },
+          {
+            "point": "W",
+            "observed": [
+              1485,
+              354
+            ],
+            "projected": [
+              1486.86,
+              356.29
+            ],
+            "pct": 0.39,
+            "withinHalfPct": true
+          }
+        ]
+      },
+      {
+        "name": "Front",
+        "source": "PFront",
+        "heightPx": 751.56,
+        "n": 14,
+        "allSamples": 16,
+        "allMixedRmsPct": 1.86,
+        "allMixedMaxPct": 4.94,
+        "meanPct": 1.33,
+        "rmsPct": 1.96,
+        "maxPct": 4.94,
+        "within1pctCount": 8,
+        "points": [
+          {
+            "px": [
+              257,
+              575
+            ],
+            "d_px": 37.12,
+            "pct": 4.94,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              265,
+              675
+            ],
+            "d_px": 28,
+            "pct": 3.73,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              272,
+              770
+            ],
+            "d_px": 22,
+            "pct": 2.93,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              322,
+              536
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              626,
+              480
+            ],
+            "d_px": 7.07,
+            "pct": 0.94,
+            "kind": "interior feature",
+            "reason": "inner west front chhatri overlaps rear tower"
+          },
+          {
+            "px": [
+              1196,
+              480
+            ],
+            "d_px": 5.39,
+            "pct": 0.72,
+            "kind": "interior feature",
+            "reason": "inner east front chhatri overlaps rear tower"
+          },
+          {
+            "px": [
+              1455,
+              533
+            ],
+            "d_px": 3,
+            "pct": 0.4,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1517,
+              578
+            ],
+            "d_px": 8,
+            "pct": 1.06,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1514,
+              700
+            ],
+            "d_px": 7,
+            "pct": 0.93,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1510,
+              785
+            ],
+            "d_px": 5,
+            "pct": 0.67,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              739,
+              374
+            ],
+            "d_px": 1,
+            "pct": 0.13,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              768,
+              316
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              798,
+              282
+            ],
+            "d_px": 2.83,
+            "pct": 0.38,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              988,
+              280
+            ],
+            "d_px": 10.63,
+            "pct": 1.41,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1025,
+              325
+            ],
+            "d_px": 8.6,
+            "pct": 1.14,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1057,
+              398
+            ],
+            "d_px": 7.28,
+            "pct": 0.97,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": [
+          {
+            "point": "M",
+            "observed": [
+              898,
+              94
+            ],
+            "projected": [
+              902.05,
+              56.65
+            ],
+            "pct": 5,
+            "withinHalfPct": false
+          },
+          {
+            "point": "W",
+            "observed": [
+              500,
+              350
+            ],
+            "projected": [
+              500.48,
+              346.42
+            ],
+            "pct": 0.48,
+            "withinHalfPct": true
+          },
+          {
+            "point": "E",
+            "observed": [
+              1277,
+              355
+            ],
+            "projected": [
+              1275.56,
+              350.57
+            ],
+            "pct": 0.62,
+            "withinHalfPct": false
+          }
+        ]
+      },
+      {
+        "name": "East",
+        "source": "PSE",
+        "heightPx": 228.48,
+        "n": 12,
+        "allSamples": 15,
+        "allMixedRmsPct": 4.77,
+        "allMixedMaxPct": 11.82,
+        "meanPct": 3.51,
+        "rmsPct": 4.69,
+        "maxPct": 11.82,
+        "within1pctCount": 2,
+        "points": [
+          {
+            "px": [
+              554,
+              282
+            ],
+            "d_px": 10,
+            "pct": 4.38,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              555,
+              336
+            ],
+            "d_px": 11.4,
+            "pct": 4.99,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              574,
+              362
+            ],
+            "d_px": 2.83,
+            "pct": 1.24,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              625,
+              278
+            ],
+            "d_px": 13.34,
+            "pct": 5.84,
+            "kind": "interior feature",
+            "reason": "inner east front chhatri in front of central drum"
+          },
+          {
+            "px": [
+              615,
+              260
+            ],
+            "d_px": 3.16,
+            "pct": 1.38,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              625,
+              235
+            ],
+            "d_px": 1,
+            "pct": 0.44,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              643,
+              218
+            ],
+            "d_px": 5.66,
+            "pct": 2.48,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              702,
+              228
+            ],
+            "d_px": 6.32,
+            "pct": 2.77,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              718,
+              250
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              729,
+              249
+            ],
+            "d_px": 11.05,
+            "pct": 4.83,
+            "kind": "interior feature",
+            "reason": "sample intersects near shell/tower overlap"
+          },
+          {
+            "px": [
+              756,
+              290
+            ],
+            "d_px": 10.3,
+            "pct": 4.51,
+            "kind": "interior feature",
+            "reason": "inner rear chhatri is not external perimeter"
+          },
+          {
+            "px": [
+              766,
+              278
+            ],
+            "d_px": 4.12,
+            "pct": 1.8,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              800,
+              327
+            ],
+            "d_px": 12.81,
+            "pct": 5.61,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              803,
+              360
+            ],
+            "d_px": 12,
+            "pct": 5.25,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              786,
+              381
+            ],
+            "d_px": 27,
+            "pct": 11.82,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": [
+          {
+            "point": "M",
+            "observed": [
+              671,
+              159
+            ],
+            "projected": [
+              670.9,
+              142.05
+            ],
+            "pct": 7.42,
+            "withinHalfPct": false
+          },
+          {
+            "point": "E",
+            "observed": [
+              728,
+              224
+            ],
+            "projected": [
+              727.57,
+              229.61
+            ],
+            "pct": 2.46,
+            "withinHalfPct": false
+          }
+        ]
+      },
+      {
+        "name": "West",
+        "source": "PWest",
+        "heightPx": 412.75,
+        "n": 17,
+        "allSamples": 18,
+        "allMixedRmsPct": 4.47,
+        "allMixedMaxPct": 9.73,
+        "meanPct": 3.04,
+        "rmsPct": 3.95,
+        "maxPct": 8,
+        "within1pctCount": 4,
+        "points": [
+          {
+            "px": [
+              75,
+              281
+            ],
+            "d_px": 6.71,
+            "pct": 1.63,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              74,
+              329
+            ],
+            "d_px": 12,
+            "pct": 2.91,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              75,
+              365
+            ],
+            "d_px": 14,
+            "pct": 3.39,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              103,
+              254
+            ],
+            "d_px": 23.26,
+            "pct": 5.64,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              218,
+              223
+            ],
+            "d_px": 40.16,
+            "pct": 9.73,
+            "kind": "interior feature",
+            "reason": "inner east rear chhatri crosses larger shell"
+          },
+          {
+            "px": [
+              177,
+              204
+            ],
+            "d_px": 3,
+            "pct": 0.73,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              186,
+              175
+            ],
+            "d_px": 1,
+            "pct": 0.24,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              210,
+              139
+            ],
+            "d_px": 5,
+            "pct": 1.21,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              248,
+              104
+            ],
+            "d_px": 5.39,
+            "pct": 1.3,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              337,
+              146
+            ],
+            "d_px": 13,
+            "pct": 3.15,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              365,
+              181
+            ],
+            "d_px": 1,
+            "pct": 0.24,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              398,
+              188
+            ],
+            "d_px": 5.39,
+            "pct": 1.3,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              445,
+              236
+            ],
+            "d_px": 2,
+            "pct": 0.48,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              463,
+              244
+            ],
+            "d_px": 13.6,
+            "pct": 3.3,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              527,
+              250
+            ],
+            "d_px": 13.89,
+            "pct": 3.37,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              556,
+              280
+            ],
+            "d_px": 30,
+            "pct": 7.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              558,
+              343
+            ],
+            "d_px": 33,
+            "pct": 8,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              555,
+              376
+            ],
+            "d_px": 31,
+            "pct": 7.51,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": [
+          {
+            "point": "M",
+            "observed": [
+              277,
+              31
+            ],
+            "projected": [
+              281.2,
+              -2.32
+            ],
+            "pct": 8.14,
+            "withinHalfPct": false
+          },
+          {
+            "point": "W",
+            "observed": [
+              398,
+              148
+            ],
+            "projected": [
+              398.78,
+              145.47
+            ],
+            "pct": 0.64,
+            "withinHalfPct": false
+          }
+        ]
+      },
+      {
+        "name": "Top",
+        "source": "S2025",
+        "heightPx": 215.35,
+        "n": 18,
+        "allSamples": 18,
+        "allMixedRmsPct": 3.34,
+        "allMixedMaxPct": 10.72,
+        "meanPct": 1.9,
+        "rmsPct": 3.34,
+        "maxPct": 10.72,
+        "within1pctCount": 10,
+        "points": [
+          {
+            "px": [
+              66,
+              98
+            ],
+            "d_px": 1.41,
+            "pct": 0.66,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              67,
+              121
+            ],
+            "d_px": 4.12,
+            "pct": 1.91,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              82,
+              171
+            ],
+            "d_px": 1,
+            "pct": 0.46,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              88,
+              190
+            ],
+            "d_px": 1,
+            "pct": 0.46,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              106,
+              195
+            ],
+            "d_px": 7.07,
+            "pct": 3.28,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              133,
+              49
+            ],
+            "d_px": 2,
+            "pct": 0.93,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              154,
+              43
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              158,
+              188
+            ],
+            "d_px": 2,
+            "pct": 0.93,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              163,
+              212
+            ],
+            "d_px": 2.24,
+            "pct": 1.04,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              185,
+              215
+            ],
+            "d_px": 4.12,
+            "pct": 1.91,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              262,
+              28
+            ],
+            "d_px": 5,
+            "pct": 2.32,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              288,
+              19
+            ],
+            "d_px": 1,
+            "pct": 0.46,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              293,
+              161
+            ],
+            "d_px": 23.09,
+            "pct": 10.72,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              320,
+              186
+            ],
+            "d_px": 1,
+            "pct": 0.46,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              352,
+              47
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              375,
+              42
+            ],
+            "d_px": 2.24,
+            "pct": 1.04,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              370,
+              115
+            ],
+            "d_px": 16.28,
+            "pct": 7.56,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              391,
+              135
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": []
+      }
+    ],
+    "passes": false
+  },
+  "prior": {
+    "model": {
+      "cameraSet": "prior",
+      "closedPrimitiveMeshes": {
+        "Body_Plinth_Levels_TowerEnvelope": true,
+        "Chhatri_outer-west-rear": true,
+        "Chhatri_outer-west-front": true,
+        "Chhatri_inner-west-rear": true,
+        "Chhatri_inner-west-front": true,
+        "Chhatri_inner-east-rear": true,
+        "Chhatri_inner-east-front": true,
+        "Chhatri_outer-east-rear": true,
+        "Chhatri_outer-east-front": true,
+        "Drum_main": true,
+        "Shell_main": true,
+        "Drum_west": true,
+        "Shell_west": true,
+        "Drum_east": true,
+        "Shell_east": true
+      },
+      "meshes": 15,
+      "shells": 3,
+      "chhatri": 8,
+      "annotationPoints": {
+        "main_chakra": [
+          0.9,
+          2.1,
+          113
+        ],
+        "lightning": [
+          0.9,
+          2.1,
+          118
+        ],
+        "west_chakra": [
+          -60.5,
+          0,
+          67.1
+        ],
+        "east_chakra": [
+          60.5,
+          0,
+          67.7
+        ]
+      },
+      "notReadyForPrint": true,
+      "boundingBox": {
+        "x": [
+          -84.3499984741211,
+          86.8499984741211
+        ],
+        "y": [
+          -46.45000076293945,
+          47.349998474121094
+        ],
+        "z": [
+          0,
+          84.55000305175781
+        ]
+      }
+    },
+    "metric": "distance to nearest sampled alpha boundary / projection of 118m height; top 118m/map pixel scale; visible sample points only; no hidden-contour claim",
+    "views": [
+      {
+        "name": "Rear",
+        "source": "PRear",
+        "heightPx": 733.01,
+        "n": 15,
+        "allSamples": 17,
+        "allMixedRmsPct": 4.62,
+        "allMixedMaxPct": 17.87,
+        "meanPct": 1.01,
+        "rmsPct": 1.33,
+        "maxPct": 2.87,
+        "within1pctCount": 9,
+        "points": [
+          {
+            "px": [
+              635,
+              580
+            ],
+            "d_px": 18.36,
+            "pct": 2.5,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              636,
+              642
+            ],
+            "d_px": 10,
+            "pct": 1.36,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              648,
+              803
+            ],
+            "d_px": 5,
+            "pct": 0.68,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              666,
+              845
+            ],
+            "d_px": 21.02,
+            "pct": 2.87,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              690,
+              549
+            ],
+            "d_px": 5,
+            "pct": 0.68,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              820,
+              594
+            ],
+            "d_px": 30,
+            "pct": 4.09,
+            "kind": "interior feature",
+            "reason": "near outer-east rear chhatri lies in front of larger side shell"
+          },
+          {
+            "px": [
+              1080,
+              350
+            ],
+            "d_px": 1,
+            "pct": 0.14,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1100,
+              320
+            ],
+            "d_px": 1.41,
+            "pct": 0.19,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1130,
+              292
+            ],
+            "d_px": 5.66,
+            "pct": 0.77,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1333,
+              293
+            ],
+            "d_px": 16.97,
+            "pct": 2.32,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1360,
+              350
+            ],
+            "d_px": 7.62,
+            "pct": 1.04,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1386,
+              418
+            ],
+            "d_px": 8.54,
+            "pct": 1.17,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1178,
+              509
+            ],
+            "d_px": 131,
+            "pct": 17.87,
+            "kind": "interior feature",
+            "reason": "inner-east rear chhatri is inside central drum silhouette"
+          },
+          {
+            "px": [
+              1547,
+              480
+            ],
+            "d_px": 1,
+            "pct": 0.14,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1645,
+              510
+            ],
+            "d_px": 2,
+            "pct": 0.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1680,
+              609
+            ],
+            "d_px": 1,
+            "pct": 0.14,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1684,
+              699
+            ],
+            "d_px": 6,
+            "pct": 0.82,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": [
+          {
+            "point": "M",
+            "observed": [
+              1227,
+              99
+            ],
+            "projected": [
+              1214.66,
+              76.1
+            ],
+            "pct": 3.55,
+            "withinHalfPct": false
+          },
+          {
+            "point": "E",
+            "observed": [
+              879,
+              373
+            ],
+            "projected": [
+              879.18,
+              373.29
+            ],
+            "pct": 0.05,
+            "withinHalfPct": true
+          },
+          {
+            "point": "W",
+            "observed": [
+              1485,
+              354
+            ],
+            "projected": [
+              1485.37,
+              361.31
+            ],
+            "pct": 1,
+            "withinHalfPct": false
+          }
+        ]
+      },
+      {
+        "name": "Front",
+        "source": "PFront",
+        "heightPx": 747.61,
+        "n": 14,
+        "allSamples": 16,
+        "allMixedRmsPct": 1.77,
+        "allMixedMaxPct": 4.86,
+        "meanPct": 1.27,
+        "rmsPct": 1.89,
+        "maxPct": 4.86,
+        "within1pctCount": 9,
+        "points": [
+          {
+            "px": [
+              257,
+              575
+            ],
+            "d_px": 36.35,
+            "pct": 4.86,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              265,
+              675
+            ],
+            "d_px": 27,
+            "pct": 3.61,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              272,
+              770
+            ],
+            "d_px": 20,
+            "pct": 2.68,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              322,
+              536
+            ],
+            "d_px": 1.41,
+            "pct": 0.19,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              626,
+              480
+            ],
+            "d_px": 3.61,
+            "pct": 0.48,
+            "kind": "interior feature",
+            "reason": "inner west front chhatri overlaps rear tower"
+          },
+          {
+            "px": [
+              1196,
+              480
+            ],
+            "d_px": 1,
+            "pct": 0.13,
+            "kind": "interior feature",
+            "reason": "inner east front chhatri overlaps rear tower"
+          },
+          {
+            "px": [
+              1455,
+              533
+            ],
+            "d_px": 2,
+            "pct": 0.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1517,
+              578
+            ],
+            "d_px": 11.18,
+            "pct": 1.5,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1514,
+              700
+            ],
+            "d_px": 9,
+            "pct": 1.2,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1510,
+              785
+            ],
+            "d_px": 7,
+            "pct": 0.94,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              739,
+              374
+            ],
+            "d_px": 2,
+            "pct": 0.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              768,
+              316
+            ],
+            "d_px": 2,
+            "pct": 0.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              798,
+              282
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              988,
+              280
+            ],
+            "d_px": 6.32,
+            "pct": 0.85,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1025,
+              325
+            ],
+            "d_px": 5,
+            "pct": 0.67,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              1057,
+              398
+            ],
+            "d_px": 4.12,
+            "pct": 0.55,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": [
+          {
+            "point": "M",
+            "observed": [
+              898,
+              94
+            ],
+            "projected": [
+              901.4,
+              62.73
+            ],
+            "pct": 4.21,
+            "withinHalfPct": false
+          },
+          {
+            "point": "W",
+            "observed": [
+              500,
+              350
+            ],
+            "projected": [
+              502.09,
+              350.18
+            ],
+            "pct": 0.28,
+            "withinHalfPct": true
+          },
+          {
+            "point": "E",
+            "observed": [
+              1277,
+              355
+            ],
+            "projected": [
+              1273.93,
+              355.06
+            ],
+            "pct": 0.41,
+            "withinHalfPct": true
+          }
+        ]
+      },
+      {
+        "name": "East",
+        "source": "PSE",
+        "heightPx": 221.94,
+        "n": 12,
+        "allSamples": 15,
+        "allMixedRmsPct": 8.07,
+        "allMixedMaxPct": 24.59,
+        "meanPct": 4.99,
+        "rmsPct": 8.57,
+        "maxPct": 24.59,
+        "within1pctCount": 3,
+        "points": [
+          {
+            "px": [
+              554,
+              282
+            ],
+            "d_px": 11.05,
+            "pct": 4.98,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              555,
+              336
+            ],
+            "d_px": 8,
+            "pct": 3.6,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              574,
+              362
+            ],
+            "d_px": 9.06,
+            "pct": 4.08,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              625,
+              278
+            ],
+            "d_px": 11.18,
+            "pct": 5.04,
+            "kind": "interior feature",
+            "reason": "inner east front chhatri in front of central drum"
+          },
+          {
+            "px": [
+              615,
+              260
+            ],
+            "d_px": 1,
+            "pct": 0.45,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              625,
+              235
+            ],
+            "d_px": 1,
+            "pct": 0.45,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              643,
+              218
+            ],
+            "d_px": 5,
+            "pct": 2.25,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              702,
+              228
+            ],
+            "d_px": 2.83,
+            "pct": 1.27,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              718,
+              250
+            ],
+            "d_px": 2.24,
+            "pct": 1.01,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              729,
+              249
+            ],
+            "d_px": 13,
+            "pct": 5.86,
+            "kind": "interior feature",
+            "reason": "sample intersects near shell/tower overlap"
+          },
+          {
+            "px": [
+              756,
+              290
+            ],
+            "d_px": 13,
+            "pct": 5.86,
+            "kind": "interior feature",
+            "reason": "inner rear chhatri is not external perimeter"
+          },
+          {
+            "px": [
+              766,
+              278
+            ],
+            "d_px": 5.1,
+            "pct": 2.3,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              800,
+              327
+            ],
+            "d_px": 1,
+            "pct": 0.45,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              803,
+              360
+            ],
+            "d_px": 32.14,
+            "pct": 14.48,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              786,
+              381
+            ],
+            "d_px": 54.57,
+            "pct": 24.59,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": [
+          {
+            "point": "M",
+            "observed": [
+              671,
+              159
+            ],
+            "projected": [
+              667.39,
+              154.81
+            ],
+            "pct": 2.49,
+            "withinHalfPct": false
+          },
+          {
+            "point": "E",
+            "observed": [
+              728,
+              224
+            ],
+            "projected": [
+              727.96,
+              225.09
+            ],
+            "pct": 0.49,
+            "withinHalfPct": true
+          }
+        ]
+      },
+      {
+        "name": "West",
+        "source": "PWest",
+        "heightPx": 363.3,
+        "n": 17,
+        "allSamples": 18,
+        "allMixedRmsPct": 5.93,
+        "allMixedMaxPct": 12.39,
+        "meanPct": 4.56,
+        "rmsPct": 5.88,
+        "maxPct": 12.39,
+        "within1pctCount": 1,
+        "points": [
+          {
+            "px": [
+              75,
+              281
+            ],
+            "d_px": 16,
+            "pct": 4.4,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              74,
+              329
+            ],
+            "d_px": 15,
+            "pct": 4.13,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              75,
+              365
+            ],
+            "d_px": 14,
+            "pct": 3.85,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              103,
+              254
+            ],
+            "d_px": 1,
+            "pct": 0.28,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              218,
+              223
+            ],
+            "d_px": 24.41,
+            "pct": 6.72,
+            "kind": "interior feature",
+            "reason": "inner east rear chhatri crosses larger shell"
+          },
+          {
+            "px": [
+              177,
+              204
+            ],
+            "d_px": 7.62,
+            "pct": 2.1,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              186,
+              175
+            ],
+            "d_px": 17.26,
+            "pct": 4.75,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              210,
+              139
+            ],
+            "d_px": 10.3,
+            "pct": 2.83,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              248,
+              104
+            ],
+            "d_px": 8.54,
+            "pct": 2.35,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              337,
+              146
+            ],
+            "d_px": 7.07,
+            "pct": 1.95,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              365,
+              181
+            ],
+            "d_px": 4,
+            "pct": 1.1,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              398,
+              188
+            ],
+            "d_px": 4,
+            "pct": 1.1,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              445,
+              236
+            ],
+            "d_px": 10.82,
+            "pct": 2.98,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              463,
+              244
+            ],
+            "d_px": 18.36,
+            "pct": 5.05,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              527,
+              250
+            ],
+            "d_px": 16.16,
+            "pct": 4.45,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              556,
+              280
+            ],
+            "d_px": 43.57,
+            "pct": 11.99,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              558,
+              343
+            ],
+            "d_px": 45,
+            "pct": 12.39,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              555,
+              376
+            ],
+            "d_px": 42.76,
+            "pct": 11.77,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": [
+          {
+            "point": "M",
+            "observed": [
+              277,
+              31
+            ],
+            "projected": [
+              282.63,
+              21
+            ],
+            "pct": 3.16,
+            "withinHalfPct": false
+          },
+          {
+            "point": "W",
+            "observed": [
+              398,
+              148
+            ],
+            "projected": [
+              397.99,
+              149.59
+            ],
+            "pct": 0.44,
+            "withinHalfPct": true
+          }
+        ]
+      },
+      {
+        "name": "Top",
+        "source": "S2025",
+        "heightPx": 215.35,
+        "n": 18,
+        "allSamples": 18,
+        "allMixedRmsPct": 3.34,
+        "allMixedMaxPct": 10.72,
+        "meanPct": 1.9,
+        "rmsPct": 3.34,
+        "maxPct": 10.72,
+        "within1pctCount": 10,
+        "points": [
+          {
+            "px": [
+              66,
+              98
+            ],
+            "d_px": 1.41,
+            "pct": 0.66,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              67,
+              121
+            ],
+            "d_px": 4.12,
+            "pct": 1.91,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              82,
+              171
+            ],
+            "d_px": 1,
+            "pct": 0.46,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              88,
+              190
+            ],
+            "d_px": 1,
+            "pct": 0.46,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              106,
+              195
+            ],
+            "d_px": 7.07,
+            "pct": 3.28,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              133,
+              49
+            ],
+            "d_px": 2,
+            "pct": 0.93,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              154,
+              43
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              158,
+              188
+            ],
+            "d_px": 2,
+            "pct": 0.93,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              163,
+              212
+            ],
+            "d_px": 2.24,
+            "pct": 1.04,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              185,
+              215
+            ],
+            "d_px": 4.12,
+            "pct": 1.91,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              262,
+              28
+            ],
+            "d_px": 5,
+            "pct": 2.32,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              288,
+              19
+            ],
+            "d_px": 1,
+            "pct": 0.46,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              293,
+              161
+            ],
+            "d_px": 23.09,
+            "pct": 10.72,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              320,
+              186
+            ],
+            "d_px": 1,
+            "pct": 0.46,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              352,
+              47
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              375,
+              42
+            ],
+            "d_px": 2.24,
+            "pct": 1.04,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              370,
+              115
+            ],
+            "d_px": 16.28,
+            "pct": 7.56,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          },
+          {
+            "px": [
+              391,
+              135
+            ],
+            "d_px": 0,
+            "pct": 0,
+            "kind": "visible approximate perimeter",
+            "reason": null
+          }
+        ],
+        "tips": []
+      }
+    ],
+    "passes": false
+  },
+  "notes": "Одинаковый грубый объём и 76 явно классифицированных наружных точек; 8 внутренних контрольных признаков сохранены, исключены из метрики внешнего контура. Верх — орто-проекция крыши, не строгий надир. Цель не пройдена, не готово к детализации, публикации, печати."
+}
