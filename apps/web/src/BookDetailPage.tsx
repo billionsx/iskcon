@@ -1552,8 +1552,26 @@ function useReadProgress(o: {
 }
 
 /* ───────── Глава ───────── */
+// Временный сбой не выдаётся за отсутствие текста. Только веб-библиотека.
+function LibraryLoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return <div style={{ textAlign: "center", padding: "40px 0" }}>
+    <p role="alert" style={{ fontSize: "var(--text-subhead)", color: INK2 }}>{message}</p>
+    <button type="button" onClick={onRetry} style={{ minHeight: 44, minWidth: 44, marginTop: 8, padding: "0 18px", borderRadius: 22, border: "1px solid var(--rd-line)", background: FILL, color: INK, cursor: "pointer", fontSize: "var(--text-subhead)" }}>{tx("Повторить загрузку")}</button>
+  </div>;
+}
+function retryReaderFocus(el: HTMLElement | null) {
+  const h = el?.querySelector<HTMLElement>("h1,h2") ?? el;
+  if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+}
+const validBlocks = (b: unknown): boolean => Array.isArray(b) && b.every(x => Array.isArray(x) && typeof x[0] === "string" && typeof x[1] === "string");
+const validRows = (r: unknown): boolean => Array.isArray(r) && r.every(x => x && typeof x.ref === "string" && (x.translation == null || typeof x.translation === "string"));
+
+
 /* ───────── Глава ───────── */
 function ChapterPage({ activeLayer = true, chapterBar, darkLibrary = false, Heading = "h1", splitReader = false, chapter, chapters, hierOrder, hierWeights, divisionInfo, bookTitle, work = "bg", hierarchical = false, onOpenVerse, onBack, onMenuAction, onQr, flash, scrollToVerse, onConsumeScroll, prevChapter, nextChapter, onOpenChapter, onToContents }: { activeLayer?: boolean; chapterBar?: HTMLDivElement; darkLibrary?: boolean; Heading?: "h1" | "h2"; splitReader?: boolean; chapter: ChapterRow; chapters?: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; divisionInfo?: { num: string; title: string; slug: string } | null; bookTitle: string; work?: string; hierarchical?: boolean; onOpenVerse: (ref: string) => void; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; scrollToVerse?: string | null; onConsumeScroll?: () => void; prevChapter?: ChapterRow | null; nextChapter?: ChapterRow | null; onOpenChapter?: (ch: ChapterRow) => void; onToContents?: (chId: string) => void }) {
+  const [loadError, setLoadError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const usedRetry = useRef(0);
   const [verses, setVerses] = useState<ChapterVerse[] | null>(null);
   const [intro, setIntro] = useState<Block[] | null>(null);
   const [flashVref, setFlashVref] = useState<string | null>(null);
@@ -1643,18 +1661,19 @@ function ChapterPage({ activeLayer = true, chapterBar, darkLibrary = false, Head
   useEffect(() => {
     let live = true;
     loadedIdentity.current = null;
-    setVerses(null);
+    setVerses(null); if (LIB) { setLoadError(false); setIntro(null); }
     if (scrollElRef.current) scrollElRef.current.scrollTop = 0;
     if (!LIB) recordRead({ work, ref: chRef, label: chLabel, href: favHref, kind: "chapter" });
     const readUrl = hierarchical
       ? api(`/books/${work}/division/${chapter.id}/read`)
       : api(`/books/${work}/chapters/${chapter.number}/read`);
-    readingFetch(readUrl)
-      .then((r) => r.json())
-      .then((d) => { if (live) { const rows = LIB ? (Array.isArray(d.verses) ? d.verses : []) : (d.verses ?? []); loadedIdentity.current = rows.length ? chRef : null; setVerses(rows); setIntro(d.intro ?? null); } })
-      .catch(() => { if (live) setVerses([]); });
+    const reload = LIB && retry !== usedRetry.current; usedRetry.current = retry;
+    readingFetch(readUrl, reload ? { cache: "reload" } : undefined)
+      .then((r) => { if (LIB && !r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((d) => { if (live) { if (LIB && (!validRows(d?.verses) || d.intro != null && !validBlocks(d.intro))) throw new Error("Invalid chapter"); const rows = d.verses ?? []; loadedIdentity.current = rows.length ? chRef : null; setVerses(rows); setIntro(d.intro ?? null); } })
+      .catch(() => { if (live) { if (LIB) setLoadError(true); else setVerses([]); } });
     return () => { live = false; };
-  }, [chapter.id, chapter.number, work, hierarchical]);
+  }, [chapter.id, chapter.number, work, hierarchical, retry]);
 
   // Открытие (точка возобновления + регистрация главы) — отдельно, чтобы переустановиться,
   // когда подгрузится оглавление (prog обновится), не перезапуская загрузку стихов.
@@ -1831,7 +1850,8 @@ function ChapterPage({ activeLayer = true, chapterBar, darkLibrary = false, Head
           </div>
           <Ornament />
 
-          {!verses && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("Загрузка главы…")}</div>}
+          {LIB && loadError && <LibraryLoadError message={tx("Не удалось загрузить главу.")} onRetry={() => { retryReaderFocus(scrollElRef.current); setLoadError(false); setRetry(x => x + 1); }} />}
+          {!verses && !loadError && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("Загрузка главы…")}</div>}
           {verses && verses.length === 0 && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("В этой главе пока нет стихов.")}</div>}
 
           {intro && <div className="rd-intro"><Blocks list={intro} /></div>}
@@ -2281,6 +2301,9 @@ function ProseBlock({ text, fontSize, lineHeight, color, top }: { text: string; 
   );
 }
 function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", splitReader = false, chapter, chapters, bookTitle, work = "brs", onBack, onMenuAction, onQr, flash, onOpenChapter, onToContents }: { activeLayer?: boolean; chapterBar?: HTMLDivElement; Heading?: "h1" | "h2"; splitReader?: boolean; chapter: ChapterRow; chapters: ChapterRow[] | null; bookTitle: string; work?: string; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; onOpenChapter: (ch: ChapterRow) => void; onToContents: (chId: string) => void }) {
+  const [loadError, setLoadError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const usedRetry = useRef(0);
   const [paras, setParas] = useState<ProsePara[] | null>(null);
   const [blocks, setBlocks] = useState<Block[] | null>(null);
   const [collapsed, setCollapsed] = useState(false);
@@ -2306,21 +2329,23 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
   useEffect(() => {
     let live = true;
     proseLoadedIdentity.current = null;
-    setParas(null);
+    setParas(null); if (LIB) setLoadError(false);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
     if (!LIB) recordRead({ work, ref: chapter.id, label: prLabel, href: prHref, kind: "prose" });
     setBlocks(null);
-    readingFetch(api(LIB ? `/books/${work}/division/${chapter.id}/read` : `/books/${work}/chapters/${encodeURIComponent(chapter.number)}/read`))
-      .then((r) => r.json())
+    const reload = LIB && retry !== usedRetry.current; usedRetry.current = retry;
+    readingFetch(api(LIB ? `/books/${work}/division/${chapter.id}/read` : `/books/${work}/chapters/${encodeURIComponent(chapter.number)}/read`), reload ? { cache: "reload" } : undefined)
+      .then((r) => { if (LIB && !r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d) => {
         if (!live) return;
+        if (LIB && !(d?.blocks != null ? validBlocks(d.blocks) : validRows(d?.verses))) throw new Error("Invalid prose");
         proseLoadedIdentity.current = (Array.isArray(d.blocks) && d.blocks.length > 0) || (Array.isArray(d.verses) && d.verses.length > 0) ? chapter.id : null;
-        if (d.blocks) { setBlocks(d.blocks); setParas([{ ref: chapter.id, translation: null }]); return; }
+        if (d.blocks) { setBlocks(d.blocks); setParas(LIB && !d.blocks.length ? [] : [{ ref: chapter.id, translation: null }]); return; }
         setParas((d.verses ?? []).map((v: ProsePara) => ({ ref: v.ref, translation: v.translation })));
       })
-      .catch(() => { if (live) setParas([]); });
+      .catch(() => { if (live) { if (LIB) setLoadError(true); else setParas([]); } });
     return () => { live = false; };
-  }, [chapter.id, chapter.number, work]);
+  }, [chapter.id, chapter.number, work, retry]);
 
   useEffect(() => {
     if (LIB && !activeLayer) return;
@@ -2431,7 +2456,8 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
           </div>
           <Ornament />
 
-          {!paras && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("Загрузка главы…")}</div>}
+          {LIB && loadError && <LibraryLoadError message={tx("Не удалось загрузить главу.")} onRetry={() => { retryReaderFocus(scrollRef.current); setLoadError(false); setRetry(x => x + 1); }} />}
+          {!paras && !loadError && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("Загрузка главы…")}</div>}
           {paras && paras.length === 0 && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("Текст этого раздела готовится.")}</div>}
 
           {paras && paras.length > 0 && (
@@ -2479,6 +2505,8 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
 
 function VerseReader({ navigationPending = false, verseBar, semanticHeading = false, splitReader = false, navigationFocus, onConsumeNavigationFocus, refStr, bookTitle, work = "bg", chapters, hierOrder, hierWeights, hierDivByCh, onNavigate, onClose, onToChapter, flash, onMenuAction, onQr }: { navigationPending?: boolean; verseBar?: HTMLDivElement; semanticHeading?: boolean; splitReader?: boolean; navigationFocus?: number | null; onConsumeNavigationFocus?: () => void; refStr: string; bookTitle: string; work?: string; chapters: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; hierDivByCh?: Record<string, { num: string; title: string; slug: string }> | null; onNavigate: (ref: string) => void; onClose: () => void; onToChapter: () => void; flash: (m: string) => void; onMenuAction: (label: string) => void; onQr: (url: string, data: QrData) => void }) {
   const [data, setData] = useState<VerseDetail | null>(null);
+  const [retry, setRetry] = useState(0);
+  const usedRetry = useRef(0);
   const [error, setError] = useState(false);
   const [vMenu, setVMenu] = useState(false);
   const vMoreRef = useRef<HTMLSpanElement>(null);
@@ -2513,10 +2541,12 @@ function VerseReader({ navigationPending = false, verseBar, semanticHeading = fa
   useEffect(() => {
     let live = true;
     setData(null); setError(false);
-    readingFetch(api(`/books/${work}/verses/${encodeURIComponent(refStr)}`))
+    const reload = LIB && retry !== usedRetry.current; usedRetry.current = retry;
+    readingFetch(api(`/books/${work}/verses/${encodeURIComponent(refStr)}`), reload ? { cache: "reload" } : undefined)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d) => {
         if (!live) return;
+        if (LIB && (d?.ref !== refStr || typeof d.label !== "string" || typeof d.division !== "string" || !d.division.startsWith(work + ".") || !Array.isArray(d.tokens))) throw new Error("Invalid verse");
         setData(d as VerseDetail);
         const ck = { divisionId: d.division ?? null, number: d.division_number ?? chaptersRef.current?.find((c) => c.id === (d.division ?? ""))?.number ?? null };
         const href = versePath(work, ck, d.ref || refStr) ?? chapterPath(work, ck, d.ref || refStr);
@@ -2541,7 +2571,7 @@ function VerseReader({ navigationPending = false, verseBar, semanticHeading = fa
       })
       .catch(() => { if (live) setError(true); });
     return () => { live = false; };
-  }, [refStr]);
+  }, [refStr, retry]);
 
   // Прогресс по стиху: глубину скролла НЕ учитываем (это один стих, а не вся глава) —
   // после порога времени засчитываем вклад «один стих из N» в дочитанность главы.
@@ -2697,7 +2727,8 @@ function VerseReader({ navigationPending = false, verseBar, semanticHeading = fa
         <div ref={verseContentRef} style={{ margin: "0 auto", padding: "22px 20px calc(40px + env(safe-area-inset-bottom) + var(--player-extra))" }}>
           {verseBar && source}
           {!data && !error && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("Загрузка стиха…")}</div>}
-          {error && (
+          {error && LIB && <LibraryLoadError message={tx("Не удалось загрузить стих.")} onRetry={() => { retryReaderFocus(verseBar ?? verseContentRef.current); setError(false); setRetry(x => x + 1); }} />}
+          {error && !LIB && (
             <div style={{ textAlign: "center", padding: "40px 0" }}>
               <p style={{ fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Не удалось загрузить стих.")}</p>
               <button onClick={onClose} style={{ marginTop: 8, height: 40, padding: "0 18px", borderRadius: 12, border: "none", background: FILL, color: INK, cursor: "pointer", fontSize: "var(--text-subhead)" }}>{tx("К содержанию")}</button>

@@ -9,15 +9,17 @@ export function clearReadingCache(): void { scope = ""; cache = new Map(); }
 export function discardReadingUrl(url: string): void { cache.delete(url); }
 
 export function readingFetch(url: string, init?: RequestInit): Promise<Response> {
-  if (!prefix.test(url) || init && Object.keys(init).some(k => k !== "signal")) return fetch(url, init);
+  const reload = init?.cache === "reload";
+  if (!prefix.test(url) || init && Object.keys(init).some(k => k !== "signal" && !(reload && k === "cache"))) return fetch(url, init);
   const signal = init?.signal;
   if (signal?.aborted) return Promise.reject(signal.reason);
   const current = url.split("/").slice(0, 7).join("/");
   if (scope !== current) { scope = current; cache = new Map(); }
   const own = cache;
+  if (reload) own.delete(url);
   let promise = own.get(url);
   if (!promise) {
-    promise = Promise.resolve().then(() => fetch(url)).then(async res => {
+    promise = Promise.resolve().then(() => fetch(url, reload ? { cache: "reload" } : undefined)).then(async res => {
       const text = await res.text(), saved = { text, status: res.status, statusText: res.statusText, headers: new Headers(res.headers) };
       if (res.ok) JSON.parse(text);  // ошибочный JSON не закрепляем в кеше
       else if (own.get(url) === promise) own.delete(url);
