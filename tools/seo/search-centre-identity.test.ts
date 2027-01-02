@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {uniqueCentreHits} from "../../apps/web/src/searchCentreIdentity";
+const row=(id:string,href:string)=>({id,href,title:"Example Centre",city:"Exampleton"});
+const rows=[row("d1:1","/center/alpha"),row("d1:2","/iskcon/centers/alpha"),row("d1:3","/center/beta"),row("dir:a","/place/a"),row("dir:b","/place/b"),row("dir:a","/place/a")];
+assert.deepEqual(uniqueCentreHits(rows).map(x=>x.id),["d1:1","d1:3","dir:a","dir:b"]);
+assert.equal(uniqueCentreHits([row("a","/place/a"),row("b","/place/a")]).length,1);
+assert.equal(uniqueCentreHits([row("a","/place/a"),row("a","/place/b")]).length,1);
+assert.equal(uniqueCentreHits([row("a","/center/x?q=1"),row("b","/iskcon/centers/x?q=2")]).length,2);
+assert.equal(uniqueCentreHits([row("a","/center/x#1"),row("b","/iskcon/centers/x#2")]).length,2);
+assert.equal(uniqueCentreHits([row("a","/place/a"),row("b","/center/a")]).length,2);
+assert.equal(uniqueCentreHits([row("a","/iskcon/centers/x"),row("b","/ru/iskcon/centers/x")]).length,2);
+console.log("centre identity: 7/7 PASS");
