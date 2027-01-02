@@ -812,6 +812,36 @@
         "88d7a44e705186846f89143ab8af29af3c78d524d9e68245c0301311bee94415",
         "06e01821da742fee3a65774aaef9b12daecf999970a31c266ac31c2f277c7b02"
       ]
+    },
+    "RCP20": {
+      "type": "drawing",
+      "date": "2020-10-16",
+      "url": "https://cdn.tovp.org/wp-content/uploads/2020/11/2020-10-16-RCP-Report.pdf#page=3",
+      "locator": "PDF лист 3 / печатная PAGE 1, Architectural Plan – Main Wing and Narsimhadev Wing; открытая графика без читаемой размерной шкалы, потолочный план, не исполнительный фасад"
+    },
+    "ARCH2": {
+      "type": "reference",
+      "date": "2027-01-02",
+      "url": "https://github.com/billionsx/iskcon/blob/main/docs/tovp-model/from-architects.md",
+      "locator": "Второй свод размеров, П9; расчёт по RCP лист 3: ±4% для плана, ±8% для портика и площадки; запад зеркально; допуск не геодезический"
+    },
+    "PF2020": {
+      "type": "reference",
+      "date": "2020-03-11",
+      "url": "https://cdn.tovp.org/wp-content/uploads/2020/03/2020-03-11-Pujari-Floor-Opening.pdf",
+      "locator": "Pujari Floor Opening, пол храма 12 м над землёй по ARCH2; источник PDF недоступен для прямой сверки на момент проверки"
+    },
+    "FAQ2": {
+      "type": "reference",
+      "date": null,
+      "url": "https://tovp.org/faq/",
+      "locator": "Вопрос What kind of Kalashas…; установленный центральный калаш около 15 м; дата страницы не установлена"
+    },
+    "SC17": {
+      "type": "reference",
+      "date": "2017-02-11",
+      "url": "https://tovp.org/construction/small-chakras-completed/",
+      "locator": "Абзац 1: малые изготовлены 3,25 м; главный 6,30 м запланирован"
     }
   },
   "dimensions": [
@@ -5349,6 +5379,238 @@
         "uncertainty_basis": "Неизвестная камера, отделка против оболочки, разные даты, разброс решения, позиционная ошибка плана. Консервативно; не исполнительный обмер."
       },
       "note": "Силуэтный прокси; не литературное определение параболы."
+    },
+    {
+      "id": "rcp.mainRingDiameter",
+      "part": "Храм · оси по RCP",
+      "measure": "Кольцо главного потолка (графическая оценка)",
+      "m": 57.4,
+      "state": "design",
+      "uncertainty_m": 2.296,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Не наружная оболочка."
+    },
+    {
+      "id": "rcp.sideRingDiameter",
+      "part": "Храм · оси по RCP",
+      "measure": "Кольцо восточного потолка (графическая оценка)",
+      "m": 24.9,
+      "state": "design",
+      "uncertainty_m": 0.996,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Не наружная оболочка; 24,9 меньше конструктивных 27,8."
+    },
+    {
+      "id": "rcp.centerToWing",
+      "part": "Храм · оси по RCP",
+      "measure": "Между центром главного зала и восточного крыла",
+      "m": 58.4,
+      "state": "design",
+      "uncertainty_m": 2.336,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Запад — зеркальное предположение; сравнить 56 в своде и 121±13 между двумя крышами."
+    },
+    {
+      "id": "rcp.innerTowerOffset",
+      "part": "Храм · оси по RCP",
+      "measure": "Чхатри главного здания от центра по X/Y",
+      "m": 35,
+      "state": "design",
+      "uncertainty_m": 1.4,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Диагональные оси."
+    },
+    {
+      "id": "rcp.innerTowerWall",
+      "part": "Храм · оси по RCP",
+      "measure": "Сторона стены главной чхатри",
+      "m": 12.8,
+      "state": "design",
+      "uncertainty_m": 0.512,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Ширина кровли не тождественна стене."
+    },
+    {
+      "id": "rcp.wingTowerOffset",
+      "part": "Храм · оси по RCP",
+      "measure": "Чхатри крыла от центра крыла по X/Y",
+      "m": 19.3,
+      "state": "design",
+      "uncertainty_m": 0.772,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Наружные углы; запад зеркально."
+    },
+    {
+      "id": "rcp.wingTowerWall",
+      "part": "Храм · оси по RCP",
+      "measure": "Сторона стены чхатри крыла",
+      "m": 10.4,
+      "state": "design",
+      "uncertainty_m": 0.416,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Ширина кровли отдельно."
+    },
+    {
+      "id": "rcp.overallTowerWidth",
+      "part": "Храм · оси по RCP",
+      "measure": "Ширина по крайней чхатри",
+      "m": 165,
+      "state": "design",
+      "uncertainty_m": 6.6,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Независимый графический контроль; расчёт осей + стен даёт 165,8."
+    },
+    {
+      "id": "rcp.wingWallWidth",
+      "part": "Храм · оси по RCP",
+      "measure": "Ширина крыла по стенам",
+      "m": 38.7,
+      "state": "design",
+      "uncertainty_m": 1.548,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Эскизное квадратное пятно вокруг центра для общего объёма; точный продольный след не задан."
+    },
+    {
+      "id": "rcp.frontPorticoProjection",
+      "part": "Храм · оси по RCP",
+      "measure": "Вылет портика южнее чхатри",
+      "m": 9,
+      "state": "design",
+      "uncertainty_m": 0.72,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Набросок плана; высота и ширина портика не установлены, в грубом теле только plan guide."
+    },
+    {
+      "id": "rcp.stairPlatformWidth",
+      "part": "Храм · оси по RCP",
+      "measure": "Ширина площадки лестницы",
+      "m": 55,
+      "state": "design",
+      "uncertainty_m": 4.4,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Границы и отметки не подтверждены. Только проекционный guide."
+    },
+    {
+      "id": "rcp.stairPlatformDepth",
+      "part": "Храм · оси по RCP",
+      "measure": "Глубина площадки лестницы",
+      "m": 38,
+      "state": "design",
+      "uncertainty_m": 3.04,
+      "sources": [
+        "RCP20",
+        "ARCH2"
+      ],
+      "note": "Границы и отметки не подтверждены. Только проекционный guide."
+    },
+    {
+      "id": "rcp.templeFloorAboveGround",
+      "part": "Ярусы",
+      "measure": "Пол храма над землёй",
+      "m": 12,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "PF2020",
+        "ARCH2"
+      ],
+      "note": "Свод сообщает 12 м; PDF для прямой сверки недоступен. Не исполнительный обмер."
+    },
+    {
+      "id": "rcp.groundELHypothesis",
+      "part": "Ярусы",
+      "measure": "EL земли если 12м относятся к EL10,55",
+      "m": -1.45,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "PF2020",
+        "ARCH2",
+        "G46"
+      ],
+      "note": "Условная разность 10,55−12, не установленный датум. Вариант общего объёма с этой гипотезой явно обозначен."
+    },
+    {
+      "id": "rcp.kalashFAQ",
+      "part": "Главная калаша",
+      "measure": "Высота установленного центрального калаша",
+      "m": 15,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "FAQ2"
+      ],
+      "note": "Около 15; границы калаша в FAQ не размерены."
+    },
+    {
+      "id": "rcp.chakraSmall2017",
+      "part": "Чакры",
+      "measure": "Диаметр двух изготовленных чакр 2017",
+      "m": 3.25,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "SC17"
+      ],
+      "note": "Не конфликтующие более поздние 3,5 автоматически."
+    },
+    {
+      "id": "rcp.chakraMain2017",
+      "part": "Чакры",
+      "measure": "Плановый диаметр центральной чакры 2017",
+      "m": 6.3,
+      "state": "design",
+      "uncertainty_m": null,
+      "sources": [
+        "SC17"
+      ],
+      "note": "План до изготовления; 7 м позднейший источник сохраняется."
+    },
+    {
+      "id": "rcp.mainChakraHeightHypothesis",
+      "part": "Чакры",
+      "measure": "Высота верха диска по трактовке 84+23",
+      "m": 107,
+      "state": "reference",
+      "uncertainty_m": null,
+      "sources": [
+        "ARCH2",
+        "KM"
+      ],
+      "note": "Гипотеза A; не замена официальным отметкам, основание и границы не доказаны."
     }
   ],
   "roughVolumeAuthorized": true,
@@ -5356,8 +5618,10 @@
     "mainShellProfilePower": 1.71045,
     "sideShellProfilePower": 1.62635,
     "profile": "Схематическая усечённая кривая по трём силуэтам; p безразмерный, верхние диаметры отдельными фотооценками. Не точный профиль.",
-    "center": "Для грубого объёма медиана покадровой подгонки mainShell.fitCenterX/Y; спутниковое смещение отличается из-за параллакса.",
-    "body": "Габарит прямоугольных прокси по проекциям крыши восьми чхатри, не исполнительный след корпуса. EL0 условна. Ярусы по опубликованным EL; плоский цоколь-прокси до EL храмового зала, точный цоколь/ступени неизвестны.",
-    "finish": "нет; навершия только координаты"
+    "center": "RCP: центр главного зала (0,0), в отличие от прежнего фотоцентр 0,9/2,1; 121±13 фото расстояние остаётся исторической оценкой.",
+    "body": "Объём стен центрального квадратного прокси и крыльев; отдельные стены и крыши башен, один внешний union. Портик/лестничная площадка только plan guides, поскольку нет высоты/ширины портика и отметок ступеней. EL земли условно -1,45 в варианте 12m, основной сравнительный реестр сохраняет официальный EL.",
+    "finish": "нет; навершия только условные координаты из официальных высот и отдельная гипотеза 107",
+    "plan": "RCP-v2: центр главного купола принят (0,0), боковые ±58,4; главные чхатри (±35,±35), крайние чхатри (±77,7,±19,3), стены 12,8/10,4. Запад зеркально. Размеры потолочных колец не подменяют конструктивные оболочки.",
+    "approval": "https://github.com/billionsx/iskcon/issues/26#issuecomment-8303331166"
   }
 }
