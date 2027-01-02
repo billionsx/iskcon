@@ -80,9 +80,13 @@
     const visible=filtered.slice(0,shown),sig=JSON.stringify(visible);
     if(sig!==renderSig){
       // Keep mounted cards when later pages append; do not steal focus from a person browsing.
+      const active=document.activeElement,focused=active?.matches("a[data-centre]")&&list.contains(active),before=focused?active.getBoundingClientRect():null;
       const prior=new Map([...list.children].map(el=>[el.querySelector("[data-centre]")?.dataset.centre,el]));
       visible.forEach((row,index)=>{let card=prior.get(row.slug);const data=JSON.stringify(row);if(!card||cardData.get(card)!==data){const t=document.createElement("template");t.innerHTML=V.card(row);const next=t.content.firstElementChild;if(card){const old=card.querySelector("[data-centre]"),fresh=next.querySelector("[data-centre]");old.replaceChildren(...fresh.childNodes);}else card=next;cardData.set(card,data);}if(list.children[index]!==card)list.insertBefore(card,list.children[index]||null);prior.delete(row.slug);});
-      for(const card of prior.values())card.remove();renderSig=sig;}
+      for(const card of prior.values())card.remove();
+      // Moving an already-focused card can blur it in WebKit. Restore only the same still-connected anchor, never an unrelated card or a focus that has left the list.
+      if(focused&&active.isConnected&&document.activeElement!==active){active.focus({preventScroll:true});const after=active.getBoundingClientRect();if(before.bottom>0&&before.top<innerHeight&&(after.top<0||after.bottom>innerHeight))active.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});}
+      renderSig=sig;}
     const pts=filtered.map(V.project),pointSig=JSON.stringify(pts);
     if(pointSig!==mapSig){const g=$("#ce-pins");g.replaceChildren(...pts.filter(Boolean).map(([x,y])=>{const el=document.createElementNS("http://www.w3.org/2000/svg","circle");el.setAttribute("cx",String(x));el.setAttribute("cy",String(y));el.setAttribute("r","4");return el;}));mapSig=pointSig;}
     const n=pts.filter(Boolean).length;$("#ce-map-count").textContent=u("mapped")+": "+n.toLocaleString(config.l)+" · "+u("unmapped")+": "+(filtered.length-n).toLocaleString(config.l);
