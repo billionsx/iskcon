@@ -125,7 +125,8 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 .sp-deck img { position: absolute; inset: 0; height: 100% !important; object-fit: cover; }
 .b-sp-lands .sp-deck figcaption { width: 100%; max-width: calc(980px + 2 * var(--side)); margin: 0 auto; padding: var(--sp-caption) var(--side) var(--sp-6); text-wrap: pretty; }
 .sp-deck figcaption :is(b, span) { display: block; } .sp-deck figcaption b { font-weight: 600; color: var(--ink); }
-@media (min-width: 735px) { .b-sp-lands .sp-deck figcaption { text-align: center; } }
+@media (min-width: 735px) { .b-sp-lands .sp-deck figcaption { text-align: center; } .sp-deck picture { width: min(100%, var(--sharp, 100%)); margin-inline: auto; } }
+@media (max-width: 734px) { .sp-deck picture { width: 100%; max-height: calc(var(--sharp, 9999px) * .62); align-self: end; } }   /* В86: старый снимок не растягивается на весь экран */
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .sp-deck img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
 } }
