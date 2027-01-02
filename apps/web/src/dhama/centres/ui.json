@@ -1,0 +1,235 @@
+{
+  "title": [
+    "ISKCON Centers",
+    "Центры ИСККОН"
+  ],
+  "detail": [
+    "ISKCON Center",
+    "Центр ИСККОН"
+  ],
+  "description": [
+    "Centers of the International Society for Krishna Consciousness, by country and city.",
+    "Центры Международного общества сознания Кришны по странам и городам."
+  ],
+  "source": [
+    "Names and addresses are shown as recorded by the center.",
+    "Имена и адреса приведены в написании центра."
+  ],
+  "search": [
+    "Name, country or city",
+    "Название, страна или город"
+  ],
+  "clear": [
+    "Clear search",
+    "Очистить поиск"
+  ],
+  "country": [
+    "Country",
+    "Страна"
+  ],
+  "city": [
+    "City",
+    "Город"
+  ],
+  "type": [
+    "Type",
+    "Категория"
+  ],
+  "allCountries": [
+    "All countries",
+    "Все страны"
+  ],
+  "allCities": [
+    "All cities",
+    "Все города"
+  ],
+  "allTypes": [
+    "All categories",
+    "Все категории"
+  ],
+  "list": [
+    "Centers",
+    "Центры"
+  ],
+  "loading": [
+    "Loading the directory…",
+    "Загрузка каталога…"
+  ],
+  "loadingPartial": [
+    "The directory is still loading.",
+    "Каталог ещё загружается."
+  ],
+  "error": [
+    "The directory could not be loaded.",
+    "Не удалось загрузить каталог."
+  ],
+  "partialError": [
+    "The next part could not be loaded. The loaded centers remain available.",
+    "Не удалось загрузить следующую часть. Загруженные центры доступны."
+  ],
+  "retry": [
+    "Retry",
+    "Повторить"
+  ],
+  "none": [
+    "No centers found.",
+    "Центры не найдены."
+  ],
+  "partialNone": [
+    "No matches among the centers loaded so far.",
+    "В загруженных центрах совпадений пока нет."
+  ],
+  "loaded": [
+    "Loaded",
+    "Загружено"
+  ],
+  "matches": [
+    "Matching centers",
+    "Найдено центров"
+  ],
+  "more": [
+    "More centers",
+    "Ещё центры"
+  ],
+  "catalogue": [
+    "All centers",
+    "Все центры"
+  ],
+  "unavailable": [
+    "Center not available.",
+    "Центр недоступен."
+  ],
+  "detailError": [
+    "The center could not be loaded.",
+    "Не удалось загрузить центр."
+  ],
+  "about": [
+    "About the center",
+    "О центре"
+  ],
+  "address": [
+    "Address",
+    "Адрес"
+  ],
+  "contacts": [
+    "Contacts",
+    "Контакты"
+  ],
+  "telephone": [
+    "Telephone",
+    "Телефон"
+  ],
+  "email": [
+    "Email",
+    "Email"
+  ],
+  "website": [
+    "Website",
+    "Сайт"
+  ],
+  "schedule": [
+    "Schedule",
+    "Расписание"
+  ],
+  "deities": [
+    "Deities",
+    "Божества"
+  ],
+  "events": [
+    "Events",
+    "События"
+  ],
+  "photos": [
+    "Photographs",
+    "Фотографии"
+  ],
+  "timezone": [
+    "Time zone",
+    "Часовой пояс"
+  ],
+  "temple": [
+    "Temple",
+    "Храм"
+  ],
+  "namahatta": [
+    "Nama-hatta",
+    "Нама-хатта"
+  ],
+  "restaurant": [
+    "Restaurant",
+    "Ресторан"
+  ],
+  "farm": [
+    "Farm",
+    "Ферма"
+  ],
+  "preaching_center": [
+    "Preaching center",
+    "Проповеднический центр"
+  ],
+  "everyday": [
+    "Daily",
+    "Ежедневно"
+  ],
+  "days": [
+    "Sun|Mon|Tue|Wed|Thu|Fri|Sat",
+    "Вс|Пн|Вт|Ср|Чт|Пт|Сб"
+  ],
+  "mangala_arati": [
+    "Maṅgala-ārati",
+    "Мангала-арати"
+  ],
+  "guru_puja": [
+    "Guru-pūjā",
+    "Гуру-пуджа"
+  ],
+  "darshan_arati": [
+    "Darśana-ārati",
+    "Даршан-арати"
+  ],
+  "bhagavatam": [
+    "Śrīmad-Bhāgavatam",
+    "Шримад-Бхагаватам"
+  ],
+  "sandhya_arati": [
+    "Sandhyā-ārati",
+    "Сандхья-арати"
+  ],
+  "kirtan": [
+    "Kīrtana",
+    "Киртан"
+  ],
+  "harinama": [
+    "Harināma",
+    "Харинама"
+  ],
+  "feast": [
+    "Sunday feast",
+    "Воскресный пир"
+  ],
+  "lecture": [
+    "Lecture",
+    "Лекция"
+  ],
+  "map": [
+    "Centers around the world",
+    "Центры по всему миру"
+  ],
+  "mapNote": [
+    "World overview. The list includes centers without coordinates and centers sharing the same location.",
+    "Обзорная карта мира. В списке также есть центры без координат и центры с совпадающими точками."
+  ],
+  "mapped": [
+    "Shown on map",
+    "Показано на карте"
+  ],
+  "unmapped": [
+    "Without coordinates",
+    "Без координат"
+  ],
+  "mapSource": [
+    "Land outlines: Natural Earth 1:110m (public domain).",
+    "Контуры суши: Natural Earth 1:110 млн (общественное достояние)."
+  ]
+}
+

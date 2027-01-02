@@ -1,0 +1,135 @@
+/* Same-origin catalogue and exact detail. No location permission, external tiles or embedded external media. */
+(() => {
+  wireMenu(document.body); wireFoot(document.body);
+  const $ = s => document.querySelector(s), config = JSON.parse($("#ce-config").textContent);
+  const V = makeCentresView(config.l,config.w,config.countries), u = V.label;
+  const status = $("#ce-status"), retry = $("#ce-retry");
+  const deadlineJSON = async url => {
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(),12000);
+    try {
+      const r = await fetch(url,{signal:controller.signal});
+      if (!r.ok) throw Object.assign(new Error("request"),{status:r.status});
+      return await r.json();
+    } finally {clearTimeout(timer);}
+  };
+  if(config.mode==="detail") {
+    const prefix = V.path()+"/", slug = location.pathname.startsWith(prefix)?location.pathname.slice(prefix.length):"";
+    let loading = false;
+    const load = async (event) => {
+      const keyboard=event?.detail===0;
+      if(loading)return; loading=true; retry.hidden=true; status.textContent=u("loading");
+      if(!V.validSlug(slug)){status.textContent=u("unavailable");loading=false;return;}
+      try{
+        const data=await deadlineJSON("/api/centers/"+encodeURIComponent(slug));
+        const row=V.normalise(data?.center);
+        if(!row || row.slug!==slug || data.center.status!=="live")throw new Error("identity");
+        $("#ce-name").textContent=row.name; $("#ce-place").textContent=V.place(row);
+        $("#ce-detail").innerHTML=V.detail(data); document.title=row.name+" · "+u("title");
+        status.textContent=""; if(keyboard&&document.activeElement===document.body)$("#ce-name").focus({preventScroll:true});
+      }catch(e){status.textContent=e.status===404?u("unavailable"):u("detailError");retry.hidden=e.status===404;}
+      finally{loading=false;}
+    };
+    retry.addEventListener("click",load);load();return;
+  }
+  const q=$("#ce-q"), country=$("#ce-country"), city=$("#ce-city"), type=$("#ce-type"), clear=$("#ce-clear"), list=$("#ce-results"), more=$("#ce-more"), counter=$("#ce-count");
+  const restored=history.state?.centreCatalogue, validState=restored&&restored.entry===location.pathname;
+  const string=v=>typeof v==="string"?v:"";
+  const f={q:validState?string(restored.q).slice(0,160):"",country:validState?string(restored.country):"",city:validState?string(restored.city):"",type:validState?string(restored.type):""};
+  let shown=validState&&Number.isSafeInteger(restored.shown)&&restored.shown>=30?restored.shown:30;
+  let rows=[], offset=0, complete=false, loading=false, failed=false, renderSig="", mapSig="", intent=0;
+  let pending=validState&&V.validSlug(restored.slug)?restored:null;
+  const noteIntent=()=>{intent++;pending=null;};
+  document.addEventListener("pointerdown",noteIntent,{capture:true,passive:true});
+  document.addEventListener("keydown",noteIntent,{capture:true});
+  document.addEventListener("wheel",noteIntent,{capture:true,passive:true});
+  const optionText={country:u("allCountries"),city:u("allCities"),type:u("allTypes")};
+  const applyOptions=(el,field,values)=>{
+    const options=V.options(values,field);
+    if(f[field]&&!options.some(x=>x.value===f[field]))options.push({value:f[field],label:f[field]});
+    const sig=JSON.stringify(options);
+    if(el.dataset.options!==sig){
+      const first=new Option(optionText[field],"");
+      el.replaceChildren(first,...options.map(o=>new Option(o.label,o.value)));el.dataset.options=sig;
+    }
+    el.value=f[field];
+  };
+  const save=(row=null,keyboard=false)=>{
+    const r=row?.getBoundingClientRect();
+    try{history.replaceState({...history.state,centreCatalogue:{entry:location.pathname,...f,shown,scroll:window.scrollY,slug:row?.dataset.centre||"",top:r?.top??0,keyboard:!!keyboard}},"");}catch{/* private browsing */}
+  };
+  const restore=()=>{
+    if(!pending)return;
+    const wanted=pending, row=list.querySelector('[data-centre="'+wanted.slug+'"]');
+    if(!row){if(complete)pending=null;return;}
+    pending=null;const before=intent;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(before!==intent||!row.isConnected)return;
+      const top=Number.isFinite(wanted.top)?wanted.top:0;
+      window.scrollTo({top:Math.max(0,window.scrollY+row.getBoundingClientRect().top-top),behavior:"instant"});
+      if(wanted.keyboard)row.focus({preventScroll:true});
+    }));
+  };
+  const render=()=>{
+    if(q.value!==f.q)q.value=f.q;clear.hidden=!f.q;
+    applyOptions(country,"country",rows);
+    applyOptions(city,"city",f.country?rows.filter(r=>r.country===f.country):rows);
+    applyOptions(type,"type",rows);
+    const filtered=rows.filter(r=>V.matches(r,f));
+    const visible=filtered.slice(0,shown),sig=JSON.stringify(visible.map(r=>r.slug));
+    if(sig!==renderSig){
+      // Keep mounted cards when later pages append; do not steal focus from a person browsing.
+      const prior=new Map([...list.children].map(el=>[el.querySelector("[data-centre]")?.dataset.centre,el]));
+      for(const row of visible){let card=prior.get(row.slug);if(!card){const t=document.createElement("template");t.innerHTML=V.card(row);card=t.content.firstElementChild;}const index=visible.indexOf(row);if(list.children[index]!==card)list.insertBefore(card,list.children[index]||null);prior.delete(row.slug);}
+      for(const card of prior.values())card.remove();renderSig=sig;}
+    const pts=filtered.map(V.project),pointSig=JSON.stringify(pts);
+    if(pointSig!==mapSig){const g=$("#ce-pins");g.replaceChildren(...pts.filter(Boolean).map(([x,y])=>{const el=document.createElementNS("http://www.w3.org/2000/svg","circle");el.setAttribute("cx",String(x));el.setAttribute("cy",String(y));el.setAttribute("r","4");return el;}));mapSig=pointSig;}
+    const n=pts.filter(Boolean).length;$("#ce-map-count").textContent=u("mapped")+": "+n.toLocaleString(config.l)+" · "+u("unmapped")+": "+(filtered.length-n).toLocaleString(config.l);
+    counter.textContent=(complete?u("matches"):u("loaded"))+": "+(complete?filtered.length:rows.length).toLocaleString(config.l);
+    status.textContent=failed?(rows.length?u("partialError"):u("error")):loading?(rows.length?u("loadingPartial"):u("loading")):!filtered.length?(complete?u("none"):u("partialNone")):"";
+    retry.hidden=!failed;
+    more.hidden=visible.length>=filtered.length;
+    restore();
+  };
+  const PAGE=100;
+  const load=async()=>{
+    if(loading||complete)return;loading=true;failed=false;render();
+    try{
+      // Exact source values and all facets; server q is name-only and its country parameter
+      // is ISO2. Do not infer missing codes or omit same-city identities.
+      while(!complete){
+        const data=await deadlineJSON("/api/centers?"+new URLSearchParams({limit:String(PAGE),offset:String(offset)}));
+        if(!data||!Array.isArray(data.items)||data.items.length>PAGE||(data.count!=null&&data.count!==data.items.length))throw new Error("format");
+        const page=data.items.map(V.normalise);
+        if(page.some(x=>!x))throw new Error("row");
+        const ids=new Set(rows.map(r=>r.id)),slugs=new Set(rows.map(r=>r.slug));
+        for(const r of page){if(ids.has(r.id)||slugs.has(r.slug))throw new Error("repeat");ids.add(r.id);slugs.add(r.slug);}
+        rows.push(...page);offset+=page.length;complete=page.length<PAGE;render();
+      }
+    }catch{failed=true;}finally{loading=false;render();}
+  };
+  const changed=()=>{shown=30;pending=null;render();save();};
+  $("#ce-search").addEventListener("submit",e=>{e.preventDefault();});
+  q.addEventListener("input",()=>{f.q=q.value;changed();});
+  clear.addEventListener("click",()=>{f.q="";changed();q.focus();});
+  country.addEventListener("change",()=>{f.country=country.value;f.city="";changed();});
+  city.addEventListener("change",()=>{f.city=city.value;changed();});
+  type.addEventListener("change",()=>{f.type=type.value;changed();});
+  more.addEventListener("click",e=>{
+    const prev=shown;shown+=30;render();
+    if(e.detail===0&&more.hidden){const node=list.querySelectorAll("[data-centre]")[prev];if(node){node.focus({preventScroll:true});node.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});}}
+    save();
+  });
+  retry.addEventListener("click",e=>{if(e.detail===0)q.focus();load();});
+  list.addEventListener("click",e=>{
+    const row=e.target.closest?.("[data-centre]");
+    if(row&&list.contains(row)&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){save(row,e.detail===0);}
+  },true);
+  // A native link click saves before the browser leaves; pagehide may be too late on Safari.
+  window.addEventListener("pagehide",()=>{
+    const saved=history.state?.centreCatalogue;
+    if(!saved?.slug&&!pending)save();
+  });
+  render();load();
+})();
+
