@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),ts=require("typescript");
+const root=path.join(__dirname,"../../"),read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const src=read("apps/web/src/library/acharya/works.ts"),map=read("docs/dhama/site-map.md");
+const block=src.slice(src.indexOf("const ACHARYAS"),src.indexOf("const shareOf"));
+const order=src.match(/^  const authors = .*;$/m)[0];
+const get=Function(ts.transpile(block+"\nfunction orderedAuthors(l: Lang){"+order+" return authors;}",{target:ts.ScriptTarget.ES2020})+"\nreturn {ACHARYAS,orderedAuthors};")();
+const slugs=["jagannatha-das-babaji","bhaktivinoda","gaurakishora-das-babaji","bhaktisiddhanta"];
+assert(map.includes(slugs.map(x=>"`/"+x+"`").join(", ")));
+for(const l of ["ru","en"])assert.deepEqual(get.orderedAuthors(l).map(([_,a])=>a.slug),slugs);
+for(const l of ["hi","bn"])assert.deepEqual(get.orderedAuthors(l).map(([id])=>id),Object.keys(get.ACHARYAS));
+assert(src.includes("authors.map(([by, a]) =>"));
+console.log("6/6 parampara order and locale-preservation controls");
