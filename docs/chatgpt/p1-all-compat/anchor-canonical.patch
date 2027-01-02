@@ -1,0 +1,19 @@
+diff --git a/apps/web/src/BookDetailPage.tsx b/apps/web/src/BookDetailPage.tsx
+--- a/apps/web/src/BookDetailPage.tsx
++++ b/apps/web/src/BookDetailPage.tsx
+@@ -3230,7 +3230,14 @@
+     if (!LIB || !goal.current) return false;
+     if (goal.current !== path) return true;
+     goal.current = null;
+-    if (window.location.pathname !== path) replaceUrl(path);
++    if (window.location.pathname !== path) {
++      // Канонизация подтверждённого номера внутри группы не меняет выбранный
++      // раздел стиха. Переход на другую главу/книгу не наследует якорь.
++      const hash = window.location.hash;
++      const section = (hash === "#purport" || hash === "#synonyms") &&
++        pathReachesVerse(book.work, window.location.pathname) && pathReachesVerse(book.work, path) ? hash : "";
++      replaceUrl(path + section);
++    }
+     return true;
+   };
+   const openTarget = useRef<(div: string | null, chapter: string | null, verse: string | null, retry?: boolean) => void>(() => {});
