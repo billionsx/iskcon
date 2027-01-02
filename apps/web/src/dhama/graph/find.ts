@@ -6,7 +6,7 @@
  *   /api/find/day?d=09-17&l=ru                                                                      события этого дня во все годы (календарь)
  */
 import { KINDS, RELS, TABS, type Kind, type Rel, type Tab } from "./model";
-import { bucket, CHUNK, TEXTS, type Head } from "./shape";
+import { bucket, CHUNK, exactDay, TEXTS, type Head } from "./shape";
 import { core as coreName, forms, near, terms, type Term } from "./words";
 
 export type L = "en" | "ru";
@@ -14,11 +14,11 @@ export type L = "en" | "ru";
 export type Load = (file: string) => Promise<ArrayBuffer | null>;
 interface Row { id: number; key: string; kind: Kind; type?: string; ru: string; en: string; lineRu?: string; lineEn?: string; href?: string; img?: string; date?: string; to?: string; lat?: number; lng?: number; flags: number; sure?: string; /** Другие имена без титулов. */ names?: string[]; file?: string }
 type Mark = [number, number];
-export interface Hit { k: string; kind: Kind; type?: string; t: string; s?: string; x?: string; tm?: Mark[]; xm?: Mark[]; sm?: Mark[]; href?: string; img?: string; d?: string; dhama?: 1; note?: string }
+export interface Hit { k: string; kind: Kind; type?: string; t: string; s?: string; x?: string; tm?: Mark[]; xm?: Mark[]; sm?: Mark[]; href?: string; img?: string; d?: string; /** Конец промежутка. */ to?: string; /** Дата приблизительная. */ near?: 1; /** Источники расходятся. */ sure?: "disputed"; dhama?: 1; note?: string }
 
 /** Адрес находки на языке читателя. Страница только на русском английскому читателю не предлагается. */
 const link = (r: Row, l: L) => (!r.href ? undefined : r.flags & 2 ? (l === "ru" ? r.href : undefined) : l === "ru" && r.href.startsWith("/") ? (r.href === "/" ? "/ru" : "/ru" + r.href) : r.href);
-function hit(r: Row, l: L): Hit { const s = l === "ru" ? r.lineRu : r.lineEn, h = link(r, l); return { k: r.key, kind: r.kind, ...(r.type ? { type: r.type } : {}), t: (l === "ru" ? r.ru : r.en) || r.en || r.ru, ...(s ? { s } : {}), ...(h ? { href: h } : {}), ...(r.img ? { img: r.img.replace("/*/", `/${l}/`) } : {}), ...(r.date ? { d: r.date } : {}), ...(r.flags & 1 ? { dhama: 1 as const } : {}) }; }
+function hit(r: Row, l: L): Hit { const s = l === "ru" ? r.lineRu : r.lineEn, h = link(r, l); return { k: r.key, kind: r.kind, ...(r.type ? { type: r.type } : {}), t: (l === "ru" ? r.ru : r.en) || r.en || r.ru, ...(s ? { s } : {}), ...(h ? { href: h } : {}), ...(r.img ? { img: r.img.replace("/*/", `/${l}/`) } : {}), ...(r.date ? { d: r.date } : {}), ...(r.kind === "event" && r.to ? { to: r.to } : {}), ...(r.flags & 8 ? { near: 1 as const } : {}), ...(r.sure === "disputed" ? { sure: "disputed" as const } : {}), ...(r.flags & 1 ? { dhama: 1 as const } : {}) }; }
 
 /* ── указатель в памяти ── */
 interface Core extends Head { /** 1: имя только по-русски, в английском поиске не показывается. */ hide: Uint8Array; date: Uint32Array; from: Uint32Array; to: Uint32Array; len: Uint16Array; kind: Uint8Array; rank: Uint8Array; rel: Uint8Array; /** Связи каждой сущности: out — от неё, back — к ней (номера связей). */ out: Uint32Array; backAt: Uint32Array; back: Uint32Array }
@@ -163,16 +163,16 @@ export async function card(x: Index, key: string, l: L) {
   if (r.kind === "event" && c.date[id]) {
     const year = Math.floor(c.date[id] / 10000), AT = c.rels.indexOf("at"), IN = c.rels.indexOf("within"), ph = c.kinds.indexOf("photo"), ps = new Set<number>(); for (let e = c.out[id]; e < c.out[id + 1]; e++) if (c.rel[e] === AT) { ps.add(c.to[e]); for (let u = c.out[c.to[e]]; u < c.out[c.to[e] + 1]; u++) if (c.rel[u] === IN) ps.add(c.to[u]); }
     const v: number[] = []; for (const p of ps) for (let k = c.backAt[p]; k < c.backAt[p + 1]; k++) { const o = c.from[c.back[k]]; if (c.kind[o] === ph && Math.floor(c.date[o] / 10000) === year) v.push(o); } extra(v, "same-place", l === "ru" ? `Фотографии этого места, ${year} год` : `Photographs of this place, ${year}`, "photo");
-    if (c.date[id] % 100) { const ev = c.kinds.indexOf("event"), d: number[] = []; for (let o = 0; o < c.n; o++) if (c.date[o] === c.date[id] && (c.kind[o] === ev || c.kind[o] === ph)) d.push(o); extra(d, "same-day", RELS["same-day"].out[i], "event"); }
+    if (exactDay(c.date[id])) { const ev = c.kinds.indexOf("event"), d: number[] = []; for (let o = 0; o < c.n; o++) if (c.date[o] === c.date[id] && (c.kind[o] === ev || c.kind[o] === ph)) d.push(o); extra(d, "same-day", RELS["same-day"].out[i], "event"); }
   }
   const rows = await x.rows(out.flatMap((g) => g.ids)), text = (await x.text([id], l)).get(id);
   return { ...hit(r, l), ...(r.file ? { file: r.file } : {}), ...(r.to ? { to: r.to } : {}), ...(r.lat ? { lat: r.lat, lng: r.lng } : {}), ...(text ? { text: text.slice(0, 2400) } : {}), kindName: KINDS[r.kind].one[i], groups: out.map(({ rel, kind, t, n, tab, ids, how }) => ({ rel, kind, t, n, ...(tab ? { tab, how: [...how].join(",") + (BY_KIND.has(rel as Rel) ? `~${kind}` : "") } : {}), hits: ids.map((o) => ({ ...hit(rows.get(o)!, l), ...(note.has(o) ? { note: note.get(o)! } : {}) })) })) };
 }
 
-/** События дня во все годы: для календаря и для окна «В этот день». */
+/** События дня во все годы: для календаря и для окна «В этот день». Только точные дни: промежутки, «около» и спорные даты сюда не входят (shape.ts, VAGUE). */
 export async function onDay(x: Index, d: string, l: L) {
   const c = await x.base(), want = +d.slice(0, 2) * 100 + +d.slice(3), ev = c.kinds.indexOf("event"), ids: number[] = []; for (let i = 0; i < c.n; i++) if (c.kind[i] === ev && c.rank[i] >= 15 && c.date[i] % 10000 === want && !(l === "en" && c.hide[i])) ids.push(i);
-  const rows = await x.rows(ids.sort((a, b) => c.date[a] - c.date[b]).slice(0, 200)); return { d, hits: [...rows.values()].filter((r) => !/-day$|festival/.test(r.type ?? "") || !r.key.startsWith("event:day-")).map((r) => hit(r, l)) };
+  const rows = await x.rows(ids.sort((a, b) => c.date[a] - c.date[b] || c.rank[b] - c.rank[a])); return { d, hits: [...rows.values()].filter((r) => !r.key.startsWith("event:day-")).slice(0, 200).map((r) => hit(r, l)) };
 }
 
 /** Ветка воркера: адреса /api/find…; чужой адрес → null. */
