@@ -10,7 +10,8 @@
  *     отдельно (searchBooks: фаззи/опечатки/IAST/алиасы) — мгновенно.
  * Совпадения подсвечиваются; стрелками ↑↓/Enter — навигация по результатам.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { rememberNavState } from "./nav";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { api } from "./api";
 import { BOOKS, type CatalogBook } from "./books";
@@ -109,11 +110,11 @@ function Monogram({ ch, size = 40 }: { ch: RowKind; size?: number }) {
   );
 }
 
-function Row({ ch, title, meta, sub, iast, toks, active, voice, onTap }: { ch: RowKind; title: string; meta?: string | null; sub?: string | null; iast?: string | null; toks: string[]; active?: boolean; voice?: boolean; onTap: () => void }) {
+function Row({ ch, title, meta, sub, iast, toks, active, voice, onTap, resumeKey }: { ch: RowKind; title: string; meta?: string | null; sub?: string | null; iast?: string | null; toks: string[]; active?: boolean; voice?: boolean; onTap: () => void; resumeKey?: string }) {
   const ref = useRef<HTMLDivElement | null>(null);
   useEffect(() => { if (active) ref.current?.scrollIntoView({ block: "nearest" }); }, [active]);
   return (
-    <div ref={ref} role="button" tabIndex={0} onClick={onTap}
+    <div ref={ref} role="button" data-search-resume-key={resumeKey} tabIndex={0} onClick={onTap}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(); } }}
       style={{ display: "flex", alignItems: "center", gap: 13, padding: "11px 8px", margin: "0 -4px", borderRadius: 10, borderBottom: "0.5px solid var(--color-hairline)", background: active ? "var(--color-bg-2)" : "transparent", cursor: "pointer", textAlign: "left" }}>
       <Monogram ch={ch} />
@@ -210,23 +211,49 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   onNavigate: (href: string) => void;
 }) {
   // 27.12.2026: ссылка вида /search?q=… открывала пустой поиск — запросом нельзя было поделиться.
-  const [q, setQ] = useState(() => {
-    try { return (new URLSearchParams(window.location.search).get("q") || "").slice(0, 120); } catch { return ""; }
+  type ResultReturn = { q: string; entry: string; filter: "all" | "centers" | "cities"; key: string; top: number; scroll: number };
+  const [initialReturn] = useState<ResultReturn | null>(() => {
+    const st = window.history.state?.searchCenterReturn;
+    const entry = window.location.pathname + window.location.search;
+    return st && typeof st.q === "string" && st.q.length <= 120 && st.entry === entry &&
+      (st.filter === "all" || st.filter === "centers" || st.filter === "cities") && typeof st.key === "string" && ((st.key.startsWith("ce:") && st.filter !== "cities") || (st.key.startsWith("ci:") && st.filter !== "centers")) &&
+      Number.isFinite(st.top) && Number.isFinite(st.scroll) ? st : null;
+  });
+  const pendingReturn = useRef(initialReturn);
+  const [q, setQRaw] = useState(() => {
+    try { return (initialReturn?.q ?? new URLSearchParams(window.location.search).get("q") ?? "").slice(0, 120); } catch { return ""; }
   });
   const [res, setRes] = useState<Results | null>(null);
+  const [resScope, setResScope] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [filter, setFilter] = useState<GroupKey | "all">("all");
+  const [filter, setFilterRaw] = useState<GroupKey | "all">(initialReturn?.filter ?? "all");
+  const clearResultReturn = () => {
+    pendingReturn.current = null;
+    if (history.state?.searchCenterReturn?.entry === location.pathname + location.search) rememberNavState({ searchCenterReturn: null });
+  };
+  const setQ = (next: string) => { if (next !== q) clearResultReturn(); setQRaw(next); };
+  const setFilter = (next: GroupKey | "all") => { if (next !== filter) clearResultReturn(); setFilterRaw(next); };
+  const [dirReady, setDirReady] = useState(false);
   const [recent, setRecent] = useState<string[]>(() => loadRecent());
-  const [active, setActive] = useState(-1);
+  const [activeKey, setActiveKey] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const seq = useRef(0);
   const [dirCentresRaw, setDirCentresRaw] = useState<PlaceItem[]>([]);
   const [dirRestRaw, setDirRestRaw] = useState<PlaceItem[]>([]);
+  const [dirScope, setDirScope] = useState<string | null>(null);
   const dirTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dirSeq = useRef(0);
 
   useEffect(() => { inputRef.current?.focus(); }, []);
+  useEffect(() => {
+    if (!initialReturn) return;
+    const cancel = () => { pendingReturn.current = null; };
+    const focus = (e: FocusEvent) => { if (e.target !== inputRef.current && e.target !== document.body) cancel(); };
+    for (const type of ["keydown","pointerdown","wheel","touchstart"]) window.addEventListener(type, cancel, true);
+    window.addEventListener("focusin", focus, true);
+    return () => { for (const type of ["keydown","pointerdown","wheel","touchstart"]) window.removeEventListener(type, cancel, true); window.removeEventListener("focusin", focus, true); };
+  }, [initialReturn]);
 
   const query = q.trim();
   const searching = query.length >= 2;
@@ -239,11 +266,15 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   // Города календаря — клиентский индекс из /data/vaisnava-locations.json (≈272 города).
   const [cities, setCities] = useState<CityDoc[]>([]);
   const [citiesReady, setCitiesReady] = useState(false);
+  const [citiesError, setCitiesError] = useState(false);
+  const [citiesRetry, setCitiesRetry] = useState(0);
   useEffect(() => {
     let on = true;
-    loadCityDocs().then((c) => { if (on) { setCities(c); setCitiesReady(true); } }).catch(() => { if (on) setCitiesReady(true); });
+    setCitiesError(false);
+    setCitiesReady(false);
+    loadCityDocs().then((c) => { if (on) { setCities(c); setCitiesReady(true); } }).catch(() => { if (on) { setCities([]); setCitiesError(true); } });
     return () => { on = false; };
-  }, []);
+  }, [citiesRetry]);
 
   // Статический сквозной поиск: города, рецепты, киртан-исполнители, разделы приложения.
   const staticHits = useMemo<StaticHit[]>(() => (searching ? searchStatic(query, cities) : []), [query, searching, cities]);
@@ -255,16 +286,17 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   // Серверный сквозной поиск (личности, стихи, главы, молитвы, страницы, центры).
   useEffect(() => {
     if (timer.current) clearTimeout(timer.current);
-    if (query.length < 2) { setRes(null); setLoading(false); return; }
-    setLoading(true);
     const id = ++seq.current;
+    setRes(null); setResScope(null);
+    if (query.length < 2) { setLoading(false); return; }
+    setLoading(true);
     timer.current = setTimeout(() => {
       fetch(api(`/search?q=${encodeURIComponent(query)}&_cb=${Date.now()}`), { cache: "no-store" })
         .then((r) => r.json())
-        .then((d) => { if (id === seq.current) { setRes({ ...EMPTY, ...d }); setLoading(false); } })
-        .catch(() => { if (id === seq.current) { setRes(EMPTY); setLoading(false); } });
+        .then((d) => { if (id === seq.current) { setRes({ ...EMPTY, ...d }); setResScope(query); setLoading(false); } })
+        .catch(() => { if (id === seq.current) { setRes(EMPTY); setResScope(query); setLoading(false); } });
     }, 200);
-    return () => { if (timer.current) clearTimeout(timer.current); };
+    return () => { ++seq.current; if (timer.current) clearTimeout(timer.current); };
   }, [query]);
 
   // Каталог центров/ресторанов из общей базы (/api/places) — RU-совпадения по
@@ -272,8 +304,9 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   // центр (напр. Евпатория), а не только «город» календаря.
   useEffect(() => {
     if (dirTimer.current) clearTimeout(dirTimer.current);
-    if (query.length < 2) { setDirCentresRaw([]); setDirRestRaw([]); return; }
     const id = ++dirSeq.current;
+    setDirScope(null); setDirReady(false); setDirCentresRaw([]); setDirRestRaw([]);
+    if (query.length < 2) return;
     dirTimer.current = setTimeout(() => {
       const enc = encodeURIComponent(query);
       Promise.all([
@@ -283,29 +316,35 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         if (id !== dirSeq.current) return;
         setDirCentresRaw(Array.isArray(c?.items) ? c.items : []);
         setDirRestRaw(Array.isArray(rr?.items) ? rr.items : []);
-      }).catch(() => { if (id === dirSeq.current) { setDirCentresRaw([]); setDirRestRaw([]); } });
+        setDirScope(query); setDirReady(true);
+      }).catch(() => { if (id === dirSeq.current) { setDirCentresRaw([]); setDirRestRaw([]); setDirScope(query); setDirReady(true); } });
     }, 220);
-    return () => { if (dirTimer.current) clearTimeout(dirTimer.current); };
+    return () => { ++dirSeq.current; if (dirTimer.current) clearTimeout(dirTimer.current); };
   }, [query]);
 
   // Сброс выделения навигации при смене запроса/фильтра.
-  useEffect(() => { setActive(-1); }, [query, filter]);
+  useEffect(() => { setActiveKey(null); }, [query, filter]);
 
-  const r = res ?? EMPTY;
+  const r = searching && resScope === query ? res ?? EMPTY : EMPTY;
   // Центры: заявленные (D1, богатые карточки /center) сверху, затем каталог
   // (/place/:id). Дубль каталога по совпадению англ. города с D1 убираем.
   const centresUnified = useMemo<PlaceHit[]>(() => {
     const d1 = r.centers;
-    const d1Hits: PlaceHit[] = d1.map((c, i) => ({ id: "d1c:" + i, title: c.name, sub: c.city, href: c.href }));
+    const occurrences = new Map<string, number>();
+    const d1Hits: PlaceHit[] = d1.map(c => {
+      const occurrence = occurrences.get(c.href) ?? 0;
+      occurrences.set(c.href, occurrence + 1);
+      return { id: "d1c:" + JSON.stringify([c.href, occurrence]), title: c.name, sub: c.city, href: c.href };
+    });
     const d1Cities = new Set(d1.map((c) => (c.city || "").trim().toLowerCase()).filter(Boolean));
-    const dir: PlaceHit[] = dirCentresRaw
+    const dir: PlaceHit[] = (searching && dirScope === query ? dirCentresRaw : [])
       .filter((pl) => !d1Cities.has((pl.city || "").trim().toLowerCase()))
       .map((pl) => ({ id: "dc:" + pl.id, title: pl.nameRu || pl.name, sub: [pl.cityRu || pl.city, pl.countryRu].filter(Boolean).join(" · ") || null, href: "/place/" + pl.id }));
     return [...d1Hits, ...dir];
-  }, [r.centers, dirCentresRaw]);
+  }, [r.centers, dirCentresRaw, dirScope, query, searching]);
   const restaurantsHits = useMemo<PlaceHit[]>(() =>
-    dirRestRaw.map((pl) => ({ id: "dr:" + pl.id, title: pl.nameRu || pl.name, sub: [pl.cityRu || pl.city, pl.countryRu].filter(Boolean).join(" · ") || null, href: "/restaurant/" + pl.id })),
-    [dirRestRaw]);
+    (searching && dirScope === query ? dirRestRaw : []).map((pl) => ({ id: "dr:" + pl.id, title: pl.nameRu || pl.name, sub: [pl.cityRu || pl.city, pl.countryRu].filter(Boolean).join(" · ") || null, href: "/restaurant/" + pl.id })),
+    [dirRestRaw, dirScope, query, searching]);
   const recordRecent = (term: string) => {
     const t = term.trim();
     if (t.length < 2) return;
@@ -326,7 +365,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
     onNavigate("/calendar");
   };
   // Статический результат → действие по типу навигации (путь или город).
-  const goStatic = (h: StaticHit) => { if (h.nav.kind === "city") goCity(h.nav.loc); else goNav(h.nav.href); };
+  const goStatic = (h: StaticHit) => { if (h.nav.kind === "city") { rememberResult("ci:" + h.id, "cities"); goCity(h.nav.loc); } else goNav(h.nav.href); };
   const openBook = (b: CatalogBook) => {
     recordRecent(query);
     if (b.readable && (BOOKS as Record<string, unknown>)[b.id]) onOpenBook(b.id);
@@ -348,40 +387,67 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   const total = present.reduce((s, k) => s + counts[k], 0);
   // Если активный фильтр опустел после нового запроса — мягко возвращаемся к «Все».
   const activeFilter: GroupKey | "all" = filter !== "all" && counts[filter] === 0 ? "all" : filter;
-  const show = (k: GroupKey) => counts[k] > 0 && (activeFilter === "all" || activeFilter === k);
-  const nothing = searching && !loading && res !== null && citiesReady && total === 0 && !r.exact;
+  const show = (k: GroupKey) => searching && counts[k] > 0 && (activeFilter === "all" || activeFilter === k);
+  const nothing = searching && !loading && resScope === query && dirScope === query && res !== null && citiesReady && total === 0 && !r.exact;
 
   // В обзоре («Все») каждая категория показывает превью; полный список — в фильтре.
   const PREVIEW = 6;
   const vis = (k: GroupKey) => (activeFilter === "all" ? Math.min(PREVIEW, counts[k]) : counts[k]);
 
   // Плоский список видимых результатов в порядке отображения — для навигации стрелками.
-  const navItems: { id: string; go: () => void }[] = [];
-  if (searching && r.exact && activeFilter === "all") navItems.push({ id: "exact", go: () => goNav(r.exact!.href) });
-  const pushGroup = <T,>(k: GroupKey, rows: T[], idOf: (row: T, i: number) => string, goOf: (row: T) => void) => {
+  const navItems: { id: string; label: string; go: () => void }[] = [];
+  if (searching && r.exact && activeFilter === "all") navItems.push({ id: "exact", label: [r.exact.book, r.exact.ref || r.exact.title].filter(Boolean).join(" · "), go: () => goNav(r.exact!.href) });
+  const pushGroup = <T,>(k: GroupKey, rows: T[], idOf: (row: T, i: number) => string, goOf: (row: T) => void, labelOf: (row: T) => string) => {
     if (!show(k)) return;
-    rows.slice(0, vis(k)).forEach((row, i) => navItems.push({ id: idOf(row, i), go: () => goOf(row) }));
-    if (activeFilter === "all" && counts[k] > PREVIEW) navItems.push({ id: "more:" + k, go: () => setFilter(k) });
+    rows.slice(0, vis(k)).forEach((row, i) => navItems.push({ id: idOf(row, i), label: labelOf(row), go: () => goOf(row) }));
+    if (activeFilter === "all" && counts[k] > PREVIEW) navItems.push({ id: "more:" + k, label: "Показать все · " + GROUP_LABEL[k] + " · " + counts[k], go: () => setFilter(k) });
   };
-  pushGroup("people", r.personalities, (p) => "p:" + p.id, (p) => goEntity(p.id, p.type));
-  pushGroup("places", placeRows, (p) => "pl:" + p.id, (p) => goPlace(p));
-  pushGroup("books", bookHits, (b) => "b:" + b.id, (b) => openBook(b));
-  pushGroup("verses", r.verses, (_v, i) => "v:" + i, (v) => goNav(v.href));
-  pushGroup("chapters", r.chapters, (_c, i) => "c:" + i, (c) => goNav(c.href));
-  pushGroup("prayers", r.prayers, (_p, i) => "pr:" + i, (p) => goNav(p.href));
-  pushGroup("kirtans", kirtanHits, (h) => "ki:" + h.id, (h) => goStatic(h));
-  pushGroup("centers", centresUnified, (h) => "ce:" + h.id, (h) => goNav(h.href));
-  pushGroup("restaurants", restaurantsHits, (h) => "re:" + h.id, (h) => goNav(h.href));
-  pushGroup("cities", cityHits, (h) => "ci:" + h.id, (h) => goStatic(h));
-  pushGroup("recipes", recipeHits, (h) => "rc:" + h.id, (h) => goStatic(h));
-  pushGroup("tools", toolHits, (h) => "to:" + h.id, (h) => goStatic(h));
-  pushGroup("pages", r.pages, (_p, i) => "pg:" + i, (p) => goNav(p.href));
-  const activeId = active >= 0 && active < navItems.length ? navItems[active].id : null;
+  pushGroup("people", r.personalities, (p) => "p:" + p.id, (p) => goEntity(p.id, p.type), p => p.name_ru || p.id);
+  pushGroup("places", placeRows, (p) => "pl:" + p.id, (p) => goPlace(p), p => p.name_ru || p.id);
+  const bookNav = [...bookHits.map(b => ({ id: "b:" + b.id, label: b.title, go: () => openBook(b) })), ...scriptRows.map(x => ({ id: "bs:" + x.id, label: x.name_ru || x.id, go: () => goEntity(x.id, "scripture") }))];
+  pushGroup("books", bookNav, b => b.id, b => b.go(), b => b.label);
+  pushGroup("verses", r.verses, (_v, i) => "v:" + i, (v) => goNav(v.href), v => [v.book,v.ref].filter(Boolean).join(" · "));
+  pushGroup("chapters", r.chapters, (_c, i) => "c:" + i, (c) => goNav(c.href), c => c.title || workLabel(c.work));
+  pushGroup("prayers", r.prayers, (_p, i) => "pr:" + i, (p) => goNav(p.href), p => p.name || "Молитва");
+  pushGroup("kirtans", kirtanHits, (h) => "ki:" + h.id, (h) => goStatic(h), h => h.title);
+  const rememberResult = (key: string, group: "centers" | "cities") => {
+    const node = Array.from(document.querySelectorAll<HTMLElement>("[data-search-resume-key]")).find(x => x.dataset.searchResumeKey === key);
+    const main = node?.closest("main");
+    if (node && main) rememberNavState({ searchCenterReturn: { q, entry: window.location.pathname + window.location.search, filter: filter === group ? group : "all", key, scroll: main.scrollTop, top: node.getBoundingClientRect().top - main.getBoundingClientRect().top } });
+  };
+  const goCenter = (h: PlaceHit) => { rememberResult("ce:" + h.id, "centers"); goNav(h.href); };
+  pushGroup("centers", centresUnified, (h) => "ce:" + h.id, (h) => goCenter(h), h => h.title);
+  pushGroup("restaurants", restaurantsHits, (h) => "re:" + h.id, (h) => goNav(h.href), h => h.title);
+  pushGroup("cities", cityHits, (h) => "ci:" + h.id, (h) => goStatic(h), h => h.title);
+  pushGroup("recipes", recipeHits, (h) => "rc:" + h.id, (h) => goStatic(h), h => h.title);
+  pushGroup("tools", toolHits, (h) => "to:" + h.id, (h) => goStatic(h), h => h.title);
+  pushGroup("pages", r.pages, (_p, i) => "pg:" + i, (p) => goNav(p.href), p => p.name || "Страница");
+  useLayoutEffect(() => {
+    const saved = pendingReturn.current;
+    if (!saved || !res || resScope !== query || dirScope !== query || loading || !dirReady || saved.q !== q || saved.filter !== filter) return;
+    if (saved.key.startsWith("ci:") && !citiesReady && !citiesError) return;
+    pendingReturn.current = null;
+    const node = Array.from(document.querySelectorAll<HTMLElement>("[data-search-resume-key]")).find(x => x.dataset.searchResumeKey === saved.key);
+    const main = node?.closest("main");
+    if (!node || !main) return;
+    main.scrollTop = saved.scroll;
+    main.scrollTop += node.getBoundingClientRect().top - main.getBoundingClientRect().top - saved.top;
+    node.focus({ preventScroll: true });
+    node.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+    setActiveKey(saved.key);
+  }, [q, filter, res, resScope, dirScope, query, loading, dirReady, centresUnified, citiesReady, citiesError, cityHits]);
+  const active = navItems.findIndex(item => item.id === activeKey);
+  const activeId = active >= 0 ? activeKey : null;
+  const activeLabel = active >= 0 ? navItems[active].label : "";
+  const [announcement, setAnnouncement] = useState("");
+  useEffect(() => { setAnnouncement(document.activeElement === inputRef.current && activeId ? activeLabel : ""); }, [activeId, activeLabel]);
+  useEffect(() => { const clear = (e: FocusEvent) => { if (e.target !== inputRef.current) setAnnouncement(""); }; document.addEventListener("focusin", clear); return () => document.removeEventListener("focusin", clear); }, []);
+  useEffect(() => { if (activeKey !== null && active < 0) setActiveKey(null); }, [activeKey, active]);
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, navItems.length - 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, -1)); }
-    else if (e.key === "Enter") { if (active >= 0 && active < navItems.length) { e.preventDefault(); navItems[active].go(); } }
-    else if (e.key === "Escape") { if (q) { e.preventDefault(); setQ(""); setActive(-1); } else onBack(); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setActiveKey(key => navItems[Math.min(navItems.findIndex(item => item.id === key) + 1, navItems.length - 1)]?.id ?? null); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActiveKey(key => navItems[navItems.findIndex(item => item.id === key) - 1]?.id ?? null); }
+    else if (e.key === "Enter") { const target = navItems.find(item => item.id === activeKey); if (target) { e.preventDefault(); target.go(); } }
+    else if (e.key === "Escape") { if (q) { e.preventDefault(); setQ(""); setActiveKey(null); } else onBack(); }
   };
 
   return (
@@ -399,13 +465,15 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
           style={{ flexShrink: 0, display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: "var(--color-label)", cursor: "pointer" }}>
           <BackIcon size={22} />
         </button>
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: 1, minWidth: 0, "--search-h": "max(38px, calc(var(--lh-body) + var(--space-4)))" } as React.CSSProperties}>
           <SearchField value={q} onChange={setQ} onKeyDown={onKey} autoFocus
             inputRef={(el) => { inputRef.current = el; }}
-            onClear={() => { setQ(""); setActive(-1); inputRef.current?.focus(); }}
+            onClear={() => { setQ(""); setActiveKey(null); inputRef.current?.focus(); }}
             placeholder="Поиск по всему приложению" />
         </div>
       </div>
+
+      <div data-search-announcement role="status" aria-live="polite" aria-atomic="true" style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" }}>{announcement}</div>
 
       {searching && present.length >= 2 && (
         <div style={{ position: "sticky", top: 56, zIndex: 10, display: "flex", gap: 8, padding: "9px 16px", overflowX: "auto",
@@ -445,6 +513,13 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
           <p style={{ marginTop: 28, textAlign: "center", color: "var(--color-label-3)", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", lineHeight: 1.5 }}>
             Личности, книги, стихи, главы, молитвы,<br />киртаны, города, рецепты, разделы…<br />начните вводить имя, название или строку.
           </p>
+        )}
+
+        {searching && citiesError && (
+          <div style={{ padding: "12px 8px", textAlign: "center", color: "var(--color-label-3)", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>
+            <p role="status">Не удалось загрузить поиск по городам. Остальные результаты доступны.</p>
+            <button type="button" onClick={e => { if (e.detail === 0) inputRef.current?.focus({ preventScroll: true }); setCitiesRetry(n => n + 1); }} style={{ minHeight: 44, minWidth: 44, padding: "8px 16px", border: "none", borderRadius: 999, background: "var(--color-glass-regular)", color: "var(--color-label)", font: "inherit", cursor: "pointer" }}>Повторить</button>
+          </div>
         )}
 
         {nothing && (
@@ -525,7 +600,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("centers") && (
           <Section title="Центры" count={counts.centers}>
             {centresUnified.slice(0, vis("centers")).map((h) => (
-              <Row key={"ce" + h.id} active={activeId === "ce:" + h.id} ch="place" title={h.title} sub={h.sub} toks={toks} onTap={() => goNav(h.href)} />
+              <Row key={"ce" + h.id} resumeKey={"ce:" + h.id} active={activeId === "ce:" + h.id} ch="place" title={h.title} sub={h.sub} toks={toks} onTap={() => goCenter(h)} />
             ))}
             {activeFilter === "all" && counts.centers > PREVIEW && <MoreLink n={counts.centers} active={activeId === "more:centers"} onTap={() => setFilter("centers")} />}
           </Section>
@@ -543,7 +618,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         {show("cities") && (
           <Section title="Города" count={counts.cities}>
             {cityHits.slice(0, vis("cities")).map((h) => (
-              <Row key={"ci" + h.id} active={activeId === "ci:" + h.id} ch="place" title={h.title} sub={h.subtitle} toks={toks} onTap={() => goStatic(h)} />
+              <Row key={"ci" + h.id} resumeKey={"ci:" + h.id} active={activeId === "ci:" + h.id} ch="place" title={h.title} sub={h.subtitle} toks={toks} onTap={() => goStatic(h)} />
             ))}
             {activeFilter === "all" && counts.cities > PREVIEW && <MoreLink n={counts.cities} active={activeId === "more:cities"} onTap={() => setFilter("cities")} />}
           </Section>

@@ -29,7 +29,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { HomeSheet } from "./HomeSheet";
 import { api } from "./api";
 import { loadCalendarLocations } from "./calendarLocations";
-import { pushUrl, subscribeNav } from "./nav";
+import { pushUrl, subscribeNav, rememberNavState } from "./nav";
 import { EventCard, TypeIcon, TYPE_WORD, HERO_TYPES, fmtDay, goEvent, eventTarget, type EventBrief } from "./EventCard";
 import { FilterChips as NavFilterChips } from "./ui/nav4";
 import { SearchField } from "./ui/ios";
@@ -47,6 +47,15 @@ const FALLBACK_MAX_YM = "2028-02";
 const LIVE_FROM_YM = "2026-01";
 
 interface CalEvent { date: string; title: string; orig: string; type: "ekadasi" | "parana" | "festival" | "appearance" | "disappearance" | "other"; entityId?: string }
+type CalendarFilter = "all" | "ekadasi" | "festival" | "vaisnava";
+type CalendarSurface = "list" | "hero";
+type CalendarReturn = { path: string; locKey: string; filter: CalendarFilter; q: string; eventKey: string; surface?: CalendarSurface; top: number; scroll: number };
+const calendarEventKey = (e: CalEvent) => JSON.stringify([e.date, e.type, e.orig, e.entityId || ""]);
+const calendarRefKey = (e: CalEvent, surface: CalendarSurface) => surface + ":" + calendarEventKey(e);
+function calendarScrollParent(el: HTMLElement): HTMLElement | null {
+  for (let p = el.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowY)) return p;
+  return null;
+}
 interface LocCity { ru: string; key: string; lat?: number | null; lng?: number | null; tz?: string | null }
 interface LocCountry { country: string; cities: LocCity[] }
 interface GeoHit { name: string; lat: number; lng: number; tz: string | null; country: string | null; admin1: string | null }
@@ -263,11 +272,20 @@ function DateSheet({ open, ym, day, maxYm, dots, loading, onPreview, onPick, onU
 
 function LocationSheet({ open, current, onPick, onClose }: { open: boolean; current: LocCity; onPick: (c: LocCity) => void; onClose: () => void }) {
   const [locs, setLocs] = useState<LocCountry[] | null>(null);
+  const [locsError, setLocsError] = useState(false);
+  const [locsRetry, setLocsRetry] = useState(0);
+  const locInput = useRef<HTMLInputElement | null>(null);
   const [q, setQ] = useState("");
   const [geo, setGeo] = useState<GeoHit | null>(null);
   const [geoBusy, setGeoBusy] = useState(false);
   const [geoMe, setGeoMe] = useState<"idle" | "busy" | "denied" | "error">("idle");
-  useEffect(() => { if (open) loadLocs().then(setLocs).catch(() => setLocs([])); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    let alive = true;
+    setLocsError(false);
+    loadLocs().then(rows => { if (alive) setLocs(rows); }).catch(() => { if (alive) { setLocs(null); setLocsError(true); } });
+    return () => { alive = false; };
+  }, [open, locsRetry]);
   useEffect(() => { if (!open) { setQ(""); setGeo(null); setGeoBusy(false); setGeoMe("idle"); } }, [open]);
   const filtered = useMemo(() => {
     if (!locs) return [];
@@ -316,7 +334,7 @@ function LocationSheet({ open, current, onPick, onClose }: { open: boolean; curr
       </p>
       <div style={{ position: "sticky", top: 0, zIndex: 5, background: "var(--color-bg)", padding: "12px 0 8px" }}>
         {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
-        <SearchField value={q} onChange={setQ} placeholder="Страна или город" onClear={() => setQ("")} />
+        <SearchField value={q} onChange={setQ} inputRef={el => { locInput.current = el; }} placeholder="Страна или город" onClear={() => setQ("")} />
       </div>
       {!q.trim() && (
         <button type="button" onClick={useMyLocation} disabled={geoMe === "busy"} aria-label="Определить календарь по моей геолокации"
@@ -338,7 +356,10 @@ function LocationSheet({ open, current, onPick, onClose }: { open: boolean; curr
         <div style={{ margin: "8px 2px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: 1.45, color: "var(--color-label-3)" }}>Не удалось определить местоположение. Выберите город вручную.</div>
       )}
       <div style={{ marginTop: 12 }}>
-        {!locs && <div style={{ height: 120, ...fill, opacity: 0.6 }} />}
+        {locsError ? <div style={{ padding: "22px 8px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", color: "var(--color-label-3)" }}>
+          <p role="status">Не удалось загрузить список городов.</p>
+          <button type="button" onClick={e => { if (e.detail === 0) locInput.current?.focus({ preventScroll: true }); setLocsRetry(n => n + 1); }} style={{ minHeight: 44, minWidth: 44, padding: "8px 16px", border: "none", borderRadius: 999, background: "var(--color-glass-regular)", color: "var(--color-label)", font: "inherit", cursor: "pointer" }}>Повторить</button>
+        </div> : !locs && <div style={{ height: 120, ...fill, opacity: 0.6 }} />}
         {locs && !hasDirect && geoBusy && (
           <div style={{ padding: "22px 8px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", color: "var(--color-label-3)" }}>Ищем город…</div>
         )}
@@ -387,13 +408,21 @@ function LocationSheet({ open, current, onPick, onClose }: { open: boolean; curr
 
 export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; onOpenEntity?: (id: string, type: string | null) => void }) {
   const [loc, setLoc] = useState<LocCity>(loadStoredLoc);
+  const [initialReturn] = useState<CalendarReturn | null>(() => {
+    const saved = typeof window === "undefined" ? null : history.state?.calendarFilterReturn;
+    return saved && saved.path === location.pathname && saved.locKey === loc.key && ["all","ekadasi","festival","vaisnava"].includes(saved.filter) && typeof saved.q === "string" && typeof saved.eventKey === "string" && Number.isFinite(saved.top) && Number.isFinite(saved.scroll) ? saved : null;
+  });
+  const pendingReturn = useRef(initialReturn);
+  const initialReturnAttempt = useRef(!!initialReturn);
+  const restoredPath = useRef(initialReturn?.path ?? null);
+  const eventRefs = useRef(new Map<string, HTMLElement>());
   const [live, setLive] = useState<CalEvent[] | null>(null);
   const [maxYm, setMaxYm] = useState<string>(FALLBACK_MAX_YM);
   const [err, setErr] = useState(false);
   const [past, setPast] = useState<CalEvent[] | null>(null);
   const [pastState, setPastState] = useState<"idle" | "busy" | "err">("idle");
-  const [filt, setFilt] = useState<"all" | "ekadasi" | "festival" | "vaisnava">("all");
-  const [q, setQ] = useState("");
+  const [filt, setFilt] = useState<CalendarFilter>(initialReturn?.filter ?? "all");
+  const [q, setQ] = useState(initialReturn?.q ?? "");
   const [pickOpen, setPickOpen] = useState(false);
   const [dateOpen, setDateOpen] = useState(false);
   const [briefMap, setBriefMap] = useState<Map<string, EventBrief> | null>(null);
@@ -410,6 +439,21 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   useEffect(() => subscribeNav(() => setRoute(routeFromPath(window.location.pathname))), []);
   // ЗКН-Н001: история — только через nav.ts.
   const goto = (path: string) => { setRoute(routeFromPath(path)); pushUrl(path); };
+  useEffect(() => {
+    if (!initialReturn) return;
+    const cancel = () => { pendingReturn.current = null; };
+    for (const type of ["keydown","pointerdown","wheel","touchstart","focusin"]) window.addEventListener(type, cancel, true);
+    return () => { for (const type of ["keydown","pointerdown","wheel","touchstart","focusin"]) window.removeEventListener(type, cancel, true); };
+  }, [initialReturn]);
+  const clearRememberedFilter = () => {
+    pendingReturn.current = null;
+    if (history.state?.calendarFilterReturn?.path === location.pathname) rememberNavState({ calendarFilterReturn: null });
+  };
+  const rememberEvent = (e: CalEvent, surface: CalendarSurface) => {
+    const key = calendarEventKey(e), node = eventRefs.current.get(calendarRefKey(e, surface)), root = node && calendarScrollParent(node);
+    const top = node ? node.getBoundingClientRect().top - (root?.getBoundingClientRect().top ?? 0) : 0;
+    rememberNavState({ calendarFilterReturn: { path: location.pathname, locKey: loc.key, filter: filt, q, eventKey: key, surface, top, scroll: root?.scrollTop ?? 0 } });
+  };
 
   // Ленивая карта личностей (лила/волна/описание) для МКСК — грузим один раз.
   useEffect(() => {
@@ -549,11 +593,44 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
    * данных и отрисовку (deps: months). Без анимации: на холодной загрузке плавная
    * прокрутка выглядела бы рывком. */
   useEffect(() => {
+    if (initialReturnAttempt.current) {
+      if (busy || monthBusy || (route.ym && route.ym < LIVE_FROM_YM && !past && pastState !== "err")) return;
+      initialReturnAttempt.current = false;
+      const saved = pendingReturn.current;
+      pendingReturn.current = null;
+      const surface = saved?.surface === "hero" ? "hero" : "list";
+      const pool = surface === "hero" ? heroEvents : filtered;
+      if (saved && location.pathname === saved.path && loc.key === saved.locKey && q === saved.q && filt === saved.filter && pool.filter(e => calendarEventKey(e) === saved.eventKey).length === 1) {
+        const node = eventRefs.current.get(surface + ":" + saved.eventKey);
+        const root = node && calendarScrollParent(node);
+        if (node) {
+          if (root) { root.scrollTop = saved.scroll; root.scrollTop += node.getBoundingClientRect().top - root.getBoundingClientRect().top - saved.top; }
+          node.focus({ preventScroll: true }); node.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+          // scrollIntoView ignores the floating app tab bar; use its real visible bounds.
+          if (root) {
+            const r = node.getBoundingClientRect(), clip = root.getBoundingClientRect();
+            let top = clip.top, bottom = clip.bottom;
+            const gap = parseFloat(getComputedStyle(root).getPropertyValue("--space-2")) || 0;
+            const sticky = Array.from(root.querySelectorAll<HTMLElement>("nav")).filter(panel => getComputedStyle(panel).position === "sticky").map(panel => panel.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+            for (const box of sticky) if (box.width > 0 && box.height > 0 && box.right > r.left && box.left < r.right && box.top <= top + gap && box.bottom > top) top = box.bottom;
+            for (const panel of document.querySelectorAll<HTMLElement>(".gtab, .mini-player")) {
+              const box = panel.getBoundingClientRect(), style = getComputedStyle(panel);
+              if (box.width > 0 && box.height > 0 && style.visibility !== "hidden" && box.right > r.left && box.left < r.right && box.bottom > clip.top && box.top < clip.bottom) bottom = Math.min(bottom, box.top);
+            }
+            if (r.top < top + gap) root.scrollTop -= top + gap - r.top;
+            else if (r.bottom > bottom - gap) root.scrollTop += r.bottom - bottom + gap;
+          }
+        }
+      }
+      return;
+    }
+    if (restoredPath.current === location.pathname) return;
+    restoredPath.current = null;
     if (!route.day || busy || monthBusy) return;
     const el = pickedRef.current;
     if (el) el.scrollIntoView({ behavior: "auto", block: "center" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [route.day, busy, monthBusy, months]);
+  }, [route.day, busy, monthBusy, months, past, pastState, loc.key, q, filt]);
 
   return (
     <div>
@@ -649,7 +726,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
                   );
                   const heroRow: React.CSSProperties = { display: "flex", alignItems: "center", gap: 12, padding: "10px 0", borderTop: i ? "0.5px solid var(--color-hairline)" : "none" };
                   return canTap ? (
-                    <button key={e.date + e.orig + i} type="button" onClick={() => goEvent(e, onOpenEntity)}
+                    <button key={e.date + e.orig + i} type="button" ref={(node) => { const k = calendarRefKey(e, "hero"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); }} onClick={() => { rememberEvent(e, "hero"); goEvent(e, onOpenEntity); }}
                       style={{ ...heroRow, border: "none", borderTop: heroRow.borderTop, background: "none", textAlign: "left", cursor: "pointer", WebkitTapHighlightColor: "transparent", width: "100%" }}>
                       {rowInner}
                     </button>
@@ -672,11 +749,11 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
       <div style={{ height: 10 }} />
       <NavFilterChips sticky ariaLabel="Фильтр календаря"
         items={[{ id: "all", label: "Все" }, { id: "ekadasi", label: "Экадаши" }, { id: "festival", label: "Праздники" }]}
-        active={filt} onChange={(id) => setFilt(id as typeof filt)} />
+        active={filt} onChange={(id) => { clearRememberedFilter(); setFilt(id as typeof filt); }} />
 
       {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
       <div style={{ marginTop: 12 }}>
-        <SearchField value={q} onChange={setQ} placeholder="Праздник, экадаши или имя" onClear={() => setQ("")} />
+        <SearchField value={q} onChange={(value) => { clearRememberedFilter(); setQ(value); }} placeholder="Праздник, экадаши или имя" onClear={() => { clearRememberedFilter(); setQ(""); }} />
       </div>
 
       <div style={{ marginTop: 6 }} aria-live="polite">
@@ -710,7 +787,11 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
               <div style={{ margin: "0 2px 10px", fontFamily: "var(--font-display)", fontSize: "var(--text-callout)", fontWeight: 700, letterSpacing: "-0.015em", color: "var(--color-label)" }}>
                 {MONTH_H[mo - 1]} <span style={{ color: "var(--color-label-3)", fontWeight: 600 }}>{y}</span>
               </div>
-              <div style={{ overflow: "hidden", ...fill }}>
+              <div style={{ overflow: "hidden", ...fill }} onClickCapture={(event) => {
+                const button = event.target instanceof Element ? event.target.closest("button") : null;
+                const e = button && evs.find(x => eventRefs.current.get(calendarRefKey(x, "list")) === button);
+                if (e && eventTarget(e)) rememberEvent(e, "list");
+              }}>
                 {evs.map((e, i) => {
                   const isPicked = e.date === route.day;
                   return (
@@ -719,7 +800,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
                       parana={e.type === "ekadasi" ? paranaShortFor(e) : null}
                       first={i === 0} today={e.date === today} picked={isPicked}
                       onOpenEntity={onOpenEntity}
-                      innerRef={isPicked ? setPicked : undefined} />
+                      innerRef={(node) => { const k = calendarRefKey(e, "list"); if (node) eventRefs.current.set(k, node); else eventRefs.current.delete(k); if (isPicked) setPicked(node); }} />
                   );
                 })}
               </div>

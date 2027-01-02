@@ -6,6 +6,7 @@
  */
 import data from "./works.json";
 import { lead } from "../seo";
+import { placeAt } from "../server";
 import { HEADS } from "../../dhama/persons/heads";
 import { at as addressOf, indic, isOpen, langAt, langsOf, near as nearest, type Lang } from "../../dhama/langs";
 import { native } from "../../dhama/translit";
@@ -16,6 +17,43 @@ type Pair = Record<"en" | "ru", string>;
 type Words = Record<Lang, string>;
 export interface Work { id: string; by: string; kind: string; title: Pair; /** Первая строка бхаджана по-русски: стоит в русском списке под звучанием. */ line?: string; about?: Pair; year?: string; date?: Pair; lang?: string[]; in?: string; part?: Pair; ord?: number; end?: boolean; source?: Pair; note?: Pair; href: string; open: boolean; /** Текст стоит на самой странице труда (texts.json). */ text?: boolean }
 export const WORKS = (data as unknown as { works: Work[] }).works;
+/** У RU карточки второй заголовок не всегда транслитерация. Эти проверенные
+ * английские названия принадлежат трудам с lang=["en"]; индийские названия
+ * даже у англоязычных трудов остаются отдельно. Не угадываем язык по ASCII. */
+const EN_TITLE = new Set([
+  "the-poriade-book-i",
+  "the-poriade-book-ii",
+  "maths-of-orissa-a-discourse-on-the-muts-in-orri",
+  "our-wants",
+  "speech-on-gautama",
+  "the-bhagavat-its-philosophy-its-ethics-and-its",
+  "reflections",
+  "thakur-haridas-verses-on-the-samadhi",
+  "the-temple-of-jagannatha-at-puri",
+  "the-akhras-monasteries-of-puri",
+  "the-personality-of-godhead",
+  "a-beacon-of-light",
+  "to-love-god",
+  "the-atibadis-of-orissa",
+  "the-marriage-system-of-bengal",
+  "review-of-nitya-rupa-samsthapanam",
+  "sri-caitanya-mahaprabhu-his-life-and-precepts",
+  "the-hindu-idols",
+  "the-harmonist-shree-sajjanatoshani",
+  "my-guru-puja",
+  "shree-brahma-samhita-fifth-chapter",
+  "the-vedanta-its-morphology-and-ontology",
+  "relative-worlds",
+  "a-few-words-on-vedanta",
+  "shri-chaitanya-s-teachings",
+  "what-should-be-the-true-aim-of-education",
+  "harmonist-1930-1",
+  "harmonist-1930-2",
+  "harmonist-1930-3",
+  "harmonist-1930-4",
+  "harmonist-letter-1927",
+]);
+const secondTitleLang = (w: Work) => EN_TITLE.has(w.id) && w.lang?.length === 1 && w.lang[0] === "en" ? "en" : "sa-Latn";
 const BY_ID = new Map(WORKS.map((w) => [w.id, w])), ROOT = "/acharya-books/works";
 
 /** Имена ачарьев полностью и адрес страницы каждого. */
@@ -102,9 +140,30 @@ const keepRuPrep = (s: string, lang: string) => lang === "ru" ? s.replace(/(?<![
 const glue = (s: string) => esc(s).replace(/(^|[\s«(])([А-Яа-яёЁ]{1,2}|для|при|над|под|без|the|a|of|to|in|on|by) (?=\S)/gi, "$1$2\u00a0").replace(/[\p{L}\p{M}\d]+(?:-[\p{L}\p{M}\d]+)+/gu, (w) => (w.length <= 18 ? w.replace(/-/g, "\u2011") : w));
 const go = (l: Lang, href: string) => esc(nearest(l, href));
 const page = (w: Work) => `${ROOT}/${w.id}`;
+/** Три номера The Harmonist читаются в библиотеке, а не на карточке труда.
+ * Счётчик и переход опираются на готовность именно этого языка, без чтения текста. */
+function harmonistChapter(w: Work, l: Lang): string {
+  if ((l !== "ru" && l !== "en") || !w.open || w.in !== "the-harmonist-shree-sajjanatoshani") return "";
+  const m = /^\/acharya-books\/the-harmonist\/([1-9]\d*)$/.exec(w.href);
+  if (!m) return "";
+  const p = placeAt(nearest(l, w.href));
+  if (p?.lang !== l || p.book?.id !== "bstharmonist" || p.tail.length !== 1 || p.tail[0] !== m[1]) return "";
+  const ready = p.side.ready[l][p.book.id] as { in?: string; chapters?: number } | undefined;
+  return ready && !ready.in && Number(m[1]) <= (ready.chapters ?? 0) ? w.href : "";
+}
 /** Строка списка. Сразу открывается чтение, если текст стоит на сайте. */
-const row = (l: Lang, w: Work, n = "") => `<li><a href="${go(l, w.href)}">${n ? `<i>${n}</i>` : ""}<b>${glue(titleOf(w, l))}</b>${l === "ru" && w.kind !== "saying" ? `<span lang="sa-Latn">${glue(w.title.en)}</span>` : ""}${w.kind !== "song" && aboutOf(w, l) ? `<small>${glue(aboutOf(w, l)!)}</small>` : l === "ru" && w.line ? `<small>${glue(w.line)}</small>` : ""}${(w.year && !w.ord) || w.open ? `<em>${[w.ord ? "" : w.year ?? "", w.open ? UI.read[l] : ""].filter(Boolean).map((x, i, a) => (i === a.length - 1 && w.open ? `<u>${x}</u>` : esc(x))).join("")}</em>` : ""}</a></li>`;
+const row = (l: Lang, w: Work, n = "") => `<li><a href="${go(l, w.href)}">${n ? `<i>${n}</i>` : ""}<b>${glue(titleOf(w, l))}</b>${l === "ru" && w.kind !== "saying" ? `<span lang="${secondTitleLang(w)}">${glue(w.title.en)}</span>` : ""}${w.kind !== "song" && aboutOf(w, l) ? `<small>${glue(aboutOf(w, l)!)}</small>` : l === "ru" && w.line ? `<small>${glue(w.line)}</small>` : ""}${(w.year && !w.ord) || w.open ? `<em>${[w.ord ? "" : w.year ?? "", w.open ? UI.read[l] : ""].filter(Boolean).map((x, i, a) => (i === a.length - 1 && w.open ? `<u>${x}</u>` : esc(x))).join("")}</em>` : ""}</a></li>`;
 const kids = (id: string) => WORKS.filter((w) => w.in === id).sort((a, b) => place(a) - place(b));
+const readableChildren = (children: Work[], l: Lang): number => children.filter(x => x.text || PARENTS.has(x.id) || harmonistChapter(x, l)).length;
+/** Только два журнала без полного корпуса: не скрываем уже доступные материалы оглавления. */
+function journalAvailability(w: Work, l: Lang, children: Work[]): string {
+  if ((l !== "ru" && l !== "en") || w.open || w.text || w.note || !["sri-sajjana-tosani", "the-harmonist-shree-sajjanatoshani"].includes(w.id)) return "";
+  const n = readableChildren(children, l);
+  if (!n) return "";
+  return l === "ru"
+    ? `В оглавлении доступны для чтения ${n} из ${children.length} материалов. Полный корпус журнала не размещён.`
+    : `${n} of ${children.length} entries in the contents are available to read. The complete journal archive is not available here.`;
+}
 /** Место части в книге: вступление впереди глав, заключение (end) после них. */
 const place = (w: Work) => (w.end ? 1e3 : w.ord ?? 0);
 const isPart = (w: Work) => w.kind === "chapter";
@@ -116,9 +175,9 @@ function one(w: Work, l: Lang, text: string): string {
   if (w.part) facts.push([UI.part, esc(saidOf(w.part, l))]); if (w.ord) facts.push([isPart(w) ? UI.chapter : UI.ord, String(w.ord)]);
   if (w.date && w.date[l] !== w.year) facts.push([UI.date, esc(saidOf(w.date, l))]); else if (w.year) facts.push([UI.year, esc(w.year.replace("-", "–"))]);
   if (w.lang?.length) facts.push([UI.lang, w.lang.map((x) => LANGS[x][l]).join(", ")]); if (w.source) facts.push([w.kind === "saying" ? UI.known : UI.source, up ? `<a href="${go(l, page(up))}">${esc(saidOf(w.source, l))}</a>` : esc(saidOf(w.source, l))]);
-  const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, page(x))}"><small>${UI[k][l]}</small>${esc(titleOf(x, l))}</a>` : "<span></span>");
-  return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${glue(titleOf(w, l))}</h1>${l === "ru" && w.kind !== "saying" ? `<p class="iast" lang="sa-Latn">${glue(w.title.en)}</p>` : ""}${aboutOf(w, l) ? `<p class="about">${glue(aboutOf(w, l)!)}</p>` : ""}<p class="by">${live(who.slug) ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
-    + (w.text || (w.open && own.length) ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${glue(w.note ? saidOf(w.note, l) : UI.soon[l])}</p>`)
+  const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, (w.id === "harmonist-1930-4" ? harmonistChapter(x, l) : "") || page(x))}"><small>${UI[k][l]}</small>${esc(titleOf(x, l))}</a>` : "<span></span>");
+  return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${glue(titleOf(w, l))}</h1>${l === "ru" && w.kind !== "saying" ? `<p class="iast" lang="${secondTitleLang(w)}">${glue(w.title.en)}</p>` : ""}${aboutOf(w, l) ? `<p class="about">${glue(aboutOf(w, l)!)}</p>` : ""}<p class="by">${live(who.slug) ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
+    + (w.text || (w.open && own.length) ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${glue(journalAvailability(w, l, own) || (w.note ? saidOf(w.note, l) : UI.soon[l]))}</p>`)
     + (facts.length ? `<dl>${facts.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") + text
     + (own.length ? `<ol class="list">${own.map((x) => row(l, x, x.ord ? String(x.ord) : "")).join("")}</ol>` : "")
     + (i >= 0 && near.length > 1 ? `<nav class="near">${step(near[i - 1], "prev")}${step(near[i + 1], "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
@@ -220,7 +279,7 @@ export function workDescription(p: WorkPage, text: Text | null): string {
   if (w.source) parts.push((w.kind === "saying" ? UI.known : UI.source)[l] + ": " + saidOf(w.source, l));
   const children = kids(w.id);
   if (children.length) {
-    const open = children.filter(x => x.text || PARENTS.has(x.id)).length;
+    const open = readableChildren(children, l);
     const count = {
       en: `Available to read: ${open} of ${children.length} entries in the contents.`,
       ru: `Доступно для чтения: ${open} из ${children.length} в оглавлении.`,
