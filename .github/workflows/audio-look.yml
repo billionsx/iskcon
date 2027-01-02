@@ -1,0 +1,29 @@
+name: Записи · снимки раздела на трёх экранах
+# Собирает ветку claude/zvuk, раздаёт её тем же воркером и снимает раздел в WebKit. Итог в ветке audio-look. Сайт не трогает.
+on:
+  push: { branches: [claude/zvuk-merki], paths: [tools/audio/look.mjs, tools/audio/plan.json, .github/workflows/audio-look.yml] }
+permissions: { contents: write }
+concurrency: { group: audio-look, cancel-in-progress: true }
+jobs:
+  look:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: claude/zvuk, path: site }
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: |
+          mkdir -p /tmp/g && cp tools/audio/look.mjs tools/audio/plan.json /tmp/g/; (cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null 2>&1 && npx playwright install webkit > /dev/null 2>&1) &
+          cd site && bun install > /dev/null 2>&1; cd apps/web && bun run build > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; mkdir -p /tmp/g/out; tail -40 /tmp/build.log > /tmp/g/out/build.txt; exit 0; }
+          mkdir -p dist/books; find dist -type f | wc -l; du -sh dist
+          (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done
+          mkdir -p /tmp/g/out; { find dist -type f | wc -l; du -sh dist; for u in /ru/srila-prabhupada/audio /ru/srila-prabhupada/audio/xxx /hi/srila-prabhupada/audio /sitemap.xml /katha/sp-sb-01; do curl -sk -o /dev/null -w "$u %{http_code} %{redirect_url} %{size_download}\n" https://localhost:8787$u; done; } > /tmp/g/out/serve.txt; tail -5 /tmp/dev.log >> /tmp/g/out/serve.txt
+          wait %1 || true
+      - timeout-minutes: 9
+        run: cd /tmp/g && [ -f out/build.txt ] || { for s in iphone ipad mac; do node look.mjs $s & done; wait; }
+      - if: always()
+        env: { TOKEN: "${{ github.token }}" }
+        run: cd /tmp/g/out && ls | wc -l && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки раздела [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/audio-look

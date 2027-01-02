@@ -1,0 +1,12 @@
+[{"go":"/ru/srila-prabhupada/audio","shot":"home"},{"shot":"home-full","full":true},{"type":[".au-find input","Бомбей 1974"],"shot":"search"},
+{"go":"/ru/srila-prabhupada/audio/srimad-bhagavatam-1","shot":"coll"},{"scroll":700,"shot":"coll-2"},{"scroll":700,"click":".au-row .au-n","n":3,"wait":9000,"shot":"bar"},
+{"name":"звук","run":"(()=>{const b=document.querySelector('.au-bar');return [document.body.className,b&&b.querySelector('.au-line-run i').style.transform,document.querySelector('.au-seek p')?.textContent]})()"},
+{"click":".au-row .au-more","n":4,"shot":"menu"},{"click":".au-menu button","n":2,"wait":400},
+{"click":".au-row a.au-t","n":5,"wait":2500,"shot":"record"},{"name":"звук после перехода","run":"[location.pathname,document.querySelector('.au-seek p')?.textContent,document.body.className]"},{"shot":"record-full","full":true},
+{"click":".au-lcd","wait":1500,"shot":"now"},{"click":".au-low [data-do=rate]","shot":"rates"},{"click":".au-menu button","n":3,"wait":300},{"click":".au-low [data-do=list]","shot":"queue"},{"click":".au-low [data-do=sleep]","shot":"sleep"},{"click":".au-menu button","n":2,"wait":300},
+{"back":true,"shot":"back","name":"после назад","run":"[location.pathname,document.querySelector('.au-now').open,document.body.className]"},{"back":true,"name":"ещё назад","run":"[location.pathname,scrollY,document.querySelector('.au-seek p')?.textContent]"},
+{"only":"mac","click":".au-bar [data-do=queue]","shot":"mac-queue"},
+{"go":"/ru/srila-prabhupada/audio/bhagavad-gita","shot":"bg"},{"click":".au-row a.au-t","n":2,"wait":1500},{"click":"[data-verse]","wait":2500,"shot":"verse"},
+{"go":"/ru/srila-prabhupada/audio/bhajans","shot":"bhajans"},{"click":"[data-play-all]","wait":7000},{"click":".au-lcd","wait":1200,"shot":"now-music"},
+{"go":"/ru/srila-prabhupada/audio/favorites","shot":"fav"},{"go":"/ru/srila-prabhupada/audio/1974","shot":"year"},{"go":"/srila-prabhupada/audio","shot":"en"},{"go":"/srila-prabhupada/audio/morning-walks","shot":"en-walks"},{"go":"/srila-prabhupada/audio/nectar-of-devotion","shot":"en-nod"},
+{"name":"старый адрес","run":"fetch('/katha/sp-sb-01').then(r=>r.url)"}]
