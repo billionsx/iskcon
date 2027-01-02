@@ -58,17 +58,24 @@ def tower_data():
         prefix="photo.chhatri."+id
         group="inner" if id.startswith("inner") else "outer"
         w=m("photo.chhatri."+group+".roofWidth"); dep=m("photo.chhatri."+group+".roofDepth")
-        x=m(prefix+".x"); y=m(prefix+".y")
+        signx=-1 if "-west-" in id else 1
+        signy=1 if id.endswith("rear") else -1
+        if group=="inner":
+            x=signx*m("rcp.innerTowerOffset");y=signy*m("rcp.innerTowerOffset");wall=m("rcp.innerTowerWall")
+            plan_ids=["rcp.innerTowerOffset","rcp.innerTowerWall"]
+        else:
+            x=signx*(m("rcp.centerToWing")+m("rcp.wingTowerOffset"));y=signy*m("rcp.wingTowerOffset");wall=m("rcp.wingTowerWall")
+            plan_ids=["rcp.centerToWing","rcp.wingTowerOffset","rcp.wingTowerWall"]
         e=m("photo."+group+"Chhatri.eaveEL"); t=m("photo."+group+"Chhatri.tipEL")
-        ids=[prefix+".x",prefix+".y","photo.chhatri."+group+".roofWidth","photo.chhatri."+group+".roofDepth","photo."+group+"Chhatri.eaveEL","photo."+group+"Chhatri.tipEL"]
-        rows.append(dict(id=id,group=group,x=x,y=y,w=w,dep=dep,e=e,t=t,ids=ids))
+        ids=plan_ids+["photo.chhatri."+group+".roofWidth","photo.chhatri."+group+".roofDepth","photo."+group+"Chhatri.eaveEL","photo."+group+"Chhatri.tipEL"]
+        rows.append(dict(id=id,group=group,x=x,y=y,w=w,dep=dep,wall=wall,e=e,t=t,ids=ids))
     return rows
 def bounds(ts):
     return [min(t["x"]-t["w"]/2 for t in ts),max(t["x"]+t["w"]/2 for t in ts),min(t["y"]-t["dep"]/2 for t in ts),max(t["y"]+t["dep"]/2 for t in ts)]
-def union_prisms(name,rects,levels,ids):
+def union_prisms(name,rects,levels,ids,ground):
     """Exact axis-aligned union of the provisional block envelopes. No overlapping coplanar exterior faces."""
     xs=sorted({v for r in rects for v in r[:2]});ys=sorted({v for r in rects for v in r[2:4]})
-    zs=sorted({0.0,*levels,*[r[4] for r in rects]})
+    zs=sorted({ground,*levels,*[r[4] for r in rects]})
     nx,ny,nz=len(xs)-1,len(ys)-1,len(zs)-1
     occupied=set()
     for i in range(nx):
@@ -106,39 +113,46 @@ def model():
     bpy.ops.object.select_all(action="SELECT");bpy.ops.object.delete(use_global=False)
     scene=bpy.context.scene;scene.unit_settings.system="METRIC";scene.unit_settings.scale_length=1
     ts=tower_data();inside=[t for t in ts if t["group"]=="inner"]
-    west=[t for t in ts if t["id"].startswith("outer-west")];east=[t for t in ts if t["id"].startswith("outer-east")]
-    b=bounds(inside);w=bounds(west);e=bounds(east);w[1]=b[0];e[0]=b[1]
+    ground=m("rcp.groundELHypothesis")
+    # RCP wall/axis estimates, independent of the roof-width estimates.
+    mainHalf=m("rcp.innerTowerOffset")+m("rcp.innerTowerWall")/2
+    wingHalf=m("rcp.wingWallWidth")/2;centerToWing=m("rcp.centerToWing")
     base=m("el.temple");centralTop=m("photo.mainDrum.bottomEL");sideTop=m("photo.sideDrum.bottomEL")
-    # Exterior union of rectangular proxies eliminates z-fighting at overlapping towers/wings.
-    # No inferred offsets between physical storeys: neutral bands are assigned to existing elevations.
-    rects=[[*b,centralTop],[*w,sideTop],[*e,sideTop]]
+    rects=[[-mainHalf,mainHalf,-mainHalf,mainHalf,centralTop]]
+    for x in (-centerToWing,centerToWing):
+        rects.append([x-wingHalf,x+wingHalf,-wingHalf,wingHalf,sideTop])
     for t in ts:
-        x,y,W,B,z=t["x"],t["y"],t["w"],t["dep"],t["e"]
-        rects.append([x-W/2,x+W/2,y-B/2,y+B/2,z])
+        x,y,W,z=t["x"],t["y"],t["wall"],t["e"]
+        rects.append([x-W/2,x+W/2,y-W/2,y+W/2,z])
     stopIds=("el.utility","el.pujari","el.temple","el.museum1","el.museum2","el.museum3","el.service","el.chhatri")
     levels=sorted(m(x) for x in stopIds)
-    ids=list(dict.fromkeys([x for t in ts for x in t["ids"]]+list(stopIds)+["photo.mainDrum.bottomEL","photo.sideDrum.bottomEL"]))
-    mass=union_prisms("Body_Plinth_Levels_TowerEnvelope",rects,levels,ids)
+    ids=list(dict.fromkeys([x for t in ts for x in t["ids"]]+list(stopIds)+["photo.mainDrum.bottomEL","photo.sideDrum.bottomEL","rcp.wingWallWidth","rcp.groundELHypothesis"]))
+    mass=union_prisms("Body_Plinth_Levels_TowerEnvelope",rects,levels,ids,ground)
     mass["rectangular_proxies"]=json.dumps(rects)
+    # Portico projection + stair platform are plan guides only. Their placement/height are not verified.
+    scene["P9_planGuides"]=json.dumps({"porticoFrontY":-mainHalf-m("rcp.frontPorticoProjection"),
+        "stairPlatformWidth":m("rcp.stairPlatformWidth"),"stairPlatformDepth":m("rcp.stairPlatformDepth"),
+        "note":"No exact portico width or height and no stair elevation. Plan guide only; not drawn as exterior volume."})
+    scene["P9_groundEL"]=ground
     for t in ts:
         x,y,W,B,z,apex=t["x"],t["y"],t["w"],t["dep"],t["e"],t["t"]
         dome("Chhatri_"+t["id"],x,y,z,W/2,B/2,apex-z,t["ids"],"ellipsoid proxy")
-    baseline=m("photo.sideRingBaseline")
-    centers={"main":(m("photo.mainShell.fitCenterX"),m("photo.mainShell.fitCenterY")),"west":(-baseline/2,0),"east":(baseline/2,0)}
+    baseline=2*m("rcp.centerToWing")
+    centers={"main":(0,0),"west":(-baseline/2,0),"east":(baseline/2,0)}
     for p,center in centers.items():
         z=m("el.ring" if p=="main" else "photo."+p+".ringEL")
         start=centralTop if p=="main" else sideTop
         r=m(p+".diameter")/2;h=m(p+".rise")
-        ids=[p+".diameter",p+".rise","el.ring" if p=="main" else "photo."+p+".ringEL","photo.sideRingBaseline","photo.mainRing.x","photo.mainRing.y","photo.mainDrum.bottomEL" if p=="main" else "photo.sideDrum.bottomEL"]
+        ids=[p+".diameter",p+".rise","el.ring" if p=="main" else "photo."+p+".ringEL","rcp.centerToWing","photo.mainDrum.bottomEL" if p=="main" else "photo.sideDrum.bottomEL"]
         cylinder("Drum_"+p,center,start,z,r,ids,"Radius temporarily equal to structural shell radius; drum diameter not yet measured.")
         family="main" if p=="main" else "side"
         upper="photo."+family+"Shell.upperDiameter"
         power=DATA["roughModel"][family+"ShellProfilePower"]
-        dome("Shell_"+p,*center,z,r,r,h,ids+[upper,"photo.mainShell.fitCenterX","photo.mainShell.fitCenterY"],"photo fitted truncated envelope",power,m(upper)/(2*r))
+        dome("Shell_"+p,*center,z,r,r,h,ids+[upper,"rcp.centerToWing"],"photo fitted truncated envelope",power,m(upper)/(2*r))
     # These are annotation coordinates, not geometry; kalash and chakras deliberately absent until later PR.
-    marks={"main_chakra":(*centers["main"],m("height.chakra")),"lightning":(*centers["main"],m("height.tip")),"west_chakra":(*centers["west"],m("photo.west.chakraTopEL")),"east_chakra":(*centers["east"],m("photo.east.chakraTopEL"))}
+    marks={"main_chakra":(*centers["main"],ground+m("height.chakra")),"lightning":(*centers["main"],ground+m("height.tip")),"main_chakra_alt107":(*centers["main"],ground+m("rcp.mainChakraHeightHypothesis")),"west_chakra":(*centers["west"],m("photo.west.chakraTopEL")),"east_chakra":(*centers["east"],m("photo.east.chakraTopEL"))}
     scene["P9_annotations"]=json.dumps(marks)
-    scene["P9_warning"]="SCHEMATIC ROUGH VOLUME. No exact footprint, no calibrated nadir, no decoration, print, or release. Main 113/118m are annotation heights relative assumed EL0."
+    scene["P9_warning"]="SCHEMATIC ROUGH VOLUME. No exact footprint, no calibrated nadir, no decoration, print, or release. RCP plan approx, ground EL=-1.45 conditional on 12m floor; main 113/118m above this hypothetical ground. Alternative 107m annotation only."
     return marks
 def camera_perspective(name,params,wh):
     az,d,h,f,pitch,px,py,roll=params
@@ -151,7 +165,7 @@ def camera_perspective(name,params,wh):
     cam.type="PERSP";cam.sensor_fit="HORIZONTAL";cam.sensor_width=36;cam.lens=f*36/wh[0];cam.shift_x=(wh[0]/2-px)/wh[0];cam.shift_y=(py-wh[1]/2)/wh[0];cam.clip_end=10000
     return obj
 def camera_top():
-    s=CAL["top"]["scenes"][0];L=s["left"];R=s["right"];dx=R[0]-L[0];dy=R[1]-L[1];length=math.hypot(dx,dy);ex=dx/length;ey=dy/length;scale=m("photo.sideRingBaseline")/length
+    s=CAL["top"]["scenes"][0];L=s["left"];R=s["right"];dx=R[0]-L[0];dy=R[1]-L[1];length=math.hypot(dx,dy);ex=dx/length;ey=dy/length;scale=CAL["top"]["metresPerPixel"]
     mid=((L[0]+R[0])/2,(L[1]+R[1])/2);r=Vector((ex,ey,0));u=Vector((-ey,ex,0))
     p=r*((256-mid[0])*scale)+u*((mid[1]-128)*scale)+Vector((0,0,300))
     cam=bpy.data.cameras.new("Top");obj=bpy.data.objects.new("Top",cam);bpy.context.collection.objects.link(obj)
@@ -166,7 +180,7 @@ def configure():
 def render_one(camera,wh,out):
     scene=bpy.context.scene;scene.camera=camera;scene.render.resolution_x=wh[0];scene.render.resolution_y=wh[1];scene.render.filepath=str(out);bpy.ops.render.render(write_still=True)
 def main():
-    args=argparse.ArgumentParser();args.add_argument("--out",required=True);args.add_argument("--no-render",action="store_true");args.add_argument("--camera-set",choices=("prior","refined"),default="refined");argv=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [];opts=args.parse_args(argv);out=Path(opts.out).resolve();out.mkdir(parents=True,exist_ok=True)
+    args=argparse.ArgumentParser();args.add_argument("--out",required=True);args.add_argument("--no-render",action="store_true");args.add_argument("--camera-set",choices=("prior","refined","rcp"),default="rcp");argv=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [];opts=args.parse_args(argv);out=Path(opts.out).resolve();out.mkdir(parents=True,exist_ok=True)
     marks=model();configure();meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
     neutral=bpy.data.materials.new("Neutral rough shell");neutral.diffuse_color=(0.75,0.75,0.75,1)
     for obj in meshes:
@@ -178,15 +192,15 @@ def main():
     for obj in meshes:
         bm=bmesh.new();bm.from_mesh(obj.data);closed[obj.name]=all(e.is_manifold for e in bm.edges);bm.free()
     assert all(closed.values()),closed
-    report={"cameraSet":opts.camera_set,"closedPrimitiveMeshes":closed,"meshes":len(meshes),"shells":3,"chhatri":8,"annotationPoints":marks,"notReadyForPrint":True,"boundingBox":{axis:[min((o.matrix_world@Vector(c))[j] for o in meshes for c in o.bound_box),max((o.matrix_world@Vector(c))[j] for o in meshes for c in o.bound_box)] for j,axis in enumerate(("x","y","z"))}}
+    report={"cameraSet":opts.camera_set,"groundEL":bpy.context.scene["P9_groundEL"],"planGuides":json.loads(bpy.context.scene["P9_planGuides"]),"planSource":"RCP20/ARCH2; mirror west; structural shell diameters unchanged","closedPrimitiveMeshes":closed,"meshes":len(meshes),"shells":3,"chhatri":8,"annotationPoints":marks,"notReadyForPrint":True,"boundingBox":{axis:[min((o.matrix_world@Vector(c))[j] for o in meshes for c in o.bound_box),max((o.matrix_world@Vector(c))[j] for o in meshes for c in o.bound_box)] for j,axis in enumerate(("x","y","z"))}}
     # Save only local Blender file; publish neither photos nor large model in repository.
     bpy.ops.wm.save_as_mainfile(filepath=str(out/"tovp-rough.blend"))
     if not opts.no_render:
-        p=CAL["perspective"];fit=p["fit2"]["values"];frames=p["frames"];ref={v["source"]:v["camera"] for v in p["roughCameraRefinement"]["views"]}
+        p=CAL["perspective"];fit=p["fit2"]["values"];frames=p["frames"];ref={v["source"]:v["camera"] for v in p["roughCameraRefinement"]["views"]};rcp={v["source"]:v["camera"] for v in p.get("rcpCameraRefinement",{}).get("views",[])}
         for i,name in [(0,"Rear"),(1,"Front")]:
-            wh=frames[i]["wh"];cam=camera_perspective(name,ref[frames[i]["id"]] if opts.camera_set=="refined" else fit[11+8*i:19+8*i],wh);render_one(cam,wh,out/(name+".png"))
+            wh=frames[i]["wh"];cam=camera_perspective(name,rcp[frames[i]["id"]] if opts.camera_set=="rcp" else ref[frames[i]["id"]] if opts.camera_set=="refined" else fit[11+8*i:19+8*i],wh);render_one(cam,wh,out/(name+".png"))
         for frame,name in zip(p["extraFrames"],["East","West"]):
-            cam=camera_perspective(name,ref[frame["id"]] if opts.camera_set=="refined" else frame["camera"],frame["wh"]);render_one(cam,frame["wh"],out/(name+".png"))
+            cam=camera_perspective(name,rcp[frame["id"]] if opts.camera_set=="rcp" else ref[frame["id"]] if opts.camera_set=="refined" else frame["camera"],frame["wh"]);render_one(cam,frame["wh"],out/(name+".png"))
         cam=camera_top();render_one(cam,[512,256],out/"Top.png")
     (out/"rough-report.json").write_text(json.dumps(report,indent=2)+"\n");print(json.dumps(report))
 if __name__=="__main__":main()
