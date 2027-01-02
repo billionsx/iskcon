@@ -2,7 +2,7 @@
  * Общая верхняя строка и подвал сайта над библиотекой. Слово владельца 30.12.2026: «Все страницы должны быть связаны со всеми страницами
  * единого сайта mahabhava.com через удобную навигацию в точности apple.com». Разметка, вид и поведение — ../dhama/menu, здесь только место.
  */
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { footBar, globalBar, localBar, type Menu } from "../dhama/menu/menu";
 import { parseBookPath } from "../bookPath";
 import { wireFoot, wireMenu } from "../dhama/menu/menu.client";
@@ -11,6 +11,7 @@ import { BASE, LANG, tx } from "../i18n";
 import { useLibraryLinks } from "./useLibraryLinks";
 import { SHELF_NAME } from "./shell";
 import { rememberChapterLanguage } from "./chapterLanguage";
+import { rememberVerseLanguage } from "./proseEntry";
 
 /** here — адрес из ../dhama/pages.ts: полка, её поиск, избранное, заметки; у книги адрес полки и своё имя. */
 export interface Place { here: string; other: string; name?: string }
@@ -67,9 +68,9 @@ function bindReaderNext(root: HTMLElement, main: HTMLElement, currentPath: () =>
 }
 
 /** Внутри книги прокручивается не окно, а активный лист. */
-export function SiteBar({ verseBar, place, work, path, tabs, go }: {
+export function SiteBar({ verseBar, place, work, path, tabs, go, captureVerse }: {
   verseBar: HTMLDivElement; place: Place; work?: string; path: string;
-  tabs: readonly { href: string; label: string }[]; go: (url: string) => void;
+  tabs: readonly { href: string; label: string }[]; go: (url: string) => void; captureVerse?: RefObject<() => void>;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const route = useRef(go);
@@ -122,7 +123,7 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
       last = scroller;
       wired = wireMenu(el, {
         scroller,
-        onLang: rememberChapterLanguage,
+        onLang: (e: MouseEvent) => { rememberVerseLanguage(e, captureVerse?.current); return rememberChapterLanguage(e); },
         onTop: () => { scroller.scrollTop = 0; },
         onGo: (url: string) => {
           if (url !== BASE && !url.startsWith(BASE + "/")) return false;
@@ -173,9 +174,9 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
 }
 
 /** Единый подвал: указатель сайта. */
-export function SiteFoot({ place }: { place: Place; next?: boolean }) {
+export function SiteFoot({ place, captureVerse }: { place: Place; next?: boolean; captureVerse?: RefObject<() => void> }) {
   const box = useRef<HTMLDivElement>(null), light = useLight(), { here, other, name } = place, html = useMemo(() => { const m = menu(place, light); return footBar(m); }, [here, other, name, light]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => wireFoot(box.current!, {onLang: rememberChapterLanguage}), [html]);
+  useEffect(() => wireFoot(box.current!, {onLang: (e: MouseEvent) => { rememberVerseLanguage(e, captureVerse?.current); return rememberChapterLanguage(e); }}), [html, captureVerse]);
   return <div ref={box} className="lib-end" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
