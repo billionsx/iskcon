@@ -1,0 +1,453 @@
+[
+ {
+  "id": "top",
+  "block": "pl-hero",
+  "title": {
+   "en": "Gaurāṅga",
+   "ru": "Гауранга"
+  },
+  "media": "hero",
+  "cite": "a1.3",
+  "chapter": {
+   "ru": "Герой Гауранга Лилы",
+   "en": "A hero of Gaurāṅga Līlā"
+  },
+  "two": true
+ },
+ {
+  "id": "tabs",
+  "block": "pl-tabs",
+  "two": true
+ },
+ {
+  "id": "highlights",
+  "block": "pl-glance",
+  "cites": [
+   "a13.20",
+   "a7.9",
+   "a4.102",
+   "a7.23",
+   "a3.50"
+  ],
+  "own": {
+   "cards": [
+    {
+     "kind": "quote",
+     "label": {
+      "ru": "Вечер явления",
+      "en": "The evening of the appearance"
+     },
+     "cite": "a13.20",
+     "to": "who"
+    },
+    {
+     "kind": "quote",
+     "label": {
+      "ru": "Кришна и вечные спутники",
+      "en": "Kṛṣṇa and the eternal associates"
+     },
+     "cite": "a7.9",
+     "to": "tattva"
+    },
+    {
+     "kind": "quote",
+     "label": {
+      "ru": "Санкиртана",
+      "en": "Saṅkīrtana"
+     },
+     "cite": "a4.102",
+     "to": "reasons"
+    },
+    {
+     "kind": "quote",
+     "label": {
+      "ru": "Дар Панча-таттвы",
+      "en": "The gift of the Pañca-tattva"
+     },
+     "cite": "a7.23",
+     "to": "panca-tattva"
+    },
+    {
+     "kind": "quote",
+     "label": {
+      "ru": "Святое имя в Кали-югу",
+      "en": "The holy name in Kali-yuga"
+     },
+     "cite": "a3.50",
+     "to": "prediction"
+    }
+   ]
+  },
+  "two": true
+ },
+ {
+  "id": "who",
+  "block": "pl-who",
+  "chapter": {
+   "ru": "Явление и уход",
+   "en": "Appearance and disappearance"
+  },
+  "title": {
+   "ru": "Гауранга Махапрабху в Навадвипе и Джаганнатха Пури",
+   "en": "Gaurāṅga Mahāprabhu in Navadvīpa and Jagannātha Purī"
+  },
+  "cites": [
+   "a13.8",
+   "a13.19",
+   "a13.72",
+   "a13.74",
+   "a13.11",
+   "a13.12",
+   "a13.13",
+   "a13.9",
+   "a17.275",
+   "a13.10"
+  ],
+  "own": {
+   "tab": {
+    "ru": "Явление и уход",
+    "en": "Appearance and disappearance"
+   },
+   "facts": [
+    {
+     "label": {
+      "ru": "Место явления",
+      "en": "Place of appearance"
+     },
+     "text": {
+      "ru": "Навадвипа, Бенгалия.",
+      "en": "Navadvīpa, Bengal."
+     },
+     "cite": "a13.8"
+    },
+    {
+     "cite": "a13.9",
+     "label": {
+      "ru": "Год явления",
+      "en": "Year of appearance"
+     },
+     "text": {
+      "ru": "1407 год эры Шака.",
+      "en": "Śaka 1407."
+     }
+    },
+    {
+     "label": {
+      "ru": "День явления",
+      "en": "Day of appearance"
+     },
+     "text": {
+      "ru": "Вечер полнолуния месяца пхалгуна.",
+      "en": "The full-moon evening of Phālguna."
+     },
+     "cite": "a13.19"
+    },
+    {
+     "label": {
+      "ru": "Родители",
+      "en": "Parents"
+     },
+     "text": {
+      "ru": "Джаганнатха Мишра и Шачи-деви.",
+      "en": "Jagannātha Miśra and Śacīdevī."
+     },
+     "cite": "a13.72"
+    },
+    {
+     "label": {
+      "ru": "Старший брат",
+      "en": "Elder brother"
+     },
+     "text": {
+      "ru": "Вишварупа.",
+      "en": "Viśvarūpa."
+     },
+     "cite": "a13.74"
+    },
+    {
+     "label": {
+      "ru": "Санньяса",
+      "en": "Sannyāsa"
+     },
+     "text": {
+      "ru": "На исходе двадцать четвёртого года жизни.",
+      "en": "At the close of the twenty-fourth year."
+     },
+     "cite": "a13.11"
+    },
+    {
+     "label": {
+      "ru": "Первые шесть лет после санньясы",
+      "en": "The first six years after sannyāsa"
+     },
+     "text": {
+      "ru": "Путешествия по Южной Индии, Бенгалии и Вриндавану.",
+      "en": "Journeys through South India, Bengal and Vṛndāvana."
+     },
+     "cite": "a13.12"
+    },
+    {
+     "label": {
+      "ru": "Последние восемнадцать лет",
+      "en": "The final eighteen years"
+     },
+     "text": {
+      "ru": "Джаганнатха Пури, Орисса.",
+      "en": "Jagannātha Purī, Orissa."
+     },
+     "cite": "a13.13"
+    },
+    {
+     "label": {
+      "ru": "Год ухода",
+      "en": "Year of disappearance"
+     },
+     "text": {
+      "ru": "1455 год эры Шака.",
+      "en": "Śaka 1455."
+     },
+     "cite": "a13.9"
+    }
+   ],
+   "tiles": [
+    {
+     "label": {
+      "ru": "Волна",
+      "en": "Wave"
+     },
+     "value": {
+      "ru": "Гауранга Лила",
+      "en": "Gaurāṅga Līlā"
+     },
+     "href": "/lineage#1",
+     "wide": true,
+     "big": true
+    },
+    {
+     "label": {
+      "ru": "В Радха Кришна Лиле",
+      "en": "In Rādhā Kṛṣṇa Līlā"
+     },
+     "value": {
+      "ru": "Кришна, сын Яшоды",
+      "en": "Kṛṣṇa, the son of Yaśodā"
+     },
+     "cite": "a17.275",
+     "wide": true
+    },
+    {
+     "label": {
+      "ru": "Лет от явления до ухода",
+      "en": "Years from appearance to disappearance"
+     },
+     "value": {
+      "ru": "48",
+      "en": "48"
+     },
+     "cite": "a13.8",
+     "num": true,
+     "wide": true
+    },
+    {
+     "label": {
+      "ru": "Года до санньясы",
+      "en": "Years before sannyāsa"
+     },
+     "value": {
+      "ru": "24",
+      "en": "24"
+     },
+     "cite": "a13.10",
+     "num": true,
+     "wide": true
+    },
+    {
+     "label": {
+      "ru": "Года после санньясы",
+      "en": "Years after sannyāsa"
+     },
+     "value": {
+      "ru": "24",
+      "en": "24"
+     },
+     "cite": "a13.11",
+     "num": true,
+     "wide": true
+    }
+   ]
+  },
+  "two": true
+ },
+ {
+  "id": "tattva",
+  "block": "pl-two",
+  "chapter": {
+   "ru": "Гауранга Махапрабху в двух лилах",
+   "en": "Gaurāṅga Mahāprabhu in two līlās"
+  },
+  "title": {
+   "ru": "Сын Яшоды явился в доме Шачи-деви",
+   "en": "The son of Yaśodā appeared in the home of Śacīdevī"
+  },
+  "cite": "a1.5",
+  "cites": [
+   "a17.275"
+  ],
+  "own": {
+   "tab": {
+    "ru": "Таттва",
+    "en": "Tattva"
+   },
+   "hereIn": {
+    "ru": "Радха Кришна Лила",
+    "en": "Rādhā Kṛṣṇa Līlā"
+   },
+   "here": {
+    "ru": "Сын Яшоды",
+    "en": "The son of Yaśodā"
+   },
+   "thereIn": {
+    "ru": "Гауранга Лила",
+    "en": "Gaurāṅga Līlā"
+   },
+   "there": {
+    "ru": "Сын Шачи-деви",
+    "en": "The son of Śacīdevī"
+   },
+   "other": {
+    "ru": "Стихи о двух лилах",
+    "en": "Verses on the two līlās"
+   }
+  },
+  "two": true
+ },
+ {
+  "id": "reasons",
+  "block": "pl-chapter",
+  "chapter": {
+   "ru": "Причины прихода",
+   "en": "Reasons for appearing"
+  },
+  "title": {
+   "ru": "Три сокровенных желания Кришны",
+   "en": "Three intimate desires of Kṛṣṇa"
+  },
+  "text": {
+   "ru": "Гауранга Махапрабху принёс в мир нама-санкиртану, совместное воспевание святого имени. Чтобы объяснить сокровенную причину прихода Гауранги Махапрабху, Шрила Кришнадас Кавирадж Госвами начинает рассказ с любви Шримати Радхарани к Кришне.",
+   "en": "Gaurāṅga Mahāprabhu brought nāma-saṅkīrtana, the congregational chanting of the holy name, to the world. To explain the inner purpose of the appearance of Gaurāṅga Mahāprabhu, Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī begins with Śrīmatī Rādhārāṇī’s love for Kṛṣṇa."
+  },
+  "cite": "a1.6",
+  "cites": [
+   "a3.19",
+   "a4.266",
+   "a4.267",
+   "a4.268"
+  ],
+  "own": {
+   "tab": {
+    "ru": "Причины прихода",
+    "en": "Reasons for appearing"
+   }
+  },
+  "two": true
+ },
+ {
+  "id": "panca-tattva",
+  "block": "pl-ladder",
+  "chapter": {
+   "ru": "Панча-таттва",
+   "en": "Pañca-tattva"
+  },
+  "title": {
+   "ru": "Кришна явился в пяти обликах",
+   "en": "Kṛṣṇa appeared in five forms"
+  },
+  "text": {
+   "ru": "Под именем Панча-таттвы Шрила Кришнадас Кавирадж Госвами называет пять личностей. Все пятеро вместе пели святое имя, танцевали и дарили любовь к Кришне.",
+   "en": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī names five persons as the Pañca-tattva. Together they chanted the holy name, danced and gave others love of Kṛṣṇa."
+  },
+  "cites": [
+   "a7.6",
+   "a7.10",
+   "a7.12",
+   "a7.13",
+   "a7.17",
+   "a7.16",
+   "a7.22",
+   "a7.169"
+  ],
+  "own": {
+   "tab": {
+    "ru": "Панча-таттва",
+    "en": "Pañca-tattva"
+   },
+   "steps": [
+    {
+     "label": {
+      "ru": "Гауранга Махапрабху",
+      "en": "Gaurāṅga Mahāprabhu"
+     },
+     "cite": "a7.10"
+    },
+    {
+     "label": {
+      "ru": "Нитьянанда Прабху",
+      "en": "Nityānanda Prabhu"
+     },
+     "cite": "a7.12"
+    },
+    {
+     "label": {
+      "ru": "Адвайта Ачарья",
+      "en": "Advaita Ācārya"
+     },
+     "cite": "a7.13"
+    },
+    {
+     "label": {
+      "ru": "Гададхара Пандит",
+      "en": "Gadādhara Paṇḍita"
+     },
+     "cite": "a7.17"
+    },
+    {
+     "label": {
+      "ru": "Шриваса Тхакур",
+      "en": "Śrīvāsa Ṭhākura"
+     },
+     "cite": "a7.16"
+    }
+   ],
+   "top": "a7.22",
+   "topLabel": {
+    "ru": "Санкиртана Панча-таттвы",
+    "en": "Saṅkīrtana of the Pañca-tattva"
+   }
+  },
+  "two": true
+ },
+ {
+  "id": "prediction",
+  "block": "pl-chapter",
+  "chapter": {
+   "ru": "Предсказание в «Шримад-Бхагаватам»",
+   "en": "The prophecy in Śrīmad-Bhāgavatam"
+  },
+  "title": {
+   "ru": "Как поклоняются Кришне в Кали-югу",
+   "en": "How Kṛṣṇa is worshipped in Kali-yuga"
+  },
+  "text": {
+   "ru": "Царь Ними спросил, как люди поклоняются Верховной Личности Бога в разные эпохи. В ответе Карабхаджаны Муни о Кали-юге Шрила Кришнадас Кавирадж Госвами указывает на признаки явления Гауранги Махапрабху.",
+   "en": "King Nimi asked how people worship the Supreme Personality of Godhead in different ages. Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī draws attention to the signs of Gaurāṅga Mahāprabhu in Karabhājana Muni’s answer about Kali-yuga."
+  },
+  "cite": "a3.52",
+  "own": {
+   "tab": {
+    "ru": "Предсказание",
+    "en": "Prophecy"
+   }
+  },
+  "two": true
+ }
+]
