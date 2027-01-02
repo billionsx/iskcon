@@ -200,3 +200,10 @@ arabian-sea|Arabian Sea|Аравийское море|-|14.0,65.0|
 bay-of-bengal|Bay of Bengal|Бенгальский залив|-|15.0,88.0|
 suez-canal|Suez Canal|Суэцкий канал|-|30.6,32.33|
 strait-of-gibraltar|Strait of Gibraltar|Гибралтарский пролив|-|35.97,-5.5|
+malta|Malta|Мальта|MT|35.9,14.51|
+gibraltar|Gibraltar|Гибралтар|GI|36.14,-5.35|
+long-island|Long Island|Лонг-Айленд|~US|40.79,-73.13|
+kyoto|Kyoto|Киото|JP|35.01,135.77|
+konigstein|Königstein|Кёнигштайн|DE|50.18,8.47|Koenigstein
+bad-homburg|Bad Homburg|Бад-Хомбург|DE|50.23,8.62|
+wheeling|Wheeling|Уилинг|US|40.06,-80.72|

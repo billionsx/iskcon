@@ -161,7 +161,7 @@ for (const r of db("entity_relations") as any[]) {
 }
 /** Открытый состав Махабхава Дхамы. */
 const roster = json<any>(path(ROOT, "docs/data/dhama/original-extras.json")).roster as { title: string; items: { name: string; id?: string }[] }[];
-let inDhama = 0; for (const g of roster) for (const i of g.items) { if (!i.id) continue; const n = nodes.get(personKey(i.id)); if (n) { n.dhama = 1; n.rank = Math.max(n.rank, 55); inDhama++; } else miss(`состав Дхамы: ${i.name} (${i.id})`); }
+let inDhama = 0; for (const g of roster) for (const i of g.items) { if (!i.id) continue; const n = nodes.get(personKey(i.id)) ?? nodes.get(real(`place:${i.id}`)); if (n) { n.dhama = 1; n.rank = Math.max(n.rank, 55); inDhama++; } else miss(`состав Дхамы: ${i.name} (${i.id})`); }
 
 /* ── святые места ── */
 const dhamaKey: Record<string, string> = {};
