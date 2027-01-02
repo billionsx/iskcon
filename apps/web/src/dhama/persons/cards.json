@@ -168,5 +168,25 @@
    "en": "Governor of King Pratāparudra and a most intimate friend of Gaurāṅga Mahāprabhu. For ten nights Gaurāṅga Mahāprabhu listened to Śrīla Rāmānanda Rāya on the bank of the Godāvarī.",
    "ru": "Наместник царя Пратапарудры и очень близкий друг Гауранги Махапрабху. Десять ночей Гауранга Махапрабху слушал Шрилу Рамананду Рая на берегу Годавари."
   }
+ },
+ {
+  "slug": "jayapataka-swami-maharaja",
+  "id": "jayapataka-swami",
+  "photo": {
+   "src": "/media/persona/jayapataka-swami/hero-960.webp",
+   "set": "/media/persona/jayapataka-swami/hero-640.webp 640w, /media/persona/jayapataka-swami/hero-960.webp 960w, /media/persona/jayapataka-swami/hero-1080.webp 1080w",
+   "ar": [
+    1080,
+    1080
+   ]
+  },
+  "alt": {
+   "en": "Jayapatākā Svāmī Mahārāja smiling, Māyāpur",
+   "ru": "Джаяпатака Свами Махарадж улыбается, Маяпур"
+  },
+  "line": {
+   "en": "More than fifty years of building the world headquarters in Māyāpur entrusted by Śrīla Prabhupāda.",
+   "ru": "Более пятидесяти лет строит в Маяпуре мировой центр, который поручил Шрила Прабхупада."
+  }
  }
 ]
