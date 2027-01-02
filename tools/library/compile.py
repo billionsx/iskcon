@@ -245,7 +245,12 @@ def span(x):
 def compile_book(st, root, skip=(), kept=None):
     """Книга в том виде, в каком её берут экраны ISKCON ONE LOVE: оглавление, лист главы (номер и перевод), стих целиком, глава целиком (печать), указатель слов."""
     lang, book = root.split("/"); have = st.list(root); work = WORK.get(book, book)
-    if root not in have: print(f"{root}: ещё не собрана"); return None
+    if root not in have and root != "ru/cc": print(f"{root}: ещё не собрана"); return None
+    if root == "ru/cc": have.add(root)
+    if kept is None and root == "ru/cc":
+        top0 = st.get("en/cc").replace("/en/library/cc", "/ru/library/cc"); rest = sorted(have - {root})
+        with ThreadPoolExecutor(24) as ex: kept = dict(zip(rest, ex.map(st.get, rest)))
+        kept[root] = top0
     if kept is None:
         with ThreadPoolExecutor(24) as ex: kept = dict(zip(sorted(have), ex.map(st.get, sorted(have))))
     raw = dict(kept)
