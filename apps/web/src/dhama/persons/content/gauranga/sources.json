@@ -1,4 +1,16 @@
 {
+ "a1.3": {
+  "work": "cc",
+  "ref": "adi.1.3",
+  "part": "translation",
+  "first": "3",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 1 · текст 3",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 1 · Text 3",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/1/3/",
+   "en": "https://vedabase.io/en/library/cc/adi/1/3/"
+  }
+ },
  "a1.3-5": {
   "work": "cc",
   "ref": "adi.1.3-5",
@@ -47,6 +59,54 @@
    "en": "https://vedabase.io/en/library/cc/adi/1/6/"
   }
  },
+ "a13.10": {
+  "work": "cc",
+  "ref": "adi.13.10",
+  "part": "translation",
+  "first": "10",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 10",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 10",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/13/10/",
+   "en": "https://vedabase.io/en/library/cc/adi/13/10/"
+  }
+ },
+ "a13.11": {
+  "work": "cc",
+  "ref": "adi.13.11",
+  "part": "translation",
+  "first": "11",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 11",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 11",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/13/11/",
+   "en": "https://vedabase.io/en/library/cc/adi/13/11/"
+  }
+ },
+ "a13.12": {
+  "work": "cc",
+  "ref": "adi.13.12",
+  "part": "translation",
+  "first": "12",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 12",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 12",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/13/12/",
+   "en": "https://vedabase.io/en/library/cc/adi/13/12/"
+  }
+ },
+ "a13.13": {
+  "work": "cc",
+  "ref": "adi.13.13",
+  "part": "translation",
+  "first": "13",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 13",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 13",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/13/13/",
+   "en": "https://vedabase.io/en/library/cc/adi/13/13/"
+  }
+ },
  "a13.15-17": {
   "work": "cc",
   "ref": "adi.13.15-17",
@@ -57,6 +117,18 @@
   "urls": {
    "ru": "https://vedabase.io/ru/library/cc/adi/13/15/",
    "en": "https://vedabase.io/en/library/cc/adi/13/15/"
+  }
+ },
+ "a13.19": {
+  "work": "cc",
+  "ref": "adi.13.19",
+  "part": "translation",
+  "first": "19",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 19",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 19",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/13/19/",
+   "en": "https://vedabase.io/en/library/cc/adi/13/19/"
   }
  },
  "a13.19-20": {
@@ -71,6 +143,18 @@
    "en": "https://vedabase.io/en/library/cc/adi/13/19/"
   }
  },
+ "a13.20": {
+  "work": "cc",
+  "ref": "adi.13.20",
+  "part": "translation",
+  "first": "20",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 20",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 20",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/13/20/",
+   "en": "https://vedabase.io/en/library/cc/adi/13/20/"
+  }
+ },
  "a13.59-60": {
   "work": "cc",
   "ref": "adi.13.59-60",
@@ -83,6 +167,18 @@
    "en": "https://vedabase.io/en/library/cc/adi/13/59/"
   }
  },
+ "a13.72": {
+  "work": "cc",
+  "ref": "adi.13.72",
+  "part": "translation",
+  "first": "72",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 72",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 72",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/13/72/",
+   "en": "https://vedabase.io/en/library/cc/adi/13/72/"
+  }
+ },
  "a13.72-74": {
   "work": "cc",
   "ref": "adi.13.72-74",
@@ -93,6 +189,18 @@
   "urls": {
    "ru": "https://vedabase.io/ru/library/cc/adi/13/72/",
    "en": "https://vedabase.io/en/library/cc/adi/13/72/"
+  }
+ },
+ "a13.74": {
+  "work": "cc",
+  "ref": "adi.13.74",
+  "part": "translation",
+  "first": "74",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 74",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 74",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/13/74/",
+   "en": "https://vedabase.io/en/library/cc/adi/13/74/"
   }
  },
  "a13.8": {
@@ -563,6 +671,18 @@
    "en": "https://vedabase.io/en/library/cc/adi/3/19/"
   }
  },
+ "a3.50": {
+  "work": "cc",
+  "ref": "adi.3.50",
+  "part": "translation",
+  "first": "50",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 3 · текст 50",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 3 · Text 50",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/3/50/",
+   "en": "https://vedabase.io/en/library/cc/adi/3/50/"
+  }
+ },
  "a3.52": {
   "work": "cc",
   "ref": "adi.3.52",
@@ -587,6 +707,18 @@
    "en": "https://vedabase.io/en/library/cc/adi/4/102/"
   }
  },
+ "a4.266": {
+  "work": "cc",
+  "ref": "adi.4.266",
+  "part": "translation",
+  "first": "266",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 4 · текст 266",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 4 · Text 266",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/4/266/",
+   "en": "https://vedabase.io/en/library/cc/adi/4/266/"
+  }
+ },
  "a4.266-268": {
   "work": "cc",
   "ref": "adi.4.266-268",
@@ -597,6 +729,78 @@
   "urls": {
    "ru": "https://vedabase.io/ru/library/cc/adi/4/266/",
    "en": "https://vedabase.io/en/library/cc/adi/4/266/"
+  }
+ },
+ "a4.267": {
+  "work": "cc",
+  "ref": "adi.4.267",
+  "part": "translation",
+  "first": "267",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 4 · текст 267",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 4 · Text 267",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/4/267/",
+   "en": "https://vedabase.io/en/library/cc/adi/4/267/"
+  }
+ },
+ "a4.268": {
+  "work": "cc",
+  "ref": "adi.4.268",
+  "part": "translation",
+  "first": "268",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 4 · текст 268",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 4 · Text 268",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/4/268/",
+   "en": "https://vedabase.io/en/library/cc/adi/4/268/"
+  }
+ },
+ "a7.10": {
+  "work": "cc",
+  "ref": "adi.7.10",
+  "part": "translation",
+  "first": "10",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 7 · текст 10",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 7 · Text 10",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/7/10/",
+   "en": "https://vedabase.io/en/library/cc/adi/7/10/"
+  }
+ },
+ "a7.12": {
+  "work": "cc",
+  "ref": "adi.7.12",
+  "part": "translation",
+  "first": "12",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 7 · текст 12",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 7 · Text 12",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/7/12/",
+   "en": "https://vedabase.io/en/library/cc/adi/7/12/"
+  }
+ },
+ "a7.13": {
+  "work": "cc",
+  "ref": "adi.7.13",
+  "part": "translation",
+  "first": "13",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 7 · текст 13",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 7 · Text 13",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/7/13/",
+   "en": "https://vedabase.io/en/library/cc/adi/7/13/"
+  }
+ },
+ "a7.16": {
+  "work": "cc",
+  "ref": "adi.7.16",
+  "part": "translation",
+  "first": "16",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 7 · текст 16",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 7 · Text 16",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/7/16/",
+   "en": "https://vedabase.io/en/library/cc/adi/7/16/"
   }
  },
  "a7.169": {
@@ -611,6 +815,30 @@
    "en": "https://vedabase.io/en/library/cc/adi/7/169/"
   }
  },
+ "a7.17": {
+  "work": "cc",
+  "ref": "adi.7.17",
+  "part": "translation",
+  "first": "17",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 7 · текст 17",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 7 · Text 17",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/7/17/",
+   "en": "https://vedabase.io/en/library/cc/adi/7/17/"
+  }
+ },
+ "a7.22": {
+  "work": "cc",
+  "ref": "adi.7.22",
+  "part": "translation",
+  "first": "22",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 7 · текст 22",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 7 · Text 22",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/7/22/",
+   "en": "https://vedabase.io/en/library/cc/adi/7/22/"
+  }
+ },
  "a7.22-24": {
   "work": "cc",
   "ref": "adi.7.22-24",
@@ -623,6 +851,18 @@
    "en": "https://vedabase.io/en/library/cc/adi/7/22/"
   }
  },
+ "a7.23": {
+  "work": "cc",
+  "ref": "adi.7.23",
+  "part": "translation",
+  "first": "23",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 7 · текст 23",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 7 · Text 23",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/7/23/",
+   "en": "https://vedabase.io/en/library/cc/adi/7/23/"
+  }
+ },
  "a7.6": {
   "work": "cc",
   "ref": "adi.7.6",
@@ -633,6 +873,18 @@
   "urls": {
    "ru": "https://vedabase.io/ru/library/cc/adi/7/6/",
    "en": "https://vedabase.io/en/library/cc/adi/7/6/"
+  }
+ },
+ "a7.9": {
+  "work": "cc",
+  "ref": "adi.7.9",
+  "part": "translation",
+  "first": "9",
+  "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 7 · текст 9",
+  "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 7 · Text 9",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/cc/adi/7/9/",
+   "en": "https://vedabase.io/en/library/cc/adi/7/9/"
   }
  },
  "b.112": {
@@ -3558,6 +3810,30 @@
    "en": "https://vedabase.io/en/library/cc/madhya/9/93/"
   }
  },
+ "s5.19": {
+  "work": "sb",
+  "ref": "11.5.19",
+  "part": "translation",
+  "first": "19",
+  "ru": "«Шримад-Бхагаватам» · песнь 11 · глава 5 · текст 19",
+  "en": "Śrīmad-Bhāgavatam · Canto 11 · Chapter 5 · Text 19",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/sb/11/5/19/",
+   "en": "https://vedabase.io/en/library/sb/11/5/19/"
+  }
+ },
+ "s5.20": {
+  "work": "sb",
+  "ref": "11.5.20",
+  "part": "translation",
+  "first": "20",
+  "ru": "«Шримад-Бхагаватам» · песнь 11 · глава 5 · текст 20",
+  "en": "Śrīmad-Bhāgavatam · Canto 11 · Chapter 5 · Text 20",
+  "urls": {
+   "ru": "https://vedabase.io/ru/library/sb/11/5/20/",
+   "en": "https://vedabase.io/en/library/sb/11/5/20/"
+  }
+ },
  "s5.32": {
   "work": "sb",
   "ref": "11.5.32",
@@ -3573,7 +3849,10 @@
  "tlc.12": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "Caitanya Mahāprabhu was born in Māyāpur,",
+  "locator": {
+   "start": "Caitanya Mahāprabhu",
+   "occurrence": 1
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3584,7 +3863,10 @@
  "tlc.14": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "His mother’s father, Paṇḍita Nīlāmbara Cakravartī,",
+  "locator": {
+   "start": "His mother’s",
+   "occurrence": 1
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3595,7 +3877,10 @@
  "tlc.23": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "In His eighth year, He was",
+  "locator": {
+   "start": "In His",
+   "occurrence": 1
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3606,7 +3891,10 @@
  "tlc.26": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "It was at the age of",
+  "locator": {
+   "start": "It was",
+   "occurrence": 1
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3617,7 +3905,10 @@
  "tlc.32": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "It was at the age of",
+  "locator": {
+   "start": "It was",
+   "occurrence": 3
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3628,7 +3919,10 @@
  "tlc.44": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "He then resolved to be a",
+  "locator": {
+   "start": "He then",
+   "occurrence": 1
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3639,7 +3933,10 @@
  "tlc.63": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "Caitanya visited numerous places in southern",
+  "locator": {
+   "start": "Caitanya visited",
+   "occurrence": 1
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3650,7 +3947,10 @@
  "tlc.65": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "Upon His return to Purī, Rāja",
+  "locator": {
+   "start": "Upon His",
+   "occurrence": 2
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3661,7 +3961,10 @@
  "tlc.69": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "Caitanya trained him up in spirituality",
+  "locator": {
+   "start": "Caitanya trained",
+   "occurrence": 1
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3672,7 +3975,10 @@
  "tlc.70": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "There He resided in the house",
+  "locator": {
+   "start": "There He",
+   "occurrence": 2
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
@@ -3683,7 +3989,10 @@
  "tlc.76": {
   "work": "tlc",
   "ref": "prologue",
-  "locator": "From this time, that is, from",
+  "locator": {
+   "start": "From this",
+   "occurrence": 1
+  },
   "part": "prose",
   "ru": "Шрила Бхактивинода Тхакур · «Учение Шри Чайтаньи» · пролог",
   "en": "Śrīla Bhaktivinoda Ṭhākura · Teachings of Lord Caitanya · Prologue",
