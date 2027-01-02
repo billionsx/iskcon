@@ -1,0 +1,18 @@
+  окно place-puri: 118…844 из 844
+
+══ /ru/praudha-maya 390 · экранов 31.0 · находок 2 · 45 с
+  снимок мягкий: 1
+    /media/persona/praudha-maya/devi-close-v2-640.webp ×1 | pl-hero-pic > IMG 0.90
+  снимок крупнее своей чёткости: 1
+    /media/persona/praudha-maya/devi-found-v3-640.webp ×1 | pl-lila-pic.pl-plate > IMG 313 на экране, чёткий до 243
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-v2-640.webp грузится, /media/persona/praudha-maya/devi-side-v2-640.webp грузится, /media/persona/praudha-maya/shila-v2-640.webp грузится, /media/persona/praudha-maya/devi-front-v2-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+
+══ /ru/gauranga-book 390 · экранов 5.1 · находок 1 · 9 с
+  предлог в конце строки: 1
+    about > P ×1 | одежды; можно заработать себе на / ожерелья, браслеты, кольца
+
+══ /ru/acharya-books/works 390 · экранов 3.7 · находок 1 · 9 с
+  знак в начале строки: 1
+     > LI ×1 | Саджджана, Нириха / Sajjana, Nirīha / Безразличие к материальным приобретениям / — качество преданного, назван
+
+══ /ru/what-is-mahabhava 390 · экранов 11.8 · находок 0 · 17 с
