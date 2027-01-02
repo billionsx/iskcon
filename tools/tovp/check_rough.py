@@ -51,29 +51,35 @@ def round2(x):return round(float(x),2)
 def main():
     a=argparse.ArgumentParser();a.add_argument("--renders",required=True);a.add_argument("--photos");a.add_argument("--out",required=True);opts=a.parse_args();renders=Path(opts.renders);out=Path(opts.out);out.mkdir(parents=True,exist_ok=True)
     scene=json.loads((renders/"rough-report.json").read_text());marks=scene["annotationPoints"]
-    if scene.get("cameraSet")=="refined":
-        ref={q["source"]:q["camera"] for q in p["roughCameraRefinement"]["views"]}
+    if scene.get("cameraSet") in ("refined","rcp"):
+        ref={q["source"]:q["camera"] for q in p["rcpCameraRefinement" if scene["cameraSet"]=="rcp" else "roughCameraRefinement"]["views"]}
         for v,key in zip(views[:4],["wiki","ilove","PSE","PWest"]):v["camera"]=ref[key]
     mapping={"M":"main_chakra","W":"west_chakra","E":"east_chakra"}
-    report=[];svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1260" viewBox="0 0 1600 1260"><rect width="1600" height="1260" fill="#111827"/><text x="35" y="45" font-family="sans-serif" font-size="27" fill="white">TOVP · rough volume / measured contour points (not exact)</text>']
+    report=[];svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1260" viewBox="0 0 1600 1260"><rect width="1600" height="1260" fill="#111827"/><text x="35" y="45" font-family="sans-serif" font-size="27" fill="white">TOVP · RCP rough volume / measured contour (not exact)</text>']
     for i,v in enumerate(views):
         im=Image.open(renders/(v["name"]+".png")).convert("RGBA");assert list(im.size)==v["wh"]
         mask=np.asarray(im)[:,:,3]>127;bound=boundary(mask);dist=distance_transform_edt(~bound)
         actual=[]
         if v["camera"]:
             c=v["camera"];center=marks["main_chakra"][:2]
-            height_px=float(np.linalg.norm(camera_project(c,(*center,D["height.tip"]))-camera_project(c,(*center,0))))
+            ground=scene.get("groundEL",0);height_px=float(np.linalg.norm(camera_project(c,(*center,ground+D["height.tip"]))-camera_project(c,(*center,ground))))
         else:
             height_px=D["height.tip"]/cal["top"]["metresPerPixel"]
         for x,y in v["sample"]:
             actual.append(float(dist[y,x]))
         exterior=[d for j,d in enumerate(actual) if j not in interior[v["name"]]]
         error={"name":v["name"],"source":v["source"],"heightPx":round2(height_px),"n":len(exterior),"allSamples":len(actual),"allMixedRmsPct":round2(np.sqrt(np.mean(np.array(actual)**2))*100/height_px),"allMixedMaxPct":round2(np.max(actual)*100/height_px),"meanPct":round2(np.mean(exterior)*100/height_px),"rmsPct":round2(np.sqrt(np.mean(np.array(exterior)**2))*100/height_px),"maxPct":round2(np.max(exterior)*100/height_px),"within1pctCount":sum(x<=height_px*.01 for x in exterior),"points":[{"px":pt,"d_px":round2(d),"pct":round2(d*100/height_px),"kind":"interior feature" if j in interior[v["name"]] else "visible approximate perimeter","reason":interior[v["name"]].get(j)} for j,(pt,d) in enumerate(zip(v["sample"],actual))],"tips":[]}
+        error["transitionGatePct"]={"Rear":3,"Front":3,"East":5,"West":5}.get(v["name"])
+        error["transitionPass"]=None if error["transitionGatePct"] is None else bool(np.max(exterior)*100/height_px<=error["transitionGatePct"])
         if v["camera"]:
             for n,pt in v["tip"].items():
                 pred=camera_project(v["camera"],marks[mapping[n]])
                 delta=np.linalg.norm(pred-pt)
-                error["tips"].append({"point":n,"observed":pt,"projected":[round2(x) for x in pred],"pct":round2(delta*100/height_px),"withinHalfPct":bool(delta<=height_px*.005)})
+                tip={"point":n,"observed":pt,"projected":[round2(x) for x in pred],"pct":round2(delta*100/height_px),"withinHalfPct":bool(delta<=height_px*.005)}
+                if n=="M" and "main_chakra_alt107" in marks:
+                    alt=camera_project(v["camera"],marks["main_chakra_alt107"])
+                    tip["alt107Pct"]=round2(np.linalg.norm(alt-pt)*100/height_px)
+                error["tips"].append(tip)
         report.append(error)
         # SVG fill from downsampled own alpha: measurement points retain original coordinates.
         w,h=im.size;pw=730;ph=440;sh=min(pw/w,ph/h)
@@ -98,8 +104,8 @@ def main():
             for q in error["tips"]:
                 x,y=q["observed"];xp,yp=q["projected"];draw.line((x,y,xp,yp),fill="#ffff00",width=2);draw.ellipse((x-4,y-4,x+4,y+4),outline="#ffff00",width=2)
             overlay.save(out/(v["name"]+"-private.png"))
-    svg.append('<text x="35" y="1235" font-size="16" font-family="sans-serif" fill="#d1d5db">Green: ≤1%; orange: &gt;1%; purple: interior feature (excluded); yellow: annotation residual. Gray: original rough mass only. Missing finishing, unknown axes and perspective.</text></svg>')
+    svg.append('<text x="35" y="1235" font-size="16" font-family="sans-serif" fill="#d1d5db">Green: ≤1%; orange: &gt;1%; purple: interior feature (excluded); yellow: annotation residual. Gray: RCP rough mass; plan and datum conditional. No finishing. Transition criteria: 3% front/rear, 5% sides; original targets 1%/0.5%.</text></svg>')
     (out/"rough-overlay.svg").write_text("".join(svg))
-    (out/"contour-check.json").write_text(json.dumps({"model":scene,"metric":"distance to nearest sampled alpha boundary / projection of 118m height; top 118m/map pixel scale; visible sample points only; no hidden-contour claim","views":report,"passes":False},indent=2)+"\n")
+    (out/"contour-check.json").write_text(json.dumps({"model":scene,"metric":"distance to nearest sampled alpha boundary / projection of 118m height; top 118m/map pixel scale; visible sample points only; no hidden-contour claim","views":report,"passesOriginal":all(r["maxPct"]<=1 and all(t["withinHalfPct"] for t in r["tips"]) for r in report),"passesTransitionFourSides":all(r["transitionPass"] for r in report[:4]),"passes":False},indent=2)+"\n")
     for r in report:print(r["name"],r["n"],r["rmsPct"],r["maxPct"],r["within1pctCount"],r["tips"])
 if __name__=="__main__":main()
