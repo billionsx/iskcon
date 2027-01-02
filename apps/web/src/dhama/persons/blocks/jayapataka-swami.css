@@ -11,7 +11,7 @@
 /* общие строки: ссылка на запись источника, место, подпись под снимком, цитата */
 [class*="b-jp-"] a:not(.pl-nm, .pill) { color: inherit; text-decoration: underline solid 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 [class*="b-jp-"] .pl-ref { margin-top: var(--sp-source); }
-[class*="b-jp-"] .jp-pl { position: relative; letter-spacing: inherit; text-align: left; text-decoration: underline dotted 1px; text-underline-offset: 3px; }
+[class*="b-jp-"] .jp-pl { position: relative; text-align: left; text-decoration: underline dotted 1px; text-underline-offset: 3px; }
 [class*="b-jp-"] figcaption { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: var(--sp-caption); }
 .jp-said > p { font-family: var(--scripture); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); text-wrap: pretty; }
 .jp-said.big > p, .jp-two > p { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
@@ -107,7 +107,7 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 .jp-tlists li { padding-block: var(--sp-row); border-top: 1px solid var(--line); }
 .jp-tlists h4 { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: balance; margin: 0; }
 .jp-tlists li p { font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); margin-top: var(--sp-1); text-wrap: pretty; }
-.jp-tlists li .jp-at { color: var(--ink-2); } .jp-tlists li .pl-ref { margin-top: var(--sp-source); }
+.jp-tlists li .jp-at { color: var(--ink-2); } .jp-tlists li .jp-at .jp-pl { letter-spacing: var(--k-card); } .jp-tlists li .pl-ref { margin-top: var(--sp-source); }
 @media (min-width: 735px) { .jp-tlists li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-5); } .jp-tlists li > div { max-width: 620px; } }
 
 /* ── Храм Ведического Планетария ── */
@@ -226,7 +226,7 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 @media (min-width: 1069px) { .jp-kinds { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; } }
 .jp-list h3 { margin-top: var(--sp-6); } .jp-list .jp-days { margin-top: var(--sp-2); }
 .jp-days li.m p { font-weight: 600; } .jp-days li.stay time, .jp-days li.stay button { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } .jp-days li.stay { padding-block: var(--sp-1); }
-.jp-days small .jp-pl { display: inline; } .jp-days .jp-pl::after { content: ""; position: absolute; inset: -14px -8px; } .jp-days small em { font-style: normal; }
+.jp-days small .jp-pl { display: inline; letter-spacing: var(--k-note); } .jp-days .jp-pl::after { content: ""; position: absolute; inset: -14px -8px; } .jp-days small em { font-style: normal; }
 .jp-none { padding-block: var(--sp-6); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); }
 .jp-moves { margin-top: var(--sp-6); border-top: 1px solid var(--line); } .jp-moves summary, .jp-main summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 64px; } .jp-moves summary h3 { margin: 0; }
 .jp-main { margin-top: var(--sp-10); } .jp-main .pl-plus { flex: none; }
