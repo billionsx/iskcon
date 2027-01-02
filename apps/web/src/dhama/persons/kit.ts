@@ -127,7 +127,7 @@ export const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go
 export interface Dated { when: string; text: string; id?: string }
 export interface Period { years: string; name?: string; rows: Dated[] }
 const datedRows = (rows: Dated[]): string => `<dl>${rows.map((x) => `<div${x.id ? ` id="${x.id}"` : ""}><dt>${x.when}</dt><dd>${x.text}</dd></div>`).join("")}</dl>`;
-export const dates = (periods: Period[]): string => `<div class="pl-dates">${periods.map((p, i) => `<details${i ? "" : " open"}><summary><span><b>${p.years}</b>${p.name ? `<small>${p.name}</small>` : ""}</span><i class="pl-plus" aria-hidden="true"></i></summary>${datedRows(p.rows)}</details>`).join("")}</div>`;
+export const dates = (periods: Period[], shut = false): string => `<div class="pl-dates">${periods.map((p, i) => `<details${i || shut ? "" : " open"}><summary><span><b>${p.years}</b>${p.name ? `<small>${p.name}</small>` : ""}</span><i class="pl-plus" aria-hidden="true"></i></summary>${datedRows(p.rows)}</details>`).join("")}</div>`;
 /** Те же строки без периодов: первые видны, остальные по нажатию. */
 export const datesShort = (rows: Dated[], shown: number, all: string): string => `<div class="pl-dates">${datedRows(rows.slice(0, shown))}${rows.length > shown ? `<details class="pl-rest"><summary><span class="pill quiet">${all}</span></summary>${datedRows(rows.slice(shown))}</details>` : ""}</div>`;
 

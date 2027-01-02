@@ -92,7 +92,7 @@ export const blocks: Record<string, Block> = {
     return part(c, s, { title: w(c, s.chapter), body: `${loud(c, s.cites![0])}${dates(groups)}${s.cites![1] ? said(c, s.cites![1]) : ""}${go(c, "prabhupada-books", own<Words>(s.own, "go"))}` });
   },
   /** Святое имя: он поёт, рядом студия. */
-  "sp-name": (c, s) => { const n = own<Words[]>(s.own, "notes"); return part(c, s, { shots: [{ id: s.media!, cap: w(c, n[0]) }], body: shot(c, { id: s.pics![0], cap: w(c, n[1]) }, true, 1) }); },
+  "sp-name": (c, s) => { const n = own<Words[]>(s.own, "notes"); return part(c, s, { shots: [{ id: s.media!, cap: w(c, n[0]) }], body: `<div class="pl-shot">${shot(c, { id: s.pics![0], cap: w(c, n[1]) }, true, 1)}</div>` }); },
   "sp-last": (c, s) => part(c, s, { body: loud(c, s.cite!) }),
   /** Вопрос репортёра и ответ. */
   "sp-never": (c, s) => part(c, s, { kick: own<Words>(s.own, "who"), title: set(cited(own<Words>(s.own, "ask")[c.lang], c.lang), c.lang), body: loud(c, s.cite!) }),
