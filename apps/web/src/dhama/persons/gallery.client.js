@@ -1,0 +1,59 @@
+/* Просмотр снимков страницы (kit.ts: gallery). Образец: приложение «Фото» Apple, docs/dhama/galereya.md. */
+(() => {
+  /* просмотр снимков: вырастает из своей клетки, листается пальцем, приближается двумя, закрывается вниз */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".pl-photos").forEach((grid) => {
+  const raw = grid.nextElementSibling;
+  const S = JSON.parse(raw.textContent), U = JSON.parse(grid.dataset.ui), cells = [...grid.children];
+  const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  let dlg, track, strip, info, count, at = 0, z = 1, px = 0, py = 0, slides = [];
+  const fit = (s) => { const r = Math.min(innerWidth / s.w, innerHeight / s.h, innerWidth > 734 && s.real ? s.real / s.w : 9); return [s.w * r, s.h * r]; };
+  const make = () => {
+    dlg = document.createElement("dialog"); dlg.className = "pl-view"; dlg.setAttribute("aria-label", grid.getAttribute("aria-label"));
+    dlg.innerHTML = `<div class="vw-track"></div><div class="vw-top"><button type="button" class="vw-x" aria-label="${U.close}">${ic("M6 6l12 12M18 6L6 18")}</button><p></p><button type="button" class="vw-i" aria-label="${U.info}">${ic("M12 11v6M12 7.2v.1M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z")}</button></div><button type="button" class="vw-side vw-prev" aria-label="${U.prev}">${ic("M14.5 5L8 12l6.5 7")}</button><button type="button" class="vw-side vw-next" aria-label="${U.next}">${ic("M9.5 5L16 12l-6.5 7")}</button><div class="vw-strip">${S.map((s, i) => `<button type="button" data-i="${i}" aria-label="${i + 1}"><img src="${s.thumb}" alt="" loading="lazy" width="44" height="44"></button>`).join("")}</div><div class="vw-info"></div>`;
+    document.body.append(dlg); track = dlg.querySelector(".vw-track"); strip = dlg.querySelector(".vw-strip"); info = dlg.querySelector(".vw-info"); count = dlg.querySelector(".vw-top p");
+    dlg.querySelector(".vw-x").addEventListener("click", () => shut()); dlg.querySelector(".vw-i").addEventListener("click", () => dlg.classList.toggle("told"));
+    dlg.querySelector(".vw-prev").addEventListener("click", () => turn(-1)); dlg.querySelector(".vw-next").addEventListener("click", () => turn(1));
+    strip.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); });
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); shut(); });
+    dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") turn(1); if (e.key === "ArrowLeft") turn(-1); });
+    addEventListener("resize", () => dlg.open && lay()); hands();
+  };
+  const slide = (i) => { const s = S[i]; if (!s) return null; const el = document.createElement("div"), im = new Image(); el.className = "vw-slide"; el.dataset.i = i; im.alt = s.text; im.draggable = false; im.sizes = "100vw"; im.srcset = s.set; im.src = s.low; im.style.backgroundImage = `url(${s.thumb})`; el.append(im); track.append(el); return el; };
+  const size = (el) => { const [w, h] = fit(S[el.dataset.i]), im = el.firstChild; im.style.width = w + "px"; im.style.height = h + "px"; im.style.margin = `${-h / 2}px 0 0 ${-w / 2}px`; };
+  const lay = (dx = 0, slow = false) => { slides.forEach((el) => { const k = el.dataset.i - at; el.style.transition = slow && !calm ? "transform .36s cubic-bezier(.22,.8,.24,1)" : "none"; el.style.transform = `translate3d(${k * (innerWidth + 24) + dx}px,0,0)`; size(el); }); paint(); };
+  const paint = (slow) => { const el = slides.find((x) => +x.dataset.i === at); if (!el) return; const im = el.firstChild; im.style.transition = slow && !calm ? "transform .34s cubic-bezier(.22,.8,.24,1)" : "none"; im.style.transform = `translate3d(${px}px,${py}px,0) scale(${z})`; };
+  const fill = () => { const want = [at - 1, at, at + 1].filter((i) => S[i]); slides = slides.filter((el) => want.includes(+el.dataset.i) || (el.remove(), false)); want.forEach((i) => { if (!slides.some((el) => +el.dataset.i === i)) slides.push(slide(i)); }); };
+  const mark = (slow) => { const s = S[at]; count.replaceChildren(...[s.place, s.date].filter(Boolean).map((t) => { const e = document.createElement("span"); e.textContent = t; return e; })); count.hidden = !s.date && !s.place;
+    info.innerHTML = s.map || ""; const h = document.createElement("h3"), dl = document.createElement("dl"); h.textContent = s.text; (s.rows || []).forEach(([t, vs]) => { const d = document.createElement("div"), a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = t; vs.forEach(([v, u], i) => { if (i) b.append(", "); if (u) { const l = document.createElement("a"); l.href = u; l.target = "_blank"; l.rel = "noopener"; l.className = "pl-src-go"; l.textContent = v; b.append(l); } else b.append(v); }); d.append(a, b); dl.append(d); }); info.append(h, dl);
+    [...strip.children].forEach((b, i) => (i === at ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"))); const b = strip.children[at]; strip.scrollTo({ left: b.offsetLeft + 22 - innerWidth / 2, behavior: slow && !calm ? "smooth" : "auto" }); };
+  const go = (i) => { z = 1; px = py = 0; paint(); at = i; fill(); lay(); mark(true); };
+  const turn = (k) => { if (!S[at + k]) return lay(0, true); z = 1; px = py = 0; paint(true); at += k; fill(); slides.forEach((el) => { if (+el.dataset.i === at + k) { el.style.transition = "none"; el.style.transform = `translate3d(${k * 2 * (innerWidth + 24)}px,0,0)`; } }); requestAnimationFrame(() => lay(0, true)); mark(true); };
+  const cellBox = () => cells[at].getBoundingClientRect();
+  const grow = (i) => { if (!dlg) make(); at = i; z = 1; px = py = 0; slides.forEach((x) => x.remove()); slides = []; dlg.classList.remove("told", "bare"); dlg.showModal(); document.documentElement.style.overflow = "hidden"; fill(); lay(); mark();
+    if (calm) return; const c = cellBox(), im = slides.find((x) => +x.dataset.i === at).firstChild, [w, h] = fit(S[at]), k = Math.max(c.width / w, c.height / h);
+    im.animate([{ transform: `translate3d(${c.left + c.width / 2 - innerWidth / 2}px,${c.top + c.height / 2 - innerHeight / 2}px,0) scale(${k})`, clipPath: `inset(${Math.max(0, (h - c.height / k) / 2)}px ${Math.max(0, (w - c.width / k) / 2)}px)` }, { transform: "none", clipPath: "inset(0)" }], { duration: 380, easing: "cubic-bezier(.22,.8,.24,1)" }); dlg.animate([{ backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: "#000" }], { duration: 300 }); };
+  const shut = () => { dlg.classList.remove("told"); dlg.classList.add("bare"); const c0 = cells[at], end = () => { dlg.close(); document.documentElement.style.overflow = ""; c0.focus({ preventScroll: true }); dlg.style.backgroundColor = ""; }; let c = cellBox(); if (c.bottom < 60 || c.top > innerHeight - 20) { c0.scrollIntoView({ block: "center", behavior: "instant" }); c = cellBox(); } if (calm) return end();
+    const im = slides.find((x) => +x.dataset.i === at).firstChild, [w, h] = fit(S[at]), k = Math.max(c.width / w, c.height / h), was = im.style.transform || "none"; z = 1; px = py = 0;
+    dlg.animate([{}, { backgroundColor: "rgba(0,0,0,0)" }], { duration: 300, fill: "forwards" }).onfinish = (e) => { end(); e.target.cancel(); a.cancel(); };
+    const a = im.animate([{ transform: was, clipPath: "inset(0)" }, { transform: `translate3d(${c.left + c.width / 2 - innerWidth / 2}px,${c.top + c.height / 2 - innerHeight / 2}px,0) scale(${k})`, clipPath: `inset(${Math.max(0, (h - c.height / k) / 2)}px ${Math.max(0, (w - c.width / k) / 2)}px)` }], { duration: 300, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }); };
+  const hold = () => { const [w, h] = fit(S[at]), mx = Math.max(0, (w * z - innerWidth) / 2), my = Math.max(0, (h * z - innerHeight) / 2); px = Math.max(-mx, Math.min(mx, px)); py = Math.max(-my, Math.min(my, py)); };
+  const zoomAt = (x, y, to) => { const cx = x - innerWidth / 2, cy = y - innerHeight / 2; px = cx - (cx - px) * (to / z); py = cy - (cy - py) * (to / z); z = to; };
+  const hands = () => {
+    const on = new Map(); let from = null, kind = "", tap = 0, late = 0;
+    track.addEventListener("pointerdown", (e) => { track.setPointerCapture(e.pointerId); on.set(e.pointerId, [e.clientX, e.clientY]); const p = [...on.values()]; from = on.size === 2 ? { d: Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), z, px, py } : { x: e.clientX, y: e.clientY, px, py, t: e.timeStamp }; kind = on.size === 2 ? "pinch" : ""; });
+    track.addEventListener("pointermove", (e) => { if (!on.has(e.pointerId) || !from) return; on.set(e.pointerId, [e.clientX, e.clientY]); const p = [...on.values()];
+      if (kind === "pinch") { if (p.length < 2) return; const d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), to = Math.max(.7, Math.min(5, from.z * d / from.d)); zoomAt((p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2, to); return paint(); }
+      const dx = e.clientX - from.x, dy = e.clientY - from.y; if (!kind && Math.hypot(dx, dy) > 8) kind = z > 1.02 ? "pan" : Math.abs(dx) > Math.abs(dy) ? "swipe" : dy > 0 ? "pull" : "up";
+      if (kind === "pan") { px = from.px + dx; py = from.py + dy; paint(); } else if (kind === "swipe") lay(S[at - Math.sign(dx)] ? dx : dx * .3); else if (kind === "pull") { const el = slides.find((x) => +x.dataset.i === at).firstChild; el.style.transform = `translate3d(${dx}px,${dy}px,0) scale(${1 - Math.min(.35, dy / 900)})`; dlg.style.backgroundColor = `rgba(0,0,0,${1 - Math.min(.8, dy / 400)})`; dlg.classList.add("bare"); } });
+    const up = (e) => { if (!on.delete(e.pointerId) || !from) return; if (kind === "pinch") { if (z < 1) { z = 1; px = py = 0; } hold(); paint(true); from = null; if (!on.size) kind = ""; return; }
+      const dx = e.clientX - from.x, dy = e.clientY - from.y, v = dx / Math.max(1, e.timeStamp - from.t);
+      if (kind === "swipe") { Math.abs(dx) > innerWidth * .28 || Math.abs(v) > .4 ? turn(dx < 0 ? 1 : -1) : lay(0, true); } else if (kind === "pan") { hold(); paint(true); } else if (kind === "pull") { if (dy > 110) shut(); else { dlg.style.backgroundColor = ""; dlg.classList.remove("bare"); paint(true); } } else if (kind === "up") dlg.classList.add("told");
+      else if (e.type === "pointerup") { if (dlg.classList.contains("told")) dlg.classList.remove("told"); else if (e.timeStamp - tap < 300) { clearTimeout(late); tap = 0; if (z > 1.02) { z = 1; px = py = 0; } else { zoomAt(e.clientX, e.clientY, 2.6); hold(); } paint(true); } else { tap = e.timeStamp; late = setTimeout(() => dlg.classList.toggle("bare"), 280); } }
+      kind = ""; from = null; };
+    track.addEventListener("pointerup", up); track.addEventListener("pointercancel", up);
+    track.addEventListener("wheel", (e) => { e.preventDefault(); if (e.ctrlKey) { zoomAt(e.clientX, e.clientY, Math.max(1, Math.min(5, z * Math.exp(-e.deltaY / 120)))); if (z <= 1) px = py = 0; hold(); paint(); } else if (z > 1) { px -= e.deltaX; py -= e.deltaY; hold(); paint(); } else if (Math.abs(e.deltaX) > 30 && e.timeStamp > late) { late = e.timeStamp + 500; turn(e.deltaX > 0 ? 1 : -1); } }, { passive: false });
+  };
+  grid.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) grow(+b.dataset.i); });
+  });
+})();

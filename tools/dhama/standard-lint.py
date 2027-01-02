@@ -9,14 +9,14 @@
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "apps/web/src/dhama"
-STYLES = "eyebrow|number|slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link|name|wide|tile|tile2|figure|giant|poster|mhead|msmall|mbig|family|strip|quick|local|side|read"
+STYLES = "eyebrow|number|slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link|name|wide|tile|tile2|giant|mhead|msmall|mbig|family|strip|quick|local|side|read"
 FILES = [ROOT / "show.css", ROOT / "roles.css", ROOT / "trip.css", ROOT / "passage.css", *sorted((ROOT / "persons").glob("**/*.css")), ROOT / "book/book.css", ROOT / "blocks/blocks.css", ROOT / "disciples/disciples.css", ROOT / "menu/menu.css", ROOT.parent / "library/library.css", ROOT.parent / "library/acharya/works.css"]
 CODE = ["MahabhavaShow", "course", "galleries", "life", "visions", "stage", "path", "trip", "passage", "ascent", "dasa"]
 STEPS = {"min": {"735px", "834px", "1069px", "1441px"}, "max": {"734px", "833px", "1068px", "1440px"}}
 RADII = {8, 12, 18, 20, 28, 32, 980, 999}   # 8 только у рамки фокуса, 20 у плиток бегущего ряда, 32 у карточки строки страницы
 MENU = {"вес букв (только 600 и 400)", "порог", "угол"}   # меню снято с apple.com как есть: вес 500, пороги 641 и 833.98, капсулы по высоте
 RULES = [
-    ("размер букв", r"(?<![-\w])font-size:\s*([^;}]+)", rf"(var\(--t-({STYLES})\)|min\(.+, var\(--t-(figure|poster|giant)\)\)|min\(var\(--t-({STYLES})\), [\d.]+vw\))( !important)?$"),
+    ("размер букв", r"(?<![-\w])font-size:\s*([^;}]+)", rf"(var\(--t-({STYLES})\)|min\(var\(--t-({STYLES})\), [\d.]+vw\))( !important)?$"),
     ("высота строки", r"(?<![-\w])line-height:\s*([^;}]+)", rf"(var\(--l-({STYLES})\)|0|1)( !important)?$"),
     ("между буквами", r"(?<![-\w])letter-spacing:\s*([^;}]+)", rf"(var\(--k-({STYLES})\)|0|normal)( !important)?$"),
     ("вес букв (только 600 и 400)", r"(?<![-\w])font-weight:\s*([^;}]+)", r"(400|600|inherit)( !important)?$"),

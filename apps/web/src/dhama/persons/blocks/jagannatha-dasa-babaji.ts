@@ -1,40 +1,26 @@
 /**
- * Блоки страницы Шрилы Джаганнатхи даса Бабаджи Махараджа. Вид: jagannatha-dasa-babaji.css.
- * Снимки подлинные: лица не раскрашены, не дорисованы и не оживлены, движется только рамка.
+ * Блоки страницы Шрилы Джаганнатхи даса Бабаджи Махараджа. Все собраны из общих частей (parts.ts), своей вёрстки нет.
+ * Снимки подлинные: лица не раскрашены, не дорисованы и не оживлены.
  */
 import type { Words } from "../heads";
-import { by, date, picture, quoted, set, sung, verse, w, type Block } from "../kit";
-import { closed, opening } from "../../langs";
-import { door, loose, note, rows } from "./babajis";
+import { by, picture, quoted, sung, verse, w, type Block } from "../kit";
+import { door, rows } from "./babajis";
+import { lines, loud, part, pics, said, small } from "./parts";
 
 interface Item { id: string; label: Words; text: Words; to?: string; cite?: string }
-const PLUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-const UP = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5L10 4.5l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 export const blocks: Record<string, Block> = {
-  /** Врадж его лет: старый отпечаток на своём листе. */
-  "jd-vraja": (c, s) => `<div class="jd-album"><figure><div class="jd-print">${picture(c, s.media!, "(max-width: 734px) 80vw, 560px")}</div>${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2><div class="rise">${verse(c, s.cite!)}</div></div></div>`,
-  /** Встречи: год загорается, когда доходит до середины экрана. */
-  "jd-road": (c, s) => `<div class="wrap jd-road"><h2 class="head">${loose(w(c, s.title))}</h2><ol>${rows(s.own).map((r) => `<li><b>${w(c, r.label)}</b><div><h3>${w(c, r.head)}</h3><p>${w(c, r.text)}</p></div></li>`).join("")}</ol></div>`,
-  /** Киртан: строки качаются навстречу друг другу, как в танце. */
-  "jd-dance": (c, s) => {
-    const [lion, ...rest] = s.cites!, tears = rest.pop()!, bn = (s.own?.bn ?? []) as string[];
-    return `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><div class="rise jd-gap">${verse(c, lion)}</div></div><div class="jd-sway">${rest.map((k, i) => `<div>${sung(c, bn[i])}<p class="big">${quoted(c, k)}</p></div>`).join("")}<div class="jd-sung">${by(c, rest[0])}</div></div><div class="wrap narrow rise">${verse(c, tears)}</div>`;
-  },
-  /** Переправа: лодка идёт по реке вслед за прокруткой. */
-  "jd-boats": (c, s) => `<figure class="jd-water"><div>${picture(c, s.media!, "(max-width: 734px) 230vw, 125vw")}</div></figure><div class="jd-bank"><div>${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p>${s.note ? `<p class="jd-note">${w(c, s.note)}</p>` : ""}</div><div class="rise">${verse(c, s.cite!)}</div></div>`,
-  /** Место явления: храм светлеет, пока о нём читают. */
-  "jd-lustre": (c, s) => `<div class="jd-light"><figure>${picture(c, s.media!, "(max-width: 734px) 100vw, max(50vw, 100vh)")}${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2>${s.cites!.map((k) => `<div class="rise">${verse(c, k)}</div>`).join("")}</div></div>`,
-  /** Огород: руки и уста, две строки одной фразы сходятся. */
-  "jd-garden": (c, s) => {
-    const [hands, garden] = s.cites!, h = (s.own?.halves ?? []) as Words[], l = c.lang;
-    if (h.map((x) => x[l]).join(" ") !== c.p.sources[hands].text[l]) throw new Error("jd-garden: половины не складываются в цитату");
-    return `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${loose(w(c, s.text))}</p></div><blockquote class="jd-both"><p><span>${set(opening(l) + h[0][l], l)}</span> <span>${set(closed(h[1][l], l), l)}</span></p>${by(c, hands)}</blockquote><div class="wrap narrow rise jd-far">${verse(c, garden)}</div>`;
-  },
+  "jd-vraja": (c, s) => part(c, s, { body: said(c, s.cite!) }),
+  "jd-road": (c, s) => part(c, s, { body: lines(rows(s.own).map((r) => ({ label: w(c, r.label), text: `<p><b>${w(c, r.head)}</b></p><p>${w(c, r.text)}</p>` }))) }),
+  /** Киртан: слова того, кто видел, и строки песни. */
+  "jd-dance": (c, s) => { const [lion, ...rest] = s.cites!, tears = rest.pop()!, bn = (s.own?.bn ?? []) as string[]; return part(c, s, { body: `${said(c, lion)}${rest.map((k, i) => `${sung(c, bn[i])}${loud(c, k)}`).join("")}${said(c, tears)}` }); },
+  "jd-boats": (c, s) => part(c, s, { shots: [{ id: s.media! }], body: `${s.note ? small(w(c, s.note)) : ""}${said(c, s.cite!)}` }),
+  "jd-lustre": (c, s) => part(c, s, { body: s.cites!.map((k) => said(c, k)).join("") }),
+  "jd-garden": (c, s) => part(c, s, { body: `${loud(c, s.cites![0])}${said(c, s.cites![1])}` }),
   /** Ачарьи после него: три портрета, каждый ведёт на свою страницу. */
-  "jd-line": (c, s) => `<div class="wrap"><div class="jd-top"><h2 class="head">${w(c, s.title)}</h2></div><ul class="jd-three">${rows(s.own).map((r, i) => `<li><a href="${door(r.slug!, c.lang)}">${picture(c, s.pics![i], "(max-width: 734px) 110vw, 36vw")}<h3>${loose(w(c, r.label))}</h3><p>${w(c, r.text)}</p></a></li>`).join("")}</ul><div class="rise jd-top">${verse(c, s.cite!)}</div></div>`,
+  "jd-line": (c, s) => part(c, s, { body: `${pics(rows(s.own).map((r, i) => ({ img: picture(c, s.pics![i], "(max-width: 734px) 110vw, 320px"), title: w(c, r.label), text: w(c, r.text), href: door(r.slug!, c.lang) })))}${said(c, s.cite!)}` }),
   /** Всё, что за ним записали: у каждого слова свой адрес и сказано, кто записал. */
-  "jd-words": (c, s) => `<div class="wrap jd-list"><h2 class="head">${w(c, s.title)}</h2><ul>${((s.own?.items ?? []) as Item[]).map((x) => { const t = `<span><b>${w(c, x.label)}</b><i>${w(c, x.text)}</i></span>`; return `<li id="word-${x.id}">${x.to ? `<a href="#${x.to}">${t}${UP}</a>` : `<details><summary>${t}${PLUS}</summary>${verse(c, x.cite!)}</details>`}</li>`; }).join("")}</ul></div>`,
-  /** Уход. На английском и русском: заголовок называет, чьи это слова; оба отрывка одной статьи стоят одним блоком с одной строкой источника (В54, В66); день, место и самадхи стоят в основных сведениях и здесь не повторяются. На хинди и бенгали сцена прежняя. */
-  "jd-close": (c, s) => { const [who, last] = s.cites!; return s.two ? `<div class="wrap"><div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2>${loose(w(c, s.title))}</h2>${s.text ? `<p class="pl-lead">${w(c, s.text)}</p>` : ""}</div><div class="jd-last rise"><blockquote class="verse"><p>${quoted(c, who)}</p><p>${quoted(c, last)}</p>${by(c, who)}</blockquote></div></div>` : `<div class="wrap narrow">${date(c, s)}<div class="rise">${verse(c, who)}</div><div class="rise jd-gap">${verse(c, last)}</div><p class="lead">${w(c, s.text)}</p></div>`; },
+  "jd-words": (c, s) => part(c, s, { body: lines(((s.own?.items ?? []) as Item[]).map((x) => ({ id: `word-${x.id}`, label: w(c, x.label), text: `<p>${x.to ? `<a href="#${x.to}">${w(c, x.text)}</a>` : w(c, x.text)}</p>${x.cite ? verse(c, x.cite) : ""}` }))) }),
+  /** Уход: оба отрывка одной статьи стоят одним блоком с одной строкой источника (В54, В66). */
+  "jd-close": (c, s) => { const [who, last] = s.cites!; return part(c, s, { title: s.title ? undefined : "", body: s.two ? `<blockquote class="verse pl-io"><p>${quoted(c, who)}</p><p>${quoted(c, last)}</p>${by(c, who)}</blockquote>` : `${said(c, who)}${said(c, last)}` }); },
 };

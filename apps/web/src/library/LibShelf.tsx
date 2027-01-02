@@ -1,6 +1,6 @@
 /** Полка: карточки книг ISKCON ONE LOVE, поиск по названию, группы, «Продолжить чтение» и дневная цель. */
 import { useMemo, useState, useLayoutEffect, type MutableRefObject, type ReactNode } from "react";
-import { BOOKS, AUDIO_WORKS, bookFullTitle } from "../books";
+import { BOOKS, AUDIO_WORKS, LIBRARY, bookFullTitle } from "../books";
 import { BookHeroCard } from "../BookHeroCard";
 import { ContinueShelf, ReadingGoalCard } from "../BooksHub";
 import { readingMinutesToday, recentReadings } from "../reading";
@@ -38,7 +38,7 @@ export default function LibShelf({ onNavigate, onBookMenu, flash, tools, foot, c
   useLayoutEffect(() => { capture.current=memory.capture; return () => { if (capture.current===memory.capture) capture.current=null; }; }, [capture,memory.capture]);
   const all = groups.flatMap((g) => g.works), w = flat(q).trim();
   const list = (group === "all" ? all : groups.find((g) => g.group.id === group)?.works ?? all)
-    .filter((x) => !w || flat(`${bookFullTitle(BOOKS[x])} ${facts(x)?.title.en} ${facts(x)?.title.ru}`).includes(w));
+    .filter((x) => !w || (flat(`${bookFullTitle(BOOKS[x])} ${facts(x)?.title.en} ${facts(x)?.title.ru}`).includes(w) || flat(LIBRARY.find(b => b.id === x)?.also ?? "").includes(w)));
   const mine = own ? OPEN : [], works = mine.filter((x) => (group === "all" || x.by === group) && (!w || flat(`${x.title.en} ${x.title.ru} ${x.own}`).includes(w)));
   const recent = recentReadings(4).filter((r) => BOOKS[r.work]);
   const started = recent.length > 0 || readingMinutesToday() > 0;   // цель на день — после первого чтения

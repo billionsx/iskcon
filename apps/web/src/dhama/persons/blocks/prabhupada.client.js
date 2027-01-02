@@ -11,7 +11,7 @@
 })();
 /* Вся жизнь Шрилы Прабхупады по дням: год, месяц, день и поиск. Данные приходят одним файлом, когда человек подошёл к хронологии. */
 (() => {
-  const box = document.querySelector(".lf"); if (!box) return;
+  const box = document.querySelector(".pl-life"); if (!box) return;
   const $ = (s) => box.querySelector(s), L = document.documentElement.lang.slice(0, 2), ru = L === "ru", bn = L === "bn", own = L === "hi" || bn, say = JSON.parse(box.dataset.say), loc = ru ? "ru" : own ? "en-IN" : "en-US", calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pick = $(".lf-year"), range = $(".lf-wave input"), hits = $(".lf-hits"), field = $(".lf-ask input"), clear = $(".lf-ask button"), bars = [...box.querySelectorAll(".lf-wave rect")];
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;"), glue = (s) => esc(s).replace(/(^|[\s«(])(?!(?:же|ли|бы) )([А-Яа-яёЁ]{1,2}|для|при|под|the|a|of|to|in|at)(?= )/g, "$1$2\u2063").replace(/\u2063 /g, "\u00a0").replace(/[\p{L}\d]+(?:-[\p{L}\d]+)+/gu, (w) => (w.length <= 18 ? w.replace(/-/g, "\u2011") : w)), num = (n) => n.toLocaleString(loc);
@@ -78,105 +78,4 @@
     requestAnimationFrame(() => { root.style.overflowAnchor = ""; }); };
   new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); if (!year) load().then(() => { if (!year) steady(() => { year = 1965; month = "08"; draw(); }); }).catch(() => {}); } }, { rootMargin: "120% 0px" }).observe(box);
   from(); addEventListener("hashchange", from);
-})();
-
-/* Фотоархив. Загружаем указатель по запросу, изображения — только в видимой части.
-   Номер каталога без доступной фотографии не выдаём за снимок. */
-(() => {
- const host=document.querySelector(".sp-photos");
- if (!host) return;
- const enter=host.querySelector(".sp-enter"), box=host.querySelector("#sp-results"), u=JSON.parse(host.dataset.labels);
- const el=(tag,label,cls)=>{const e=document.createElement(tag);if(label)e.textContent=label;if(cls)e.className=cls;return e};
- const link=(href,title)=>{const a=el("a",title);a.href=href;a.target="_blank";a.rel="noreferrer";return a};
- const btn=(title,label)=>{const b=el("button",title);b.type="button";b.setAttribute("aria-label",label);return b};
- const formatter=new Intl.NumberFormat(document.documentElement.lang);
- /* Дата снимка словами на языке страницы: «февраль 1967», «12 мая 1969». Иная запись остаётся как есть. */
- const lang=document.documentElement.lang,fmtM=new Intl.DateTimeFormat(lang,{month:"long",year:"numeric",timeZone:"UTC"}),fmtD=new Intl.DateTimeFormat(lang,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
- const day=d=>{const m=/^(\d{4})-(\d\d)(?:-(\d\d))?$/.exec(d||"");if(!m)return d;return (m[3]?fmtD:fmtM).format(new Date(Date.UTC(+m[1],m[2]-1,+(m[3]||1)))).replace(/\s*г\.$/,"")};
- function show({places,dates,own,rows}){
-  const photos=rows.map(r=>{
-   const [code,l,d,h,bb]=r.split(" "), loc=places[l], date=dates[d], year=/^19\d\d($|-\d\d(-\d\d)?)?$/.test(date)?date.slice(0,4):"";
-   const meta=own[code],vm=h&&h!=="-",file=code+".JPG";
-   const source=meta?meta[0]:vm?"https://vanimedia.org/wiki/File:"+file:bb?"https://www.images.bbtmedia.com/node/"+bb:"https://krishna.com/srila-prabhupada/photo-archive/sp-"+code.slice(0,2).toLowerCase()+code.slice(2,4).padStart(3,"0")+"/";
-   const preview=meta?"/images/sp-archive/"+code+".webp":"";
-   const full=preview;
-   const where=[loc,day(date)].filter(Boolean).join(" · "), name=[where,code].filter(Boolean).join(" · ");
-   return {code,loc,date,year,source,preview,full,name,where,meta};
-  });
-  photos.sort((a,b)=>(a.year?a.date:"9999").localeCompare(b.year?b.date:"9999")||a.code.localeCompare(b.code));
-  function picker(field,label){
-   const s=el("select");s.setAttribute("aria-label",label);s.add(new Option(label,""));
-   for(const val of [...new Set(photos.map(x=>x[field]).filter(Boolean))].sort())s.add(new Option(val,val));
-   return s;
-  }
-  const form=el("div","","sp-controls"),year=picker("year",u[2]),place=picker("loc",u[3]),query=el("input"),label=el("label"),all=el("input"),status=el("p"),grid=el("ul","","sp-grid"),more=btn(u[5],u[5]);
-  query.type="search";query.placeholder=u[4];query.setAttribute("aria-label",u[4]);all.type="checkbox";label.append(all,u[11]);form.append(year,place,query);
-  status.setAttribute("aria-live","polite");more.className="pill quiet";box.replaceChildren(form,label,status,grid,more);
-  const sign=d=>'<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const round=(d,label,cls)=>{const b=btn("",label);b.className=cls;b.innerHTML=sign(d);return b};
-  const view=el("dialog","","sp-view"),close=round("M5 5l10 10M15 5L5 15",u[8],"sp-x"),prev=round("M12 4l-6 6 6 6",u[6],"sp-pad sp-prev"),next=round("M8 4l6 6-6 6",u[7],"sp-pad sp-next"),frame=el("div","","sp-stage"),cap=el("div","","sp-cap"),note=el("p","","sp-where"),credits=el("p","","sp-credit"),count=el("p","","sp-count");
-  cap.append(note,credits,count);view.append(frame,cap,prev,next,close);view.setAttribute("aria-label",u[0]);document.body.append(view);
-  let selected=[],pos=0,cursor=0,origin;
-  function image(x,big){
-   const img=el("img","",big?"sp-large":"");img.alt=x.name;img.referrerPolicy="no-referrer";
-   img.loading=big?"eager":"lazy";img.decoding="async";
-   img.onerror=()=>{if(img.getAttribute("src")!==x.preview){img.src=x.preview;return}
-    img.replaceWith(el("span",u[14],"sp-note"))};
-   /* Собственные копии пока малы: в просмотре снимок растягивается не больше чем в полтора раза, чтобы не расплываться. */
-   if(big)img.onload=()=>{img.style.width=img.naturalWidth*1.5+"px"};
-   img.src=big?x.full:x.preview;return img;
-  }
-  function step(dir){
-   let j=pos+dir;while(selected[j]&&!selected[j].preview)j+=dir;
-   return selected[j]?j:-1;
-  }
-  function zoom(i){
-   pos=i;const x=selected[i];
-   frame.replaceChildren(image(x,true));note.textContent=x.where;note.hidden=!x.where;
-   const shown=selected.filter(y=>y.preview);count.textContent=formatter.format(shown.indexOf(x)+1)+" / "+formatter.format(shown.length)+" · "+x.code;
-   credits.replaceChildren(link(x.source,(x.meta?x.meta[2]:"Vanimedia / BBT")+" ↗︎"));
-   if(x.meta)credits.append(" · ",x.meta[3].startsWith("CC BY")?link("https://creativecommons.org/licenses/"+x.meta[3].slice(3).toLowerCase().replace(" ","/")+"/",x.meta[3]):x.meta[3]);
-   for(const d of [-1,1]){const j=step(d);if(j>=0)new Image().src=selected[j].full}
-   if(x.code==="W014")credits.append(" · ",link("https://vanisource.org/wiki/690512_-_Lecture_with_Allen_Ginsberg_at_Ohio_State_University_-_Columbus",u[13]+" · Allen Ginsberg ↗︎"));
-   prev.disabled=step(-1)<0;next.disabled=step(1)<0;
-   if(!view.open){view.showModal();close.focus()}
-  }
-  const move=d=>{const i=step(d);if(i>=0)zoom(i)};
-  prev.onclick=()=>move(-1);next.onclick=()=>move(1);close.onclick=()=>view.close();
-  view.onclose=()=>{frame.replaceChildren();origin?.focus({preventScroll:true})};
-  view.onclick=e=>{if(e.target===view||e.target===frame)view.close()};
-  view.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1)}};
-  let start;frame.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
-  frame.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(t.clientY-start.clientY)*2)move(dx<0?1:-1);start=null};
-  function page(){
-   const end=Math.min(cursor+18,selected.length);
-   for(;cursor<end;cursor++){
-    const x=selected[cursor],i=cursor,li=el("li");
-    if(x.preview){
-     const button=btn("",x.name),span=el("span","","sp-frame");
-     span.append(image(x,false));button.append(span,el("span",x.name,"sp-note"));button.onclick=()=>{origin=button;zoom(i)};li.append(button);
-    }else{li.className="sp-catalog";li.append(link(x.source,x.name+" · "+u[9]+" ↗︎"))}
-    grid.append(li);
-   }
-   more.hidden=cursor>=selected.length;status.textContent=formatter.format(cursor)+" / "+formatter.format(selected.length);
-  }
-  function filter(){
-   const words=query.value.toLowerCase().trim().split(/\s+/);
-   selected=photos.filter(x=>(all.checked||x.preview)&&(!year.value||x.year===year.value)&&(!place.value||x.loc===place.value)&&words.every(w=>x.name.toLowerCase().includes(w)));
-   cursor=0;grid.replaceChildren();page();
-  }
-  year.onchange=place.onchange=all.onchange=query.oninput=filter;more.onclick=page;filter();
- }
- let loaded=false;
- enter.onclick=async()=>{
-  if(!loaded){
-   enter.disabled=true;enter.setAttribute("aria-busy","true");
-   try{const r=await fetch(host.dataset.index);if(!r.ok)throw Error();show(await r.json());loaded=true}
-   catch{enter.textContent=u[12];return}
-   finally{enter.disabled=false;enter.removeAttribute("aria-busy")}
-  }
-  box.hidden=!box.hidden;enter.setAttribute("aria-expanded",String(!box.hidden));enter.textContent=box.hidden?u[1]:u[8];
- };
- const onHash=()=>{if(location.hash==="#photos"&&box.hidden&&!enter.disabled)enter.click()};
- addEventListener("hashchange",onHash);onHash();
 })();

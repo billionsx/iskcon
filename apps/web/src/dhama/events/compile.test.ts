@@ -2,7 +2,8 @@ import {test} from "bun:test";
 import assert from "node:assert/strict";
 import {join} from "node:path";
 import {gzipSync} from "node:zlib";
-import {compile, loadPublicSource, eventFiles, type Event} from "./compile";
+import {compile, loadPublicSource, eventFiles, type Event, type Rite} from "./compile";
+import {readFileSync, readdirSync} from "node:fs";
 
 const root=join(import.meta.dir,"..");
 const data=loadPublicSource(root);
@@ -88,4 +89,17 @@ test("permanent life ID survives changed text, day and place; duplicates fail cl
   const after=compile({"1967":[{d:"1967-01-01",e:[changed],l:5,ids:{l:"lf-abcdef0123456789abcdef01"}}]},people,{});
   assert.deepEqual(after.events.map(e=>e.id).sort(),before.events.map(e=>e.id).sort());
   assert.throws(()=>compile({"1966":[{d:"1966-09-09",e:[f],l:1,ids:{l:f[5]}}]},people,{}),/Duplicate permanent/);
+});
+test("a reviewed pair merges one chronology entry into its ceremony and nothing else",()=>{
+  const json=(f:string)=>JSON.parse(readFileSync(join(root,f),"utf8")),folder="persons/content/prabhupada/life";
+  const life=Object.fromEntries(readdirSync(join(root,folder)).filter(f=>/^\d{4}\.json$/.test(f)).map(f=>[f.slice(0,4),json(folder+"/"+f)]));
+  const run=(rites:Rite[])=>compile(life,json("disciples/disciples.json"),json("persons/places.json"),rites);
+  const bare=run([]),target=bare.events.find(e=>e.kind==="initiation"&&e.dayEligible&&!e.conflict&&bare.events.some(x=>x.iso===e.iso&&x.kind==="life"&&x.dayEligible&&x.id.startsWith("ev-life-")&&e.iso!=="1966-09-09"))!;
+  const fact=bare.events.find(x=>x.iso===target.iso&&x.kind==="life"&&x.dayEligible)!;
+  const row:Rite={factId:"lf-"+fact.id.slice(8),eventId:target.id,iso:target.iso,sourceUrls:["https://example.org/a"],basis:{ru:"Тот же обряд",en:"The same ceremony"}};
+  const merged=run([row]),e=merged.events.find(x=>x.id===target.id)!;
+  assert.equal(merged.events.length,bare.events.length-1);assert.ok(!merged.events.some(x=>x.id===fact.id));
+  assert.deepEqual(e.absorbed,[fact.id]);assert.equal(e.count,target.count);assert.equal(e.context?.slice(-1)[0]?.en,fact.en);
+  assert.throws(()=>run([row,row]));assert.throws(()=>run([{...row,iso:"1970-01-01"}]));assert.throws(()=>run([{...row,sourceUrls:[]}]));
+  assert.throws(()=>run([{...row,factId:"lf-"+"0".repeat(24)}]));
 });

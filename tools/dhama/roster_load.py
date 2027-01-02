@@ -12,6 +12,10 @@
   3. ставит категорию `mahabhava-dhama` всем личностям алтаря;
   4. переписывает dhama_roster целиком (таблица мала, порядок важен).
 
+Строки с пометкой «не публикуется» в открытом коде без имени: сами записи лежат в личной папке проекта.
+Без неё заливка останавливается, иначе она стёрла бы эти позиции в базе. Папку называет DHAMA_CLOSED:
+в ней строки.tsv (те же колонки) и новые.json.
+
 Запуск:  roster_load.py --dry            напечатать SQL и счётчики
          roster_load.py --sqlite FILE    применить к локальной копии (проверка на зеркале)
          roster_load.py                  применить к боевой D1 (нужны CLOUDFLARE_API_TOKEN и др.)
@@ -30,6 +34,14 @@ DATASET = "Махабхава Дхама"
 def build():
     rows = list(csv.reader(open(TSV, encoding="utf-8"), delimiter="\t"))[1:]
     new = json.load(open(NEW, encoding="utf-8"))
+    hidden = {r[0] for r in rows if r[1] == "не публикуется"}
+    if hidden:
+        box = os.environ.get("DHAMA_CLOSED")
+        if not box: raise SystemExit(f"{len(hidden)} позиций не публикуются: нужна личная папка в DHAMA_CLOSED, без неё заливка сотрёт их в базе")
+        full = {r[0]: r for r in list(csv.reader(open(Path(box) / "строки.tsv", encoding="utf-8"), delimiter="\t"))[1:]}
+        if hidden - full.keys(): raise SystemExit(f"в личной папке нет {len(hidden - full.keys())} позиций из {len(hidden)}")
+        rows = [full[r[0]] if r[0] in hidden else r for r in rows]
+        new += [e for e in json.load(open(Path(box) / "новые.json", encoding="utf-8")) if e["key"] in hidden]
     notes = {r[0]: r[2] for r in rows}
     st = []  # (sql, params)
     # комментарии SQL снимаем целиком: в них встречается «;», а делим мы по «;»

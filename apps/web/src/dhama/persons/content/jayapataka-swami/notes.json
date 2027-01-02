@@ -1,11 +1,11 @@
 {
  "archive": {
-  "en": "The chronicle and the number of visits are counted from the Jayapatākā Swami Archives: 3,198 entries from April 9, 1949, to March 4, 2025, then 310 addresses from the Archives catalogue up to November 21, 2026. Entries with conventional names of countries are not placed on the map. Later events come from the letters of the official site and ISKCON news.",
-  "ru": "Летопись и число приездов посчитаны по Архиву Джаяпатаки Свами: 3198 записей с 9 апреля 1949 года по 4 марта 2025 года, дальше до 21 ноября 2026 года 310 обращений из каталога Архива. Записи с условными названиями стран на карту не поставлены. Более поздние события взяты из писем официального сайта и новостей ИСККОН."
+  "en": "The chronicle and the number of visits are counted from the Jayapatākā Swami Archives: 3,198 entries from April 9, 1949, to March 4, 2025, then 310 addresses from the Archives catalogue up to November 21, 2026. Later events come from the letters of the official site and ISKCON news.",
+  "ru": "Летопись и число приездов посчитаны по Архиву Джаяпатаки Свами: 3198 записей с 9 апреля 1949 года по 4 марта 2025 года, дальше до 21 ноября 2026 года 310 обращений из каталога Архива. Более поздние события взяты из писем официального сайта и новостей ИСККОН."
  },
  "temples": {
-  "en": "The role in each temple is given as its source gives it. The archive itself has no complete list of temples.",
-  "ru": "Роль в каждом храме названа так, как её называет источник. Полного списка храмов сам архив не даёт."
+  "en": "The role in each temple is given as its source gives it.",
+  "ru": "Роль в каждом храме названа так, как её называет источник."
  },
  "sannyasa": {
   "en": "The letter of Śrīla Prabhupāda dated September 9, 1970, gives the next day as the day of sannyāsa; Jayapatākā Svāmī Mahārāja himself and the official biography give Rādhāṣṭamī.",
@@ -16,8 +16,8 @@
   "ru": "Фотографии Джаяпатаки Свами Махараджа: Илья Маутер, Викисклад. Маяпур 2006 года и Тирупати: общественное достояние; остальные снимки 2007 года: CC BY-SA 2.5 и CC BY-SA 3.0."
  },
  "photos2": {
-  "en": "Photographs of places, Wikimedia Commons: Biswas Dibyendu (CC BY 4.0), Amitabha Gupta (CC BY 4.0), DJTikkaMasala, Mr.sandippaul, Pinakpani, Sourik8, Braja Sorensen, Alexey Komarov (CC BY-SA 4.0), Joydeep (CC BY-SA 3.0), Dori (CC BY-SA 3.0 US). The photographs are resized for the page.",
-  "ru": "Фотографии мест, Викисклад: Biswas Dibyendu (CC BY 4.0), Amitabha Gupta (CC BY 4.0), DJTikkaMasala, Mr.sandippaul, Pinakpani, Sourik8, Braja Sorensen, Алексей Комаров (CC BY-SA 4.0), Joydeep (CC BY-SA 3.0), Dori (CC BY-SA 3.0 US). Снимки приведены к размеру страницы."
+  "en": "Photographs of places, Wikimedia Commons: Biswas Dibyendu (CC BY 4.0), Amitabha Gupta (CC BY 4.0), DJTikkaMasala, Mr.sandippaul, Pinakpani, Sourik8, Braja Sorensen, Alexey Komarov (CC BY-SA 4.0), Joydeep (CC BY-SA 3.0), Dori (CC BY-SA 3.0 US).",
+  "ru": "Фотографии мест, Викисклад: Biswas Dibyendu (CC BY 4.0), Amitabha Gupta (CC BY 4.0), DJTikkaMasala, Mr.sandippaul, Pinakpani, Sourik8, Braja Sorensen, Алексей Комаров (CC BY-SA 4.0), Joydeep (CC BY-SA 3.0), Dori (CC BY-SA 3.0 US)."
  },
  "map": {
   "en": "World map: Natural Earth, public domain.",

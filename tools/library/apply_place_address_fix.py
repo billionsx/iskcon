@@ -2,6 +2,11 @@
 """Адреса центров России, Беларуси, Украины и Казахстана: вернуть русское написание
 (docs/entity-registry/audit/place-address-fixes.json).
 
+Этот файл один для всех исправлений справочника. Поля записи, все необязательные, кроме адреса источника у новых:
+address и name по-русски; address_en, city, country, continent по-английски; source (откуда исправление).
+Координаты здесь не ставятся: их проверяют отдельно.
+
+
 Справочник прошёл через латиницу и обратно: «Ленинградскй проспект», «Селскохозяиственнайа 36»,
 «Сайнт Петерсбург», «стрит». Правится только написание — в двух таблицах (places и centers).
 Заодно: шесть записей-образцов на английском получают русские названия, образец «Москва» без адреса
@@ -18,10 +23,10 @@ for pid, f in fx.items():
     p = vm.d1("SELECT id FROM places WHERE id = ?1", (pid,)); c = vm.d1("SELECT id FROM centers WHERE id = ?1", ("plc_" + pid,))
     if p:
         a += 1
-        if not DRY: vm.d1("UPDATE places SET address_ru = ?2, name_ru = COALESCE(?3, name_ru) WHERE id = ?1", (pid, f["address"], f.get("name")))
+        if not DRY: vm.d1("UPDATE places SET address_ru = COALESCE(?2, address_ru), name_ru = COALESCE(?3, name_ru), address = COALESCE(?4, address), city = COALESCE(?5, city), country = COALESCE(?6, country), continent = COALESCE(?7, continent) WHERE id = ?1", (pid, f.get("address"), f.get("name"), f.get("address_en"), f.get("city"), f.get("country"), f.get("continent")))
     if c:
         b += 1
-        if not DRY: vm.d1("UPDATE centers SET address = ?2, name = COALESCE(?3, name), city = CASE WHEN ?3 IS NOT NULL AND city = name THEN ?3 ELSE city END WHERE id = ?1", ("plc_" + pid, f["address"], f.get("name")))
+        if not DRY: vm.d1("UPDATE centers SET address = COALESCE(?2, ?4, address), name = COALESCE(?3, name), city = CASE WHEN ?3 IS NOT NULL AND city = name THEN ?3 ELSE COALESCE(NULLIF(city, ''), ?5) END, country = COALESCE(NULLIF(country, ''), ?6) WHERE id = ?1", ("plc_" + pid, f.get("address"), f.get("name"), f.get("address_en"), f.get("city"), f.get("country")))
     if not p and not c: print(f"{pid}: нет записи")
 SEED = {"ctr_mayapur": ("Маяпур — Шри Маяпур Чандродая Мандир", "Маяпур"), "ctr_vrindavan": ("Вриндаван — Шри Кришна-Баларам Мандир", "Вриндаван"),
         "ctr_manor": ("Бхактиведанта Мэнор", "Олденхем"), "ctr_brooklyn": ("Нью-Йорк — Шри Шри Радха-Говинда Мандир", "Нью-Йорк"),

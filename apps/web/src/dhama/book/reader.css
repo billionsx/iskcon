@@ -3,7 +3,7 @@
 :root {
   --bg: #fff; --fg: #1d1d1f; --dim: #6e6e73; --line: rgba(0, 0, 0, .12); --panel: #f5f5f7; --well: rgba(0, 0, 0, .06); --chosen: #fff; --hit: rgba(255, 204, 0, .5);
   --fs: 19px; --pad: 28px; --cols: 1; --bar: calc(48px + env(safe-area-inset-top, 0px)); --head: calc(56px + env(safe-area-inset-top, 0px)); --feet: calc(58px + env(safe-area-inset-bottom, 0px));
-  --ui: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --face: ui-serif, "New York", Georgia, "Gentium Book Plus", "Times New Roman", serif;
+  --ui: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --face: ui-serif, "New York", Georgia, "Gentium Book Plus", "Times New Roman", serif;
   --curve: cubic-bezier(.4, 0, .6, 1);
 }
 /* Без выбора читателя книга чёрная при любой теме системы: сайт чёрный (слово владельца 30.12.2026, 01.01.2027). */
@@ -11,7 +11,7 @@
 [data-theme="paper"] { --bg: #f8f1e3; --fg: #3b2f25; --dim: #7d6b59; --line: rgba(80, 55, 25, .18); --panel: #fffaf0; --well: rgba(80, 55, 25, .09); --chosen: #fff; }
 [data-theme="grey"] { --bg: #4a4a4c; --fg: #ececf0; --dim: #b4b4ba; --line: rgba(255, 255, 255, .18); --panel: #38383a; --well: rgba(255, 255, 255, .12); --chosen: #6e6e73; color-scheme: dark; }
 [data-theme="black"] { --bg: #000; --fg: #d2d2d7; --dim: #86868b; --line: rgba(255, 255, 255, .16); --panel: #1d1d1f; --well: rgba(255, 255, 255, .1); --chosen: #636366; --hit: rgba(255, 204, 0, .38); color-scheme: dark; }
-[data-font="sans"] { --face: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+[data-font="sans"] { --face: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
@@ -138,7 +138,7 @@ input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 }
 
 /* ── хинди и бенгали: своё письмо, строка выше, курсива и переноса слов нет ── */
-:root:is(:lang(hi), :lang(bn)) { --indic: "Kohinoor Devanagari", "Kohinoor Bangla", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Sans Devanagari", "Noto Sans Bengali", "Nirmala UI"; --ui: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, var(--indic), sans-serif; --face: ui-serif, "New York", Georgia, var(--indic), serif; }
+:root:is(:lang(hi), :lang(bn)) { --indic: "Kohinoor Devanagari", "Kohinoor Bangla", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Sans Devanagari", "Noto Sans Bengali", "Nirmala UI"; --ui: -apple-system, BlinkMacSystemFont, system-ui, var(--indic), sans-serif; --face: ui-serif, "New York", Georgia, var(--indic), serif; }
 :root:is(:lang(hi), :lang(bn)) * { font-style: normal !important; }
 :root:is(:lang(hi), :lang(bn)) .s { line-height: 1.75; -webkit-hyphens: manual; hyphens: manual; }
 :root:is(:lang(hi), :lang(bn)) .ch hr { height: 1.75em; }

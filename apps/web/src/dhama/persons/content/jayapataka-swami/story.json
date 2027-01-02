@@ -8,8 +8,8 @@
    "ru": "Его Святейшество\nДжаяпатака\nСвами Махарадж"
   },
   "text": {
-   "en": "More than fifty years of building the world headquarters in Māyāpur entrusted by Śrīla Prabhupāda.",
-   "ru": "Более пятидесяти лет строит в Маяпуре мировой центр, который поручил Шрила Прабхупада."
+   "en": "More than fifty years of building in Māyāpur the world centre of the unprecedented wave, entrusted by Śrīla Prabhupāda.",
+   "ru": "Более пятидесяти лет строит в Маяпуре мировой центр беспрецедентной волны, порученный Шрилой Прабхупадой."
   }
  },
  {
@@ -35,8 +35,8 @@
   },
   "own": {
    "tab": {
-    "en": "Appearance and initiation",
-    "ru": "Явление и посвящение"
+    "en": "Facts",
+    "ru": "Сведения"
    },
    "event": "Fasting for Kamada Ekadasi",
    "dayLabel": {
@@ -107,8 +107,8 @@
       "ru": "Посвящает учеников"
      },
      "text": {
-      "en": "Since March 1978. There are now more than 70,000 disciples.",
-      "ru": "С марта 1978 года. Сейчас учеников более 70 000."
+      "en": "Since March 1978.",
+      "ru": "С марта 1978 года."
      },
      "src": {
       "en": "Jayapatākā Svāmī, official site",
@@ -145,16 +145,6 @@
       "ru": "Джаяпатака Свами, официальный сайт"
      },
      "edition": "jps-site"
-    },
-    {
-     "label": {
-      "en": "Mahābhāva Dhāma",
-      "ru": "Махабхава Дхама"
-     },
-     "text": {
-      "en": "Manifested in Mahābhāva Dhāma.",
-      "ru": "Проявлен в Махабхава Дхаме."
-     }
     }
    ],
    "tiles": [
@@ -165,7 +155,7 @@
      },
      "value": {
       "en": "70,000+",
-      "ru": "70 000+"
+      "ru": "70 000+"
      },
      "href": "#disciples",
      "wide": true,
@@ -248,14 +238,14 @@
    "ru": "Милуоки, Монреаль и дорога в Индию"
   },
   "text": {
-   "en": "USA and Canada",
-   "ru": "США и Канада"
+   "en": "In the summer of 1968 the chariot of Jagannātha in San Francisco brings a student from Milwaukee to the devotees, and a month later in Montreal Śrīla Prabhupāda gives initiation and the name Jayapatākā. Two years of service in Canada follow, and then a letter after which life in India begins.",
+   "ru": "Летом 1968 года колесница Джаганнатхи в Сан-Франциско приводит студента из Милуоки к преданным, а через месяц в Монреале Шрила Прабхупада даёт посвящение и имя Джаяпатака. Следом идут два года служения в Канаде и письмо, после которого начинается жизнь в Индии."
   },
   "media": "milwaukee",
   "own": {
    "tab": {
-    "en": "America",
-    "ru": "Америка"
+    "en": "Early life and initiation",
+    "ru": "Детство и посвящение"
    },
    "items": [
     {
@@ -268,8 +258,8 @@
       "ru": "Милуоки, штат Висконсин, США"
      },
      "text": {
-      "en": "Birth in the wealthy Erdman family, on the Ekādaśī after Rāma-navamī. The paternal grandfather had founded a large paint company.",
-      "ru": "Рождение в обеспеченной семье Эрдман, в экадаши после Рама-навами. Дед по отцу основал большую компанию по производству красок."
+      "en": "Birth in the wealthy Erdman family, on the Ekādaśī after Rāma-navamī. The name given at birth: John Gordan Erdman. The paternal grandfather had founded a large paint company.",
+      "ru": "Рождение в обеспеченной семье Эрдман, в экадаши после Рама-навами. Имя при рождении: Джон Гордан Эрдман. Дед по отцу основал большую компанию по производству красок."
      },
      "read": "sources",
      "ref": {
@@ -351,8 +341,8 @@
      "read": "sources",
      "cite": "r-init",
      "ref": {
-      "en": "Bhaktivedanta VedaBase",
-      "ru": "Bhaktivedanta VedaBase"
+      "en": "Initiation record",
+      "ru": "Запись посвящения"
      }
     },
     {
@@ -371,8 +361,8 @@
      "read": "sources",
      "cite": "l-canada",
      "ref": {
-      "en": "Letter to Jayapatākā, January 21, 1970",
-      "ru": "Письмо Джаяпатаке, 21 января 1970 года"
+      "en": "Letter, January 21, 1970",
+      "ru": "Письмо от 21 января 1970 года"
      }
     },
     {
@@ -391,8 +381,8 @@
      "read": "sources",
      "cite": "l-go",
      "ref": {
-      "en": "Letter to Acyutānanda, June 14, 1970",
-      "ru": "Письмо Ачьютананде, 14 июня 1970 года"
+      "en": "Letter of Śrīla Prabhupāda",
+      "ru": "Письмо Шрилы Прабхупады"
      }
     }
    ],
@@ -415,14 +405,14 @@
    "ru": "Калькутта и Маяпур рядом со Шрилой Прабхупадой"
   },
   "text": {
-   "en": "Calcutta, Māyāpur, Vṛndāvana",
-   "ru": "Калькутта, Маяпур, Вриндаван"
+   "en": "Seven years beside Śrīla Prabhupāda begin with a house in Calcutta and a thatched hut in Māyāpur. In 1970 comes sannyāsa; in 1972 Śrīla Prabhupāda lays the foundation of the temple and entrusts the world headquarters of ISKCON. By 1977 the hungry are fed in Māyāpur, the parikramā is led, and land is gathered for the Temple of the Vedic Planetarium.",
+   "ru": "Семь лет рядом со Шрилой Прабхупадой начинаются с дома в Калькутте и соломенной хижины в Маяпуре. В 1970 году приходит санньяса, в 1972 году Шрила Прабхупада закладывает храм и поручает мировой центр ИСККОН. К 1977 году в Маяпуре кормят голодных, водят парикраму и собирают землю для Храма Ведического Планетария."
   },
-  "media": "kolkata",
+  "media": "ganga",
   "own": {
    "tab": {
-    "en": "With Śrīla Prabhupāda",
-    "ru": "Со Шрилой Прабхупадой"
+    "en": "Years with Śrīla Prabhupāda",
+    "ru": "Годы со Шрилой Прабхупадой"
    },
    "items": [
     {
@@ -441,8 +431,8 @@
      "read": "sources",
      "cite": "l-future",
      "ref": {
-      "en": "Letter to Jayapatākā, August 26, 1970",
-      "ru": "Письмо Джаяпатаке, 26 августа 1970 года"
+      "en": "Letter, August 26, 1970",
+      "ru": "Письмо от 26 августа 1970 года"
      }
     },
     {
@@ -459,7 +449,6 @@
       "ru": "Шрила Прабхупада даёт санньясу Ачьютананде Свами и Джаяпатаке Свами и объясняет смысл данды: тело, ум и речь отданы Кришне."
      },
      "read": "sources",
-     "cite": "l-sannyasa",
      "ref": {
       "en": "Letter of Śrīla Prabhupāda to Bhavānanda",
       "ru": "Письмо Шрилы Прабхупады Бхавананде"
@@ -506,8 +495,8 @@
      "read": "sources",
      "cite": "l-grand",
      "ref": {
-      "en": "Letter to Jayapatākā, December 22, 1971",
-      "ru": "Письмо Джаяпатаке, 22 декабря 1971 года"
+      "en": "Letter, December 22, 1971",
+      "ru": "Письмо от 22 декабря 1971 года"
      }
     },
     {
@@ -526,8 +515,8 @@
      "read": "sources",
      "cite": "l-best",
      "ref": {
-      "en": "Letter to Jayapatākā",
-      "ru": "Письмо Джаяпатаке"
+      "en": "Letter of Śrīla Prabhupāda",
+      "ru": "Письмо Шрилы Прабхупады"
      }
     },
     {
@@ -546,22 +535,22 @@
      "read": "sources",
      "cite": "l-living",
      "ref": {
-      "en": "Letter to Jayapatākā, January 6, 1974",
-      "ru": "Письмо Джаяпатаке, 6 января 1974 года"
+      "en": "Letter, January 6, 1974",
+      "ru": "Письмо от 6 января 1974 года"
      }
     },
     {
      "title": {
-      "en": "The first Navadvīpa parikramā with groups of devotees, March 1974",
-      "ru": "Первая парикрама Навадвипы с группами преданных, март 1974 года"
+      "en": "Jayapatākā Svāmī leads the Navadvīpa parikramā for the first time, March 1974",
+      "ru": "Джаяпатака Свами впервые ведёт парикраму Навадвипы, март 1974 года"
      },
      "where": {
       "en": "The nine islands of Navadvīpa",
       "ru": "Девять островов Навадвипы"
      },
      "text": {
-      "en": "At the March festival Jayapatākā Svāmī leads groups of devotees to the holy places for the first time. In 2026 more than 16,500 pilgrims walk over the nine islands.",
-      "ru": "На мартовском празднике Джаяпатака Свами впервые ведёт группы преданных по святым местам. В 2026 году по девяти островам идут уже более 16 500 паломников."
+      "en": "In the 1920s the nine islands were walked every year together with Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. At the March festival of 1974 Jayapatākā Svāmī leads groups of ISKCON devotees to the holy places, and the parikramā has been held every year since. In 2026 it has more than 16,500 pilgrims.",
+      "ru": "В 1920-х годах девять островов каждый год обходили вместе со Шрилой Бхактисиддхантой Сарасвати Тхакуром Прабхупадой. На мартовском празднике 1974 года Джаяпатака Свами ведёт по святым местам группы преданных ИСККОН, и с тех пор парикрама идёт каждый год. В 2026 году в ней более 16 500 паломников."
      },
      "read": "sources",
      "ref": {
@@ -603,10 +592,9 @@
       "ru": "Для планетария и духовного города нужна земля, и переговоры о ней идут весь год. Шрила Прабхупада благодарит за помощь."
      },
      "read": "sources",
-     "cite": "l-help",
      "ref": {
-      "en": "Letter to Jayapatākā, July 26, 1976",
-      "ru": "Письмо Джаяпатаке, 26 июля 1976 года"
+      "en": "Letter, July 26, 1976",
+      "ru": "Письмо от 26 июля 1976 года"
      }
     },
     {
@@ -623,10 +611,9 @@
       "ru": "Шрила Прабхупада подписывает письмо всем членам Джи-би-си и президентам храмов. Среди одиннадцати учеников, которые будут давать посвящения от имени Шрилы Прабхупады, назван Джаяпатака Свами."
      },
      "read": "sources",
-     "cite": "r-india",
      "ref": {
-      "en": "Conversation, July 7, 1977",
-      "ru": "Беседа, 7 июля 1977 года"
+      "en": "Letter of Śrīla Prabhupāda",
+      "ru": "Письмо Шрилы Прабхупады"
      }
     },
     {
@@ -651,8 +638,8 @@
     }
    ],
    "cap": {
-    "en": "Calcutta, the Gaṅgā and the Howrah Bridge, March 31, 2019",
-    "ru": "Калькутта, Ганга и мост Хаура, 31 марта 2019 года"
+    "en": "The bank of the Gaṅgā in Māyāpur, October 7, 2013",
+    "ru": "Берег Ганги в Маяпуре, 7 октября 2013 года"
    }
   }
  },
@@ -701,8 +688,8 @@
    "ru": "Письма Шрилы Прабхупады Джаяпатаке Свами, 1968–1977 годы"
   },
   "text": {
-   "en": "One hundred letters and a certificate signed by Śrīla Prabhupāda. Each one opens in full.",
-   "ru": "Сто писем и удостоверение за подписью Шрилы Прабхупады. Каждое открывается целиком."
+   "en": "One hundred letters and a certificate signed by Śrīla Prabhupāda.",
+   "ru": "Сто писем и удостоверение за подписью Шрилы Прабхупады."
   },
   "cites": [
    "l-sincere",
@@ -760,28 +747,28 @@
    "ru": "Ученики, Нама-хатта и развитие общин"
   },
   "text": {
-   "en": "Bengal, Bangladesh, Malaysia",
-   "ru": "Бенгалия, Бангладеш, Малайзия"
+   "en": "After the departure of Śrīla Prabhupāda what was entrusted grows. Disciples come, groups of the holy name gather in the villages of Bengal on the model of Śrīla Bhaktivinoda Ṭhākura, one temple in Bangladesh becomes one hundred and twenty. Journeys and lectures go on after the stroke of 2008 as well.",
+   "ru": "После ухода Шрилы Прабхупады порученное растёт. Появляются ученики, группы святого имени собираются в деревнях Бенгалии по образцу Шрилы Бхактивиноды Тхакура, один храм в Бангладеш становится ста двадцатью. Поездки и лекции продолжаются и после инсульта 2008 года."
   },
   "media": "nmp-wide",
   "own": {
    "tab": {
-    "en": "Since 1978",
-    "ru": "С 1978 года"
+    "en": "Service since 1978",
+    "ru": "Служение с 1978 года"
    },
    "items": [
     {
      "title": {
-      "en": "The first disciples in Māyāpur, March 1978",
-      "ru": "Первые ученики в Маяпуре, март 1978 года"
+      "en": "The first disciples, March 1978",
+      "ru": "Первые ученики, март 1978 года"
      },
      "where": {
-      "en": "Māyāpur, India",
-      "ru": "Маяпур, Индия"
+      "en": "Worldwide",
+      "ru": "По всему миру"
      },
      "text": {
-      "en": "Initiations begin. Śrīla Prabhupāda had asked for fifty thousand disciples, ten times the number of his own.",
-      "ru": "Начинаются посвящения. Шрила Прабхупада просил принять пятьдесят тысяч учеников, в десять раз больше, чем принял сам."
+      "en": "Jayapatākā Svāmī begins to accept disciples, fulfilling the instruction of Śrīla Prabhupāda.",
+      "ru": "Джаяпатака Свами начинает принимать учеников, исполняя наставление Шрилы Прабхупады."
      },
      "read": "sources",
      "ref": {
@@ -819,7 +806,7 @@
      },
      "text": {
       "en": "Groups of the holy name gather in the villages on the model of Śrīla Bhaktivinoda Ṭhākura. By 2019 there are 3,446 of them with 98,332 devotees.",
-      "ru": "По образцу Шрилы Бхактивиноды Тхакура в деревнях собираются группы святого имени. К 2019 году их 3446, в них 98 332 преданных."
+      "ru": "По образцу Шрилы Бхактивиноды Тхакура в деревнях собираются группы святого имени. К 2019 году их 3446, в них 98 332 преданных."
      },
      "read": "sources",
      "ref": {
@@ -894,8 +881,8 @@
       "ru": "Маяпур, Бангладеш и другие страны"
      },
      "text": {
-      "en": "Lectures, letters and journeys are resumed. Before September 2020: 325 flights, 782,906 kilometres by air and 1,411 lectures.",
-      "ru": "Лекции, письма и поездки возобновляются. До сентября 2020 года: 325 перелётов, 782 906 километров по воздуху и 1411 лекций."
+      "en": "Lectures, letters and journeys are resumed. From 2008 to 2017: 325 flights and 1,411 lectures.",
+      "ru": "Лекции, письма и поездки возобновляются. С 2008 по 2017 год: 325 перелётов и 1411 лекций."
      },
      "read": "sources",
      "ref": {
@@ -933,11 +920,10 @@
       "ru": "Институт Маяпура, Индия"
      },
      "text": {
-      "en": "The examinations on Śrī Caitanya-caritāmṛta are passed with the highest grade.",
-      "ru": "Экзамены по «Шри Чайтанья-чаритамрите» сданы с высшей оценкой."
+      "en": "The examinations on Śrī Caitanya-caritāmṛta are passed with the highest grade. It is the first such degree in the history of ISKCON.",
+      "ru": "Экзамены по «Шри Чайтанья-чаритамрите» сданы с высшей оценкой. Это первая такая степень в истории ИСККОН."
      },
      "read": "sources",
-     "cite": "n-degree",
      "ref": {
       "en": "ISKCON Desire Tree",
       "ru": "ISKCON Desire Tree"
@@ -963,8 +949,8 @@
    "ru": "Путешествия Джаяпатаки Свами Махараджа по миру, 1949–2026 годы"
   },
   "text": {
-   "en": "55 countries, 229 cities and holy places. The larger the dot, the more frequent the visits. A place opens on tap.",
-   "ru": "55 стран, 229 городов и святых мест. Чем больше точка, тем чаще приезды. Место открывается по нажатию."
+   "en": "55 countries, 229 cities and holy places. The larger the dot, the more frequent the visits.",
+   "ru": "55 стран, 229 городов и святых мест. Чем больше точка, тем чаще приезды."
   },
   "own": {
    "tab": {
@@ -1090,8 +1076,8 @@
     "ru": "Чаще всего"
    },
    "years": {
-    "en": "different years with visits",
-    "ru": "разных лет с приездами"
+    "en": "Years with visits",
+    "ru": "Лет, в которые были приезды"
    }
   }
  },
@@ -1223,8 +1209,8 @@
       "ru": "Купольный зал"
      },
      "t": {
-      "en": "About 23 metres across, about 250 seats, on the fourth level of the wing.",
-      "ru": "Около 23 метров в ширину, около 250 мест, на четвёртом уровне крыла."
+      "en": "About 23 metres across, on the fourth level of the wing.",
+      "ru": "Около 23 метров в ширину, на четвёртом уровне крыла."
      },
      "url": "https://www.jayapatakaswami.com/question/question-we-are-very-much-excited-about-the-opening-of-the-pujari-floor-in-the-tovp-and-we-know-that-you-have-taken-responsibility-of-the-west-wing-exhibits-of-vedic-planetarium-it-will-exhibit-the/",
      "s": {
@@ -1247,14 +1233,14 @@
     ],
     [
      {
-      "en": "February 26, 1976",
-      "ru": "26 февраля 1976"
+      "en": "February 27, 1976",
+      "ru": "27 февраля 1976"
      },
      {
       "en": "Śrīla Prabhupāda gives the temple its name",
       "ru": "Шрила Прабхупада даёт храму имя"
      },
-     "https://prabhupadavani.org/bio/transcendental-diary/volume-1/chapter-9/"
+     "https://vedabase.io/en/library/transcripts/760227mwmay/"
     ],
     [
      {
@@ -1351,8 +1337,8 @@
     ]
    ],
    "go": {
-    "en": "The whole section on the temple",
-    "ru": "Весь раздел о храме"
+    "en": "Temple of the Vedic Planetarium",
+    "ru": "Храм Ведического Планетария"
    }
   }
  },
@@ -1369,8 +1355,8 @@
    "ru": "Ученики Джаяпатаки Свами Махараджа"
   },
   "text": {
-   "en": "Śrīla Prabhupāda asked for fifty thousand. By January 2027 there are more than 70,000 disciples.",
-   "ru": "Шрила Прабхупада просил о пятидесяти тысячах. К январю 2027 года учеников более 70 000."
+   "en": "Śrīla Prabhupāda asked for fifty thousand disciples. In January 2020, in Bangladesh, that number was reached.",
+   "ru": "Шрила Прабхупада просил принять пятьдесят тысяч учеников. В январе 2020 года в Бангладеш это число исполнилось."
   },
   "cites": [
    "j-50000",
@@ -1411,7 +1397,7 @@
      },
      {
       "en": "50,000",
-      "ru": "50 000"
+      "ru": "50 000"
      },
      0.714
     ],
@@ -1422,7 +1408,7 @@
      },
      {
       "en": "70,000+",
-      "ru": "Более 70 000"
+      "ru": "Более 70 000"
      },
      1
     ]
@@ -1619,17 +1605,6 @@
       "ru": "Третье место в мире по личному распространению книг"
      },
      "https://www.jayapatakaswami.com/preaching-achievements-of-his-holiness-jayapataka-swami/"
-    ],
-    [
-     {
-      "en": "2026",
-      "ru": "2026"
-     },
-     {
-      "en": "The first Bhakti-sārvabhauma degree in the history of ISKCON",
-      "ru": "Первая в истории ИСККОН степень бхакти-сарвабхаума"
-     },
-     "https://iskcondesiretree.com/profiles/blogs/jayapataka-swami-becomes-first-to-receive-bhakti-sarvabhauma-degr"
     ]
    ]
   }
@@ -1775,8 +1750,8 @@
   ],
   "own": {
    "tab": {
-    "en": "Ties",
-    "ru": "Связи"
+    "en": "Paramparā",
+    "ru": "Парампара"
    },
    "line": [
     {
@@ -1860,6 +1835,17 @@
    "steps": [
     {
      "label": {
+      "en": "Nityānanda Prabhu",
+      "ru": "Нитьянанда Прабху"
+     },
+     "text": {
+      "en": "A wonderful temple in Māyāpur is foretold.",
+      "ru": "В Маяпуре предсказан удивительный храм."
+     },
+     "cite": "ndm-temple"
+    },
+    {
+     "label": {
       "en": "Śrīla Bhaktivinoda Ṭhākura",
       "ru": "Шрила Бхактивинода Тхакур"
      },
@@ -1870,14 +1856,13 @@
     },
     {
      "label": {
-      "en": "Śrīla Prabhupāda, 1971",
-      "ru": "Шрила Прабхупада, 1971 год"
+      "en": "Śrīla Prabhupāda, 1972",
+      "ru": "Шрила Прабхупада, 1972 год"
      },
      "text": {
-      "en": "Māyāpur becomes the world centre of the unprecedented wave of Gaurāṅga Līlā.",
-      "ru": "Маяпур становится мировым центром беспрецедентной волны Гауранга Лилы."
-     },
-     "cite": "j-develop"
+      "en": "The world headquarters of ISKCON is being built in Māyāpur and is entrusted to Jayapatākā Svāmī.",
+      "ru": "В Маяпуре строится мировой центр ИСККОН, и его поручают Джаяпатаке Свами."
+     }
     },
     {
      "label": {

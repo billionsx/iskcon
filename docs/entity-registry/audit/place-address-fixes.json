@@ -161,5 +161,140 @@
  },
  "kaunas-radharani": {
   "address": "ул. Панерю, 187, Каунас, Литва"
+ },
+ "alachua-learning-center-alachua-florida-us": {
+  "city": "Alachua",
+  "country": "United States of America",
+  "continent": "Северная Америка",
+  "address_en": "11100 W State Road 235, Alachua, FL 32615, USA",
+  "address": "11100 W State Road 235, Алачуа, Флорида 32615, США",
+  "name": "Учебный центр Алачуа",
+  "source": "https://www.alachualearningacademy.org/"
+ },
+ "krishna-avanti-primary-school-edgware-middlesex-uk": {
+  "city": "Edgware",
+  "country": "United Kingdom",
+  "continent": "Европа",
+  "address_en": "Camrose Avenue, Edgware HA8 6ES, United Kingdom",
+  "address": "Камроуз-авеню, Эджвер HA8 6ES, Великобритания",
+  "name": "Начальная школа «Кришна Аванти»",
+  "source": "https://www.get-information-schools.service.gov.uk/Establishments/Establishment/Details/138688"
+ },
+ "gopal-s-garden-high-school-mumbai-maharashtra-india": {
+  "city": "Mumbai",
+  "country": "India",
+  "continent": "Азия",
+  "address_en": "Plot 1, Kulupwadi, opposite Mangalam Building, near National Park, Borivali East, Mumbai 400066, Maharashtra, India",
+  "address": "Участок 1, Кулупвади, напротив здания Мангалам, рядом с национальным парком, Боривали (Восток), Мумбаи 400066, Махараштра, Индия",
+  "name": "Школа «Гопалс Гарден»",
+  "source": "https://saras.cbse.gov.in/SARAS/AffiliatedList/AfflicationDetails/1130571"
+ },
+ "sri-krishna-mission-school-agartala-tripura-india": {
+  "city": "Agartala",
+  "country": "India",
+  "continent": "Азия",
+  "address_en": "Bholananda Palli, Airport Road, Agartala, Tripura, India",
+  "address": "Бхолананда Палли, Эйрпорт-роуд, Агартала, Трипура, Индия",
+  "name": "Школа «Шри Кришна Миссион»",
+  "source": "https://saras.cbse.gov.in/SARAS/AffiliatedList/AfflicationDetails/2030007"
+ },
+ "sandipani-muni-school-vrindavana-india": {
+  "city": "Vrindavan",
+  "country": "India",
+  "continent": "Азия",
+  "address_en": "Burja Road, Chaitanya Vihar, Vrindavan 281121, Uttar Pradesh, India",
+  "address": "Бурджа-роуд, Чайтанья Вихар, Вриндаван 281121, Уттар-Прадеш, Индия",
+  "name": "Школа Сандипани Муни",
+  "source": "https://fflvindia.org/"
+ },
+ "brisbane-govinda-s": {
+  "city": "Brisbane",
+  "country": "Australia",
+  "continent": "Океания",
+  "address_en": "358 George Street, Brisbane, QLD 4000, Australia",
+  "address": "358 Джордж-стрит, Брисбен, Квинсленд 4000, Австралия",
+  "name": "«Говиндас», Брисбен",
+  "source": "https://brisbanegovindas.au/pages/about"
+ },
+ "brisbane-krishna-s-cafe": {
+  "city": "Brisbane",
+  "country": "Australia",
+  "continent": "Океания",
+  "address_en": "82 Vulture Street, West End, Brisbane, QLD 4101, Australia",
+  "address": "82 Валчер-стрит, Вест-Энд, Брисбен, Квинсленд 4101, Австралия",
+  "name": "«Говиндас», Вест-Энд, Брисбен",
+  "source": "https://www.iskcon.net.au/centres-around-australia/"
+ },
+ "barcelona-govinda-s": {
+  "city": "Barcelona",
+  "country": "Spain",
+  "continent": "Европа",
+  "address_en": "Plaça de la Vila de Madrid 4–5, Barcelona 08002, Spain",
+  "address": "Площадь Вила-де-Мадрид, 4–5, Барселона 08002, Испания",
+  "name": "«Говинда», Барселона",
+  "source": "https://harekrishna.es/templos/barcelona/"
+ },
+ "bhaktivedanta-mission-school-juhu-mumbai-india": {
+  "city": "Mumbai",
+  "country": "India",
+  "continent": "Азия",
+  "address_en": "Off Sundervan Lane, Shastri Nagar, Andheri West, Mumbai 400053, India",
+  "address": "Сандерван-лейн, Шастри Нагар, Андхери (Запад), Мумбаи 400053, Индия",
+  "name": "Школа «Бхактиведанта Свами Миссион»",
+  "source": "https://www.bsmsmumbai.ac.in/contact.aspx"
+ },
+ "bhaktivedanta-manor-primary-school-aldenham-hertfordshire-uk": {
+  "city": "Watford",
+  "country": "United Kingdom",
+  "continent": "Европа",
+  "address_en": "Hartspring Cottage, Elton Way, Watford WD25 8HB, United Kingdom",
+  "address": "Хартспринг-коттедж, Элтон-уэй, Уотфорд WD25 8HB, Великобритания",
+  "name": "Начальная школа «Гурукула — Харе Кришна»",
+  "source": "https://gurukula.org.uk/our-sponsor/"
+ },
+ "sri-prahlad-gurukula-somogyvamos-hungary": {
+  "city": "Somogyvámos",
+  "country": "Hungary",
+  "continent": "Европа",
+  "address_en": "Fő utca 38, Somogyvámos 8699, Hungary",
+  "address": "Улица Фё, 38, Шомодьвамош 8699, Венгрия",
+  "name": "Гурукула Шри Прахлада",
+  "source": "https://sriprahlada.hu/wp-content/wp-uploads/kozzeteteli-lista-2024.pdf"
+ },
+ "newcastle-govinda-s-vegetarian-cafe": {
+  "city": "Newcastle",
+  "country": "Australia",
+  "continent": "Океания",
+  "address_en": "110 King Street, Newcastle, NSW 2300, Australia",
+  "address": "110 Кинг-стрит, Ньюкасл, Новый Южный Уэльс 2300, Австралия",
+  "name": "Вегетарианское кафе «Говиндас», Ньюкасл",
+  "source": "https://www.iskcon.net.au/centres-around-australia/"
+ },
+ "govinda-csillaghegy": {
+  "city": "Budapest",
+  "country": "Hungary",
+  "continent": "Европа",
+  "address_en": "Lehel utca 15–17, Budapest 1039, Hungary",
+  "address": "Улица Лехел, 15–17, Будапешт 1039, Венгрия",
+  "name": "«Говинда», Чиллагхедь, Будапешт",
+  "source": "https://www.govinda.hu/"
+ },
+ "copenhagen-govinda-s": {
+  "city": "Copenhagen",
+  "country": "Denmark",
+  "continent": "Европа",
+  "address_en": "Åboulevard 7, st th, 1635 København V, Denmark",
+  "address": "Обулевар, 7, первый этаж справа, Копенгаген 1635 V, Дания",
+  "name": "«Говинда», Копенгаген",
+  "source": "https://www.govinda.dk/home-dansk/"
+ },
+ "delhi-govinda-s": {
+  "city": "New Delhi",
+  "country": "India",
+  "continent": "Азия",
+  "address_en": "Ground Floor, ISKCON Temple Complex, Sant Nagar, East of Kailash, New Delhi 110065, India",
+  "address": "Первый этаж комплекса храма ИСККОН, Сант Нагар, Ист-оф-Кайлаш, Нью-Дели 110065, Индия",
+  "name": "«Говиндас», Нью-Дели",
+  "source": "https://www.iskcondelhi.com/"
  }
 }

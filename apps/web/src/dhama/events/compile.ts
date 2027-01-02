@@ -16,8 +16,10 @@ export type Event = {
   who: string[]; place: string | null; rawPlace: Words | null; placeContextOnly?: true; uncertainPlace?: true; sameDaySummary?: true;
   iso: string; calendar: "gregorian" | "julian" | null; precision: Precision; to?: string; approximate?: true;
   tithi: null; source: Source[]; page: string; dayEligible: boolean;
-  step?: 1 | 2 | 3; count?: number; members?: Member[]; sourceEntries?: number; conflict?: string; context?: Words[];
+  step?: 1 | 2 | 3; count?: number; members?: Member[]; sourceEntries?: number; conflict?: string; context?: Words[]; absorbed?: string[];
 };
+/** A reviewed pair: a bare chronology entry that is the very ceremony already held by the register. */
+export type Rite = { factId: string; eventId: string; iso: string; sourceUrls: string[]; basis: Words };
 type Fact = [number, string, string, (string | null)?, (string | null)?, string?];
 type LifeDay = { d: string; to?: string; a?: 1; e?: Fact[]; r?: Fact[]; l?: number; i?: number; w?: [string, string]; ids?: {l?:string; i?:string} };
 type More = { id: string; dhama?: string; day?: 1; q?: 1; l?: string; s2?: [string, string]; s3?: [string, string, string, string]; e?: Record<string, {u: string[]; p?: number}> };
@@ -80,7 +82,7 @@ const conflictLinks = {
 };
 const validSp = /^sp-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-export function compile(life: Readonly<Record<string,LifeDay[]>>, disciples: Disciples, places: Places) {
+export function compile(life: Readonly<Record<string,LifeDay[]>>, disciples: Disciples, places: Places, rites: Rite[] = []) {
   const resolve = placeResolver(places), events: Event[] = [], groups = new Map<string,Event>();
   const stats = { lifeRows:0, lifeExactRows:0, lifeDayStrings:0, lifeNarratives:0, lifeRecordings:0,
     lifeLetterSummaries:0, lifeLetterEntries:0, lifeInitiationSummaries:0, lifeInitiationEntries:0,
@@ -148,6 +150,12 @@ export function compile(life: Readonly<Record<string,LifeDay[]>>, disciples: Dis
     if(sourceIds.has(value))throw Error("Duplicate permanent life fact ID: "+value);
     sourceIds.add(value);return value;
   };
+  const riteBy=new Map<string,Rite>();
+  for(const x of rites){
+    if(!/^lf-[a-f0-9]{24}$/.test(x.factId)||riteBy.has(x.factId))throw Error("Invalid or repeated rite fact: "+x.factId);
+    if(!x.sourceUrls?.length||x.sourceUrls.some(u=>!/^https:\/\/\S+$/.test(u))||!x.basis?.ru||!x.basis?.en)throw Error("Rite without a source or basis: "+x.factId);
+    riteBy.set(x.factId,x);
+  }
   const firstReviewedGroup=events.find(e=>e.kind==="initiation" && e.iso==="1966-09-09" && e.step===1 && e.place==="place-new-york" && e.count===11 && !e.conflict && !e.uncertainPlace);
   for (const [year,rows] of Object.entries(life).sort()) {
     for (const row of rows) {
@@ -169,6 +177,14 @@ export function compile(life: Readonly<Record<string,LifeDay[]>>, disciples: Dis
           group.source.push(source,{evidence:"individual",reference:"Hayagrīva, Back to Godhead 1973; dated red address-book record",page:"/disciples?step=1#1966",urls:["https://www.backtogodhead.in/the-first-initiation-srila-prabhupada-opens-the-door-by-hayagriva-dasa-adhikari/","https://prabhupadabooks.com/y/srila-prabhupada-s/srila-prabhupada-s-little-red-address-book"]});
           group.ru="Шрила Прабхупада дал первое посвящение";group.en="Śrīla Prabhupāda gave first initiation";delete group.sameDaySummary;
           (group.context??=[]).push({ru:f[1],en:f[2]}); stats.mergedLifeRows++; return;
+        }
+        const rite=f[5]?riteBy.get(f[5]):undefined;
+        if(rite){
+          const target=events.find(e=>e.id===rite.eventId);
+          if(!target||target.kind!=="initiation"||target.conflict||target.iso!==row.d||rite.iso!==row.d||!d.dayEligible)throw Error("Rite does not match its ceremony: "+rite.factId);
+          target.source.push(source,{evidence:"individual",reference:rite.basis.en,page,urls:[...rite.sourceUrls]});
+          (target.context??=[]).push({ru:f[1],en:f[2]});(target.absorbed??=[]).push(id);
+          riteBy.delete(rite.factId);stats.mergedLifeRows++;return;
         }
         const nyHold=row.d==="1966-09-23" && kind==="life" && place==="place-new-york" && f[2]==="On Rādhāṣṭamī the second initiation was held: four disciples received names from Śrīla Prabhupāda, followed by the sacred fire and a feast.";
         const sannyasaHold=row.d==="1975-12-03" && kind==="life" && ["Śrīla Prabhupāda performed a fire sacrifice in the temple courtyard and gave sannyāsa to Lokanātha, Śrīdhara and Pṛthuputra.","Śrīla Prabhupāda gave each of the three new sannyāsīs a garland and told them to go out and preach at once."].includes(f[2]);
@@ -198,6 +214,7 @@ export function compile(life: Readonly<Record<string,LifeDay[]>>, disciples: Dis
       }
     }
   }
+  if(riteBy.size)throw Error("Rite fact is not in the chronology: "+[...riteBy.keys()].join(", "));
   events.sort((a,b)=>a.iso.localeCompare(b.iso)||a.id.localeCompare(b.id));
   const days:Record<string,Event[]>={},years:Record<string,{days:Record<string,string[]>;partial:Event[]}>={};
   for(const e of events){
@@ -217,7 +234,7 @@ export function loadPublicSource(root:string) {
     }
     life[file.slice(0,4)]=rows;
   }
-  return compile(life,read<Disciples>(join(root,"disciples/disciples.json")),read<Places>(join(root,"persons/places.json")));
+  return compile(life,read<Disciples>(join(root,"disciples/disciples.json")),read<Places>(join(root,"persons/places.json")),read<Rite[]>(join(root,"events/rite-context.json")));
 }
 export function eventFiles(root:string): [string,string][] {
   const data=loadPublicSource(root);
