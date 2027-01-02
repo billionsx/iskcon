@@ -21,13 +21,13 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
-interface CalEvent { date: string; title: string; type: string }
+import { loadCalendarLocations } from "./calendarLocations";
+import { tickerClock, tickerEventPath, tickerPublicCity, tickerResponse, type TickerEvent as CalEvent, type TickerResponse } from "./tickerCalendar";
 
 type Slot =
   | { kind: "logo" }
   | { kind: "event"; when: "today" | "tomorrow"; typeWord: string; name: string; path: string; seenKey: string };
 
-const DAY_MS = 86_400_000;
 const DWELL_LOGO = 6000;    // покой дышит дольше
 const DWELL_EVENT = 5000;   // событие — акцент, короче; бегущей строке нужен запас
 const FADE_MS = 550;
@@ -42,8 +42,9 @@ const MARQUEE_CSS =
  * Календаря и на странице личности. «Шри Шри» — раньше «Шри», иначе съест лишь одно. */
 const HONORIFIC = /^(?:Шри\s+Шри|Шрилы|Шримати|Шриман|Шрила|Господа|Шри)\s+/;
 
-function ymd(d = new Date()): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** Retain a one-day margin across civil time zones; initial reads do not erase seen records. */
+function earliestCivilDay(): string {
+  return new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
 }
 
 /* «Погашенные» напоминания. Тапнул событие в шапке и перешёл на него — больше
@@ -51,7 +52,7 @@ function ymd(d = new Date()): string {
  * дату, поэтому годовая повторяемость самолечится: у события следующего года
  * другая дата → другой ключ → снова покажется. Хранилище может быть эфемерным
  * (iOS Private / Block-All-Cookies) — тогда гашение живёт только в рамках сессии,
- * и это допустимо. Прошедшие ключи вычищаем при загрузке, чтобы список не пух. */
+ * и это допустимо. При чтении отсекаем лишь заведомо прошедшие дни с запасом между часовыми поясами; само хранилище не переписываем. */
 const SEEN_KEY = "cal-ticker-seen";
 const seenKeyOf = (e: CalEvent) => `${e.date}|${e.type}|${e.title}`;
 function loadSeen(): Set<string> {
@@ -59,9 +60,8 @@ function loadSeen(): Set<string> {
     const raw = localStorage.getItem(SEEN_KEY);
     if (!raw) return new Set();
     const arr = JSON.parse(raw) as string[];
-    const today = ymd();
-    const kept = arr.filter((k) => (k.split("|")[0] || "") >= today);
-    if (kept.length !== arr.length) localStorage.setItem(SEEN_KEY, JSON.stringify(kept));
+    const today = earliestCivilDay();
+    const kept = Array.isArray(arr) ? arr.filter(k => typeof k === "string" && (k.split("|")[0] || "") >= today) : [];
     return new Set(kept);
   } catch { return new Set(); }
 }
@@ -77,45 +77,51 @@ function shortTitle(t: string): string {
   return (t.split(/\s+[—–-]\s+/)[0] || t).replace(/\s*\([^)]*\)\s*$/, "").trim() || t;
 }
 
-async function fetchEvents(): Promise<CalEvent[]> {
-  let key = "Vrindavan [India]";
-  let lat: number | undefined, lng: number | undefined;
+function readCityKey(): string | null {
   try {
     const raw = localStorage.getItem("cal-loc");
-    if (raw) { const l = JSON.parse(raw) as { key?: string; lat?: number; lng?: number }; if (l.key) key = l.key; lat = l.lat; lng = l.lng; }
-  } catch { /* Вриндаван по умолчанию */ }
-  const params = new URLSearchParams();
-  if (/^[A-Za-z .()'-]+ \[[A-Za-z .]+\]$/.test(key)) params.set("loc", key);
-  if (typeof lat === "number" && typeof lng === "number") { params.set("lat", String(lat)); params.set("lng", String(lng)); }
-  if (![...params.keys()].length) params.set("loc", key);
+    if (!raw) return "Vrindavan [India]";
+    const l = JSON.parse(raw) as { key?: unknown };
+    return typeof l?.key === "string" && l.key && !l.key.startsWith("@") ? l.key : null;
+  } catch { return null; }
+}
+function signalCityKey(e: Event): string | null {
+  const detail = (e as CustomEvent<{key?: unknown} | null>).detail;
+  return typeof detail?.key === "string" && detail.key && !detail.key.startsWith("@") ? detail.key : null;
+}
+async function fetchEvents(key: string | null): Promise<TickerResponse | null> {
+  if (!key) return null;
   try {
-    const r = await fetch("/api/calendar?" + params.toString());
-    if (!r.ok) return [];
-    const j = (await r.json()) as { events?: CalEvent[] };
-    return j.events || [];
-  } catch { return []; }
+    const cities = (await loadCalendarLocations()).flatMap(g => g.cities);
+    const city = tickerPublicCity(key, cities);
+    if (!city || !tickerClock(city, new Date())) return null;
+    const r = await fetch("/api/calendar?" + new URLSearchParams({loc: city.key}).toString());
+    return r.ok ? tickerResponse(await r.json(), city) : null;
+  } catch { return null; }
 }
 
 /** Слоты на ТЕКУЩИЙ момент: логотип + сегодняшние события + (с 18:00) завтрашнее. */
 const SHOWN = new Set(["ekadasi", "festival", "appearance", "disappearance"]);
 
-function deriveSlots(events: CalEvent[], now: Date, seen: Set<string>): Slot[] {
-  const today = ymd(now);
-  const tomorrow = ymd(new Date(now.getTime() + DAY_MS));
-  const toSlot = (e: CalEvent, when: "today" | "tomorrow"): Slot => {
+function deriveSlots(row: TickerResponse | null, now: Date, seen: Set<string>): Slot[] {
+  const slots: Slot[] = [{kind:"logo"}];
+  const clock = row && tickerClock(row.city, now);
+  if (!row || !clock) return slots;
+  const { events } = row, { day: today, tomorrow, hour } = clock;
+  const toSlot = (e: CalEvent, when: "today" | "tomorrow"): Slot | null => {
     let typeWord = "", name = "";
     if (e.type === "appearance") { typeWord = "Явление"; name = e.title.replace(/^Явление[:\s]+/, ""); }
     else if (e.type === "disappearance") { typeWord = "Уход"; name = e.title.replace(/^Уход[:\s]+/, ""); }
     else if (e.type === "ekadasi") { typeWord = "Пост"; name = shortTitle(e.title); }
     else { typeWord = "Праздник"; name = shortTitle(e.title); }
     name = name.replace(HONORIFIC, "").trim();
-    const path = e.type === "ekadasi" ? "/ekadashi" : `/calendar/${e.date}`;
+    const path = tickerEventPath(e, row);
+    if (!path) return null;
     return { kind: "event", when, typeWord, name: name || shortTitle(e.title), path, seenKey: seenKeyOf(e) };
   };
   const show = (e: CalEvent, d: string) => e.date === d && SHOWN.has(e.type) && !seen.has(seenKeyOf(e));
-  const slots: Slot[] = [{ kind: "logo" }];
-  for (const e of events.filter((e) => show(e, today))) slots.push(toSlot(e, "today"));
-  if (now.getHours() >= 18) for (const e of events.filter((e) => show(e, tomorrow))) slots.push(toSlot(e, "tomorrow"));
+  for (const e of events.filter((e) => show(e, today))) { const slot = toSlot(e,"today"); if (slot) slots.push(slot); }
+  if (hour >= 18) for (const e of events.filter((e) => show(e, tomorrow))) { const slot = toSlot(e,"tomorrow"); if (slot) slots.push(slot); }
   return slots;
 }
 
@@ -170,19 +176,31 @@ function NameMarquee({ text, active }: { text: string; active: boolean }) {
 }
 
 export function HeaderTicker({ onHome, onOpenPath }: { onHome?: () => void; onOpenPath: (path: string) => void }) {
-  const [events, setEvents] = useState<CalEvent[]>([]);
+  const [row, setRow] = useState<TickerResponse | null>(null);
   const [clock, setClock] = useState(() => Date.now()); // грубые «часы» — двигают показ через 18:00 и полночь
   const [active, setActive] = useState(0);
   const [seen, setSeen] = useState<Set<string>>(() => loadSeen()); // погашенные напоминания
   const reduced = useRef(typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 
-  // события: при монтировании и раз в 30 минут (ловим смену суток и новые праздники)
+  // One existing location signal. Never render a past city's response under a new city.
   useEffect(() => {
-    let alive = true;
-    const load = () => { void fetchEvents().then((e) => { if (alive) setEvents(e); }); };
+    let alive = true, generation = 0, key = readCityKey();
+    const load = () => {
+      const g = ++generation, requested = key;
+      void fetchEvents(requested).then(result => {
+        if (alive && g === generation && requested === key) setRow(result);
+      });
+    };
+    const onCity = (event: Event) => {
+      const next = signalCityKey(event);
+      if (next === key) return;
+      key = next; setRow(null); setActive(0);
+      load();
+    };
     load();
+    window.addEventListener("cal:set-loc", onCity);
     const id = setInterval(load, 30 * 60_000);
-    return () => { alive = false; clearInterval(id); };
+    return () => { alive = false; clearInterval(id); window.removeEventListener("cal:set-loc", onCity); };
   }, []);
 
   // «часы» раз в 5 минут — чтобы анонс на завтра появился близко к 18:00
@@ -191,7 +209,7 @@ export function HeaderTicker({ onHome, onOpenPath }: { onHome?: () => void; onOp
     return () => clearInterval(id);
   }, []);
 
-  const slots = useMemo(() => deriveSlots(events, new Date(clock), seen), [events, clock, seen]);
+  const slots = useMemo(() => deriveSlots(row, new Date(clock), seen), [row, clock, seen]);
 
   // список изменился — начинаем с логотипа
   useEffect(() => { setActive(0); }, [slots.length]);
@@ -204,10 +222,11 @@ export function HeaderTicker({ onHome, onOpenPath }: { onHome?: () => void; onOp
     return () => clearTimeout(id);
   }, [active, slots]);
 
+  const selected = active < slots.length ? active : 0;
   const renderSlot = (s: Slot, isActive: boolean) => {
     if (s.kind === "logo") {
       return (
-        <button type="button" aria-label="Mahābhāva Dhāma" onClick={onHome}
+        <button type="button" tabIndex={isActive ? 0 : -1} aria-label="Mahābhāva Dhāma" onClick={onHome}
           style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", width: "100%", padding: 0, background: "none", border: "none", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
           <span style={WORDMARK_STYLE}>MAHĀBHĀVA DHĀMA</span>
         </button>
@@ -215,7 +234,7 @@ export function HeaderTicker({ onHome, onOpenPath }: { onHome?: () => void; onOp
     }
     const whenLabel = s.when === "tomorrow" ? "Завтра" : "Сегодня";
     return (
-      <button type="button" aria-label={`${whenLabel} · ${s.typeWord}: ${s.name}`}
+      <button type="button" tabIndex={isActive ? 0 : -1} aria-label={`${whenLabel} · ${s.typeWord}: ${s.name}`}
         onClick={() => { setSeen((prev) => markSeen(prev, s.seenKey)); onOpenPath(s.path); }}
         style={{ display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "center", gap: 3, height: "100%", width: "100%", padding: "0 4px", background: "none", border: "none", cursor: "pointer", WebkitTapHighlightColor: "transparent", overflow: "hidden" }}>
         <span style={{ fontFamily: "var(--font-display)", fontSize: "7px", fontWeight: 600, letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--color-label-2)", lineHeight: 1, textAlign: "center", marginRight: "-0.2em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -235,17 +254,18 @@ export function HeaderTicker({ onHome, onOpenPath }: { onHome?: () => void; onOp
     <div style={{ position: "relative", width: "min(58vw, 244px)", height: 44 }}>
       <style dangerouslySetInnerHTML={{ __html: MARQUEE_CSS }} />
       {slots.map((s, i) => (
-        <div key={i} aria-hidden={i !== active}
+        <div key={i} aria-hidden={i !== selected}
           style={{
             position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
-            opacity: i === active ? 1 : 0,
-            transform: i === active ? "translateY(0)" : "translateY(3px)",
+            opacity: i === selected ? 1 : 0,
+            transform: i === selected ? "translateY(0)" : "translateY(3px)",
             transition: reduced.current ? "none" : `opacity ${FADE_MS}ms cubic-bezier(.4,0,.2,1), transform ${FADE_MS}ms cubic-bezier(.4,0,.2,1)`,
-            pointerEvents: i === active ? "auto" : "none",
+            pointerEvents: i === selected ? "auto" : "none",
           }}>
-          {renderSlot(s, i === active)}
+          {renderSlot(s, i === selected)}
         </div>
       ))}
     </div>
   );
 }
+
