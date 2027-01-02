@@ -302,7 +302,7 @@ for (const h of HEADS as any[]) {
   let src: Record<string, any> = {}; try { src = json(path(dir, "sources.json")); } catch { /* страница без источников */ }
   for (const b of story) {
     if (!b.id || b.id === "hero" || b.id === "tabs" || b.hidden) continue;
-    const words = (l: "en" | "ru") => [...strings(b, l), ...(b.source && src[b.source] ? strings(src[b.source], l) : [])].map((x) => x.replace(/\n/g, " ")), ru = words("ru"), en = words("en"); if (ru.join(" ").length < 60) continue;
+    const words = (l: "en" | "ru") => [...strings(b, l), ...(b.source && src[b.source] ? strings(src[b.source], l) : [])].map((x) => x.replace(/\n/g, " ").trim()).filter((x) => !/^(Где сказано|Where it is said|Источники?|Sources?|Читать( дальше)?|Read( more)?|Подробнее|Learn more)\.?$/i.test(x)), ru = words("ru"), en = words("en"); if (ru.join(" ").length < 60) continue;
     const t = b.chapter ?? b.title, title = (l: "en" | "ru") => cut((t?.[l] ?? (l === "ru" ? ru : en)[0] ?? "").replace(/\n/g, " "), 110);
     const k = put({ key: `text:${h.id}-${b.id}`, kind: "text", type: "chapter", ru: title("ru"), en: title("en"), lineRu: h.short?.ru ?? h.name.ru, lineEn: h.short?.en ?? h.name.en, textRu: [...new Set(ru)].map(dot).join(" "), textEn: [...new Set(en)].map(dot).join(" "), href: `/${h.slug}#${b.id}`, rank: 48, src: `persons/${h.id}` });
     tie(k, "about", per, `persons/${h.id}`, { sure: "primary" });

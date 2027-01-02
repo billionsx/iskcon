@@ -66,7 +66,7 @@ export const RELS = {
   "initiated-at": { out: ["Place of initiation", "Место посвящения"], back: ["Initiated here", "Здесь приняли посвящение"] },
   "was-at": { out: ["Places", "Места"], back: ["Who was here", "Кто здесь был"] },
   "author-of": { out: ["Books and works", "Книги и труды"], back: ["Author", "Автор"] },
-  "speaker-of": { out: ["Spoken", "Кем рассказано"], back: ["Speaker", "Рассказчик"] },
+  "speaker-of": { out: ["Spoken", "Лекции и рассказы"], back: ["Speaker", "Рассказчик"] },
   "hearer-of": { out: ["Heard", "Что услышано"], back: ["Hearers", "Слушатели"] },
   "appears-in": { out: ["Told of in", "Где рассказано"], back: ["Who is in it", "О ком здесь"] },
   "who": { out: ["Who takes part", "Участники"], back: ["Events", "События"] },
