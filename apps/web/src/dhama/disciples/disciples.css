@@ -160,3 +160,10 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #catalogue-state { display: grid; justify-items: center; gap: var(--sp-3); max-width: 100%; overflow-wrap: anywhere; }
 #catalogue-state .pill { max-width: 100%; white-space: normal; }
 #catalogue-state .pill:disabled { opacity: .6; cursor: default; }
+
+/* Real, non-overlapping 44pt touch zones. Two extra vertical points for adjacent rows
+   keep the central 44pt zone stable under fractional WebKit hit-test rounding. */
+#bars button, #at ul button, .g li button { min-width: 44px; min-height: 46px; }
+#list nav a { min-width: 44px; min-height: 44px; justify-content: center; }
+/* Keep all thirteen year columns within the narrow iPad content width. */
+@media (min-width: 735px) and (max-width: 763px) { #bars { column-gap: var(--sp-1); } }
