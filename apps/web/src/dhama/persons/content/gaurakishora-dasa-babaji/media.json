@@ -2,6 +2,7 @@
  "portrait": {
   "kind": "image",
   "w": 1351,
+  "real": 1351,
   "h": 1523,
   "focus": "50% 30%",
   "alt": {
@@ -14,6 +15,7 @@
  "radhakunda": {
   "kind": "image",
   "w": 1053,
+  "real": 1053,
   "h": 584,
   "alt": {
    "en": "Rādhā-kuṇḍa in Vraja, flower petals on the water",
@@ -25,6 +27,7 @@
  "house": {
   "kind": "image",
   "w": 1920,
+  "real": 1920,
   "h": 1207,
   "alt": {
    "en": "The two-storey house of Śrīla Bhaktivinoda Ṭhākura in Svānanda-sukhada-kuñja, Godruma",
@@ -36,6 +39,7 @@
  "ferry": {
   "kind": "image",
   "w": 1527,
+  "real": 1527,
   "h": 693,
   "focus": "34% 50%",
   "alt": {
@@ -48,6 +52,7 @@
  "samadhi": {
   "kind": "image",
   "w": 1185,
+  "real": 1185,
   "h": 773,
   "alt": {
    "en": "The white samādhi temple among palms in Śrī Caitanya Maṭha, Māyāpur",
