@@ -1,0 +1,14 @@
+
+══ /ru/parampara-chronology 1440 · экранов 7.3 · находок 0 · 21 с
+
+══ /ru/s-class 1440 · экранов 2.1 · находок 0 · 13 с
+
+══ /ru/gauranga-book 1440 · экранов 5.0 · находок 2 · 15 с
+  слово разорвано по дефису: 1
+    about > P ×1 | премьер- / министром
+  снимок мягкий: 1
+    /gauranga-book/cover-480.webp ×1 | hero > IMG 0.87
+
+══ /ru/movement 1440 НЕ ОТКРЫЛАСЬ: page.goto: Timeout 30000ms exceeded.
+
+══ /ru/prabhupada-books/search 1440 · экранов 1.2 · находок 0 · 12 с
