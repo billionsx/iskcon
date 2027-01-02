@@ -14,7 +14,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { plural } from "./ui/primitives";
 import { validLibraryToc, publishLibraryToc } from "./library/tocState";
-import { loadProseEntry, restoreProseEntry, useProseEntryPosition } from "./library/proseEntry";
+import { loadProseEntry, restoreProseEntry, useProseEntryPosition, loadVerseChapterEntry, restoreVerseChapterEntry, useVerseChapterEntryPosition } from "./library/proseEntry";
 import { journalCollection } from "./library/journal-links";
 import { loadChapterAnchor, restoreChapterAnchor, useChapterReadingAnchor, chapterLayoutReady, chapterProgressAllowed, type ChapterAnchor, type ChapterLayout } from "./library/chapterAnchor";
 import { splitInsets } from "./ui/verseInset";
@@ -1644,6 +1644,8 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
   // возобновление точно по месту: фиксируем сохранённое смещение при монтировании (до noteOpen)
   const resumeAnchor = useRef<{ ref: string; frac: number } | null>(null);
   const resumeSemantic = useRef<ChapterAnchor | null>(null);
+  const resumeEntry = useRef<ReturnType<typeof loadVerseChapterEntry>>(null);
+  const captureEntry = useRef<() => void>(() => {});
   const chapterLayout = useRef<ChapterLayout | null>(null);
   const restoredRef = useRef(false);
   const resumeIdentity = useRef<string | null>(null), loadedIdentity = useRef<string | null>(null);
@@ -1652,6 +1654,7 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
     resumeIdentity.current = chRef;
     restoredRef.current = false;
     resumeSemantic.current = loadChapterAnchor(work, chRef);
+    resumeEntry.current = LIB ? loadVerseChapterEntry(work, chRef, favHref) : null;
     resumeAnchor.current = r && r.ref === chRef ? { ref: chRef, frac: r.posFrac || 0 } : { ref: "", frac: 0 };
   }
 
@@ -1716,7 +1719,8 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
     if (scrollToVerse) { restoredRef.current = true; return; } // явный таргет «К главе» — не восстанавливаем сохранённую позицию
     const a = resumeAnchor.current;
     const semantic = LIB && resumeSemantic.current?.chapter === chRef ? resumeSemantic.current : null;
-    if (!semantic && (!a || a.ref !== chRef || a.frac <= (LIB ? 0 : 0.02))) { restoredRef.current = true; return; }
+    const entry = resumeEntry.current;
+    if (!entry && !semantic && (!a || a.ref !== chRef || a.frac <= (LIB ? 0 : 0.02))) { restoredRef.current = true; return; }
     let r1 = 0;
     let r2 = 0;
     r1 = requestAnimationFrame(() => {
@@ -1724,7 +1728,7 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
         const el = scrollElRef.current;
         if (el) {
           const denom = el.scrollHeight - el.clientHeight;
-          if (!(semantic && restoreChapterAnchor(el, semantic)) && denom > 4 && a?.ref === chRef) el.scrollTop = Math.min(denom, a.frac * denom);
+          if (!(entry && restoreVerseChapterEntry(el, entry)) && !(semantic && restoreChapterAnchor(el, semantic)) && denom > 4 && a?.ref === chRef) el.scrollTop = Math.min(denom, a.frac * denom);
         }
         restoredRef.current = true;
       });
@@ -1732,6 +1736,7 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
   }, [verses, chRef, activeLayer]);
   useChapterReadingAnchor({ work, chapter: chRef, node: scrollElRef, loaded: activeLayer && loadedIdentity.current === chRef && !!verses?.length, restored: restoredRef, layout: chapterLayout });
+  useVerseChapterEntryPosition({ work, chapter: chRef, href: favHref, node: scrollElRef, ready: activeLayer && loadedIdentity.current === chRef && !!verses?.length, restored: restoredRef, capture: captureEntry, layoutReady: () => chapterLayoutReady(scrollElRef.current, chapterLayout.current) });
 
   // «К главе» из стиха → проскроллить к этому стиху в списке главы и коротко подсветить.
   // Работает во всех книгах со стихами (компонент один). Контейнер главы уже
@@ -1809,16 +1814,16 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
   const nextBar = (
     (onToContents || prevChapter || nextChapter) && (
         <nav className={LIB ? "rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
-          <NavAction arrow="prev" disabled={!prevChapter} onClick={() => prevChapter && onOpenChapter?.(prevChapter)}>{tx("Назад#глава")}</NavAction>
-          <NavAction onClick={() => onToContents?.(chapter.id)}>{tx("К содержанию")}</NavAction>
-          <NavAction arrow="next" disabled={!nextChapter} onClick={() => nextChapter && onOpenChapter?.(nextChapter)}>{tx("Вперёд#глава")}</NavAction>
+          <NavAction arrow="prev" disabled={!prevChapter} onClick={() => { if (prevChapter) { if (LIB) captureEntry.current(); onOpenChapter?.(prevChapter); } }}>{tx("Назад#глава")}</NavAction>
+          <NavAction onClick={() => { if (LIB) captureEntry.current(); onToContents?.(chapter.id); }}>{tx("К содержанию")}</NavAction>
+          <NavAction arrow="next" disabled={!nextChapter} onClick={() => { if (nextChapter) { if (LIB) captureEntry.current(); onOpenChapter?.(nextChapter); } }}>{tx("Вперёд#глава")}</NavAction>
         </nav>
       )
   );
 
   const header = (
     <header style={chapterBar ? undefined : { flexShrink: 0, height: 56, display: "flex", alignItems: "center", gap: 4, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${collapsed ? LINE : "transparent"}`, transition: "border-color .2s", zIndex: 2 }}>
-        <NavBtn ariaLabel={tx("Назад")} onClick={onBack}><BackIcon size={22} /></NavBtn>
+        <NavBtn ariaLabel={tx("Назад")} onClick={() => { if (LIB) captureEntry.current(); onBack(); }}><BackIcon size={22} /></NavBtn>
         {chapterBar ? (
           <div className="lib-chapter-title"><button type="button" aria-label={chapter.title_ru} onClick={() => { if (scrollElRef.current) scrollElRef.current.scrollTop = 0; }}>{chNo(chapter.number) || renderTitle(chapter.title_ru)}</button></div>
         ) : darkLibrary ? (
@@ -1857,7 +1862,7 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
     <div className="rd-page rd-chapter" style={{ background: PAPER, ...(splitReader ? { left: 0, right: "auto", width: 380, maxWidth: 380, margin: 0 } : {}) }}>
       {chapterBar ? createPortal(header, chapterBar) : header}
 
-      <div data-read-scroll="" ref={scrollElRef} onScroll={(e) => setCollapsed((e.target as HTMLDivElement).scrollTop > 56)}
+      <div data-read-scroll="" data-verse-chapter={LIB ? chRef : undefined} ref={scrollElRef} onScroll={(e) => setCollapsed((e.target as HTMLDivElement).scrollTop > 56)}
         style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
         {directTarget ? <div style={{ margin: "0 auto", padding: "16px 22px", textAlign: "center" }}>
           <Heading tabIndex={-1} style={{ margin: "18px 0 12px", color: INK, fontSize: "var(--text-title2)" }}>{tx("Стих {0}", directTarget.verse)}</Heading>
@@ -1887,7 +1892,7 @@ function ChapterPage({ directTarget, directReload = 0, onRetryTarget, onChapterT
                 const isDemo = !v.translation && !!DEMO_VERSES[v.ref]?.translation;
                 return (
                   <li key={v.ref} data-vref={v.ref} style={{ position: "relative", background: flashVref === v.ref ? "rgba(210,170,27,0.13)" : "transparent", borderRadius: 12, transition: "background 0.5s var(--ease-ios)", scrollMarginTop: 14 }}>
-                    <Pressable onClick={() => onOpenVerse(v.ref)} style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 0" }}>
+                    <Pressable onClick={() => { if (LIB) captureEntry.current(); onOpenVerse(v.ref); }} style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 0" }}>
                       <span style={{ flex: 1, minWidth: 0 }}>
                         <span className="t-kicker" style={{ display: "block", color: GOLDT, marginBottom: 5 }}>{v.label}{isDemo && <DemoBadge />}</span>
                         <span style={{ display: "block", fontSize: "var(--text-body)", lineHeight: 1.5, color: tr ? INK : INK2, fontStyle: tr ? "normal" : "italic", fontFamily: tr ? undefined : "var(--font-scripture)" }}>
