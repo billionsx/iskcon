@@ -15,7 +15,7 @@ bare = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s.replace("<br>", "\n")))
 KEEP = re.compile(r"&lt;(/?(?:i|b)|br)&gt;")
 clean = lambda s: KEEP.sub(r"<\1>", html.escape(s.strip(), quote=False))
 def fold(s):      # то же, что plain() в src/library/search.ts: без знаков над и под буквами, в любом письме
-    return "".join(c for c in unicodedata.normalize("NFD", s.lower().replace("ё", "е").replace("й", "\u0001")) if unicodedata.category(c)[0] != "M").replace("\u0001", "й")
+    return "".join(c for c in unicodedata.normalize("NFD", unicodedata.normalize("NFC", s).lower().replace("ё", "е").replace("й", "\u0001")) if unicodedata.category(c)[0] != "M").replace("\u0001", "й")
 def parse(text):
     ch = []; x = None
     for l in text.split("\n"):
