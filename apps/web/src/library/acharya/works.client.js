@@ -61,7 +61,7 @@
   const announce = (n, query) => {
     if (!spoken) return;
     clearTimeout(announceTimer);
-    announceTimer = setTimeout(() => { spoken.textContent = query ? (n ? (language === "ru" ? "Найдено: " : "Results: ") + n : none.textContent) : (language === "ru" ? "Все труды: " : "All works: ") + n; }, 200);
+    announceTimer = setTimeout(() => { spoken.textContent = query ? (n ? (language === "ru" ? "Найдено: " : "Results: ") + n : none.textContent) : (language === "ru" ? "Все труды ачарьев: " : "All works of the acharyas: ") + n; }, 200);
   };
   const run = (restore = null) => {
     const q = plain(field.value).split(" ").filter(Boolean); let n = 0;
