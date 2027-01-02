@@ -4,7 +4,7 @@
 — book: /play/book/bg
   ✓ кадр 77 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/play/book/bg · amx=False текста=299 · селекторов=0
 — player: /play?shot=player&book=bg&ch=1
-  ✓ кадр 77 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/play?shot=player&book=bg&ch=1 · amx=False текста=299 · селекторов=0
+  ✓ кадр 77 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/music · amx=False текста=299 · селекторов=0
 — mini: /play?shot=mini&book=bg&ch=1
   ✓ кадр 77 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/play?shot=mini&book=bg&ch=1 · amx=False текста=299 · селекторов=0
 — lectures: /play/new
