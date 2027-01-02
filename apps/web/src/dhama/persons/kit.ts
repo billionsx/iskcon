@@ -124,9 +124,9 @@ const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3
 export const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.6v12.8c0 .7.8 1.1 1.4.7l9.6-6.4c.5-.3.5-1.1 0-1.4L9.4 4.9C8.8 4.5 8 4.9 8 5.6z" fill="currentColor"/><path class="hold" d="M8 5h2.8v14H8zM13.2 5H16v14h-2.8z" fill="currentColor"/></svg>`;
 
 /** Хронология: один блок на все страницы (каталог docs/dhama/bloki.md). Периоды раскрываются строкой, как вопросы apple.com/apple-music; внутри дата и событие, на iPad и MacBook в две колонки, как таблица характеристик iPhone. */
-export interface Dated { when: string; text: string }
+export interface Dated { when: string; text: string; id?: string }
 export interface Period { years: string; name?: string; rows: Dated[] }
-const datedRows = (rows: Dated[]): string => `<dl>${rows.map((x) => `<div><dt>${x.when}</dt><dd>${x.text}</dd></div>`).join("")}</dl>`;
+const datedRows = (rows: Dated[]): string => `<dl>${rows.map((x) => `<div${x.id ? ` id="${x.id}"` : ""}><dt>${x.when}</dt><dd>${x.text}</dd></div>`).join("")}</dl>`;
 export const dates = (periods: Period[]): string => `<div class="pl-dates">${periods.map((p, i) => `<details${i ? "" : " open"}><summary><span><b>${p.years}</b>${p.name ? `<small>${p.name}</small>` : ""}</span><i class="pl-plus" aria-hidden="true"></i></summary>${datedRows(p.rows)}</details>`).join("")}</div>`;
 /** Те же строки без периодов: первые видны, остальные по нажатию. */
 export const datesShort = (rows: Dated[], shown: number, all: string): string => `<div class="pl-dates">${datedRows(rows.slice(0, shown))}${rows.length > shown ? `<details class="pl-rest"><summary><span class="pill quiet">${all}</span></summary>${datedRows(rows.slice(shown))}</details>` : ""}</div>`;

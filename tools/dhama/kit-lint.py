@@ -3,7 +3,7 @@
 
   1. Новая страница личности собирается только из общих блоков (blocks/landing.ts). Своего файла стилей у неё нет.
   2. У страниц, которые верстали раньше, своё только убывает: число своих строк шрифта, отступов, красок и число своих блоков
-     записано в tools/dhama/kit-baseline.json и расти не может.
+     записано в tools/dhama/kit-baseline.json и расти не может. Сцена, собранная из общих частей (blocks/parts.ts), своей не считается.
   3. Каждый общий блок описан в tools/dhama/bloki.json: задача, страница и раздел apple.com, что совпало, что нет, когда нельзя.
      Образца нет: так и написано. Из этого файла собирается каталог docs/dhama/bloki.md.
 Запуск: python3 tools/dhama/kit-lint.py           проверить
@@ -15,13 +15,14 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 B = ROOT / "apps/web/src/dhama/persons/blocks"
 BASE, DATA, DOC = ROOT / "tools/dhama/kit-baseline.json", json.loads((ROOT / "tools/dhama/bloki.json").read_text()), ROOT / "docs/dhama/bloki.md"
 WHAT = {"шрифт": r"font(?:-size|-weight|-family|-style)?|line-height|letter-spacing|text-transform", "отступы": r"(?:margin|padding)(?:-[a-z]+)*|gap|row-gap|column-gap", "краски": r"color|background(?:-color|-image)?|border-radius|box-shadow"}
-SHARED = {"landing", "index", "babajis"}
+SHARED = {"landing", "index", "babajis", "parts"}   # общие блоки и общие части
+OWN = re.compile(r'class="[^"]*(?<![-\w])(?:bs|bv|gk|jd|jp|lf|rr|sp|tv)-[a-z]')   # своя разметка страницы
 now = {}
 for f in sorted(B.glob("*.css")):
     s = re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S)
     now[f.stem] = {k: len(re.findall(rf"(?<![-\w])(?:{p})\s*:", s)) for k, p in WHAT.items()}
 for f in sorted(B.glob("*.ts")):
-    if f.stem not in SHARED and not f.stem.endswith(".test"): now.setdefault(f.stem, {k: 0 for k in WHAT})["блоки"] = len(re.findall(r'^  "[a-z]{2}-[a-z0-9-]+":', f.read_text(), flags=re.M))
+    if f.stem not in SHARED and not f.stem.endswith(".test"): now.setdefault(f.stem, {k: 0 for k in WHAT})["блоки"] = sum(bool(OWN.search(x)) for x in re.split(r'^  "(?=[a-z]{2}-[a-z0-9-]+":)', f.read_text(), flags=re.M)[1:])
 old = json.loads(BASE.read_text()) if BASE.exists() else None
 bad = []
 for page, c in now.items():

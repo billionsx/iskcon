@@ -798,3 +798,27 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 @media (min-width: 1069px) { .pl-life { max-width: 980px; padding-inline: 0; } }
 .lf-list h3, .lf-more h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; } .lf-list h3 { margin-top: var(--sp-8); }
 .lf-more { margin-top: var(--sp-8); border-block: .5px solid var(--line); } .lf-more summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 64px; } .lf-more summary h3 { margin: 0; } .lf-more .pl-plus { flex: none; }
+
+/* ── Глава со снимком, ряд снимков, карточки слов (blocks/parts.ts) ── образец: apple.com/iphone-18-pro, #battery и #cameras: слова, под ними снимок во всю колонку 980 со скруглением 28, под снимком подпись и остальное; высокий снимок с iPad стоит рядом со словами */
+.pl-part > * + *, .pl-rest-of > * + * { margin-top: var(--sp-content); }
+.pl-rest-of > :is(.pl-facts, .pl-dates, .pl-bento, .pl-nums, .pl-pull):first-child { margin-top: 0; } .pl-rest-of > .pl-small + .pl-on, .pl-rest-of > .by, .pl-rest-of > .pl-ref { margin-top: var(--sp-para); }
+.pl-shot figure { margin: 0; } .pl-shot img { display: block; width: 100%; height: auto; border-radius: var(--r); } .pl-shot.two { display: grid; gap: var(--sp-item) var(--sp-card-gap); }
+.pl-small, .pl-facts dd > p b { font-family: var(--text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } .pl-small { font-weight: 400; max-width: 720px; text-wrap: pretty; } .pl-facts dd > p b, .pl-dates dd > b { font-weight: 600; }
+.pl-facts dd > * + p:not(.pl-ref), .pl-dates dd > * + p:not(.pl-ref) { margin-top: var(--sp-1); } .pl-dates dd p:not(.pl-ref), .pl-dates dd small { color: var(--ink-2); }
+.pl-part .verse, .pl-facts .verse { margin: 0; } .pl-facts dd > * + .verse { margin-top: var(--sp-para); }
+.pl-bento.plain > li:first-child > div { background: var(--ground-2); } .pl-bento.plain > li > div { padding: var(--sp-card); } .pl-bento.plain > li > div > * + * { margin-top: var(--sp-kicker); }
+.pl-bento.plain p:not(.pl-note) { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.pl-pics { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--side)); scroll-padding-left: var(--side); } .pl-pics::-webkit-scrollbar { display: none; }
+.pl-pics ul { display: flex; gap: var(--sp-card-gap); width: max-content; padding-inline: var(--side); } .pl-pics li { width: 260px; scroll-snap-align: start; } .pl-pics a { display: block; color: inherit; text-decoration: none; }
+.pl-pics li div { border-radius: var(--r); overflow: hidden; aspect-ratio: var(--ar); background: var(--ground-2); } .pl-pics img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.pl-pics p { margin-top: var(--sp-caption); font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: pretty; } .pl-pics b { font-weight: 600; color: var(--ink); }
+@media (min-width: 735px) {
+  .pl-pics { margin-inline: 0; overflow: visible; } .pl-pics ul { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: auto; padding-inline: 0; } .pl-pics li { width: auto; }
+  .pl-shot figure { max-width: var(--w); margin-inline: auto; } .pl-shot.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .pl-part:not(.side, .left) { text-align: center; } .pl-part:not(.side, .left) :is(.verse p, .by, .pl-small) { margin-inline: auto; text-wrap: balance; } .pl-part:not(.side, .left) .pl-shot.two { text-align: left; }
+  .pl-part:is(.side, .left) .pl-head, .pl-part:is(.side, .left) .pl-pull { text-align: left; margin-inline: 0; } .pl-part:is(.side, .left) .pl-pull > p { text-wrap: pretty; } .pl-part:is(.side, .left) .pl-lead { margin-inline: 0; text-wrap: pretty; }
+  .pl-part.side { display: grid; grid-template: "pic head" auto "pic rest" 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-10); align-items: start; } .pl-part.side > * { margin-top: 0; }
+  .pl-part.side .pl-head { grid-area: head; } .pl-part.side .pl-shot { grid-area: pic; } .pl-part.side .pl-rest-of { grid-area: rest; margin-top: var(--sp-content); } .pl-part.side .pl-shot figure { margin-inline: 0; }
+  .pl-part.side .pl-facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-kicker); }
+}
+@media (min-width: 1069px) { .wrap.pl-part { max-width: 980px; margin-inline: auto; padding-inline: 0; } .pl-part.side { column-gap: var(--sp-16); } }
