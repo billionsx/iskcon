@@ -560,6 +560,7 @@ a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotte
 .pl-full + .pl-ept { color: var(--ink-2); }
 
 a.pl-src-go, a.pl-src-go span { color: inherit; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 3px; }
+:is(li, p) > a.pl-src-go:only-child, dd > a.pl-src-go { display: inline-block; padding-block: var(--sp-3); margin-block: calc(-1 * var(--sp-3)); }   /* строка списка одной ссылкой: место для пальца 44 */
 a.pl-src-go[aria-haspopup="dialog"], a.pl-src-go[aria-haspopup="dialog"] span { text-decoration-style: dotted; }
 a.pl-src-go span::after { display: inline-block; }   /* точка между частями строки остаётся без линии */
 .by a.pl-src-go { display: block; padding-block: 0; margin-block: 0; text-decoration-line: none; }
@@ -716,6 +717,9 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
 .lf-main span { display: block; margin-top: var(--sp-1); font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
 .lf-months { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin: calc(-1 * var(--sp-5)) calc(-1 * var(--side)) 0; padding: var(--sp-16) var(--side) var(--sp-3); position: sticky; top: 0; z-index: 2; background: linear-gradient(var(--lf-bg) 92%, transparent); }
 .lf-months::-webkit-scrollbar { display: none; }
+/* год крупно, под ним месяцы или виды событий: поле у них одно, фон ряда не закрывает низ цифр */
+.lf-list .lf-head h3 { margin: 0; }
+.lf-head + .lf-months { position: static; margin-top: var(--sp-5); padding-top: 0; background: none; }
 .lf-months button { flex: none; min-height: 44px; padding: 0 var(--sp-4); border-radius: 22px; background: var(--s-2, rgb(38, 38, 40)); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); white-space: nowrap; }
 .lf-months button:is([aria-current], [aria-pressed="true"]) { background: var(--ink); color: var(--s-1, #000); }
 .lf-days { margin-top: var(--sp-2); } .lf-days > li:first-child { border-top: 0; }
@@ -777,7 +781,7 @@ a.pl-src-go span::after { display: inline-block; }   /* точка между ч
   .pl-part.side .pl-head { grid-area: head; } .pl-part.side .pl-shot { grid-area: pic; } .pl-part.side .pl-rest-of { grid-area: rest; margin-top: var(--sp-content); } .pl-part.side .pl-shot figure { margin-inline: 0; }
   .pl-part.side .pl-facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--sp-kicker); }
 }
-@media (min-width: 1069px) { .wrap.pl-part { max-width: 980px; margin-inline: auto; padding-inline: 0; } .pl-part.side { column-gap: var(--sp-16); } }
+@media (min-width: 1069px) { :is(.wrap.pl-part, .pl-world > .wrap) { max-width: 980px; margin-inline: auto; padding-inline: 0; } .pl-part.side { column-gap: var(--sp-16); } }
 .lf-days small button { position: relative; letter-spacing: var(--k-note); } .lf-days small button::after { content: ""; position: absolute; inset: -14px -8px; }
 /* ── Фильм (parts.ts: film) ── образец: ролик в статье apple.com/newsroom: 390×221 · 692×389 · 980×551, скругление 10 (у нас 12, ближайшее из таблицы), кнопка слева внизу */
 .pl-film { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 9; max-width: 980px; margin-inline: auto; border-radius: 12px; background: var(--ground-2); }
