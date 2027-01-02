@@ -1,0 +1,25 @@
+  окно place-puri: 93…664 из 664
+
+══ /ru/srila-prabhupada 390 · экранов 37.7 · находок 0 · 46 с
+  помеха: картинок без снимка 4 (/media/persona/prabhupada/walk-640.webp грузится, /media/sp-archive/small/ct60-106.webp грузится, /media/sp-archive/small/ct05-182.webp грузится, /media/sp-archive/small/ct14-003.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 93…664 из 664
+
+══ /ru/bhaktisiddhanta 390 · экранов 73.7 · находок 1 · 84 с
+  слово разорвано по дефису: 1
+    b-pl-pranama > P ×1 | āna- / dāyine
+  окно place-puri: 93…664 из 664
+
+══ /ru/bhaktivinoda 390 · экранов 60.2 · находок 3 · 65 с
+  страница шире экрана: 1
+     ×1 | 431 при 390
+  за краем экрана: 1
+    b-pl-ladder > H2 ×1 | Наставления из речи о «Шримад‑Бхагаватам», Дин
+  слово разорвано посередине: 1
+    b-pl-lila > H2 ×1 | о «Шримад‑Бхагават / ам», 1869 год
+  окно place-puri: 93…664 из 664
+
+══ /ru/gaurakishora-das-babaji 390 · экранов 37.6 · находок 2 · 45 с
+  слово разорвано посередине: 1
+    b-pl-lila > H2 ×1 | «Шримад‑Бхагавата / м» и три дня
+  слово разорвано по дефису: 1
+    b-gk-words > P ×1 | prema- / ratana-dhana
