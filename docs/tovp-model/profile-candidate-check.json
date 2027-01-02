@@ -1,0 +1,3184 @@
+{
+  "section": {
+    "source": "https://online.fliphtml5.com/gsfeu/dhep/files/large/47.webp?1586010498",
+    "publisher": "https://www.cecr.in/march-2020-issue",
+    "page": "47 Fig.6",
+    "sha256": "4fc68b09fe61d398f889c60fb6cc44916024c3d7bab5765c2a1c1d6e1a52c7cd",
+    "wh": [
+      1386,
+      1800
+    ],
+    "R": 27.45,
+    "H": 34.0,
+    "rawShoulder": [
+      {
+        "y": 890.0,
+        "leftX": 961.0,
+        "rightX": 1037.0,
+        "radiusPx": 38.0,
+        "axisPx": 999.0
+      },
+      {
+        "y": 900.0,
+        "leftX": 950.0,
+        "rightX": 1048.0,
+        "radiusPx": 49.0,
+        "axisPx": 999.0
+      },
+      {
+        "y": 910.0,
+        "leftX": 941.0,
+        "rightX": 1057.0,
+        "radiusPx": 58.0,
+        "axisPx": 999.0
+      },
+      {
+        "y": 920.0,
+        "leftX": 934.0,
+        "rightX": 1064.0,
+        "radiusPx": 65.0,
+        "axisPx": 999.0
+      },
+      {
+        "y": 930.0,
+        "leftX": 927.0,
+        "rightX": 1071.0,
+        "radiusPx": 72.0,
+        "axisPx": 999.0
+      },
+      {
+        "y": 940.0,
+        "leftX": 923.0,
+        "rightX": 1076.0,
+        "radiusPx": 76.5,
+        "axisPx": 999.5
+      },
+      {
+        "y": 950.0,
+        "leftX": 919.0,
+        "rightX": 1080.0,
+        "radiusPx": 80.5,
+        "axisPx": 999.5
+      }
+    ],
+    "localFitSquaredRadiusVsY": {
+      "slopePx": 85.11160714285751,
+      "interceptPx2": -74166.8928571432,
+      "rSquared": 0.994256956387577,
+      "radiusRmsPx": 1.055738432886771,
+      "impliedR90Y": 966.576658798846,
+      "impliedApexY": 871.407500655652
+    },
+    "isotropicNominal": {
+      "widthPx": 180,
+      "assumedTopY": 878,
+      "assumedBaseY": 989.4754098360656,
+      "upperDiameterM": 14.1,
+      "bestP": 1.4068137501085152,
+      "bestRmsPx": 1.3884422892163215,
+      "p1RmsPx": 6.249599535180805,
+      "p1407RmsPx": 1.3884443135669995,
+      "oldRmsPx": 3.743354490227548
+    },
+    "conditionalSensitivity": [
+      {
+        "widthPx": 176,
+        "assumedTopY": 875,
+        "assumedBaseY": 983.9981785063752,
+        "upperDiameterM": 9.1,
+        "bestP": 1.418911353111449,
+        "bestRmsPx": 1.3851953280034435,
+        "p1RmsPx": 6.739703159967753,
+        "p1407RmsPx": 1.394133203067663,
+        "oldRmsPx": 3.7183991786915516
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 875,
+        "assumedBaseY": 983.9981785063752,
+        "upperDiameterM": 14.1,
+        "bestP": 1.324661627065886,
+        "bestRmsPx": 2.255008056525934,
+        "p1RmsPx": 5.486002448311187,
+        "p1407RmsPx": 2.495762962089307,
+        "oldRmsPx": 5.024280989901361
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 875,
+        "assumedBaseY": 983.9981785063752,
+        "upperDiameterM": 19.1,
+        "bestP": 1.1953909986355589,
+        "bestRmsPx": 3.5256075022736204,
+        "p1RmsPx": 4.577556489966705,
+        "p1407RmsPx": 4.426832589345622,
+        "oldRmsPx": 6.830700805358092
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 876,
+        "assumedBaseY": 984.9981785063752,
+        "upperDiameterM": 9.1,
+        "bestP": 1.4714914414698657,
+        "bestRmsPx": 1.1307922187002886,
+        "p1RmsPx": 7.332722599246664,
+        "p1407RmsPx": 1.4053132090611393,
+        "oldRmsPx": 2.9907259166395623
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 876,
+        "assumedBaseY": 984.9981785063752,
+        "upperDiameterM": 14.1,
+        "bestP": 1.3725913717488538,
+        "bestRmsPx": 2.0176159779268357,
+        "p1RmsPx": 5.955504796026362,
+        "p1407RmsPx": 2.0644354177634696,
+        "oldRmsPx": 4.347139389524593
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 876,
+        "assumedBaseY": 984.9981785063752,
+        "upperDiameterM": 19.1,
+        "bestP": 1.2376021674907467,
+        "bestRmsPx": 3.3218717248083878,
+        "p1RmsPx": 4.802327610984408,
+        "p1407RmsPx": 3.9286241262384114,
+        "oldRmsPx": 6.223448929888177
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 877,
+        "assumedBaseY": 985.9981785063752,
+        "upperDiameterM": 9.1,
+        "bestP": 1.5274118846515865,
+        "bestRmsPx": 0.8672774031884232,
+        "p1RmsPx": 7.947646073266099,
+        "p1407RmsPx": 1.751299586932042,
+        "oldRmsPx": 2.2475800264442274
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 877,
+        "assumedBaseY": 985.9981785063752,
+        "upperDiameterM": 14.1,
+        "bestP": 1.4233903373761252,
+        "bestRmsPx": 1.7626556334744694,
+        "p1RmsPx": 6.455147637916381,
+        "p1407RmsPx": 1.774359960903744,
+        "oldRmsPx": 3.6535877715894776
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 877,
+        "assumedBaseY": 985.9981785063752,
+        "upperDiameterM": 19.1,
+        "bestP": 1.2822006650618794,
+        "bestRmsPx": 3.102491018622291,
+        "p1RmsPx": 5.077836384417233,
+        "p1407RmsPx": 3.450825378594483,
+        "oldRmsPx": 5.602989208627483
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 878,
+        "assumedBaseY": 986.9981785063752,
+        "upperDiameterM": 9.1,
+        "bestP": 1.58702744845847,
+        "bestRmsPx": 0.615150711724736,
+        "p1RmsPx": 8.58317977899623,
+        "p1407RmsPx": 2.3024172446093374,
+        "oldRmsPx": 1.4973744230298773
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 878,
+        "assumedBaseY": 986.9981785063752,
+        "upperDiameterM": 14.1,
+        "bestP": 1.4773356732434122,
+        "bestRmsPx": 1.4896551144553687,
+        "p1RmsPx": 6.981075636619652,
+        "p1407RmsPx": 1.7161777188846459,
+        "oldRmsPx": 2.9438442437662298
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 878,
+        "assumedBaseY": 986.9981785063752,
+        "upperDiameterM": 19.1,
+        "bestP": 1.3293949726822198,
+        "bestRmsPx": 2.866010876991428,
+        "p1RmsPx": 5.398236247129045,
+        "p1407RmsPx": 3.009341132477051,
+        "oldRmsPx": 4.969144013549079
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 879,
+        "assumedBaseY": 987.9981785063752,
+        "upperDiameterM": 9.1,
+        "bestP": 1.6507461168961788,
+        "bestRmsPx": 0.4560662848888777,
+        "p1RmsPx": 9.238634657241422,
+        "p1407RmsPx": 2.9611755407317863,
+        "oldRmsPx": 0.7890503846933886
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 879,
+        "assumedBaseY": 987.9981785063752,
+        "upperDiameterM": 14.1,
+        "bestP": 1.5347377420534534,
+        "bestRmsPx": 1.1999214192596448,
+        "p1RmsPx": 7.5304300900373216,
+        "p1407RmsPx": 1.9275362103550544,
+        "oldRmsPx": 2.2197469717812033
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 879,
+        "assumedBaseY": 987.9981785063752,
+        "upperDiameterM": 19.1,
+        "bestP": 1.379420925770582,
+        "bestRmsPx": 2.610818689067974,
+        "p1RmsPx": 5.757954549067642,
+        "p1407RmsPx": 2.6301365386563167,
+        "oldRmsPx": 4.321970560297824
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 880,
+        "assumedBaseY": 988.9981785063752,
+        "upperDiameterM": 9.1,
+        "bestP": 1.719015732493077,
+        "bestRmsPx": 0.5541136911080671,
+        "p1RmsPx": 9.913825421854213,
+        "p1407RmsPx": 3.684227930655525,
+        "oldRmsPx": 0.5613634001599404
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 880,
+        "assumedBaseY": 988.9981785063752,
+        "upperDiameterM": 14.1,
+        "bestP": 1.5959288862290946,
+        "bestRmsPx": 0.9008526281800344,
+        "p1RmsPx": 8.101147185547688,
+        "p1407RmsPx": 2.3512229647467713,
+        "oldRmsPx": 1.4892860811510495
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 880,
+        "assumedBaseY": 988.9981785063752,
+        "upperDiameterM": 19.1,
+        "bestP": 1.4325288734832178,
+        "bestRmsPx": 2.33518769618218,
+        "p1RmsPx": 6.1520159389552465,
+        "p1407RmsPx": 2.3527618928902343,
+        "oldRmsPx": 3.6620464541751936
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 881,
+        "assumedBaseY": 989.9981785063752,
+        "upperDiameterM": 9.1,
+        "bestP": 1.7923461811319634,
+        "bestRmsPx": 0.87365646191969,
+        "p1RmsPx": 10.609015551212018,
+        "p1407RmsPx": 4.453786505716656,
+        "oldRmsPx": 1.208868726677253
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 881,
+        "assumedBaseY": 989.9981785063752,
+        "upperDiameterM": 14.1,
+        "bestP": 1.6612749352695304,
+        "bestRmsPx": 0.6243283533765558,
+        "p1RmsPx": 8.691797923907544,
+        "p1407RmsPx": 2.908845734073484,
+        "oldRmsPx": 0.7970291656685046
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 881,
+        "assumedBaseY": 989.9981785063752,
+        "upperDiameterM": 19.1,
+        "bestP": 1.4889897329770945,
+        "bestRmsPx": 2.037430614047417,
+        "p1RmsPx": 6.576172965296607,
+        "p1407RmsPx": 2.226241715942401,
+        "oldRmsPx": 2.9911769053570705
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 882,
+        "assumedBaseY": 990.9981785063752,
+        "upperDiameterM": 9.1,
+        "bestP": 1.8712851764749985,
+        "bestRmsPx": 1.3020029212109916,
+        "p1RmsPx": 11.324901896169623,
+        "p1407RmsPx": 5.2628154946755155,
+        "oldRmsPx": 2.056254327752333
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 882,
+        "assumedBaseY": 990.9981785063752,
+        "upperDiameterM": 14.1,
+        "bestP": 1.731142871983474,
+        "bestRmsPx": 0.49835536328739183,
+        "p1RmsPx": 9.301468627287877,
+        "p1407RmsPx": 3.5499422225504986,
+        "oldRmsPx": 0.5379292367307114
+      },
+      {
+        "widthPx": 176,
+        "assumedTopY": 882,
+        "assumedBaseY": 990.9981785063752,
+        "upperDiameterM": 19.1,
+        "bestP": 1.549076733553599,
+        "bestRmsPx": 1.7163711088606672,
+        "p1RmsPx": 7.026913134926,
+        "p1407RmsPx": 2.286944802866154,
+        "oldRmsPx": 2.3144234667117773
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 875,
+        "assumedBaseY": 986.4754098360656,
+        "upperDiameterM": 9.1,
+        "bestP": 1.3596904782181434,
+        "bestRmsPx": 1.23149374925632,
+        "p1RmsPx": 6.055488636052589,
+        "p1407RmsPx": 1.39554915743001,
+        "oldRmsPx": 4.528631414376924
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 875,
+        "assumedBaseY": 986.4754098360656,
+        "upperDiameterM": 14.1,
+        "bestP": 1.264776853578068,
+        "bestRmsPx": 2.170744553550431,
+        "p1RmsPx": 4.788632672629889,
+        "p1407RmsPx": 2.909197262619182,
+        "oldRmsPx": 5.860387919841942
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 875,
+        "assumedBaseY": 986.4754098360656,
+        "upperDiameterM": 19.1,
+        "bestP": 1.1346566719265865,
+        "bestRmsPx": 3.53638293260444,
+        "p1RmsPx": 4.11532069186329,
+        "p1407RmsPx": 5.054410851063201,
+        "oldRmsPx": 7.720137172616188
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 876,
+        "assumedBaseY": 987.4754098360656,
+        "upperDiameterM": 9.1,
+        "bestP": 1.4088800546453175,
+        "bestRmsPx": 0.968530913374691,
+        "p1RmsPx": 6.651807931979304,
+        "p1407RmsPx": 0.968867062452938,
+        "oldRmsPx": 3.795080836286735
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 876,
+        "assumedBaseY": 987.4754098360656,
+        "upperDiameterM": 14.1,
+        "bestP": 1.3094497094695916,
+        "bestRmsPx": 1.9284691960194522,
+        "p1RmsPx": 5.240426535631337,
+        "p1407RmsPx": 2.325734706424193,
+        "oldRmsPx": 5.17153243546989
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 876,
+        "assumedBaseY": 987.4754098360656,
+        "upperDiameterM": 19.1,
+        "bestP": 1.1738079272788213,
+        "bestRmsPx": 3.331454827727174,
+        "p1RmsPx": 4.2599562441193735,
+        "p1407RmsPx": 4.501643105950428,
+        "oldRmsPx": 7.099722199067957
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 877,
+        "assumedBaseY": 988.4754098360656,
+        "upperDiameterM": 9.1,
+        "bestP": 1.4610970742775424,
+        "bestRmsPx": 0.6959717948225959,
+        "p1RmsPx": 7.272080893919877,
+        "p1407RmsPx": 0.9996412128138439,
+        "oldRmsPx": 3.0484962777027977
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 877,
+        "assumedBaseY": 988.4754098360656,
+        "upperDiameterM": 14.1,
+        "bestP": 1.356718162508707,
+        "bestRmsPx": 1.668034933686324,
+        "p1RmsPx": 5.729349161222719,
+        "p1407RmsPx": 1.7920652096316303,
+        "oldRmsPx": 4.465914405243644
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 877,
+        "assumedBaseY": 988.4754098360656,
+        "upperDiameterM": 19.1,
+        "bestP": 1.215106634709988,
+        "bestRmsPx": 3.111103727775156,
+        "p1RmsPx": 4.469051171199199,
+        "p1407RmsPx": 3.9520570702204014,
+        "oldRmsPx": 6.46519236821124
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 878,
+        "assumedBaseY": 989.4754098360656,
+        "upperDiameterM": 9.1,
+        "bestP": 1.5166484454812446,
+        "bestRmsPx": 0.44248905607494415,
+        "p1RmsPx": 7.914390687784093,
+        "p1407RmsPx": 1.486860002981935,
+        "oldRmsPx": 2.296790873594545
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 878,
+        "assumedBaseY": 989.4754098360656,
+        "upperDiameterM": 14.1,
+        "bestP": 1.4068137501085152,
+        "bestRmsPx": 1.3884422892163215,
+        "p1RmsPx": 6.249599535180805,
+        "p1407RmsPx": 1.3884443135669995,
+        "oldRmsPx": 3.743354490227548
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 878,
+        "assumedBaseY": 989.4754098360656,
+        "upperDiameterM": 19.1,
+        "bestP": 1.2587374688625572,
+        "bestRmsPx": 2.8738506530193133,
+        "p1RmsPx": 4.736237218959775,
+        "p1407RmsPx": 3.4125749251746615,
+        "oldRmsPx": 5.8159851431378025
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 879,
+        "assumedBaseY": 990.4754098360656,
+        "upperDiameterM": 9.1,
+        "bestP": 1.5758779707490198,
+        "bestRmsPx": 0.3520971543100993,
+        "p1RmsPx": 8.577636620530994,
+        "p1407RmsPx": 2.159845505669211,
+        "oldRmsPx": 1.567035600225854
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 879,
+        "assumedBaseY": 990.4754098360656,
+        "upperDiameterM": 14.1,
+        "bestP": 1.4599981028734186,
+        "bestRmsPx": 1.089929052131665,
+        "p1RmsPx": 6.796905858837403,
+        "p1407RmsPx": 1.2729984824538696,
+        "oldRmsPx": 3.0044629454141383
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 879,
+        "assumedBaseY": 990.4754098360656,
+        "upperDiameterM": 19.1,
+        "bestP": 1.3048948694383398,
+        "bestRmsPx": 2.618019085890818,
+        "p1RmsPx": 5.0544686145968525,
+        "p1407RmsPx": 2.8956758998976064,
+        "oldRmsPx": 5.151514114227275
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 880,
+        "assumedBaseY": 991.4754098360656,
+        "upperDiameterM": 9.1,
+        "bestP": 1.6391645425539558,
+        "bestRmsPx": 0.5797014933112805,
+        "p1RmsPx": 9.261360623181126,
+        "p1407RmsPx": 2.909707085289765,
+        "oldRmsPx": 0.9783175440005307
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 880,
+        "assumedBaseY": 991.4754098360656,
+        "upperDiameterM": 14.1,
+        "bestP": 1.5165521001283448,
+        "bestRmsPx": 0.777763786130477,
+        "p1RmsPx": 7.368194033489985,
+        "p1407RmsPx": 1.5359233757347743,
+        "oldRmsPx": 2.2522679283023535
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 880,
+        "assumedBaseY": 991.4754098360656,
+        "upperDiameterM": 19.1,
+        "bestP": 1.3537974204415562,
+        "bestRmsPx": 2.34173350674921,
+        "p1RmsPx": 5.416907803624606,
+        "p1407RmsPx": 2.4246741937217506,
+        "oldRmsPx": 4.47119604567443
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 881,
+        "assumedBaseY": 992.4754098360656,
+        "upperDiameterM": 9.1,
+        "bestP": 1.7069248437668232,
+        "bestRmsPx": 0.9594843511390478,
+        "p1RmsPx": 9.965645520486746,
+        "p1407RmsPx": 3.706169321958633,
+        "oldRmsPx": 0.9602328786773541
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 881,
+        "assumedBaseY": 992.4754098360656,
+        "upperDiameterM": 14.1,
+        "bestP": 1.576772032108708,
+        "bestRmsPx": 0.48315000754636983,
+        "p1RmsPx": 7.961316201454597,
+        "p1407RmsPx": 2.054425586705371,
+        "oldRmsPx": 1.4990773858002933
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 881,
+        "assumedBaseY": 992.4754098360656,
+        "upperDiameterM": 19.1,
+        "bestP": 1.4056635249309684,
+        "bestRmsPx": 2.0429681419121324,
+        "p1RmsPx": 5.817443716995084,
+        "p1407RmsPx": 2.0430260863043346,
+        "oldRmsPx": 3.774521718667887
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 882,
+        "assumedBaseY": 993.4754098360656,
+        "upperDiameterM": 9.1,
+        "bestP": 1.779603298419602,
+        "bestRmsPx": 1.4129760382016738,
+        "p1RmsPx": 10.691069427443415,
+        "p1407RmsPx": 4.540242493759716,
+        "oldRmsPx": 1.5868022759430402
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 882,
+        "assumedBaseY": 993.4754098360656,
+        "upperDiameterM": 14.1,
+        "bestP": 1.6409527276753042,
+        "bestRmsPx": 0.38166552076516863,
+        "p1RmsPx": 8.574846147576574,
+        "p1407RmsPx": 2.700412342036991,
+        "oldRmsPx": 0.8125968891940188
+      },
+      {
+        "widthPx": 180,
+        "assumedTopY": 882,
+        "assumedBaseY": 993.4754098360656,
+        "upperDiameterM": 19.1,
+        "bestP": 1.4607218192429974,
+        "bestRmsPx": 1.719752077149691,
+        "p1RmsPx": 6.250902355083806,
+        "p1407RmsPx": 1.8219906297900181,
+        "oldRmsPx": 3.0612508631681683
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 875,
+        "assumedBaseY": 988.952641165756,
+        "upperDiameterM": 9.1,
+        "bestP": 1.3056857301680602,
+        "bestRmsPx": 1.123487702864611,
+        "p1RmsPx": 5.379998428451866,
+        "p1407RmsPx": 1.8506434647144137,
+        "oldRmsPx": 5.384110653413537
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 875,
+        "assumedBaseY": 988.952641165756,
+        "upperDiameterM": 14.1,
+        "bestP": 1.210051342701902,
+        "bestRmsPx": 2.1207498039020747,
+        "p1RmsPx": 4.121762903279116,
+        "p1407RmsPx": 3.516247251062774,
+        "oldRmsPx": 6.740429925474568
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 875,
+        "assumedBaseY": 988.952641165756,
+        "upperDiameterM": 19.1,
+        "bestP": 1.0789890367880235,
+        "bestRmsPx": 3.576282532721323,
+        "p1RmsPx": 3.801131143522988,
+        "p1407RmsPx": 5.78448212011103,
+        "oldRmsPx": 8.649857869543071
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 876,
+        "assumedBaseY": 989.952641165756,
+        "upperDiameterM": 9.1,
+        "bestP": 1.3518664026935652,
+        "bestRmsPx": 0.8604175937072294,
+        "p1RmsPx": 5.9785755479828016,
+        "p1407RmsPx": 1.1634957878015584,
+        "oldRmsPx": 4.65063527592876
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 876,
+        "assumedBaseY": 989.952641165756,
+        "upperDiameterM": 14.1,
+        "bestP": 1.2518429065181693,
+        "bestRmsPx": 1.8762935914255592,
+        "p1RmsPx": 4.546225303100446,
+        "p1407RmsPx": 2.863557377853402,
+        "oldRmsPx": 6.045654068556508
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 876,
+        "assumedBaseY": 989.952641165756,
+        "upperDiameterM": 19.1,
+        "bestP": 1.1154284717000633,
+        "bestRmsPx": 3.3714263532290043,
+        "p1RmsPx": 3.840914563721069,
+        "p1407RmsPx": 5.1997071142445925,
+        "oldRmsPx": 8.02051890824921
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 877,
+        "assumedBaseY": 990.952641165756,
+        "upperDiameterM": 9.1,
+        "bestP": 1.4008073765275688,
+        "bestRmsPx": 0.5942952763193956,
+        "p1RmsPx": 6.603721392744538,
+        "p1407RmsPx": 0.6004863391316319,
+        "oldRmsPx": 3.9079673412411426
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 877,
+        "assumedBaseY": 990.952641165756,
+        "upperDiameterM": 14.1,
+        "bestP": 1.295988641342681,
+        "bestRmsPx": 1.6138816944498426,
+        "p1RmsPx": 5.018244621272542,
+        "p1407RmsPx": 2.212742766596507,
+        "oldRmsPx": 5.335526994115913
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 877,
+        "assumedBaseY": 990.952641165756,
+        "upperDiameterM": 19.1,
+        "bestP": 1.153815991984454,
+        "bestRmsPx": 3.1515328509605056,
+        "p1RmsPx": 3.958595573819051,
+        "p1407RmsPx": 4.609703143424245,
+        "oldRmsPx": 7.377161100748501
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 878,
+        "assumedBaseY": 991.952641165756,
+        "upperDiameterM": 9.1,
+        "bestP": 1.4527730249629487,
+        "bestRmsPx": 0.3766965876285842,
+        "p1RmsPx": 7.252632842924652,
+        "p1407RmsPx": 0.726139706292755,
+        "oldRmsPx": 3.1646886967231227
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 878,
+        "assumedBaseY": 991.952641165756,
+        "upperDiameterM": 14.1,
+        "bestP": 1.3426930265170718,
+        "bestRmsPx": 1.332498669086715,
+        "p1RmsPx": 5.52892484576725,
+        "p1407RmsPx": 1.5842033554371346,
+        "oldRmsPx": 4.610509817094041
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 878,
+        "assumedBaseY": 991.952641165756,
+        "upperDiameterM": 19.1,
+        "bestP": 1.1943105184010503,
+        "bestRmsPx": 2.915160692309142,
+        "p1RmsPx": 4.1499948815024315,
+        "p1407RmsPx": 4.016703140600939,
+        "oldRmsPx": 6.719253080939031
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 879,
+        "assumedBaseY": 992.952641165756,
+        "upperDiameterM": 9.1,
+        "bestP": 1.5080587388370774,
+        "bestRmsPx": 0.39866287868226624,
+        "p1RmsPx": 7.923649452632,
+        "p1407RmsPx": 1.3949887061315012,
+        "oldRmsPx": 2.4423991487658334
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 879,
+        "assumedBaseY": 992.952641165756,
+        "upperDiameterM": 14.1,
+        "bestP": 1.3921789484870728,
+        "bestRmsPx": 1.0323423780836598,
+        "p1RmsPx": 6.0717686669417885,
+        "p1407RmsPx": 1.0501811808935773,
+        "oldRmsPx": 3.8721948329556235
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 879,
+        "assumedBaseY": 992.952641165756,
+        "upperDiameterM": 19.1,
+        "bestP": 1.237082891295705,
+        "bestRmsPx": 2.6606669826500315,
+        "p1RmsPx": 4.407967114060345,
+        "p1407RmsPx": 3.424861971352922,
+        "oldRmsPx": 6.046250260878622
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 880,
+        "assumedBaseY": 993.952641165756,
+        "upperDiameterM": 9.1,
+        "bestP": 1.5669864121307555,
+        "bestRmsPx": 0.6871271572563021,
+        "p1RmsPx": 8.615957488902623,
+        "p1407RmsPx": 2.172940642574966,
+        "oldRmsPx": 1.80158034460042
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 880,
+        "assumedBaseY": 993.952641165756,
+        "upperDiameterM": 14.1,
+        "bestP": 1.4446814185773846,
+        "bestRmsPx": 0.7188014909472584,
+        "p1RmsPx": 6.642151076163008,
+        "p1407RmsPx": 0.8630720397506866,
+        "oldRmsPx": 3.124912586322513
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 880,
+        "assumedBaseY": 993.952641165756,
+        "upperDiameterM": 19.1,
+        "bestP": 1.2823105910913317,
+        "bestRmsPx": 2.3861902279964773,
+        "p1RmsPx": 4.724055136876144,
+        "p1407RmsPx": 2.8423229006058457,
+        "oldRmsPx": 5.357623713071188
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 881,
+        "assumedBaseY": 994.952641165756,
+        "upperDiameterM": 9.1,
+        "bestP": 1.6299002870593948,
+        "bestRmsPx": 1.0819198013330367,
+        "p1RmsPx": 9.3294131650972,
+        "p1407RmsPx": 2.9958673188799527,
+        "oldRmsPx": 1.4139578392280172
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 881,
+        "assumedBaseY": 994.952641165756,
+        "upperDiameterM": 14.1,
+        "bestP": 1.5004468825871973,
+        "bestRmsPx": 0.42672921030981126,
+        "p1RmsPx": 7.236856139805777,
+        "p1407RmsPx": 1.2299315354454832,
+        "oldRmsPx": 2.38054038411881
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 881,
+        "assumedBaseY": 994.952641165756,
+        "upperDiameterM": 19.1,
+        "bestP": 1.3301860749119392,
+        "bestRmsPx": 2.0896588168216126,
+        "p1RmsPx": 5.089863263711226,
+        "p1407RmsPx": 2.2862189784853464,
+        "oldRmsPx": 4.652926694992188
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 882,
+        "assumedBaseY": 995.952641165756,
+        "upperDiameterM": 9.1,
+        "bestP": 1.6971638131536848,
+        "bestRmsPx": 1.5404165503695693,
+        "p1RmsPx": 10.064450819547538,
+        "p1407RmsPx": 3.8533034707763485,
+        "oldRmsPx": 1.5473148573484308
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 882,
+        "assumedBaseY": 995.952641165756,
+        "upperDiameterM": 14.1,
+        "bestP": 1.5597142951719922,
+        "bestRmsPx": 0.3637194217000454,
+        "p1RmsPx": 7.853722608944076,
+        "p1407RmsPx": 1.8689231875529566,
+        "oldRmsPx": 1.6760701035139431
+      },
+      {
+        "widthPx": 184,
+        "assumedTopY": 882,
+        "assumedBaseY": 995.952641165756,
+        "upperDiameterM": 19.1,
+        "bestP": 1.3808989315331088,
+        "bestRmsPx": 1.768884633507747,
+        "p1RmsPx": 5.497880226523338,
+        "p1407RmsPx": 1.7953069427147788,
+        "oldRmsPx": 3.931953978443192
+      }
+    ],
+    "pRange": [
+      1.0789890367880235,
+      1.8712851764749985
+    ],
+    "p1ImpliedVerticalPxPerM": 2.614459240100881,
+    "horizontalPxPerM": 3.278688524590164,
+    "ratioVerticalToHorizontal": 0.7974100682307687,
+    "candidateP": [
+      1,
+      1.407
+    ],
+    "note": "Illustration lacks labelled EL and does not label external rib vs structural skin. Local near-parabolic relation, not surveyed profile. Candidate comparison independent, no model replacement."
+  },
+  "comparison": {
+    "cameraSet": "rcp",
+    "samePoints": true,
+    "sameTipProjections": true,
+    "originalP": 1.71045,
+    "preregisteredP": [
+      1,
+      1.407
+    ],
+    "views": [
+      {
+        "view": "Rear",
+        "heightPx": 775.68,
+        "gate": 3,
+        "externalN": 15,
+        "allN": 17,
+        "metrics": {
+          "baseline": {
+            "rmsPct": 1.16,
+            "maxPct": 2.22,
+            "within1pctCount": 8,
+            "transitionPass": true
+          },
+          "parabolic": {
+            "rmsPct": 1.14,
+            "maxPct": 1.85,
+            "within1pctCount": 7,
+            "transitionPass": true
+          },
+          "fig6": {
+            "rmsPct": 0.96,
+            "maxPct": 1.73,
+            "within1pctCount": 10,
+            "transitionPass": true
+          }
+        },
+        "shoulderN": 6,
+        "shoulder": {
+          "baseline": {
+            "rmsPct": 1.2637708125552936,
+            "maxPct": 2.22
+          },
+          "parabolic": {
+            "rmsPct": 1.2183390332744002,
+            "maxPct": 1.85
+          },
+          "fig6": {
+            "rmsPct": 0.7295203903935792,
+            "maxPct": 1.55
+          }
+        },
+        "tipsUnchanged": [
+          {
+            "point": "M",
+            "observed": [
+              1227,
+              99
+            ],
+            "projected": [
+              1226.08,
+              53.16
+            ],
+            "pct": 5.91,
+            "withinHalfPct": false,
+            "alt107Pct": 0.5
+          },
+          {
+            "point": "E",
+            "observed": [
+              879,
+              373
+            ],
+            "projected": [
+              873.69,
+              356.24
+            ],
+            "pct": 2.27,
+            "withinHalfPct": false
+          },
+          {
+            "point": "W",
+            "observed": [
+              1485,
+              354
+            ],
+            "projected": [
+              1499.66,
+              356.14
+            ],
+            "pct": 1.91,
+            "withinHalfPct": false
+          }
+        ],
+        "points": [
+          {
+            "px": [
+              635,
+              580
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 13.45,
+                "pct": 1.73
+              },
+              "parabolic": {
+                "px": 13.45,
+                "pct": 1.73
+              },
+              "fig6": {
+                "px": 13.45,
+                "pct": 1.73
+              }
+            }
+          },
+          {
+            "px": [
+              636,
+              642
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 10.77,
+                "pct": 1.39
+              },
+              "parabolic": {
+                "px": 10.77,
+                "pct": 1.39
+              },
+              "fig6": {
+                "px": 10.77,
+                "pct": 1.39
+              }
+            }
+          },
+          {
+            "px": [
+              648,
+              803
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 6.0,
+                "pct": 0.77
+              },
+              "parabolic": {
+                "px": 6.0,
+                "pct": 0.77
+              },
+              "fig6": {
+                "px": 6.0,
+                "pct": 0.77
+              }
+            }
+          },
+          {
+            "px": [
+              666,
+              845
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 5.39,
+                "pct": 0.69
+              },
+              "parabolic": {
+                "px": 5.39,
+                "pct": 0.69
+              },
+              "fig6": {
+                "px": 5.39,
+                "pct": 0.69
+              }
+            }
+          },
+          {
+            "px": [
+              690,
+              549
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 2.0,
+                "pct": 0.26
+              },
+              "parabolic": {
+                "px": 2.0,
+                "pct": 0.26
+              },
+              "fig6": {
+                "px": 2.0,
+                "pct": 0.26
+              }
+            }
+          },
+          {
+            "px": [
+              820,
+              594
+            ],
+            "kind": "interior feature",
+            "reason": "near outer-east rear chhatri lies in front of larger side shell",
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 44.0,
+                "pct": 5.67
+              },
+              "parabolic": {
+                "px": 44.0,
+                "pct": 5.67
+              },
+              "fig6": {
+                "px": 44.0,
+                "pct": 5.67
+              }
+            }
+          },
+          {
+            "px": [
+              1080,
+              350
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 8.94,
+                "pct": 1.15
+              },
+              "parabolic": {
+                "px": 9.85,
+                "pct": 1.27
+              },
+              "fig6": {
+                "px": 2.24,
+                "pct": 0.29
+              }
+            }
+          },
+          {
+            "px": [
+              1100,
+              320
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 11.18,
+                "pct": 1.44
+              },
+              "parabolic": {
+                "px": 6.4,
+                "pct": 0.83
+              },
+              "fig6": {
+                "px": 4.47,
+                "pct": 0.58
+              }
+            }
+          },
+          {
+            "px": [
+              1130,
+              292
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 17.2,
+                "pct": 2.22
+              },
+              "parabolic": {
+                "px": 3.16,
+                "pct": 0.41
+              },
+              "fig6": {
+                "px": 12.04,
+                "pct": 1.55
+              }
+            }
+          },
+          {
+            "px": [
+              1333,
+              293
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 1.0,
+                "pct": 0.13
+              },
+              "parabolic": {
+                "px": 14.32,
+                "pct": 1.85
+              },
+              "fig6": {
+                "px": 4.47,
+                "pct": 0.58
+              }
+            }
+          },
+          {
+            "px": [
+              1360,
+              350
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 7.62,
+                "pct": 0.98
+              },
+              "parabolic": {
+                "px": 10.77,
+                "pct": 1.39
+              },
+              "fig6": {
+                "px": 1.0,
+                "pct": 0.13
+              }
+            }
+          },
+          {
+            "px": [
+              1386,
+              418
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 4.12,
+                "pct": 0.53
+              },
+              "parabolic": {
+                "px": 8.06,
+                "pct": 1.04
+              },
+              "fig6": {
+                "px": 1.0,
+                "pct": 0.13
+              }
+            }
+          },
+          {
+            "px": [
+              1178,
+              509
+            ],
+            "kind": "interior feature",
+            "reason": "inner-east rear chhatri is inside central drum silhouette",
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 137.0,
+                "pct": 17.66
+              },
+              "parabolic": {
+                "px": 137.0,
+                "pct": 17.66
+              },
+              "fig6": {
+                "px": 137.0,
+                "pct": 17.66
+              }
+            }
+          },
+          {
+            "px": [
+              1547,
+              480
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 9.85,
+                "pct": 1.27
+              },
+              "parabolic": {
+                "px": 9.85,
+                "pct": 1.27
+              },
+              "fig6": {
+                "px": 9.85,
+                "pct": 1.27
+              }
+            }
+          },
+          {
+            "px": [
+              1645,
+              510
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 7.07,
+                "pct": 0.91
+              },
+              "parabolic": {
+                "px": 7.07,
+                "pct": 0.91
+              },
+              "fig6": {
+                "px": 7.07,
+                "pct": 0.91
+              }
+            }
+          },
+          {
+            "px": [
+              1680,
+              609
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 11.0,
+                "pct": 1.42
+              },
+              "parabolic": {
+                "px": 11.0,
+                "pct": 1.42
+              },
+              "fig6": {
+                "px": 11.0,
+                "pct": 1.42
+              }
+            }
+          },
+          {
+            "px": [
+              1684,
+              699
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 1.0,
+                "pct": 0.13
+              },
+              "parabolic": {
+                "px": 1.0,
+                "pct": 0.13
+              },
+              "fig6": {
+                "px": 1.0,
+                "pct": 0.13
+              }
+            }
+          }
+        ]
+      },
+      {
+        "view": "Front",
+        "heightPx": 777.64,
+        "gate": 3,
+        "externalN": 14,
+        "allN": 16,
+        "metrics": {
+          "baseline": {
+            "rmsPct": 1.57,
+            "maxPct": 3.01,
+            "within1pctCount": 5,
+            "transitionPass": false
+          },
+          "parabolic": {
+            "rmsPct": 0.86,
+            "maxPct": 1.8,
+            "within1pctCount": 10,
+            "transitionPass": true
+          },
+          "fig6": {
+            "rmsPct": 1.19,
+            "maxPct": 2.36,
+            "within1pctCount": 7,
+            "transitionPass": true
+          }
+        },
+        "shoulderN": 6,
+        "shoulder": {
+          "baseline": {
+            "rmsPct": 2.1353297949809376,
+            "maxPct": 3.01
+          },
+          "parabolic": {
+            "rmsPct": 0.7125540915139941,
+            "maxPct": 1.11
+          },
+          "fig6": {
+            "rmsPct": 1.456788705795502,
+            "maxPct": 2.36
+          }
+        },
+        "tipsUnchanged": [
+          {
+            "point": "M",
+            "observed": [
+              898,
+              94
+            ],
+            "projected": [
+              901.49,
+              40.9
+            ],
+            "pct": 6.84,
+            "withinHalfPct": false,
+            "alt107Pct": 1.61
+          },
+          {
+            "point": "W",
+            "observed": [
+              500,
+              350
+            ],
+            "projected": [
+              507.45,
+              336.53
+            ],
+            "pct": 1.98,
+            "withinHalfPct": false
+          },
+          {
+            "point": "E",
+            "observed": [
+              1277,
+              355
+            ],
+            "projected": [
+              1277.34,
+              340.57
+            ],
+            "pct": 1.86,
+            "withinHalfPct": false
+          }
+        ],
+        "points": [
+          {
+            "px": [
+              257,
+              575
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 6.08,
+                "pct": 0.78
+              },
+              "parabolic": {
+                "px": 6.08,
+                "pct": 0.78
+              },
+              "fig6": {
+                "px": 6.08,
+                "pct": 0.78
+              }
+            }
+          },
+          {
+            "px": [
+              265,
+              675
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 10.0,
+                "pct": 1.29
+              },
+              "parabolic": {
+                "px": 10.0,
+                "pct": 1.29
+              },
+              "fig6": {
+                "px": 10.0,
+                "pct": 1.29
+              }
+            }
+          },
+          {
+            "px": [
+              272,
+              770
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 14.0,
+                "pct": 1.8
+              },
+              "parabolic": {
+                "px": 14.0,
+                "pct": 1.8
+              },
+              "fig6": {
+                "px": 14.0,
+                "pct": 1.8
+              }
+            }
+          },
+          {
+            "px": [
+              322,
+              536
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 8.0,
+                "pct": 1.03
+              },
+              "parabolic": {
+                "px": 8.0,
+                "pct": 1.03
+              },
+              "fig6": {
+                "px": 8.0,
+                "pct": 1.03
+              }
+            }
+          },
+          {
+            "px": [
+              626,
+              480
+            ],
+            "kind": "interior feature",
+            "reason": "inner west front chhatri overlaps rear tower",
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 9.0,
+                "pct": 1.16
+              },
+              "parabolic": {
+                "px": 9.0,
+                "pct": 1.16
+              },
+              "fig6": {
+                "px": 9.0,
+                "pct": 1.16
+              }
+            }
+          },
+          {
+            "px": [
+              1196,
+              480
+            ],
+            "kind": "interior feature",
+            "reason": "inner east front chhatri overlaps rear tower",
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 7.07,
+                "pct": 0.91
+              },
+              "parabolic": {
+                "px": 7.07,
+                "pct": 0.91
+              },
+              "fig6": {
+                "px": 7.07,
+                "pct": 0.91
+              }
+            }
+          },
+          {
+            "px": [
+              1455,
+              533
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 3.16,
+                "pct": 0.41
+              },
+              "parabolic": {
+                "px": 3.16,
+                "pct": 0.41
+              },
+              "fig6": {
+                "px": 3.16,
+                "pct": 0.41
+              }
+            }
+          },
+          {
+            "px": [
+              1517,
+              578
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 2.0,
+                "pct": 0.26
+              },
+              "parabolic": {
+                "px": 2.0,
+                "pct": 0.26
+              },
+              "fig6": {
+                "px": 2.0,
+                "pct": 0.26
+              }
+            }
+          },
+          {
+            "px": [
+              1514,
+              700
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 3.0,
+                "pct": 0.39
+              },
+              "parabolic": {
+                "px": 3.0,
+                "pct": 0.39
+              },
+              "fig6": {
+                "px": 3.0,
+                "pct": 0.39
+              }
+            }
+          },
+          {
+            "px": [
+              1510,
+              785
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 4.0,
+                "pct": 0.51
+              },
+              "parabolic": {
+                "px": 4.0,
+                "pct": 0.51
+              },
+              "fig6": {
+                "px": 4.0,
+                "pct": 0.51
+              }
+            }
+          },
+          {
+            "px": [
+              739,
+              374
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 9.06,
+                "pct": 1.16
+              },
+              "parabolic": {
+                "px": 7.21,
+                "pct": 0.93
+              },
+              "fig6": {
+                "px": 3.61,
+                "pct": 0.46
+              }
+            }
+          },
+          {
+            "px": [
+              768,
+              316
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 11.66,
+                "pct": 1.5
+              },
+              "parabolic": {
+                "px": 7.21,
+                "pct": 0.93
+              },
+              "fig6": {
+                "px": 5.0,
+                "pct": 0.64
+              }
+            }
+          },
+          {
+            "px": [
+              798,
+              282
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 16.4,
+                "pct": 2.11
+              },
+              "parabolic": {
+                "px": 1.0,
+                "pct": 0.13
+              },
+              "fig6": {
+                "px": 10.63,
+                "pct": 1.37
+              }
+            }
+          },
+          {
+            "px": [
+              988,
+              280
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 23.43,
+                "pct": 3.01
+              },
+              "parabolic": {
+                "px": 8.6,
+                "pct": 1.11
+              },
+              "fig6": {
+                "px": 18.36,
+                "pct": 2.36
+              }
+            }
+          },
+          {
+            "px": [
+              1025,
+              325
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 19.42,
+                "pct": 2.5
+              },
+              "parabolic": {
+                "px": 0.0,
+                "pct": 0.0
+              },
+              "fig6": {
+                "px": 12.53,
+                "pct": 1.61
+              }
+            }
+          },
+          {
+            "px": [
+              1057,
+              398
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 15.52,
+                "pct": 2.0
+              },
+              "parabolic": {
+                "px": 2.0,
+                "pct": 0.26
+              },
+              "fig6": {
+                "px": 11.18,
+                "pct": 1.44
+              }
+            }
+          }
+        ]
+      },
+      {
+        "view": "East",
+        "heightPx": 229.24,
+        "gate": 5,
+        "externalN": 12,
+        "allN": 15,
+        "metrics": {
+          "baseline": {
+            "rmsPct": 4.68,
+            "maxPct": 8.74,
+            "within1pctCount": 5,
+            "transitionPass": false
+          },
+          "parabolic": {
+            "rmsPct": 4.58,
+            "maxPct": 8.74,
+            "within1pctCount": 4,
+            "transitionPass": false
+          },
+          "fig6": {
+            "rmsPct": 4.6,
+            "maxPct": 8.74,
+            "within1pctCount": 4,
+            "transitionPass": false
+          }
+        },
+        "shoulderN": 5,
+        "shoulder": {
+          "baseline": {
+            "rmsPct": 2.1001190442448734,
+            "maxPct": 3.7
+          },
+          "parabolic": {
+            "rmsPct": 1.4957473048613525,
+            "maxPct": 2.54
+          },
+          "fig6": {
+            "rmsPct": 1.6219186169472253,
+            "maxPct": 2.93
+          }
+        },
+        "tipsUnchanged": [
+          {
+            "point": "M",
+            "observed": [
+              671,
+              159
+            ],
+            "projected": [
+              671.54,
+              143.62
+            ],
+            "pct": 6.71,
+            "withinHalfPct": false,
+            "alt107Pct": 1.12
+          },
+          {
+            "point": "E",
+            "observed": [
+              728,
+              224
+            ],
+            "projected": [
+              726.83,
+              228.87
+            ],
+            "pct": 2.18,
+            "withinHalfPct": false
+          }
+        ],
+        "points": [
+          {
+            "px": [
+              554,
+              282
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 20.02,
+                "pct": 8.74
+              },
+              "parabolic": {
+                "px": 20.02,
+                "pct": 8.74
+              },
+              "fig6": {
+                "px": 20.02,
+                "pct": 8.74
+              }
+            }
+          },
+          {
+            "px": [
+              555,
+              336
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 20.0,
+                "pct": 8.72
+              },
+              "parabolic": {
+                "px": 20.0,
+                "pct": 8.72
+              },
+              "fig6": {
+                "px": 20.0,
+                "pct": 8.72
+              }
+            }
+          },
+          {
+            "px": [
+              574,
+              362
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 9.22,
+                "pct": 4.02
+              },
+              "parabolic": {
+                "px": 9.22,
+                "pct": 4.02
+              },
+              "fig6": {
+                "px": 9.22,
+                "pct": 4.02
+              }
+            }
+          },
+          {
+            "px": [
+              625,
+              278
+            ],
+            "kind": "interior feature",
+            "reason": "inner east front chhatri in front of central drum",
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 12.08,
+                "pct": 5.27
+              },
+              "parabolic": {
+                "px": 12.08,
+                "pct": 5.27
+              },
+              "fig6": {
+                "px": 12.08,
+                "pct": 5.27
+              }
+            }
+          },
+          {
+            "px": [
+              615,
+              260
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 1.0,
+                "pct": 0.44
+              },
+              "parabolic": {
+                "px": 2.0,
+                "pct": 0.87
+              },
+              "fig6": {
+                "px": 1.0,
+                "pct": 0.44
+              }
+            }
+          },
+          {
+            "px": [
+              625,
+              235
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 2.24,
+                "pct": 0.98
+              },
+              "parabolic": {
+                "px": 2.83,
+                "pct": 1.23
+              },
+              "fig6": {
+                "px": 1.0,
+                "pct": 0.44
+              }
+            }
+          },
+          {
+            "px": [
+              643,
+              218
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 8.49,
+                "pct": 3.7
+              },
+              "parabolic": {
+                "px": 3.61,
+                "pct": 1.57
+              },
+              "fig6": {
+                "px": 6.71,
+                "pct": 2.93
+              }
+            }
+          },
+          {
+            "px": [
+              702,
+              228
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 5.83,
+                "pct": 2.54
+              },
+              "parabolic": {
+                "px": 0.0,
+                "pct": 0.0
+              },
+              "fig6": {
+                "px": 3.61,
+                "pct": 1.57
+              }
+            }
+          },
+          {
+            "px": [
+              718,
+              250
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 2.0,
+                "pct": 0.87
+              },
+              "parabolic": {
+                "px": 5.83,
+                "pct": 2.54
+              },
+              "fig6": {
+                "px": 3.0,
+                "pct": 1.31
+              }
+            }
+          },
+          {
+            "px": [
+              729,
+              249
+            ],
+            "kind": "interior feature",
+            "reason": "sample intersects near shell/tower overlap",
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 12.37,
+                "pct": 5.4
+              },
+              "parabolic": {
+                "px": 15.13,
+                "pct": 6.6
+              },
+              "fig6": {
+                "px": 13.6,
+                "pct": 5.93
+              }
+            }
+          },
+          {
+            "px": [
+              756,
+              290
+            ],
+            "kind": "interior feature",
+            "reason": "inner rear chhatri is not external perimeter",
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 12.21,
+                "pct": 5.32
+              },
+              "parabolic": {
+                "px": 12.21,
+                "pct": 5.32
+              },
+              "fig6": {
+                "px": 12.21,
+                "pct": 5.32
+              }
+            }
+          },
+          {
+            "px": [
+              766,
+              278
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 2.24,
+                "pct": 0.98
+              },
+              "parabolic": {
+                "px": 2.24,
+                "pct": 0.98
+              },
+              "fig6": {
+                "px": 2.24,
+                "pct": 0.98
+              }
+            }
+          },
+          {
+            "px": [
+              800,
+              327
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 8.94,
+                "pct": 3.9
+              },
+              "parabolic": {
+                "px": 8.94,
+                "pct": 3.9
+              },
+              "fig6": {
+                "px": 8.94,
+                "pct": 3.9
+              }
+            }
+          },
+          {
+            "px": [
+              803,
+              360
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 2.0,
+                "pct": 0.87
+              },
+              "parabolic": {
+                "px": 2.0,
+                "pct": 0.87
+              },
+              "fig6": {
+                "px": 2.0,
+                "pct": 0.87
+              }
+            }
+          },
+          {
+            "px": [
+              786,
+              381
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 17.0,
+                "pct": 7.42
+              },
+              "parabolic": {
+                "px": 17.0,
+                "pct": 7.42
+              },
+              "fig6": {
+                "px": 17.0,
+                "pct": 7.42
+              }
+            }
+          }
+        ]
+      },
+      {
+        "view": "West",
+        "heightPx": 477.36,
+        "gate": 5,
+        "externalN": 17,
+        "allN": 18,
+        "metrics": {
+          "baseline": {
+            "rmsPct": 3.41,
+            "maxPct": 8.37,
+            "within1pctCount": 4,
+            "transitionPass": false
+          },
+          "parabolic": {
+            "rmsPct": 2.84,
+            "maxPct": 6.09,
+            "within1pctCount": 4,
+            "transitionPass": false
+          },
+          "fig6": {
+            "rmsPct": 3.17,
+            "maxPct": 7.55,
+            "within1pctCount": 5,
+            "transitionPass": false
+          }
+        },
+        "shoulderN": 6,
+        "shoulder": {
+          "baseline": {
+            "rmsPct": 4.420480743086661,
+            "maxPct": 8.37
+          },
+          "parabolic": {
+            "rmsPct": 3.0822475565729626,
+            "maxPct": 6.09
+          },
+          "fig6": {
+            "rmsPct": 3.8955936646421425,
+            "maxPct": 7.55
+          }
+        },
+        "tipsUnchanged": [
+          {
+            "point": "M",
+            "observed": [
+              277,
+              31
+            ],
+            "projected": [
+              300.35,
+              -28.71
+            ],
+            "pct": 13.43,
+            "withinHalfPct": false,
+            "alt107Pct": 8.83
+          },
+          {
+            "point": "W",
+            "observed": [
+              398,
+              148
+            ],
+            "projected": [
+              409.29,
+              135.81
+            ],
+            "pct": 3.48,
+            "withinHalfPct": false
+          }
+        ],
+        "points": [
+          {
+            "px": [
+              75,
+              281
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 11.7,
+                "pct": 2.45
+              },
+              "parabolic": {
+                "px": 11.7,
+                "pct": 2.45
+              },
+              "fig6": {
+                "px": 11.7,
+                "pct": 2.45
+              }
+            }
+          },
+          {
+            "px": [
+              74,
+              329
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 17.0,
+                "pct": 3.56
+              },
+              "parabolic": {
+                "px": 17.0,
+                "pct": 3.56
+              },
+              "fig6": {
+                "px": 17.0,
+                "pct": 3.56
+              }
+            }
+          },
+          {
+            "px": [
+              75,
+              365
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 20.0,
+                "pct": 4.19
+              },
+              "parabolic": {
+                "px": 20.0,
+                "pct": 4.19
+              },
+              "fig6": {
+                "px": 20.0,
+                "pct": 4.19
+              }
+            }
+          },
+          {
+            "px": [
+              103,
+              254
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 23.77,
+                "pct": 4.98
+              },
+              "parabolic": {
+                "px": 23.77,
+                "pct": 4.98
+              },
+              "fig6": {
+                "px": 23.77,
+                "pct": 4.98
+              }
+            }
+          },
+          {
+            "px": [
+              218,
+              223
+            ],
+            "kind": "interior feature",
+            "reason": "inner east rear chhatri crosses larger shell",
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 42.38,
+                "pct": 8.88
+              },
+              "parabolic": {
+                "px": 41.63,
+                "pct": 8.72
+              },
+              "fig6": {
+                "px": 42.38,
+                "pct": 8.88
+              }
+            }
+          },
+          {
+            "px": [
+              177,
+              204
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 1.0,
+                "pct": 0.21
+              },
+              "parabolic": {
+                "px": 3.0,
+                "pct": 0.63
+              },
+              "fig6": {
+                "px": 1.41,
+                "pct": 0.3
+              }
+            }
+          },
+          {
+            "px": [
+              186,
+              175
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 1.0,
+                "pct": 0.21
+              },
+              "parabolic": {
+                "px": 7.07,
+                "pct": 1.48
+              },
+              "fig6": {
+                "px": 1.41,
+                "pct": 0.3
+              }
+            }
+          },
+          {
+            "px": [
+              210,
+              139
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 8.49,
+                "pct": 1.78
+              },
+              "parabolic": {
+                "px": 2.83,
+                "pct": 0.59
+              },
+              "fig6": {
+                "px": 4.24,
+                "pct": 0.89
+              }
+            }
+          },
+          {
+            "px": [
+              248,
+              104
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 14.42,
+                "pct": 3.02
+              },
+              "parabolic": {
+                "px": 7.81,
+                "pct": 1.64
+              },
+              "fig6": {
+                "px": 12.04,
+                "pct": 2.52
+              }
+            }
+          },
+          {
+            "px": [
+              337,
+              146
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 39.96,
+                "pct": 8.37
+              },
+              "parabolic": {
+                "px": 29.07,
+                "pct": 6.09
+              },
+              "fig6": {
+                "px": 36.06,
+                "pct": 7.55
+              }
+            }
+          },
+          {
+            "px": [
+              365,
+              181
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": true,
+            "values": {
+              "baseline": {
+                "px": 28.16,
+                "pct": 5.9
+              },
+              "parabolic": {
+                "px": 18.03,
+                "pct": 3.78
+              },
+              "fig6": {
+                "px": 24.7,
+                "pct": 5.17
+              }
+            }
+          },
+          {
+            "px": [
+              398,
+              188
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 2.0,
+                "pct": 0.42
+              },
+              "parabolic": {
+                "px": 3.0,
+                "pct": 0.63
+              },
+              "fig6": {
+                "px": 3.0,
+                "pct": 0.63
+              }
+            }
+          },
+          {
+            "px": [
+              445,
+              236
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 10.3,
+                "pct": 2.16
+              },
+              "parabolic": {
+                "px": 10.3,
+                "pct": 2.16
+              },
+              "fig6": {
+                "px": 10.3,
+                "pct": 2.16
+              }
+            }
+          },
+          {
+            "px": [
+              463,
+              244
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 6.4,
+                "pct": 1.34
+              },
+              "parabolic": {
+                "px": 6.4,
+                "pct": 1.34
+              },
+              "fig6": {
+                "px": 6.4,
+                "pct": 1.34
+              }
+            }
+          },
+          {
+            "px": [
+              527,
+              250
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 4.47,
+                "pct": 0.94
+              },
+              "parabolic": {
+                "px": 4.47,
+                "pct": 0.94
+              },
+              "fig6": {
+                "px": 4.47,
+                "pct": 0.94
+              }
+            }
+          },
+          {
+            "px": [
+              556,
+              280
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 7.62,
+                "pct": 1.6
+              },
+              "parabolic": {
+                "px": 7.62,
+                "pct": 1.6
+              },
+              "fig6": {
+                "px": 7.62,
+                "pct": 1.6
+              }
+            }
+          },
+          {
+            "px": [
+              558,
+              343
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 11.0,
+                "pct": 2.3
+              },
+              "parabolic": {
+                "px": 11.0,
+                "pct": 2.3
+              },
+              "fig6": {
+                "px": 11.0,
+                "pct": 2.3
+              }
+            }
+          },
+          {
+            "px": [
+              555,
+              376
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 9.0,
+                "pct": 1.89
+              },
+              "parabolic": {
+                "px": 9.0,
+                "pct": 1.89
+              },
+              "fig6": {
+                "px": 9.0,
+                "pct": 1.89
+              }
+            }
+          }
+        ]
+      },
+      {
+        "view": "Top",
+        "heightPx": 215.35,
+        "gate": null,
+        "externalN": 18,
+        "allN": 18,
+        "metrics": {
+          "baseline": {
+            "rmsPct": 4.09,
+            "maxPct": 8.23,
+            "within1pctCount": 4,
+            "transitionPass": null
+          },
+          "parabolic": {
+            "rmsPct": 4.09,
+            "maxPct": 8.23,
+            "within1pctCount": 4,
+            "transitionPass": null
+          },
+          "fig6": {
+            "rmsPct": 4.09,
+            "maxPct": 8.23,
+            "within1pctCount": 4,
+            "transitionPass": null
+          }
+        },
+        "shoulderN": 0,
+        "shoulder": {},
+        "tipsUnchanged": [],
+        "points": [
+          {
+            "px": [
+              66,
+              98
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 5.83,
+                "pct": 2.71
+              },
+              "parabolic": {
+                "px": 5.83,
+                "pct": 2.71
+              },
+              "fig6": {
+                "px": 5.83,
+                "pct": 2.71
+              }
+            }
+          },
+          {
+            "px": [
+              67,
+              121
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 7.28,
+                "pct": 3.38
+              },
+              "parabolic": {
+                "px": 7.28,
+                "pct": 3.38
+              },
+              "fig6": {
+                "px": 7.28,
+                "pct": 3.38
+              }
+            }
+          },
+          {
+            "px": [
+              82,
+              171
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 2.0,
+                "pct": 0.93
+              },
+              "parabolic": {
+                "px": 2.0,
+                "pct": 0.93
+              },
+              "fig6": {
+                "px": 2.0,
+                "pct": 0.93
+              }
+            }
+          },
+          {
+            "px": [
+              88,
+              190
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 2.0,
+                "pct": 0.93
+              },
+              "parabolic": {
+                "px": 2.0,
+                "pct": 0.93
+              },
+              "fig6": {
+                "px": 2.0,
+                "pct": 0.93
+              }
+            }
+          },
+          {
+            "px": [
+              106,
+              195
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 10.2,
+                "pct": 4.74
+              },
+              "parabolic": {
+                "px": 10.2,
+                "pct": 4.74
+              },
+              "fig6": {
+                "px": 10.2,
+                "pct": 4.74
+              }
+            }
+          },
+          {
+            "px": [
+              133,
+              49
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 10.0,
+                "pct": 4.64
+              },
+              "parabolic": {
+                "px": 10.0,
+                "pct": 4.64
+              },
+              "fig6": {
+                "px": 10.0,
+                "pct": 4.64
+              }
+            }
+          },
+          {
+            "px": [
+              154,
+              43
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 10.05,
+                "pct": 4.67
+              },
+              "parabolic": {
+                "px": 10.05,
+                "pct": 4.67
+              },
+              "fig6": {
+                "px": 10.05,
+                "pct": 4.67
+              }
+            }
+          },
+          {
+            "px": [
+              158,
+              188
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 5.83,
+                "pct": 2.71
+              },
+              "parabolic": {
+                "px": 5.83,
+                "pct": 2.71
+              },
+              "fig6": {
+                "px": 5.83,
+                "pct": 2.71
+              }
+            }
+          },
+          {
+            "px": [
+              163,
+              212
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 8.94,
+                "pct": 4.15
+              },
+              "parabolic": {
+                "px": 8.94,
+                "pct": 4.15
+              },
+              "fig6": {
+                "px": 8.94,
+                "pct": 4.15
+              }
+            }
+          },
+          {
+            "px": [
+              185,
+              215
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 12.53,
+                "pct": 5.82
+              },
+              "parabolic": {
+                "px": 12.53,
+                "pct": 5.82
+              },
+              "fig6": {
+                "px": 12.53,
+                "pct": 5.82
+              }
+            }
+          },
+          {
+            "px": [
+              262,
+              28
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 5.83,
+                "pct": 2.71
+              },
+              "parabolic": {
+                "px": 5.83,
+                "pct": 2.71
+              },
+              "fig6": {
+                "px": 5.83,
+                "pct": 2.71
+              }
+            }
+          },
+          {
+            "px": [
+              288,
+              19
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 10.2,
+                "pct": 4.74
+              },
+              "parabolic": {
+                "px": 10.2,
+                "pct": 4.74
+              },
+              "fig6": {
+                "px": 10.2,
+                "pct": 4.74
+              }
+            }
+          },
+          {
+            "px": [
+              293,
+              161
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 17.72,
+                "pct": 8.23
+              },
+              "parabolic": {
+                "px": 17.72,
+                "pct": 8.23
+              },
+              "fig6": {
+                "px": 17.72,
+                "pct": 8.23
+              }
+            }
+          },
+          {
+            "px": [
+              320,
+              186
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 10.82,
+                "pct": 5.02
+              },
+              "parabolic": {
+                "px": 10.82,
+                "pct": 5.02
+              },
+              "fig6": {
+                "px": 10.82,
+                "pct": 5.02
+              }
+            }
+          },
+          {
+            "px": [
+              352,
+              47
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 1.0,
+                "pct": 0.46
+              },
+              "parabolic": {
+                "px": 1.0,
+                "pct": 0.46
+              },
+              "fig6": {
+                "px": 1.0,
+                "pct": 0.46
+              }
+            }
+          },
+          {
+            "px": [
+              375,
+              42
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 8.94,
+                "pct": 4.15
+              },
+              "parabolic": {
+                "px": 8.94,
+                "pct": 4.15
+              },
+              "fig6": {
+                "px": 8.94,
+                "pct": 4.15
+              }
+            }
+          },
+          {
+            "px": [
+              370,
+              115
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 1.0,
+                "pct": 0.46
+              },
+              "parabolic": {
+                "px": 1.0,
+                "pct": 0.46
+              },
+              "fig6": {
+                "px": 1.0,
+                "pct": 0.46
+              }
+            }
+          },
+          {
+            "px": [
+              391,
+              135
+            ],
+            "kind": "visible approximate perimeter",
+            "reason": null,
+            "visibleMainShoulder": false,
+            "values": {
+              "baseline": {
+                "px": 8.54,
+                "pct": 3.97
+              },
+              "parabolic": {
+                "px": 8.54,
+                "pct": 3.97
+              },
+              "fig6": {
+                "px": 8.54,
+                "pct": 3.97
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
