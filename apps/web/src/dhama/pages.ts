@@ -23,7 +23,7 @@ export const DHAMA_PARTS: readonly DhamaPart[] = [
     say: ["The story of how Mahābhāva Dhāma appeared, from 2009 to this day.", "История проявления Махабхава Дхамы с 2009 года до наших дней."] },
   { id: "here", slug: "companions", label: "Личности", name: ["Personalities", "Личности"], title: ["The personalities of Mahābhāva Dhāma", "Личности Махабхава Дхамы"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The companions of Gaurāṅga Mahāprabhu are manifesting once again in this world.", "Спутники Гауранги Махапрабху вновь проявляются в этом мире."] },
-  { id: "home", slug: "goloka", label: "Голока", name: ["Goloka", "Голока"], title: ["Where it leads", "Куда это ведёт"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+  { id: "home", slug: "goloka", label: "Голока", name: ["Goloka", "Голока"], title: ["Goloka, the abode of Śrīmatī Rādhārāṇī and Kṛṣṇa", "Голока, обитель Шримати Радхарани и Кришны"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur.", "Путь души домой, на Голоку: Вриндаван и Маяпур."] },
   { id: "everyone", slug: "everyone", label: "Сампрадаи", name: ["Sampradāyas", "Сампрадаи"], title: ["To whom we speak", "К кому мы обращаемся"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["This road is open to all: to every maṭha, every parivāra and every sampradāya.", "Эта дорога открыта всем: каждому матху, каждому паривару и каждой сампрадае."] },
