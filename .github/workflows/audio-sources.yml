@@ -1,0 +1,14 @@
+name: Записи · открытые собрания archive.org
+# Считает открытые собрания записей. Ничего не скачивает и не выкладывает. Итог в ветке audio-sources.
+on:
+  push: { branches: [claude/zvuk-merki], paths: [tools/audio/sources.py, .github/workflows/audio-sources.yml] }
+permissions: { contents: write }
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p out && python3 tools/audio/sources.py | tee out/log.txt
+      - env: { TOKEN: "${{ github.token }}" }
+        run: cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Открытые собрания [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/audio-sources
