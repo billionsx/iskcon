@@ -378,11 +378,11 @@ export default function SearchScreen({ lang, onBack, onOpenEntity, onOpenBook, o
     const d1Cities = new Set(d1.map((c) => (c.city || "").trim().toLowerCase()).filter(Boolean));
     const dir: PlaceHit[] = (searching && dirScope === query ? dirCentresRaw : [])
       .filter((pl) => !d1Cities.has((pl.city || "").trim().toLowerCase()))
-      .map((pl) => ({ id: "dc:" + pl.id, title: lang === "en" ? pl.name || pl.nameRu : pl.nameRu || pl.name, sub: [lang === "en" ? pl.city || pl.cityRu : pl.cityRu || pl.city, pl.countryRu].filter(Boolean).join(" · ") || null, href: "/place/" + pl.id }));
+      .map((pl) => ({ id: "dc:" + pl.id, title: lang === "en" ? pl.name || pl.nameRu : pl.nameRu || pl.name, sub: [lang === "en" ? pl.city || pl.cityRu : pl.cityRu || pl.city, lang === "en" ? pl.country || pl.countryRu : pl.countryRu || pl.country].filter(Boolean).join(" · ") || null, href: "/place/" + pl.id }));
     return [...d1Hits, ...dir];
   }, [r.centers, dirCentresRaw, dirScope, query, searching, lang]);
   const restaurantsHits = useMemo<PlaceHit[]>(() =>
-    (searching && dirScope === query ? dirRestRaw : []).map((pl) => ({ id: "dr:" + pl.id, title: lang === "en" ? pl.name || pl.nameRu : pl.nameRu || pl.name, sub: [lang === "en" ? pl.city || pl.cityRu : pl.cityRu || pl.city, pl.countryRu].filter(Boolean).join(" · ") || null, href: "/restaurant/" + pl.id })),
+    (searching && dirScope === query ? dirRestRaw : []).map((pl) => ({ id: "dr:" + pl.id, title: lang === "en" ? pl.name || pl.nameRu : pl.nameRu || pl.name, sub: [lang === "en" ? pl.city || pl.cityRu : pl.cityRu || pl.city, lang === "en" ? pl.country || pl.countryRu : pl.countryRu || pl.country].filter(Boolean).join(" · ") || null, href: "/restaurant/" + pl.id })),
     [dirRestRaw, dirScope, query, searching, lang]);
   const recordRecent = (term: string) => {
     const t = term.trim();
