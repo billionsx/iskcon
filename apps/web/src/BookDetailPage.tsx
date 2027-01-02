@@ -1368,10 +1368,10 @@ function CcContents({ work, libraryToc = null, libraryError = false, onRetryToc,
   const cur = toc?.divisions.find((d) => d.id === activeDiv) ?? null;
   return (
     <div style={{ paddingBottom: 12 }}>
-      <div style={{ padding: "24px 20px 6px" }}>
+      <div className={LIB ? "lib-contents-inset" : undefined} style={{ padding: "24px 20px 6px" }}>
         <SectionTitle>{toc ? `${toc.divisions.length} ${LIB ? (work === "sb" ? plural(toc.divisions.length, "песнь", "песни", "песней") : plural(toc.divisions.length, "часть", "части", "частей")) : partWord} · ${totalCh} ${plural(totalCh, "глава", "главы", "глав")}` : tx("Содержание")}</SectionTitle>
       </div>
-      {!toc && !err && <div style={{ padding: "0 20px", fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Загрузка оглавления…")}</div>}
+      {!toc && !err && <div className={LIB ? "lib-contents-inset" : undefined} style={{ padding: "0 20px", fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Загрузка оглавления…")}</div>}
       {LIB && err && <LibraryLoadError message={tx("Не удалось загрузить оглавление.")} onRetry={onRetryToc} />}
       {err && !LIB && <div style={{ padding: "0 20px", fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Не удалось загрузить оглавление.")}</div>}
       {toc && toc.divisions.length > 1 && (
@@ -1384,7 +1384,7 @@ function CcContents({ work, libraryToc = null, libraryError = false, onRetryToc,
         />
       )}
       {cur && (
-        <div ref={listRef} style={{ padding: "10px 20px 0" }}>
+        <div ref={listRef} className={LIB ? "lib-contents-inset" : undefined} style={{ padding: "10px 20px 0" }}>
           <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
             {cur.chapters.map((c, i) => (
               <li key={c.id} data-chid={c.id} style={{ position: "relative", background: flashCh === c.id ? "rgba(210,170,27,0.13)" : "transparent", borderRadius: 12, transition: "background 0.5s var(--ease-ios)", scrollMarginTop: 80 }}>
@@ -3695,7 +3695,7 @@ export function BookDetailPage({ captureVerse, verseBar, book, onBack, onDonate,
       </header>
 
       <div ref={bookContentRef} className="bk-body">
-        {LIB && tocTarget?.chapter && !chapterOrder ? <div style={{ maxWidth: 680, margin: "0 auto", padding: "24px 22px", textAlign: "center" }}>
+        {LIB && tocTarget?.chapter && !chapterOrder ? <div className="lib-book-pending" style={{ maxWidth: 680, margin: "0 auto", padding: "24px 22px", textAlign: "center" }}>
           <h1 tabIndex={-1} style={{ margin: "18px 0 12px", color: INK, fontSize: "var(--text-title2)" }}>{bookFullTitle(book)}</h1>
           {tocError ? <LibraryLoadError message={tx("Не удалось загрузить оглавление.")} onRetry={retryToc} onChapter={() => replaceUrl(bookPath(book.work))} chapterLabel={tx("К книге")} /> : <p role="status" style={{ color: INK2, margin: "40px 0" }}>{tx("Загрузка оглавления…")}</p>}
         </div> : <>

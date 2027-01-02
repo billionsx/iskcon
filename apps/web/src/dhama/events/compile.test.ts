@@ -79,3 +79,13 @@ test("synthetic invalid/partial/approximate dates and record order",()=>{
   assert.equal(compile({"2024":[{d:"2024-01-01",w:["Место","Place"],e:[fx],l:2}]},people,{"place-a":{name:{ru:"Место",en:"Place"},where:{ru:"",en:""}}}).events.every(e=>!e.place),true);
 });
 
+
+test("permanent life ID survives changed text, day and place; duplicates fail closed",()=>{
+  const people={places:[],people:[]};
+  const f:[number,string,string,string|null,string|null,string]=[1,"До","Before",null,null,"lf-0123456789abcdef01234567"];
+  const before=compile({"1966":[{d:"1966-09-09",e:[f],l:2,ids:{l:"lf-abcdef0123456789abcdef01"}}]},people,{});
+  const changed:[number,string,string,string|null,string|null,string]=[1,"После","After","Нью-Йорк","New York",f[5]];
+  const after=compile({"1967":[{d:"1967-01-01",e:[changed],l:5,ids:{l:"lf-abcdef0123456789abcdef01"}}]},people,{});
+  assert.deepEqual(after.events.map(e=>e.id).sort(),before.events.map(e=>e.id).sort());
+  assert.throws(()=>compile({"1966":[{d:"1966-09-09",e:[f],l:1,ids:{l:f[5]}}]},people,{}),/Duplicate permanent/);
+});

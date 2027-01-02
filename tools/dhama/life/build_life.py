@@ -6,9 +6,13 @@
 Ключ строки: первые 8 знаков sha1(дата|событие). Новая строка таблицы, которой нет в отборе, на страницу не попадает и печатается числом: её надо посмотреть и перевести.
 Из писем и посвящений берётся только число: адресатов и имён на странице нет.
 """
-import collections, csv, hashlib, json, os, re, sys
+import argparse, collections, csv, hashlib, json, os, re
+from fact_ids import load_years, carry_ids, write_years
 
-csv_path, d = sys.argv[1], sys.argv[2]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("table"); parser.add_argument("selection"); parser.add_argument("--id-map", help="Explicit one-time ID migration decisions for edited/new/removed facts")
+args = parser.parse_args()
+csv_path, d = args.table, args.selection
 out = os.path.join(os.path.dirname(__file__), "../../../apps/web/src/dhama/persons/content/prabhupada/life")
 rows = list(csv.DictReader(open(csv_path, encoding="utf-8-sig")))
 key = lambda r: hashlib.sha1((r["Дата"] + "|" + r["Событие"]).encode()).hexdigest()[:8]
@@ -69,8 +73,7 @@ for r in rows:
     years[int(day[:4])].append([day, to if to != day else "", about, where, e])
 
 if miss: print("нет места:", len(miss), sorted(miss)[:20])
-os.makedirs(out, exist_ok=True); tot = collections.Counter()
-for f in os.listdir(out): os.remove(os.path.join(out, f))
+previous = load_years(out); proposed = {}; tot = collections.Counter()
 for y in sorted(years):
     # день: места и записи вместе; письма и посвящения сложены в одно число
     days = {}
@@ -83,5 +86,9 @@ for y in sorted(years):
             if not any(x[1] == e[2] and x[3:] == row[3:] for x in box): box.append(row); tot[e[0]] += 1
             if where: g["w"] = where if "w" not in g else g["w"]
     keep = [{k: v for k, v in g.items() if v} for g in sorted(days.values(), key=lambda g: (g["d"].ljust(10, " "), g.get("to", "")))]
-    with open(os.path.join(out, f"{y}.json"), "w", encoding="utf8") as h: h.write("[\n" + ",\n".join(json.dumps(g, ensure_ascii=False, separators=(",", ":")) for g in keep) + "\n]\n")
+    proposed[str(y)] = keep
+# Never remove or rewrite the old chronology until all persistent IDs are accounted for.
+decisions = json.load(open(args.id_map, encoding="utf8")) if args.id_map else None
+proposed = carry_ids(previous, proposed, decisions)
+write_years(out, proposed)
 print(dict(tot), dict(skipped), len(years), "лет", sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out)) // 1024, "КБ")

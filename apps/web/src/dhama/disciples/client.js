@@ -35,7 +35,7 @@
     } catch { return null; } finally { clearTimeout(timer); }
   };
   const disableCatalogue = off => {
-    document.querySelectorAll("#q, #clear, #facet, #step-filter, button[data-i], button[data-y], button[data-p], #all-places").forEach(el => { el.disabled = off; });
+    document.querySelectorAll("#q, #clear, #facet, #step-filter, #dhama-filter, button[data-i], button[data-y], button[data-p], #all-places").forEach(el => { el.disabled = off; });
   };
   const message = failed => { notice.hidden = false; status.textContent = notice.dataset[failed ? "error" : "loading"]; retry.hidden = !failed && !retry.disabled; };
 
@@ -53,25 +53,30 @@
   const stageAt = () => { const n=new URL(location.href).searchParams.get("step"); return ["1","2","3","4"].includes(n)?+n:0; };
   const urlOf = (n,m,v,id=null) => { const u=new URL(location.href); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step"); u.hash=(m==="y"?(v||"undated"):"p"+v)+(id?"~"+id:"");return u.pathname+u.search+u.hash; };
   // The open picker is UI state, not a different year/place result or URL.
-  const rememberPicker = (capture=false) => { try { history.replaceState({...history.state,placeBrowse:{version:catalogueVersion,step:selected,mode:stage.dataset.mode,expanded:$("#at").classList.contains("whole")},...(capture?{focus:focusKey(),focusData:catalogueVersion,y:scrollY}:{})},""); }catch{} };
+  const browse=$("#browse"),browseToggle=$("#browse-toggle"),browseCurrent=$("#browse-current");
+  const updateBrowse=()=>{browseCurrent.textContent=mode==="p"?V.placeName(+now):now||D.w.undated;};
+  const rememberPicker = (capture=false) => { try { history.replaceState({...history.state,placeBrowse:{version:catalogueVersion,step:selected,mode:stage.dataset.mode,expanded:$("#at").classList.contains("whole"),open:browse.open},...(capture?{focus:focusKey(),focusData:catalogueVersion,y:scrollY}:{})},""); }catch{} };
   const restorePicker = () => { const s=history.state?.placeBrowse, valid=s?.version===catalogueVersion&&s.step===selected&&["y","p"].includes(s.mode), expanded=valid&&s.expanded===true;
-    pick(valid?s.mode:mode); $("#at").classList.toggle("whole",expanded); $("#all-places").hidden=expanded||V.byPlace.size<=24; };
+    browse.open=valid&&s.open===true;pick(valid?s.mode:mode); $("#at").classList.toggle("whole",expanded); $("#all-places").hidden=expanded||V.byPlace.size<=24; };
+  const dhamaFilter=$("#dhama-filter");
+  const syncStep=()=>{document.querySelectorAll("#step-filter input").forEach(x=>{x.checked=+x.value===selected;});dhamaFilter.setAttribute("aria-pressed",String(selected===4));};
   const renderControls = () => {
     const C=V.controls(now,mode); $("#bars").innerHTML=C.bars; $("#at ul").innerHTML=C.at; rail.querySelector(".r-y").innerHTML=C.ry; rail.querySelector(".r-p").innerHTML=C.rp;
     $("#at").classList.remove("whole"); $("#all-places").hidden=V.byPlace.size<=24;
     $(".total").textContent=V.num(V.ids.length)+" "+V.many(V.ids.length)+" "+D.w[["orderAll","orderFirst","orderSecond","orderThird","orderDhama"][selected]];
     $("#step-exact").hidden=selected<2||selected===4;
-    document.querySelectorAll("#step-filter input").forEach(x=>{x.checked=+x.value===selected;});
+    syncStep();
   };
   const show = async (m,v,go,quiet,n=selected) => { if (!await ready) return;
     const change=n!==selected; if(change){selected=n;V=makeView(D,n);search=null;}
     if(m==="p"&&!V.byPlace.has(+v)||m==="y"&&!V.byYear.has(v)){m="y";v=V.DEFAULT;if(quiet&&!parts().card)try{history.replaceState(history.state,"",urlOf(n,m,v));}catch(e){}else if(quiet&&parts().id)try{history.replaceState(history.state,"",urlOf(n,m,v,parts().id));}catch(e){}}
     if(!quiet){addressStatus(false);if(change||m!==mode||v!==now||parts().card)step({},urlOf(n,m,v));}
-    mode=m;now=v;if(change)renderControls();facet(m);list.innerHTML=m==="y"?V.year(v):V.place(+v);mark();if(!quiet)rememberPicker();
+    mode=m;now=v;if(change)renderControls();facet(m);list.innerHTML=m==="y"?V.year(v):V.place(+v);updateBrowse();if(go)browse.open=false;mark();if(!quiet)rememberPicker();
     if(change&&q.value)await ask();
     if(go){const h=(m==="y"&&v?list.querySelector('[data-year-head="'+v+'"] h2'):null)||list.querySelector("h2"); if(h){window.scrollTo({top:h.getBoundingClientRect().top+scrollY-96,behavior:"instant"});h.focus({preventScroll:true});}}
   };
   document.addEventListener("click",async e=>{const b=e.target.closest("[data-y], [data-p]");if(b){e.preventDefault();show(b.dataset.y!==undefined?"y":"p",b.dataset.y??b.dataset.p,true);return;}const n=e.target.closest("[data-i]");if(n){if (!await ready) return;const id=n.dataset.sp,i=rowById.get(id);if(i===undefined||i!==+n.dataset.i||!V.ids.includes(i))return;if(parts().card)try{history.replaceState(history.state,"",withoutCard());}catch{}const from=location.pathname+location.search+location.hash;if(step({cardId:id,cardPush:true,cardFrom:from,q:q.value,resultPage:q.value.trim()?pageState():undefined},cardUrl(id))){addressStatus(false);open(id);}else addressStatus(true,true);}});
+  browseToggle.addEventListener("click",()=>{requestAnimationFrame(()=>rememberPicker(true));});
   document.querySelectorAll("#facet input").forEach(x=>x.addEventListener("change",()=>{pick(x.value);rememberPicker(true);}));
   const stepFilter=$("#step-filter");
   stepFilter.addEventListener("keydown",e=>{if(e.target.matches("input")&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," ","Home","End"].includes(e.key))stepFilter.dataset.keyboard="true";});
@@ -82,12 +87,13 @@
   document.querySelectorAll("#step-filter input").forEach(x=>x.addEventListener("change",async()=>{if (!await ready) return;const n=+x.value;if(n===selected)return;const next=makeView(D,n);await show("y",next.DEFAULT,false,false,n);
     if(stepFilter.dataset.keyboard||x.matches(":focus-visible"))revealStep(x);
   }));
+  dhamaFilter.addEventListener("click",async()=>{if(!await ready)return;const n=selected===4?0:4,next=makeView(D,n);await show("y",next.DEFAULT,false,false,n);});
   const all=$("#all-places");if(all)all.addEventListener("click",e=>{const first=[...$("#at").querySelectorAll("button[data-p]")].find(x=>!x.getClientRects().length), move=e.detail===0||document.activeElement===all;$("#at").classList.add("whole");all.hidden=true;if(move&&first)revealControl(first);rememberPicker(true);});
 
   /* ── полоска внизу: видна, пока человек идёт по списку ── */
   const seen = { list: false, bars: true }; const strip = () => rail.classList.toggle("on", seen.list && !seen.bars && !body.classList.contains("asking"));
   new IntersectionObserver((es) => { seen.list = es[es.length - 1].isIntersecting; strip(); }, { rootMargin: "-78% 0px -21% 0px" }).observe(list);
-  new IntersectionObserver((es) => { seen.bars = es[es.length - 1].isIntersecting; strip(); }).observe($("#pick"));
+  new IntersectionObserver((es) => { seen.bars = es[es.length - 1].isIntersecting; strip(); }).observe($("#browse-toggle"));
 
   /* ── поиск ── */
   const find = text => (search ??= makeSearch(D, V))(text);
@@ -189,8 +195,8 @@
     void ready.then(async d => {
       clearTimeout(wait);
       if (!d) {
-        const oldFocus = document.activeElement, focusLost = oldFocus?.closest("#ask, #facet, #step-filter, #pick, #list, #rail");
-        disableCatalogue(true); facet(mode); document.querySelectorAll("#step-filter input").forEach(x => { x.checked = +x.value === selected; });
+        const oldFocus = document.activeElement, focusLost = oldFocus?.closest("#ask, #browse-toggle, #facet, #step-filter, #dhama-filter, #pick, #list, #rail");
+        disableCatalogue(true); facet(mode); syncStep();
         if (!q.value && typeof history.state?.q === "string") q.value = history.state.q;
         message(true); retry.disabled = false; loading = false;
         if (focusLost || retryFocus && (document.activeElement === document.body || document.activeElement === retry)) retry.focus();
