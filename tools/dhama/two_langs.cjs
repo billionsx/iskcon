@@ -19,7 +19,7 @@ const set = (l) => {
   if (l === true || l === false) l = l ? "en" : "ru"; global.location = { pathname: LS.at(l), search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined;
   const lang = load(js("lang.ts"), (n) => (/(en|hi|bn)\.json/.test(n) ? { __esModule: true, default: DICT[/(en|hi|bn)\.json/.exec(n)[1]] } : n.includes("langs") ? { ...LS, isOpen: () => true } : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }));
   const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : n.includes("type") ? TYPE : {})); const any = new Proxy({}, { get: () => () => 1 });
-  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/langs") ? LS : n.includes("/lang") ? lang : n.includes("/pages") ? PG : /\/home$/.test(n) ? HM : n.includes("menu/menu") && !n.includes("client") ? MENU : any)); lang.readLang(); return { lang, canon, show };
+  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("elki") ? load(js("elki.ts"), () => ({})) : n.includes("canon") ? canon : n.includes("/langs") ? LS : n.includes("/lang") ? lang : n.includes("/pages") ? PG : /\/home$/.test(n) ? HM : n.includes("menu/menu") && !n.includes("client") ? MENU : any)); lang.readLang(); return { lang, canon, show };
 };
 /** На экране всегда одна надпись («Косяк», владелец, 29.12.2026: титул лежал поверх стиха). Смена слов проигрывается с рваными кадрами и прыжками прокрутки. */
 function oneWord() {
