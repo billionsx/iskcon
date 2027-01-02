@@ -2,6 +2,7 @@
 — root: /play
   ✓ кадр 121 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/play · amx=False текста=421 · селекторов=0
 — book: /play/book/bg
+  ✗ both HTTP 500: shot error: net::ERR_CONNECTION_RESET at https://iskcon-web.ceo-5cb.workers.dev/play/book/bg
   ✓ кадр 121 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/play/book/bg · amx=False текста=421 · селекторов=0
 — player: /play?shot=player&book=bg&ch=1
   ✓ кадр 121 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/play?shot=player&book=bg&ch=1 · amx=False текста=421 · селекторов=0
