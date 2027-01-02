@@ -163,6 +163,13 @@ class Page:
         else: self.intro = []
         self.verse = [e for e in self.verse if not any("av-" in " ".join(p.get("class", [])) for p in e.parents)]
 
+    def outside_av_text_count(self):
+        # Не угадываем роль неразмеченного текста: вернуть только счёт.
+        verse_ids = {id(e) for e in self.verse}
+        return sum(1 for s in self.box.find_all(string=True)
+                   if not isinstance(s, Comment) and s.strip()
+                   and not any(id(e) in verse_ids for e in s.parents))
+
     def verse_blocks(self, n):
         out, got = [["n", n]], set()
         for e in self.verse:
@@ -171,7 +178,15 @@ class Page:
             if label: label.decompose()
             if name in AREA:
                 k = AREA[name]
-                for b in blocks(e):
+                bb = blocks(e)
+                # У русской ЧЧ название письма — служебный заголовок, а не стих.
+                # В обычной странице он может быть внутри дополнительной обёртки.
+                # Снимаем только первый отдельный заголовок, никогда не текст стиха.
+                if self.path.startswith("ru/cc/") and k == "d" and bb and bb[0][0] == "h" and bare(bb[0][1]).strip() == "Бенгальский":
+                    bb = bb[1:]
+                if self.path.startswith("ru/sb/") and name == "devanagari" and bb and bb[0][0] == "h" and bare(bb[0][1]).strip() == "Деванагари":
+                    bb = bb[1:]
+                for b in bb:
                     s = b[1] if k == "w" else tidy(re.sub(r"</?i>", "", b[1])) if k in "ds" else b[1]
                     if k == "r" and re.fullmatch(r"<b>(?:(?!</?b>).)*</b>", s): s = s[3:-4]      # перевод в издании набран жирным целиком: это вид, а не выделение
                     out.append([k, s]); got.add(k)
@@ -182,6 +197,38 @@ class Page:
 
 # ── книга ────────────────────────────────────────────────────────────────────
 PARTED = {"sb", "cc"}
+CC_RU_EXPECTED = (("adi", 17, 2253), ("madhya", 25, 5930), ("antya", 20, 3176))
+
+
+def cc_ru_structure(chapters, groups, expected=CC_RU_EXPECTED):
+    """Закрытый до точного счёта префикс лил; только номера, без чтения базы."""
+    slugs = [g["id"] for g in groups]
+    errs = []
+    if not slugs or slugs != [x[0] for x in expected[:len(slugs)]]:
+        errs.append("порядок/состав лил: " + ",".join(slugs))
+    for slug, nc, nv in expected:
+        if slug not in slugs: continue
+        rows = [c for c in chapters if c["g"] == slug and str(c["n"]).isdigit()]
+        needed = [f"{slug}.{i}" for i in range(1, nc + 1)]
+        if [c["id"] for c in rows] != needed:
+            errs.append(f"{slug}: главы {len(rows)}/{nc}, состав или порядок")
+        count = sum(len(c["v"]) for c in rows)
+        if count != nv: errs.append(f"{slug}: записей {count}/{nv}")
+        for c in rows:
+            last = 0
+            for x in c["v"]:
+                m = re.fullmatch(r"(\d+)(?:-(\d+))?", x["n"])
+                if not m or int(m[1]) != last + 1 or (m[2] is not None and int(m[2]) <= int(m[1])):
+                    errs.append(f"{c['id']}.{x['n']}: разрыв или повтор номера")
+                if m: last = int(m[2] or m[1])
+                if not any(b[0] == "r" and len(b) == 2 and bare(b[1]).strip() for b in x["b"]):
+                    errs.append(f"{c['id']}.{x['n']}: нет перевода")
+                if any(b[0] == "d" and len(b) == 2 and bare(b[1]).lstrip().startswith("Бенгальский") for b in x["b"]):
+                    errs.append(f"{c['id']}.{x['n']}: заголовок в письме")
+        # Стиховые записи не должны проваливаться в служебные разделы.
+        if any(c["v"] for c in chapters if c["g"] == slug and not str(c["n"]).isdigit()):
+            errs.append(f"{slug}: стихи вне нумерованных глав")
+    return errs
 
 
 def token_plain(s):
@@ -216,6 +263,8 @@ def compile_book(st, root, skip=(), kept=None):
     def verse(pg, label=""):
         n = pg.path.split("/")[-1]; bl, got = pg.verse_blocks(n)
         layers.update(got)
+        if root == "ru/sb" and pg.outside_av_text_count():
+            notes.append(f"{cid(pg.path)}: незачтённый блок вне av")
         if "r" not in got: notes.append(f"{cid(pg.path)}: нет перевода")
         return {"n": n, "l": label, "b": bl[1:]}
 
@@ -263,6 +312,18 @@ def compile_book(st, root, skip=(), kept=None):
             if int(m[1]) != last + 1: notes.append(f"{c['id']}: после {last} идёт {x['n']}")
             last = int(m[2] or m[1])
     empty = [c["id"] for c in chapters if not c["b"] and not c["v"]]
+    if root == "ru/cc":
+        # Сбор обычных страниц издателя; база нужна только для отдельной сверки.
+        # До прохождения проверки не создаём ни одного файла сборки.
+        errs = cc_ru_structure(chapters, groups)
+        errs += [f"{i}: пустая глава" for i in empty]
+        errs += [x for x in notes if "встретилась" in x or "глубина адреса" in x]
+        if errs:
+            print(f"::warning::{root}: структура не принята ({len(errs)}): " + "; ".join(errs[:60]))
+            return None
+    if root == "ru/sb" and any("незачтённый блок вне av" in x for x in notes):
+        print(f"::warning::{root}: содержимое вне слоёв: " + "; ".join([x for x in notes if "незачтённый блок вне av" in x][:60]))
+        return None
     # ── то, что берут экраны ──
     size = lambda bl: sum(len(bare(b[1]).replace("\n", "")) for b in bl); count = lambda bl: sum(len(bare(b[1]).split()) for b in bl)
     pre = lambda c, n: (c["id"] + "." if len(chapters) > 1 or groups else "") + n
@@ -272,7 +333,10 @@ def compile_book(st, root, skip=(), kept=None):
 
     def full(c, x):
         bl = x["b"]
-        return {"ref": ref[id(x)], "label": x["l"], "devanagari": join(bl, "d"), "translit": join(bl, "s"), "tokens": [], "words": next((b[1] for b in bl if b[0] == "w"), None),
+        words = next((b[1] for b in bl if b[0] == "w"), None)
+        if root in ("ru/cc", "ru/sb"):  # Не теряем последующие абзацы синонимов русского издания.
+            words = "<br>".join(b[1] for b in bl if b[0] == "w" and len(b) == 2) or None
+        return {"ref": ref[id(x)], "label": x["l"], "devanagari": join(bl, "d"), "translit": join(bl, "s"), "tokens": [], "words": words,
                 "translation": join(bl, "r"), "purport": None, "blocks": [b[:2] for b in bl if len(b) > 2], "extra": [b for b in bl if len(b) == 2 and b[0] not in "dswr"] or None}
     for i, (c, x) in enumerate(order):
         f = full(c, x)
@@ -354,8 +418,9 @@ def main(a):
     f = Path(out) / "ready.json" if out else READY; f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(ready, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print("необычное в разметке:", dict(odd.most_common(40)))
-    return 1 if bad and not out else 0
+    return 1 if bad and (not out or "ru/cc" in books or "ru/sb" in books) else 0
 
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
