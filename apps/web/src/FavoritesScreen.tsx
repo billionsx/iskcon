@@ -313,7 +313,7 @@ function Row({ it, first, last, onTap, onRemove, reduce, notes, onRemember }: { 
       {/* подложка действия */}
       {/* строка */}
       <div ref={rowRef} data-fav-row={it.key} role="button" tabIndex={0} onClick={tap} aria-expanded={revealed} aria-keyshortcuts="ArrowLeft Delete Escape"
-        onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === "ArrowLeft" || e.key === "Delete") { e.preventDefault(); revealAction(); } else if (e.key === "Escape" || e.key === "ArrowRight") { if (revealed) { e.preventDefault(); closeAction(); } } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (revealed) closeAction(); else onTap(); } }}
+        onKeyDown={(e) => { if (LIB && revealed && (e.key === "Escape" || e.key === "ArrowRight") && e.target instanceof HTMLButtonElement) { e.preventDefault(); closeAction(); return; } if (e.target !== e.currentTarget) return; if (e.key === "ArrowLeft" || e.key === "Delete") { e.preventDefault(); revealAction(); } else if (e.key === "Escape" || e.key === "ArrowRight") { if (revealed) { e.preventDefault(); closeAction(); } } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (revealed) closeAction(); else onTap(); } }}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={cancelSwipe}
         style={{ position: "relative", zIndex: 1, outlineOffset: -3, display: "flex", alignItems: "center", gap: 13, padding: "11px 14px", minHeight: 46,
           background: "var(--color-bg-2)", cursor: "pointer", transform: `translateX(${dx}px)`,
@@ -493,7 +493,7 @@ export default function FavoritesScreen({ onBack, onNavigate, capture }: { onBac
           {/* поиск */}
           <div style={{ padding: "12px 16px 8px" }}>
             {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
-            <SearchField inputRef={(el) => { searchRef.current = el; }} value={q} onChange={setQ} placeholder={tx("Поиск в избранном")} onClear={() => setQ("")} />
+            <SearchField inputRef={(el) => { searchRef.current = el; }} value={q} onChange={setQ} placeholder={tx("Поиск в избранном")} onClear={() => { setQ(""); if (LIB) searchRef.current?.focus(); }} />
           </div>
 
           {LIB && <div className="lib-list-tools">{sortButton}</div>}
