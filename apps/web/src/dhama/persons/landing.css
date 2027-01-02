@@ -51,6 +51,7 @@
 .pl-hero-in { min-width: 0; animation: rise-in .9s .1s var(--soft) both; }
 .pl-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); text-wrap: balance; overflow-wrap: break-word; }
 .pl-hero h1 span { display: inline; white-space: normal; }
+@media (max-width: 734px) { .pl-hero h1.long { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }   /* слово длиннее 13 букв на iPhone стоит следующей ступенью шкалы и не рвётся */
 .pl-hero-line, .pl-line > p:first-child { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); margin-top: var(--sp-lead); max-width: 620px; text-wrap: pretty; }
 .pl-hero-sign { padding-bottom: var(--sp-10); }
 .pl-hero-sign i { display: block; width: min(64vw, 100%, 330px); background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
@@ -141,7 +142,7 @@
 .pl-bento .pl-plus { position: absolute; right: 14px; bottom: 14px; }
 .pl-bento a:has(.pl-plus) { padding-bottom: var(--sp-12); }
 .pl-bento li:first-child > :is(a, div) { background: linear-gradient(140deg, rgb(52, 40, 18), rgb(22, 22, 24) 75%); }
-@media (min-width: 735px) { .pl-bento { max-width: 1060px; margin-inline: auto; margin-top: var(--sp-content); } .pl-bento > li { flex-basis: 300px; } .pl-bento > li.wide { flex-basis: 520px; } .pl-bento > li > :is(a, div) { min-height: 200px; padding: var(--sp-card-s); } }
+@media (min-width: 735px) { .pl-bento { max-width: 1060px; margin-inline: auto; margin-top: var(--sp-content); } .pl-bento > li { flex-basis: 300px; } .pl-bento > li > :is(a, div) { min-height: 200px; padding: var(--sp-card-s); } }
 .pl-in figure { width: 120px; margin: calc(-1 * var(--sp-1)) 0 var(--sp-4); }
 .pl-in img { width: 100%; height: auto; border-radius: 20px; }
 .pl-last { margin-top: 0; }
@@ -242,7 +243,7 @@
 .pl-io { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .7s var(--soft), transform .7s var(--soft); }
 .pl-io.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .pl-io { opacity: 1; transform: none; transition: none; } }
-.pl-bento .num b { font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; background: linear-gradient(100deg, rgb(255, 240, 190), var(--gold) 45%, rgb(214, 150, 70)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-top: 2px; }
+.pl-bento .num b { font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; order: -1; margin-top: 0; }
 .pl-bento li:nth-child(2).pl-io { transition-delay: .08s; } .pl-bento li:nth-child(3).pl-io { transition-delay: .16s; }
 
 /* ── жизнь по главам ── */
@@ -457,11 +458,7 @@
 @media (min-width: 735px) { .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 
 /* ════ седьмая сборка: числа в широких строках, ссылки на стих, имена и места, другие книги ════ */
-.pl-bento .num > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-5); align-items: center; }
-.pl-bento .num b { grid-column: 1; grid-row: 1 / span 3; margin: 0; min-width: 2ch; }
-.pl-bento .num .pl-eye, .pl-bento .num .pl-note, .pl-bento .num .pl-ref { grid-column: 2; }
-.pl-bento .num .pl-eye { color: var(--ink); text-wrap: balance; }
-.pl-bento .num .pl-ref { margin-top: var(--sp-source); padding-top: 0; }
+.pl-bento .num .pl-eye { margin-top: var(--sp-2); color: var(--ink); text-wrap: balance; }
 .pl-ref a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; }
 .pl-ref a:hover { text-decoration-color: currentColor; }
 a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; } /* В53: линия ссылки цветом текста, без золота */
