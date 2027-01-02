@@ -1,0 +1,19 @@
+
+══ /ru/disciples 1440 · экранов 5.3 · находок 0 · 21 с
+
+══ /ru/acharya-books 1440 · экранов 5.1 · находок 4 · 16 с
+  пустота: 4
+    после «1863» ×1 | 364 точек, дальше «Шри Кришна‑самхита» [снизу wk-card:32 lib-shelf.lib-long:56; сверху H3:230 wk-card:32 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри wk-own=29 wk-own=29 wk-own=29 wk-own=29]
+    после «18 глав» ×1 | 364 точек, дальше «Таттва‑вивека» [снизу wk-card:32 lib-shelf.lib-long:56; сверху H3:230 wk-card:32 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри wk-own=29 wk-own=29 wk-own=29 wk-own=29]
+    после «на санскрите и бенгали» ×2 | 364 точек, дальше «Гитамала» [снизу wk-card:32 lib-shelf.lib-long:56; сверху H3:230 wk-card:32 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри wk-own=29 wk-own=29 wk-own=29 wk-own=29]
+    после «на бенгали» ×1 | 364 точек, дальше «Таттва‑муктавали» [снизу wk-card:32 lib-shelf.lib-long:56; сверху H3:230 wk-card:32 lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри wk-own=29 wk-own=29 wk-own=29 wk-own=29]
+
+══ /ru/srila-prabhupada/photos 1440 · экранов 2.4 · находок 3 · 13 с
+  буквы вне таблицы: 1
+    ph-library > BUTTON 14/18 0.055 ×3 | ближайший note/sign: Годы
+  нет поля у края: 2
+    ph-library > B ×3 | 1965
+    ph-library > SMALL ×3 | Батлер, Пенсильвания
+  помеха: картинок без снимка 13 (/media/sp-archive/small/ct18-196.webp грузится, /media/sp-archive/small/ct18-197.webp грузится, /media/sp-archive/small/ct18-198.webp грузится, /media/sp-archive/small/ct18-199.webp грузится, /media/sp-archive/small/ct51-002.webp грузится); с сайта не пришло 0 ()
+
+══ /ru/prabhupada-books 1440 · экранов 2.9 · находок 0 · 14 с
