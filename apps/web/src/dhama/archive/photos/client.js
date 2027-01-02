@@ -11,6 +11,7 @@ async function wirePhotos() {
  const norm=s=>String(s||"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[-‐‑‒–—−_]/g," ").trim().replace(/\s+/g," ");
  const filmBy=new Map(films.map(f=>[f.id,f])),firstBy=new Map(first.map(p=>[p.id,p]));
  let photos=[],byId=new Map(),filtered=[],position=new Map(),ready=false,initBusy=false,cols=2,tileWidth=0,rowGap=20,captionHeight=0,offsets=[],rowHeights=[],extent=0,raf=0,layoutW=0,focusCode=null;
+ let keyboardBrowse=false;document.addEventListener("keydown",()=>{keyboardBrowse=true;},true);document.addEventListener("pointerdown",()=>{keyboardBrowse=false;},true);document.addEventListener("wheel",()=>{keyboardBrowse=false;},{capture:true,passive:true});
  let image=$(".ph-large"),epoch=0,pending=null,timer=null,current=null,openerCode=null,openerY=0,openerW=0,openerH=0,ownHistory=false,start=null,adjacent=[];
  const rollCache=new Map(),rollWait=new Map(),queue=[];let activeLoads=0;
  function validPath(path,film){return typeof path==="string"&&new RegExp("^/assets/photos-"+film+"-[a-f0-9]{10}\\.json$").test(path);}
@@ -118,7 +119,9 @@ async function wirePhotos() {
  function focusIndex(i){scrollToIndex(i);let a=grid.querySelector('[data-photo="'+filtered[i]?.id+'"]');if(a){a.focus({preventScroll:true});focusCode=filtered[i].id;}}
  function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(ready&&!dialog.open){if(layoutW!==grid.clientWidth)layout();renderWindow();}});}
  window.addEventListener("scroll",schedule,{passive:true});
- window.addEventListener("resize",()=>{if(!ready)return;const oldIndex=Math.max(0,rowAt(Math.max(0,scrollY-gridTop())))*cols,anchor=filtered[oldIndex]?.id;layout();if(!dialog.open&&anchor&&scrollY>gridTop())scrollToIndex(position.get(anchor));else schedule();},{passive:true});
+ window.addEventListener("resize",()=>{if(!ready)return;const active=document.activeElement,keyboardCode=keyboardBrowse&&active?.matches?.("[data-photo]:focus-visible")?active.dataset.photo:null;const oldIndex=Math.max(0,rowAt(Math.max(0,scrollY-gridTop())))*cols,anchor=filtered[oldIndex]?.id;layout();if(!dialog.open&&anchor&&scrollY>gridTop())scrollToIndex(position.get(anchor));else schedule();
+  if(!dialog.open&&keyboardCode&&position.has(keyboardCode)){const restore=()=>{if(!keyboardBrowse||dialog.open||!position.has(keyboardCode))return;const tile=grid.querySelector('[data-photo="'+keyboardCode+'"]');if(document.activeElement!==tile&&document.activeElement!==grid)return;const r=tile?.getBoundingClientRect();if(!r||document.activeElement!==tile||r.top<96||r.bottom>innerHeight)focusIndex(position.get(keyboardCode));};restore();requestAnimationFrame(()=>requestAnimationFrame(restore));}
+ },{passive:true});
  function query(){return Object.fromEntries(fields.map(k=>[k,form.elements[k].value]));}
  function matches(p,q){
   const g=p.fact;if(q.film&&p.film!==q.film||q.year&&(q.year==="unknown"?!!g.year:g.year!==q.year)||q.place&&(q.place==="unknown"?!!g.place:g.place!==q.place))return false;
