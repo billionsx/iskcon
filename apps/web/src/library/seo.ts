@@ -11,6 +11,8 @@ import acharya from "./acharya/catalog.json";
 import { libBase, libSides, placeAt, siteName, type LibBook, type Place, type Side } from "./server";
 import type { Hint } from "../seo/policy";
 import { pendingPart } from "../seo/library-availability";
+import { SECTIONS } from "../dhama/pages";
+import { say } from "../dhama/langs";
 
 type Lang = Place["lang"];
 type Store = { get(key: string): Promise<{ json<T>(): Promise<T> } | null> };
@@ -22,7 +24,7 @@ interface Chapter { number: string; title: string; kick?: string; intro?: Block[
 
 const LANGS: Lang[] = ["en", "ru"];
 const UI = {
-  contents: { en: "Contents", ru: "Содержание" }, prev: { en: "Previous", ru: "Предыдущая" }, next: { en: "Next", ru: "Следующая" }, books: { en: "Books", ru: "Книги" },
+  contents: { en: "Contents", ru: "Содержание" }, prev: { en: "Previous", ru: "Предыдущая" }, next: { en: "Next", ru: "Следующая" },
   /* те же слова, что стоят в заголовке полки */
   author: { en: "Śrīla Prabhupāda", ru: "Шрила Прабхупада" },
 };
@@ -103,11 +105,32 @@ function verseLink(path: string, x: Verse, prefix = "") {
 
 export interface Fill { title: string; description: string; html: string; ld?: unknown; hint: Hint; /** Файлы, которые экран попросит первыми. */ files: string[] }
 
+/** Пути полки и книги берутся из общего раздела и каталога, не из списка адресов в SEO. */
+function shelfRoad(side: Side, l: Lang): NonNullable<Hint["way"]> {
+  const section = SECTIONS.find(s => s.id === "books")!, lead = "/" + section.slug;
+  // У lead самого раздела и его полки один адрес; полное имя представляет обе роли.
+  return side.root === lead ? [[say(l, section.title), lead]] : [[say(l, section.name), lead], [side.name[l], side.root]];
+}
+function bookRoad(at: Place): NonNullable<Hint["way"]> {
+  const { side, lang: l, book } = at, way = shelfRoad(side, l);
+  return book ? [...way, [book.title[l], `${side.root}/${book.slug}`]] : way;
+}
+/** Путь даже без файла хранилища. Только установленные каталогом имена; на
+ * вложенном адресе без оглавления последняя подпись — собственный ref адреса. */
+export function libraryRoad(path: string): Hint["way"] {
+  const at = placeAt(path); if (!at) return undefined;
+  const { side, lang: l, book, tail } = at;
+  const ready = book && side.ready[l][book.id];
+  if (book && (!ready || (tail.length && ready.in) || pendingPart(book.id, tail[0], ready))) return undefined;
+  const way = bookRoad(at);
+  if (book && tail.length) way.push([tail.join("/"), `${side.root}/${book.slug}/${tail.join("/")}`]);
+  return way;
+}
 /** Слова места без скриптов. none — такого места в книге нет. Чужой адрес (поиск, избранное, заметки) → null. */
 export async function fillLibrary(path: string, origin: string, store: Store): Promise<Fill | { none: true; absent?: true } | null> {
   const at = placeAt(path); if (!at) return null;
   const { side, lang: l, book, tail } = at, site = siteName[l], root = libBase(side, l), abs = (p: string) => origin + href(p);
-  const first = libSides[0], top: [string, string][] = [[UI.books[l], first.root], ...(side === first ? [] : [[side.name[l], side.root] as [string, string]])];
+  const first = libSides[0], top = shelfRoad(side, l);
   const name = side.name[l], has = LANGS.filter((x) => book && side.ready[x][book.id]);
   if (!book) {
     const list = side.books.filter((b) => side.ready[l][b.id]), all = list.map((b) => b.title[l].replace(/^«|»$/g, ""));
@@ -136,7 +159,7 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   const journalNav = journal ? `<p>${link(journal.href, journal.label)}</p>` : "";
   const authorPath = libraryAuthorPath(side, book, l);
   const ldBook = { "@type": "Book", "@id": `${abs(home)}#book`, name: title, author: { "@type": "Person", name: who, ...(authorPath ? { url: origin + authorPath } : {}) }, inLanguage: own.in ?? l, url: abs(home), image: `${origin}/media/library/covers/${l}/${book.id}.jpg`, description: book.about[l], ...(/^\d{4}$/.test(book.year?.[l] ?? "") ? { datePublished: book.year![l] } : {}) };
-  const way: [string, string][] = [...top, [title, `${side.root}/${book.slug}`]];
+  const way = bookRoad(at);
   const toRow = (c: Row) => `<li>${link(`${home}/${tailOf(toc, c)}`, (/^\d/.test(c.number) && !/\d/.test(c.title_ru) ? `${c.number}. ` : "") + bare(c.title_ru))}</li>`;
   if (!tail.length) {
     const start = await opening(store, side, book, l, toc, home).catch(() => "");
