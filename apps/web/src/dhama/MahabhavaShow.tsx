@@ -95,7 +95,7 @@ interface Pick { t: Scene["t"]; has?: string; look?: LookName; as?: As }
 interface Brief extends Pick { first?: number; bare?: boolean; as?: As }
 /** Блок главной: part — часть, из которой он взят (id из pages.ts; after — лента и Instagram), id — с него начинается глава главной (home.ts).
  *  link — ссылка на страницу: её называет сама страница, text — слова владельца, at — вид главы этой страницы, к которой ссылка ведёт. */
-type HomeItem = (Brief & { part?: string; id?: string; cards?: Door[] }) | { link: string; text?: string; at?: Scene["t"]; id?: string };
+type HomeItem = (Brief & { part?: string; id?: string; cards?: Door[]; say?: string; more?: VisionPart[] }) | { link: string; text?: string; at?: Scene["t"]; id?: string };
 interface Plot { home?: HomeItem[]; parts: { ch: string; say: string; as?: As; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; as?: As; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
   /** Рассказ о Шриле Прабхупаде и ИСККОН: главы страницы /movement. link — тихая ссылка и блок, после которого она стоит на главной. */
   beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { id?: string; card?: Card; ch: string; of: Pick[] }[] } }
@@ -290,7 +290,7 @@ function build(blocks: Block[], page: Page = "") {
   const shown = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "rail" ? x.scene.images : []))); if (extras.hero_tall) shown.add(extras.hero_tall);
   const told = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "aside" ? x.scene.photos.map((q) => q.src) : x.scene.t === "heard" ? [x.scene, ...x.scene.rows].flatMap((q) => q.photo?.src ?? []) : [])));   // снимок, который стоит рядом со словами, в лентах не повторяется
   for (const s of scenes) if (s.t === "rail" && s.images.length > 3) { const keep = s.images.map((x) => !told.has(x)); s.images = s.images.filter((_, i) => keep[i]); s.caps = s.caps.filter((_, i) => keep[i]); } else if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
-  if (hero && extras.hero_tall) scenes.push({ t: "figure", src: hero, cap: null });   // широкий снимок всей Дхамы стоит дальше, в свою величину: на весь экран Мака его точек не хватает
+  if (hero && extras.hero_tall) scenes.push({ t: "figure", src: hero, cap: "Махабхава Дхама" });   // широкий снимок всей Дхамы стоит дальше, в свою величину: на весь экран Мака его точек не хватает
   const laid = extras.plot ? follow(scenes, extras.plot, page) : { scenes, book: [] as number[][] };
   return { ...laid, hero, lead, guests: stat, visits: scenes.flatMap((s) => (s.t === "guests" ? s.guests : [])), extras };
 }
@@ -364,7 +364,7 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
       else if (q.t === "persons") out.push({ t: "persons" });
       else if (q.t === "mile" && q.as === "years") { const k = DHAMA_PARTS.findIndex((x) => x.id === q.part), items = (made[k] ?? []).flatMap((x) => (x.t === "mile" ? [{ year: x.year, text: x.text }] : [])); if (items.length) out.push({ t: "miles", items }); }   // все вехи части одним блоком
       else if (q.part === "after") out.push(...pick(tail, q));
-      else { const k = DHAMA_PARTS.findIndex((x) => x.id === q.part); if (k >= 0) out.push(...(q.t === "bridge" ? [{ ...bridge(k, plot.parts[k].say), n: 0, as: q.as } as Scene] : pick(made[k], q))); }
+      else { const k = DHAMA_PARTS.findIndex((x) => x.id === q.part); if (k >= 0) out.push(...(q.t === "bridge" ? [{ ...bridge(k, q.say ?? plot.parts[k].say), ...(q.more ? { more: [...q.more, ...(plot.parts[k].more ?? [])] } : {}), n: 0, as: q.as } as Scene] : pick(made[k], q))); }
       if (ch >= 0 && out.length > was) out.splice(was, 0, { t: "bridge", n: ch + 1, title: "", say: "", id: HOME_CHAPTERS[ch].id });
     }
     return { scenes: out, book };
