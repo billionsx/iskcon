@@ -70,6 +70,8 @@ details[open] > summary > .pl-plus { transform: rotate(45deg); }
 .jp-globe { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; touch-action: pan-y; }
 @media (min-width: 735px) { .jp-globe { aspect-ratio: 21 / 10; } }
 .jp-tmap circle[data-k] { cursor: pointer; }
+/* обводка нужна клавиатуре; после пальца и мыши её нет */
+.jp-touch :is(.jp-pl, .jp-grid button, .jp-view button, #jp-place .pl-x):focus-visible { outline: none; }
 .jp-land { fill: rgb(44, 44, 47); }
 .jp-dots circle { fill: var(--gold); fill-opacity: .82; stroke: #000; stroke-width: .5px; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity .35s; }
 .jp-dots circle:hover { fill-opacity: 1; }
