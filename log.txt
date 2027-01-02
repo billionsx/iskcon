@@ -1,0 +1,8 @@
+  окно place-puri: 300…880 из 1180
+
+══ /ru/bhaktivinoda 820 · экранов 34.2 · находок 3 · 47 с
+  снимок крупнее своей чёткости: 2
+    /media/persona/bhaktivinoda/portrait-915.webp ×1 | pl-hero-pic > IMG 634 на экране, чёткий до 533
+    /media/persona/bhaktivinoda/family-1022.webp ×1 | bv-near > IMG 1950 на экране, чёткий до 929
+  снимок мягкий, крупнее нет: 1
+    /media/persona/bhaktivinoda/family-1022.webp ×1 | bv-near > IMG 0.88
