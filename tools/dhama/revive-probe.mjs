@@ -166,6 +166,17 @@ const vos = async (l, size) => {
   if (p.errs.length) res["ошибки"] = p.errs; say(`восемь ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
 };
 if (process.env.ONLYVOS) { for (const s of [[390, 844], [820, 1180], [1440, 900]]) await Promise.all([vos("ru", s), vos("", s)]); fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close(); process.exit(0); }
+const num = async (l, size) => {
+  const tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size), at = base + P(l) + "/srila-prabhupada/photos";
+  const seen = () => p.evaluate(() => { const t = [...document.querySelectorAll("main, dialog")].map((e) => e.innerText).join(" "), a = [...document.querySelectorAll("[alt],[aria-label],[title],[placeholder]")].map((e) => [e.alt, e.getAttribute("aria-label"), e.title, e.placeholder].join(" ")).join(" "); return (t + a).match(/CT\s?\d\d[-\d]*/gi) || 0; });
+  await p.goto(at, { waitUntil: "load" }); await p.waitForTimeout(3500); res["номера в сетке"] = await seen(); res["счёт"] = await p.locator("#ph-count").innerText(); res["вширь"] = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); await shot(p, `n-setka-${tag}`);
+  await p.evaluate(() => scrollTo(0, 30000)); await p.waitForTimeout(3000); await shot(p, `n-glub-${tag}`); res["плиток"] = await p.locator(".ph-grid article").count();
+  const y = await p.evaluate(() => scrollY), t = p.locator(".ph-grid [data-photo]"); const k = await t.evaluateAll((e) => e.findIndex((x) => { const r = x.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight; })); await t.nth(Math.max(0, k)).click(); await p.waitForTimeout(2500); await p.keyboard.press("Escape"); await p.waitForTimeout(1200); res["место после закрытия"] = [y, await p.evaluate(() => scrollY)];
+  for (const id of ["ct05-099", "ct05-050", "ct12-224"]) { await p.goto("about:blank"); await p.goto(at + "#" + id, { waitUntil: "load" }); await p.waitForTimeout(4000); res[id] = [await p.locator(".ph-cap").innerText().then((x) => x.replace(/\s+/g, " ")), await seen(), await p.locator(".ph-original").getAttribute("href")]; await shot(p, `n-${id}-${tag}`); }
+  await p.goto("about:blank"); await p.goto(at + "?q=" + encodeURIComponent(l ? "Париж 1976" : "Paris 1976"), { waitUntil: "load" }); await p.waitForTimeout(3000); res["поиск"] = await p.locator("#ph-count").innerText();
+  if (p.errs.length) res["ошибки"] = p.errs; say(`номера ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
+if ((process.env.RUN || "").includes("devnum")) { for (const s of [[390, 844], [820, 1180], [1440, 900]]) await Promise.all([num("ru", s), num("", s)]); fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close(); process.exit(0); }
 const dev = async (l, size) => {
   const tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size), cap = () => p.evaluate(() => [document.querySelector(".ph-large").naturalWidth, document.querySelector(".ph-cap").innerText.replace(/\s+/g, " "), document.querySelector(".ph-caption-source")?.href?.slice(0, 110)]);
   await step("подписи", res, async () => {
