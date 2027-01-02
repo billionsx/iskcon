@@ -1,0 +1,14 @@
+{
+ "hero": {
+  "kind": "image",
+  "w": 1923,
+  "h": 2560,
+  "alt": {
+   "ru": "Нитай Махабхава Расарадж Гауранга Махапрабху в Махабхава Дхаме, среди розовых и белых цветов под колокольчиками.",
+   "en": "Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu in Mahābhāva Dhāma, framed by pink and white flowers beneath a row of bells."
+  },
+  "from": {
+   "telegram": 858
+  }
+ }
+}
