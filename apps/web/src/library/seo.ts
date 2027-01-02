@@ -5,6 +5,8 @@
  * Берут worker.ts (fillLibrary) и карта сайта (textMap).
  */
 import { matchChapterVerse } from "../bookVerseRef";
+import { sitePage } from "../dhama/pages";
+import { at as pageAt, isOpen as pageOpen, say as pageSay } from "../dhama/langs";
 import { journalCollection } from "./journal-links";
 import { libraryAuthorPath } from "./author-link";
 import acharya from "./acharya/catalog.json";
@@ -126,7 +128,9 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     const sample = list.find((b) => b.id === "bg" && !side.ready[l][b.id].in);
     const toc = sample && await file<Toc>(store, side, sample, l, "toc").catch(() => null);
     const start = sample && toc ? await opening(store, side, sample, l, toc, `${root}/${sample.slug}`).catch(() => "") : "";
-    return { title: heading, description: says, hint: { way: top }, files: [], html: `<h1>${esc(name)}</h1><ul>${list.map((b) => `<li>${link(`${root}/${b.slug}`, b.title[l])}${b.year ? `, ${esc(b.year[l])}` : ""}<br>${esc(b.about[l])}${b === sample ? start : ""}</li>`).join("")}</ul>${libSides.filter((s) => s !== side).map((s) => `<p>${link(libBase(s, l), s.name[l])}</p>`).join("")}` };
+    const works = sitePage(`${side.root.slice(1)}/works`);
+    const allWorks = works && pageOpen(l, works.slug) ? `<p>${link(pageAt(l, works.slug), pageSay(l, works.name))}</p>` : "";
+    return { title: heading, description: says, hint: { way: top }, files: [], html: `<h1>${esc(name)}</h1><ul>${list.map((b) => `<li>${link(`${root}/${b.slug}`, b.title[l])}${b.year ? `, ${esc(b.year[l])}` : ""}<br>${esc(b.about[l])}${b === sample ? start : ""}</li>`).join("")}</ul>${allWorks}${libSides.filter((s) => s !== side).map((s) => `<p>${link(libBase(s, l), s.name[l])}</p>`).join("")}` };
   }
   const own = side.ready[l][book.id]; if (!own || pendingPart(book.id, tail[0], own)) return { none: true };
   const rawToc = await file<Toc>(store, side, book, l, "toc"); if (!rawToc) return tail.length ? { none: true } : null;
