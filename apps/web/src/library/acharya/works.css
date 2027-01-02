@@ -106,7 +106,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .all a::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; min-height: 44px; transform: translateY(-50%); }
 
 /* Individual songs: one stanza, one reading column on all three screens. */
-.song-reading { margin: var(--sp-content) auto 0; max-width: 66ch; }
+.song-reading { margin: var(--sp-content) 0 0; max-width: 66ch; }
 .song-settings { margin-top: 0; margin-bottom: var(--sp-quote); }
 .song-settings[open] { padding-bottom: var(--sp-para); }
 .song-choices { display: grid; gap: var(--sp-1); }
