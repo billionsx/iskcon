@@ -137,7 +137,8 @@
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
-     }
+     },
+     "edition": "rai-ramananda"
     },
     {
      "label": {
@@ -187,7 +188,8 @@
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
-     }
+     },
+     "edition": "rai-ramananda"
     },
     {
      "label": {
@@ -202,7 +204,8 @@
      "src": {
       "en": "The Vaiṣṇava calendar of the GBC · computed for Māyāpur",
       "ru": "Вайшнавский календарь Руководящего совета ИСККОН · расчёт для Маяпура"
-     }
+     },
+     "edition": "gcal"
     },
     {
      "label": {
@@ -216,7 +219,8 @@
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
-     }
+     },
+     "edition": "rai-ramananda"
     },
     {
      "label": {
@@ -241,7 +245,8 @@
      "src": {
       "en": "Bhakti Vikāśa Swami · article on the South India tour of 1930 · Back to Godhead, Volume 43, Number 2, 2009",
       "ru": "Бхакти Викаша Свами · статья о поездке по Южной Индии в 1930 году · журнал «Бэк ту Годхед», том 43, номер 2, 2009 год"
-     }
+     },
+     "edition": "btg2009"
     }
    ],
    "event": "Sri Ramananda Raya -- Disappearance",
@@ -1879,7 +1884,8 @@
      "text": {
       "en": "Gaurāṅga Mahāprabhu tells King Pratāparudra that the coming to Jagannātha Purī was because of three persons: the King, Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya.",
       "ru": "Гауранга Махапрабху говорит царю Пратапарудре, что пришёл в Джаганнатха Пури ради троих: ради царя, Шрилы Сарвабхаумы Бхаттачарьи и Шрилы Рамананды Рая."
-     }
+     },
+     "edition": "cb"
     },
     {
      "book": {
@@ -1897,7 +1903,8 @@
      "text": {
       "en": "The verse lists the deliverance of Śrīla Rāmānanda Rāya among the pastimes of the Antya-khaṇḍa. The commentary calls Śrīla Rāmānanda Rāya the governor of Kaliṅga, the eldest of five brothers and the author of Jagannātha-vallabha-nāṭaka, and says that in all of South India there was no comparable unalloyed devotee of Kṛṣṇa on the path of rāga.",
       "ru": "Стих называет освобождение Шрилы Рамананды Рая среди лил Антья-кханды. Комментарий называет Шрилу Рамананду Рая наместником Калинги, старшим из пяти братьев и автором «Джаганнатха-валлабха-натаки» и говорит, что во всей Южной Индии не было равного беспримесного преданного Кришны на пути раги."
-     }
+     },
+     "edition": "cb"
     },
     {
      "book": {
@@ -1915,7 +1922,8 @@
      "text": {
       "en": "Śrīla Rāmānanda Rāya is named among the devotees of Jagannātha Purī who go out with Gaurāṅga Mahāprabhu to greet the devotees arriving from Bengal.",
       "ru": "Шрила Рамананда Рай назван среди преданных Джаганнатха Пури, которые вместе с Гаурангой Махапрабху выходят встречать преданных, пришедших из Бенгалии."
-     }
+     },
+     "edition": "cb"
     },
     {
      "book": {
@@ -1933,7 +1941,8 @@
      "text": {
       "en": "In the opening prayers the author bows to Śrīla Rāmānanda Rāya as the abode of love, and later names Śrīla Rāmānanda Rāya among the associates who took birth on earth.",
       "ru": "В начальных молитвах автор кланяется Шриле Рамананде Раю как обители любви, а дальше называет среди спутников, родившихся на земле."
-     }
+     },
+     "edition": "cm"
     },
     {
      "book": {
@@ -1951,7 +1960,8 @@
      "text": {
       "en": "Here Śrīla Rāmānanda Rāya is the two Arjunas together, the friend of Kṛṣṇa in Vraja and the Pāṇḍava, and also the gopī Arjunīyā; the verses add that some call Śrīla Rāmānanda Rāya Lalitā.",
       "ru": "Здесь Шрила Рамананда Рай назван двумя Арджунами вместе, другом Кришны во Врадже и Пандавом, а также гопи Арджунией; стихи добавляют, что некоторые называют Шрилу Рамананду Рая Лалитой."
-     }
+     },
+     "edition": "ggd"
     },
     {
      "book": {

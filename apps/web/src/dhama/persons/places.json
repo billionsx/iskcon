@@ -19,7 +19,10 @@
    "svarupa-damodara",
    "sarvabhauma",
    "rupa",
-   "prataparudra"
+   "prataparudra",
+   "bhaktivinoda",
+   "bhaktisiddhanta",
+   "ramananda-raya"
   ]
  },
  "place-vidyanagara": {
@@ -38,7 +41,8 @@
   "google": "https://www.google.com/maps/search/?api=1&query=17.0177%2C81.7314",
   "apple": "https://maps.apple.com/?q=Kovvur&ll=17.0177,81.7314",
   "who": [
-   "gauranga"
+   "gauranga",
+   "ramananda-raya"
   ]
  },
  "place-godavari": {
@@ -57,7 +61,8 @@
   "google": "https://www.google.com/maps/search/?api=1&query=17.0177%2C81.7314",
   "apple": "https://maps.apple.com/?q=Godavari%20River%20Rajahmundry&ll=17.0177,81.7314",
   "who": [
-   "gauranga"
+   "gauranga",
+   "ramananda-raya"
   ]
  },
  "place-vrindavan": {
@@ -77,7 +82,8 @@
   "apple": "https://maps.apple.com/?q=Vrindavan%2C%20Uttar%20Pradesh",
   "who": [
    "gauranga",
-   "rupa"
+   "rupa",
+   "jagannatha-dasa-babaji"
   ]
  },
  "place-remuna": {
@@ -96,7 +102,8 @@
   "google": "https://www.google.com/maps/search/?api=1&query=21.53%2C86.87",
   "apple": "https://maps.apple.com/?q=Khirachora%20Gopinatha%20Temple%20Remuna&ll=21.53,86.87",
   "who": [
-   "gauranga"
+   "gauranga",
+   "ramananda-raya"
   ]
  },
  "place-kataka": {
@@ -116,7 +123,8 @@
   "apple": "https://maps.apple.com/?q=Cuttack&ll=20.4625,85.8830",
   "who": [
    "gauranga",
-   "prataparudra"
+   "prataparudra",
+   "ramananda-raya"
   ]
  },
  "place-alalanatha": {
@@ -137,5 +145,291 @@
   "who": [
    "gauranga"
   ]
+ },
+ "place-navadvipa": {
+  "name": {
+   "en": "Navadvīpa",
+   "ru": "Навадвипа"
+  },
+  "where": {
+   "en": "District of Nadia, West Bengal, India",
+   "ru": "Округ Надия, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "The holy land on the banks of the Gaṅgā where Gaurāṅga Mahāprabhu appeared; the nine islands of Navadvīpa are walked in parikramā.",
+   "ru": "Святая земля на берегах Ганги, где явился Гауранга Махапрабху; девять островов Навадвипы обходят парикрамой."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.41%2C88.37",
+  "apple": "https://maps.apple.com/?q=Navadvipa&ll=23.41,88.37",
+  "who": [
+   "gauranga",
+   "bhaktivinoda",
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta",
+   "praudha-maya"
+  ]
+ },
+ "place-mayapur": {
+  "name": {
+   "en": "Māyāpur",
+   "ru": "Маяпур"
+  },
+  "where": {
+   "en": "Navadvīpa, district of Nadia, West Bengal, India",
+   "ru": "Навадвипа, округ Надия, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "The place of the appearance of Gaurāṅga Mahāprabhu in Navadvīpa; the temple of Yogapīṭha stands here.",
+   "ru": "Место явления Гауранги Махапрабху в Навадвипе; здесь стоит храм Йогапитхи."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.4242%2C88.388",
+  "apple": "https://maps.apple.com/?q=Mayapur&ll=23.4242,88.388",
+  "who": [
+   "gauranga",
+   "bhaktivinoda",
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta",
+   "prabhupada",
+   "praudha-maya"
+  ]
+ },
+ "place-godruma": {
+  "name": {
+   "en": "Godruma",
+   "ru": "Годрума"
+  },
+  "where": {
+   "en": "Navadvīpa, West Bengal, India",
+   "ru": "Навадвипа, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "An island of Navadvīpa where Svānanda-sukhada-kuñja, the house of Śrīla Bhaktivinoda Ṭhākura, stands; in 1890 the nāma-haṭṭa, the marketplace of the holy name, begins here.",
+   "ru": "Остров Навадвипы, где стоит Свананда-сукхада-кундж, дом Шрилы Бхактивиноды Тхакура; в 1890 году здесь начинается нама-хатта, рынок святого имени."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.405%2C88.37",
+  "apple": "https://maps.apple.com/?q=Godruma&ll=23.405,88.37",
+  "who": [
+   "bhaktivinoda",
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-kuliya": {
+  "name": {
+   "en": "Kuliyā",
+   "ru": "Кулия"
+  },
+  "where": {
+   "en": "Navadvīpa, West Bengal, India",
+   "ru": "Навадвипа, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "A place in Navadvīpa, across the river from Māyāpur, where the bhajana-kuṭīra of Śrīla Jagannātha dāsa Bābājī Mahārāja stood.",
+   "ru": "Место в Навадвипе, за рекой от Маяпура, где стоял бхаджана-кутир Шрилы Джаганнатхи даса Бабаджи Махараджа."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.409%2C88.368",
+  "apple": "https://maps.apple.com/?q=Navadvipa&ll=23.409,88.368",
+  "who": [
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta",
+   "praudha-maya"
+  ]
+ },
+ "place-calcutta": {
+  "name": {
+   "en": "Calcutta",
+   "ru": "Калькутта"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The city on the Gaṅgā where Bhakti Bhavan, the house of Śrīla Bhaktivinoda Ṭhākura, and the marble temple at Bagbazar stand.",
+   "ru": "Город на Ганге, где стоят Бхакти Бхаван, дом Шрилы Бхактивиноды Тхакура, и мраморный храм на Багбазаре."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=22.57%2C88.36",
+  "apple": "https://maps.apple.com/?q=Calcutta&ll=22.57,88.36",
+  "who": [
+   "bhaktivinoda",
+   "jagannatha-dasa-babaji",
+   "bhaktisiddhanta",
+   "prabhupada"
+  ]
+ },
+ "place-kurukshetra": {
+  "name": {
+   "en": "Kurukṣetra",
+   "ru": "Курукшетра"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The place where on November 4, 1928, at the time of the solar eclipse, an exhibition of the pastimes of Kṛṣṇa opened.",
+   "ru": "Место, где 4 ноября 1928 года, во время солнечного затмения, открылась выставка о лилах Кришны."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=29.97%2C76.85",
+  "apple": "https://maps.apple.com/?q=Kurukshetra&ll=29.97,76.85",
+  "who": [
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-vraja": {
+  "name": {
+   "en": "Vraja",
+   "ru": "Врадж"
+  },
+  "where": {
+   "en": "Uttar Pradesh, India",
+   "ru": "Штат Уттар-Прадеш, Индия"
+  },
+  "about": {
+   "en": "Vraja-maṇḍala, the land of eighty-four krośas that is walked in parikramā.",
+   "ru": "Враджа-мандала, земля в восемьдесят четыре кроши, которую обходят парикрамой."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=27.55%2C77.58",
+  "apple": "https://maps.apple.com/?q=Vraja&ll=27.55,77.58",
+  "who": [
+   "jagannatha-dasa-babaji",
+   "gaurakishora-dasa-babaji",
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-madras": {
+  "name": {
+   "en": "Madras",
+   "ru": "Мадрас"
+  },
+  "where": {
+   "en": "India",
+   "ru": "Индия"
+  },
+  "about": {
+   "en": "The city where Madras Gauḍīya Maṭha stands; on January 23, 1932, Deities are installed here.",
+   "ru": "Город, где стоит Мадрас Гаудия Матх; 23 января 1932 года здесь установлены Божества."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=13.08%2C80.27",
+  "apple": "https://maps.apple.com/?q=Madras&ll=13.08,80.27",
+  "who": [
+   "bhaktisiddhanta"
+  ]
+ },
+ "place-london": {
+  "name": {
+   "en": "London",
+   "ru": "Лондон"
+  },
+  "where": {
+   "en": "England",
+   "ru": "Англия"
+  },
+  "about": {
+   "en": "The city in England where the temple opens on December 14, 1969.",
+   "ru": "Город в Англии, где 14 декабря 1969 года открыт храм."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=51.51%2C-0.13",
+  "apple": "https://maps.apple.com/?q=London&ll=51.51,-0.13",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-new-york": {
+  "name": {
+   "en": "New York",
+   "ru": "Нью-Йорк"
+  },
+  "where": {
+   "en": "America",
+   "ru": "Америка"
+  },
+  "about": {
+   "en": "The city in America where kīrtana goes on in the park on October 9, 1966.",
+   "ru": "Город в Америке, где 9 октября 1966 года в парке идёт киртан."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=40.71%2C-74.0",
+  "apple": "https://maps.apple.com/?q=New%20York&ll=40.71,-74.0",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-moscow": {
+  "name": {
+   "en": "Moscow",
+   "ru": "Москва"
+  },
+  "where": {
+   "en": "Russia",
+   "ru": "Россия"
+  },
+  "about": {
+   "en": "The city in Russia where Śrīla Prabhupāda spent five days in June 1971.",
+   "ru": "Город в России, где Шрила Прабхупада провёл пять дней в июне 1971 года."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=55.75%2C37.62",
+  "apple": "https://maps.apple.com/?q=Moscow&ll=55.75,37.62",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-hamburg": {
+  "name": {
+   "en": "Hamburg",
+   "ru": "Гамбург"
+  },
+  "where": {
+   "en": "Germany",
+   "ru": "Германия"
+  },
+  "about": {
+   "en": "The city where Śrīla Prabhupāda arrived on August 25, 1969.",
+   "ru": "Город, куда Шрила Прабхупада приехал 25 августа 1969 года."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=53.55%2C9.99",
+  "apple": "https://maps.apple.com/?q=Hamburg&ll=53.55,9.99",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-paris": {
+  "name": {
+   "en": "Paris",
+   "ru": "Париж"
+  },
+  "where": {
+   "en": "France",
+   "ru": "Франция"
+  },
+  "about": {
+   "en": "The city in France that Śrīla Prabhupāda first visited on June 25, 1971.",
+   "ru": "Город во Франции, куда Шрила Прабхупада впервые приехал 25 июня 1971 года."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=48.86%2C2.35",
+  "apple": "https://maps.apple.com/?q=Paris&ll=48.86,2.35",
+  "who": [
+   "prabhupada"
+  ]
+ },
+ "place-simantadvipa": {
+  "name": {
+   "en": "Sīmantadvīpa",
+   "ru": "Симантадвипа"
+  },
+  "where": {
+   "en": "Navadvīpa, West Bengal, India",
+   "ru": "Навадвипа, штат Западная Бенгалия, Индия"
+  },
+  "about": {
+   "en": "An island of Navadvīpa where, out of love for Gaurāṅga Mahāprabhu, Pārvatī Devī abides as Sīmantinī Devī.",
+   "ru": "Остров Навадвипы, где Парвати Деви из любви к Гауранге Махапрабху пребывает как Симантини Деви."
+  },
+  "google": "https://www.google.com/maps/search/?api=1&query=23.44%2C88.39",
+  "apple": "https://maps.apple.com/?q=Simantadwip%20Mayapur&ll=23.44,88.39",
+  "who": []
  }
 }
